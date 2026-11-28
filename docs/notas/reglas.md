@@ -1,0 +1,40 @@
+# Reglas: OPR oficiales y de la casa
+
+> Detalle movido desde CLAUDE.md el 2026-11-28 (texto íntegro, sin cambios). Léelo solo cuando la tarea lo necesite.
+
+## 3. Reglas de OPR que usa la campaña (Campaign Builder v2.1.0 + reglamento en español)
+
+Los dos PDFs están en `docs/`: **`Core Rules v2.1.0.pdf`** y **`Campaign Builder v2.1.0.pdf`** (en inglés; se leen con la herramienta Read, sin `pages`, porque no hay poppler). Resumen de lo que se aplicó:
+- Los **héroes actúan primero**; la **IA** activa sus unidades empezando por la más cercana.
+- **Alertness**: +1 al final de cada ronda, **+2 si no queda ningún enemigo en la mesa**. A **6** entran **refuerzos** y vuelve a 0.
+- **Centinelas**: se despliegan al empezar en el **centro de un cuadrante al azar** (un dado por unidad: 1-4 ese cuadrante, 5-6 elige el jugador).
+- **Refuerzos**: cada unidad entra a **6" o menos de una esquina al azar** (mismo dado).
+- **Héroes**: se despliegan a 6" de una esquina al azar.
+- **Fichas de búsqueda** (cofres): D3 + nº de héroes.
+- **Tamaño de oleada** = % de los puntos totales de los héroes según dificultad: **1=25%, 2=50%, 3=100%, 4=200%**.
+- **Objetivo principal: búsqueda por zonas** (3 marcadores, tirada de Wil, 5+ o el último). **Secundario**: tabla d6, se prepara al final de la ronda en que se cumple el principal y sube la Alertness en 3.
+- **XP** (D = dificultad 1-4): principal 2×D, secundario D, destruir oleada del jefe 2×D, máximo 5×D. **Oro de riesgo** 5×D. Nivel 2 con 3 XP, nivel 3 con 6 XP.
+- **Pelea de jefe** (opcional): tras ambos objetivos, al final de esa ronda llega una oleada de **doble valor** y no entran más refuerzos.
+- **Noche/Alba/Día**: empieza de noche (-1 a impactar al disparar, visión 12"), alba con los primeros refuerzos, día después.
+- Al terminar: los héroes recuperan 3 heridas y 3 de poder. Derrota: todos inconscientes a la vez = repiten el capítulo.
+- Estados: Aturdido, Afligido (Fuerza, 1 herida), Enfermo (Voluntad), Debilitado (Destreza, mueve la mitad), Afectado (gasta D3 de poder, -1 a tiradas de característica).
+
+## 4. Reglas de la casa (no oficiales) — mantener etiquetadas
+
+**Ojo (2026-11-19, tras leer los PDFs):** algunas cosas que se trataban como de la casa son **oficiales** y ya se han reetiquetado en la página y en `docs/mision-1.md`: tirar el evento 2d6 al empezar la ronda 1 y con cada refuerzo (eventos aleatorios del Campaign Builder; lo de la casa es solo el contenido de la tabla de Neth), que el Ambush de la IA entre D3 rondas después a 6″ de un Objetivo de IA (Core Rules; lo de la casa es elegir qué unidad lo lleva), que un enemigo con Tough 9+ no quede Aturdido y sufra D3 heridas al fallar la moral (Core Rules) y la tabla de contenido de las fichas de búsqueda (lo de la casa: tesoro maldito y efectos de los objetos). Las cartas de Eventos y Cofres dicen «Regla oficial · tabla/contenido de la casa».
+
+- **Eventos de Neth**: tabla 2d6 (decenas/unidades, 11-66, 36 eventos), adaptada del modo horda. Se tira al empezar la ronda 1 y cada vez que entran refuerzos. 11 = Golpe del vacío = Aturdido; 12 = Afectado; 15 = Debilitado.
+- **Sorpresas por oleada** (Ambush D3 rondas después; Caster que da +1 a impactar a Borrados a 6").
+- **Cofres**: d6 contenido (1-2 Peligro, 3 elixires, 4 bombas, 5 pociones, 6 tesoro maldito) y subtablas. El Campaign Builder solo da los *nombres* de los objetos; **los efectos son de la casa**. Tesoro maldito: 5×D de oro **y** aparece un Borrado débil junto al héroe que lo abrió.
+- **Diario del olvidado**: lo lleva quien retira el último marcador; da AP(1) contra el Heraldo.
+- **Heraldo del Umbral** (jefe): Calidad 3+, Defensa 3+, Villain, Fear(3), Stealth, Caster(3), **Tough(7/9/10/12)** según dificultad, hoz del vacío 4 ataques AP(2) Rending; hechizos Olvido (1), Borrado (2), Silencio (3). Sin Aturdido con Tough(9)+; cada moral fallido le causa D3 heridas. **No está probado en mesa.**
+- **Cantidad de centinelas**: el PDF no la fija; se asumió igual al tamaño de una oleada.
+- **Principal sin atajo**: se cumple solo al retirar los 3 marcadores; no se usa la tirada de 5+ (decisión de Nacho, 2026-11-16).
+- **Salida**: además de estar a 6" de la misma esquina, sin enemigos alrededor.
+- **Secundario**: se prepara con un botón en cuanto se cumple el principal (no al final de la ronda), tirando o metiendo el d6 a mano.
+- **Alertness de 1 a 6**: al llegar a 6 entran refuerzos y lo que sobra pasa a la nueva cuenta (la cuenta va de 1 a 6, como un dado: empieza en 1, a 6 entran refuerzos y vuelve siempre a 1; lo que sobra se pierde, para dar un respiro al jugador). Función `addAl` (fin de ronda, +1 manual y +3 del secundario). Si se llega a 6 con el +1 manual durante la partida, también se suma una ronda.
+- **Refuerzos por alerta separados** (decisión de Nacho): al llegar la Alertness a 6, los refuerzos se sortean aparte (`alertWave`, `S.alw`) y se muestran dentro de "Nivel de alerta" (Sortear posiciones, "Ya están en la mesa" para ocultarlos, "Ver refuerzos generados (n)" con el historial). "Oleada actual" solo avanza con sus botones y ya no toca la Alertness. El sorteo descuenta las unidades de ambos. Noche/Alba/Día cuenta las llegadas de los dos (`nRef`).
+- **Sin enemigos en mesa**: marcar la casilla suma +2 al momento (desmarcar lo resta); ese fin de ronda ya no suma el +1. Si así se llega a 6, entran refuerzos y se suma una ronda.
+
+Todo el contenido de la misión (texto literal) está en `docs/mision-1.md`. Es la fuente de verdad. Ese archivo es la exportación del documento de Claude Docs "El Pueblo Sin Nombre – Misión 1: El pueblo vacío".
+
