@@ -3312,15 +3312,18 @@ function pPlace(now){const sc=$("#camp .cpSc"),cam=sc&&sc.querySelector(".cpCam"
 const PE={cv:null,cx:null,p:[],raf:0,last:0,acc:0,step:0,W:0,H:0};
 function pEmbSize(){const cv=PE.cv;if(!cv)return;const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();PE.W=r.width;PE.H=r.height;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);PE.cx.setTransform(d,0,0,d,0,0)}
 function pEmbInit(){const cv=$("#camp .cpEmb");if(!cv)return;PE.cv=cv;PE.cx=cv.getContext("2d");PE.p=[];pEmbSize();if(!PE.raf&&!REDUCE)PE.raf=requestAnimationFrame(pEmbTick)}
-function pEmbTick(t){PE.raf=requestAnimationFrame(pEmbTick);const dt=Math.min(50,t-(PE.last||t));PE.last=t;
- if(VIEW!=="camp"||document.hidden||!PE.cv||!PE.cv.isConnected)return;PE.step+=dt;if(PE.step<90)return;const st=PE.step;PE.step=0;
+function pEmbTick(t){const dt=Math.min(50,t-(PE.last||t));PE.last=t;
+ if(VIEW!=="camp"||document.hidden||!PE.cv||!PE.cv.isConnected){PE.raf=0;return}
+ PE.step+=dt;if(PE.step<90){PE.raf=requestAnimationFrame(pEmbTick);return}
+ const st=PE.step;PE.step=0;
  const cx=PE.cx;cx.clearRect(0,0,PE.W,PE.H);
  const fi=$("#camp .cpB.sel:not(.lk) .cpFire");
  if(fi&&PE.p.length<60){const r=fi.getBoundingClientRect(),cr=PE.cv.getBoundingClientRect(),ex=r.left+r.width/2-cr.left,ey=r.top+r.height*.25-cr.top;PE.acc+=st*.006;
   while(PE.acc>1){PE.acc--;PE.p.push({x:ex+(Math.random()-.5)*r.width*.5,y:ey,vx:(Math.random()-.5)*.4,vy:-(.5+Math.random()*.9),l:0,L:1600+Math.random()*1800,s:1+Math.random()*1.6,w:Math.random()*6})}}
  PE.p=PE.p.filter(p=>{p.l+=st;if(p.l>p.L)return false;const k=p.l/p.L,a=(1-k)*.75;p.x+=p.vx*st/16+Math.sin(p.l/380+p.w)*1.2;p.y+=p.vy*st/16;
   cx.fillStyle=`rgba(238,${(168-50*k)|0},${(88-40*k)|0},${(a*.55).toFixed(2)})`;cx.beginPath();cx.arc(p.x,p.y,p.s*1.5,0,7);cx.fill();
-  cx.fillStyle=`rgba(250,${(200-60*k)|0},120,${a.toFixed(2)})`;cx.beginPath();cx.arc(p.x+.6,p.y-.4,p.s*.8,0,7);cx.fill();return true})}
+  cx.fillStyle=`rgba(250,${(200-60*k)|0},120,${a.toFixed(2)})`;cx.beginPath();cx.arc(p.x+.6,p.y-.4,p.s*.8,0,7);cx.fill();return true});
+ PE.raf=requestAnimationFrame(pEmbTick)}
 function camp(){const el=$("#camp");el.style.setProperty("--ac",CAMPS[K.sel].ac);
  el.innerHTML=`<div class="cpStage">${pScene()}<canvas class="cpEmb" aria-hidden="true"></canvas><div class="cpShade"></div></div>${CAMPS.map((c,k)=>`<div class="cpAg${k===K.sel?" on":""}" data-k="${k}" aria-hidden="true"></div>`).join("")}<div class="cpPg" aria-hidden="true"></div><header class="kbrand">${SIG}<div><b>Érebo</b><span>Campañas de Érebo</span></div></header>${pNav()}<div class="cpInfo" id="cpInfo">${pInfo(K.sel)}</div><p class="cpHint"><kbd>←</kbd><kbd>→</kbd> cambiar de campaña</p><button type="button" class="cpArr l" data-ad="-1" aria-label="Campaña anterior"><canvas width="384" height="384"></canvas></button><button type="button" class="cpArr r" data-ad="1" aria-label="Campaña siguiente"><canvas width="384" height="384"></canvas></button>`;
  pPlace(true);pEmbInit();pArrInit()}
@@ -3421,10 +3424,10 @@ function mwSteps(k,fresh){const sp=mwSample(mwLeg(k)),L=sp[sp.length-1][2],a=k?8
   g+=`<path class="fp${fresh?" nw":""}" d="${MWFOOT}" transform="translate(${f(x-Math.sin(an)*9*s)} ${f(y+Math.cos(an)*9*s)}) rotate(${f(an*180/Math.PI+90)})"${fresh?` style="animation-delay:${(1.2+i*2.6/n).toFixed(2)}s"`:""}/>`}
  return g}
 /* Nubes de acuarela (posiciones fijas) y velo: tapan casi del todo lo que aún no se ha descubierto. */
-const MWCLOUDS=(()=>{const R=rng(7);let c="";for(let k=0;k<150;k++){const x=-500+R()*3500,y=-300+R()*1750,w=780+R()*720,fr=Math.floor(R()*4);
+const TOUCH=matchMedia("(pointer:coarse)").matches;
+const MWCLOUDS=(()=>{const R=rng(7),N=TOUCH?60:150;let c="";for(let k=0;k<N;k++){const x=-500+R()*3500,y=-300+R()*1750,w=780+R()*720,fr=Math.floor(R()*4);
  c+=`<svg class="cloud" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(w*.62)}" viewBox="${fr*400} 0 400 400" preserveAspectRatio="none" opacity="${f(.92+R()*.08)}"><image href="img/mapa/nubes.png" width="1600" height="400"/></svg>`}return c})();
 function mwSVG(sts){const far=mwFar(sts),un=sts.map((s,i)=>s!=="lock"),known=seen?seen.u:[],from=seen?mwFog(seen.far):1600;
- const TOUCH=matchMedia("(pointer:coarse)").matches;
  const circ=(r,col)=>MWG.m.map((p,i)=>un[i]?`<circle class="rv" data-k="${i}" cx="${p[0]}" cy="${p[1]-40}" r="${r}" fill="${col}" style="transform:scale(${known.includes(i)?1:0})"/>`:"").join("")+`<circle cx="${MWG.town[0]}" cy="${MWG.town[1]}" r="${r+50}" fill="${col}"/>`;
  const area=`maskUnits="userSpaceOnUse" x="-300" y="-300" width="3352" height="2136"`,full=`x="-300" y="-300" width="3352" height="2136"`;
  /* En táctil, el borde de acuarela (turbulencia + desplazamiento a pantalla completa) se cambia por degradados suaves: el filtro cuelga el móvil. */
@@ -3457,7 +3460,7 @@ function mwMarks(sts){const known=seen?seen.u:[];
 function mwLabels(sts){return MWG.m.map((p,i)=>{const s=sts[i],m=MIS[i];
   return `<div class="mwLb s-${s}${M.sel===i?" on":""}" data-k="${i}" style="left:${p[0]}px;top:${p[1]}px"><span class="lab"><b>${s==="lock"?"Sellada":m.t}</b><small>${s==="lock"?"Todavía en preparación":`Misión ${m.n} · ${SHORT[s]}${s==="live"?` · Ronda ${S.round}`:""}`}</small></span></div>`}).join("")}
 function mwDrifts(far){const R=rng(13),top=mwFog(far)-260;if(top<120)return"";let h="";
- for(let k=0;k<14;k++){const w=860+R()*560,x=-200+R()*2900,y=-200+R()*Math.max(0,top-w*.3),fr=Math.floor(R()*4);
+ for(let k=0;k<(TOUCH?5:14);k++){const w=860+R()*560,x=-200+R()*2900,y=-200+R()*Math.max(0,top-w*.3),fr=Math.floor(R()*4);
   h+=`<i class="mwDrift" style="left:${f(x)}px;top:${f(y)}px;width:${f(w)}px;height:${f(w*.62)}px;background-position:${fr*33.333}% 0;animation-delay:-${f(R()*80)}s"></i>`}return h}
 /* Cámara: la lámina cubre el hueco; el recorrido queda en la zona libre (a la derecha de la columna) y la misión elegida, siempre a la vista.
    Bajo la columna puede asomar el borde de la lámina, que se funde. Un poco de parallax con el ratón. */
@@ -3488,14 +3491,15 @@ function mwCam(instant){const v=$("#home .mwView"),st=$("#home .mwStage");if(!v|
  const ls=$("#home .mwLabStage");if(ls){ls.classList.toggle("instant",!!instant);ls.style.transform=st.style.transform}
  $$m(".mwLb").forEach(k=>k.classList.toggle("under",!stack&&tx+MWG.m[+k.dataset.k][0]*s<L+30))}
 let mwRz=0;addEventListener("resize",()=>{clearTimeout(mwRz);mwRz=setTimeout(()=>{if(VIEW==="home"){mwSize();mwCam(true);placePop()}},120)});
-/* Motas de pigmento que suben de los estandartes encendidos (~18 fps, solo con el mapa a la vista). */
-let mwP=[],mwT=0;
-function mwSize(){const c=$("#home .mwMotes");if(!c)return;const d=Math.min(2,devicePixelRatio||1),r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;c.getContext("2d").setTransform(d,0,0,d,0,0)}
-function mwTick(t){requestAnimationFrame(mwTick);if(VIEW!=="home"||REDUCE||t-mwT<55)return;mwT=t;const c=$("#home .mwMotes");if(!c||!c.width)return;const x=c.getContext("2d"),r=c.getBoundingClientRect();x.clearRect(0,0,r.width,r.height);
+/* Motas de pigmento que suben de los estandartes encendidos (~18 fps, solo con el mapa a la vista).
+   El bucle se para al salir del mapa y, en táctil, se apaga: era un repintado de lienzo continuo que cargaba el móvil. */
+let mwP=[],mwT=0,mwRAF=0;
+function mwSize(){const c=$("#home .mwMotes");if(!c)return;const d=TOUCH?1:Math.min(2,devicePixelRatio||1),r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;c.getContext("2d").setTransform(d,0,0,d,0,0)}
+function mwTick(t){if(VIEW!=="home"||REDUCE||TOUCH){mwRAF=0;return}if(t-mwT<55){mwRAF=requestAnimationFrame(mwTick);return}mwT=t;const c=$("#home .mwMotes");if(!c||!c.width){mwRAF=requestAnimationFrame(mwTick);return}const x=c.getContext("2d"),r=c.getBoundingClientRect();x.clearRect(0,0,r.width,r.height);
  MWG.m.forEach((p,i)=>{const s=mst(i);if(s==="lock"||Math.random()>(s==="open"?.5:.3))return;
   mwP.push({x:MWC.tx+p[0]*MWC.s+(Math.random()-.5)*18,y:MWC.ty+(p[1]-90)*MWC.s,vx:(Math.random()-.5)*.5,vy:-(.6+Math.random()*1.1),l:1,c:s==="live"?"190,160,255":s==="done"?"255,214,120":"255,160,70",r:.8+Math.random()*1.6})});
- mwP=mwP.filter(q=>(q.l-=.022)>0);for(const q of mwP){q.x+=q.vx+Math.sin(q.y*.05)*.3;q.y+=q.vy;x.fillStyle=`rgba(${q.c},${(q.l*.85).toFixed(2)})`;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}}
-requestAnimationFrame(mwTick);
+ mwP=mwP.filter(q=>(q.l-=.022)>0);for(const q of mwP){q.x+=q.vx+Math.sin(q.y*.05)*.3;q.y+=q.vy;x.fillStyle=`rgba(${q.c},${(q.l*.85).toFixed(2)})`;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}mwRAF=requestAnimationFrame(mwTick)}
+function mwStart(){if(!mwRAF){mwT=0;mwRAF=requestAnimationFrame(mwTick)}}
 const XI='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 /* Ficha de la misión elegida: el contrato del Filo (2026-11-27, maqueta ficha-mision-v6), centrado sobre el mapa (en móvil, debajo del mapa).
    Se planta con un «plof»; las sombras de los héroes y del Heraldo (velado) son láminas a tinta y acuarela; el botón es una línea de firma. */
@@ -3521,7 +3525,7 @@ function idxHTML(){return `<p class="keb">La ruta hacia el norte</p>`+MIS.map((x
 function map(){const el=$("#home"),sts=MIS.map((_,i)=>mst(i)),n=sts.filter(s=>s!=="lock").length;
  el.classList.toggle("popoff",!M.open);
  el.innerHTML=`<div class="mwView"><div class="mwStage"><svg class="mwMap" viewBox="0 0 2752 1536" role="img" aria-label="Mapa a tinta y acuarela de las tierras al norte del Muro con las seis misiones">${mwSVG(sts)}</svg><div class="mwFogD">${mwDrifts(mwFar(sts))}</div><i class="mwLens" aria-hidden="true"></i><div class="mwMarks">${mwMarks(sts)}</div></div><div class="mwVig"></div><div class="mwGrain"></div><canvas class="mwMotes" aria-hidden="true"></canvas><i class="mwAg"></i><div class="mwLabs"><div class="mwLabStage">${mwLabels(sts)}</div></div></div><div class="mside"><header class="mvh"><button class="back" type="button" data-nav="camp" aria-label="Volver a las campañas">${BACKI}<span>Campañas</span></button><div class="mvt"><p class="keb">Érebo · Campaña I</p><h1>El Pueblo Sin Nombre</h1></div><div class="mprog"><span>${n} de 6 misiones</span><i>${sts.map(s=>`<b class="${s==="live"?"lv":s!=="lock"?"on":""}"></b>`).join("")}</i></div></header><button class="mlore" type="button" data-lore aria-haspopup="dialog"><i aria-hidden="true"></i><span><b>Lo que aún se recuerda</b><small>Crónica de la campaña</small></span></button><nav class="midx" id="midx" aria-label="Misiones">${idxHTML()}</nav><p class="mhint">Pulsa un estandarte del mapa o una misión de la lista para ver su ficha.</p><div class="mwTest"><button class="mwUnlock" type="button" data-unlock${ALLOPEN?" disabled":""}>${ALLOPEN?"Todas desbloqueadas":"Desbloquear todas"}</button><button class="mwUnlock" type="button" data-relock${ALLOPEN?"":" disabled"}>Bloquear misiones</button></div></div><div class="mmapw"></div><div class="mscrim" id="mscrim"></div><aside class="mpop" id="mpop" aria-live="polite">${popHTML()}</aside>`;
- mwSize();mwCam(true)}
+ mwSize();mwCam(true);mwStart()}
 /* Coloca la ficha centrada en el hueco libre del mapa y la reduce si no cabe. En móvil en vertical va debajo del mapa,
    reducida al ancho de la pantalla (el contrato mide 520×732). */
 function placePop(){const v=$("#home"),pop=$("#mpop");if(!pop||v.hidden)return;
@@ -3535,7 +3539,7 @@ function placePop(){const v=$("#home"),pop=$("#mpop");if(!pop||v.hidden)return;
  pop.style.transform=`scale(${s.toFixed(3)})`;pop.style.left=f(wr.left-vr.left+wr.width/2-w*s/2)+"px";pop.style.top=f(wr.top-vr.top+wr.height/2-h*s/2)+"px"}
 /* Tras pintar: la niebla se retira hasta la misión más lejana, se abren los círculos de las nuevas y se encienden sus estandartes. */
 function mapAfter(){const sts=MIS.map((_,i)=>mst(i)),far=mwFar(sts),u=sts.map((s,i)=>s!=="lock"?i:-1).filter(i=>i>=0);
- mwSize();mwCam(true);
+ mwSize();mwCam(true);mwStart();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$m(".fogr").forEach(r=>r.style.transform=`translateY(${mwFog(far)}px)`);$$m(".rv").forEach(c=>c.style.transform="scale(1)");
   $$m(".mwMk.ign").forEach((k,j)=>setTimeout(()=>k.classList.add("go"),REDUCE?0:1500+j*350))}));
  seen={far,u};try{localStorage.setItem(FKEY,JSON.stringify(seen))}catch(e){}

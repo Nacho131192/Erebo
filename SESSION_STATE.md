@@ -1,0 +1,34 @@
+# SESSION_STATE — El Pueblo Sin Nombre (Érebo)
+
+Última actualización: 2026-11-28
+
+## Objetivo del proyecto
+Campaña para el escenario Érebo, entregada como web de una sola página (mapa de campaña, selector de misiones, página de misión y tablero de juego). Estilo visual: tinta y acuarela.
+
+## Arquitectura y tecnologías
+- HTML/CSS/JS sin framework. Se genera con `py src/template/build.py` a partir de `src/template/final-tpl.html`, `data.js`, `tablero.js/.css`, `creador.js/.css` e imágenes. Salida: `src/pueblo-sin-nombre.html`.
+- `index.html` es solo una redirección a `src/pueblo-sin-nombre.html`.
+- Vistas: `#camp` (campañas), `#home` (selector de misiones), `#mis` (misión), `#panel` (tablero). Navegación con `NAV("camp"|"home"|"m1")`. El selector está en el IIFE `HOME` (prefijos `mw` mapa, `ct` tarjeta de contrato, `cp` panorama).
+- Marco móvil: en táctiles (`pointer:coarse`, lado corto ≤500px) un script al inicio de `final-tpl.html` (líneas ~8-24) recarga la página con `?marco=1` en `<iframe id="psnF">`, la gira 90° y el tablero avisa con `postMessage({psnTv})` desde `tablero.js`. `fit()` se llama desde `resize`, `orientationchange` y `message`. CLAUDE.md dice que nunca se probó en un móvil real.
+- Entorno: Windows, usar `py`. Vistas previas en `.claude/launch.json` (`pagina-live`, puerto 8766). El panel del navegador integrado ha rechazado páginas locales: usar Edge headless o playwright. Scripts: `tools/vista-camp.sh`, `tools/vista-mapa.sh`.
+
+## Decisiones técnicas
+- Los arreglos van en la plantilla (`src/template`) y luego se reconstruye; nunca editar solo el HTML generado.
+- Metodología: superpowers:systematic-debugging (causa raíz antes de arreglar) y luego verification-before-completion.
+- Reglas de memoria: solo herramientas gratuitas/open source (preguntar antes de instalar); imágenes solo con herramientas gratuitas.
+
+## Archivos modificados
+- `src/template/final-tpl.html`: optimizaciones del selector de misiones (`HOME`) para táctil y bucles de animación con `requestAnimationFrame` que ya no corren para siempre.
+- `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
+
+## Error pendiente
+RESUELTO (pendiente de verificar en un móvil real). Bug reportado por Nacho (móvil): al abrir el selector de misiones (`#home`) todo parpadea varias veces y la app se reinicia; la segunda vez que entra da error y se bloquea.
+
+Causa raíz probable: el mapa (`#home`) es la pantalla más pesada (dos JPEG de 2752×1536, ~150 nubes SVG, ~14 capas de niebla animadas, 6 estandartes con glow y un lienzo de motas a pantalla completa). En móvil se renderiza dentro del marco rotado a pantalla completa y dos bucles `requestAnimationFrame` (`mwTick`, `pEmbTick`) corrían para siempre incluso sin estar en su vista. El coste continuo + el repintado pesado saturaban el renderer del móvil (parpadeo) y acababan tirando la pestaña (reinicio); al recargar, `localStorage` ya tenía `psn-map-seen2`/`psn-all-open` y el reintento volvía a caer (error/bloqueo).
+
+Arreglo aplicado:
+- En táctil (`pointer:coarse`): nubes 150→60, niebla derivante 14→5, DPR del lienzo de motas fijado a 1 y las motas se apagan.
+- `mwTick` y `pEmbTick` ya no se reprograman indefinidamente: se detienen al salir de su vista y se reanudan al entrar (`mwStart`, `pEmbInit`).
+
+## Tareas pendientes
+1. Nacho debe probar en un móvil real (selector de misiones, entrar dos veces) y confirmar que ya no parpadea ni se reinicia.
