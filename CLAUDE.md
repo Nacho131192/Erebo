@@ -13,6 +13,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - **El nombre «Neth» nunca aparece en textos visibles** (se dice «la Ruptura del Muro», «Evento de la Ruptura»). Solo en comentarios/lore interno. Se revela en la misión 6.
 - El Heraldo «desaparece / se desvanece», nunca «muere».
 - Solo herramientas gratuitas/open source; preguntar antes de instalar. Nada de APIs de pago sin permiso.
+- Todo lo visual en **tinta y acuarela**. Imágenes solo con Pollinations y modelos baratos (`flux.2-klein-4b`, `flux.1-schnell`, `z-image-turbo`); nunca Nano Banana / `gemini-3-pro-image`. Detalle en `docs/notas/memoria-claude.md`.
 - TTS / voz clonada: aparcado.
 
 ## 2. Cómo se construye la web
@@ -50,6 +51,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Mesa de juego (`#panel`) | `docs/notas/mesa.md` |
 | Tablero virtual (`tablero.js`) | `docs/notas/tablero-virtual.md` |
 | Historial, imágenes (Pollinations), seguimiento | `docs/notas/historial.md` |
+| Reglas permanentes de Nacho (estilo, imágenes gratis, open source, ejército Borrados, mapa) | `docs/notas/memoria-claude.md` |
 
 Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el archivo entero. Las notas son un historial por fechas: si dos entradas se contradicen, manda la más reciente.
 

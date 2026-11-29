@@ -1,6 +1,9 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-11-28
+Última actualización: 2026-11-29
+
+## Cómo retomar desde otro proyecto o ruta
+Todo el contexto vive dentro de `Erebo/` (no depende de la memoria automática de Claude, que está ligada a la ruta). Orden de lectura: `CLAUDE.md` → este archivo → solo las notas de `docs/notas/` que toque la tarea. Las reglas permanentes de Nacho están copiadas en `docs/notas/memoria-claude.md`. Si la sesión no se abre con `Erebo/` como directorio de trabajo, pedir a Claude que lea `Erebo/CLAUDE.md` primero.
 
 ## Objetivo del proyecto
 Campaña para el escenario Érebo, entregada como web de una sola página (mapa de campaña, selector de misiones, página de misión y tablero de juego). Estilo visual: tinta y acuarela.
