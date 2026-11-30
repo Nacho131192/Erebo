@@ -2,3 +2,6 @@ __pycache__/
 # Galerías de láminas: se generan con docs/maquetas/build-panorama-galeria.py a partir de assets/borradores/
 docs/maquetas/panorama-galeria*.html
 !docs/maquetas/panorama-galeria.src.html
+# Bocetos y pruebas de láminas: NUNCA se suben a GitHub (norma de Nacho, 2026-11-30). Se quedan solo en local.
+assets/pruebas/
+assets/borradores/
