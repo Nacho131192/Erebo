@@ -11,14 +11,13 @@
 #tab.sel .tbDim{opacity:1}
 /* asientos (el asiento mide 0 px: las imágenes llevan max-width:none para que no se queden a 0) */
 #tab .tbSeat{position:absolute;width:0;height:0}
-#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;
- filter:brightness(.8) sepia(.18) saturate(.85) contrast(1.06) drop-shadow(0 0 1.5px rgba(255,196,120,.55));transition:filter .45s,transform .45s cubic-bezier(.3,1.4,.5,1)}
-#tab .tbFig img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
-#tab .tbShd{position:absolute;left:0;bottom:-6px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(6,7,12,.7),rgba(6,7,12,0));pointer-events:none}
-#tab .tbRim{position:absolute;left:0;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .45s;background:radial-gradient(closest-side,rgba(255,214,140,.45),rgba(255,180,90,.12) 60%,rgba(255,180,90,0))}
-#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{transform:translateX(-50%) translateY(-4px);filter:brightness(.9) sepia(.16) saturate(.95) contrast(1.06) drop-shadow(0 0 1.5px #ffd890) drop-shadow(0 0 12px rgba(255,200,110,.5))}
+/* Los héroes van pintados dentro de la lámina (capa con su sombra y borde suave): sin filtro ni salto, solo un halo al pasar. */
+#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .45s}
+#tab .tbFig img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+#tab .tbRim{position:absolute;left:0;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .45s;background:radial-gradient(closest-side,rgba(255,214,140,.32),rgba(255,180,90,.08) 60%,rgba(255,180,90,0))}
+#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.35))}
 #tab .tbFig:hover~.tbRim,#tab .tbFig:focus-visible~.tbRim,#tab .tbSeat.on .tbRim{opacity:1}
-#tab.sel .tbSeat:not(.on) .tbFig{filter:brightness(.55) saturate(.7)}
+#tab.sel .tbSeat:not(.on) .tbFig{filter:brightness(.62)}
 #tab .tbSeat.ko .tbFig{filter:grayscale(.8) brightness(.6)}
 #tab .tbPlate{position:absolute;left:0;transform:translate(-50%,-100%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;text-align:center;transition:opacity .3s}
 #tab .tbPlate b{font:400 26px/1 "IM Fell English SC",Georgia,serif;color:#f1e3c0;text-shadow:0 0 6px #06070c,0 0 14px #06070c,0 1px 2px #000}

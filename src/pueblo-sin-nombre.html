@@ -3175,14 +3175,13 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab.sel .tbDim{opacity:1}
 /* asientos (el asiento mide 0 px: las imágenes llevan max-width:none para que no se queden a 0) */
 #tab .tbSeat{position:absolute;width:0;height:0}
-#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;
- filter:brightness(.8) sepia(.18) saturate(.85) contrast(1.06) drop-shadow(0 0 1.5px rgba(255,196,120,.55));transition:filter .45s,transform .45s cubic-bezier(.3,1.4,.5,1)}
-#tab .tbFig img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
-#tab .tbShd{position:absolute;left:0;bottom:-6px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(6,7,12,.7),rgba(6,7,12,0));pointer-events:none}
-#tab .tbRim{position:absolute;left:0;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .45s;background:radial-gradient(closest-side,rgba(255,214,140,.45),rgba(255,180,90,.12) 60%,rgba(255,180,90,0))}
-#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{transform:translateX(-50%) translateY(-4px);filter:brightness(.9) sepia(.16) saturate(.95) contrast(1.06) drop-shadow(0 0 1.5px #ffd890) drop-shadow(0 0 12px rgba(255,200,110,.5))}
+/* Los héroes van pintados dentro de la lámina (capa con su sombra y borde suave): sin filtro ni salto, solo un halo al pasar. */
+#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .45s}
+#tab .tbFig img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+#tab .tbRim{position:absolute;left:0;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .45s;background:radial-gradient(closest-side,rgba(255,214,140,.32),rgba(255,180,90,.08) 60%,rgba(255,180,90,0))}
+#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.35))}
 #tab .tbFig:hover~.tbRim,#tab .tbFig:focus-visible~.tbRim,#tab .tbSeat.on .tbRim{opacity:1}
-#tab.sel .tbSeat:not(.on) .tbFig{filter:brightness(.55) saturate(.7)}
+#tab.sel .tbSeat:not(.on) .tbFig{filter:brightness(.62)}
 #tab .tbSeat.ko .tbFig{filter:grayscale(.8) brightness(.6)}
 #tab .tbPlate{position:absolute;left:0;transform:translate(-50%,-100%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;text-align:center;transition:opacity .3s}
 #tab .tbPlate b{font:400 26px/1 "IM Fell English SC",Georgia,serif;color:#f1e3c0;text-shadow:0 0 6px #06070c,0 0 14px #06070c,0 1px 2px #000}
@@ -10302,27 +10301,28 @@ return{build,fit,show(){build();requestAnimationFrame(fit)},focus(){const b=el()
 /* ---------- La Taberna de Varek's Hold (2026-11-30) ----------
    Se entra desde el hub. Lámina img/taberna/sala.jpg (1792×768, vista alta con parroquianos; no incrustada: hay que subirla
    junto a la página, igual que los héroes img/taberna/<dibujo>.png). Maqueta elegida por Nacho: lámina IV, ficha B (tablilla
-   central), asiento libre 2 (silueta de tinta), luz atenuada; dibujos ogro-11, elfo-23, enano-23, maga-11, mediano-11
+   central), asiento libre 2 (silueta de tinta), luz atenuada; dibujos de los héroes: ver «Asientos FIJOS» abajo
    (docs/notas/web-diseno.md §11). Cinco asientos = máximo de la compañía (HF_MAX). Los héroes son los de HS (psn-heroes-v1).
    La tablilla es la ÚNICA ficha del héroe (la antigua, medallones + hoja lateral, se quitó el 2026-11-30 y está en
    assets/borradores/ficha-antigua/). Lleva todos los datos; sin importar ni editar (decisión de Nacho), con «Eliminar héroe».
-   Asientos en px de la lámina: [x del suelo, y del suelo, alto de un héroe humano sentado]. Si cambia la lámina, medirlos otra vez. */
+   Asientos FIJOS (petición de Nacho, 2026-11-30): cada sitio tiene su propio dibujo, pintado dentro de la lámina (recorte de la
+   sala + flux.2-klein-4b, luego solo la figura con su sombra, al doble de resolución): 1 ogro en el banco de primer plano,
+   2 elfo en el banco de la mesita del fondo, 3 saurio apoyado en el poste del fondo (tapa al parroquiano que se apoya ahí), 4 elfo oscuro (Hilda) y 5 orco en los
+   taburetes de la barra.
+   El héroe i ocupa el asiento i sea cual sea su raza. [dibujo, x, y, ancho, alto] en px de la lámina (esquina de la capa);
+   el sexto valor es el alto de la silueta del asiento libre y el séptimo [x, y] el pie del letrero con el nombre (colocado a mano
+   para que los de Wakiisen/Legolas y los de la barra no se pisen). Si cambia la lámina, rehacer las capas (docs/notas/web-diseno.md §11). */
 const TAB=(()=>{
 const W0=1792,H0=768,VIS=[60,1732];
-const SEATS=[[600,714,240],[968,566,172],[860,452,140],[1196,742,260],[1336,606,176]];
+const SEATS=[["banco-ogro",547,374,219,307,230,[612,378]],["banco-elfo",725.5,355,120,189,160,[800,350]],["columna-saurio",1016,296,117,209.5,180,[1072,290]],
+ ["barra-elfo-oscuro",1241.5,356,177.5,252,200,[1296,350]],["barra-orco",1435.5,442,189.5,254,200,[1536,432]]];
 const FIRE=[[330,520,170]];
-/* Dibujo de cada raza (de espaldas, sentado) y su tamaño respecto a un humano. */
-const DIB=[["ogro",/ogr/i,1.24],["elfo",/elf/i,1],["enano",/enan|dwarf/i,.86],["mediano",/median|halfl/i,.74],["maga",/human|hombre|mujer/i,1]];
 const TABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo"]];
 let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="regla",delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
 /* Raza en singular para la ficha («Elfos silvanos» → «Elfo silvano»); el dato guardado no cambia. */
 const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:w.replace(/([oa])s$/i,"$1")).join(" ");
-function dibujos(){const L=heroes(),used=new Set(),out=[];
- L.forEach((h,i)=>{const t=h.raza+" "+h.prof,d=DIB.find(([k,re])=>!used.has(k)&&re.test(t));if(d){used.add(d[0]);out[i]=d}});
- L.forEach((h,i)=>{if(!out[i]){const d=DIB.find(([k])=>!used.has(k))||DIB[0];used.add(d[0]);out[i]=d}});
- return out}
 /* Las reglas se guardan con su palabra clave inglesa («Defense(+1)»); al jugador se le muestran en español («Defensa (+1)»). */
 const esN=n=>{const r=(typeof TRAD!=="undefined"&&TRAD.reglas&&TRAD.reglas[TRB(n)])||null,v=(String(n).match(/\((.+)\)/)||[])[1];return r&&r.es?r.es+(v?` (${v})`:""):n};
 const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
@@ -10344,15 +10344,14 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
-function seats(){const L=heroes(),D=dibujos(),E=el(),n=L.length;
- const ord=SEATS.map((s,i)=>i).sort((a,b)=>SEATS[a][1]-SEATS[b][1]);
- E.querySelector(".tbSeats").innerHTML=ord.map(i=>{const[x,y,hh]=SEATS[i],h=L[i];
-  if(h){const[k,,f]=D[i],ht=Math.round(hh*f),ko=hfKo(h);
-   return`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${y}">
-    <i class="tbShd" style="width:${Math.round(ht*.62)}px;height:${Math.round(ht*.12)}px"></i>
-    <button type="button" class="tbFig" data-tb="open" data-i="${i}" style="height:${ht}px" aria-label="${esc(h.name)}: abrir su ficha"><img src="img/taberna/${k}.png" alt=""></button>
-    <i class="tbRim" style="width:${Math.round(ht*1.05)}px;height:${Math.round(ht*1.05)}px;bottom:${-Math.round(ht*.1)}px"></i>
-    <span class="tbPlate" style="top:${-ht-10}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
+function seats(){const L=heroes(),E=el(),n=L.length;
+ const ord=SEATS.map((s,i)=>i).sort((a,b)=>(SEATS[a][2]+SEATS[a][4])-(SEATS[b][2]+SEATS[b][4]));
+ E.querySelector(".tbSeats").innerHTML=ord.map(i=>{const[k,lx,ly,w,ht,hh,[px,py]]=SEATS[i],x=lx+w/2,y=ly+ht,h=L[i];
+  if(h){const ko=hfKo(h);
+   return`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)}">
+    <button type="button" class="tbFig" data-tb="open" data-i="${i}" style="width:${w}px;height:${ht}px" aria-label="${esc(h.name)}: abrir su ficha"><img src="img/taberna/${k}.png" alt=""></button>
+    <i class="tbRim" style="width:${Math.round(ht*.9)}px;height:${Math.round(ht*.9)}px;bottom:${Math.round(ht*.05)}px"></i>
+    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
   return`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${y}">
    <button type="button" class="tbFree" data-tb="new" style="width:${Math.round(hh*.62)}px;height:${hh}px" aria-label="Asiento libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span><span class="tbLbl">Asiento libre</span></button></div>`}).join("");
  E.querySelector(".tbPc").textContent=`${n} / ${HF_MAX}`;
@@ -10367,7 +10366,7 @@ function lista(h){const L=(h.sk||[]).filter(s=>s.g===tabK);
   return`<div class="tbIt"><b>${esc(nm)}${s.k&&!w?`<span class="kw">${esc(s.k)}</span>`:""}</b>${w?hfWeapon(s.k):""}${t?`<p>${esc(t)}</p>`:s.g==="equipo"?"":`<p class="nd">Sin explicación todavía.</p>`}</div>`}).join("")}
 
 /* Ficha del héroe (maqueta B, «tablilla central»): todos los datos del héroe. */
-function card(i){const h=heroes()[i],D=dibujos()[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),B=bolsa(h);
+function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),B=bolsa(h);
  const xm=5*S.d,xp=hfX()+(h.xpx||0);
  return`<div class="tbPor"><span class="tbLv"><small>NIV</small><b>${esc(h.nivel)}</b></span><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="tbKo">Inconsciente</span>`:""}</div>
  <div class="tbBd"><button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
