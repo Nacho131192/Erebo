@@ -1,0 +1,11 @@
+<!doctype html><body><script>
+const E=[[1302,585,90,100],[1440,648,95,90]],F=22;
+const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+(async()=>{const a=await ld("hub3-fiel_flux.2-klein-4b_s11.jpg"),b=await ld("hub4-sinbotes_flux.2-klein-4b_s11.jpg");
+const c=document.createElement("canvas");c.width=1792;c.height=768;const x=c.getContext("2d");x.drawImage(a,0,0);
+const t=document.createElement("canvas");t.width=1792;t.height=768;const y=t.getContext("2d");
+for(const[cx,cy,rx,ry]of E){y.save();y.translate(cx,cy);y.scale(rx,ry);const g=y.createRadialGradient(0,0,0,0,0,1);const k=1-F/Math.min(rx,ry);
+g.addColorStop(0,"#000");g.addColorStop(k,"#000");g.addColorStop(1,"rgba(0,0,0,0)");y.fillStyle=g;y.beginPath();y.arc(0,0,1,0,7);y.fill();y.restore()}
+y.globalCompositeOperation="source-in";y.drawImage(b,0,0);x.drawImage(t,0,0);
+let o;try{o=c.toDataURL("image/jpeg",.93)}catch(e){o="ERROR "+e}document.body.textContent=o})();
+</script>

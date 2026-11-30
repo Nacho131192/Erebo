@@ -22,7 +22,8 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - Fuentes: `src/template/` → `final-tpl.html` (CSS+HTML+JS), `data.js`, `tablero.js/.css`, `creador.js/.css`, JSON de datos.
 - Regenerar: `py src/template/build.py` (en Windows es `py`; en Linux `python3`).
 - **Los arreglos van en la plantilla y después se regenera.**
-- Vistas: `#camp` campañas → `#home` selector de misiones → `#mis` misión → `#panel` mesa; `#tv` tablero virtual. Navegación `NAV("camp"|"home"|"m1")`.
+- Vistas: `#hub` (Varek's Hold, primera pantalla tras la carga) → `#camp` campañas → `#home` selector de misiones → `#mis` misión; `#tv` tablero virtual (su botón, siempre en una esquina). Navegación `NAV("hub"|"camp"|"home"|"m1")`. Héroes: solo desde la Taberna del hub.
+- **Mesa de juego (`#panel`) fuera del proyecto, oculta pero NO se borra** (ni en limpiezas de código sin uso): preguntar antes a Nacho.
 - Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`).
 - Artefacto principal: https://claude.ai/artifact/KqZJgnaBrhxonFkHZJyCFL
 - Capturas: `tools/captura.sh`, `tools/vista-camp.sh`, `tools/vista-mapa.sh` (Edge sin cabeza o Playwright).

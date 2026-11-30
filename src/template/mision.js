@@ -118,7 +118,9 @@ const ZM=(()=>{
 
  /* ---- panel izquierdo: fragmentos recuperados ---- */
  const flames=()=>{const r=CH.filter(c=>isRd(c.k)).length;return `<div class="zfl"><span>Lo que recordáis</span>${CH.map(c=>`<i class="${isRd(c.k)?"r":""}"></i>`).join("")}<span>${r} de 5</span></div>`};
- function hint(){if(S.round)return "La partida sigue en la mesa de juego.";const m=QREQ.filter(k=>!QRD[k]);return m.length?"Antes de abrir la mesa de juego, leed el contrato del Filo y los objetivos.":"Ya podéis abrir la mesa de juego."}
+ /* La mesa de juego está fuera del proyecto desde el 2026-11-30 (se juega en el tablero virtual). Texto antiguo, por si vuelve:
+    S.round ? "La partida sigue en la mesa de juego." : faltan ? "Antes de abrir la mesa de juego, leed el contrato del Filo y los objetivos." : "Ya podéis abrir la mesa de juego." */
+ function hint(){return "La partida se juega en el tablero, con su botón del rincón."}
  function left(){return flames()+`<div class="zlfb"><p class="zlfh">Fragmentos recuperados</p>${CH.map((c,i)=>{const r=isRd(c.k);return `<button type="button" class="zfrag ${r?"fr":"fg"}${REQK(c.k)&&!r?" req":""}" data-zch="${i}" aria-label="${c.t}: ${r?"leído":"olvidado"}">${ico(c.k)}<div><b>${c.t}${r?"":" · olvidado"}</b><p>${c.fr}</p></div></button>`}).join("")}<p class="zhint">${hint()}</p></div>`}
 
  /* ---- estado ---- */

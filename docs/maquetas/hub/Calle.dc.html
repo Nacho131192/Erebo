@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hub B · Desde la puerta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
+<style>
+body{margin:0;background:#06070c}
+a{color:#d9b86c}a:hover{color:#f3dc9a}
+.hubB .z{cursor:pointer;outline:none}
+.hubB .zl{opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;pointer-events:all}
+.hubB .zo{opacity:0;transition:opacity .45s ease;fill:none;stroke:#f3dc9a;stroke-width:2.4;stroke-linejoin:round}
+.hubB .lab{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;pointer-events:none}
+.hubB .z:hover .zl,.hubB .z:focus-visible .zl,.hubB .z.on .zl{opacity:1}
+.hubB .z:hover .zo,.hubB .z:focus-visible .zo,.hubB .z.on .zo{opacity:.9}
+.hubB .z:hover .lab,.hubB .z:focus-visible .lab,.hubB .z.on .lab{opacity:1;transform:none}
+.hubB .lbd{fill:#ecdcb3;stroke:#2b1d12;stroke-width:1.5}
+.hubB .nm{font-family:"IM Fell English SC",Georgia,serif;font-size:21px;fill:#22170e}
+.hubB .sb{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:13.5px;fill:#5a4326}
+.hubB .fl{mix-blend-mode:screen;pointer-events:none;animation:flB 2.4s ease-in-out infinite}
+.hubB .fl.b{animation-duration:1.6s;animation-delay:-.5s}
+@keyframes flB{0%,100%{opacity:.55}30%{opacity:.92}60%{opacity:.6}80%{opacity:1}}
+.hubB .bt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:96px;padding:10px 4px 8px;border-radius:10px;position:relative;transition:background .35s}
+.hubB .bt .bi{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:box-shadow .35s,background .35s;background:rgba(217,184,108,.06);box-shadow:inset 0 0 0 1px rgba(217,184,108,.35)}
+.hubB .bt svg{fill:none;stroke:#d9b86c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.hubB .bt .bn{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:13px;letter-spacing:.06em;color:#d8cdb4;transition:color .35s}
+.hubB .bt .bs{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:12.5px;color:#8f9abb}
+.hubB .bt:hover,.hubB .bt:focus-visible,.hubB .bt.on{background:rgba(217,184,108,.07)}
+.hubB .bt:hover .bi,.hubB .bt:focus-visible .bi,.hubB .bt.on .bi{background:radial-gradient(circle,rgba(255,214,140,.32),rgba(217,184,108,.06) 70%);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 18px rgba(255,207,115,.45)}
+.hubB .bt:hover svg,.hubB .bt:focus-visible svg,.hubB .bt.on svg{stroke:#f8e6b0}
+.hubB .bt:hover .bn,.hubB .bt:focus-visible .bn,.hubB .bt.on .bn{color:#f3dc9a}
+@media (prefers-reduced-motion:reduce){.hubB .fl{animation:none;opacity:.7}.hubB .lab{transition:none}}
+</style>
+</helmet>
+<div class="hubB" style="position: relative; width: 1680px; height: 836px; overflow: hidden; background: #06070c; font-family: 'IM Fell English', Georgia, serif; color: #e4dccb">
+<img src="/_blob/1d7311810ac01f8e0956c56f02b32052" alt="" style="position: absolute; left: 0; top: 0; width: 1680px; height: 720px; display: block">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1680px; height: 720px; pointer-events: none; background: linear-gradient(180deg, rgba(6,7,12,0) 78%, rgba(6,7,12,.85) 100%), radial-gradient(ellipse 80% 90% at 50% 50%, rgba(6,7,12,0) 60%, rgba(6,7,12,.45) 100%)"></div>
+<svg viewBox="0 0 1792 768" width="1680" height="720" role="group" aria-label="La calle mayor de Varek's Hold vista desde la puerta" style="position: absolute; left: 0; top: 0; display: block">
+<defs>
+<radialGradient id="bWarm" cx="50%" cy="60%" r="65%"><stop offset="0" stop-color="#ffd98f" stop-opacity=".55"></stop><stop offset=".6" stop-color="#d9a24c" stop-opacity=".2"></stop><stop offset="1" stop-color="#d9a24c" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="bFire" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb35a" stop-opacity=".75"></stop><stop offset=".45" stop-color="#ff7a2a" stop-opacity=".28"></stop><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"></stop></radialGradient>
+<filter id="bInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="d"></feMergeNode></feMerge></filter>
+<filter id="bRough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</defs>
+<g aria-hidden="true">
+<circle class="fl" cx="1080" cy="590" r="110" fill="url(#bFire)"></circle>
+<circle class="fl b" cx="1365" cy="500" r="60" fill="url(#bFire)"></circle>
+<circle class="fl b" cx="1240" cy="490" r="45" fill="url(#bFire)"></circle>
+<circle class="fl" cx="355" cy="480" r="45" fill="url(#bFire)"></circle>
+</g>
+
+<a class="z {{ c.campanas }}" href="#campanas" aria-label="La Puerta: campañas" onMouseEnter="{{ en.campanas }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="130,580 520,585 520,768 130,768"></polygon>
+<polygon class="zl" fill="url(#bWarm)" points="1300,580 1680,580 1680,768 1300,768"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="130,580 520,585 520,768 130,768"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="1300,580 1680,580 1680,768 1300,768"></polygon>
+<g transform="translate(896,640)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">La Puerta</text><text class="sb" x="0" y="44" text-anchor="middle">Salir a las campañas</text></g></g>
+</a>
+
+<a class="z {{ c.taberna }}" href="#taberna" aria-label="La Taberna: rumores y encargos" onMouseEnter="{{ en.taberna }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="130,90 260,60 470,330 460,580 140,580"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="130,90 260,60 470,330 460,580 140,580"></polygon>
+<g transform="translate(300,200)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">La Taberna</text><text class="sb" x="0" y="44" text-anchor="middle">Rumores y encargos</text></g></g>
+</a>
+
+<a class="z {{ c.tienda }}" href="#tienda" aria-label="La Tienda: comprar y vender" onMouseEnter="{{ en.tienda }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="460,335 600,340 665,520 665,650 525,650 465,580"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="460,335 600,340 665,520 665,650 525,650 465,580"></polygon>
+<g transform="translate(565,270)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">La Tienda</text><text class="sb" x="0" y="44" text-anchor="middle">Comprar y vender</text></g></g>
+</a>
+
+<a class="z {{ c.mercado }}" href="#mercado" aria-label="El Mercado Mayor: gremios y lonjas" onMouseEnter="{{ en.mercado }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="650,470 840,480 850,640 700,650"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="650,470 840,480 850,640 700,650"></polygon>
+<g transform="translate(760,400)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">El Mercado</text><text class="sb" x="0" y="44" text-anchor="middle">Gremios y lonjas</text></g></g>
+</a>
+
+<a class="z {{ c.horda }}" href="#horda" aria-label="La Brecha: vigilia sin fin, oleadas infinitas" onMouseEnter="{{ en.horda }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="480,170 1000,170 995,430 860,520 660,460 600,340 480,330"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="480,170 1000,170 995,430 860,520 660,460 600,340 480,330"></polygon>
+<g transform="translate(745,240)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">La Brecha</text><text class="sb" x="0" y="44" text-anchor="middle">Vigilia sin fin · oleadas</text></g></g>
+</a>
+
+<a class="z {{ c.muro }}" href="#muro" aria-label="Cuartel del Muro: los Custodios" onMouseEnter="{{ en.muro }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="1010,60 1130,60 1150,330 1010,330"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="1010,60 1130,60 1150,330 1010,330"></polygon>
+<g transform="translate(1270,150)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">El Muro</text><text class="sb" x="0" y="44" text-anchor="middle">Cuartel de los Custodios</text></g></g>
+</a>
+
+<a class="z {{ c.herreria }}" href="#herreria" aria-label="La Herrería: forja y mejoras" onMouseEnter="{{ en.herreria }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="1010,470 1130,370 1270,400 1270,670 1000,670"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="1010,470 1130,370 1270,400 1270,670 1000,670"></polygon>
+<g transform="translate(1140,300)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">La Herrería</text><text class="sb" x="0" y="44" text-anchor="middle">Forja y mejoras</text></g></g>
+</a>
+
+<a class="z {{ c.filo }}" href="#filo" aria-label="Cuartel del Filo: contratos" onMouseEnter="{{ en.filo }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#bWarm)" points="1290,320 1650,300 1660,580 1340,600 1290,560"></polygon>
+<polygon class="zo" filter="url(#bInk)" points="1290,320 1650,300 1660,580 1340,600 1290,560"></polygon>
+<g transform="translate(1470,225)"><g class="lab"><rect class="lbd" x="-110" y="0" width="220" height="56" rx="5" filter="url(#bRough)"></rect><text class="nm" x="0" y="26" text-anchor="middle">El Filo</text><text class="sb" x="0" y="44" text-anchor="middle">Cuartel y contratos</text></g></g>
+</a>
+</svg>
+
+<div style="position: absolute; left: 0; top: 0; padding: 22px 120px 60px 32px; pointer-events: none; background: radial-gradient(ellipse 100% 100% at 0% 0%, rgba(6,7,12,.8) 0%, rgba(6,7,12,.5) 45%, rgba(6,7,12,0) 78%)">
+<p style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-size: 14px; letter-spacing: .2em; color: #c7b68f">Varek’s Hold</p>
+<h1 style="margin: 2px 0 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 29px; letter-spacing: .04em; color: #f3dc9a">La calle mayor</h1>
+</div>
+
+<nav aria-label="Lugares de Varek's Hold" style="position: absolute; left: 0; top: 720px; width: 1680px; height: 116px; box-sizing: border-box; padding: 8px 28px 10px; background: linear-gradient(180deg, #0b0f1c 0%, #070a13 100%); border-top: 1px solid rgba(217,184,108,.45); box-shadow: 0 -1px 0 rgba(0,0,0,.6), 0 -18px 40px rgba(6,7,12,.6); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; align-items: center">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="9">
+<button type="button" class="bt {{ it.cls }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ off }}" onFocus="{{ it.enter }}" onBlur="{{ off }}" aria-label="{{ it.aria }}">
+<span class="bi"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.d }}"></path></svg></span>
+<span class="bn">{{ it.name }}</span>
+<span class="bs">{{ it.sub }}</span>
+</button>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":836}}'>
+class Component extends DCLogic {
+state = { hot: '' };
+renderVals() {
+const L = [
+{ id: 'campanas', name: 'La Puerta', sub: 'Campañas', d: 'M4 21V10a8 8 0 0 1 16 0v11M8 21v-9a4 4 0 0 1 8 0v9M2 21h20' },
+{ id: 'taberna', name: 'Taberna', sub: 'Rumores', d: 'M5 8h9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 2-3 4-2 1-2 4-2 5 0' },
+{ id: 'tienda', name: 'Tienda', sub: 'Comprar y vender', d: 'M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7' },
+{ id: 'mercado', name: 'Mercado', sub: 'Gremios', d: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z' },
+{ id: 'herreria', name: 'Herrería', sub: 'Forja', d: 'M3 8h13c0 3 2 4 5 4v1h-6l-1 3h3v3H6v-3h3l-1-3C5 13 3 11 3 8z' },
+{ id: 'filo', name: 'El Filo', sub: 'Contratos', d: 'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3' },
+{ id: 'muro', name: 'El Muro', sub: 'Custodios', d: 'M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4' },
+{ id: 'horda', name: 'La Brecha', sub: 'Vigilia sin fin', d: 'M3 12c2-4 5-4 9 0s7 4 9 0c-2-4-5-4-9 0s-7 4-9 0zM6 4l2 3M12 2v3M18 4l-2 3' },
+{ id: 'heroes', name: 'Héroes', sub: 'Vuestra compañía', d: 'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6' }
+];
+const hot = this.state.hot;
+const set = (id) => () => this.setState({ hot: id });
+const c = {}, en = {};
+L.forEach((x) => { c[x.id] = hot === x.id ? 'on' : ''; en[x.id] = set(x.id); });
+return {
+c, en,
+off: () => this.setState({ hot: '' }),
+items: L.map((x) => ({ ...x, cls: c[x.id], enter: en[x.id], aria: x.name + ': ' + x.sub }))
+};
+}
+}
+</script>
+</body>
+</html>

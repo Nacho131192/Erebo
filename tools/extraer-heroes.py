@@ -48,8 +48,8 @@ for x in range(k,len(L)):
         rules=[r.strip() for r in re.split(r',\s*(?![^()]*\))',m.group(4))]
         tough=0
         for r in rules:
-            t=re.match(r'Resistente\((\d+)\)',r)
+            t=re.match(r'Vida\((\d+)\)',r)
             if t: tough=int(t.group(1))
-        race['types'].append(dict(n=n,en=en,cal=int(m.group(1)),def_=int(m.group(2)),w=m.group(3),rules=[r for r in rules if r!='Héroe' and not r.startswith('Resistente')],tough=tough))
+        race['types'].append(dict(n=n,en=en,cal=int(m.group(1)),def_=int(m.group(2)),w=m.group(3),rules=[r for r in rules if r!='Héroe' and not r.startswith(('Resistente','Vida'))],tough=tough))
 json.dump(dict(classes=classes,facs=facs),open(out,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print(len(classes),[len(c['skills']) for c in classes],sum(len(f['races']) for f in facs),[ (f['n'],len(f['races'])) for f in facs])

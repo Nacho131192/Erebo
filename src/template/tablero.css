@@ -597,8 +597,6 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 .tv-sumo{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:13px;color:#c7cde2}
 .tv-end.won h3{color:#86d1ae}
 /* TEMPORAL (solo para el autor): cumplir el objetivo principal de golpe, */
-.tv-dev{position:absolute;bottom:8px;left:calc(50% + 96px);z-index:8;padding:5px 12px;border-radius:999px;border:1px dashed rgba(255,214,120,.8);background:rgba(20,14,4,.85);color:#ffd678;font:600 11px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.tv-dev:hover{background:rgba(60,42,8,.95)}
 
 /* ---- 2026-11-22 (tanda 5) ---- */
 /* Reglas y habilidades en línea, bajo el nombre (no ventana emergente). */

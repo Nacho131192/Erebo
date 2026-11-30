@@ -1,0 +1,12 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 23,
+  "ancho": 1792,
+  "alto": 768,
+  "referencias": [
+    "assets/pruebas/hub-alta_flux.2-klein-4b_s11.jpg",
+    "assets/web/panorama.jpg"
+  ],
+  "prompt": "Keep the ink and watercolor technique of image 1 and image 2 exactly: dip-pen ink contours, deep indigo night washes, granulating pigment, warm amber windows, the starry sky and the bitten crumbling moon. Same place as image 1 but seen from closer and a little lower, so the buildings are bigger and easier to read: the market square with striped awnings in the middle, a timber-framed tavern, a forge with a red furnace and smoke, a small shop, a stone guardhouse with red banners, the watchtower with a burning brazier, the town gate on the left and the harbour on the right; the colossal pale wall rises behind and is cut by the top edge. The harbour must look real and working: a stone quay with mooring bollards and stairs down to the water, two or three long wooden piers on piles reaching into the water, sailing ships and small rowing boats tied to the piers with ropes, a wooden harbour crane, stacked crates, barrels and nets on the quay, lanterns along the waterfront and a couple of stone warehouses with big doors facing the water.  Every building stays clearly separated and readable from above. Hanging signs are blank. No text, no letters, no words, no frame, no border. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

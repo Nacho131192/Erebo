@@ -60,3 +60,12 @@ Jugar la partida entera en la web sin mesa física. Botón `#tvFab` (`.tvfab`, a
 - **Reglas de arma nuevas**: Preciso (+1), Destructivo (AP+1 si el objetivo conserva más de la mitad; también en hechizos «con Destructivo»), Aplastar (el defensor repite 6 si se dispara a más de la mitad del alcance), Anti-Cover (ignora cobertura), Contraataque (golpea primero a quien lo carga). Las mejoras sueltas de un héroe (`hab` «Destructivo»…) se añaden a todas sus armas (`WPN_PERK`, `hWeapons`). **Sin descripción y sin aplicar**: Lacerar, Fragmentar, Azote, Fractura, Desintegrar, Purgar, Aniquilar, Pinchar, Demoler, Limitado, Peligroso (no están en los PDF; hay que copiarlas del creador de héroes).
 - **Columna izquierda** plegable también entre 901 y 1179 px (antes solo ≥1180; pestaña `.tv-shtab`, por defecto plegada). Botonera `.tv-navpad` movida abajo a la izquierda (tapaba la esquina de los héroes) y oculta durante un duelo.
 - **Contraataque y Limitado (2026-11-30)**: quien carga a un objetivo con Contraataque pierde 1 dado de Impact por miniatura con la regla (`cnt` en `strike`; además el defensor golpea primero, ya hecho). **Limitado**: arma de un solo uso por partida y por héroe/unidad (`g.lim`, `limW`); la gastada sale de `ws` y se tacha en las tablas como «gastada» (`wsAll`). Se reinicia al desplegar.
+
+## Fase 1 · Estabilizar (2026-11-30, decisiones de Nacho)
+- **Vida**: «Resistente/Tough» pasa a llamarse **Vida** en todo lo que ve el jugador (héroes y enemigos); el motor sigue usando `Tough` internamente. Cada enemigo es una sola miniatura: su Vida es su barra.
+- **Moral**: solo la tiran los enemigos cuando les queda **un cuarto de su vida o menos** (un tercio si la vida es menor de 4; mínimo 1). Si fallan, **huyen y salen de la mesa** (`moraleLimit` en `tablero.js`).
+- **Contraataque**: primero golpea quien activa; después contraataca el defensor, solo si sigue en pie (no agotado ni aturdido).
+- **Armas**: una sola arma por acción (ya era así: `oneW`/`only`).
+- **Derrota**: todos los héroes a 0 de vida → pantalla de derrota y repetir la misión (ya implementado en `checkOver`).
+- Quitados los botones temporales: «Cumplir objetivo principal (prueba)» del tablero y «Desbloquear/Bloquear misiones» del selector.
+- Verificado por Nacho: selector en móvil real, bandeja de dados con carga, pelea del Heraldo en las 4 dificultades, zoom y táctil del tablero.

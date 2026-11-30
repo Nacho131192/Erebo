@@ -30,3 +30,8 @@ Copia de la memoria automática de Claude (que vive fuera de la carpeta y está 
 - La Campaña I gira en torno a la Ruptura del Muro (el borrado, de Neth). El nombre de Neth solo aparece en la misión 6. Plan completo en `docs/campana-1.md` (sección «Notas para el mapamundi»).
 - **Por qué:** Nacho pidió guardar todo de la campaña para cuando se haga el mapamundi. El mapa y las siete Rupturas quedan archivados hasta terminar la campaña.
 - **Puntos clave:** la cripta primordial es una ruina al noroeste; Ocaso y Hermano Ocaso se eliminaron de la historia (2026-11-27), no reintroducirlos; la misión 3 es «La aldea de los callados» en la aldea Ceniza Mansa; la misión 2 tiene un guía de la Senda de Eryn; la cámara divina de los Primordiales y el enemigo supremo no se muestran; el villano de la campaña es el jefe del Culto del Umbral, que se hace llamar «el Umbral» (su segundo es el Heraldo; el Culto es una secta independiente del enemigo supremo).
+
+## 6. Mesa de juego: fuera del proyecto, pero NO se borra (2026-11-30)
+- La mesa de juego (`#panel`, botón `#fab`) se oculta con CSS en `final-tpl.html`; su código se conserva.
+- **Regla:** aunque Nacho pida «borrar todo lo no usado», la mesa no se borra; preguntarle antes.
+- Recuperarla: quitar `#fab{display:none!important}` y `#panel:not(.open){visibility:hidden}`.

@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 23,
+  "ancho": 1792,
+  "alto": 768,
+  "referencias": [
+    "assets/web/panorama.jpg"
+  ],
+  "prompt": "Ink and watercolor illustration in exactly the same technique and palette as the reference image: confident dip-pen ink contours, loose wet-in-wet deep indigo and slate washes for the night sky and the shadows, granulating pigment, soft bleeding edges, warm ochre and amber light glowing from windows, lanterns and fires, visible paper grain. A starry night with a bitten, crumbling moon. Fantasy medieval port town. View from just inside the open town gate of a walled port town at night, looking up a cobbled main street that climbs gently towards a colossal pale grey wall of huge fitted stone blocks that fills the top of the picture, its crest bitten and erased. The heavy wooden gate doors stand open at the bottom edge. On the left side of the street: a timber-framed tavern with glowing windows and a blank hanging sign, then a small shop with a blank hanging sign and goods in its window. On the right side: a blacksmith forge with an open front and a red glowing furnace and smoke, then a stern stone guardhouse with red banners and torches. At the top of the street a small market square with striped awnings, and a tall watchtower with a burning brazier standing at the foot of the wall. Every building is clearly readable and separated from its neighbours, with space between them. Hanging wooden signs are blank boards with no writing. No text, no letters, no words, no frame, no border, no people in the foreground. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

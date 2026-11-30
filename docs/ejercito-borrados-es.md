@@ -8,24 +8,24 @@
 
 | ID | Nombre | Tam. | Cal. | Def. | Equipamiento | Reglas especiales | Coste |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B01 | Sombra Mayor del Pozo | 1 | 3+ | 6+ | 1x Hoces segadoras dobles (A12, Triturar) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | 205 pts |
-| B02 | Plañidera del Umbral | 1 | 3+ | 6+ | 1x Grito de banshee (9", A12, Perdición); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | 165 pts |
-| B03 | Capataz del Olvido | 1 | 4+ | 5+ | 1x Armas de mano dobles (A12) | Espíritu empíreo, Etéreo, Furioso, Resistente(9) | 115 pts |
-| B04 | Campeón Sin Nombre | 1 | 5+ | 5+ | 1x Armas de mano dobles (A12) | Espíritu empíreo, Etéreo, Resistente(9) | 85 pts |
-| B05 | Borrado Errante | 1 | 5+ | 5+ | 1x Arma de mano (A3, Parada(1)) | Espíritu empíreo, Etéreo, Resistente(3) | 25 pts |
-| B06 | Segador Borrado | 1 | 4+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Resistente(3) | 35 pts |
-| B07 | Doliente del Muro | 1 | 4+ | 6+ | 1x Hoja de luto (A3, Perdición) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | 40 pts |
-| B08 | Garra Desvaída | 1 | 5+ | 6+ | 1x Garras-guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | 40 pts |
-| B09 | Ballestero Sin Rostro | 1 | 5+ | 5+ | 1x Ballesta (18", A3, Desgarrador); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistente(3) | 45 pts |
-| B10 | Vengador Olvidado | 1 | 4+ | 5+ | 1x Gran arma (A3, PA(2)) | Espíritu empíreo, Etéreo, Furioso, Resistente(3) | 45 pts |
-| B11 | Acechador de la Ruptura | 1 | 5+ | 5+ | 1x Guja (A3, Estocada); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Resistente(3) | 55 pts |
-| B12 | Jinete del Vacío | 1 | 4+ | 5+ | 1x Gran arma (A3, PA(2)); Pisotón (Impacto(3)) | Emboscada, Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Resistente(3) | 70 pts |
-| B13 | Espectro del Pozo | 1 | 3+ | 6+ | 1x Guadaña (A3, PA(1), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | 65 pts |
-| B14 | Jinete Maldito del Umbral | 1 | 4+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Resistente(3), Atravesar | 80 pts |
-| B15 | Lamento de Varek | 1 | 3+ | 6+ | 1x Grito de banshee (9", A6, Perdición); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | 70 pts |
-| B16 | Enjambre de Ecos | 1 | 5+ | 6+ | 1x Chillido fantasmal (12", A12, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | 130 pts |
-| B17 | Carro de las Voces | 1 | 4+ | 3+ | 1x Grito de banshee (9", A18, Perdición); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Resistente(18) | 455 pts |
-| B18 | Carroza del Último Nombre | 1 | 4+ | 3+ | 1x Tripulación guadañera (A9, PA(1), Cosecha); 1x Cascos (A6, PA(1)); Embestida del carro (Impacto(12)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Resistente(18) | 465 pts |
+| B01 | Sombra Mayor del Pozo | 1 | 3+ | 6+ | 1x Hoces segadoras dobles (A12, Triturar) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | 205 pts |
+| B02 | Plañidera del Umbral | 1 | 3+ | 6+ | 1x Grito de banshee (9", A12, Perdición); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | 165 pts |
+| B03 | Capataz del Olvido | 1 | 4+ | 5+ | 1x Armas de mano dobles (A12) | Espíritu empíreo, Etéreo, Furioso, Vida(9) | 115 pts |
+| B04 | Campeón Sin Nombre | 1 | 5+ | 5+ | 1x Armas de mano dobles (A12) | Espíritu empíreo, Etéreo, Vida(9) | 85 pts |
+| B05 | Borrado Errante | 1 | 5+ | 5+ | 1x Arma de mano (A3, Parada(1)) | Espíritu empíreo, Etéreo, Vida(3) | 25 pts |
+| B06 | Segador Borrado | 1 | 4+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Vida(3) | 35 pts |
+| B07 | Doliente del Muro | 1 | 4+ | 6+ | 1x Hoja de luto (A3, Perdición) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | 40 pts |
+| B08 | Garra Desvaída | 1 | 5+ | 6+ | 1x Garras-guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | 40 pts |
+| B09 | Ballestero Sin Rostro | 1 | 5+ | 5+ | 1x Ballesta (18", A3, Desgarrador); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Vida(3) | 45 pts |
+| B10 | Vengador Olvidado | 1 | 4+ | 5+ | 1x Gran arma (A3, PA(2)) | Espíritu empíreo, Etéreo, Furioso, Vida(3) | 45 pts |
+| B11 | Acechador de la Ruptura | 1 | 5+ | 5+ | 1x Guja (A3, Estocada); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Vida(3) | 55 pts |
+| B12 | Jinete del Vacío | 1 | 4+ | 5+ | 1x Gran arma (A3, PA(2)); Pisotón (Impacto(3)) | Emboscada, Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Vida(3) | 70 pts |
+| B13 | Espectro del Pozo | 1 | 3+ | 6+ | 1x Guadaña (A3, PA(1), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | 65 pts |
+| B14 | Jinete Maldito del Umbral | 1 | 4+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Vida(3), Atravesar | 80 pts |
+| B15 | Lamento de Varek | 1 | 3+ | 6+ | 1x Grito de banshee (9", A6, Perdición); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | 70 pts |
+| B16 | Enjambre de Ecos | 1 | 5+ | 6+ | 1x Chillido fantasmal (12", A12, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | 130 pts |
+| B17 | Carro de las Voces | 1 | 4+ | 3+ | 1x Grito de banshee (9", A18, Perdición); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Vida(18) | 455 pts |
+| B18 | Carroza del Último Nombre | 1 | 4+ | 3+ | 1x Tripulación guadañera (A9, PA(1), Cosecha); 1x Cascos (A6, PA(1)); Embestida del carro (Impacto(12)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Vida(18) | 465 pts |
 | J01 | **Heraldo del Umbral** | 1 | 3+ | 3+ | **Según dificultad** (ver Tabla 3) | **Según dificultad** (ver Tabla 3) | **Según dificultad** (ver Tabla 3) |
 
 ---
@@ -36,58 +36,58 @@ Cambios respecto a la base, con su coste (Δ).
 
 | ID | Nombre | Base | Cal. | Def. | Equipamiento | Reglas especiales | Cambios (Δ pts) | Coste |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| V01a | Sombra Mayor · Guadaña Maestra | B01 | 3+ | 6+ | 1x Guadaña maestra (A9, PA(2), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | Guadaña maestra (+25) | 230 pts |
-| V01b | Sombra Mayor · Guardián de Ecos | B01 | 3+ | 6+ | 1x Guadaña doble maestra (A6, PA(4), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9), Aura de Espíritu empíreo mejorado | Guadaña doble maestra (+15); Caballero (+20) | 240 pts |
-| V02a | Plañidera · Aullido Largo | B02 | 3+ | 6+ | 1x Aullido persistente (12", A12, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | Aullido persistente (+30) | 195 pts |
-| V02b | Plañidera · Hoja del Duelo | B02 | 3+ | 6+ | 1x Hoja de luto maestra (A9, PA(1), Perdición) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9), Aura de Implacable | Hoja de luto maestra (+10); Atormentador (+35) | 210 pts |
-| V03a | Capataz · Escudo de Niebla | B03 | 4+ | 5+ | 1x Arma de mano maestra (A9, PA(1), Parada(3)) | Espíritu empíreo, Etéreo, Furioso, Resistente(9), Aura de Escudado | Arma de mano maestra (+15); Celador (+45) | 175 pts |
-| V03b | Capataz · Ballesta Rápida | B03 | 4+ | 5+ | 1x Ballesta rápida (18", A9, Desgarrador); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Furioso, Resistente(9), Lanzador(2) | Ballesta rápida + Golpe (+40); Guardián de almas (+30) | 185 pts |
-| V04a | Campeón · Lanza Hueca | B04 | 5+ | 5+ | 1x Lanza maestra (A9, PA(1), Contraataque, Afianzado(1)) | Espíritu empíreo, Etéreo, Resistente(9) | Lanza maestra (+20) | 105 pts |
-| V04b | Campeón · Guía de Cadenas | B04 | 5+ | 5+ | 1x Ballesta de virotes-guadaña (18", A6, PA(3), Cosecha); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistente(9), Repeler emboscadas | Ballesta de virotes-guadaña + Golpe (+35); Compañero de espíritu encadenado (+5) | 125 pts |
-| V05a | Borrado Errante · Lancero | B05 | 5+ | 5+ | 1x Lanza (A3, Contraataque, Afianzado(1)) | Espíritu empíreo, Etéreo, Resistente(3) | Lanza (+5) | 30 pts |
-| V05b | Borrado Errante · Devorador | B05 | 5+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Resistente(3), Hazaña de precisión | Alabarda (+10); Devorador de almas (+5) | 40 pts |
-| V06a | Segador · Guadaña | B06 | 4+ | 5+ | 1x Guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Resistente(3) | Guadaña (+5) | 40 pts |
-| V06b | Segador · Campana Muda | B06 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)) | Espíritu empíreo, Etéreo, Resistente(3) | Campana de la muerte (+20) | 55 pts |
-| V07a | Doliente · Hoz Silenciosa | B07 | 4+ | 6+ | 1x Hoz segadora (A3, Triturar) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Hoz segadora (gratis) | 40 pts |
-| V07b | Doliente · Gemido del Muro | B07 | 4+ | 6+ | 1x Chillido de luto (12", A6, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Chillido de luto + Golpe (+30) | 70 pts |
-| V08a | Garra · Zarpa Oxidada | B08 | 5+ | 6+ | 1x Garras oxidadas (A3, Desgarrador) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Garras oxidadas (+5) | 45 pts |
-| V08b | Garra · Zarpa Cortante | B08 | 5+ | 6+ | 1x Garras afiladas (A6) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3), Hazaña de precisión | Garras afiladas (+5); Devorador de almas (+5) | 50 pts |
-| V09a | Ballestero · Tiro Callado | B09 | 5+ | 5+ | 1x Ballesta de almas (18", A3, PA(1), Indirecto); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistente(3) | Ballesta de almas (−5) | 40 pts |
-| V09b | Ballestero · Salva de Almas | B09 | 5+ | 5+ | 1x Ballesta explosiva de almas (24", A3, Explosión(3)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistente(3) | Ballesta explosiva de almas (+5) | 50 pts |
-| V10a | Vengador · Mangual | B10 | 4+ | 5+ | 1x Mangual de almas (A3, PA(1), Oleada) | Espíritu empíreo, Etéreo, Furioso, Resistente(3) | Mangual de almas (+5) | 50 pts |
-| V10b | Vengador · Hoces Gemelas | B10 | 4+ | 5+ | 1x Hoces segadoras dobles (A12, Triturar) | Espíritu empíreo, Etéreo, Furioso, Resistente(3) | Hoces segadoras dobles (+55) | 100 pts |
-| V11a | Acechador · Grito de Ruptura | B11 | 5+ | 5+ | 1x Guja (A3, Estocada); 1x Chillido maldito (12", A3, Asalto) | Espíritu empíreo, Etéreo, Rápido, Resistente(3) *(pierde Impacto(3) al sustituir Pisotón)* | Chillido maldito en lugar de Pisotón (+5) | 60 pts |
-| V11b | Acechador · Cazador de Almas | B11 | 5+ | 5+ | 1x Guja (A3, Estocada); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Resistente(3), Hazaña de precisión | Devorador de almas (+5) | 60 pts |
-| V12a | Jinete · Campana del Vacío | B12 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)); Pisotón (Impacto(3)) | Emboscada, Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Resistente(3) | Campana de la muerte + Pisotón (+20) | 90 pts |
-| V12b | Jinete · Embestida Veloz | B12 | 4+ | 5+ | 1x Gran arma (A3, PA(2)); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Resistente(3) *(Agresor: cambia Emboscada por Rápido)* | Agresor en lugar de Atormentador (+10) | 80 pts |
-| V13a | Espectro · Mangual Hueco | B13 | 3+ | 6+ | 1x Mangual de almas (A3, PA(1), Oleada) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Mangual de almas (+5) | 70 pts |
-| V13b | Espectro · Guadañas Gemelas | B13 | 3+ | 6+ | 1x Guadaña doble (A6, PA(3), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Guadaña doble (+60) | 125 pts |
-| V14a | Jinete Maldito · Guadaña | B14 | 4+ | 5+ | 1x Guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Resistente(3), Atravesar | Guadaña (+5) | 85 pts |
-| V14b | Jinete Maldito · Toque Espectral | B14 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Resistente(3), Atravesar, Ataque de cruce(3) | Campana de la muerte (+20); Toque espectral (+15) | 115 pts |
-| V15a | Lamento · Aullido de Varek | B15 | 3+ | 6+ | 1x Aullido persistente (12", A6, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Aullido persistente (+15) | 85 pts |
-| V15b | Lamento · Chillido Helado | B15 | 3+ | 6+ | 1x Alarido helador (9", A12, Triturar); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(3) | Alarido helador (+40) | 110 pts |
-| V16a | Enjambre · Manos Ávidas | B16 | 5+ | 6+ | 1x Fantasmas aferrados (A9, PA(1), Oleada) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | Fantasmas aferrados en lugar de Chillido fantasmal + Golpe (+5) | 135 pts |
-| V16b | Enjambre · Coro Helado *(de la casa)* | B16 | 5+ | 6+ | 1x Alarido helador (9", A12, Triturar); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Resistente(9) | Alarido helador en lugar de Chillido fantasmal (+10, coste de la casa) | 140 pts |
-| V17a | Carro · Chillido y Memoria | B17 | 4+ | 3+ | 1x Alarido helador (9", A18, Triturar); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Resistente(18), Marca de perdición | Alarido helador (+5); Acoso eterno (+15) | 475 pts |
-| V17b | Carro · Coro de Voces | B17 | 4+ | 3+ | 1x Aullido persistente (12", A18, PA(1)); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Resistente(18), Lanzador(2) | Aullido persistente (+25); Guardián de almas (+30) | 510 pts |
-| V18a | Carroza · Cola de Mangual | B18 | 4+ | 3+ | 1x Tripulación con mangual de almas (A9, PA(1), Oleada); 1x Cascos (A6, PA(1)); Embestida del carro (Impacto(12)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Resistente(18) | Tripulación con mangual de almas + Embestida del carro (+10) | 475 pts |
-| V18b | Carroza · Séquito Ballestero | B18 | 4+ | 3+ | 1x Tripulación ballestera (18", A18, Desgarrador); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Resistente(18), Marca de perdición | Tripulación ballestera (+45); Acoso eterno (+15) | 525 pts |
+| V01a | Sombra Mayor · Guadaña Maestra | B01 | 3+ | 6+ | 1x Guadaña maestra (A9, PA(2), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | Guadaña maestra (+25) | 230 pts |
+| V01b | Sombra Mayor · Guardián de Ecos | B01 | 3+ | 6+ | 1x Guadaña doble maestra (A6, PA(4), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9), Aura de Espíritu empíreo mejorado | Guadaña doble maestra (+15); Caballero (+20) | 240 pts |
+| V02a | Plañidera · Aullido Largo | B02 | 3+ | 6+ | 1x Aullido persistente (12", A12, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | Aullido persistente (+30) | 195 pts |
+| V02b | Plañidera · Hoja del Duelo | B02 | 3+ | 6+ | 1x Hoja de luto maestra (A9, PA(1), Perdición) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9), Aura de Implacable | Hoja de luto maestra (+10); Atormentador (+35) | 210 pts |
+| V03a | Capataz · Escudo de Niebla | B03 | 4+ | 5+ | 1x Arma de mano maestra (A9, PA(1), Parada(3)) | Espíritu empíreo, Etéreo, Furioso, Vida(9), Aura de Escudado | Arma de mano maestra (+15); Celador (+45) | 175 pts |
+| V03b | Capataz · Ballesta Rápida | B03 | 4+ | 5+ | 1x Ballesta rápida (18", A9, Desgarrador); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Furioso, Vida(9), Lanzador(2) | Ballesta rápida + Golpe (+40); Guardián de almas (+30) | 185 pts |
+| V04a | Campeón · Lanza Hueca | B04 | 5+ | 5+ | 1x Lanza maestra (A9, PA(1), Contraataque, Afianzado(1)) | Espíritu empíreo, Etéreo, Vida(9) | Lanza maestra (+20) | 105 pts |
+| V04b | Campeón · Guía de Cadenas | B04 | 5+ | 5+ | 1x Ballesta de virotes-guadaña (18", A6, PA(3), Cosecha); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Vida(9), Repeler emboscadas | Ballesta de virotes-guadaña + Golpe (+35); Compañero de espíritu encadenado (+5) | 125 pts |
+| V05a | Borrado Errante · Lancero | B05 | 5+ | 5+ | 1x Lanza (A3, Contraataque, Afianzado(1)) | Espíritu empíreo, Etéreo, Vida(3) | Lanza (+5) | 30 pts |
+| V05b | Borrado Errante · Devorador | B05 | 5+ | 5+ | 1x Alabarda (A3, Desgarrador) | Espíritu empíreo, Etéreo, Vida(3), Hazaña de precisión | Alabarda (+10); Devorador de almas (+5) | 40 pts |
+| V06a | Segador · Guadaña | B06 | 4+ | 5+ | 1x Guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Vida(3) | Guadaña (+5) | 40 pts |
+| V06b | Segador · Campana Muda | B06 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)) | Espíritu empíreo, Etéreo, Vida(3) | Campana de la muerte (+20) | 55 pts |
+| V07a | Doliente · Hoz Silenciosa | B07 | 4+ | 6+ | 1x Hoz segadora (A3, Triturar) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Hoz segadora (gratis) | 40 pts |
+| V07b | Doliente · Gemido del Muro | B07 | 4+ | 6+ | 1x Chillido de luto (12", A6, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Chillido de luto + Golpe (+30) | 70 pts |
+| V08a | Garra · Zarpa Oxidada | B08 | 5+ | 6+ | 1x Garras oxidadas (A3, Desgarrador) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Garras oxidadas (+5) | 45 pts |
+| V08b | Garra · Zarpa Cortante | B08 | 5+ | 6+ | 1x Garras afiladas (A6) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3), Hazaña de precisión | Garras afiladas (+5); Devorador de almas (+5) | 50 pts |
+| V09a | Ballestero · Tiro Callado | B09 | 5+ | 5+ | 1x Ballesta de almas (18", A3, PA(1), Indirecto); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Vida(3) | Ballesta de almas (−5) | 40 pts |
+| V09b | Ballestero · Salva de Almas | B09 | 5+ | 5+ | 1x Ballesta explosiva de almas (24", A3, Explosión(3)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Vida(3) | Ballesta explosiva de almas (+5) | 50 pts |
+| V10a | Vengador · Mangual | B10 | 4+ | 5+ | 1x Mangual de almas (A3, PA(1), Oleada) | Espíritu empíreo, Etéreo, Furioso, Vida(3) | Mangual de almas (+5) | 50 pts |
+| V10b | Vengador · Hoces Gemelas | B10 | 4+ | 5+ | 1x Hoces segadoras dobles (A12, Triturar) | Espíritu empíreo, Etéreo, Furioso, Vida(3) | Hoces segadoras dobles (+55) | 100 pts |
+| V11a | Acechador · Grito de Ruptura | B11 | 5+ | 5+ | 1x Guja (A3, Estocada); 1x Chillido maldito (12", A3, Asalto) | Espíritu empíreo, Etéreo, Rápido, Vida(3) *(pierde Impacto(3) al sustituir Pisotón)* | Chillido maldito en lugar de Pisotón (+5) | 60 pts |
+| V11b | Acechador · Cazador de Almas | B11 | 5+ | 5+ | 1x Guja (A3, Estocada); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Vida(3), Hazaña de precisión | Devorador de almas (+5) | 60 pts |
+| V12a | Jinete · Campana del Vacío | B12 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)); Pisotón (Impacto(3)) | Emboscada, Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Vida(3) | Campana de la muerte + Pisotón (+20) | 90 pts |
+| V12b | Jinete · Embestida Veloz | B12 | 4+ | 5+ | 1x Gran arma (A3, PA(2)); Pisotón (Impacto(3)) | Espíritu empíreo, Etéreo, Rápido, Furioso, Impacto(3), Vida(3) *(Agresor: cambia Emboscada por Rápido)* | Agresor en lugar de Atormentador (+10) | 80 pts |
+| V13a | Espectro · Mangual Hueco | B13 | 3+ | 6+ | 1x Mangual de almas (A3, PA(1), Oleada) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Mangual de almas (+5) | 70 pts |
+| V13b | Espectro · Guadañas Gemelas | B13 | 3+ | 6+ | 1x Guadaña doble (A6, PA(3), Cosecha) | Emboscada, Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Guadaña doble (+60) | 125 pts |
+| V14a | Jinete Maldito · Guadaña | B14 | 4+ | 5+ | 1x Guadaña (A3, PA(1), Cosecha) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Vida(3), Atravesar | Guadaña (+5) | 85 pts |
+| V14b | Jinete Maldito · Toque Espectral | B14 | 4+ | 5+ | 1x Campana de la muerte (A3, PA(1), Explosión(3)) | Espíritu empíreo, Etéreo, Rápido, Impacto(3), Vida(3), Atravesar, Ataque de cruce(3) | Campana de la muerte (+20); Toque espectral (+15) | 115 pts |
+| V15a | Lamento · Aullido de Varek | B15 | 3+ | 6+ | 1x Aullido persistente (12", A6, PA(1)); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Aullido persistente (+15) | 85 pts |
+| V15b | Lamento · Chillido Helado | B15 | 3+ | 6+ | 1x Alarido helador (9", A12, Triturar); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(3) | Alarido helador (+40) | 110 pts |
+| V16a | Enjambre · Manos Ávidas | B16 | 5+ | 6+ | 1x Fantasmas aferrados (A9, PA(1), Oleada) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | Fantasmas aferrados en lugar de Chillido fantasmal + Golpe (+5) | 135 pts |
+| V16b | Enjambre · Coro Helado *(de la casa)* | B16 | 5+ | 6+ | 1x Alarido helador (9", A12, Triturar); 1x Golpe (A3) | Espíritu empíreo, Etéreo, Resistencia a hechizos, Vida(9) | Alarido helador en lugar de Chillido fantasmal (+10, coste de la casa) | 140 pts |
+| V17a | Carro · Chillido y Memoria | B17 | 4+ | 3+ | 1x Alarido helador (9", A18, Triturar); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Vida(18), Marca de perdición | Alarido helador (+5); Acoso eterno (+15) | 475 pts |
+| V17b | Carro · Coro de Voces | B17 | 4+ | 3+ | 1x Aullido persistente (12", A18, PA(1)); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Resistencia a hechizos, Vida(18), Lanzador(2) | Aullido persistente (+25); Guardián de almas (+30) | 510 pts |
+| V18a | Carroza · Cola de Mangual | B18 | 4+ | 3+ | 1x Tripulación con mangual de almas (A9, PA(1), Oleada); 1x Cascos (A6, PA(1)); Embestida del carro (Impacto(12)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Vida(18) | Tripulación con mangual de almas + Embestida del carro (+10) | 475 pts |
+| V18b | Carroza · Séquito Ballestero | B18 | 4+ | 3+ | 1x Tripulación ballestera (18", A18, Desgarrador); 1x Cascos (A6, PA(1)) | Espíritu empíreo, Etéreo, Rápido, Miedo(3), Impacto(12), Vida(18), Marca de perdición | Tripulación ballestera (+45); Acoso eterno (+15) | 525 pts |
 
 ---
 
 ## Tabla 3 · Heraldo del Umbral (J01) por dificultad
 
-**Propuesta mía para revisar.** Lo que ya está fijado en tu misión: Calidad 3+, Defensa 3+, *Villano, Miedo(3), Sigilo, Lanzador(3)*, hoz del vacío A4 PA(2) *Desgarrador*, hechizos Olvido (1), Borrado (2), Silencio (3), y la vida (Resistente) según dificultad y nº de héroes. Eso corresponde a **Experto**; el resto de niveles los he escalado yo, igual que el coste.
+**Propuesta mía para revisar.** Lo que ya está fijado en tu misión: Calidad 3+, Defensa 3+, *Villano, Miedo(3), Sigilo, Lanzador(3)*, hoz del vacío A4 PA(2) *Desgarrador*, hechizos Olvido (1), Borrado (2), Silencio (3), y la vida (Vida) según dificultad y nº de héroes. Eso corresponde a **Experto**; el resto de niveles los he escalado yo, igual que el coste.
 
 | Dificultad | Cal. | Def. | Equipamiento | Reglas especiales | Hechizos | Coste |
 | --- | --- | --- | --- | --- | --- | --- |
-| Principiante | 3+ | 3+ | Hoz del vacío (A3, PA(1), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(2), Resistente(4 / 8 / 12 / 16) | Olvido (1), Borrado (2) | 110 pts *(propuesto)* |
-| Intermedio | 3+ | 3+ | Hoz del vacío (A4, PA(1), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Resistente(5 / 10 / 15 / 20) | Olvido (1), Borrado (2), Silencio (3) | 130 pts *(propuesto)* |
-| **Experto** (el de la misión) | 3+ | 3+ | Hoz del vacío (A4, PA(2), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Resistente(6 / 12 / 18 / 24) | Olvido (1), Borrado (2), Silencio (3) | 150 pts *(estimado actual)* |
-| Legendario | 3+ | 3+ | Hoz del vacío (A6, PA(2), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Resistencia a hechizos, Resistente(7 / 14 / 21 / 28) | Olvido (1), Borrado (2), Silencio (3) | 190 pts *(propuesto)* |
-| Abisal *(bloqueada)* | 3+ | 3+ | Hoz del vacío (A8, PA(3), Desgarrador) | Villano, Miedo(6), Sigilo, Lanzador(4), Resistencia a hechizos, Etéreo, Resistente(10 / 20 / 30 / 40) | Olvido (1), Borrado (2), Silencio (3) | 250 pts *(propuesto)* |
+| Principiante | 3+ | 3+ | Hoz del vacío (A3, PA(1), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(2), Vida(4 / 8 / 12 / 16) | Olvido (1), Borrado (2) | 110 pts *(propuesto)* |
+| Intermedio | 3+ | 3+ | Hoz del vacío (A4, PA(1), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Vida(5 / 10 / 15 / 20) | Olvido (1), Borrado (2), Silencio (3) | 130 pts *(propuesto)* |
+| **Experto** (el de la misión) | 3+ | 3+ | Hoz del vacío (A4, PA(2), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Vida(6 / 12 / 18 / 24) | Olvido (1), Borrado (2), Silencio (3) | 150 pts *(estimado actual)* |
+| Legendario | 3+ | 3+ | Hoz del vacío (A6, PA(2), Desgarrador) | Villano, Miedo(3), Sigilo, Lanzador(3), Resistencia a hechizos, Vida(7 / 14 / 21 / 28) | Olvido (1), Borrado (2), Silencio (3) | 190 pts *(propuesto)* |
+| Abisal *(bloqueada)* | 3+ | 3+ | Hoz del vacío (A8, PA(3), Desgarrador) | Villano, Miedo(6), Sigilo, Lanzador(4), Resistencia a hechizos, Etéreo, Vida(10 / 20 / 30 / 40) | Olvido (1), Borrado (2), Silencio (3) | 250 pts *(propuesto)* |
 
-Resistente según 1 / 2 / 3 / 4 héroes en la mesa. El coste del Heraldo entra en la cuenta de la pelea de jefe (oleada de 2×valor − coste del Heraldo), así que cambiarlo cambia cuánto acompaña a la oleada.
+Vida según 1 / 2 / 3 / 4 héroes en la mesa. El coste del Heraldo entra en la cuenta de la pelea de jefe (oleada de 2×valor − coste del Heraldo), así que cambiarlo cambia cuánto acompaña a la oleada.
 
 ---
 
@@ -95,7 +95,7 @@ Resistente según 1 / 2 / 3 / 4 héroes en la mesa. El coste del Heraldo entra e
 
 | Regla | Tipo | Qué hace |
 | --- | --- | --- |
-| **Resistente(X)** | Regla especial | La miniatura aguanta X heridas antes de morir. Un enemigo con Resistente(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar. |
+| **Vida(X)** | Regla especial | La miniatura aguanta X heridas antes de morir. Un enemigo con Vida(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar. |
 | **Espíritu empíreo** | Regla especial | Si la mayoría de las miniaturas de la unidad la tienen, las unidades enemigas que les disparen desde más de 9" o las carguen desde más de 6" tienen −1 a impactar. |
 | **Espíritu empíreo mejorado** | Regla especial | Como Espíritu empíreo, pero los enemigos que ataquen a la unidad siempre tienen −1 a impactar, sin importar la distancia. |
 | **Etéreo** | Regla especial | Una vez por activación, antes de atacar, puedes colocar esta miniatura donde quieras, totalmente dentro de 6" de su posición. Si lo haces, se mueve −6" al Avanzar y −6" al Correr o Cargar hasta que acabe esa activación. |
@@ -140,7 +140,7 @@ Resistente según 1 / 2 / 3 / 4 héroes en la mesa. El coste del Heraldo entra e
 | **Atormentador** | Mejora / aura | En los héroes da el Aura de Implacable; en el Jinete del Vacío da Emboscada. |
 | **Celador** | Mejora / aura | Mejora que da Aura de Escudado. |
 | **Caballero** | Mejora / aura | Mejora que da Aura de Espíritu empíreo mejorado. |
-| **Aturdido** | Término | La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Resistente(9) o más no pueden quedar Aturdidos. |
+| **Aturdido** | Término | La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Vida(9) o más no pueden quedar Aturdidos. |
 | **Fatigada** | Término | Tras un combate cuerpo a cuerpo en el que atacó, la unidad solo impacta con resultados sin modificar de 6 hasta el final de la ronda, y esos impactos no cuentan como 6 para reglas especiales. |
 | **A · Cal. · Def.** | Término | A = número de ataques (dados). Cal. = Calidad: resultado mínimo en un dado para impactar. Def. = Defensa: resultado mínimo para bloquear un impacto. Un 6 siempre tiene éxito y un 1 siempre falla. |
 | **Protección etérea (1)** | Hechizo | Elige una unidad amiga a 12": obtiene Espíritu empíreo mejorado una vez (la siguiente vez que se aplicaría). |

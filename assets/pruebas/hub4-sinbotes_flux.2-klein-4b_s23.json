@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 23,
+  "ancho": 1792,
+  "alto": 768,
+  "referencias": [
+    "assets/pruebas/hub3-fiel_flux.2-klein-4b_s11.jpg"
+  ],
+  "prompt": "Edit image 1. Keep absolutely everything exactly as it is: same composition, same drawing, same colours, same ink and watercolor technique. Make only one change: remove the two small rowing boats moored one above the other under the wooden pier on the right side of the harbour, just to the left of the stone tower with the burning brazier, and paint calm dark harbour water with gentle ripples and the pier posts in their place. No text, no frame.",
+  "dimensiones_servidor": null
+}

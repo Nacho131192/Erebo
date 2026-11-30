@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hub C · El Pie del Muro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
+<style>
+body{margin:0;background:#06070c}
+a{color:#d9b86c}a:hover{color:#f3dc9a}
+.hubC .z{cursor:pointer;outline:none}
+.hubC .zl{opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;pointer-events:all}
+.hubC .zo{opacity:0;transition:opacity .45s ease;fill:none;stroke:#f3dc9a;stroke-width:2.4;stroke-linejoin:round}
+.hubC .z:hover .zl,.hubC .z:focus-visible .zl,.hubC .z.on .zl{opacity:1}
+.hubC .z:hover .zo,.hubC .z:focus-visible .zo,.hubC .z.on .zo{opacity:.9}
+.hubC .pin{transition:scale .45s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.hubC .z:hover .pin,.hubC .z:focus-visible .pin,.hubC .z.on .pin{scale:1.18}
+.hubC .pr{fill:#0b1020;stroke:#d9b86c;stroke-width:2.2;transition:stroke .35s}
+.hubC .pg{opacity:0;transition:opacity .35s}
+.hubC .z:hover .pg,.hubC .z:focus-visible .pg,.hubC .z.on .pg{opacity:1}
+.hubC .z:hover .pr,.hubC .z:focus-visible .pr,.hubC .z.on .pr{stroke:#f8e6b0}
+.hubC .pi{fill:none;stroke:#e9cf8a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hubC .fl{mix-blend-mode:screen;pointer-events:none;animation:flC 2.5s ease-in-out infinite}
+.hubC .fl.b{animation-duration:1.7s;animation-delay:-.7s}
+@keyframes flC{0%,100%{opacity:.55}30%{opacity:.92}60%{opacity:.62}80%{opacity:1}}
+.hubC .li{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:7px 12px 7px 10px;border-radius:8px;transition:background .3s}
+.hubC .li svg{flex:none;fill:none;stroke:#b99a5a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,filter .3s}
+.hubC .li .ln{font-family:"IM Fell English",Georgia,serif;font-size:20px;color:#e4dccb;transition:color .3s}
+.hubC .li .ls{margin-left:auto;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:14px;color:#8f9abb}
+.hubC .li:hover,.hubC .li:focus-visible,.hubC .li.on{background:linear-gradient(90deg,rgba(217,184,108,.16),rgba(217,184,108,0))}
+.hubC .li:hover svg,.hubC .li:focus-visible svg,.hubC .li.on svg{stroke:#f3dc9a;filter:drop-shadow(0 0 6px rgba(255,207,115,.7))}
+.hubC .li:hover .ln,.hubC .li:focus-visible .ln,.hubC .li.on .ln{color:#f3dc9a}
+@media (prefers-reduced-motion:reduce){.hubC .fl{animation:none;opacity:.7}.hubC .pin{transition:none}}
+</style>
+</helmet>
+<div class="hubC" style="position: relative; width: 2120px; height: 720px; overflow: hidden; background: #06070c; color: #e4dccb">
+<img src="/_blob/c6528bb9a11191a069c11d807d267a61" alt="" style="position: absolute; left: 440px; top: 0; width: 1680px; height: 720px; display: block">
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 0; width: 260px; height: 720px; pointer-events: none; background: linear-gradient(90deg, #070912 0%, rgba(7,9,18,.85) 25%, rgba(7,9,18,0) 100%)"></div>
+<svg viewBox="0 0 1792 768" width="1680" height="720" role="group" aria-label="El barrio del Pie del Muro visto desde lo alto" style="position: absolute; left: 440px; top: 0; display: block">
+<defs>
+<radialGradient id="cWarm" cx="50%" cy="58%" r="65%"><stop offset="0" stop-color="#ffd98f" stop-opacity=".6"></stop><stop offset=".6" stop-color="#d9a24c" stop-opacity=".22"></stop><stop offset="1" stop-color="#d9a24c" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="cFire" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb35a" stop-opacity=".75"></stop><stop offset=".45" stop-color="#ff7a2a" stop-opacity=".28"></stop><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="cHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98f" stop-opacity=".7"></stop><stop offset="1" stop-color="#ffd98f" stop-opacity="0"></stop></radialGradient>
+<filter id="cInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="17" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="3.5" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="d"></feMergeNode></feMerge></filter>
+</defs>
+<g aria-hidden="true">
+<circle class="fl" cx="993" cy="378" r="55" fill="url(#cFire)"></circle>
+<circle class="fl b" cx="1135" cy="385" r="45" fill="url(#cFire)"></circle>
+<circle class="fl" cx="940" cy="580" r="50" fill="url(#cFire)"></circle>
+<circle class="fl b" cx="1280" cy="262" r="40" fill="url(#cFire)"></circle>
+</g>
+
+<a class="z {{ c.campanas }}" href="#campanas" aria-label="La Puerta: campañas" onMouseEnter="{{ en.campanas }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="130,430 225,410 230,530 140,540"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="130,430 225,410 230,530 140,540"></polygon>
+<g transform="translate(180,350)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M4 21V10a8 8 0 0 1 16 0v11M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"></path></g></g></g>
+</a>
+
+<a class="z {{ c.filo }}" href="#filo" aria-label="Cuartel del Filo: contratos" onMouseEnter="{{ en.filo }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="330,330 420,300 440,470 345,480"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="330,330 420,300 440,470 345,480"></polygon>
+<g transform="translate(385,245)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3"></path></g></g></g>
+</a>
+
+<a class="z {{ c.taberna }}" href="#taberna" aria-label="La Taberna: rumores y encargos" onMouseEnter="{{ en.taberna }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="500,270 630,240 650,390 520,410"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="500,270 630,240 650,390 520,410"></polygon>
+<g transform="translate(560,195)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M5 8h9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 2-3 4-2 1-2 4-2 5 0"></path></g></g></g>
+</a>
+
+<a class="z {{ c.heroes }}" href="#heroes" aria-label="La Posada: héroes" onMouseEnter="{{ en.heroes }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="640,260 760,260 790,370 650,380"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="640,260 760,260 790,370 650,380"></polygon>
+<g transform="translate(712,212)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6"></path></g></g></g>
+</a>
+
+<a class="z {{ c.mercado }}" href="#mercado" aria-label="El Mercado Mayor: gremios y lonjas" onMouseEnter="{{ en.mercado }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="480,380 700,380 960,320 960,430 840,690 520,700 470,560"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="480,380 700,380 960,320 960,430 840,690 520,700 470,560"></polygon>
+<g transform="translate(690,440)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"></path></g></g></g>
+</a>
+
+<a class="z {{ c.herreria }}" href="#herreria" aria-label="La Herrería: forja y mejoras" onMouseEnter="{{ en.herreria }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="960,300 1060,300 1110,330 1110,420 960,420"></polygon>
+<polygon class="zl" fill="url(#cWarm)" points="890,520 975,515 985,610 895,615"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="960,300 1060,300 1110,330 1110,420 960,420"></polygon>
+<g transform="translate(1035,250)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M3 8h13c0 3 2 4 5 4v1h-6l-1 3h3v3H6v-3h3l-1-3C5 13 3 11 3 8z"></path></g></g></g>
+</a>
+
+<a class="z {{ c.tienda }}" href="#tienda" aria-label="La Tienda: comprar y vender" onMouseEnter="{{ en.tienda }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="975,440 1100,430 1190,470 1180,590 1000,590"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="975,440 1100,430 1190,470 1180,590 1000,590"></polygon>
+<g transform="translate(1085,410)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7"></path></g></g></g>
+</a>
+
+<a class="z {{ c.muro }}" href="#muro" aria-label="Cuartel del Muro: los Custodios" onMouseEnter="{{ en.muro }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="1225,260 1300,240 1320,480 1230,480"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="1225,260 1300,240 1320,480 1230,480"></polygon>
+<g transform="translate(1272,190)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4"></path></g></g></g>
+</a>
+
+<a class="z {{ c.horda }}" href="#horda" aria-label="La Brecha: vigilia sin fin, oleadas infinitas" onMouseEnter="{{ en.horda }}" onMouseLeave="{{ off }}">
+<polygon class="zl" fill="url(#cWarm)" points="1300,100 1750,110 1760,380 1320,400"></polygon>
+<polygon class="zo" filter="url(#cInk)" points="1300,100 1750,110 1760,380 1320,400"></polygon>
+<g transform="translate(1530,220)"><g class="pin"><circle class="pg" r="40" fill="url(#cHalo)"></circle><path class="pr" d="M0 34 L-9 20 A24 24 0 1 1 9 20 Z"></path><g class="pi" transform="translate(-12,-12)"><path d="M3 12c2-4 5-4 9 0s7 4 9 0c-2-4-5-4-9 0s-7 4-9 0zM6 4l2 3M12 2v3M18 4l-2 3"></path></g></g></g>
+</a>
+</svg>
+
+<aside aria-label="Lugares de Varek's Hold" style="position: absolute; left: 0; top: 0; width: 440px; height: 720px; box-sizing: border-box; padding: 34px 26px 26px 40px; display: flex; flex-direction: column; gap: 14px; background: radial-gradient(ellipse 120% 70% at 0% 0%, rgba(40,56,104,.35), rgba(7,9,18,0) 70%), #070912">
+<div>
+<p style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-size: 14px; letter-spacing: .22em; color: #c7b68f">Varek’s Hold</p>
+<h1 style="margin: 4px 0 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 32px; letter-spacing: .04em; color: #f3dc9a">El Pie del Muro</h1>
+<p style="margin: 6px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 18px; color: #b9b3a3">Entre misión y misión, la compañía vuelve aquí.</p>
+</div>
+<div style="height: 1px; background: linear-gradient(90deg, rgba(217,184,108,.6), rgba(217,184,108,0))"></div>
+<nav style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 1px">
+<p style="margin: 0 0 2px 10px; font-family: 'IM Fell English SC', Georgia, serif; font-size: 12.5px; letter-spacing: .2em; color: #8f7a4c">{{ g.name }}</p>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<button type="button" class="li {{ it.cls }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ off }}" onFocus="{{ it.enter }}" onBlur="{{ off }}">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.d }}"></path></svg>
+<span class="ln">{{ it.name }}</span>
+<span class="ls">{{ it.sub }}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+<div style="margin-top: auto; min-height: 66px; padding: 12px 14px; border-radius: 8px; background: rgba(217,184,108,.06); box-shadow: inset 0 0 0 1px rgba(217,184,108,.22)">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; line-height: 1.35; color: #ddd4c1">{{ info }}</p>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2120,"height":720}}'>
+class Component extends DCLogic {
+state = { hot: '' };
+renderVals() {
+const P = {
+campanas: { name: 'La Puerta', sub: 'Campañas', d: 'M4 21V10a8 8 0 0 1 16 0v11M8 21v-9a4 4 0 0 1 8 0v9M2 21h20', info: 'La puerta del camino. Desde aquí se parte hacia las campañas.' },
+horda: { name: 'La Brecha', sub: 'Vigilia sin fin', d: 'M3 12c2-4 5-4 9 0s7 4 9 0c-2-4-5-4-9 0s-7 4-9 0zM6 4l2 3M12 2v3M18 4l-2 3', info: 'Oleadas sin fin de Borrados. Un modo aparte de la campaña.' },
+taberna: { name: 'La Taberna', sub: 'Rumores', d: 'M5 8h9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 2-3 4-2 1-2 4-2 5 0', info: 'Rumores, encargos menores y la mesa donde se reparte el botín.' },
+herreria: { name: 'La Herrería', sub: 'Forja', d: 'M3 8h13c0 3 2 4 5 4v1h-6l-1 3h3v3H6v-3h3l-1-3C5 13 3 11 3 8z', info: 'Forja, reparación y mejora de armas y armaduras.' },
+mercado: { name: 'El Mercado Mayor', sub: 'Gremios', d: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z', info: 'Las lonjas de los gremios, donde manda la Voz del Mercado.' },
+tienda: { name: 'La Tienda', sub: 'Comprar y vender', d: 'M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7', info: 'Compra y venta, con precios según vuestra reputación. Llegará más adelante.' },
+muro: { name: 'Cuartel del Muro', sub: 'Custodios', d: 'M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4', info: 'Los Custodios viven al pie del Muro. Nadie sabe cuántos son.' },
+filo: { name: 'Cuartel del Filo', sub: 'Contratos', d: 'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3', info: 'Aquí se firman los contratos de la Voz del Filo.' },
+heroes: { name: 'La Posada', sub: 'Héroes', d: 'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6', info: 'Vuestra compañía: fichas, equipo y descanso.' }
+};
+const G = [
+{ name: 'Partir', ids: ['campanas', 'horda'] },
+{ name: 'La ciudad', ids: ['taberna', 'herreria', 'mercado', 'tienda'] },
+{ name: 'Las Voces', ids: ['muro', 'filo'] },
+{ name: 'La compañía', ids: ['heroes'] }
+];
+const hot = this.state.hot;
+const c = {}, en = {};
+Object.keys(P).forEach((id) => { c[id] = hot === id ? 'on' : ''; en[id] = () => this.setState({ hot: id }); });
+return {
+c, en,
+off: () => this.setState({ hot: '' }),
+info: hot ? P[hot].info : 'Pasa el ratón por un lugar del barrio o de la lista.',
+groups: G.map((g) => ({ name: g.name, items: g.ids.map((id) => ({ ...P[id], cls: c[id], enter: en[id] })) }))
+};
+}
+}
+</script>
+</body>
+</html>

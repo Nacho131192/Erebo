@@ -250,7 +250,7 @@
   "destructive": {
    "n": "Destructive",
    "es": "Destructivo",
-   "d": "Contra unidades que conservan más de la mitad de su tamaño (o de su Resistente), los impactos ganan AP(+1)."
+   "d": "Contra unidades que conservan más de la mitad de su tamaño (o de su Vida), los impactos ganan AP(+1)."
   },
   "thrust": {
    "n": "Thrust",
@@ -279,8 +279,8 @@
   },
   "tough": {
    "n": "Tough",
-   "es": "Resistente",
-   "d": "Heridas que aguanta antes de quedar inconsciente. Es el valor de Heridas de la ficha."
+   "es": "Vida",
+   "d": "Puntos de vida: lo que aguanta antes de caer. Es la Vida de la ficha."
   },
   "caster": {
    "n": "Caster",
@@ -315,7 +315,7 @@
   "melee slayer": {
    "n": "Melee Slayer",
    "es": "Asesino cuerpo a cuerpo",
-   "d": "Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Resistente(3) o más."
+   "d": "Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."
   },
   "angelic blessing": {
    "n": "Angelic Blessing",
@@ -1559,7 +1559,7 @@
   },
   "destructive": {
    "n": "Destructivo",
-   "d": "Contra unidades que conservan más de la mitad de su tamaño (o de su Resistente), los impactos ganan AP(+1).",
+   "d": "Contra unidades que conservan más de la mitad de su tamaño (o de su Vida), los impactos ganan AP(+1).",
    "a": ""
   }
  },

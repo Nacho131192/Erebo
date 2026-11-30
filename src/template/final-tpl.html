@@ -111,9 +111,12 @@ html.lock{overflow:hidden}
 .back svg{width:16px;height:16px;color:var(--pgold);transition:transform .25s}
 .back:hover{border-color:var(--pgold)}.back:hover svg{transform:translateX(-3px)}
 
-/* Las fichas de héroe solo se ven con la mesa de juego abierta. */
-/* Fichas de héroe: en la mesa y en la página de la misión (cartas). */
-body:not(:has(#panel.open)):not(:has(#mis:not([hidden]))) #hfLayer{display:none}
+/* Fichas de héroe (2026-11-30, decisión de Nacho): solo desde la Taberna del hub (body.hfhub). Ya no salen en la misión ni en la mesa. */
+body:not(.hfhub) #hfLayer{display:none}
+/* Mesa de juego (#panel y su botón #fab): FUERA DEL PROYECTO desde el 2026-11-30. Se oculta, pero su código NO se borra
+   (ni aunque se pida «borrar lo que no se usa»): preguntar antes a Nacho. Para recuperarla, quitar estas dos reglas. */
+#fab{display:none!important}
+#panel:not(.open){visibility:hidden}
 /* El Heraldo, dentro del prólogo */
 .heri{margin-top:34px}.heri>.orn{margin:0 auto 18px}
 .herb{text-align:center;max-width:52ch;margin:0 auto 26px!important}
@@ -1200,9 +1203,11 @@ body:has(#qov:not([hidden])):not(:has(#panel.open)) .hf-meds,body:has(#panel.bop
 @media (prefers-reduced-motion:reduce){.rot-ph,.rot-ar{animation:none}}
 
 %%CAMPANAS_COLUMNA_CSS%%
+%%HUB_CSS%%
 </style>
 
-<div class="view camp" id="camp"></div>
+<div class="view hub" id="hub"></div>
+<div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
 <div class="view mapv" id="home" hidden></div>
@@ -1602,8 +1607,8 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
-let VIEW="camp",misY=0,swapT=0;
-const VW={camp:"#camp",home:"#home",m1:"#mis"};
+let VIEW="hub",misY=0,swapT=0;
+const VW={hub:"#hub",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -1646,9 +1651,10 @@ function NAV(t){
  if(!VW[t]||t===VIEW)return;
  const from=$(VW[VIEW]),to=$(VW[t]);
  if(VIEW==="m1"){closeMesa();if(typeof qClose==="function")qClose();misY=window.scrollY}
+ if(VIEW==="hub")hfHub(false);
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);if(ZMI)ZMI.show();$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);if(ZMI)ZMI.show();$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -1929,7 +1935,7 @@ function armyRow(i,copies,place,rs,tags){
 const HXT=()=>({
  cal:{t:"Calidad 3+",d:"Al atacar, impacta con 3 o más. Un 6 natural siempre impacta y cuenta como crítico."},
  def:{t:"Defensa 3+",d:"Cuando le atacan, cada impacto se bloquea con una tirada de 3 o más. Un 6 natural siempre salva."},
- tough:{t:"Tough("+heraldoTough()+")",d:"Aguanta "+heraldoTough()+" heridas antes de caer. Con Tough 9 o más no queda Aturdido, y cada moral fallido le causa D3 heridas (regla oficial para enemigos con Tough 9+)."},
+ tough:{t:"Vida("+heraldoTough()+")",d:"Tiene "+heraldoTough()+" puntos de vida. Con Vida 9 o más no queda Aturdido, y cada moral fallido le causa D3 heridas (regla oficial para enemigos con Tough 9+)."},
  fear:{t:"Fear(3)",d:"En cuerpo a cuerpo cuenta como si hubiera causado 3 heridas extra para decidir quién gana el combate."},
  caster:{t:"Caster(3)",d:"Lanza hechizos. Gana 3 fichas de hechizo al empezar cada ronda y las gasta al activarse (ver la lista de hechizos). Un héroe con Caster a 18″ puede gastar fichas para restarle −1 por ficha."},
  villain:{t:"Villain",d:"Con Villain, las unidades de IA a 12″ usan su Calidad en moral si es mejor, mientras no esté Aturdido."},
@@ -1946,12 +1952,12 @@ function hxPop(){const k=UI.hx;if(!k)return"";const e=HXT()[k];if(!e)return"";co
 const hxb=(k,label)=>`<button type="button" class="hxb${UI.hx===k?" on":""}" data-hx="${k}" aria-expanded="${UI.hx===k}">${label}</button>`;
 function bossBox(){
  if(!S.armed&&!S.boss)return"";
- return`<div class="hbx"><img src="${IMG_JEFE}" alt="" width="64" height="81"><div><p class="hbt">${S.boss?"Jefe en la mesa":"Llega al final de esta ronda"}</p><b>${HER.name}</b><div class="chipsr">${hxb("cal","Calidad 3+")}${hxb("def","Defensa 3+")}${hxb("tough","Tough("+heraldoTough()+")")}${hxb("fear","Fear(3)")}${hxb("caster","Caster(3)")}</div><button class="linkb" type="button" data-a="herT" data-f="herT" aria-expanded="${!!UI.her}">${UI.her?"Ocultar la ficha":"Ver la ficha completa"}</button></div>${hxPop()}</div>${UI.her?herFicha():""}`;
+ return`<div class="hbx"><img src="${IMG_JEFE}" alt="" width="64" height="81"><div><p class="hbt">${S.boss?"Jefe en la mesa":"Llega al final de esta ronda"}</p><b>${HER.name}</b><div class="chipsr">${hxb("cal","Calidad 3+")}${hxb("def","Defensa 3+")}${hxb("tough","Vida("+heraldoTough()+")")}${hxb("fear","Fear(3)")}${hxb("caster","Caster(3)")}</div><button class="linkb" type="button" data-a="herT" data-f="herT" aria-expanded="${!!UI.her}">${UI.her?"Ocultar la ficha":"Ver la ficha completa"}</button></div>${hxPop()}</div>${UI.her?herFicha():""}`;
 }
 /* Ficha del Heraldo: solo se ve en la mesa cuando entra en juego (en el pergamino está oculta). */
 function herFicha(){
- return`<div class="hfi"><figure class="hfimg"><img src="${IMG_JEFE}" width="640" height="808" alt="El Heraldo del Umbral se alza sobre los tejados del pueblo, con la hoz vertical en la mano"></figure><h4>Ficha del Heraldo · estadísticas de la casa</h4><div class="chipsr">${hxb("cal","Calidad 3+")}${hxb("def","Defensa 3+")}${hxb("tough","Tough("+heraldoTough()+")")}${hxb("fear","Fear(3)")}${hxb("caster","Caster(3)")}</div>
- <p><b>Reglas especiales:</b> ${hxb("villain","Villain")}, ${hxb("fear","Fear(3)")}, ${hxb("stealth","Stealth")}, ${hxb("tough","Tough("+heraldoTough()+")")}, ${hxb("caster","Caster(3)")}.</p>
+ return`<div class="hfi"><figure class="hfimg"><img src="${IMG_JEFE}" width="640" height="808" alt="El Heraldo del Umbral se alza sobre los tejados del pueblo, con la hoz vertical en la mano"></figure><h4>Ficha del Heraldo · estadísticas de la casa</h4><div class="chipsr">${hxb("cal","Calidad 3+")}${hxb("def","Defensa 3+")}${hxb("tough","Vida("+heraldoTough()+")")}${hxb("fear","Fear(3)")}${hxb("caster","Caster(3)")}</div>
+ <p><b>Reglas especiales:</b> ${hxb("villain","Villain")}, ${hxb("fear","Fear(3)")}, ${hxb("stealth","Stealth")}, ${hxb("tough","Vida("+heraldoTough()+")")}, ${hxb("caster","Caster(3)")}.</p>
  <p><b>Arma: Hoz del vacío</b> (cuerpo a cuerpo)</p><table class="hwt"><thead><tr><th>Arma</th><th>RNG</th><th>ATK</th><th>AP</th><th>SPE</th></tr></thead><tbody><tr><th scope="row">Hoz del vacío</th><td>—</td><td>A4</td><td>${hxb("ap","2")}</td><td>${hxb("rending","Rending")}</td></tr></tbody></table><p class="hwn">Otras armas del juego (todas con su RNG, ATK, AP y SPE): arma de mano, arma de mano doble, gran arma, lanza, arco, arco corto, arco largo, rifle y pistola (el creador de héroes, libros de la campaña).</p>
  <p><b>Hechizos del Heraldo</b> (pulsa cada uno para ver qué hace):</p><table class="hwt hsp"><thead><tr><th>Hechizo</th><th>Coste</th><th>Objetivo</th></tr></thead><tbody><tr><td>${hxb("olvido","Olvido")}</td><td>1</td><td>Un héroe a 12″</td></tr><tr><td>${hxb("borrado","Borrado")}</td><td>2</td><td>Un héroe a 12″</td></tr><tr><td>${hxb("silencio","Silencio")}</td><td>3</td><td>Todos los héroes a 9″</td></tr></tbody></table><p class="hwn"><b>Cómo ataca (regla de la casa):</b> al activarse gasta todas sus fichas y elige al azar un hechizo que pueda pagar. Después tira 1d6: con 4 o más, el hechizo surte efecto sobre el héroe más cercano que tenga en línea de visión.</p>
  
@@ -1968,7 +1974,7 @@ function waveCard(){
   old=`<p class="grp">En mesa · oleadas anteriores<span>${n} ${n===1?"unidad":"unidades"}</span></p>`+G.map(x=>armyRow(x.i,x.c,"",[],"")).join("")}
  /* Recién llegadas: la oleada en curso, una pestaña por unidad sorteada. */
  let h="";
- if(w.her)h+=unitRow(1,HER.name,"Q3+ D3+ · Villain, Fear(3), Stealth, Caster(3), Tough("+heraldoTough()+") · "+HER.pts+" pts (estimado)",PLACE.c,ro&&ro.h?[ro.h]:[],"");
+ if(w.her)h+=unitRow(1,HER.name,"Q3+ D3+ · Villain, Fear(3), Stealth, Caster(3), Vida("+heraldoTough()+") · "+HER.pts+" pts (estimado)",PLACE.c,ro&&ro.h?[ro.h]:[],"");
  g.forEach(x=>{h+=armyRow(x.i,x.j.map(j=>({kind:"w",ix:j,m:aliveM(w.c.u[j])})),PLACE[x.a?"a":w.p],ro?x.j.map(j=>ro.u[j]).filter(Boolean):[],x.a?`<i class="tg">Ambush</i>`:"")});
  if(!ARMY.length)h=`<p style="margin:6px 0;font-size:12.5px;color:var(--pbad)">No hay unidades en tu lista. Pégala en «Ejército enemigo».</p>`;
  else if(!g.length)h+=`<p style="margin:6px 0;font-size:12.5px;line-height:1.5;color:var(--pbad)">No quedan copias libres que quepan en esta oleada. Elimina del tablero las unidades que hayan caído y pulsa «Otra composición».</p>`;
@@ -2055,7 +2061,7 @@ function wavePopHTML(P){let us,title,sub,her=false;
  const rr=P.type==="alw"?(S.alw[P.i]&&S.alw[P.i].r):(S.rolls[P.k]&&S.rolls[P.k].u);
  const g=[];us.forEach((e,j)=>{const y=g.find(z=>z.i===e.i);const pl=rr&&rr[j]?posLabel(rr[j]):(e.a?"Ambush: D3 rondas después":"");if(y){y.n++;if(pl)y.pl.push(pl)}else g.push({i:e.i,n:1,amb:!!e.a,pl:pl?[pl]:[]})});
  const rows=g.map(y=>{const a=ARMY[y.i];return`<article class="wi"><header><b>${y.n}× ${esc(a.name)}</b><span>${a.pts} pts c/u</span></header><p class="wis">${a.mod>1?a.mod+" miniaturas · ":""}Calidad ${a.q}+ · Defensa ${a.d}+</p><p class="wpos"><b>Entra:</b> ${esc(y.pl.join(" · ")||"—")}</p><p class="wir"><b>Reglas:</b> ${esc(a.rules||"—")}</p><p class="wir"><b>Armas:</b> ${esc(a.w||"—")}</p>${y.amb?`<p class="wia">Ambush: entra D3 rondas después.</p>`:""}</article>`}).join("");
- const hr=her?`<article class="wi her"><header><b>Heraldo del Umbral</b><span>${HER.pts} pts (estimado)</span></header><p class="wis">Q3+ D3+ · Villain, Fear(3), Stealth, Caster(3), Tough(${heraldoTough()})</p></article>`:"";
+ const hr=her?`<article class="wi her"><header><b>Heraldo del Umbral</b><span>${HER.pts} pts (estimado)</span></header><p class="wis">Q3+ D3+ · Villain, Fear(3), Stealth, Caster(3), Vida(${heraldoTough()})</p></article>`:"";
  return`<button type="button" class="wpx" data-a="wpClose" aria-label="Cerrar la información de la oleada">×</button><p class="alov-l">${esc(title)}</p><h3>${esc(sub)}</h3><p class="alov-n">${us.length+(her?1:0)} ${us.length+(her?1:0)===1?"unidad":"unidades"} en mesa. Al cerrar, la información queda guardada en Oleadas.</p><div class="wlist">${rows}${hr}</div>`}
 /* Resultado del dado de objetivo secundario (ventana). Si la alerta llega a 6, la ventana de refuerzos sale después. */
 function secResult(v){UI.pop=null;prepSec(v);const alw=UI.pop&&UI.pop.type==="alw"?UI.pop:null;const o=DATA.sec[S.sec-1];
@@ -2310,12 +2316,12 @@ function hfWeapon(k){let rng="",atk="",ap="";const spe=[];
 function hfMeds(){const M=$("#hfMeds");if(!M)return;document.body.classList.toggle("hffan",!!HF.fan);if(typeof placeBtab==="function"){placeBtab();requestAnimationFrame(()=>placeBtab())}
  if(!HF.fan){const n=HS.length,sh=HS.slice(0,3);
   M.innerHTML=`<button type="button" class="hf-stack" data-hf="fan" aria-expanded="false" aria-label="Mostrar ${n===1?"el héroe":"los "+n+" héroes"}" style="height:${66+(sh.length-1)*12}px">${sh.map((h,i)=>`<span class="hf-coin" style="top:${(sh.length-1-i)*12}px;z-index:${5-i}">${hfMed(h,"s"+i)}</span>`).join("")}<span class="hf-cnt">${n}</span></button>`;return}
- M.innerHTML=`<button type="button" class="hf-add" data-hf="add" aria-label="Añadir un héroe" title="Añadir héroe">${HI.add}</button><div class="hf-fan">${HS.map((h,i)=>`<button type="button" class="hf-mrow ${HF.open&&i===HF.cur?"on":""}" data-hf="open" data-i="${i}" style="--i:${HS.length-i}" aria-label="Abrir la ficha de ${esc(h.name)}"><span class="hf-nm"><b>${esc(h.name)}</b>${hfKo(h)?`<small class="ko">Inconsciente</small>`:`<small class="${h.st.length?"st":""}">${h.hp}/${h.hpMax} heridas${h.st.length?" · "+h.st.length+" estado"+(h.st.length>1?"s":""):""}</small>`}</span>${hfMed(h,"f"+i)}</button>`).join("")}</div><button type="button" class="hf-cf" data-hf="unfan" aria-label="Recoger los medallones">${HI.x}</button>`}
+ M.innerHTML=`<button type="button" class="hf-add" data-hf="add" aria-label="Añadir un héroe" title="Añadir héroe">${HI.add}</button><div class="hf-fan">${HS.map((h,i)=>`<button type="button" class="hf-mrow ${HF.open&&i===HF.cur?"on":""}" data-hf="open" data-i="${i}" style="--i:${HS.length-i}" aria-label="Abrir la ficha de ${esc(h.name)}"><span class="hf-nm"><b>${esc(h.name)}</b>${hfKo(h)?`<small class="ko">Inconsciente</small>`:`<small class="${h.st.length?"st":""}">${h.hp}/${h.hpMax} de vida${h.st.length?" · "+h.st.length+" estado"+(h.st.length>1?"s":""):""}</small>`}</span>${hfMed(h,"f"+i)}</button>`).join("")}</div><button type="button" class="hf-cf" data-hf="unfan" aria-label="Recoger los medallones">${HI.x}</button>`}
 
 function hfForm(){const h=hfH(),f=(k,l,t="text",o="")=>`<label class="hf-fl"><span>${l}</span><input data-hff="${k}" type="${t}" value="${esc(h[k])}" ${o}></label>`,lk=(k,l)=>`<label class="hf-fl hf-lock"><span>${l} <small>🔒 lo pone el creador de héroes</small></span><input type="number" value="${esc(h[k])}" readonly tabindex="-1" aria-readonly="true"></label>`;
  return`<div class="hf-form"><div class="hf-fr">${f("name","Nombre")}</div><div class="hf-fr">${f("raza","Raza")}${f("prof","Profesión")}</div><div class="hf-fr">${lk("nivel","Nivel")}${lk("pts","Puntos")}</div>
  <div class="hf-fr">${HF_STAT.map(([k,n])=>f(k,n,"number",'min="2" max="6"')).join("")}</div>
- <div class="hf-fr">${f("hpMax","Heridas máx.","number",'min="1" max="40"')}${f("pwMax","Poder máx.","number",'min="0" max="12"')}</div>
+ <div class="hf-fr">${f("hpMax","Vida máx.","number",'min="1" max="40"')}${f("pwMax","Poder máx.","number",'min="0" max="12"')}</div>
  <div class="hf-fl"><span>Retrato</span><div class="hf-row"><label class="hf-upl"><input type="file" accept="image/*" data-hfimg>${h.img?"Cambiar imagen":"Subir imagen"}</label>${h.img?`<button type="button" class="hf-sec" data-hf="noimg">Quitar imagen</button>`:""}</div></div>
  <span class="hf-lbl" style="margin-top:4px">Reglas, habilidades y equipo</span>
  ${h.sk.map((s,i)=>`<div class="hf-skr"><label class="hf-fl"><span>Nombre</span><input data-hfs="${i}" data-sf="n" value="${esc(s.n)}"></label><label class="hf-fl"><span>Tipo</span><select data-hfs="${i}" data-sf="g">${HF_TABS.map(([k,n])=>`<option value="${k}" ${s.g===k?"selected":""}>${n}</option>`).join("")}</select></label><button type="button" class="hf-del" data-hf="del" data-i="${i}" aria-label="Quitar ${esc(s.n)}">${HI.x}</button><label class="hf-fl"><span>Perfil y explicación</span><input data-hfs="${i}" data-sf="k" value="${esc(s.k)}" placeholder="Arma: 24&quot;, A3, AP(1), Rending" style="margin-bottom:6px"><textarea data-hfs="${i}" data-sf="d" placeholder="${esc(hfExplain(Object.assign({},s,{d:""}))||"Qué hace")}">${esc(s.d)}</textarea></label></div>`).join("")}
@@ -2330,7 +2336,7 @@ function hfImporter(){const r=HF.res;
  <li>Nombre: <b>${esc(r.name)}</b>${r.nivel?` · nivel ${r.nivel}`:""}${r.pts?` · ${r.pts} pts`:""}</li>
  ${r.T.raza||r.T.prof?`<li>${[r.T.raza&&"Raza: "+esc(r.T.raza),r.T.prof&&"Profesión: "+esc(r.T.prof)].filter(Boolean).join(" · ")}</li>`:""}
  <li>Calidad ${r.cal}+ · Defensa ${r.def}+ · Fuerza ${r.fue}+ · Destreza ${r.des}+ · Voluntad ${r.vol}+</li>
- ${r.hpMax?`<li>Heridas máx.: ${r.hpMax}${r.pwMax!=null?` · Poder máx.: ${r.pwMax}`:""}</li>`:""}
+ ${r.hpMax?`<li>Vida máx.: ${r.hpMax}${r.pwMax!=null?` · Poder máx.: ${r.pwMax}`:""}</li>`:""}
  ${r.T.rules.length?`<li>Reglas: ${esc(r.T.rules.map(x=>x.n).join(", "))}</li>`:""}${r.T.skills.length?`<li>Habilidades: ${esc(r.T.skills.map(x=>x.n).join(", "))}</li>`:""}
  ${r.T.weap.length?`<li>Armas: ${esc(r.T.weap.map(w=>w.n+(w.k?" ("+w.k+")":"")).join(", "))}</li>`:""}${r.T.cons.length?`<li>Consumibles: ${esc(r.T.cons.map(c=>(c.q>1?c.q+"× ":"")+c.n).join(", "))}</li>`:""}${r.pot!=null?`<li>Pociones de salud: ${r.pot}</li>`:""}
  ${r.afxp!=null?`<li>XP en el creador de héroes: ${r.afxp} (no se copia: la XP de la campaña empieza en 0)</li>`:""}</ul>
@@ -2346,7 +2352,7 @@ function hfSheet(){const h=hfH(),x=hfX(),xm=5*S.d,m=HF.mode;
  return`<div class="hf-v">${head}
  <div class="hf-xp"><span class="hf-lbl"><span>XP de la campaña</span><b>${x+(h.xpx||0)} / ${xm} máx.</b></span><div class="hf-bar"><i style="width:${xm?Math.min(100,(x+(h.xpx||0))/xm*100):0}%"></i></div><small>Se suma sola en la mesa al cumplir objetivos y destruir al jefe${h.xpx?` · ${h.xpx} XP añadidas a mano`:""}.</small></div>
  <details class="hf-man"><summary>Añadir XP y oro de una misión jugada fuera de la web</summary><p class="hf-note">Apunta lo que ha ganado el héroe en una partida en casa. No cambia la mesa.</p><div class="hf-manr"><label class="hf-fl"><span>XP</span><input id="hfmXp" type="number" min="0" value="0"></label><label class="hf-fl"><span>Oro</span><input id="hfmGold" type="number" min="0" value="0"></label></div><button type="button" class="hf-eb" data-hf="addman">Añadir al héroe</button></details>
- <div class="hf-trk"><div class="hf-tk hp"><span class="hf-lbl">Heridas</span><span class="hf-big">${h.hp}<small> / ${h.hpMax}</small></span>${hfStp("hp",h.hp,1)}</div><div class="hf-tk pw"><span class="hf-lbl">Poder</span><span class="hf-big">${h.pw}<small> / ${h.pwMax}</small></span>${hfStp("pw",h.pw,1)}</div></div>
+ <div class="hf-trk"><div class="hf-tk hp"><span class="hf-lbl">Vida</span><span class="hf-big">${h.hp}<small> / ${h.hpMax}</small></span>${hfStp("hp",h.hp,1)}</div><div class="hf-tk pw"><span class="hf-lbl">Poder</span><span class="hf-big">${h.pw}<small> / ${h.pwMax}</small></span>${hfStp("pw",h.pw,1)}</div></div>
  <div class="hf-stt">${HF_STAT.map(([k,n])=>`<div class="${hfDebuff(h,k)?"dn":""}"><b>${esc(h[k])}+</b><span>${n}</span></div>`).join("")}</div>
  <div class="hf-mini"><div><span class="hf-lbl">Pociones</span>${hfStp("pot",h.pot)}</div><div><span class="hf-lbl">Oro</span>${hfStp("gold",h.gold)}</div></div>
  <div style="display:flex;flex-direction:column;gap:8px"><span class="hf-lbl">Estados</span><div class="hf-chips">${HF_ST.map(([k,n])=>`<button type="button" class="hf-chip ${h.st.includes(k)?"on":""}" data-hf="st" data-k="${k}" aria-pressed="${h.st.includes(k)}" aria-describedby="hfst-${k}">${n}<span class="hf-stip" role="tooltip" id="hfst-${k}">${HF_STX[k]}</span></button>`).join("")}</div></div>
@@ -2358,11 +2364,14 @@ function hfPaint(){hfMeds();if(!HF.open)return;$("#hfDb").innerHTML=hfSheet();
  $("#hfSub").textContent=`Héroe ${HF.cur+1} de ${HS.length}`;$("#hfPrev").disabled=HF.cur===0;$("#hfNext").disabled=HF.cur>=HS.length-1}
 function hfOpen(i){HF.cur=i;HF.mode="";HF.tab="regla";HF.res=null;HF.delArm=false;HF.open=true;hfPaint();$("#hfDrw").classList.add("open");$("#hfScrim").classList.add("open");$("#hfDrw").setAttribute("aria-hidden","false");$("#hfDb").scrollTop=0;setTimeout(()=>{const b=$("#hfDrw .hf-xb");if(b)b.focus({preventScroll:true})},80)}
 function hfClose(){if(!HF.open)return;HF.open=false;$("#hfDrw").classList.remove("open");$("#hfScrim").classList.remove("open");$("#hfDrw").setAttribute("aria-hidden","true");hfMeds()}
+/* Taberna del hub: abre las fichas de héroe (medallones en abanico + ficha del primero). La ✕ del abanico la cierra. */
+function hfHub(on){const b=document.body;if(!on){if(!b.classList.contains("hfhub"))return;hfClose();HF.fan=false;b.classList.remove("hfhub");hfMeds();return}
+ b.classList.add("hfhub");HF.fan=true;hfMeds();if(HS.length)hfOpen(0)}
 $("#hfLayer").addEventListener("click",e=>{
  if(e.target.id==="hfScrim"){hfClose();return}
  const b=e.target.closest("[data-hf]");if(!b)return;const a=b.dataset.hf,h=hfH();
  if(a==="fan"){HF.fan=true;hfMeds();return}
- if(a==="unfan"){HF.fan=false;hfMeds();return}
+ if(a==="unfan"){if(document.body.classList.contains("hfhub")){hfHub(false);return}HF.fan=false;hfMeds();return}
  if(a==="add"){HC.open();return}
  if(a==="open"){hfOpen(+b.dataset.i);return}
  if(a==="close"){hfClose();return}
@@ -2411,6 +2420,7 @@ function fabRing(){
 
 %%MISIONES_JS%%
 %%CAMPANAS_JS%%
+%%HUB_JS%%
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */
 (function(){const b=document.getElementById("rotFs");if(!b)return;const de=document.documentElement;
  if(!(de.requestFullscreen&&screen.orientation&&screen.orientation.lock))return;b.hidden=false;
@@ -2420,7 +2430,7 @@ function freeOrient(){try{if(screen.orientation&&screen.orientation.unlock)scree
 function menuOrient(){try{if(document.fullscreenElement&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}
 function buildHome(){HOME.build()}
 function paintHome(){HOME.paint()}
-buildHome();buildSheet();render();
+buildHome();buildSheet();render();HUB.show();
 /* Pantalla de carga del selector de campañas: una vez al abrir la página. Barra de 0 a 100 % con frases graciosas. */
 (function(){const L=document.getElementById("kload");if(!L)return;
  const bar=L.querySelector(".kl-fill"),pct=L.querySelector(".kl-pct"),ph=L.querySelector(".kl-ph"),pb=L.querySelector(".kl-bar");

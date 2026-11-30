@@ -39,10 +39,6 @@
 .midx .s-lock .t{font-style:italic;color:#8a8576}.midx .s-lock .n{color:#8a8576}.midx .s-lock .n::before{opacity:.3}
 .midx .s-done .t::after{content:"";position:absolute;left:-4px;top:2px;width:min(230px,100%);height:22px;background:url(img/mapa/tachon.png) 0 50%/100% 100% no-repeat;opacity:.7;pointer-events:none}
 .mhint{margin:auto 0 12px;font:400 12.5px/1.5 var(--rot);letter-spacing:.18em;color:#a7a08c}
-.mwUnlock{padding:6px 12px;border:1px solid rgba(217,184,108,.5);border-radius:999px;background:rgba(10,13,23,.6);font:400 12px var(--rot);letter-spacing:.12em;color:#d9ccaf;cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
-.mwUnlock:hover,.mwUnlock:focus-visible{border-color:var(--oro);color:var(--hueso);outline:none}
-.mwTest{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
-.mwUnlock:disabled{opacity:.45;cursor:default;border-color:rgba(217,184,108,.25)}
 /* Botón de lore del selector de misiones y su panel «Lo que aún se recuerda» */
 .mlore{display:flex;align-items:center;gap:14px;width:100%;padding:clamp(0px,.7vh,6px) 0;border:0;background:none;color:var(--hueso);text-align:left;cursor:pointer}
 .mlore i{flex:none;width:clamp(34px,5.1vh,46px);height:clamp(34px,5.1vh,46px);background:url(img/mapa/sello.png) center/contain no-repeat;transition:transform .5s cubic-bezier(.3,.7,.2,1)}

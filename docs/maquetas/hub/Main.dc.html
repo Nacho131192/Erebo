@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hub A · La Plaza de las Voces</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
+<style>
+body{margin:0;background:#06070c}
+a{color:#d9b86c}a:hover{color:#f3dc9a}
+.hubA .z{cursor:pointer;outline:none}
+.hubA .zl{opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;pointer-events:all}
+.hubA .zo{opacity:0;transition:opacity .45s ease;fill:none;stroke:#f3dc9a;stroke-width:2.4;stroke-linejoin:round}
+.hubA .z:hover .zl,.hubA .z:focus-visible .zl{opacity:1}
+.hubA .z:hover .zo,.hubA .z:focus-visible .zo{opacity:.9}
+.hubA .sg{scale:.8;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .35s;transform-box:fill-box;transform-origin:50% 0}
+.hubA .z:hover .sg,.hubA .z:focus-visible .sg{transform:rotate(-2.2deg) translateY(-2px)}
+.hubA .bd{fill:#e6d3a8;stroke:#2b1d12;stroke-width:1.6;transition:fill .35s}
+.hubA .z:hover .bd,.hubA .z:focus-visible .bd{fill:#f8e9be}
+.hubA .bdg{opacity:0;transition:opacity .35s}
+.hubA .z:hover .bdg,.hubA .z:focus-visible .bdg{opacity:1}
+.hubA .ch{stroke:#2b1d12;stroke-width:2;stroke-dasharray:3 3}
+.hubA .ic{fill:none;stroke:#2b1d12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hubA .nm{font-family:"IM Fell English SC",Georgia,serif;font-size:21px;fill:#22170e}
+.hubA .sb{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:13.5px;fill:#5a4326}
+.hubA.solohover .sg{opacity:0}
+.hubA.solohover .z:hover .sg,.hubA.solohover .z:focus-visible .sg{opacity:1}
+.hubA .fl{mix-blend-mode:screen;pointer-events:none;animation:flA 2.6s ease-in-out infinite}
+.hubA .fl.b{animation-duration:1.7s;animation-delay:-.6s}
+.hubA .fl.c{animation-duration:3.4s;animation-delay:-1.3s}
+@keyframes flA{0%,100%{opacity:.55}30%{opacity:.9}55%{opacity:.62}78%{opacity:.98}}
+.hubA.quieto .fl{animation:none;opacity:.7}
+@media (prefers-reduced-motion:reduce){.hubA .fl{animation:none;opacity:.7}.hubA .sg{transition:none}}
+</style>
+</helmet>
+<div class="hubA {{ modo }}" style="position: relative; width: 1680px; height: 720px; overflow: hidden; background: #06070c; font-family: 'IM Fell English', Georgia, serif; color: #e4dccb">
+<img src="/_blob/dc04c5c096c20b3200ed759a38e2153a" alt="" style="position: absolute; left: 0; top: 0; width: 1680px; height: 720px; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 85% at 50% 52%, rgba(6,7,12,0) 55%, rgba(6,7,12,.55) 100%)"></div>
+<svg viewBox="0 0 1792 768" width="1680" height="720" role="group" aria-label="La Plaza de las Voces de Varek's Hold" style="position: absolute; left: 0; top: 0; display: block">
+<defs>
+<radialGradient id="aWarm" cx="50%" cy="62%" r="65%"><stop offset="0" stop-color="#ffd98f" stop-opacity=".55"></stop><stop offset=".6" stop-color="#d9a24c" stop-opacity=".22"></stop><stop offset="1" stop-color="#d9a24c" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="aFire" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb35a" stop-opacity=".75"></stop><stop offset=".45" stop-color="#ff7a2a" stop-opacity=".28"></stop><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"></stop></radialGradient>
+<filter id="aInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="d"></feMergeNode></feMerge></filter>
+<filter id="aSign" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="g"></feGaussianBlur><feFlood flood-color="#ffcf73" flood-opacity=".85"></feFlood><feComposite in2="g" operator="in"></feComposite></filter>
+<filter id="aRough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</defs>
+<g aria-hidden="true">
+<circle class="fl" cx="700" cy="600" r="120" fill="url(#aFire)"></circle>
+<circle class="fl b" cx="1297" cy="285" r="55" fill="url(#aFire)"></circle>
+<circle class="fl c" cx="1440" cy="455" r="45" fill="url(#aFire)"></circle>
+<circle class="fl b" cx="1680" cy="410" r="45" fill="url(#aFire)"></circle>
+<circle class="fl c" cx="372" cy="500" r="40" fill="url(#aFire)"></circle>
+</g>
+
+<a class="z" href="#campanas" aria-label="La Puerta: campañas">
+<polygon class="zl" fill="url(#aWarm)" points="0,525 90,495 200,490 300,530 355,640 360,768 0,768"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="0,525 90,495 200,490 300,530 355,640 360,768 0,768"></polygon>
+<g transform="translate(180,600)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M4 21V10a8 8 0 0 1 16 0v11M8 21v-9a4 4 0 0 1 8 0v9M2 21h20"></path></g>
+<text class="nm" x="-56" y="28">La Puerta</text>
+<text class="sb" x="-56" y="47">Campañas</text>
+</g></g>
+</a>
+
+<a class="z" href="#heroes" aria-label="La Posada: héroes">
+<polygon class="zl" fill="url(#aWarm)" points="0,130 200,110 330,330 300,470 0,480"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="0,130 200,110 330,330 300,470 0,480"></polygon>
+<g transform="translate(160,215)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6"></path></g>
+<text class="nm" x="-56" y="28">La Posada</text>
+<text class="sb" x="-56" y="47">Héroes</text>
+</g></g>
+</a>
+
+<a class="z" href="#taberna" aria-label="La Taberna: rumores y encargos">
+<polygon class="zl" fill="url(#aWarm)" points="300,330 430,220 540,400 540,660 330,660"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="300,330 430,220 540,400 540,660 330,660"></polygon>
+<g transform="translate(425,395)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M5 8h9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 2-3 4-2 1-2 4-2 5 0"></path></g>
+<text class="nm" x="-56" y="28">La Taberna</text>
+<text class="sb" x="-56" y="47">Rumores y encargos</text>
+</g></g>
+</a>
+
+<a class="z" href="#tienda" aria-label="La Tienda: comprar y vender">
+<polygon class="zl" fill="url(#aWarm)" points="520,360 610,430 610,640 530,650"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="520,360 610,430 610,640 530,650"></polygon>
+<g transform="translate(600,300)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7"></path></g>
+<text class="nm" x="-56" y="28">La Tienda</text>
+<text class="sb" x="-56" y="47">Comprar y vender</text>
+</g></g>
+</a>
+
+<a class="z" href="#herreria" aria-label="La Herrería: forja y mejoras">
+<polygon class="zl" fill="url(#aWarm)" points="590,500 650,460 700,455 760,520 850,600 850,660 560,660"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="590,500 650,460 700,455 760,520 850,600 850,660 560,660"></polygon>
+<g transform="translate(790,410)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M3 8h13c0 3 2 4 5 4v1h-6l-1 3h3v3H6v-3h3l-1-3C5 13 3 11 3 8z"></path></g>
+<text class="nm" x="-56" y="28">La Herrería</text>
+<text class="sb" x="-56" y="47">Forja y mejoras</text>
+</g></g>
+</a>
+
+<a class="z" href="#mercado" aria-label="El Mercado Mayor: gremios y lonjas">
+<polygon class="zl" fill="url(#aWarm)" points="905,520 1060,470 1240,490 1320,520 1320,670 930,670"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="905,520 1060,470 1240,490 1320,520 1320,670 930,670"></polygon>
+<g transform="translate(1100,400)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"></path></g>
+<text class="nm" x="-56" y="28">El Mercado</text>
+<text class="sb" x="-56" y="47">Gremios y lonjas</text>
+</g></g>
+</a>
+
+<a class="z" href="#horda" aria-label="La Brecha: vigilia sin fin, oleadas infinitas">
+<polygon class="zl" fill="url(#aWarm)" points="880,150 1100,120 1170,140 1170,330 900,330"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="880,150 1100,120 1170,140 1170,330 900,330"></polygon>
+<g transform="translate(1020,230)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M3 12c2-4 5-4 9 0s7 4 9 0c-2-4-5-4-9 0s-7 4-9 0zM6 4l2 3M12 2v3M18 4l-2 3"></path></g>
+<text class="nm" x="-56" y="28">La Brecha</text>
+<text class="sb" x="-56" y="47">Vigilia sin fin</text>
+</g></g>
+</a>
+
+<a class="z" href="#muro" aria-label="Cuartel del Muro: los Custodios">
+<polygon class="zl" fill="url(#aWarm)" points="1170,80 1255,120 1340,280 1340,500 1250,480 1175,470"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="1170,80 1255,120 1340,280 1340,500 1250,480 1175,470"></polygon>
+<g transform="translate(1262,300)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4M12 12.5h.01"></path></g>
+<text class="nm" x="-56" y="28">El Muro</text>
+<text class="sb" x="-56" y="47">Los Custodios</text>
+</g></g>
+</a>
+
+<a class="z" href="#filo" aria-label="Cuartel del Filo: contratos">
+<polygon class="zl" fill="url(#aWarm)" points="1380,220 1700,70 1792,90 1792,700 1400,700"></polygon>
+<polygon class="zo" filter="url(#aInk)" points="1380,220 1700,70 1792,90 1792,700 1400,700"></polygon>
+<g transform="translate(1590,250)"><g class="sg">
+<path class="ch" d="M-60 -26 L-60 0 M60 -26 L60 0"></path>
+<rect class="bdg" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aSign)"></rect>
+<rect class="bd" x="-108" y="0" width="216" height="60" rx="6" filter="url(#aRough)"></rect>
+<g class="ic" transform="translate(-98,12) scale(1.45)"><path d="M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3"></path></g>
+<text class="nm" x="-56" y="28">El Filo</text>
+<text class="sb" x="-56" y="47">Cuartel y contratos</text>
+</g></g>
+</a>
+</svg>
+<div style="position: absolute; left: 0; top: 0; padding: 24px 140px 70px 34px; pointer-events: none; background: radial-gradient(ellipse 100% 100% at 0% 0%, rgba(6,7,12,.86) 0%, rgba(6,7,12,.6) 45%, rgba(6,7,12,0) 78%)">
+<p style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-size: 14px; letter-spacing: .2em; color: #c7b68f">Varek’s Hold</p>
+<h1 style="margin: 2px 0 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 29px; letter-spacing: .04em; color: #f3dc9a">La Plaza de las Voces</h1>
+<p style="margin: 5px 0 0; font-style: italic; font-size: 16px; color: #e4dccb">Elige a dónde ir.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"letreros":{"editor":"enum","options":["siempre","al pasar el ratón"],"default":"siempre","section":"Maqueta"},"ambiente":{"editor":"boolean","default":true,"section":"Maqueta"},"$preview":{"width":1680,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const solo = (this.props.letreros ?? 'siempre') !== 'siempre';
+const amb = this.props.ambiente ?? true;
+return { modo: (solo ? 'solohover' : '') + (amb ? '' : ' quieto') };
+}
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 | Español | Inglés | Tipo | Descripción |
 | --- | --- | --- | --- |
-| Resistente(X) | Tough(X) | Regla especial | La miniatura aguanta X heridas antes de morir. Un enemigo con Resistente(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar. |
+| Vida(X) | Tough(X) | Regla especial | La miniatura aguanta X heridas antes de morir. Un enemigo con Vida(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar. |
 | Espíritu empíreo | Empyrean Spirit | Regla especial | Si la mayoría de las miniaturas de la unidad la tienen, las unidades enemigas que les disparen desde más de 9" o las carguen desde más de 6" tienen −1 a impactar. |
 | Espíritu empíreo mejorado | Enhanced Empyrean Spirit | Regla especial | Como Espíritu empíreo, pero los enemigos que ataquen a la unidad siempre tienen −1 a impactar, sin importar la distancia. |
 | Etéreo | Ethereal | Regla especial | Una vez por activación, antes de atacar, puedes colocar esta miniatura donde quieras, totalmente dentro de 6" de su posición. Si lo haces, se mueve −6" al Avanzar y −6" al Correr o Cargar hasta que acabe esa activación. |
@@ -47,7 +47,7 @@
 | Atormentador | Tormentor | Mejora / aura | En los héroes da el Aura de Implacable; en el Jinete del Vacío da Emboscada. |
 | Celador | Warden | Mejora / aura | Mejora que da Aura de Escudado. |
 | Caballero | Knight | Mejora / aura | Mejora que da Aura de Espíritu empíreo mejorado. |
-| Aturdido | Shaken | Término | La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Resistente(9) o más no pueden quedar Aturdidos. |
+| Aturdido | Shaken | Término | La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Vida(9) o más no pueden quedar Aturdidos. |
 | Fatigada | Fatigued | Término | Tras un combate cuerpo a cuerpo en el que atacó, la unidad solo impacta con resultados sin modificar de 6 hasta el final de la ronda, y esos impactos no cuentan como 6 para reglas especiales. |
 | A · Cal. · Def. | A / Qua / Def | Término | A = número de ataques (dados). Cal. = Calidad: resultado mínimo en un dado para impactar. Def. = Defensa: resultado mínimo para bloquear un impacto. Un 6 siempre tiene éxito y un 1 siempre falla. |
 | Protección etérea (1) | Ethereal Warding | Hechizo | Elige una unidad amiga a 12": obtiene Espíritu empíreo mejorado una vez (la siguiente vez que se aplicaría). |

@@ -51,3 +51,12 @@ Objetivo: que las sesiones no se queden sin contexto por leer archivos enormes e
 ## Tablero virtual — tanda del 2026-11-30 (sin confirmar en git)
 Cambios en `tablero.js`/`tablero.css` (regenerado con `build.py`): causas de modificadores y efectos en el duelo, habilidades sin acción (`noAct`) y regla de 3″ con aliados, evento XP único, reglas de arma (Preciso, Destructivo, Aplastar, Anti-Cover, Contraataque), columna izquierda plegable desde 901 px, botonera a la izquierda. Detalle en `docs/notas/tablero-virtual.md` §8. Probado en el navegador (1024 px): habilidades, disparo, defensa y turno de la IA sin errores de JS. **Sin probar**: Limitado y Contraataque (Impact), Destructivo con dado real, Smash, habilidades de aliados.
 Pendiente: descripciones de Lacerar, Fragmentar, Azote, Fractura, Desintegrar, Purgar, Aniquilar, Pinchar, Demoler, Limitado, Peligroso (las tiene que pasar Nacho).
+
+## Fase 1 de la hoja de ruta (2026-11-30)
+Hecho: Vida (renombrado), moral (1/4 o 1/3 y huida), contraataque tras la acción, una arma por acción, derrota, botones temporales fuera. Detalle en `docs/notas/tablero-virtual.md` (final). Regenerado con `py src/template/build.py`. Pendiente de probar a mano: moral con vida 3/9/18 y contraataque con dado real.
+
+## Hub de Varek's Hold (2026-11-30, en maqueta)
+Lienzo https://claude.ai/artifact/1D23rGgytNLGHzBdYTMmzV. Nacho eligió la C; tanda 2 publicada (C2 con 5 láminas e iconos con info, galería de 13 para mezclar). Elegida C2 lámina I, ya pulida: `assets/hub-pie-del-muro.jpg`. Siguiente: llevar el hub a la web tras la carga. Detalle en `docs/notas/web-diseno.md` §9. No se ha tocado la web.
+
+## Hub en la web (2026-11-30)
+Hecho: `#hub` es la primera pantalla tras la carga (`hub.js`/`hub.css`, lámina `src/img/hub/pie-del-muro.jpg`). Puerta → campañas, Taberna → fichas de héroe, resto «próximamente». Héroes fuera de la misión; mesa de juego oculta (NO borrar). «Heridas» → «Vida» también en las fichas de héroe. Pendiente: pantallas de Herrería, Mercado, Tienda, Muro, Filo, Brecha y Posada; al publicar el artefacto, subir `img/hub/pie-del-muro.jpg`.

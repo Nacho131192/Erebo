@@ -144,7 +144,7 @@ function statsFor(t,c){
   return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod,lanz:m.lanz,hab:m.hab,
     dc:t.cal-v(t.cal,m.cal),df:6-v(6,m.fue),dd:6-v(6,m.des),dv:6-v(6,m.vol)};
 }
-const hpTxt=r=>{const a=r.types.map(t=>t.tough);const lo=Math.min(...a),hi=Math.max(...a);return "Resistente "+(lo===hi?lo:lo+"–"+hi)};
+const hpTxt=r=>{const a=r.types.map(t=>t.tough);const lo=Math.min(...a),hi=Math.max(...a);return "Vida "+(lo===hi?lo:lo+"–"+hi)};
 const profTxt=r=>r.types.length+" perfil"+(r.types.length>1?"es":"");
 
 function statGrid(t,c,cls=""){
@@ -170,14 +170,14 @@ const RG={
 "Contraataque":["Counter","Golpea primero cuando la cargan, salvo que la unidad esté fatigada."],
 "Afianzado":["Brace","Los enemigos que cargan restan {x} a sus tiradas de Impacto, salvo que la unidad esté fatigada."],
 "Aplastar":["Smash","Si ataca desde más de la mitad de su alcance, el objetivo repite los 6 naturales de Defensa."],
-"Destructivo":["Destructive","Contra unidades que conservan más de la mitad de su tamaño (o de su Resistente), los impactos ganan AP(+1)."],
+"Destructivo":["Destructive","Contra unidades que conservan más de la mitad de su tamaño (o de su Vida), los impactos ganan AP(+1)."],
 "Estocada":["Thrust","Al cargar, +1 a impactar y AP(+1) en cuerpo a cuerpo."],
 "Indirecto":["Indirect","Al disparar con una acción de Mantener posición, puede apuntar a enemigos sin línea de visión e ignora la cobertura que bloquea la vista."],
 "Parada":["Parry","Al recibir impactos en cuerpo a cuerpo, tira {x} dados por miniatura (hasta tantos como impactos). Cada 6+ anula un impacto."],
 "Triturar":["Shred","Por cada 1 natural en las tiradas de bloqueo del objetivo, el arma causa 1 herida extra."],
 "Preciso":["Precise","+1 a impactar."],
 /* ficha */
-"Resistente":["Tough","Heridas que aguanta antes de quedar inconsciente. Es el valor de Heridas de la ficha."],
+"Vida":["Tough","Puntos de vida: lo que aguanta antes de caer. Es la Vida de la ficha."],
 "Lanzador":["Caster","Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."],
 /* reglas de raza */
 "Afortunado":["Lucky","Al disparar o cargar a enemigos a más de 9″ (disparo) o 6″ (carga), cada 6 natural al impactar causa 1 impacto extra."],
@@ -185,7 +185,7 @@ const RG={
 "Andarín":["Strider","Ignora los efectos del terreno difícil."],
 "Arrasar":["Ravage","Una vez por ronda, en su turno de golpear en cuerpo a cuerpo y antes de atacar, tira {x} dados (si no está fatigada). Por cada 6+ el objetivo sufre 1 herida."],
 "Asalto de la unión":["Union Assault","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
-"Asesino cuerpo a cuerpo":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Resistente(3) o más."],
+"Asesino cuerpo a cuerpo":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."],
 "Bendición angélica":["Angelic Blessing","Cada herida que recibe se tira aparte: si es de un hechizo se ignora con 2+; si no, y la disparan o cargan desde lejos (más de 9″ o 6″), se ignora con 6+."],
 "Bestial":["Bestial","Al atacar, el objetivo repite los 6 naturales de Defensa."],
 "Bucanero":["Buccaneer","+1 a impactar al disparar a enemigos a más de 9″."],
@@ -271,7 +271,7 @@ function weaponBlock(t,compact){
   const lab=[];ws.forEach(w=>{if(w.ap!=="—"&&!lab.includes("AP("+w.ap+")"))lab.push("AP("+w.ap+")");w.spe.forEach(s=>{if(!lab.includes(s))lab.push(s)})});
   return tbl+(lab.length?`<dl class="ex">${lab.map(exRow).join("")}</dl>`:"");
 }
-const ruleItems=(t,c)=>{const a=["Resistente("+t.tough+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
+const ruleItems=(t,c)=>{const a=["Vida("+t.tough+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
 function rulesBlock(t,c,compact){
   const items=ruleItems(t,c);
   if(compact)return `<div class="hc-chips">${items.map(x=>`<span class="chip ${/^Lanzador/.test(x)?"sp":""}">${esc(x)}</span>`).join("")}</div>`;
@@ -445,7 +445,7 @@ function goSheet(){
 function buildHero(){
   const r=R(),t=T(),c=C(),s=statsFor(t,c),A=art(r,c);
   const sk=[];
-  ruleItems(t,c).filter(x=>!/^Resistente/.test(x)).forEach(x=>{const g=rtext(x);sk.push({g:"regla",n:x,k:"",d:g.t})});
+  ruleItems(t,c).filter(x=>!/^Vida/.test(x)).forEach(x=>{const g=rtext(x);sk.push({g:"regla",n:x,k:"",d:g.t})});
   if(c.feat)sk.push({g:"regla",n:c.feat.n,k:"Dote de clase",d:c.feat.t});
   ST.picks.slice().sort((a,b)=>a-b).forEach(i=>{const k=allSkills(c)[i];sk.push({g:"hab",n:k.n,k:k.a.split(" ")[0],d:k.t})});
   parseW(t.w).forEach(w=>{

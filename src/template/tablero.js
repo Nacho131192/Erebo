@@ -763,9 +763,12 @@ function wound(B,n){if(n<=0)return;if(B.kind==="h"){B.h.hp=Math.max(0,B.h.hp-n);
    2026-11-20; la norma dice a la mitad o menos y también para héroes):
    - Héroes: no tiran moral nunca.
    - Unidades de varias miniaturas: solo cuando le queda UNA miniatura.
-   - Unidades de una sola miniatura: cuando ha perdido 2/3 o más de sus heridas (le queda 1/3 o menos). */
+   - Unidades de una sola miniatura (todos los enemigos): cuando le queda un cuarto de su vida o menos (un tercio si la vida es menor de 4).
+   - Si falla, huye y sale de la mesa. */
+/* Umbral de vida para tirar moral: un cuarto de la vida máxima; si es muy baja para dividirla en cuartos (menos de 4), un tercio. Mínimo 1. */
+const moraleLimit=t=>Math.max(1,Math.floor(t>=4?t/4:t/3));
 async function morale(B,took,fear){if(B.kind==="h"||B.ko()||took<=0)return null;let half,why;
- {const u=B.g;if(u.m0>1){half=Math.ceil(Math.max(0,u.hp-fear*u.t)/u.t)<=1;why="Solo le queda una miniatura"}else{half=u.hp-fear<=u.t/3;why="Ha perdido 2/3 o más de sus heridas"}}
+ {const u=B.g;if(u.m0>1){half=Math.ceil(Math.max(0,u.hp-fear*u.t)/u.t)<=1;why="Solo le queda una miniatura"}else{const lim=moraleLimit(u.t);half=u.hp-fear<=lim;why=`Le queda ${lim} de vida o menos`}}
  if(!half)return null;
  const m=moraleMod(B),pass=x=>!B.sh()&&(x===6||(x!==1&&x+m>=qMor(B)));
  const[r]=await rollDice({n:1,own:B.kind==="h",ph:"mor",by:B.id,title:`Moral de ${B.name}`,sub:`${why}. Calidad ${qMor(B)}+${m?(m>0?", +":", ")+m:""}${B.sh()?" · Aturdida: falla seguro":""}`,need:`${Math.max(2,Math.min(6,qMor(B)-m))}+ aguanta`,ok:pass});
@@ -794,10 +797,10 @@ async function fight(A,B,kind,fo){G.offerIgnore=null;camFrame([[A.x,A.y],[B.x,B.
  let tA=0,tB=0;
  if(!melee){tB+=await res(A,B,wA,{},"dispara")}
  else{/* Cuerpo a cuerpo: una sola ronda. Ataca el que activa y el defensor solo tira para bloquear; no devuelve golpes. */
-  /* Contraataque (Counter): quien lo tiene, si no está agotado ni aturdido, golpea primero cuando lo cargan. */
-  if(ch&&!B.ko()&&hasCounter(B)&&!isFat(B)&&!B.sh()){const wc=oneW(B,A,B.ws.filter(isMelee),true,false);
-   if(wc.length){const t=`${B.name}: Contraataque, golpea primero a ${A.name} (${wc[0].n}).`;log(t,"hr");duNote({ph:"fx",txt:t});tA+=await res(B,A,wc,{melee:true,charge:false},"contraataca")}}
+  /* Primero golpea quien activa. Después, si el defensor sigue en pie y tiene Contraataque (no agotado ni aturdido), contraataca. */
   if(!A.ko())tB+=await res(A,B,wA,{melee:true,charge:ch,pre:fo&&fo.pre},"golpea");
+  if(ch&&!A.ko()&&!B.ko()&&hasCounter(B)&&!isFat(B)&&!B.sh()){const wc=oneW(B,A,B.ws.filter(isMelee),true,false);
+   if(wc.length){const t=`${B.name}: Contraataque, responde al golpe de ${A.name} (${wc[0].n}).`;log(t,"hr");duNote({ph:"fx",txt:t});tA+=await res(B,A,wc,{melee:true,charge:false},"contraataca")}}
   if(!fxHas(A,"nofat"))A.g.fat=G.round;if(!B.ko()&&!fxHas(B,"nofat"))B.g.fat=G.round;
   /* si nadie cae, el que carga se separa 1″ */
   if(ch&&!A.ko()&&!B.ko()){const dx=A.x-B.x,dy=A.y-B.y,l=Math.hypot(dx,dy)||1,p=tOut([A.x+dx/l*BIN,A.y+dy/l*BIN]);A.g.x=p[0];A.g.y=p[1]}}
@@ -1466,7 +1469,7 @@ function duCard(a,side,role,w){const hero=a.kind==="h",boss=!hero&&a.g.boss,[hp,
   <div class="du-art">${art}<span class="du-role">${role}</span>${!hero&&a.g.m0>1?`<span class="du-cnt">×${a.models()}</span>`:""}<div class="du-hitfx"></div></div>
   <div class="du-plate"><b>${esc(a.name)}</b><small>${sub}</small></div>
   <div class="du-stats"><span class="du-st${key==="q"?" key":""}"><small>Calidad</small><b>${a.q}+</b></span><span class="du-st${key==="d"?" key":""}"><small>Defensa</small><b>${a.d}+</b></span><span class="du-st"><small>Heridas</small><b class="du-hpv">${hp}/${mx}</b></span></div>
-  <div class="du-hp" role="meter" aria-label="Heridas que le quedan" aria-valuemin="0" aria-valuemax="${mx}" aria-valuenow="${hp}"><i class="du-hpg" style="width:${pct}%"></i><i class="du-hpb" style="width:${pct}%"></i></div>
+  <div class="du-hp" role="meter" aria-label="Vida que le queda" aria-valuemin="0" aria-valuemax="${mx}" aria-valuenow="${hp}"><i class="du-hpg" style="width:${pct}%"></i><i class="du-hpb" style="width:${pct}%"></i></div>
   ${wl}${rl.length?`<p class="du-rules">${rl.map(r=>`<i>${esc(esN(r))}</i>`).join("")}</p>`:""}<p class="du-tags">${duTags(a)}</p></div><div class="du-stamp" aria-hidden="true"></div></article>`}
 function duHTML(){const D=U.duel,o=D.o||{},A=actor(D.a),B=D.b?actor(D.b):null,K=DU_K[D.kind];
  const sub=D.kind==="melee"?(o.charge?"Carga":"Ataque en contacto"):D.kind==="shoot"?(o.hold?"Mantener y disparar":"Disparo"):(A.kind==="h"?"Lanzador":"Lanzador de los Borrados");
@@ -1552,7 +1555,7 @@ function duFightInfo(L,A,B){const tB=L.tB||0,good=A.kind==="h"?tB>0:tB===0;const
  L.steps.forEach(s=>{if(s.crit)lines.push(`${s.crit} ${s.crit>1?"impactos críticos":"impacto crítico"}: solo se salvan con 6.`);(s.extra||[]).forEach(e=>lines.push(`Explosión: ${e.to.name} recibe ${e.hits} impactos y sufre ${e.wounds} ${e.wounds===1?"herida":"heridas"}.`))});
  (L.morale||[]).forEach(m=>lines.push(m+"."));const[hp,mx]=B?duHp(B):[0,0];
  const fled=(L.morale||[]).some(m=>/huye/.test(m))?[B.id]:[];
- return{big:tB?`${tB} ${tB===1?"herida":"heridas"}`:L.steps.some(s=>s.hits>0)?"Sin heridas":"Sin impactos",sub:B?(B.ko()?`${B.name} ${B.kind==="h"?"cae inconsciente":fled.length?"huye del combate":B.g.boss?"se desvanece":"queda destruida"}`:`${B.name} queda con ${hp} de ${mx} heridas`):"",lines:lines.slice(0,4),tone:good?"good":"bad",fled}}
+ return{big:tB?`${tB} ${tB===1?"herida":"heridas"}`:L.steps.some(s=>s.hits>0)?"Sin heridas":"Sin impactos",sub:B?(B.ko()?`${B.name} ${B.kind==="h"?"cae inconsciente":fled.length?"huye del combate":B.g.boss?"se desvanece":"queda destruida"}`:`${B.name} queda con ${hp} de ${mx} de vida`):"",lines:lines.slice(0,4),tone:good?"good":"bad",fled}}
 
 const pendingHeroes=()=>G.heroes.filter(gh=>{const a=actor(gh.id);return a&&!a.ko()&&gh.act!==2});
 function primHTML(){const P=U.prim;if(!P)return"";const el=Math.max(0,(Date.now()-P.t0)/1000);
@@ -1832,8 +1835,7 @@ const ICO={moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',sun:'<circl
  hold:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',extra:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
 function head(){const live=G.phase!=="setup"&&G.phase!=="deploy",ci=PH.findIndex(p=>p[0]===G.phase),T=G.tracks||[];
  const steps=live?`<ol class="tv-steps">${PH.map(([k,l],i)=>{const cur=G.phase===k,past=ci>i,skip=k==="event"&&G.phase!=="event"&&!(G.ev&&G.ev.r===G.round);return`<li class="${cur?"cur":""}${past?" past":""}${skip&&!cur?" skip":""}">${past&&!skip?SVGI(ICO.check):""}${k==="event"?"Evento":l}</li>`}).join("")}</ol>`:"";
- const dev=G.phase!=="setup"&&G.phase!=="deploy"&&!G.prim&&!G.over;
- const menu=U.pmenu?`<div class="tv-pmenu" role="menu"><button type="button" role="menuitem" class="${U.sure?"arm":""}" data-tv="reset">${U.sure?"¿Seguro? Pulsa otra vez":"Nueva partida"}</button>${dev?`<button type="button" role="menuitem" data-tv="devprim" title="TEMPORAL: solo para pruebas del autor">Cumplir objetivo principal (prueba)</button>`:""}</div>`:"";
+ const menu=U.pmenu?`<div class="tv-pmenu" role="menu"><button type="button" role="menuitem" class="${U.sure?"arm":""}" data-tv="reset">${U.sure?"¿Seguro? Pulsa otra vez":"Nueva partida"}</button></div>`:"";
  return`<header class="tv-head"><button type="button" class="tv-x" data-tv="close" aria-label="Cerrar el tablero virtual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="tv-tt"><small>Érebo · Misión I</small><b>El pueblo vacío</b></div>${steps||"<span></span>"}
  ${live?`<div class="tv-stat"><span><small>Ronda</small><b>${G.round}</b></span><span class="tv-tod ${tod()}"><small>Luz</small><b>${SVGI(tod()==="Noche"?ICO.moon:ICO.sun)}${tod()}</b></span><span><small>Alerta ${G.al}/6</small>${pips()}</span><span class="tv-rk${G.prim?" ok":""}"><small>Rastros</small><b>${T.filter(t=>t.on).length}<em>/${T.length||2}</em></b></span></div>`:"<span></span>"}
@@ -2279,8 +2281,8 @@ const enemyPic=a=>`<div class="tv-epic" aria-hidden="true"><svg viewBox="0 0 120
 function unitInfo(id){const a=actor(id);if(!a)return"";const u=a.kind==="u"?a.g:null;
  /* Ventana flotante con la X en la esquina (petición de Nacho, 2026-11-20); se cierra también tocando fuera o con Escape. */
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="noinfo"></div><section class="tv-hmod tv-umod" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(a.name)}"><button type="button" class="tv-ix" data-tv="noinfo" aria-label="Cerrar">×</button><p class="tv-lab">${a.kind==="h"?"Héroe":"Unidad enemiga"}</p><b class="tv-in">${esc(a.name)}</b>${a.kind==="h"?"":enemyPic(a)}
- <div class="tv-qd"><span><small>Calidad</small>${a.q}+</span><span><small>Defensa</small>${a.d}+</span><span><small>${u?"Miniaturas":"Heridas"}</small>${u?a.models()+"/"+u.m0:a.h.hp+"/"+a.h.hpMax}</span><span><small>Mueve</small>${speed(a).map(inch).join(" / ")}</span></div>
- ${u?`<p class="tv-sub">Tough(${u.t}) por miniatura · ${u.hp} heridas por recibir${u.sh?" · <b>Aturdida</b>":""}${u.fat===G.round?" · agotada":""}</p>`:""}
+ <div class="tv-qd"><span><small>Calidad</small>${a.q}+</span><span><small>Defensa</small>${a.d}+</span><span><small>Vida</small>${u?u.hp+"/"+u.m0*u.t:a.h.hp+"/"+a.h.hpMax}</span><span><small>Mueve</small>${speed(a).map(inch).join(" / ")}</span></div>
+ ${u?`<p class="tv-sub">Vida ${u.hp} de ${u.m0*u.t}${u.sh?" · <b>Aturdida</b>":""}${u.fat===G.round?" · agotada":""}</p>`:""}
  ${fxRow(a.g)}${a.rules?`<p class="tv-lab">Reglas · toca una para ver qué hace</p>${rulePops(a)}`:""}<table class="tv-wt"><tr><th>Arma</th><th>RNG</th><th>ATK</th><th>AP</th><th>SPE</th></tr>${(a.wsAll||a.ws).map(w=>`<tr${a.ws.includes(w)||!a.wsAll?"":' class="spent"'}><td>${esc(w.n)}${a.wsAll&&!a.ws.some(x=>x.n===w.n)?" · gastada":""}</td><td>${w.rng?w.rng+"″":"—"}</td><td>A${w.a*w.x}${u&&u.m0>1?`<small> · ${nAtk(a,w)} dados ahora</small>`:""}</td><td>${w.ap||"—"}</td><td>${w.sp.length?w.sp.map(x=>wpop(a.id,x)).join(" "):"—"}</td></tr>`).join("")}</table></section></div>`}
 function evCard(){const e=G.ev;const die=v=>`<span class="tv-die${v?"":" q"}">${v?dots(v):"?"}</span>`;
  if(!e||e.r!==G.round)return`<div class="tv-ev"><p class="tv-lab">Evento de la Ruptura · ronda ${G.round}</p><div class="tv-dd">${die(0)}${die(0)}</div><p>Se tiran dos dados de uno en uno: el primero son las decenas y el segundo las unidades. Su efecto dura solo esta ronda.</p><button type="button" class="tv-btn big" data-tv="evask">Tirar el evento</button></div>`;
@@ -2318,7 +2320,7 @@ function heroModal(){const gh=G.heroes.find(x=>x.id===U.hinfo),h=gh&&heroOf(gh);
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="hiclose"></div><section class="tv-hmod" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(h.name)}">
   <header class="tv-hmh"><span class="tv-hpic">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div><p class="tv-lab">${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</p><b class="tv-in">${esc(h.name)}</b><small class="tv-sub">${esc(h.raza||"")}${h.pts?" · "+h.pts+" pts":""}</small></div><button type="button" class="tv-ix" data-tv="hiclose" aria-label="Cerrar">×</button></header>
   <div class="tv-qd"><span><small>Calidad</small>${h.cal}+</span><span><small>Defensa</small>${h.def}+</span><span><small>Fuerza</small>${h.fue}+</span><span><small>Destreza</small>${h.des}+</span><span><small>Voluntad</small>${h.vol}+</span></div>
-  <div class="tv-qd"><span><small>Heridas</small>${h.hp}/${h.hpMax}</span><span><small>Poder</small>${h.pw}/${h.pwMax}</span><span><small>Pociones</small>${h.pot||0}</span><span><small>Oro</small>${h.gold||0}</span></div>
+  <div class="tv-qd"><span><small>Vida</small>${h.hp}/${h.hpMax}</span><span><small>Poder</small>${h.pw}/${h.pwMax}</span><span><small>Pociones</small>${h.pot||0}</span><span><small>Oro</small>${h.gold||0}</span></div>
   <p class="tv-sub"><b>Estados:</b> ${st}</p>
   <p class="tv-lab">Armas</p>${W.length?`<table class="tv-wt"><tr><th>Arma</th><th>RNG</th><th>ATK</th><th>AP</th><th>SPE</th></tr>${W.map(w=>`<tr><td>${esc(w.n)}</td><td>${w.rng?w.rng+"″":"—"}</td><td>A${w.a*w.x}</td><td>${w.ap||"—"}</td><td>${w.sp.length?w.sp.map(x=>`${chip(x,"","sm")}`).join(" "):"—"}</td></tr>`).join("")}</table>`:`<p class="tv-sub">Sin armas.</p>`}
   <p class="tv-lab">Reglas · toca una para ver qué hace</p>${chipsOf(RU.map(s=>s.n),gh.id)}
@@ -2330,7 +2332,7 @@ function setupPanel(){const hs=HS,sel=selHeroes(),b=budget();
  <div class="tv-sgrid"><div class="tv-sc1"><p class="tv-lab tv-srub">Dificultad</p><div class="tv-seg">${DIF.map((n,i)=>{const lk=i+1>=DIF_LOCK;return`<button type="button" class="${G.d===i+1?"on":""}${lk?" lock":""}" data-tv="dif" data-d="${i+1}" ${lk?`disabled aria-disabled="true" title="Bloqueada por ahora"`:""}><span class="tv-n">${lk?`<span class="tv-lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>`:["I","II","III","IV","V"][i]}</span><small>${n}</small></button>`}).join("")}</div>
  <div class="tv-sum"><span><small>Puntos de los héroes</small><b>${heroPts()}</b> <i>pts</i></span><span><small>Oleada (${PCT[G.d-1]} %)</small><b>${b}</b> <i>pts</i></span></div></div>
  <div class="tv-sc2"><p class="tv-lab tv-srub">Héroes (${sel.length})</p><div class="tv-hsel">${hs.map(h=>{const on=sel.includes(h);return`<button type="button" class="tv-hs${on?" on":""}${hfKo(h)?" ko":""}" data-tv="hsel" data-n="${esc(h.name)}"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><span><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · ${h.pts||"¿?"} pts · ${h.hp}/${h.hpMax} heridas</small></span><em>${on?"✓":""}</em></button>`}).join("")}</div>
- ${sel.some(h=>hfKo(h))?`<p class="tv-warnp">Hay héroes inconscientes (0 heridas). Cúralos en su ficha antes de empezar o no podrán moverse.</p>`:""}</div></div>
+ ${sel.some(h=>hfKo(h))?`<p class="tv-warnp">Hay héroes inconscientes (0 de vida). Cúralos en su ficha antes de empezar o no podrán moverse.</p>`:""}</div></div>
  <button type="button" class="tv-btn big tv-deploy" data-tv="deploy" ${sel.length?"":"disabled"}><span class="tv-st" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="29" stroke-width="1.5"/><circle cx="32" cy="32" r="23" stroke-width="1" stroke-dasharray="3 3"/><path d="M32 18 L38 32 L32 46 L26 32 Z" stroke-width="1.2"/></svg></span><span class="tv-dtxt"><b>Desplegar la mesa</b><small>Marca y estampa la orden</small></span></button></div>`}
 /* Despliegue (petición de Nacho, 2026-11-22): la información de los centinelas queda en la columna de acciones, con su cuadrante
    siempre debajo del nombre; el menú de desplegar los héroes (esquina + «Empezar la partida») va justo debajo del tablero y
@@ -2358,7 +2360,7 @@ function roster(){return`<div class="tv-ros">${G.heroes.map((gh,i)=>{const a=act
 /* Ficha del héroe que está actuando: nombre, estado, barras, acciones, fichas de hechizo e inventario. */
 function activeCard(){const gh=G.heroes[G.cur],a=gh&&actor(gh.id);if(!a)return"";const h=a.h;
  return`<article class="tv-ahc"><div class="tv-ahh"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div class="tv-ahn"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}${h.st.length?` · <em>${h.st.map(s=>ST_N[s]).join(", ")}</em>`:""}</small></div><button type="button" class="tv-ghostb sm tv-ficha" data-tv="heroinfo" data-i="${G.cur}">${SVGI(ICO.doc)}Ficha</button></div>
- <div class="tv-ahb"><span class="tv-bar hp"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i><em>Heridas ${h.hp}/${h.hpMax}</em></span><span class="tv-bar pw"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i><em>Poder ${h.pw}/${h.pwMax}</em></span></div>
+ <div class="tv-ahb"><span class="tv-bar hp"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i><em>Vida ${h.hp}/${h.hpMax}</em></span><span class="tv-bar pw"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i><em>Poder ${h.pw}/${h.pwMax}</em></span></div>
  <div class="tv-ahr">${actPips(gh)}${casterX(a)?`<span class="tv-tokl">Fichas de hechizo <b>${tokOf(gh)} de 6</b></span>`:""}${!G.act?`<button type="button" class="tv-btn sm tv-invbtn" data-tv="inv">${SVGI(ICO.bag)}Inventario</button>`:""}</div>${fxRow(gh)}</article>`}
 function sideMain(){let main="";
  if(G.over)main="";
@@ -2627,8 +2629,6 @@ function act(k,b){const ds=b&&b.dataset||{};
   else if(f==="finish"){G.over="won";G.noXP=!heroesInEsc();if(!G.noXP)missionRewards();log(G.noXP?"Misión finalizada sin escapar: los héroes se van sin experiencia ni oro.":"Los héroes escapan del pueblo con la experiencia y el botín.",G.noXP?"bad":"ok")}
   else if(f==="surrender"){G.over="quit";log("Los héroes se rinden: la misión se da por perdida.","bad")}
   break}
- /* TEMPORAL (solo para Nacho): cumple el objetivo principal de golpe para poder probar el secundario. Borrar este caso y el botón `tv-dev` cuando ya no haga falta. */
- case"devprim":{const a=liveHeroes()[0]||actor((G.heroes[0]||{}).id||"");if(!a||G.prim)break;(G.tracks||[]).filter(t=>!t.on).forEach(t=>completeTrack(t,a));break}
  case"hdtog":{const id=(G.heroes[+ds.i]||{}).id;if(id)U.hcol[id]=!U.hcol[id];break}
  case"hdall":G.heroes.forEach(gh=>{U.hcol[gh.id]=ds.v==="0"});break;
  case"rclose":U.rinfo=null;break;

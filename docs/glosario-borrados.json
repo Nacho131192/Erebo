@@ -1,9 +1,9 @@
 [
  {
-  "es": "Resistente(X)",
+  "es": "Vida(X)",
   "en": "Tough(X)",
   "tipo": "Regla especial",
-  "desc": "La miniatura aguanta X heridas antes de morir. Un enemigo con Resistente(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar."
+  "desc": "La miniatura aguanta X heridas antes de morir. Un enemigo con Vida(9) o más no puede quedar Aturdido y, si falla un chequeo de moral, sufre D3 heridas en su lugar."
  },
  {
   "es": "Espíritu empíreo",
@@ -273,7 +273,7 @@
   "es": "Aturdido",
   "en": "Shaken",
   "tipo": "Término",
-  "desc": "La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Resistente(9) o más no pueden quedar Aturdidos."
+  "desc": "La unidad debe quedarse inactiva, aunque puede devolver el golpe contando como Fatigada; falla siempre los chequeos de moral y no puede capturar objetivos. Se recupera pasando una activación entera inactiva. Los enemigos con Vida(9) o más no pueden quedar Aturdidos."
  },
  {
   "es": "Fatigada",

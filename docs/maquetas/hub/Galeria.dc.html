@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Galería de láminas del Pie del Muro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
+<style>
+body{margin:0;background:#06070c}
+a{color:#d9b86c}a:hover{color:#f3dc9a}
+.gal .cd{border-radius:12px;background:#0d1222;box-shadow:inset 0 0 0 1px rgba(217,184,108,.18);overflow:hidden;transition:box-shadow .3s}
+.gal .cd.fav{box-shadow:inset 0 0 0 2px #d9b86c,0 0 26px rgba(217,184,108,.25)}
+.gal .ch{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;font-family:"IM Fell English",Georgia,serif;font-size:15px;color:#b9b09a;box-shadow:inset 0 0 0 1px rgba(217,184,108,.28);transition:background .25s,color .25s,box-shadow .25s}
+.gal .ch:hover,.gal .ch:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px rgba(243,220,154,.7)}
+.gal .ch.on{background:#d9b86c;color:#1a1208;box-shadow:none}
+.gal .fv{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 14px;border-radius:999px;font-family:Cinzel,Georgia,serif;font-weight:600;font-size:13px;letter-spacing:.06em;color:#d9b86c;box-shadow:inset 0 0 0 1px rgba(217,184,108,.5)}
+.gal .fv:hover,.gal .fv:focus-visible{background:rgba(217,184,108,.12)}
+.gal .fv.on{background:rgba(217,184,108,.22);color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
+</style>
+</helmet>
+<div class="gal" style="width: 1952px; box-sizing: border-box; padding: 44px 48px 56px; background: #06070c; color: #e4dccb; display: flex; flex-direction: column; gap: 26px">
+<header style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-size: 15px; letter-spacing: .2em; color: #c7b68f">Varek’s Hold · tanda 3</p>
+<h1 style="margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 38px; color: #f3dc9a">El Pie del Muro · láminas para elegir y mezclar</h1>
+<p style="margin: 4px 0 0; max-width: 1200px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.4; color: #cfc6b2">Marca en cada lámina lo que te gusta de ella. Puedes coger partes de varias: el Muro de una, el puerto de otra, el encuadre de una tercera. La estrella marca tu favorita. Arriba se va escribiendo tu mezcla para que me la pases.</p>
+</header>
+<section aria-live="polite" style="padding: 16px 20px; border-radius: 12px; background: rgba(217,184,108,.07); box-shadow: inset 0 0 0 1px rgba(217,184,108,.3)">
+<p style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-size: 14px; letter-spacing: .18em; color: #c7b68f">Tu mezcla</p>
+<p style="margin: 6px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; line-height: 1.4; color: #f1e6cc">{{ resumen }}</p>
+</section>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="13">
+<article class="cd {{ c.favCls }}">
+<img src="{{ c.src }}" alt="{{ c.alt }}" style="display: block; width: 100%; aspect-ratio: 1792 / 768; object-fit: cover">
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400; font-size: 22px; color: #f3dc9a">{{ c.name }}</h2>
+<span style="font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 14px; color: #8f9abb">{{ c.file }}</span>
+<button type="button" class="fv {{ c.favCls2 }}" style="margin-left: auto" onClick="{{ c.toggleFav }}" aria-pressed="{{ c.favP }}">★ Favorita</button>
+</div>
+<p style="margin: 0; min-height: 52px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; line-height: 1.35; color: #d6cdb9">{{ c.desc }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ c.chips }}" as="h" hint-placeholder-count="6">
+<button type="button" class="ch {{ h.cls }}" onClick="{{ h.pick }}" aria-pressed="{{ h.p }}">{{ h.label }}</button>
+</sc-for>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1952,"height":2560}}'>
+class Component extends DCLogic {
+state = { sel: {}, fav: '' };
+renderVals() {
+const L = [
+{ id: 'I', name: 'I · Muelles', file: 'fiel · s11', src: '/_blob/d2a813df43921bcbcae2a4533051ba2c', desc: 'El Muro mordido a la izquierda, la torre de los Custodios, embarcaderos en cuadrícula, almacenes y una torre con hoguera en el agua. En el hub como variante I.' },
+{ id: 'II', name: 'II · Grúa y almacenes', file: 'fiel · s23', src: '/_blob/383611d4fc686deac119b275a18bc00a', desc: 'Más cercana y baja. Luna mordida sobre el Muro, grúa de madera, muelle largo con escalera y almacén con torre. Variante II del hub.' },
+{ id: 'III', name: 'III · Mar abierto', file: 'costa · s11', src: '/_blob/9ca65bcdfbbf20faee4bb55bccf3ac7d', desc: 'El barrio frente al mar abierto, con escollera de rocas, grúa de hierro y el horizonte del Panorama. Variante III del hub.' },
+{ id: 'IV', name: 'IV · Gran puerto', file: 'puerto · s11', src: '/_blob/208fa340d2449c35d2b93409ad0a41a1', desc: 'La dársena más grande: veleros fondeados, faro en la bocana, torre con hoguera y fortín en el cabo. Variante IV del hub.' },
+{ id: 'V', name: 'V · Más cerca', file: 'cerca · s11', src: '/_blob/ae4d2323e24e746dd8912d7b11d488c9', desc: 'Edificios más grandes y fáciles de pulsar. Dársena cerrada con embarcaderos. El Muro sale con almenas: menos fiel al lore. Variante V del hub.' },
+{ id: 'VI', name: 'VI · Aduana', file: 'cerca · s23', src: '/_blob/2de7f99df7747f61d5eaed1e8ab6e616', desc: 'Grúa y casa de aduanas a la derecha; la torre del Muro se alza sobre la plaza.' },
+{ id: 'VII', name: 'VII · Espigón', file: 'costa · s23', src: '/_blob/7c1c54ad84c585549eb8dbbaaf113d3f', desc: 'Mar abierto con un espigón largo; el barrio apretado contra el Muro y puerta doble a la izquierda.' },
+{ id: 'VIII', name: 'VIII · Lonja', file: 'lonja · s11', src: '/_blob/bc51495cece7904645cfedc7fb545f32', desc: 'El mercado baja a los muelles. Muchos barcos y torre con hoguera en primer plano.' },
+{ id: 'IX', name: 'IX · Lonja II', file: 'lonja · s23', src: '/_blob/cacf8560aba35ad0dbcd56ca61805a11', desc: 'Parecida a la II, con más puestos junto al agua y más barcos.' },
+{ id: 'X', name: 'X · Faro del Muro', file: 'puerto · s23', src: '/_blob/550cd70f6603519e85627d3bb745a169', desc: 'Como la II, con grúa y almacén; la torre del Muro hace de faro.' },
+{ id: 'XI', name: 'XI · Veleros', file: 'río · s11', src: '/_blob/85ce875df94321b72b1c51618cabd34f', desc: 'Muelles muy amplios y muchos veleros al fondo. El río no llegó a salir.' },
+{ id: 'XII', name: 'XII · Puente', file: 'río · s23', src: '/_blob/78abbd20dde769b076574f631b2c6e2a', desc: 'Un puente de piedra cruza hacia el puerto, con grúa y almacenes.' },
+{ id: 'C', name: 'C · La original', file: 'alta · s11, tanda 1', src: '/_blob/c6528bb9a11191a069c11d807d267a61', desc: 'La que elegiste: el Muro primordial de bloques enormes. El puerto no tiene muelles.' }
+];
+const P = ['Muro', 'Barrio', 'Puerto', 'Mar', 'Encuadre', 'Luz'];
+const sel = this.state.sel, fav = this.state.fav;
+const toggle = (id, part) => () => {
+const cur = (this.state.sel[id] || []).slice();
+const i = cur.indexOf(part);
+if (i >= 0) cur.splice(i, 1); else cur.push(part);
+this.setState({ sel: { ...this.state.sel, [id]: cur } });
+};
+const parts = [];
+L.forEach((x) => { const s = sel[x.id] || []; if (s.length) parts.push(x.name.split(' · ')[0] + ' (' + s.join(', ').toLowerCase() + ')'); });
+const favName = fav ? L.find((x) => x.id === fav).name : '';
+let resumen = 'Todavía no has marcado nada.';
+if (parts.length || favName) resumen = (favName ? 'Favorita: ' + favName + '. ' : '') + (parts.length ? 'Coger: ' + parts.join(' + ') + '.' : '');
+return {
+resumen,
+cards: L.map((x) => {
+const s = sel[x.id] || [];
+return {
+...x, alt: 'Lámina ' + x.name,
+favCls: fav === x.id ? 'fav' : '', favCls2: fav === x.id ? 'on' : '', favP: fav === x.id ? 'true' : 'false',
+toggleFav: () => this.setState({ fav: this.state.fav === x.id ? '' : x.id }),
+chips: P.map((part) => ({ label: part, cls: s.includes(part) ? 'on' : '', p: s.includes(part) ? 'true' : 'false', pick: toggle(x.id, part) }))
+};
+})
+};
+}
+}
+</script>
+</body>
+</html>

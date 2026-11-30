@@ -1,0 +1,69 @@
+/* ---------- Hub de Varek's Hold: «El Pie del Muro» (2026-11-30) ----------
+   Primera pantalla tras la carga (#kload) y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
+   hay que subirla junto a la página). Maqueta elegida por Nacho: C2, lámina I (docs/maquetas/hub/, docs/notas/web-diseno.md §9).
+   Posiciones en px de la lámina: [iconoX, iconoY, brilloX, brilloY, radioX, radioY]. Si cambia la lámina, hay que medirlas otra vez.
+   La Puerta abre el selector de campañas; la Taberna, las fichas de los héroes; el resto todavía no tiene pantalla («próximamente»). */
+const HUB=(()=>{
+const W0=1792,H0=768,VIS=[40,1720];    /* franja horizontal de la lámina que siempre se ve (de la Puerta, con su rótulo, al puerto) */
+const IC={
+ campanas:'M4 21V10a8 8 0 0 1 16 0v11M8 21v-9a4 4 0 0 1 8 0v9M2 21h20',
+ horda:'M3 12c2-4 5-4 9 0s7 4 9 0c-2-4-5-4-9 0s-7 4-9 0zM6 4l2 3M12 2v3M18 4l-2 3',
+ taberna:'M5 8h9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 2-3 4-2 1-2 4-2 5 0',
+ herreria:'M3 8h13c0 3 2 4 5 4v1h-6l-1 3h3v3H6v-3h3l-1-3C5 13 3 11 3 8z',
+ mercado:'M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z',
+ tienda:'M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7',
+ muro:'M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4',
+ filo:'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3',
+ heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6'};
+/* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
+const L=[
+ {id:"campanas",n:"La Puerta",t:"Partir a las campañas",p:[155,380,160,445,60,50],go:"camp"},
+ {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
+ {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95]},
+ {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130]},
+ {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70]},
+ {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"heroes",ic:"taberna"},
+ {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
+ {id:"tienda",n:"La Tienda",t:"Comprar y vender",p:[930,455,930,530,80,60]},
+ {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
+const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
+ filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",herreria:"La forja aún está fría. La Herrería llegará más adelante.",
+ mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
+ heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
+/* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
+const FX=[[577,382,40],[703,378,48],[1675,470,70]];
+let built=false,sc=1,ox=0,oy=0,tT=0;
+const el=()=>document.getElementById("hub");
+function html(){
+ return`<div class="hbBg" aria-hidden="true"></div>
+<div class="hbStage" aria-hidden="true"><img class="hbImg" src="img/hub/pie-del-muro.jpg" width="${W0}" height="${H0}" alt="">
+${FX.map(([x,y,r],i)=>`<i class="hbFx" style="left:${x-r}px;top:${y-r}px;width:${r*2}px;height:${r*2}px;animation-delay:-${(i*.7).toFixed(1)}s"></i>`).join("")}
+${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" style="left:${gx-rx}px;top:${gy-ry}px;width:${rx*2}px;height:${ry*2}px"></i>`}).join("")}</div>
+<div class="hbVig" aria-hidden="true"></div>
+<header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></header>
+<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}: ${z.t}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span></button>`).join("")}</nav>
+<p class="hbToast" role="status" aria-live="polite"></p>`}
+/* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
+function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
+ ox=(W-W0*sc)/2;const vc=(VIS[0]+VIS[1])/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-vc*sc));oy=(H-H0*sc)/2;
+ const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
+ E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
+function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
+function act(id){const z=L.find(x=>x.id===id);if(!z)return;
+ if(z.go==="camp"){NAV("camp");return}
+ if(z.go==="heroes"){hfHub(true);return}
+ toast(SOON[id]||"Próximamente.")}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
+ E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]");hot(b?b.dataset.hub:"")});
+ E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
+ E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
+ E.addEventListener("focusout",()=>hot(""));
+ const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,show(){build();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+})();
