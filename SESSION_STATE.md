@@ -1,6 +1,6 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-11-30
+Última actualización: 2026-11-30 (tarde)
 
 ## Cómo retomar desde otro proyecto o ruta
 Todo el contexto vive dentro de `Erebo/` (no depende de la memoria automática de Claude, que está ligada a la ruta). Orden de lectura: `CLAUDE.md` → este archivo → solo las notas de `docs/notas/` que toque la tarea. Las reglas permanentes de Nacho están copiadas en `docs/notas/memoria-claude.md`. Si la sesión no se abre con `Erebo/` como directorio de trabajo, pedir a Claude que lea `Erebo/CLAUDE.md` primero.
@@ -37,3 +37,7 @@ Arreglo aplicado:
 
 ## Tareas pendientes
 1. Nacho debe probar en un móvil real (selector de misiones, entrar dos veces) y confirmar que ya no parpadea ni se reinicia.
+
+## Tablero virtual — tanda del 2026-11-30 (sin confirmar en git)
+Cambios en `tablero.js`/`tablero.css` (regenerado con `build.py`): causas de modificadores y efectos en el duelo, habilidades sin acción (`noAct`) y regla de 3″ con aliados, evento XP único, reglas de arma (Preciso, Destructivo, Aplastar, Anti-Cover, Contraataque), columna izquierda plegable desde 901 px, botonera a la izquierda. Detalle en `docs/notas/tablero-virtual.md` §8. Probado en el navegador (1024 px): habilidades, disparo, defensa y turno de la IA sin errores de JS. **Sin probar**: Limitado y Contraataque (Impact), Destructivo con dado real, Smash, habilidades de aliados.
+Pendiente: descripciones de Lacerar, Fragmentar, Azote, Fractura, Desintegrar, Purgar, Aniquilar, Pinchar, Demoler, Limitado, Peligroso (las tiene que pasar Nacho).

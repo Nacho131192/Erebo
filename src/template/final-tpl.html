@@ -1239,6 +1239,21 @@ body:has(#qov:not([hidden])):not(:has(#panel.open)) .hf-meds,body:has(#panel.bop
 <script>
 %%DATA%%
 const IMG_RETRATO="%%IMG_RETRATO%%",IMG_JEFE="%%IMG_JEFE%%",IMG_TABLERO="%%IMG_TABLERO%%",IMG_PANORAMA="%%IMG_PANORAMA%%",IMG_SAEL="%%IMG_SAEL%%",IMG_SETUP_BG="%%IMG_SETUP_BG%%",IMG_SETUP_PAPER="%%IMG_SETUP_PAPER%%";
+/* Manuscrito del configurador: el JPG trae fondo blanco alrededor del papel. Se vuelve transparente rellenando desde los bordes (una vez, al cargar). */
+(()=>{const im=new Image();im.onload=()=>{try{
+ const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;
+ const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,w,h),p=d.data,seen=new Uint8Array(w*h),st=[];
+ const blanco=i=>{const o=i*4;return Math.min(p[o],p[o+1],p[o+2])>236};
+ const push=i=>{if(!seen[i]&&blanco(i)){seen[i]=1;st.push(i)}};
+ for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
+ while(st.length){const i=st.pop(),cx=i%w,cy=(i/w)|0;if(cx>0)push(i-1);if(cx<w-1)push(i+1);if(cy>0)push(i-w);if(cy<h-1)push(i+w)}
+ for(let i=0;i<w*h;i++)if(seen[i])p[i*4+3]=0;
+ /* borde suave: los píxeles junto al vacío se atenúan para que no quede halo blanco */
+ for(let j=1;j<h-1;j++)for(let k=1;k<w-1;k++){const i=j*w+k;if(seen[i])continue;if(seen[i-1]||seen[i+1]||seen[i-w]||seen[i+w]){const o=i*4;if(Math.min(p[o],p[o+1],p[o+2])>215)p[o+3]=90}}
+ x.putImageData(d,0,0);window.PAPEL_T=c.toDataURL("image/png");
+ document.querySelectorAll(".tv-setuppaper>img").forEach(e=>e.src=window.PAPEL_T);
+}catch(e){}};im.src=IMG_SETUP_PAPER})();
 /* Narración grabada por texto de la mesa (clave de S.nar). Los textos sin audio mantienen el aviso de «próximamente». */
 const AUD={start:"%%AUD_START%%"};
 let NA=null,NAK="";

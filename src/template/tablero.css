@@ -223,8 +223,8 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
  .tv-shero{grid-area:hero;max-height:44vh;border-right:0;border-left:1px solid var(--line)}
  .tv-sact{grid-area:act;border-right:0;border-left:1px solid var(--line)}
 }
-@media (min-width:1180px){
- .tv-body{grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(330px,390px);grid-template-rows:minmax(0,1fr);grid-template-areas:"hero board act"}
+@media (min-width:901px){
+ .tv-body{grid-template-columns:minmax(230px,300px) minmax(0,1fr) minmax(310px,390px);grid-template-rows:minmax(0,1fr);grid-template-areas:"hero board act"}
  .tv-shero{max-height:none;border-left:0;border-right:1px solid var(--line);overflow:hidden}
  .tv-shero .tv-slogw{min-height:110px}
  .tv-sact{max-height:none}
@@ -1082,6 +1082,10 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 @keyframes du-stepin{from{opacity:0;transform:translateY(-6px)}}
 .du-step.R{border-left:2px solid rgba(255,138,154,.55)}.du-step.L{border-left:2px solid rgba(240,215,154,.55)}
 .du.ai .du-step.L{border-left-color:rgba(255,138,154,.55)}.du.ai .du-step.R{border-left-color:rgba(240,215,154,.55)}
+.du-step.fx{grid-template-columns:26px 1fr;background:rgba(40,28,70,.72);border-color:rgba(167,139,250,.4);border-left:2px solid rgba(167,139,250,.8)}
+.du-step.fx .du-sn{background:none;color:#d9ccff;font-size:15px}
+.du-step.fx b{color:#d9ccff}
+.du-step.fx small{color:#e9e2ff;font-size:12.5px;line-height:1.35;white-space:normal}
 .du-sn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1a2342;color:#f0d79a;font:700 12px/1 "Space Grotesk",sans-serif}
 .du-sb{min-width:0}
 .du-sb b{display:block;font-size:13px;font-weight:600;color:#e9ebf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1231,7 +1235,7 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
    (donde esa columna está a la izquierda). */
 .tv-body{position:relative}
 .tv-shtab{display:none}
-@media (min-width:1180px){
+@media (min-width:901px){
  .tv-shtab{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:40;display:grid;place-items:center;width:18px;height:64px;padding:0;border:1px solid var(--line2);border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#1e2b50,#0c1226);color:var(--gold2);box-shadow:0 10px 24px rgba(0,0,0,.55);cursor:pointer}
  .tv-shtab:hover{border-color:var(--gold);color:var(--gold2)}
  .tv-shtab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1241,7 +1245,7 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 
 /* Botonera de navegación dentro del tablero (2026-11-30, petición de Nacho): mover la vista, hacer zoom y ajustar.
    Va en la esquina inferior derecha del tablero para no estorbar. */
-.tv-navpad{position:absolute;right:10px;bottom:10px;z-index:30;display:grid;grid-template-columns:repeat(3,34px);grid-auto-rows:34px;gap:4px;padding:6px;border-radius:14px;border:1px solid var(--line);background:rgba(9,13,26,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.tv-navpad{position:absolute;left:10px;bottom:10px;z-index:30;display:grid;grid-template-columns:repeat(3,34px);grid-auto-rows:34px;gap:4px;padding:6px;border-radius:14px;border:1px solid var(--line);background:rgba(9,13,26,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 12px 28px rgba(0,0,0,.55)}
 .tv-navb{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line2);border-radius:10px;background:radial-gradient(circle at 50% 25%,#1d2a4d,#0c1226 80%);color:var(--gold2);font:700 16px/1 Inter,sans-serif;cursor:pointer;line-height:1}
 .tv-navb:hover{border-color:var(--gold);color:var(--gold2)}
 .tv-navb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1252,3 +1256,7 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 .tv-navb[data-tv="zreset"]{grid-area:2/2}
 .tv-navb[data-tv="navr"]{grid-area:2/3}
 .tv-navb[data-tv="navd"]{grid-area:3/2}
+
+/* La botonera de navegación no se pinta encima de la escena de duelo (2026-11-30). */
+body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
+.tv-wt tr.spent{opacity:.45;text-decoration:line-through}
