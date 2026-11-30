@@ -33,6 +33,7 @@ const sleep=ms=>new Promise(r=>setTimeout(function t(){paused()?setTimeout(t,120
 const later=(fn,ms)=>setTimeout(function t(){paused()?setTimeout(t,120):fn()},ms);
 const inch=n=>(Math.round(n*10)/10).toLocaleString("es-ES",{maximumFractionDigits:1})+"″";
 const QC=[[150,150],[450,150],[450,450],[150,450]],CC=[[58,58],[542,58],[542,542],[58,542]];
+const HERO_CORNER=3;   /* Esquina fija de los héroes (2026-11-29): siempre la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
 const QN=["I","II","III","IV"];
 /* La 5 (Abisal) está bloqueada: no se puede elegir todavía. Su % es provisional. Solo en ella las habilidades tipo Furia piden tirada. */
 const PCT=[25,50,100,200,300],DIF=["Principiante","Intermedio","Experto","Legendario","Abisal"],DIF_LOCK=5;
@@ -44,7 +45,7 @@ const G0=()=>({v:1,phase:"setup",d:1,hsel:null,ptsOv:0,round:0,al:1,nref:0,needE
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return Object.assign(G0(),j)}catch(e){}return G0()}
 let G=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
-const U={hcol:{},logCol:false,objCol:true,ask:null,evNote:"",ruler:null,wave:null,open:false,sel:"",dest:null,drag:null,busy:false,sure:false,obs:false,tab:"log",info:"",dice:null,confirm:false,hinfo:null,evfx:null,wilAsk:null,prim:null,rinfo:null};
+const U={hcol:{},logCol:false,objCol:true,shOpen:false,ask:null,evNote:"",ruler:null,wave:null,open:false,sel:"",dest:null,drag:null,busy:false,sure:false,obs:false,tab:"log",info:"",dice:null,confirm:false,hinfo:null,evfx:null,wilAsk:null,prim:null,rinfo:null};
 
 /* ---------------------------------------------------------------- reglas y perfiles */
 function splitTop(s){const o=[];let d=0,b="";for(const c of String(s||"")){if(c==="(")d++;else if(c===")")d=Math.max(0,d-1);if(c===","&&!d){if(b.trim())o.push(b.trim());b=""}else b+=c}if(b.trim())o.push(b.trim());return o}
@@ -859,7 +860,7 @@ const TRK_N=2,TRK_MIN=7*BIN;
 function placeTracks(){const houses=TOBS.filter(o=>o.k==="casa"),P=tNav().P,d=TCL+11;
  const okPt=(p,q,e)=>p[0]>=e&&p[0]<=600-e&&p[1]>=e&&p[1]<=600-e&&Math.abs(p[0]-300)>=TRK_MIN&&Math.abs(p[1]-300)>=TRK_MIN&&quadOf(p[0],p[1])===q&&!P.some(pl=>bHit(p,p,pl))&&CC.every(c=>Math.hypot(c[0]-p[0],c[1]-p[1])>=100);
  const spots=o=>{const r=[];for(const t of[.25,.5,.75])r.push([o.x+o.w*t,o.y-d],[o.x+o.w*t,o.y+o.h+d],[o.x-d,o.y+o.h*t],[o.x+o.w+d,o.y+o.h*t]);return r};
- for(const e of[TRK_MIN,30])for(let tries=0;tries<20;tries++){const qs=[0,1,2,3].sort(()=>Math.random()-.5),res=[];
+ for(const e of[TRK_MIN,30])for(let tries=0;tries<20;tries++){const qs=[0,1,2,3].filter(q=>q!==quadOf(CC[HERO_CORNER-1][0],CC[HERO_CORNER-1][1])).sort(()=>Math.random()-.5),res=[];
   for(const q of qs){if(res.length===TRK_N)break;const c=[];houses.forEach(o=>spots(o).forEach(p=>{if(okPt(p,q,e)&&res.every(r=>Math.hypot(r.x-p[0],r.y-p[1])>=150))c.push({x:+p[0].toFixed(1),y:+p[1].toFixed(1),q})}));
    if(c.length)res.push(c[Math.floor(Math.random()*c.length)])}
   if(res.length===TRK_N)return res.sort((a,b)=>a.q-b.q).map((t,i)=>({...t,i,on:false}))}
@@ -1039,10 +1040,13 @@ async function doScurry(gh,a){const h=a.h,m=statMod(h,"des"),pass=x=>x===6||(x!=
 const PTR=new Map();let PINCH=null,PAN=null;
 window.addEventListener("pointerup",e=>{PTR.delete(e.pointerId);if(PTR.size<2)PINCH=null;if(PAN&&PAN.id===e.pointerId)PAN=null});
 window.addEventListener("pointercancel",e=>{PTR.delete(e.pointerId);if(PTR.size<2)PINCH=null;if(PAN&&PAN.id===e.pointerId)PAN=null});
-function vbox(){const s=U.zm?U.zm.s:1,w=612/s,lo=-6+w/2,hi=606-w/2,cx=Math.min(hi,Math.max(lo,U.zm?U.zm.x:300)),cy=Math.min(hi,Math.max(lo,U.zm?U.zm.y:300));
- return{x:cx-w/2,y:cy-w/2,w,cx,cy,s}}
+const ZMIN=.25,ZMAX=4;
+function boardAR(){const svg=$("#tvMap");if(!svg||!svg.clientWidth||!svg.clientHeight)return 1;return Math.max(.25,Math.min(4,svg.clientWidth/svg.clientHeight))}
+function vbox(){const s=U.zm?U.zm.s:1,w=612/s,ar=boardAR(),vw=w*Math.min(1,ar),vh=w*Math.min(1,1/ar);
+ const cx=vw>=612?300:Math.min(606-vw/2,Math.max(-6+vw/2,U.zm?U.zm.x:300)),cy=vh>=612?300:Math.min(606-vh/2,Math.max(-6+vh/2,U.zm?U.zm.y:300));
+ return{x:cx-w/2,y:cy-w/2,w,cx,cy,s,vw,vh}}
 function vbStr(){const v=vbox();return`${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.w.toFixed(2)}`}
-function chestPct(t){const v=vbox();return{l:((t.x-v.x)/v.w*100).toFixed(2),t:((t.y-v.y)/v.w*100).toFixed(2)}}
+function chestPct(t){const svg=$("#tvMap");if(!svg)return{l:"50",t:"50"};const r=svg.getBoundingClientRect(),p=svg.createSVGPoint();p.x=t.x;p.y=t.y;const q=p.matrixTransform(svg.getScreenCTM());return{l:((q.x-r.left)/r.width*100).toFixed(2),t:((q.y-r.top)/r.height*100).toFixed(2)}}
 /* Aplica la vista sin repintar (así no se pierde el arrastre): mapa, etiqueta de zoom y ventanita del cofre. */
 function applyView(){const svg=$("#tvMap");if(svg)svg.setAttribute("viewBox",vbStr());const z=$(".tv-zl");if(z)z.textContent=Math.round(vbox().s*100)+" %";
  const p=$(".tv-cpop"),t=p&&(G.chests||[]).find(x=>x.id===U.chestPop);if(t){const q=chestPct(t);p.style.left=q.l+"%";p.style.top=q.t+"%"}}
@@ -1055,7 +1059,12 @@ function camTween(tg,ms){return new Promise(res=>{if(CAMR)cancelAnimationFrame(C
 function camFrame(pts,ms){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
  const pad=95,side=Math.min(612,Math.max(300,x1-x0+2*pad,y1-y0+2*pad)),s=612/side;
  return camTween({s,x:(x0+x1)/2,y:(y0+y1)/2},ms==null?650:ms)}
-const camReset=()=>camTween({s:1,x:300,y:300},700);
+/* Vista «tablero completo» (2026-11-30): encaja todo el tablero en pantalla según la proporción real del hueco (dinámico). Si el hueco es más ancho o más alto que el tablero, se aleja por debajo del 100 % para que se vea entero. */
+function fitBoardTarget(){const ar=boardAR(),s=Math.max(ZMIN,Math.min(ZMAX,Math.min(1,ar,1/ar)));return{s,x:300,y:300}}
+function fitBoard(){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y};applyView()}
+const camReset=()=>camTween(fitBoardTarget(),700);
+/* Vista inicial: tablero completo (dinámico según la pantalla). fitView se queda para encuadrar a los héroes en el despliegue. */
+function fitView(){const hs=liveHeroes();if(!hs.length){fitBoard();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;hs.forEach(h=>{x0=Math.min(x0,h.x);x1=Math.max(x1,h.x);y0=Math.min(y0,h.y);y1=Math.max(y1,h.y)});const pad=95,side=Math.min(612,Math.max(300,x1-x0+2*pad,y1-y0+2*pad)),s=Math.max(ZMIN,Math.min(ZMAX,612/side));U.zm={s,x:(x0+x1)/2,y:(y0+y1)/2};applyView()}
 const aiPts=(a,pl)=>{const q=[[a.x,a.y]];if(pl.to)q.push(pl.to);if(pl.t)q.push([pl.t.x,pl.t.y]);return q};
 const trabado=a=>atkTargets(a).some(u=>!u.sh());
 /* Sube la vista hasta el tablero (en móvil el mapa va arriba y el menú debajo). Animación propia (2026-11-25): el scroll «smooth» nativo se cancelaba
@@ -1070,12 +1079,14 @@ function scrollBoard(){return new Promise(res=>{const sc0=document.querySelector
 /* Si la partida sigue y el usuario toca/desplaza a mano, la animación de subida se suelta (no pelea con el dedo). */
 document.addEventListener("touchstart",()=>{SCRQ++},{passive:true,capture:true});
 document.addEventListener("wheel",()=>{SCRQ++},{passive:true,capture:true});
-function setZoom(s,cx,cy){s=Math.max(1,Math.min(4,s));const v=vbox();U.zm={s,x:cx!=null?cx:v.cx,y:cy!=null?cy:v.cy};applyView()}
+function setZoom(s,cx,cy){s=Math.max(ZMIN,Math.min(ZMAX,s));const v=vbox();U.zm={s,x:cx!=null?cx:v.cx,y:cy!=null?cy:v.cy};applyView()}
+/* Mueve la vista con la botonera: un cuarto de la zona visible por pulsación. */
+function navPan(dx,dy){if(U.camLock)return;const v=vbox(),st=v.w/4;setZoom(v.s,v.cx+dx*st,v.cy+dy*st)}
 /* El zoom se hace donde pones los dedos o el cursor (2026-11-23, petición de Nacho): el punto del tablero bajo ellos se queda quieto.
    boardAt da ese punto (en unidades del tablero) y zoomHold fija el zoom s manteniéndolo bajo la posición de pantalla (cx, cy). */
-function relOf(cx,cy){const r=$("#tvMap").getBoundingClientRect();return[(cx-r.left)/r.width,(cy-r.top)/r.height]}
-function boardAt(cx,cy){const[rx,ry]=relOf(cx,cy),v=vbox();return{px:v.x+rx*v.w,py:v.y+ry*v.w}}
-function zoomHold(s,cx,cy,px,py){s=Math.max(1,Math.min(4,s));const[rx,ry]=relOf(cx,cy),w=612/s;setZoom(s,px-rx*w+w/2,py-ry*w+w/2)}
+/* (2026-11-29): boardAt y zoomHold usan la matriz real del SVG, correcto con preserveAspectRatio="slice". */
+function boardAt(cx,cy){const svg=$("#tvMap");if(!svg)return{px:0,py:0};const p=svg.createSVGPoint();p.x=cx;p.y=cy;const q=p.matrixTransform(svg.getScreenCTM().inverse());return{px:q.x,py:q.y}}
+function zoomHold(s,cx,cy,px,py){s=Math.max(ZMIN,Math.min(ZMAX,s));const svg=$("#tvMap");if(!svg){setZoom(s);return}setZoom(s);const p=svg.createSVGPoint();p.x=px;p.y=py;const q=p.matrixTransform(svg.getScreenCTM());const sc=svg.getScreenCTM().a||1;const v=vbox();setZoom(s,v.cx-(cx-q.x)/sc,v.cy-(cy-q.y)/sc)}
 /* Conserva el desplazamiento de todas las zonas con scroll al repintar (abrir o cerrar una pestaña no sube la pantalla). */
 function keepScroll(){const r={},n={};ROOT.querySelectorAll("*").forEach(e=>{const k=typeof e.className==="string"?e.className:e.tagName;const i=(n[k]=(n[k]||0)+1);if(e.scrollTop>0)r[k+"#"+i]=e.scrollTop});return{r,wy:window.scrollY}}
 function restoreScroll(K){const n={};ROOT.querySelectorAll("*").forEach(e=>{const k=typeof e.className==="string"?e.className:e.tagName;const i=(n[k]=(n[k]||0)+1);const v=K.r[k+"#"+i];if(v)e.scrollTop=v});window.scrollTo(0,K.wy)}
@@ -1724,7 +1735,7 @@ function boardSVG(){const A=actors();
  /* Zona de despliegue de los héroes (solo al desplegar): hasta 10″ de su esquina, y 19″ punteado si alguno tiene Scout. */
  let dz="";if(G.phase==="deploy"&&G.hc){const c=CC[G.hc-1],R=10*BIN,sc=G.heroes.some(g=>{const x=actor(g.id);return x&&has(x,"Scout")}),sx=c[0]<300?1:-1,sy=c[1]<300?1:-1,lx=c[0]+sx*R*.62;
   dz=`<g class="tv-dz" clip-path="url(#tvclip)"><path class="shade" fill-rule="evenodd" d="M0 0H600V600H0Z M${c[0]-R} ${c[1]}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z"/><circle class="lit" cx="${c[0]}" cy="${c[1]}" r="${R}"/>${sc?`<circle cx="${c[0]}" cy="${c[1]}" r="${19*BIN}" class="sc"/>`:""}<circle class="ring" cx="${c[0]}" cy="${c[1]}" r="${R}"/></g><g class="tv-dzl" transform="translate(${lx.toFixed(1)} ${(c[1]+sy*(R+20)).toFixed(1)})"><rect x="-92" y="-13" width="184" height="26" rx="13"/><text y="4.5">Zona de despliegue · héroes</text></g>`}
- return`<svg class="tv-map" id="tvMap" viewBox="${vbStr()}" role="img" aria-label="Tablero de 48 pulgadas"><defs><filter id="tvsoft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tvbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1f2b4f"/><stop offset="1" stop-color="#0c1226"/></radialGradient><clipPath id="tvclip"><rect width="600" height="600"/></clipPath><linearGradient id="tvbfl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ec6a2c"/><stop offset="1" stop-color="#ffe27a" stop-opacity=".2"/></linearGradient><radialGradient id="tvbgl"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+ return`<svg class="tv-map" id="tvMap" viewBox="${vbStr()}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tablero de 48 pulgadas"><defs><filter id="tvsoft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tvbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1f2b4f"/><stop offset="1" stop-color="#0c1226"/></radialGradient><clipPath id="tvclip"><rect width="600" height="600"/></clipPath><linearGradient id="tvbfl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ec6a2c"/><stop offset="1" stop-color="#ffe27a" stop-opacity=".2"/></linearGradient><radialGradient id="tvbgl"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
  <rect x="-6" y="-6" width="612" height="612" rx="8" class="tv-frame"/>
  <rect width="600" height="600" fill="url(#tvbg)"/>${fog}
  <path d="M300 0V600M0 300H600" class="tv-qline"/>${town}${terSVG()}${dz}${banZones()}${tracksSVG()}${secRing()}${escZone()}${chestsSVG()}${q}${obs}
@@ -2279,12 +2290,12 @@ function setupPanel(){const hs=HS,sel=selHeroes(),b=budget();
    siempre debajo del nombre; el menú de desplegar los héroes (esquina + «Empezar la partida») va justo debajo del tablero y
    desaparece al empezar. */
 function deployPanel(){
- return`<div class="tv-setup"><p class="tv-lab">Despliegue</p><h3>Centinelas y héroes</h3><p class="tv-sub">Al empezar la partida salen los centinelas: un dado por unidad decide su cuadrante (1-4), al azar. Ahora solo despliegas a tus héroes. Puedes arrastrar cualquier ficha para colocarla antes de empezar; los héroes solo hasta 10″ de su esquina (19″ si tienen Scout). Al empezar, las unidades con Scout pueden adelantarse hasta 9″: la IA lo hace siempre en dificultad 3-4 y una de cada dos veces en 1-2.</p>
+ return`<div class="tv-setup"><p class="tv-lab">Despliegue</p><h3>Centinelas y héroes</h3><p class="tv-sub">Al empezar la partida salen los centinelas: un dado por unidad decide su cuadrante (1-4), al azar. Ahora solo despliegas a tus héroes. Puedes arrastrar cualquier ficha para colocarla antes de empezar; los héroes salen siempre en la esquina 3 (Sureste), hasta 10″ de ella (19″ si tienen Scout). Al empezar, las unidades con Scout pueden adelantarse hasta 9″: la IA lo hace siempre en dificultad 3-4 y una de cada dos veces en 1-2.</p>
  </div>`}
 function deployMenu(){
- return`<div class="tv-dmenu"><p class="tv-dhint"><span aria-hidden="true">☞</span> Puedes desplegar a tus héroes dentro de la zona resaltada, pero no en un cuadrante con rastro (zonas en rojo): arrastra su ficha.</p>
- <div class="tv-dmrow"><div class="tv-dmc"><p class="tv-lab">Esquina de los héroes · ${G.hcRoll&&G.hcRoll<=4?`dado <b>${G.hcRoll}</b>`:`dado <b>${G.hcRoll}</b>, eliges tú`}</p>
- <div class="tv-seg c4">${[1,2,3,4].map(c=>`<button type="button" class="${G.hc===c?"on":""}${cornerOk(c)?"":" lock"}" data-tv="corner" data-c="${c}" ${cornerOk(c)?"":`disabled aria-disabled="true" title="Hay un rastro en este cuadrante"`}><b>${c}</b><small>${cornerOk(c)?["Noroeste","Noreste","Sureste","Suroeste"][c-1]:"Con rastro"}</small></button>`).join("")}</div></div>
+ return`<div class="tv-dmenu"><p class="tv-dhint"><span aria-hidden="true">☞</span> Desplegáis siempre en la esquina 3 (Sureste), dentro de la zona resaltada: arrastra cada ficha hasta donde quieras dentro de ella.</p>
+ <div class="tv-dmrow"><div class="tv-dmc"><p class="tv-lab">Esquina de los héroes · <b>3</b> · Sureste</p>
+ <div class="tv-seg c4">${[].map(c=>`<button type="button" class="${G.hc===c?"on":""}${cornerOk(c)?"":" lock"}" data-tv="corner" data-c="${c}" ${cornerOk(c)?"":`disabled aria-disabled="true" title="Hay un rastro en este cuadrante"`}><b>${c}</b><small>${cornerOk(c)?["Noroeste","Noreste","Sureste","Suroeste"][c-1]:"Con rastro"}</small></button>`).join("")}</div></div>
  <button type="button" class="tv-btn big" data-tv="start" ${G.hc?"":"disabled"}>Empezar la partida</button></div></div>`}
 function aiPanel(){const c=G.aiCur,tot=G.aiTot||0;
  return`<div class="tv-ai"><p class="tv-lab">Los Borrados se mueven · unidad ${Math.min(G.aiDone.length+1,tot)} de ${tot}</p>${c?`<b>${esc(actor(c.id)?actor(c.id).name:"")}</b><p>${esc(c.why)}</p>`:"<p>Preparando…</p>"}<span class="tv-spin" aria-hidden="true"></span></div>`}
@@ -2355,6 +2366,10 @@ function placeBub(){document.querySelectorAll("body > .tv-wbub").forEach(n=>n.re
  const r=c.getBoundingClientRect(),w=Math.min(280,window.innerWidth-16);b.style.position="fixed";b.style.width=w+"px";b.style.right="auto";b.style.top="0px";b.style.left="0px";
  const bh=b.offsetHeight;let x=Math.min(Math.max(8,r.left),window.innerWidth-w-8),y=r.bottom+6;if(y+bh>window.innerHeight-8)y=Math.max(8,r.top-bh-6);
  b.style.left=x+"px";b.style.top=y+"px"}
+/* Pestaña para plegar/desplegar la columna de objetivos, evento y registro (2026-11-30, petición de Nacho). */
+function shTab(){const o=!!U.shOpen;return`<button type="button" class="tv-shtab" data-tv="shcol" aria-expanded="${o}" aria-label="${o?"Plegar la columna de objetivos":"Desplegar la columna de objetivos"}" title="${o?"Plegar la columna":"Desplegar la columna"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${o?"M10 4L6 8l4 4":"M6 4l4 4-4 4"}"/></svg></button>`}
+/* Botonera de navegación dentro del tablero (2026-11-30, petición de Nacho): mover la vista, hacer zoom y ajustar. */
+function boardPad(){return`<div class="tv-navpad" role="group" aria-label="Mover y hacer zoom en el tablero"><button type="button" class="tv-navb" data-tv="zout" aria-label="Alejar" title="Alejar">−</button><button type="button" class="tv-navb" data-tv="navu" aria-label="Mover arriba" title="Mover arriba">↑</button><button type="button" class="tv-navb" data-tv="zin" aria-label="Acercar" title="Acercar">+</button><button type="button" class="tv-navb" data-tv="navl" aria-label="Mover a la izquierda" title="Mover a la izquierda">←</button><button type="button" class="tv-navb" data-tv="zreset" aria-label="Ver todo el tablero" title="Ver todo el tablero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></button><button type="button" class="tv-navb" data-tv="navr" aria-label="Mover a la derecha" title="Mover a la derecha">→</button><button type="button" class="tv-navb" data-tv="navd" aria-label="Mover abajo" title="Mover abajo">↓</button></div>`}
 function paint(){if(!U.open)return;
  /* Si el enemigo cuya ficha está abierta cae o huye, la ficha se cierra con él. */
  if(U.info){const ia=actor(U.info);if(!ia||(ia.kind==="u"&&ia.ko()))U.info=""}
@@ -2362,7 +2377,7 @@ function paint(){if(!U.open)return;
  const extra=`<div id="tvDice" class="tv-dwrap">${U.duel?"":diceHTML()}</div>${U.confirm?confirmHTML():""}${U.wilAsk?wilHTML():""}${U.prim?primHTML():""}${U.info&&actor(U.info)?unitInfo(U.info):""}${U.rinfo?ruleModal():""}${G.over?overModal():""}${U.inv?invHTML():""}${U.cast&&!U.dice&&!U.duel?castHTML():""}${U.ask?askHTML():""}${evFxHTML()}${heroModal()}${U.wave?waveHTML():""}${banHTML()}`;
  /* Antes de empezar (configuración): pantalla grande, sin tablero. El mapa sale al desplegar la mesa. */
  if(G.phase==="setup"&&!G.over){MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win tv-setupwin" role="dialog" aria-modal="true" aria-label="Configuración de la partida">${head()}<div class="tv-setupw" style="background-image:url(${IMG_SETUP_BG})"><div class="tv-setupveil"></div><div class="tv-setupc"><div class="tv-setuppaper"><img src="${IMG_SETUP_PAPER}" alt="" aria-hidden="true"><div class="tv-setupbody">${setupPanel()}</div></div></div></div>${extra}</section>`;return}
- MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body"><div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}</div>${legend()}${G.phase==="deploy"&&!G.over?deployMenu():""}</div><aside class="tv-side tv-shero" aria-label="Objetivos, evento y registro de actividad">${heroDash()}</aside><aside class="tv-side tv-sact" aria-label="Acciones">${sideMain()}</aside></div>${mvFloat()}${extra}</section>`;
+ MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body${U.shOpen?"":" shc"}">${shTab()}<div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}${boardPad()}</div>${legend()}${G.phase==="deploy"&&!G.over?deployMenu():""}</div><aside class="tv-side tv-shero" aria-label="Objetivos, evento y registro de actividad">${heroDash()}</aside><aside class="tv-side tv-sact" aria-label="Acciones">${sideMain()}</aside></div>${mvFloat()}${extra}</section>`;
  restoreScroll(KS);placeBub();bindBoard()}
 /* Botones flotantes de mover/cancelar (solo móvil): salen únicamente mientras se elige el destino de un movimiento, para no bajar al menú. */
 function mvFloat(){const A=G.act;if(G.phase!=="heroes"||G.over||U.busy||G.cur<0||!A||A.st!=="move"||A.mv)return"";
@@ -2375,6 +2390,7 @@ function open(){if(U.open)return;U.open=true;
  G.units.concat(G.heroes).forEach(o=>{const p=tOut([o.x,o.y]);o.x=p[0];o.y=p[1]});ensureTracks();ROOT.hidden=false;FAB.setAttribute("aria-expanded","true");document.body.classList.add("tvopen");if(typeof freeOrient==="function")freeOrient();try{if(parent!==window)parent.postMessage({psnTv:true},"*")}catch(e){}paint();requestAnimationFrame(()=>ROOT.classList.add("on"));setTimeout(()=>{const b=$(".tv-x");if(b)b.focus({preventScroll:true})},60);
  /* si se cerró la página en pleno turno de la IA, se retoma donde iba */
  if(G.phase==="ai"&&!U.busy&&!G.over)setTimeout(runAI,500);
+ if(!U.zm&&G.phase!=="setup"&&G.phase!=="deploy")fitBoard();
  if(G.phase==="heroes"&&!G.over&&heroesDone())setTimeout(autoAI,700)}
 function close(){if(!U.open)return;document.querySelectorAll("body > .tv-wbub").forEach(n=>n.remove());U.open=false;ROOT.classList.remove("on");FAB.setAttribute("aria-expanded","false");document.body.classList.remove("tvopen");if(typeof menuOrient==="function"&&!document.querySelector("#panel.open"))menuOrient();try{if(parent!==window)parent.postMessage({psnTv:false},"*")}catch(e){}setTimeout(()=>{if(!U.open){ROOT.hidden=true;MAIN.innerHTML=""}},380);FAB.focus({preventScroll:true})}
 
@@ -2386,12 +2402,12 @@ function bindBoard(){const svg=$("#tvMap");if(!svg)return;
  svg.addEventListener("pointerdown",e=>{PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(PTR.size>=2){const[a,b]=[...PTR.values()];PINCH={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:vbox().s,...boardAt((a.x+b.x)/2,(a.y+b.y)/2)};PAN=null;U.drag=null;return}
   const busy=U.ruler||(G.act&&["move","tele","throw"].includes(G.act.st))||e.target.closest("[data-tok],[data-chest],[data-tv]");
-  const v=vbox();PAN=(!busy&&v.s>1)?{id:e.pointerId,x:e.clientX,y:e.clientY,cx:v.cx,cy:v.cy,moved:false}:null;
-  if(PAN){try{svg.setPointerCapture(e.pointerId)}catch(_){}}});
+  const v=vbox();PAN=!busy?{id:e.pointerId,x:e.clientX,y:e.clientY,cx:v.cx,cy:v.cy,moved:false}:null;
+  if(PAN){try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
  svg.addEventListener("pointermove",e=>{if(PTR.has(e.pointerId))PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(PINCH&&PTR.size>=2){const[a,b]=[...PTR.values()];zoomHold(PINCH.s*Math.hypot(a.x-b.x,a.y-b.y)/PINCH.d,(a.x+b.x)/2,(a.y+b.y)/2,PINCH.px,PINCH.py);return}
   if(PAN&&PAN.id===e.pointerId){const dx=e.clientX-PAN.x,dy=e.clientY-PAN.y;if(!PAN.moved&&Math.hypot(dx,dy)>4)PAN.moved=true;
-   if(PAN.moved){const v=vbox(),r=svg.getBoundingClientRect(),k=v.w/r.width;setZoom(v.s,PAN.cx-dx*k,PAN.cy-dy*k)}}});
+   if(PAN.moved){const v=vbox(),sc=(svg.getScreenCTM().a)||1;setZoom(v.s,PAN.cx-dx/sc,PAN.cy-dy/sc)}}});
  svg.addEventListener("pointerdown",e=>{if(U.ruler){const p=svgPt(e);if(!p)return;const R=U.ruler;if(!R.a||R.b){R.a=p;R.b=null;R.h=null}else{R.b=p;R.h=null}paintOv();e.preventDefault();return}if(U.busy)return;const tok=e.target.closest("[data-tok]"),id=tok&&tok.dataset.tok,p=svgPt(e);if(!p)return;
   if(G.phase==="heroes"&&G.act&&G.act.st==="throw"){const tg=G.heroes[G.cur],ta=tg&&actor(tg.id);if(ta){U.dest=clampR(p,ta,12*BIN);paintOv()}e.preventDefault();return}
   const gh=G.cur>=0?G.heroes[G.cur]:null,moving=G.phase==="heroes"&&G.act&&(G.act.st==="move"||G.act.st==="tele");
@@ -2429,10 +2445,10 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"dif":if(+ds.d>=DIF_LOCK)break;G.d=+ds.d;break;
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
  case"deploy":{const hs=selHeroes();hs.forEach(h=>{h.hp=h.hpMax;h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});hfSync();
-  /* El dado de la esquina se repite si cae en el cuadrante de un rastro (los héroes no pueden desplegar ahí). */
-  let r;do{r=d6()}while(r<=4&&!cornerOk(r));G.hcRoll=r;G.hc=0;if(r<=4)placeHeroes(r);else{const far=[0,1,2,3].filter(c=>cornerOk(c+1)).sort((x,y)=>{const s=c=>G.units.reduce((m,u)=>Math.min(m,Math.hypot(u.x-CC[c][0],u.y-CC[c][1])),1e9);return s(y)-s(x)})[0];placeHeroes(far+1)}
-  G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc}${r>4?" (5-6: puedes cambiarla)":""}. Los centinelas salen al empezar la partida.`,"rd");break}
- case"corner":if(!cornerOk(+ds.c)){toast("Ahí hay un rastro: los héroes no pueden desplegar en su cuadrante.");break}placeHeroes(+ds.c);break;
+  /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
+  G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
+  G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc} (Sureste). Los centinelas salen al empezar la partida.`,"rd");break}
+ /* (2026-11-29): esquina fija — el selector de esquina del despliegue ya no existe. */
  case"start":{const n=deploySentries();G.chests=[];placeChests(1+Math.floor(Math.random()*4));if(G.chests.length)log(`Aparecen ${G.chests.length} fichas de búsqueda, al azar.`,"rd");log(`Salen ${n} centinelas (${budget()} pts), cada uno a un cuadrante al azar.`,"rd");startGame();save();
   waveOpen("Centinelas",WV.slice()).then(()=>{save();roundBanner()});return}
  case"evask":if(G.phase==="event"&&!G.over)U.evfx={st:"ask"};break;
@@ -2511,7 +2527,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"noconf":break;
  case"zin":if(!U.camLock)setZoom(vbox().s*1.4);break;
  case"zout":if(!U.camLock)setZoom(vbox().s/1.4);break;
- case"zreset":U.zm={s:1,x:300,y:300};applyView();break;
+ case"zreset":if(!U.camLock)fitBoard();break;
  case"chpop":U.chestPop=null;break;
  case"chestinfo":U.chestPop=U.chestPop===ds.id?null:ds.id;break;
  case"chclose":U.chest=null;break;
@@ -2551,6 +2567,11 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"objtog":U.objCol=!U.objCol;break;
  case"pmenu":U.pmenu=!U.pmenu;break;
  case"legtog":U.legOpen=!U.legOpen;break;
+ case"shcol":U.shOpen=!U.shOpen;break;
+ case"navu":navPan(0,-1);return;
+ case"navd":navPan(0,1);return;
+ case"navl":navPan(-1,0);return;
+ case"navr":navPan(1,0);return;
  case"bossask":if(G.prim&&G.sec&&!G.boss&&!G.bossArmed)U.ask={t:"¿Luchar contra el jefe?",p:"Es opcional. Al final de esta ronda llegará el Heraldo del Umbral con una oleada de doble valor por las esquinas, y ya no entrarán más refuerzos por alerta.",yes:"Sí, luchar",no:"Todavía no",fn:"boss"};break;
  case"finask":if(G.prim){const inside=heroesInEsc();U.ask=inside?{t:"¿Escapar del pueblo?",p:"Los héroes están en la zona de escape: la misión se cierra y se van con la experiencia y el botín.",yes:"Sí, escapar",no:"Volver",fn:"finish"}:{t:"¿Finalizar sin escapar?",p:"Los héroes no están en la zona de escape. La misión queda finalizada, pero se van sin experiencia ni oro.",yes:"Finalizar igualmente",no:"Volver",fn:"finish"}}break;
  case"surask":U.ask={t:"¿Rendirse?",p:"La misión se da por perdida: los héroes se retiran y hay que repetir el capítulo.",yes:"Sí, rendirse",no:"Seguir luchando",fn:"surrender"};break;
@@ -2571,7 +2592,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  default:return}
  save();paint()}
 /* Tras una acción: puede hacer otra gastando 3 de poder (una sola), o terminar. */
-function finishAction(gh,k,rest,free){if(G.phase==="heroes")U.zm={s:1,x:300,y:300};if(free||k!=="adv")gh.advShot=false;if(!free)gh.done=(gh.done||[]).concat(k);G.act=null;U.dest=null;const h=heroOf(gh);
+function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free)gh.done=(gh.done||[]).concat(k);G.act=null;U.dest=null;const h=heroOf(gh);
  /* Descansar: no se puede hacer nada más (ni antes ni después). Si ya no quedan acciones, termina salvo que pueda pagar la extra
     o que le quede el disparo de Avanzar (solo si tiene arma a distancia y algún enemigo a tiro y a la vista). */
  if(rest||G.over||!h||hfKo(h)||(leftA(gh)<=0&&!canExtra(gh)&&!gh.advShot)){endAct(gh);return}}

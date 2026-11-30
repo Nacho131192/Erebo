@@ -1,13 +1,10 @@
 # Regenera pueblo-sin-nombre.html desde la plantilla.
-# La escena y el retrato (SVG) se extraen de old-scene-source.html; data.js trae textos y eventos (extraídos de docs/mision-1.md).
-import re,os
+# data.js trae textos y eventos (extraídos de docs/mision-1.md).
+import os
 H=os.path.dirname(os.path.abspath(__file__))
 def rd(n): return open(os.path.join(H,n),encoding="utf-8").read()
 s=rd("final-tpl.html")
-old=rd("old-scene-source.html")
-sc=re.search(r"<svg class='scene'.*?</svg>",old,re.S).group(0)
-po=re.search(r"<svg class='por'.*?</svg>",old,re.S).group(0)
-out=s.replace("%%HC_CSS%%",rd("creador.css")).replace("%%HC_JS%%",rd("creador.js")).replace("%%TV_CSS%%",rd("tablero.css")).replace("%%TV_JS%%",rd("tablero.js").replace("%%SK_DATA%%",rd("habilidades-base.json").strip()).replace("%%GLOS%%",rd("reglas-ghostly.json").strip()).replace("%%SPELLS%%",rd("hechizos.json").strip())).replace("%%HCDATA%%",rd("heroes-data.json").strip()).replace("%%TRAD%%",rd("traducciones.json").strip()).replace("%%DATA%%",rd("data.js")).replace("%%SCENE%%",sc).replace("%%PORTRAIT%%",po)
+out=s.replace("%%HC_CSS%%",rd("creador.css")).replace("%%HC_JS%%",rd("creador.js")).replace("%%TV_CSS%%",rd("tablero.css")).replace("%%TV_JS%%",rd("tablero.js").replace("%%SK_DATA%%",rd("habilidades-base.json").strip()).replace("%%GLOS%%",rd("reglas-ghostly.json").strip()).replace("%%SPELLS%%",rd("hechizos.json").strip())).replace("%%HCDATA%%",rd("heroes-data.json").strip()).replace("%%TRAD%%",rd("traducciones.json").strip()).replace("%%DATA%%",rd("data.js")).replace("%%CAMPANAS_CSS%%",rd("campanas.css")).replace("%%MISIONES_CSS%%",rd("misiones.css")).replace("%%MISION_CSS%%",rd("mision.css")).replace("%%CAMPANAS_COLUMNA_CSS%%",rd("campanas-columna.css")).replace("%%MISION_JS%%",rd("mision.js")).replace("%%MISIONES_JS%%",rd("misiones.js")).replace("%%CAMPANAS_JS%%",rd("campanas.js"))
 # Láminas (assets/web/, ya optimizadas): se incrustan como data URI porque el artefacto no puede cargar archivos sueltos.
 import base64
 def img(n): return "data:image/jpeg;base64,"+base64.b64encode(open(os.path.join(H,"..","..","assets","web",n),"rb").read()).decode()

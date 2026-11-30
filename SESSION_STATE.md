@@ -1,6 +1,6 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-11-29
+Última actualización: 2026-11-30
 
 ## Cómo retomar desde otro proyecto o ruta
 Todo el contexto vive dentro de `Erebo/` (no depende de la memoria automática de Claude, que está ligada a la ruta). Orden de lectura: `CLAUDE.md` → este archivo → solo las notas de `docs/notas/` que toque la tarea. Las reglas permanentes de Nacho están copiadas en `docs/notas/memoria-claude.md`. Si la sesión no se abre con `Erebo/` como directorio de trabajo, pedir a Claude que lea `Erebo/CLAUDE.md` primero.
@@ -22,6 +22,8 @@ Campaña para el escenario Érebo, entregada como web de una sola página (mapa 
 
 ## Archivos modificados
 - `src/template/final-tpl.html`: optimizaciones del selector de misiones (`HOME`) para táctil y bucles de animación con `requestAnimationFrame` que ya no corren para siempre.
+- `src/template/tablero.js`: zoom dinámico (la vista encaja todo el tablero según la proporción del hueco, puede bajar del 100 %), arrastre del mapa con el ratón/un dedo, columna izquierda plegable con pestaña (por defecto plegada) y botonera de navegación dentro del tablero (flechas + zoom + ajustar).
+- `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc` y botonera `.tv-navpad`.
 - `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
 
 ## Error pendiente
