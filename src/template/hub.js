@@ -2,7 +2,7 @@
    Primera pantalla tras la carga (#kload) y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
    hay que subirla junto a la página). Maqueta elegida por Nacho: C2, lámina I (docs/maquetas/hub/, docs/notas/web-diseno.md §9).
    Posiciones en px de la lámina: [iconoX, iconoY, brilloX, brilloY, radioX, radioY]. Si cambia la lámina, hay que medirlas otra vez.
-   La Puerta abre el selector de campañas; la Taberna, las fichas de los héroes; el resto todavía no tiene pantalla («próximamente»). */
+   La Puerta abre el selector de campañas; la Taberna, su propia vista (#tab, taberna.js); el resto todavía no tiene pantalla («próximamente»). */
 const HUB=(()=>{
 const W0=1792,H0=768,VIS=[40,1720];    /* franja horizontal de la lámina que siempre se ve (de la Puerta, con su rótulo, al puerto) */
 const IC={
@@ -22,7 +22,7 @@ const L=[
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95]},
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130]},
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70]},
- {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"heroes",ic:"taberna"},
+ {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Comprar y vender",p:[930,455,930,530,80,60]},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
@@ -54,7 +54,7 @@ function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("o
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
- if(z.go==="heroes"){hfHub(true);return}
+ if(z.go==="tab"){NAV("tab");return}   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});

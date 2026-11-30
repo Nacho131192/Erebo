@@ -476,9 +476,10 @@ const ACT={
   unzoom:zoomOff,
   create(){
     if(!R()||!C()||!okCls(R(),C())||ST.picks.length!==needPicks())return;
+    if(typeof HF_MAX!=="undefined"&&HS.length>=HF_MAX){closeWin();return}  /* compañía llena: cinco asientos en la Taberna */
     const h=buildHero();
     HS.push(h);hfSave();closeWin();
-    HF.fan=true;hfOpen(HS.length-1);
+    if(typeof TAB!=="undefined")TAB.paint();
   }
 };
 ROOT.addEventListener("click",e=>{
@@ -501,7 +502,6 @@ document.addEventListener("keydown",e=>{
   if($("#hzoom"))zoomOff();else if(POP)hidePop();else closeWin();
 },true);
 function open(){
-  if(typeof HF!=="undefined"&&HF.open)hfClose();
   Object.assign(ST,{step:1,race:null,type:0,cls:null,name:"",q:"",picks:[],hov:null});
   ST.openF=new Set([0]);
   openWin();

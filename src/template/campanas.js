@@ -134,7 +134,7 @@ $("#camp").addEventListener("keydown",e=>{const b=e.target.closest(".cpB");if(b&
 $("#camp").addEventListener("pointermove",e=>{if(e.pointerType==="touch"||STACK()||REDUCE)return;const n=performance.now();if(n-K.pt<80)return;K.pt=n;K.px=e.clientX/innerWidth-.5;K.py=e.clientY/innerHeight-.5;pPlace()});
 let pRz=0;addEventListener("resize",()=>{clearTimeout(pRz);pRz=setTimeout(()=>{if(VIEW==="camp"){pEmbSize();pPlace(true)}},150)});
 document.addEventListener("keydown",e=>{if(VIEW!=="camp"||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;
- if((typeof HF!=="undefined"&&HF.open)||document.getElementById("lorOv")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if((typeof TAB!=="undefined"&&TAB.isOpen())||document.getElementById("lorOv")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  e.preventDefault();const i=Math.max(0,Math.min(CAMPS.length-1,K.sel+(e.key==="ArrowRight"?1:-1)));kselect(i);
  const a=document.activeElement;if(a&&a.classList&&a.classList.contains("cpB")){const c=$(`#camp .cpB[data-kc="${i}"]`);if(c)c.focus({preventScroll:true})}});
 

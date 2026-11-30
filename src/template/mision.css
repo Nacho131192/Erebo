@@ -118,8 +118,6 @@
 .zm .zrd .fm p{margin:0 0 .3em;font-size:.9em;line-height:1.48}
 .zm .zrd .fm small{font:600 .5em var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--fc)}
 .zm .zrd .qn{margin-top:1.2em;font-style:italic;color:var(--ln2);font-size:.9em}
-/* con la carta abierta se ocultan los medallones de héroe, que van sobre el botón de la mesa */
-body:has(.zm.has):not(:has(#panel.open)) .hf-meds{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-height:760px){.zm .zttl h1{font-size:36px}.zm .zsb{font-size:18px}.zm .zlfb{margin-top:12px}.zm .zhint{display:none}}
 /* en móvil: sin mapa; el título, la lista de fragmentos y el capítulo a pantalla completa */
 @media (max-width:860px) and (orientation:portrait),(max-width:860px) and (min-height:501px){

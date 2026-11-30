@@ -886,7 +886,7 @@ function nextRound(){G.round++;G.endInfo=null;G.last=null;G.aiDone=[];log(`Ronda
 function checkOver(){if(G.phase==="setup"||G.phase==="deploy"||G.over)return;
  if(G.boss&&!G.bossDown&&!G.units.some(u=>u.boss&&u.hp>0)){G.bossDown=true;log("El Heraldo del Umbral desaparece de la mesa.","ok")}
  if(G.heroes.length&&!liveHeroes().length){G.over="lost";log("Todos los héroes están inconscientes a la vez: derrota. Hay que repetir el capítulo.","bad")}}
-function hfSync(){try{hfSave();hfMeds();if(HF.open)hfPaint()}catch(e){}}
+function hfSync(){try{hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
 
 /* Un «pling» corto de dos notas, sintetizado (sin archivos). Si el navegador no deja sonar, no pasa nada. */
 let AC=null;
