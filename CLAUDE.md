@@ -15,6 +15,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - Solo herramientas gratuitas/open source; preguntar antes de instalar. Nada de APIs de pago sin permiso.
 - Todo lo visual en **tinta y acuarela**. Imágenes solo con Pollinations y modelos baratos (`flux.2-klein-4b`, `flux.1-schnell`, `z-image-turbo`); nunca Nano Banana / `gemini-3-pro-image`. Detalle en `docs/notas/memoria-claude.md`.
 - TTS / voz clonada: aparcado.
+- **Nunca subir bocetos de nada a GitHub** (`assets/pruebas/`, `assets/borradores/`, ignorados en `.gitignore`), aunque pida «sube todo». Solo van los archivos finales.
 
 ## 2. Cómo se construye la web
 

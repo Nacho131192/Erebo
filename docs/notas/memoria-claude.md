@@ -35,3 +35,7 @@ Copia de la memoria automática de Claude (que vive fuera de la carpeta y está 
 - La mesa de juego (`#panel`, botón `#fab`) se oculta con CSS en `final-tpl.html`; su código se conserva.
 - **Regla:** aunque Nacho pida «borrar todo lo no usado», la mesa no se borra; preguntarle antes.
 - Recuperarla: quitar `#fab{display:none!important}` y `#panel:not(.open){visibility:hidden}`.
+
+## 7. Nunca subir bocetos a GitHub (2026-11-30)
+- **Regla:** ningún boceto, prueba ni borrador (de imágenes o de nada) va a GitHub, aunque Nacho diga «sube todo». `assets/pruebas/` y `assets/borradores/` están en `.gitignore`.
+- Por qué: se subieron 70 bocetos del hub por error y Nacho pidió quitarlos (commit fcc2a03).
