@@ -36,7 +36,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Plan de la campaña I | `docs/campana-1.md` |
 | Lore de Varek's Hold | `docs/varek-hold.md` |
 | Las siete Rupturas | `docs/rupturas.md` |
-| Héroes, clases, hechizos | `docs/heroes-campana.md` |
+| Héroes, clases, hechizos | `docs/heroes-campana-indice.md` (índice) → `docs/heroes-campana.md` |
 | Ejército de los Borrados | `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md` |
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
 | Hoja de ruta / dudas de reglas | `docs/seguimiento/*.json` → `py tools/seguimiento.py` |
@@ -67,3 +67,12 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 - El estado vivo (qué se está haciendo, qué falta) va en **`SESSION_STATE.md`**. Léelo al empezar.
 - **Antes de `/clear` o al acabar una tarea**: actualiza `SESSION_STATE.md` (objetivo, archivos tocados, pendiente) y añade lo que deba durar a la nota de `docs/notas/` que corresponda, **no a este archivo**.
 - Las decisiones nuevas de diseño van a su nota temática. Aquí solo entra lo que hace falta en *todas* las sesiones.
+
+### Control del contexto (obligatorio)
+
+- **Nunca leas enteros archivos de más de ~45 KB**: busca con `Grep -n` y lee con `offset`/`limit` (≤200 líneas). El hook `.claude/hooks/lectura-grande.py` lo bloquea. Grandes: `tablero.js`, `final-tpl.html`, `tablero.css`, `traducciones.json`, `docs/notas/web-diseno.md`, `docs/notas/tablero-virtual.md`, `docs/heroes-campana.md`.
+- PDF: siempre con `pages`.
+- `src/pueblo-sin-nombre.html` (generado), `.playwright-mcp/`, `archivo/` y `.git/` están vetados para lectura.
+- Héroes: entra por `docs/heroes-campana-indice.md`; si cambia el original, `py tools/indice-heroes.py`.
+- Abre las sesiones con **`Erebo/`** como carpeta de trabajo (ahí están estas reglas y el hook).
+- Delega barridos amplios (muchos archivos) a un subagente que devuelva solo la conclusión.

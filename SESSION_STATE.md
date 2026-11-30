@@ -35,8 +35,18 @@ Arreglo aplicado:
 - En táctil (`pointer:coarse`): nubes 150→60, niebla derivante 14→5, DPR del lienzo de motas fijado a 1 y las motas se apagan.
 - `mwTick` y `pEmbTick` ya no se reprograman indefinidamente: se detienen al salir de su vista y se reanudan al entrar (`mwStart`, `pEmbInit`).
 
+## Control del contexto (2026-11-30)
+Objetivo: que las sesiones no se queden sin contexto por leer archivos enormes enteros.
+- `.claude/settings.json` (en `Erebo/` y en la carpeta raíz): vetan la lectura de `pueblo-sin-nombre.html`, `.playwright-mcp/`, `.git/`, `docs/maquetas/panorama-galeria*.html` y `archivo/` (en la raíz, el duplicado `age-of-fantasy-quest-heroes.md`). Hook PreToolUse en `Read`.
+- `.claude/hooks/lectura-grande.py`: bloquea leer enteros archivos de más de 45 KB (sin `offset`/`limit`) y PDF sin `pages`. Las imágenes pasan.
+- `tools/indice-heroes.py` → `docs/heroes-campana-indice.md` (índice con números de línea de `docs/heroes-campana.md`; ese original no se mueve porque lo usan `tools/extraer-habilidades.py` y `tools/traducciones.py`).
+- `CLAUDE.md`: sección «Control del contexto (obligatorio)».
+
 ## Tareas pendientes
 1. Nacho debe probar en un móvil real (selector de misiones, entrar dos veces) y confirmar que ya no parpadea ni se reinicia.
+2. Nacho: mover el duplicado `age-of-fantasy-quest-heroes.md` (392 KB, carpeta raíz) a `archivo/` con el comando que le dio Claude, y decidir si en el `settings.json` de la raíz se cambia esa regla por `Read(**/archivo/**)`.
+3. Decidir si se vacía `.playwright-mcp/` (57 MB de registros de Playwright en la carpeta raíz). Borrado permanente: solo con confirmación de Nacho.
+4. Abrir las próximas sesiones con `Erebo/` como carpeta de trabajo.
 
 ## Tablero virtual — tanda del 2026-11-30 (sin confirmar en git)
 Cambios en `tablero.js`/`tablero.css` (regenerado con `build.py`): causas de modificadores y efectos en el duelo, habilidades sin acción (`noAct`) y regla de 3″ con aliados, evento XP único, reglas de arma (Preciso, Destructivo, Aplastar, Anti-Cover, Contraataque), columna izquierda plegable desde 901 px, botonera a la izquierda. Detalle en `docs/notas/tablero-virtual.md` §8. Probado en el navegador (1024 px): habilidades, disparo, defensa y turno de la IA sin errores de JS. **Sin probar**: Limitado y Contraataque (Impact), Destructivo con dado real, Smash, habilidades de aliados.

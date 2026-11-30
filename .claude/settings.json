@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/pueblo-sin-nombre.html)",
+      "Read(**/.playwright-mcp/**)",
+      "Read(**/.git/**)",
+      "Read(**/docs/maquetas/panorama-galeria*.html)",
+      "Read(**/archivo/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/lectura-grande.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
