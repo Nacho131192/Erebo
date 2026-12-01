@@ -1,0 +1,113 @@
+/* ---------- La Tienda de Varek's Hold (tienda.js) ---------- */
+#tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
+#tienda[hidden]{display:none}
+#tienda .tdBg{position:absolute;inset:-40px;background:url(img/tienda/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#tienda .tdStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#tienda .tdImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .5s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#tienda.foco .tdImg{filter:brightness(.62) saturate(.85)}
+#tienda .tdVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* secciones: la zona se ilumina (la propia lámina recortada y aclarada) y el resto se apaga */
+#tienda .tdZ{position:absolute;inset:0;width:1792px;height:768px}
+#tienda .tdZ image{opacity:0;transition:opacity .35s;pointer-events:none}
+#tienda .tdZ g.on image{opacity:1}
+#tienda .tdHit{fill:transparent;cursor:pointer;outline:none}
+#tienda .tdLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#tienda .tdLab.on{opacity:1;transform:translate(-50%,0)}
+#tienda .tdLab .tdIc{display:block;width:38px;height:38px;margin:0 auto 4px;fill:none;stroke:#ffe3a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #000)}
+#tienda .tdLab b{display:block;font:700 34px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#tienda .tdLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#tienda .tdLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+/* vendedora (capa al doble de resolución) */
+#tienda .tdVend{all:unset;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
+#tienda .tdVend img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+#tienda .tdVend:hover,#tienda .tdVend:focus-visible{filter:brightness(1.06) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.4))}
+#tienda.foco .tdVend{filter:brightness(.62)}
+/* volver */
+#tienda .tdBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#tienda .tdBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tienda .tdBack:hover,#tienda .tdBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la vendedora (bocadillo C) */
+#tienda .tdBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(980px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#tienda .tdBoc.on{opacity:1;transform:translate(-50%,0)}
+#tienda.foco .tdBoc{opacity:0}
+#tienda .tdBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--td-oro)}
+#tienda .tdBocQ{display:block;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#tienda .tdBocQ em{font-style:normal;color:#f0b357}
+#tienda .tdBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--td-oro);font-size:15px;animation:tdLat 1.2s ease-in-out infinite}
+@keyframes tdLat{50%{transform:translateY(3px)}}
+
+/* ---------- catálogo (B): pliego de feria + hoja clavada ---------- */
+#tienda .tdCat{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 40%,rgba(5,6,10,.55) 30%,rgba(5,6,10,.88));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#tienda .tdCat[hidden]{display:none}
+#tienda.cat .tdBack,#tienda.cat .tdBoc{opacity:0;pointer-events:none}
+#tienda .tdX{all:unset;position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,14,9,.85);box-shadow:inset 0 0 0 1px var(--td-oro)}
+#tienda .tdX svg{width:18px;height:18px;stroke:var(--td-oro);stroke-width:2;fill:none;stroke-linecap:round}
+#tienda .tdX:hover,#tienda .tdX:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.4)}
+#tienda .tdDup{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,48px);width:100%;animation:tdAbre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tdAbre{from{opacity:0;transform:translateY(14px) scale(.985)}}
+/* el pliego: papel del contrato estirado y aclarado (como en el creador de héroes) */
+#tienda .tdPl{position:relative;flex:0 0 auto;width:min(560px,48vw);height:min(820px,calc(100dvh - 40px));transform:rotate(-.6deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+#tienda .tdPl::after{content:"";position:absolute;inset:0;background:rgba(239,225,196,.5);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;pointer-events:none}
+#tienda .tdPlIn{position:absolute;z-index:1;inset:6% 9% 6%;display:flex;flex-direction:column;gap:10px;min-height:0;color:var(--td-tinta)}
+#tienda .tdPlCab{text-align:center;display:grid;gap:2px}
+#tienda .tdFeria{display:block;margin-bottom:6px;padding:4px 0;border-top:2px solid var(--td-tinta);border-bottom:1px solid var(--td-tinta);font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:var(--td-lacre)}
+#tienda .tdEye{font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:var(--td-sepia)}
+#tienda .tdPlCab h3{margin:0;font:700 clamp(26px,4.6vh,44px)/1.05 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
+#tienda .tdLema{font:clamp(18px,3vh,26px)/1 "Pinyon Script","IM Fell English",cursive;color:var(--td-lacre)}
+#tienda .tdOrla{height:12px;flex:0 0 auto;background:center/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%236e4a2c' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%238a2230'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%236e4a2c'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%236e4a2c'/%3E%3C/svg%3E")}
+#tienda .tdPest{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#tienda .tdPest button{all:unset;cursor:pointer;padding:2px 8px 4px;border-bottom:2px solid transparent;font:600 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--td-sepia)}
+#tienda .tdPest button[aria-selected="true"]{color:var(--td-lacre);border-bottom-color:var(--td-lacre)}
+#tienda .tdPest button:focus-visible,#tienda .tdFil button:focus-visible,#tienda .tdFila:focus-visible{outline:2px solid var(--td-lacre);outline-offset:2px}
+#tienda .tdFil{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#tienda .tdFil button{all:unset;cursor:pointer;padding:1px 10px;border:1px solid rgba(110,74,44,.45);border-radius:20px;font:italic 15px/1.4 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
+#tienda .tdFil button[aria-pressed="true"]{background:rgba(110,74,44,.15);color:var(--td-tinta);border-color:rgba(110,74,44,.8)}
+#tienda .tdFilas{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+#tienda .tdVacio{height:100%;display:grid;place-content:center;text-align:center;gap:8px;padding:12px;color:var(--td-sepia)}
+#tienda .tdVac{width:56px;height:56px;margin:0 auto;opacity:.55;fill:none;stroke:var(--td-tinta);stroke-width:1.6;stroke-linecap:round}
+#tienda .tdVacio b,#tienda .tdNada b{font:600 17px/1.3 "Cinzel",Georgia,serif;letter-spacing:.05em;color:var(--td-tinta)}
+#tienda .tdVacio span,#tienda .tdNada span{font:italic 16px/1.4 "IM Fell English",Georgia,serif;max-width:30ch;margin:0 auto}
+#tienda .tdFila{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:8px 6px;border-bottom:1px dashed rgba(110,74,44,.4);cursor:pointer}
+#tienda .tdFila:hover,#tienda .tdFila[aria-selected="true"]{background:rgba(138,34,48,.08)}
+#tienda .tdMed{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:1.5px solid rgba(43,29,18,.55)}
+#tienda .tdMed img{width:100%;height:100%;object-fit:cover;max-width:none}
+#tienda .tdMed .tdIc{width:22px;height:22px;fill:none;stroke:var(--td-sepia);stroke-width:1.6}
+#tienda .tdFn{display:grid;min-width:0}
+#tienda .tdFn b{font:400 18px/1.2 "IM Fell English SC",Georgia,serif;color:var(--td-tinta)}
+#tienda .tdFn i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
+#tienda .tdPr{font:700 15px "Cinzel",Georgia,serif;color:var(--td-sepia);white-space:nowrap;font-variant-numeric:tabular-nums}
+#tienda .tdPie{display:flex;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35);font:14px/1.2 "IM Fell English SC",Georgia,serif;color:var(--td-sepia)}
+/* la hoja clavada: ficha del objeto */
+#tienda .tdHoja{position:relative;flex:0 0 auto;width:min(520px,44vw);height:min(760px,calc(100dvh - 90px));transform:rotate(-1.2deg);background:url(img/tienda/hoja.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+#tienda .tdHojaIn{position:absolute;inset:12% 12% 10%;display:flex;flex-direction:column;gap:12px;min-height:0;color:var(--td-tinta)}
+#tienda .tdNada{margin:auto;text-align:center;display:grid;gap:10px;color:var(--td-sepia)}
+#tienda .tdNada .tdVac{width:70px;height:70px}
+#tienda .tdHojaIn h4{margin:0;text-align:center;font:700 clamp(22px,3.6vh,32px)/1.1 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
+#tienda .tdTipo{margin-top:-6px;text-align:center;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--td-sepia)}
+#tienda .tdIlus{flex:0 1 32%;min-height:70px;display:grid;place-items:center;border:1.5px solid rgba(43,29,18,.55);outline:1px solid rgba(43,29,18,.3);outline-offset:4px;background:radial-gradient(closest-side,rgba(110,74,44,.12),transparent);overflow:hidden}
+#tienda .tdIlus img{max-width:100%;max-height:100%;object-fit:contain}
+#tienda .tdIlus .tdIc{width:56px;height:56px;fill:none;stroke:rgba(110,74,44,.6);stroke-width:1.2}
+#tienda .tdSt{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid rgba(43,29,18,.45);border-bottom:1px solid rgba(43,29,18,.45)}
+#tienda .tdSt div{padding:6px;text-align:center;border-left:1px dashed rgba(110,74,44,.4)}
+#tienda .tdSt div:first-child{border-left:0}
+#tienda .tdSt dt{font:12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--td-sepia)}
+#tienda .tdSt dd{margin:2px 0 0;font:700 18px/1.2 "Cinzel",Georgia,serif;color:var(--td-tinta)}
+#tienda .tdDesc{margin:0;font:16px/1.45 "IM Fell English",Georgia,serif;overflow:auto;min-height:0}
+#tienda .tdCompra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+#tienda .tdPrecio{display:flex;align-items:center;gap:6px;font:700 22px "Cinzel",Georgia,serif;font-variant-numeric:tabular-nums}
+#tienda .tdCoin{width:22px;height:22px}
+#tienda .tdLacre{all:unset;display:flex;align-items:center;gap:8px;font:700 15px "Cinzel",Georgia,serif;letter-spacing:.1em;color:var(--td-lacre);cursor:not-allowed;opacity:.75}
+#tienda .tdLacre span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#c2414f,#8a2230 55%,#5a1420);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.35);color:#f3d6b0;font:700 18px "Cinzel Decorative",Georgia,serif}
+/* pantallas bajas (móvil en horizontal) */
+@media (max-height:520px){
+ #tienda .tdBack{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px}
+ #tienda .tdBoc{padding:10px 20px 12px}#tienda .tdBocQ{font-size:17px}#tienda .tdBocN{font-size:12px}
+ #tienda .tdEye,#tienda .tdLema,#tienda .tdOrla{display:none}
+ #tienda .tdFeria{font-size:10px;margin-bottom:2px;padding:2px 0}
+ #tienda .tdPlIn{gap:6px}#tienda .tdPest button{font-size:12px}#tienda .tdFil button{font-size:13px}
+ #tienda .tdHoja{height:calc(100dvh - 40px)}#tienda .tdHojaIn{gap:6px}
+ #tienda .tdVac{width:36px;height:36px}#tienda .tdVacio b,#tienda .tdNada b{font-size:14px}#tienda .tdVacio span,#tienda .tdNada span{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#tienda .tdDup,#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
+/* con el catálogo abierto, el botón del tablero no tapa el pliego */
+body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}

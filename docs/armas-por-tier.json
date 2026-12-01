@@ -1,0 +1,3994 @@
+{
+ "tiers": {
+  "1": {
+   "nombre": "Corriente",
+   "nivel": 1,
+   "precio": [
+    5,
+    15
+   ]
+  },
+  "2": {
+   "nombre": "Curtida",
+   "nivel": 4,
+   "precio": [
+    25,
+    45
+   ]
+  },
+  "3": {
+   "nombre": "Selecta",
+   "nivel": 7,
+   "precio": [
+    55,
+    80
+   ]
+  },
+  "4": {
+   "nombre": "Maestra",
+   "nivel": 10,
+   "precio": [
+    90,
+    130
+   ]
+  },
+  "5": {
+   "nombre": "Legendaria",
+   "nivel": 15,
+   "precio": [
+    160,
+    240
+   ]
+  }
+ },
+ "tier0": [
+  {
+   "n": "2x Martillo endemoniado",
+   "anterior": "2x Martillo demoníaco",
+   "perfil": "A1, PA(1), Explosión(3)"
+  },
+  {
+   "n": "Aplastón",
+   "anterior": "Pisotón",
+   "perfil": "A2, PA(1)"
+  },
+  {
+   "n": "Arbalesta del estruendo",
+   "anterior": "Ballesta del trueno",
+   "perfil": "24\", A2, PA(1), Aplastar"
+  },
+  {
+   "n": "Arrojar peñascos",
+   "anterior": "Lanzar rocas",
+   "perfil": "12\", A2, Explosión(3), Indirecto"
+  },
+  {
+   "n": "Bisarma de víboras",
+   "anterior": "Guja de serpientes maestra",
+   "perfil": "A2, Explosión(3), Perdición"
+  },
+  {
+   "n": "Bisarma guadañadora",
+   "anterior": "Gran guja segadora maestra",
+   "perfil": "A1, PA(2), Explosión(3)"
+  },
+  {
+   "n": "Cepa ahogadora",
+   "anterior": "Raíz estranguladora",
+   "perfil": "A1, Perdición"
+  },
+  {
+   "n": "Correaje de asalto",
+   "anterior": "Arnés de abordaje",
+   "perfil": "12\", A3, Asalto"
+  },
+  {
+   "n": "Dalla",
+   "anterior": "Guadaña de la Plaga",
+   "perfil": "A1, PA(2), Letal(3), Perdición"
+  },
+  {
+   "n": "Enorme latido prodigioso",
+   "anterior": "Gran pulso mágico",
+   "perfil": "A8, Imparable"
+  },
+  {
+   "n": "Envite",
+   "anterior": "Golpe",
+   "perfil": "A1"
+  },
+  {
+   "n": "Envite II",
+   "anterior": "Golpe",
+   "perfil": "A2"
+  },
+  {
+   "n": "Esferas de lumbre",
+   "anterior": "Bolas de fuego",
+   "perfil": "12\", A1, Asalto"
+  },
+  {
+   "n": "Falces guadañadoras dobles",
+   "anterior": "Hoces segadoras dobles",
+   "perfil": "A4, Triturar"
+  },
+  {
+   "n": "Lira diabólica",
+   "anterior": "Arpa infernal",
+   "perfil": "18\", A3, Imparable"
+  },
+  {
+   "n": "Láminas de rastreador",
+   "anterior": "Hojas de acechador",
+   "perfil": "A8"
+  },
+  {
+   "n": "Martillo candente consumado",
+   "anterior": "Martillo ardiente maestro",
+   "perfil": "A2, Explosión(3), Perdición"
+  },
+  {
+   "n": "Martillo sideral consumado",
+   "anterior": "Martillo celeste maestro",
+   "perfil": "A1, PA(2), Explosión(3)"
+  },
+  {
+   "n": "Navajas de antebrazo",
+   "anterior": "Cuchillas de brazo dobles",
+   "perfil": "A4"
+  },
+  {
+   "n": "Nudillos de vaho",
+   "anterior": "Puños de traje de vapor",
+   "perfil": "A8"
+  },
+  {
+   "n": "Pica",
+   "anterior": "Lanza",
+   "perfil": "A3, Contraataque, Afianzado(1)"
+  },
+  {
+   "n": "Pieza de mano",
+   "anterior": "Arma de mano maestra",
+   "perfil": "A3, PA(1), Parada(3)"
+  },
+  {
+   "n": "Piezas",
+   "anterior": "Armas de mano dobles",
+   "perfil": "A8"
+  },
+  {
+   "n": "Piezas de mano",
+   "anterior": "Armas de mano dobles",
+   "perfil": "A4"
+  },
+  {
+   "n": "Vara hilandera",
+   "anterior": "Rama tejedora",
+   "perfil": "9\", A4, Imparable"
+  },
+  {
+   "n": "Varilla de rastreador",
+   "anterior": "Varita de acechador maestra",
+   "perfil": "12\", A4, Destructivo"
+  },
+  {
+   "n": "Vocerío de plañidera",
+   "anterior": "Grito de banshee",
+   "perfil": "9\", A4, Perdición"
+  },
+  {
+   "n": "Zarpas aceradas",
+   "anterior": "Garras afiladas",
+   "perfil": "A4"
+  },
+  {
+   "n": "Zarpas de ascuas",
+   "anterior": "Garras de llamas",
+   "perfil": "A6, Estocada"
+  },
+  {
+   "n": "Zarpas de terror",
+   "anterior": "Garras de horror",
+   "perfil": "A3, Triturar"
+  }
+ ],
+ "armas": [
+  {
+   "n": "Espolones arrojadizos",
+   "anterior": "Picos arrojadizos",
+   "perfil": "12\", A1",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Sacudida abismal",
+   "anterior": "Descarga abisal",
+   "perfil": "6\", A1, Asalto, Preciso",
+   "perfil_original": "6\", A1, Anticobertura, Asalto, Preciso",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Centellas arrojadizas",
+   "anterior": "Estrellas arrojadizas",
+   "perfil": "9\", A1, Asalto",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Cargas abrasadoras",
+   "anterior": "Bombas incendiarias",
+   "perfil": "6\", A1, Anticobertura, Asalto, Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Azagayas con espinas",
+   "anterior": "Jabalinas con púas",
+   "perfil": "9\", A1, Asalto, Azote",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Cuadrillos condenados",
+   "anterior": "Virotes malditos",
+   "perfil": "9\", A1, Asalto, Fragmentar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Segures arrojadizas",
+   "anterior": "Hachas arrojadizas",
+   "perfil": "12\", A1, Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Envite del numen",
+   "anterior": "Golpe del dios piraña",
+   "perfil": "9\", A1, Asalto, Oleada",
+   "perfil_original": "9\", A1, Anticobertura, Asalto, Oleada",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Teas de ascuas",
+   "anterior": "Antorchas de llamas",
+   "perfil": "6\", A1, Anticobertura, Asalto, Preciso, Pinchar",
+   "perfil_original": "6\", A1, Anticobertura, Asalto, Preciso",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Arco de mano",
+   "anterior": "Arco de mano",
+   "perfil": "9\", A1, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Cargas de perdigonada",
+   "anterior": "Bombas de metralla",
+   "perfil": "9\", A1, Asalto, Triturar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Arco cuerno",
+   "anterior": "Arco de mano colmillo",
+   "perfil": "9\", A1, Asalto, Fragmentar, Pinchar",
+   "perfil_original": "9\", A1, Asalto, Fragmentar",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Piezas arrojadizas",
+   "anterior": "Armas arrojadizas",
+   "perfil": "12\", A1, Asalto, Pinchar",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Sacudida de sierpe",
+   "anterior": "Descarga de dragón",
+   "perfil": "6\", A1, Anticobertura, Asalto, Preciso, Estocada",
+   "perfil_original": "6\", A1, Anticobertura, Asalto, Preciso",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Pistola de pólvora",
+   "anterior": "Pistola de pólvora",
+   "perfil": "9\", A1, Anticobertura, Asalto, Fractura",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Cargas hechizadas",
+   "anterior": "Bombas encantadas",
+   "perfil": "9\", A1, Asalto, Aniquilar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Azagayas",
+   "anterior": "Jabalinas",
+   "perfil": "12\", A1, Asalto, Anticobertura",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Efímera virulenta",
+   "anterior": "Libélula venenosa",
+   "perfil": "6\", A1, Asalto, Perdición",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Proyectil prodigioso",
+   "anterior": "Proyectil mágico",
+   "perfil": "9\", A1, Asalto, Imparable",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Envite víbora",
+   "anterior": "Golpe del dios serpiente",
+   "perfil": "9\", A1, Perdición",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Malla con espinas",
+   "anterior": "Red con púas",
+   "perfil": "9\", A1, Desgarrador, Asalto, Pinchar",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Sacudida del monte",
+   "anterior": "Descarga del bosque",
+   "perfil": "9\", A1, Asalto, Triturar, Pinchar",
+   "perfil_original": "9\", A1, Asalto, Triturar",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Arbalesta de nudillo",
+   "anterior": "Ballesta de puño",
+   "perfil": "9\", A1, Anticobertura, Asalto, Oleada",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Bramido condenado",
+   "anterior": "Alarido maldito",
+   "perfil": "12\", A1, Asalto, Estocada",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Arco lóbrego",
+   "anterior": "Arco de mano oscuro",
+   "perfil": "12\", A1, Asalto, Lacerar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Puñales arrojadizos",
+   "anterior": "Cuchillos arrojadizos",
+   "perfil": "18\", A1, Asalto",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Estiletes arrojadizas",
+   "anterior": "Dagas arrojadizas",
+   "perfil": "12\", A1, Asalto, Fragmentar",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Segures de colada",
+   "anterior": "Hachas de lava arrojadizas",
+   "perfil": "12\", A1, Asalto, Demoler",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Fundíbulo",
+   "anterior": "Honda",
+   "perfil": "12\", A1, Asalto, Quebrar",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Fundíbulo de rastreador",
+   "anterior": "Honda de acechador",
+   "perfil": "12\", A1, Asalto, Destructivo",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 5
+  },
+  {
+   "n": "Picas arrojadizas",
+   "anterior": "Lanzas arrojadizas",
+   "perfil": "12\", A1, Asalto, Aplastar",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola perversa",
+   "anterior": "Pistola maléfica",
+   "perfil": "12\", A1, Asalto, Purgar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cayado grabado",
+   "anterior": "Bastón rúnico",
+   "perfil": "A1, Amplificador de hechizos",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Flagelo de lucha",
+   "anterior": "Látigo de guerra",
+   "perfil": "9\", A1, Desgarrador, Asalto, Anticobertura",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida prodigiosa",
+   "anterior": "Descarga mágica",
+   "perfil": "9\", A1, Asalto, Triturar, Anticobertura",
+   "perfil_original": "9\", A1, Asalto, Triturar",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola sideral",
+   "anterior": "Pistola celeste",
+   "perfil": "12\", A1, Asalto, Preciso",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cepa flagelo",
+   "anterior": "Raíz látigo",
+   "perfil": "12\", A1, Asalto, Oleada",
+   "perfil_original": "12\", A1, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sogas de lumbre",
+   "anterior": "Boleadoras de fuego",
+   "perfil": "9\", A1, Desgarrador, Asalto, Estocada",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Envite saurio",
+   "anterior": "Golpe del dios lagarto",
+   "perfil": "9\", A1, Desgarrador, Asalto, Quebrar",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Efímera púa",
+   "anterior": "Libélula aguijón",
+   "perfil": "9\", A1, Desgarrador, Asalto, Lacerar",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola clavadora",
+   "anterior": "Pistola remachadora",
+   "perfil": "9\", A1, Desgarrador, Asalto, Aplastar",
+   "perfil_original": "9\", A1, Desgarrador, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida lóbrega",
+   "anterior": "Descarga oscura",
+   "perfil": "9\", A1, Asalto, Triturar, Estocada",
+   "perfil_original": "9\", A1, Asalto, Triturar",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Envite falange",
+   "anterior": "Golpe del dios dáctilo",
+   "perfil": "9\", A1, Asalto, Triturar, Quebrar",
+   "perfil_original": "9\", A1, Asalto, Triturar",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Flechines arrojadizos",
+   "anterior": "Dardos arrojadizos",
+   "perfil": "9\", A1, Anticobertura, Asalto, Oleada, Pinchar",
+   "perfil_original": "9\", A1, Anticobertura, Asalto, Oleada",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas asesinas",
+   "anterior": "Bombas matadoras",
+   "perfil": "12\", A1, Asalto, Desintegrar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola de pabilo",
+   "anterior": "Pistola de mecha",
+   "perfil": "9\", A1, PA(1), Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Fusil sobrecargado",
+   "anterior": "Rifle de francotirador sobreajustado",
+   "perfil": "30\", A1, Peligroso, Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas ponzoñosas",
+   "anterior": "Bombas tóxicas",
+   "perfil": "9\", A1, Asalto, Perdición",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Segures de lava",
+   "anterior": "Hachas de magma arrojadizas",
+   "perfil": "9\", A1, PA(1), Asalto, Pinchar",
+   "perfil_original": "9\", A1, PA(1), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Tirador de bocamanga",
+   "anterior": "Disparador de manga",
+   "perfil": "9\", A1, PA(1), Asalto, Anticobertura",
+   "perfil_original": "9\", A1, PA(1), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas de fundíbulo",
+   "anterior": "Bombas de honda",
+   "perfil": "12\", A1, Indirecto, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida de espíritus",
+   "anterior": "Descarga de almas",
+   "perfil": "9\", A1, Asalto, Perdición, Pinchar",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Arco puntero",
+   "anterior": "Arco de mano avanzado",
+   "perfil": "9\", A1, PA(1), Asalto, Aplastar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Centellas esquirla arrojadizas",
+   "anterior": "Estrellas astilla arrojadizas",
+   "perfil": "9\", A1, PA(1), Asalto, Demoler",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Envite condenado",
+   "anterior": "Golpe maldito",
+   "perfil": "9\", A1, PA(1), Asalto, Perforar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Flagelo de lid",
+   "anterior": "Látigo de combate",
+   "perfil": "6\", A1, Explosión(3), Asalto, Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cuadrillos lóbregos",
+   "anterior": "Virotes oscuros",
+   "perfil": "9\", A1, Asalto, Perdición, Anticobertura",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Envite sutil",
+   "anterior": "Golpe espiritual",
+   "perfil": "9\", A1, Asalto, Perdición, Estocada",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Fundíbulo de abanico",
+   "anterior": "Honda de dispersión",
+   "perfil": "9\", A1, Asalto, Perdición, Quebrar",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Clavos arrojadizos",
+   "anterior": "Pinchos arrojadizos",
+   "perfil": "9\", A1, Asalto, Perdición, Lacerar",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola ponzoñosa",
+   "anterior": "Pistola tóxica",
+   "perfil": "9\", A1, Asalto, Perdición, Aplastar",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Tisanas ponzoñosas",
+   "anterior": "Pociones tóxicas",
+   "perfil": "9\", A1, Asalto, Perdición, Fragmentar",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida de dalla",
+   "anterior": "Descarga de guadaña",
+   "perfil": "9\", A1, PA(1), Asalto, Segar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Proyectil perverso",
+   "anterior": "Proyectil maléfico",
+   "perfil": "12\", A1, Asalto, Perdición",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Puñales emponzoñados",
+   "anterior": "Cuchillos envenenados",
+   "perfil": "9\", A1, Asalto, Perdición, Oleada",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Caño de flechines",
+   "anterior": "Tubo de dardos",
+   "perfil": "9\", A1, Asalto, Perdición, Preciso",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas de ascuas",
+   "anterior": "Bombas de llamas",
+   "perfil": "6\", A1, Explosión(3), Asalto, Preciso, Pinchar",
+   "perfil_original": "6\", A1, Explosión(3), Asalto, Preciso",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida de lumbre",
+   "anterior": "Descarga de fuego",
+   "perfil": "6\", A1, Explosión(3), Asalto, Preciso, Anticobertura",
+   "perfil_original": "6\", A1, Explosión(3), Asalto, Preciso",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas abrasadoras contundentes",
+   "anterior": "Bombas incendiarias pesadas",
+   "perfil": "6\", A1, Explosión(3), Asalto, Preciso, Estocada",
+   "perfil_original": "6\", A1, Explosión(3), Asalto, Preciso",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola de ascuas",
+   "anterior": "Pistola de llamas",
+   "perfil": "6\", A1, Explosión(3), Asalto, Preciso, Quebrar",
+   "perfil_original": "6\", A1, Explosión(3), Asalto, Preciso",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Arco del estruendo",
+   "anterior": "Arco de mano del trueno",
+   "perfil": "12\", A1, PA(1), Asalto, Aplastar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pieza diabólica",
+   "anterior": "Arma de fuego infernal",
+   "perfil": "12\", A1, Explosión(3), Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas ígneas",
+   "anterior": "Bombas volcánicas",
+   "perfil": "12\", A1, Explosión(3), Asalto, Pinchar",
+   "perfil_original": "12\", A1, Explosión(3), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Lanzaesquirlas",
+   "anterior": "Lanzagranadas",
+   "perfil": "24\", A1, Explosión(3)",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Sacudida",
+   "anterior": "Descarga mágica",
+   "perfil": "12\", A1, Explosión(3), Asalto, Anticobertura",
+   "perfil_original": "12\", A1, Explosión(3), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pistola de lumbre",
+   "anterior": "Pistola de fuego",
+   "perfil": "9\", A1, PA(1), Asalto, Perdición",
+   "perfil_original": "9\", A1, Asalto, Perdición",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Cargas",
+   "anterior": "Bombas de metralla",
+   "perfil": "12\", A1, Explosión(3), Indirecto, Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Azagayas contundentes",
+   "anterior": "Jabalinas pesadas",
+   "perfil": "12\", A1, PA(2), Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Picas de troglodita",
+   "anterior": "Lanzas de trol",
+   "perfil": "9\", A1, PA(2), Letal(3)",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Arco bólido",
+   "anterior": "Arco meteoro",
+   "perfil": "18\", A1, Explosión(3), Triturar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Detonantes de mecanismos",
+   "anterior": "Explosivos de engranajes",
+   "perfil": "12\", A1, Explosión(3), Indirecto, Asalto, Pinchar",
+   "perfil_original": "12\", A1, Explosión(3), Indirecto, Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Detonantes",
+   "anterior": "Explosivos",
+   "perfil": "12\", A1, PA(2), Asalto, Pinchar",
+   "perfil_original": "12\", A1, PA(2), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Martillo endemoniado",
+   "anterior": "Martillo demoníaco",
+   "perfil": "A1, PA(1), Explosión(3)",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Arco extenso tomacabezas",
+   "anterior": "Arco largo cazacabezas",
+   "perfil": "30\", A1, PA(1), Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Envite de espíritus",
+   "anterior": "Golpe de almas",
+   "perfil": "12\", A1, PA(2), Asalto, Anticobertura",
+   "perfil_original": "12\", A1, PA(2), Asalto",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Petardas santas",
+   "anterior": "Granadas sagradas",
+   "perfil": "9\", A1, Explosión(3), Asalto, Perdición",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pieza implacable",
+   "anterior": "Arma aplastante",
+   "perfil": "A1, PA(1), Explosión(3), Pinchar",
+   "perfil_original": "A1, PA(1), Explosión(3)",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Fusil de ojeador",
+   "anterior": "Rifle de francotirador",
+   "perfil": "30\", A1, PA(1), Preciso, Pinchar",
+   "perfil_original": "30\", A1, PA(1), Preciso",
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Pieza",
+   "anterior": "Arma de mano",
+   "perfil": "A2",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 10
+  },
+  {
+   "n": "Zarpas letales contundentes",
+   "anterior": "Garras asesinas pesadas",
+   "perfil": "A1, PA(1), Letal(3), Preciso, Quebrar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Garfios de cacería",
+   "anterior": "Arpones de caza",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Martillo sideral",
+   "anterior": "Martillo celeste",
+   "perfil": "A1, PA(1), Explosión(3), Anticobertura",
+   "perfil_original": "A1, PA(1), Explosión(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Enorme bisarma guadañadora",
+   "anterior": "Gran guja segadora",
+   "perfil": "A1, PA(1), Explosión(3), Estocada",
+   "perfil_original": "A1, PA(1), Explosión(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Enorme martillo",
+   "anterior": "Gran martillo",
+   "perfil": "A1, PA(1), Explosión(3), Quebrar",
+   "perfil_original": "A1, PA(1), Explosión(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Varilla lóbrega",
+   "anterior": "Varita umbría",
+   "perfil": "12\", A1, PA(1), Explosión(3), Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Pieza de lumbre",
+   "anterior": "Arma de fuego funesto",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Pinchar",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Cargas de topetazo",
+   "anterior": "Bombas de impacto",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Anticobertura",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Pieza alquímica",
+   "anterior": "Arma química",
+   "perfil": "12\", A1, Explosión(3), Perdición, Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Arco verdugo contundente",
+   "anterior": "Arco asesino pesado",
+   "perfil": "18\", A1, PA(2), Letal(3)",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Tridente sideral",
+   "anterior": "Tridente celeste",
+   "perfil": "A1, PA(2), Letal(3), Estocada",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Sacudida de glaciar",
+   "anterior": "Descarga de hielo",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Estocada",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Disparagarfios",
+   "anterior": "Lanzaarpones",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Quebrar",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Pistola de racha",
+   "anterior": "Pistola de cohetes de ráfaga",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Fragmentar",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Tridentes de tempestad",
+   "anterior": "Tridentes de tormenta",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Lacerar",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Cuadrillos mortales",
+   "anterior": "Virotes letales",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Aplastar",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Garfios derribatitanes",
+   "anterior": "Arpones matagigantes",
+   "perfil": "12\", A1, PA(2), Letal(3), Asalto",
+   "perfil_original": "9\", A1, PA(2), Letal(3), Asalto",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Enorme martillo frenético",
+   "anterior": "Gran martillo berserker",
+   "perfil": "A1, PA(2), Letal(3), Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Vista paralizante",
+   "anterior": "Mirada petrificante",
+   "perfil": "9\", A1, PA(2), Letal(3), Asalto, Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Enorme tizona guadañadora",
+   "anterior": "Gran espada segadora",
+   "perfil": "A1, PA(2), Letal(3), Triturar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Correaje mortero",
+   "anterior": "Arnés cañón",
+   "perfil": "18\", A1, PA(2), Letal(3), Pinchar",
+   "perfil_original": "18\", A1, PA(2), Letal(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Martillo endemoniado consumado",
+   "anterior": "Martillo demoníaco maestro",
+   "perfil": "A1, PA(2), Explosión(3)",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Cayado lóbrego",
+   "anterior": "Bastón umbrío",
+   "perfil": "18\", A1, PA(1), Explosión(3), Preciso",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Torrente prodigioso",
+   "anterior": "Chorro mágico",
+   "perfil": "9\", A2, Asalto, Preciso, Pinchar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Lanzapetardos",
+   "anterior": "Lanzacohetes",
+   "perfil": "18\", A1, PA(2), Letal(3), Anticobertura",
+   "perfil_original": "18\", A1, PA(2), Letal(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Arco de cacería",
+   "anterior": "Gran arco de caza",
+   "perfil": "18\", A1, PA(2), Letal(3), Perforar",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Enorme martillo consumado",
+   "anterior": "Gran martillo maestro",
+   "perfil": "A1, PA(2), Explosión(3), Pinchar",
+   "perfil_original": "A1, PA(2), Explosión(3)",
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Triunfador de tres",
+   "anterior": "Vencedor de tres pinchos",
+   "perfil": "6\", A1, PA(4), Letal(3), Asalto",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Cayado de taumaturgo",
+   "anterior": "Bastón de hechicero",
+   "perfil": "A2, Amplificador de hechizos",
+   "perfil_original": null,
+   "tier": 1,
+   "precio": 15
+  },
+  {
+   "n": "Tridente sideral consumado",
+   "anterior": "Tridente celeste maestro",
+   "perfil": "A1, PA(3), Letal(3), Estocada",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de curandero",
+   "anterior": "Bastón de chamán",
+   "perfil": "A2, Amplificador de hechizos, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Palomas-petardo ingenios",
+   "anterior": "Palomas-bomba autómatas",
+   "perfil": "24\", A1, PA(2), Letal(3), Indirecto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Martillo frenético",
+   "anterior": "Gran martillo berserker maestro",
+   "perfil": "A1, PA(3), Letal(3), Preciso",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de erudito",
+   "anterior": "Bastón de mago",
+   "perfil": "A2, Amplificador de hechizos, Anticobertura",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Tizona guadañadora",
+   "anterior": "Gran espada segadora maestra",
+   "perfil": "A1, PA(3), Letal(3), Triturar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de embrujador",
+   "anterior": "Bastón de brujo",
+   "perfil": "A2, Amplificador de hechizos, Fragmentar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de embelesador",
+   "anterior": "Bastón de encantador",
+   "perfil": "A2, Amplificador de hechizos, Lacerar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado del conocimiento",
+   "anterior": "Bastón de maestro del saber demoníaco",
+   "perfil": "A2, Amplificador de hechizos, Quebrar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de oficiante",
+   "anterior": "Bastón de sacerdote",
+   "perfil": "A2, Amplificador de hechizos, Estocada",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de conjuros",
+   "anterior": "Bastón de tejedor de hechizos",
+   "perfil": "A2, Amplificador de hechizos, Aplastar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Pica endemoniada",
+   "anterior": "Lanza demoníaca",
+   "perfil": "A1, PA(4), Letal(3)",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Varilla de tormento",
+   "anterior": "Varita de pesadilla",
+   "perfil": "12\", A1, PA(4), Letal(3)",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Arbalesta asesina",
+   "anterior": "Ballesta matadora",
+   "perfil": "24\", A2, Desintegrar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de guardabosques",
+   "anterior": "Bastón de druida",
+   "perfil": "A2, Amplificador de hechizos, Preciso",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 25
+  },
+  {
+   "n": "Cayado de espíritus",
+   "anterior": "Bastón de guardián de almas",
+   "perfil": "A2, Amplificador de hechizos, Asalto",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado perverso",
+   "anterior": "Bastón de hechicero maléfico",
+   "perfil": "A2, Amplificador de hechizos, Oleada",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de boticario",
+   "anterior": "Bastón de alquimista",
+   "perfil": "A2, Amplificador de hechizos, Anticobertura, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Pieza penetrante",
+   "anterior": "Arma perforante",
+   "perfil": "A1, PA(4), Letal(3), Pinchar",
+   "perfil_original": "A1, PA(4), Letal(3)",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado del monte",
+   "anterior": "Bastón de espectro del bosque",
+   "perfil": "A2, Amplificador de hechizos, Estocada, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de taumaturga",
+   "anterior": "Bastón de hechicera",
+   "perfil": "A2, Amplificador de hechizos, Quebrar, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de forjador",
+   "anterior": "Bastón de herrero rúnico",
+   "perfil": "A2, Amplificador de hechizos, Lacerar, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de escupemaleficios",
+   "anterior": "Bastón de lanzamaleficios",
+   "perfil": "A2, Amplificador de hechizos, Pinchar, Aplastar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado",
+   "anterior": "Bastón de maestro de almas",
+   "perfil": "A2, Amplificador de hechizos, Pinchar, Fragmentar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Pica endemoniada consumada",
+   "anterior": "Lanza demoníaca maestra",
+   "perfil": "A1, PA(4), Letal(3), Antirregeneración",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Flagelo",
+   "anterior": "Látigo de combate",
+   "perfil": "6\", A2, Explosión(3), Asalto, Preciso",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de contienda",
+   "anterior": "Bastón de mago de batalla",
+   "perfil": "A2, Amplificador de hechizos, Preciso, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado del esencia",
+   "anterior": "Bastón maestro del éter",
+   "perfil": "A2, Amplificador de hechizos, Oleada, Pinchar",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Enorme dalla",
+   "anterior": "Gran guadaña",
+   "perfil": "A1, PA(4), Letal(3), Anticobertura",
+   "perfil_original": "A1, PA(4), Letal(3)",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de plañidera",
+   "anterior": "Bastón maléfico de banshee",
+   "perfil": "A2, Amplificador de hechizos, Anticobertura, Estocada",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Pieza del puerto",
+   "anterior": "Arma de mano",
+   "perfil": "A3",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Clavo de vara",
+   "anterior": "Pincho de rama",
+   "perfil": "A1, PA(4), Letal(3), Estocada",
+   "perfil_original": "A1, PA(4), Letal(3)",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Enorme dalla consumada",
+   "anterior": "Gran guadaña maestra",
+   "perfil": "A1, PA(4), Letal(3), Antirregeneración, Pinchar",
+   "perfil_original": "A1, PA(4), Letal(3), Antirregeneración",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Clavo",
+   "anterior": "Pincho de rama maestro",
+   "perfil": "A1, PA(4), Letal(3), Antirregeneración, Anticobertura",
+   "perfil_original": "A1, PA(4), Letal(3), Antirregeneración",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cazahombres",
+   "anterior": "Atrapahombres",
+   "perfil": "A3, Pinchar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Martillo de destripador",
+   "anterior": "Gran martillo de carnicero",
+   "perfil": "A2, Explosión(3), Estocada",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Estilete",
+   "anterior": "Daga",
+   "perfil": "A3, Anticobertura",
+   "perfil_original": "A3",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Pieza de vaho",
+   "anterior": "Arma de vapor",
+   "perfil": "12\", A2, Explosión(3), Asalto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cayado de mesnada",
+   "anterior": "Bastón de hueste espiritual",
+   "perfil": "A2, PA(1), Amplificador de hechizos",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Tizona sideral",
+   "anterior": "Espada celeste",
+   "perfil": "A3, Quebrar",
+   "perfil_original": "A3",
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Cuchilla condenada",
+   "anterior": "Hoja maldita",
+   "perfil": "A3, Fragmentar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 30
+  },
+  {
+   "n": "Pica de montura",
+   "anterior": "Lanza de caballería",
+   "perfil": "A3, Estocada",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Martillo grabado",
+   "anterior": "Martillo rúnico",
+   "perfil": "A3, Azote",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Pistola salvaje veloz",
+   "anterior": "Pistola bruta rápida",
+   "perfil": "9\", A3, Asalto, Azote",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Martillo bólido",
+   "anterior": "Martillo meteoro",
+   "perfil": "A2, Explosión(3), Triturar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Segures",
+   "anterior": "Hachas arrojadizas",
+   "perfil": "12\", A3, Asalto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Partesana",
+   "anterior": "Alabarda",
+   "perfil": "A3, Desgarrador",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Pieza con espinas",
+   "anterior": "Arma con púas",
+   "perfil": "A3, Triturar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Pieza en ascuas",
+   "anterior": "Arma forjada en llamas",
+   "perfil": "A3, Desintegrar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Arbalesta de cuadrillos",
+   "anterior": "Ballesta de virotes matadores rápida",
+   "perfil": "18\", A3, Pinchar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Segur de ascuas",
+   "anterior": "Hacha de llamas",
+   "perfil": "A3, Estocada, Pinchar",
+   "perfil_original": "A3, Estocada",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Arco",
+   "anterior": "Arco de mano rápido",
+   "perfil": "9\", A3, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Cargas contundentes",
+   "anterior": "Bombas de metralla pesadas",
+   "perfil": "9\", A3, Asalto, Triturar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Sacudida taumaturga",
+   "anterior": "Descarga hechicera",
+   "perfil": "24\", A2, Explosión(3)",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Bisarma",
+   "anterior": "Guja",
+   "perfil": "A3, Estocada, Anticobertura",
+   "perfil_original": "A3, Estocada",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Colosales azagayas",
+   "anterior": "Grandes jabalinas",
+   "perfil": "12\", A2, PA(2), Asalto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Arco veloz",
+   "anterior": "Arco rápido",
+   "perfil": "24\", A3",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Tizona impecable",
+   "anterior": "Espada perfecta",
+   "perfil": "A3, Aniquilar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Cayado de potencia",
+   "anterior": "Bastón de poder",
+   "perfil": "A3, Triturar, Pinchar",
+   "perfil_original": "A3, Triturar",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Tizona de cadenas",
+   "anterior": "Espada de cadenas",
+   "perfil": "A3, Desgarrador, Pinchar",
+   "perfil_original": "A3, Desgarrador",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Cadena endemoniada",
+   "anterior": "Cadena demoníaca",
+   "perfil": "12\", A3, Asalto, Anticobertura",
+   "perfil_original": "12\", A3, Asalto",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Vista fatal",
+   "anterior": "Mirada mortal",
+   "perfil": "9\", A3, Asalto, Imparable",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Arbalesta cuerno veloz",
+   "anterior": "Ballesta colmillo rápida",
+   "perfil": "18\", A3, Fragmentar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Segur-partesana",
+   "anterior": "Hacha-alabarda",
+   "perfil": "A3, Estocada, Quebrar",
+   "perfil_original": "A3, Estocada",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Cuchilla-pica",
+   "anterior": "Hoja-lanza",
+   "perfil": "A3, Estocada, Lacerar",
+   "perfil_original": "A3, Estocada",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Sacudida prodigiosa contundente",
+   "anterior": "Descarga mágica pesada",
+   "perfil": "9\", A3, Asalto, Triturar, Pinchar",
+   "perfil_original": "9\", A3, Asalto, Triturar",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Malla de montaraz",
+   "anterior": "Red de trampero",
+   "perfil": "9\", A3, Desgarrador, Asalto, Pinchar",
+   "perfil_original": "9\", A3, Desgarrador, Asalto",
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Arbalesta",
+   "anterior": "Ballesta de puño pesada",
+   "perfil": "9\", A3, Anticobertura, Asalto, Oleada",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 35
+  },
+  {
+   "n": "Puñales",
+   "anterior": "Cuchillos arrojadizos",
+   "perfil": "18\", A3, Asalto",
+   "perfil_original": "12\", A3, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Estiletes",
+   "anterior": "Dagas arrojadizas",
+   "perfil": "12\", A3, Asalto, Estocada",
+   "perfil_original": "12\", A3, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Segadera de zarpa",
+   "anterior": "Hoz de garra",
+   "perfil": "A3, Fractura, Preciso",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Picas",
+   "anterior": "Lanzas arrojadizas",
+   "perfil": "12\", A3, Asalto, Quebrar",
+   "perfil_original": "12\", A3, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Pistola sideral veloz",
+   "anterior": "Pistola celeste rápida",
+   "perfil": "12\", A3, Asalto, Lacerar",
+   "perfil_original": "12\", A3, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Fusil de racha",
+   "anterior": "Rifle de ráfaga",
+   "perfil": "18\", A3, Oleada",
+   "perfil_original": "18\", A3, Anticobertura, Oleada",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Pieza mística",
+   "anterior": "Arma arcana",
+   "perfil": "A3, Triturar, Anticobertura",
+   "perfil_original": "A3, Triturar",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Tizona endemoniada",
+   "anterior": "Espada demoníaca",
+   "perfil": "A3, Desgarrador, Anticobertura",
+   "perfil_original": "A3, Desgarrador",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Cayado de necromante",
+   "anterior": "Bastón de nigromante",
+   "perfil": "A3, Amplificador de hechizos",
+   "perfil_original": "A2, Amplificador de hechizos",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Envite del risco",
+   "anterior": "Golpe del dios dáctilo",
+   "perfil": "9\", A3, Asalto, Triturar, Anticobertura",
+   "perfil_original": "9\", A3, Asalto, Triturar",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Malla",
+   "anterior": "Red con púas",
+   "perfil": "9\", A3, Desgarrador, Asalto, Anticobertura",
+   "perfil_original": "9\", A3, Desgarrador, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Fusil sideral veloz",
+   "anterior": "Rifle celeste rápido",
+   "perfil": "24\", A3, Pinchar",
+   "perfil_original": "24\", A3",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Fusil",
+   "anterior": "Rifle de francotirador",
+   "perfil": "30\", A2, PA(1), Preciso",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Arco de espinas",
+   "anterior": "Arco de púas rápido",
+   "perfil": "18\", A3, Triturar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Arbalesta veloz",
+   "anterior": "Ballesta rápida",
+   "perfil": "18\", A3, Desgarrador",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Tizona condenada",
+   "anterior": "Espada maldita",
+   "perfil": "A3, Triturar, Estocada",
+   "perfil_original": "A3, Triturar",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Láminas del resquemor",
+   "anterior": "Hojas del rencor",
+   "perfil": "A3, Desgarrador, Estocada",
+   "perfil_original": "A3, Desgarrador",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Segadera guadañadora",
+   "anterior": "Hoz segadora",
+   "perfil": "A3, Triturar, Lacerar",
+   "perfil_original": "A3, Triturar",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Marejada prodigiosa",
+   "anterior": "Oleada mágica",
+   "perfil": "9\", A3, Asalto, Imparable, Pinchar",
+   "perfil_original": "9\", A3, Asalto, Imparable",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Arbalesta condenada veloz",
+   "anterior": "Ballesta maldita rápida",
+   "perfil": "18\", A3, Fragmentar, Pinchar",
+   "perfil_original": "18\", A3, Fragmentar",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Flagelo contundente",
+   "anterior": "Látigo de guerra pesado",
+   "perfil": "9\", A3, Desgarrador, Asalto, Quebrar",
+   "perfil_original": "9\", A3, Desgarrador, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Pistola clavadora veloz",
+   "anterior": "Pistola remachadora rápida",
+   "perfil": "9\", A3, Desgarrador, Asalto, Lacerar",
+   "perfil_original": "9\", A3, Desgarrador, Asalto",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Envite barracuda",
+   "anterior": "Golpe del dios piraña",
+   "perfil": "9\", A3, Anticobertura, Asalto, Oleada, Pinchar",
+   "perfil_original": "9\", A3, Anticobertura, Asalto, Oleada",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Correaje de cañonero",
+   "anterior": "Arnés de artillero",
+   "perfil": "24\", A3, Anticobertura",
+   "perfil_original": "24\", A3",
+   "tier": 2,
+   "precio": 40
+  },
+  {
+   "n": "Tizona sideral consumada",
+   "anterior": "Espada celeste maestra",
+   "perfil": "A3, PA(1)",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Fusil de pólvora",
+   "anterior": "Rifle de pólvora rápido",
+   "perfil": "18\", A3, Anticobertura, Fractura",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Pistola",
+   "anterior": "Pistola de mecha rápida",
+   "perfil": "9\", A3, PA(1), Asalto",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Porra perpetua",
+   "anterior": "Maza eterna",
+   "perfil": "A2, PA(1), Explosión(3), Pinchar",
+   "perfil_original": "A2, PA(1), Explosión(3)",
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Arco del dominio",
+   "anterior": "Arco del reino rápido",
+   "perfil": "24\", A3, Fractura",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Arco hechizado veloz",
+   "anterior": "Arco encantado rápido",
+   "perfil": "18\", A3, Aniquilar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Arbalesta lóbrega veloz",
+   "anterior": "Ballesta oscura rápida",
+   "perfil": "24\", A3, Lacerar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Cayado de rastreador",
+   "anterior": "Bastón de acechador maestro",
+   "perfil": "24\", A3, Destructivo",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Escupelava extenso veloz",
+   "anterior": "Lanzalava largo rápida",
+   "perfil": "24\", A3, Demoler",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Fusil perverso veloz",
+   "anterior": "Rifle maléfico rápido",
+   "perfil": "24\", A3, Purgar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Arcabuz perverso veloz",
+   "anterior": "Trabuco maléfico rápido",
+   "perfil": "9\", A4, Purgar",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Flagelo extenso contundente",
+   "anterior": "Látigo largo pesado",
+   "perfil": "18\", A3, Desgarrador, Pinchar",
+   "perfil_original": "18\", A3, Desgarrador",
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Proyectil prodigioso contundente",
+   "anterior": "Proyectil mágico pesado",
+   "perfil": "18\", A3, Triturar, Pinchar",
+   "perfil_original": "18\", A3, Triturar",
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Arbalesta de antebrazo",
+   "anterior": "Ballesta de brazo pesada",
+   "perfil": "18\", A3, Anticobertura, Oleada",
+   "perfil_original": null,
+   "tier": 2,
+   "precio": 45
+  },
+  {
+   "n": "Pieza ponzoñosa",
+   "anterior": "Arma tóxica",
+   "perfil": "A3, Perdición",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Zarabatana ponzoñosa veloz",
+   "anterior": "Cerbatana tóxica rápida",
+   "perfil": "12\", A3, Perdición",
+   "perfil_original": "18\", A3, Perdición",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Turíbulo de lid",
+   "anterior": "Incensario de combate",
+   "perfil": "9\", A3, Asalto, Perdición",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Arco del resquemor",
+   "anterior": "Arco corto del rencor rápido",
+   "perfil": "18\", A3, Desgarrador, Anticobertura",
+   "perfil_original": "18\", A3, Desgarrador",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Cuadrillos lóbregos contundentes",
+   "anterior": "Virotes oscuros pesados",
+   "perfil": "18\", A3, Triturar, Anticobertura",
+   "perfil_original": "18\", A3, Triturar",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Martillo candente",
+   "anterior": "Martillo ardiente",
+   "perfil": "A2, Explosión(3), Perdición, Pinchar",
+   "perfil_original": "A2, Explosión(3), Perdición",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Arcos de tiro",
+   "anterior": "Arcos de mano de repetición dobles",
+   "perfil": "6\", A4, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Pistola colosal",
+   "anterior": "Pistola grande",
+   "perfil": "9\", A3, PA(1), Asalto, Pinchar",
+   "perfil_original": "9\", A3, PA(1), Asalto",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Cayado lúgubre consumado",
+   "anterior": "Bastón sombrío maestro",
+   "perfil": "24\", A3, Desgarrador",
+   "perfil_original": "18\", A3, Desgarrador",
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Lamento espeluznante",
+   "anterior": "Chillido escalofriante",
+   "perfil": "9\", A4, Triturar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 55
+  },
+  {
+   "n": "Varilla lúgubre consumada",
+   "anterior": "Varita sombría maestra",
+   "perfil": "9\", A4, Desgarrador",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Disco condenado contundente",
+   "anterior": "Chakram maldito pesado",
+   "perfil": "24\", A3, Lacerar, Pinchar",
+   "perfil_original": "24\", A3, Lacerar",
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Zarabatana de abanico",
+   "anterior": "Cerbatana de dispersión rápida",
+   "perfil": "18\", A3, Anticobertura, Oleada, Pinchar",
+   "perfil_original": "18\", A3, Anticobertura, Oleada",
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Embate prodigioso",
+   "anterior": "Choque mágico",
+   "perfil": "9\", A3, PA(1), Anticobertura, Asalto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Tizona",
+   "anterior": "Espada de la Plaga",
+   "perfil": "A3, Perdición, Pinchar",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Correaje del esencia",
+   "anterior": "Arnés del éter",
+   "perfil": "24\", A3, Anticobertura, Destructivo",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Cimitarra lóbrego",
+   "anterior": "Alfanje oscuro",
+   "perfil": "A3, PA(1), Lacerar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Arco extenso veloz",
+   "anterior": "Arco largo rápido",
+   "perfil": "30\", A3, Indirecto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Tizona de sangre",
+   "anterior": "Espada de sangre",
+   "perfil": "A3, PA(1), Purgar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Zarpas letales",
+   "anterior": "Garras asesinas",
+   "perfil": "A3, PA(1), Quebrar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Cuchilla condenada consumada",
+   "anterior": "Hoja maldita maestra",
+   "perfil": "A3, PA(1), Fragmentar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Martillo grabado consumado",
+   "anterior": "Martillo rúnico maestro",
+   "perfil": "A3, PA(1), Azote",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Fusil de pabilo",
+   "anterior": "Rifle de mecha rápido",
+   "perfil": "18\", A3, PA(1)",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Martillo",
+   "anterior": "Gran martillo de carnicero maestro",
+   "perfil": "A2, PA(2), Explosión(3), Impreciso, Estocada",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Fusil repetidor",
+   "anterior": "Rifle gatling",
+   "perfil": "24\", A3, Anticobertura, Oleada",
+   "perfil_original": "18\", A3, Anticobertura, Oleada",
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Enorme azote",
+   "anterior": "Gran mangual",
+   "perfil": "A3, PA(1), Oleada",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Dalla doble",
+   "anterior": "Guadaña doble",
+   "perfil": "A2, PA(3), Segar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Azote turíbulo",
+   "anterior": "Mangual incensario",
+   "perfil": "A3, Perdición, Anticobertura",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 60
+  },
+  {
+   "n": "Enorme cayado",
+   "anterior": "Gran bastón",
+   "perfil": "12\", A2, Explosión(3), Perdición, Preciso",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Arco breve veloz",
+   "anterior": "Arco corto rápido",
+   "perfil": "18\", A4",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Escupelava veloz",
+   "anterior": "Lanzalava rápida",
+   "perfil": "12\", A4, Demoler",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Fundíbulo contundente",
+   "anterior": "Honda de dispersión pesada",
+   "perfil": "9\", A3, Asalto, Perdición, Anticobertura",
+   "perfil_original": "9\", A3, Asalto, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Pica consumada",
+   "anterior": "Lanza maestra",
+   "perfil": "A3, PA(1), Contraataque, Afianzado(1)",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Arcos cuerno",
+   "anterior": "Arcos de mano colmillo rápidos dobles",
+   "perfil": "9\", A4, Asalto, Fragmentar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Pistolas perversas dobles",
+   "anterior": "Pistolas maléficas dobles",
+   "perfil": "9\", A4, Asalto, Purgar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Arco ponzoñoso veloz",
+   "anterior": "Arco tóxico rápido",
+   "perfil": "18\", A3, Perdición",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Tizona santa",
+   "anterior": "Espada sagrada",
+   "perfil": "A3, Perdición, Estocada",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Zarpas ponzoñosas",
+   "anterior": "Garras tóxicas",
+   "perfil": "A3, Perdición, Quebrar",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Tolete ponzoñoso",
+   "anterior": "Garrote tóxico",
+   "perfil": "A3, Perdición, Lacerar",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Segur del leopardo",
+   "anterior": "Hacha del león",
+   "perfil": "A3, Perdición, Aplastar",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Cuchilla del desafío",
+   "anterior": "Hoja del duelo",
+   "perfil": "A3, Perdición, Fragmentar",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Piezas arrojadizas dobles",
+   "anterior": "Armas arrojadizas dobles",
+   "perfil": "12\", A4, Asalto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Partesana consumada",
+   "anterior": "Alabarda maestra",
+   "perfil": "A3, PA(1), Desgarrador",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Pieza fraguada",
+   "anterior": "Arma forjada en llamas maestra",
+   "perfil": "A3, PA(1), Desintegrar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Cayado consumado",
+   "anterior": "Bastón de poder maestro",
+   "perfil": "A3, PA(1), Triturar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Tizona contagiada",
+   "anterior": "Espada infectada",
+   "perfil": "A3, PA(1), Diezmar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Azagayas emponzoñadas",
+   "anterior": "Jabalinas envenenadas",
+   "perfil": "9\", A3, Asalto, Perdición, Estocada",
+   "perfil_original": "9\", A3, Asalto, Perdición",
+   "tier": 3,
+   "precio": 65
+  },
+  {
+   "n": "Clavos",
+   "anterior": "Pinchos arrojadizos",
+   "perfil": "9\", A3, Asalto, Perdición, Quebrar",
+   "perfil_original": "9\", A3, Asalto, Perdición",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Varilla de erudito",
+   "anterior": "Varita de mago",
+   "perfil": "9\", A3, Asalto, Perdición, Lacerar",
+   "perfil_original": "9\", A3, Asalto, Perdición",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Bisarma consumada",
+   "anterior": "Guja maestra",
+   "perfil": "A3, PA(1), Estocada, Pinchar",
+   "perfil_original": "A3, PA(1), Estocada",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Escupemagma extenso veloz",
+   "anterior": "Lanzamagma largo rápida",
+   "perfil": "18\", A3, PA(1), Pinchar",
+   "perfil_original": "18\", A3, PA(1)",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Porra de osamenta",
+   "anterior": "Maza de hueso",
+   "perfil": "A3, PA(1), Quebrar, Pinchar",
+   "perfil_original": "A3, PA(1), Quebrar",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Cepa",
+   "anterior": "Raíz estranguladora",
+   "perfil": "A3, Perdición, Preciso",
+   "perfil_original": "A3, Perdición",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Mortero escupemetralla",
+   "anterior": "Cañón lanzametralla",
+   "perfil": "18\", A2, PA(1), Explosión(3), Indirecto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Cuchilla ceremonial",
+   "anterior": "Hoja ritual",
+   "perfil": "A3, PA(1), Oleada, Pinchar",
+   "perfil_original": "A3, PA(1), Oleada",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Pieza de cuchilla",
+   "anterior": "Arma de hoja pesada",
+   "perfil": "A4, Desgarrador",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Arbalesta de tiro",
+   "anterior": "Ballesta de repetición rápida",
+   "perfil": "12\", A4, Desgarrador",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Pica gélida",
+   "anterior": "Lanza helada",
+   "perfil": "A2, PA(2), Letal(3), Triturar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Arco breve triple",
+   "anterior": "Arco corto triple",
+   "perfil": "18\", A4, Pinchar",
+   "perfil_original": "18\", A4",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Segur",
+   "anterior": "Hacha de llamas maestra",
+   "perfil": "A3, PA(1), Estocada, Anticobertura",
+   "perfil_original": "A3, PA(1), Estocada",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Arcos de mano",
+   "anterior": "Arcos de mano rápidos dobles",
+   "perfil": "9\", A4, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Porra perpetua consumada",
+   "anterior": "Maza eterna maestra",
+   "perfil": "A2, PA(2), Explosión(3)",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Escopetilla ponzoñosa",
+   "anterior": "Carabina tóxica",
+   "perfil": "18\", A3, Perdición, Pinchar",
+   "perfil_original": "18\", A3, Perdición",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Tizona impecable consumada",
+   "anterior": "Espada perfecta maestra",
+   "perfil": "A3, PA(1), Aniquilar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Segures arrojadizas dobles",
+   "anterior": "Hachas arrojadizas dobles",
+   "perfil": "12\", A4, Asalto, Pinchar",
+   "perfil_original": "12\", A4, Asalto",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Porra de cuarzo",
+   "anterior": "Maza de cristal oscuro",
+   "perfil": "A4, Preciso, Pinchar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Tizona consumada",
+   "anterior": "Espada de cadenas maestra",
+   "perfil": "A3, PA(1), Desgarrador, Pinchar",
+   "perfil_original": "A3, PA(1), Desgarrador",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Tizona condenada consumada",
+   "anterior": "Espada maldita maestra",
+   "perfil": "A3, PA(1), Triturar, Pinchar",
+   "perfil_original": "A3, PA(1), Triturar",
+   "tier": 3,
+   "precio": 70
+  },
+  {
+   "n": "Azote de espíritus",
+   "anterior": "Mangual de almas",
+   "perfil": "A3, PA(1), Oleada, Anticobertura",
+   "perfil_original": "A3, PA(1), Oleada",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arco de osamenta",
+   "anterior": "Arco de hueso rápido",
+   "perfil": "18\", A3, PA(1), Quebrar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arco condenado veloz",
+   "anterior": "Arco maldito rápido",
+   "perfil": "18\", A3, PA(1), Perforar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arbalesta puntera veloz",
+   "anterior": "Ballesta avanzada rápida",
+   "perfil": "18\", A3, PA(1), Aplastar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arbalesta de espíritus",
+   "anterior": "Ballesta de almas rápida",
+   "perfil": "18\", A3, PA(1), Indirecto",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Zarabatana de esquirlas",
+   "anterior": "Cerbatana de astillas rápida",
+   "perfil": "18\", A3, PA(1), Demoler",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Segur-partesana consumada",
+   "anterior": "Hacha-alabarda maestra",
+   "perfil": "A3, PA(1), Estocada, Quebrar",
+   "perfil_original": "A3, PA(1), Estocada",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Cuchilla-pica consumada",
+   "anterior": "Hoja-lanza maestra",
+   "perfil": "A3, PA(1), Estocada, Lacerar",
+   "perfil_original": "A3, PA(1), Estocada",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Pistolas de pólvora",
+   "anterior": "Pistolas de pólvora dobles",
+   "perfil": "9\", A4, Anticobertura, Asalto, Fractura",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Enorme porra brillante",
+   "anterior": "Gran maza estelar",
+   "perfil": "A2, PA(2), Letal(3), Imparable",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Enorme pieza",
+   "anterior": "Gran arma",
+   "perfil": "A3, PA(2)",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Martillo bólido consumado",
+   "anterior": "Martillo meteoro maestro",
+   "perfil": "A2, PA(2), Explosión(3), Triturar, Engorroso",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Zarpas de vara",
+   "anterior": "Garras de rama",
+   "perfil": "A3, PA(1), Oleada, Estocada",
+   "perfil_original": "A3, PA(1), Oleada",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arbalesta de cuadrillos-dalla",
+   "anterior": "Ballesta de virotes-guadaña",
+   "perfil": "18\", A2, PA(3), Segar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Fundíbulo extensa contundente",
+   "anterior": "Honda larga pesada",
+   "perfil": "18\", A3, Perdición, Anticobertura",
+   "perfil_original": "18\", A3, Perdición",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arco de balines",
+   "anterior": "Arco de perdigones rápido",
+   "perfil": "12\", A4, Desgarrador, Pinchar",
+   "perfil_original": "12\", A4, Desgarrador",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Pistolas siderales dobles",
+   "anterior": "Pistolas celestes dobles",
+   "perfil": "12\", A4, Asalto, Anticobertura",
+   "perfil_original": "12\", A4, Asalto",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arco breve",
+   "anterior": "Arco corto del reino rápido",
+   "perfil": "18\", A4, Fractura",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Bisarma del desfiladero",
+   "anterior": "Guja maestra",
+   "perfil": "A3, PA(1), Triturar, Anticobertura",
+   "perfil_original": "A3, PA(1), Triturar",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Láminas",
+   "anterior": "Hojas del rencor maestras",
+   "perfil": "A3, PA(1), Desgarrador, Anticobertura",
+   "perfil_original": "A3, PA(1), Desgarrador",
+   "tier": 3,
+   "precio": 75
+  },
+  {
+   "n": "Arbalesta flamígeros",
+   "anterior": "Ballesta de virotes ígneos rápida",
+   "perfil": "24\", A3, Perdición",
+   "perfil_original": "18\", A3, Perdición",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Arcos",
+   "anterior": "Arcos de mano dobles",
+   "perfil": "9\", A4, Desgarrador, Asalto, Pinchar",
+   "perfil_original": "9\", A4, Desgarrador, Asalto",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Pistolas repetidor dobles",
+   "anterior": "Pistolas gatling dobles",
+   "perfil": "9\", A4, Anticobertura, Asalto, Oleada",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Pica para acosar",
+   "anterior": "Lanza para cazar monstruos",
+   "perfil": "A3, PA(1), Aniquilar, Pinchar",
+   "perfil_original": "A3, PA(1), Aniquilar",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Segadera guadañadora consumada",
+   "anterior": "Hoz segadora maestra",
+   "perfil": "A3, PA(1), Triturar, Estocada",
+   "perfil_original": "A3, PA(1), Triturar",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Enorme arco consagrado",
+   "anterior": "Gran arco bendito",
+   "perfil": "18\", A3, PA(1), Quebrar, Pinchar",
+   "perfil_original": "18\", A3, PA(1), Quebrar",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Enorme arco breve",
+   "anterior": "Gran arco corto de caza rápido",
+   "perfil": "18\", A3, PA(1), Aplastar, Pinchar",
+   "perfil_original": "18\", A3, PA(1), Aplastar",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Cayado endemoniado",
+   "anterior": "Bastón de maestro del saber demoníaco",
+   "perfil": "A4, Amplificador de hechizos",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Pistolas clavadoras dobles",
+   "anterior": "Pistolas remachadoras dobles",
+   "perfil": "9\", A4, Desgarrador, Asalto, Anticobertura",
+   "perfil_original": "9\", A4, Desgarrador, Asalto",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Manopla endemoniado",
+   "anterior": "Guantelete demoníaco",
+   "perfil": "A3, PA(2), Pinchar",
+   "perfil_original": "A3, PA(2)",
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Dalla doble consumada",
+   "anterior": "Guadaña doble maestra",
+   "perfil": "A2, PA(4), Segar",
+   "perfil_original": null,
+   "tier": 3,
+   "precio": 80
+  },
+  {
+   "n": "Garrocha sideral",
+   "anterior": "Pica celeste",
+   "perfil": "A3, PA(2), Anticobertura",
+   "perfil_original": "A3, PA(2)",
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Arcabuz veloz",
+   "anterior": "Trabuco rápido",
+   "perfil": "12\", A4, PA(1)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Pistolas de pabilo",
+   "anterior": "Pistolas de mecha rápidas dobles",
+   "perfil": "9\", A4, PA(1), Asalto",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Cayado salvaje",
+   "anterior": "Bastón de chamán bruto",
+   "perfil": "A4, Amplificador de hechizos, Pinchar",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Cimitarra lóbrego consumado",
+   "anterior": "Alfanje oscuro maestro",
+   "perfil": "A3, PA(2), Lacerar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Porra",
+   "anterior": "Maza de hueso maestra",
+   "perfil": "A3, PA(2), Quebrar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 90
+  },
+  {
+   "n": "Porra de vara",
+   "anterior": "Maza de rama",
+   "perfil": "A3, PA(2), Estocada",
+   "perfil_original": "A3, PA(2)",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Enorme azote consumado",
+   "anterior": "Gran mangual maestro",
+   "perfil": "A3, PA(2), Oleada",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Cayado mastodonte",
+   "anterior": "Bastón de chamán ogro",
+   "perfil": "A4, Amplificador de hechizos, Anticobertura",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Estiletes ponzoñosas dobles",
+   "anterior": "Dagas tóxicas dobles",
+   "perfil": "A4, Perdición",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Pistolas de lumbre",
+   "anterior": "Pistolas de fuego dobles",
+   "perfil": "9\", A4, Asalto, Perdición",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Arcabuz sideral veloz",
+   "anterior": "Trabuco celeste rápido",
+   "perfil": "12\", A4, PA(1), Pinchar",
+   "perfil_original": "12\", A4, PA(1)",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Pica gélida consumada",
+   "anterior": "Lanza helada maestra",
+   "perfil": "A2, PA(3), Letal(3), Triturar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Cayado troglodita",
+   "anterior": "Bastón de chamán trol",
+   "perfil": "A4, Amplificador de hechizos, Estocada",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Cayado de purificador",
+   "anterior": "Bastón de exorcista",
+   "perfil": "A4, Amplificador de hechizos, Quebrar",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Cayado de ceniza",
+   "anterior": "Bastón de lanzamaleficios",
+   "perfil": "A4, Amplificador de hechizos, Fragmentar",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Relámpago taumaturgo",
+   "anterior": "Rayo hechicero",
+   "perfil": "12\", A2, PA(4), Letal(3)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 95
+  },
+  {
+   "n": "Pistolas",
+   "anterior": "Pistolas de mecha dobles",
+   "perfil": "9\", A4, PA(1), Asalto, Pinchar",
+   "perfil_original": "9\", A4, PA(1), Asalto",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Tizona contagiada consumada",
+   "anterior": "Espada infectada maestra",
+   "perfil": "A3, PA(2), Diezmar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Dalla consumada",
+   "anterior": "Guadaña maestra",
+   "perfil": "A3, PA(2), Segar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Azote turíbulo consumado",
+   "anterior": "Mangual incensario maestro",
+   "perfil": "A3, PA(1), Perdición, Pinchar",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Cayado de erudito-rana",
+   "anterior": "Bastón de mago-rana",
+   "perfil": "A4, Amplificador de hechizos, Preciso",
+   "perfil_original": "A4, Amplificador de hechizos",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Pieza consumada",
+   "anterior": "Arma de mano maestra",
+   "perfil": "A4, PA(1), Parada(3)",
+   "perfil_original": "A6, PA(1), Parada(3)",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Gemido ominoso",
+   "anterior": "Aullido inquietante",
+   "perfil": "12\", A4, PA(1), Anticobertura",
+   "perfil_original": "12\", A4, PA(1)",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Cuchilla ceremonial consumada",
+   "anterior": "Hoja ritual maestra",
+   "perfil": "A3, PA(2), Oleada, Pinchar",
+   "perfil_original": "A3, PA(2), Oleada",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Pica de montero",
+   "anterior": "Lanza de cazador",
+   "perfil": "A4, Perdición, Pinchar",
+   "perfil_original": "A6, Perdición",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Tizona santa consumada",
+   "anterior": "Espada sagrada maestra",
+   "perfil": "A3, PA(1), Perdición, Anticobertura",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Porra brillante",
+   "anterior": "Gran maza estelar maestra",
+   "perfil": "A2, PA(3), Letal(3), Imparable",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Cuchilla",
+   "anterior": "Hoja maldita maestra",
+   "perfil": "A4, PA(1), Fragmentar",
+   "perfil_original": "A6, PA(1), Fragmentar",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Pica del alba",
+   "anterior": "Lanza de caballería maestra",
+   "perfil": "A4, PA(1), Estocada",
+   "perfil_original": "A6, PA(1), Estocada",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Escupemagma veloz",
+   "anterior": "Lanzamagma rápida",
+   "perfil": "18\", A4, PA(1)",
+   "perfil_original": "12\", A4, PA(1)",
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Mortero morterete",
+   "anterior": "Cañón lanzabombas",
+   "perfil": "18\", A2, PA(3), Letal(3), Indirecto",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 100
+  },
+  {
+   "n": "Pieza contundente",
+   "anterior": "Arma de hoja pesada",
+   "perfil": "A5, Desgarrador",
+   "perfil_original": "A8, Desgarrador",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Pica engendros",
+   "anterior": "Lanza para cazar monstruos maestra",
+   "perfil": "A3, PA(2), Aniquilar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Arcos punteros",
+   "anterior": "Arcos de mano avanzados rápidos dobles",
+   "perfil": "9\", A4, PA(1), Asalto, Aplastar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Tizona de tempestad",
+   "anterior": "Espada de tormenta",
+   "perfil": "A2, PA(4), Letal(3), Pinchar",
+   "perfil_original": "A2, PA(4), Letal(3)",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Zarpas ponzoñosas consumadas",
+   "anterior": "Garras tóxicas maestras",
+   "perfil": "A3, PA(1), Perdición, Estocada",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Tolete ponzoñoso consumado",
+   "anterior": "Garrote tóxico maestro",
+   "perfil": "A3, PA(1), Perdición, Quebrar",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Segur consumada",
+   "anterior": "Hacha del león maestra",
+   "perfil": "A3, PA(1), Perdición, Lacerar",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Cuchilla consumada",
+   "anterior": "Hoja del duelo maestra",
+   "perfil": "A3, PA(1), Perdición, Aplastar",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Cepa ahogadora consumada",
+   "anterior": "Raíz estranguladora maestra",
+   "perfil": "A3, PA(1), Perdición, Fragmentar",
+   "perfil_original": "A3, PA(1), Perdición",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Azote",
+   "anterior": "Mangual de almas maestro",
+   "perfil": "A3, PA(2), Oleada, Anticobertura",
+   "perfil_original": "A3, PA(2), Oleada",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Flagelos de lid",
+   "anterior": "Látigos de combate dobles",
+   "perfil": "A4, PA(1), Oleada",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Zarpas",
+   "anterior": "Garras de rama maestras",
+   "perfil": "A3, PA(2), Oleada, Estocada",
+   "perfil_original": "A3, PA(2), Oleada",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Segur de destripador",
+   "anterior": "Gran hacha de carnicero",
+   "perfil": "A2, PA(4), Letal(3), Anticobertura",
+   "perfil_original": "A2, PA(4), Letal(3)",
+   "tier": 4,
+   "precio": 105
+  },
+  {
+   "n": "Partesana del molino",
+   "anterior": "Alabarda maestra",
+   "perfil": "A4, PA(1), Desgarrador",
+   "perfil_original": "A6, PA(1), Desgarrador",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Pieza fraguada consumada",
+   "anterior": "Arma forjada en llamas maestra",
+   "perfil": "A4, PA(1), Desintegrar",
+   "perfil_original": "A6, PA(1), Desintegrar",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Tizona gélida consumada",
+   "anterior": "Espada helada maestra",
+   "perfil": "A4, PA(1), Triturar",
+   "perfil_original": "A6, PA(1), Triturar",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Piezas dobles",
+   "anterior": "Armas de mano dobles",
+   "perfil": "A6",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Segur-partesana del cruce",
+   "anterior": "Hacha-alabarda",
+   "perfil": "A5, Imparable",
+   "perfil_original": "A6, Imparable",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Cuernos acerados",
+   "anterior": "Colmillos afilados",
+   "perfil": "A3, PA(2), Letal(3)",
+   "perfil_original": "A3, PA(4), Letal(3)",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Ur-mayor gumía",
+   "anterior": "Ur-gran falcata",
+   "perfil": "A5, Triturar, Pinchar",
+   "perfil_original": "A6, Triturar",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Garfios",
+   "anterior": "Arpones de caza",
+   "perfil": "9\", A3, PA(2), Letal(3), Asalto",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Martillo titán",
+   "anterior": "Martillo gigante",
+   "perfil": "A2, PA(4), Letal(3), Estocada",
+   "perfil_original": "A2, PA(4), Letal(3)",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Porra del hado",
+   "anterior": "Maza del destino",
+   "perfil": "A2, PA(4), Letal(3), Quebrar",
+   "perfil_original": "A2, PA(4), Letal(3)",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Enorme segur",
+   "anterior": "Gran hacha de carnicero maestra",
+   "perfil": "A2, PA(4), Letal(3), Antirregeneración, Pinchar",
+   "perfil_original": "A2, PA(4), Letal(3), Antirregeneración",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Porra lóbrego",
+   "anterior": "Maza de cristal oscuro maestra",
+   "perfil": "A4, PA(1), Preciso, Pinchar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Garrocha sideral consumada",
+   "anterior": "Pica celeste maestra",
+   "perfil": "A3, PA(3), Anticobertura",
+   "perfil_original": "A3, PA(4)",
+   "tier": 4,
+   "precio": 110
+  },
+  {
+   "n": "Martillo consumado",
+   "anterior": "Gran martillo maestro",
+   "perfil": "A2, PA(4), Letal(3), Antirregeneración, Anticobertura",
+   "perfil_original": "A2, PA(4), Letal(3), Antirregeneración",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Sacudida de helada",
+   "anterior": "Descarga de escarcha",
+   "perfil": "24\", A2, PA(1), Explosión(6)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Segur-partesana del alba",
+   "anterior": "Hacha-alabarda maestra",
+   "perfil": "A4, PA(1), Imparable",
+   "perfil_original": "A6, PA(1), Imparable",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Sacudida de témpanos",
+   "anterior": "Descarga de carámbanos",
+   "perfil": "18\", A2, PA(3), Letal(6)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Porra consumada",
+   "anterior": "Maza de rama maestra",
+   "perfil": "A3, PA(3), Estocada",
+   "perfil_original": "A3, PA(4)",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Ur-mayor gumía consumado",
+   "anterior": "Ur-gran falcata maestro",
+   "perfil": "A4, PA(1), Triturar, Pinchar",
+   "perfil_original": "A6, PA(1), Triturar",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Arcos dobles",
+   "anterior": "Arcos de mano rápidos dobles",
+   "perfil": "9\", A7",
+   "perfil_original": "9\", A8, Desgarrador, Asalto",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Cuchilla de destripador",
+   "anterior": "Gran hoja de carnicero",
+   "perfil": "A6, Pinchar",
+   "perfil_original": "A6, Desgarrador",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Latido prodigioso",
+   "anterior": "Pulso mágico",
+   "perfil": "A5, Imparable, Pinchar",
+   "perfil_original": "A6, Imparable",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Segur astral",
+   "anterior": "Hacha celestial",
+   "perfil": "A5, Desgarrador, Estocada",
+   "perfil_original": "A6, Desgarrador",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Segur de vigilante",
+   "anterior": "Hacha de celador",
+   "perfil": "A5, Desgarrador, Quebrar",
+   "perfil_original": "A6, Desgarrador",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Tizona candente",
+   "anterior": "Espada ardiente",
+   "perfil": "A4, Perdición, Pinchar, Preciso",
+   "perfil_original": "A6, Perdición",
+   "tier": 4,
+   "precio": 115
+  },
+  {
+   "n": "Enorme pieza contundente",
+   "anterior": "Gran arma pesada",
+   "perfil": "A4, PA(2)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Pieza del cruce",
+   "anterior": "Arma de mano",
+   "perfil": "A6, Parada(3)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Bisarma de sangre",
+   "anterior": "Guja de sangre",
+   "perfil": "A6, Anticobertura",
+   "perfil_original": "A6, Desgarrador",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Mortero de municiones",
+   "anterior": "Cañón de postas",
+   "perfil": "12\", A5, PA(1)",
+   "perfil_original": "18\", A6, PA(1)",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Cimitarra",
+   "anterior": "Alfanje oscuro",
+   "perfil": "A6, Lacerar",
+   "perfil_original": "A6, PA(1), Lacerar",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Disco condenado",
+   "anterior": "Chakram maldito pesado",
+   "perfil": "24\", A5, Lacerar",
+   "perfil_original": "24\", A6, Lacerar",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Embate taumaturgo",
+   "anterior": "Choque hechicero",
+   "perfil": "18\", A6",
+   "perfil_original": "18\", A6, PA(1), Anticobertura",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Arco consagrado",
+   "anterior": "Gran arco bendito",
+   "perfil": "12\", A6, Quebrar",
+   "perfil_original": "18\", A6, PA(1), Quebrar",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Enorme pieza consumada",
+   "anterior": "Gran arma maestra",
+   "perfil": "A3, PA(4)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Enorme porra",
+   "anterior": "Gran maza de hueso",
+   "perfil": "A6, Quebrar",
+   "perfil_original": "A6, PA(1), Quebrar",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Pica del cruce",
+   "anterior": "Lanza de caballería",
+   "perfil": "A6, Estocada",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Pistolete salvaje",
+   "anterior": "Pistolón bruto",
+   "perfil": "12\", A6, Azote",
+   "perfil_original": "18\", A6, Azote",
+   "tier": 4,
+   "precio": 120
+  },
+  {
+   "n": "Flagelo extenso",
+   "anterior": "Látigo largo pesado",
+   "perfil": "18\", A5, Desgarrador, Pinchar",
+   "perfil_original": "18\", A6, Desgarrador",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Arbalesta contundente",
+   "anterior": "Ballesta de brazo pesada",
+   "perfil": "18\", A5, Anticobertura, Oleada",
+   "perfil_original": "18\", A6, Anticobertura, Oleada",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Bisarma de vigilante",
+   "anterior": "Guja de celador",
+   "perfil": "A6, Oleada",
+   "perfil_original": "A6, PA(1), Oleada",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Pistolas siderales",
+   "anterior": "Pistolas celestes dobles",
+   "perfil": "12\", A6, Asalto",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Fundíbulo extensa",
+   "anterior": "Honda larga pesada",
+   "perfil": "12\", A5, Perdición",
+   "perfil_original": "18\", A6, Perdición",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Espadón calcificado",
+   "anterior": "Mandoble osificado",
+   "perfil": "A5, Perdición",
+   "perfil_original": "A6, Perdición",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Pica del páramo",
+   "anterior": "Lanza",
+   "perfil": "A6, Contraataque, Afianzado(1)",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Pica de montaraz",
+   "anterior": "Lanza de trampero",
+   "perfil": "A6, Contraataque, Pinchar",
+   "perfil_original": "A6, Contraataque, Afianzado(1)",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Zarpas aceradas consumadas",
+   "anterior": "Garras afiladas maestras",
+   "perfil": "A5, PA(1), Pinchar",
+   "perfil_original": "A6, PA(1), Desgarrador",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Partesana del invierno",
+   "anterior": "Alabarda",
+   "perfil": "A6, Desgarrador",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Pieza del risco",
+   "anterior": "Arma forjada en llamas",
+   "perfil": "A6, Desintegrar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Arbalesta del cruce",
+   "anterior": "Ballesta rápida",
+   "perfil": "12\", A6, Desgarrador",
+   "perfil_original": "18\", A6, Desgarrador",
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Cuchilla gélida",
+   "anterior": "Hoja helada",
+   "perfil": "A6, Triturar",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 125
+  },
+  {
+   "n": "Proyectil",
+   "anterior": "Proyectil mágico pesado",
+   "perfil": "12\", A6, Triturar",
+   "perfil_original": "18\", A6, Triturar",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Manopla endemoniado consumado",
+   "anterior": "Guantelete demoníaco maestro",
+   "perfil": "A3, PA(4), Pinchar",
+   "perfil_original": "A3, PA(4)",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Espadón consagrado",
+   "anterior": "Mandoble bendito",
+   "perfil": "A6, Quebrar, Pinchar",
+   "perfil_original": "A6, PA(1), Quebrar",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Pistolas dobles",
+   "anterior": "Pistolas brutas rápidas dobles",
+   "perfil": "9\", A7, Azote",
+   "perfil_original": "9\", A8, Asalto, Azote",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Fusil veloz",
+   "anterior": "Rifle de mecha rápido",
+   "perfil": "18\", A6, Pinchar",
+   "perfil_original": "18\", A6, PA(1)",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Pistolas clavadoras",
+   "anterior": "Pistolas remachadoras dobles",
+   "perfil": "9\", A6, Desgarrador, Asalto",
+   "perfil_original": null,
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Arbalesta de salva",
+   "anterior": "Ballesta de andanada",
+   "perfil": "12\", A7",
+   "perfil_original": "12\", A8, Desgarrador",
+   "tier": 4,
+   "precio": 130
+  },
+  {
+   "n": "Segures de vigilante",
+   "anterior": "Hachas de celador dobles",
+   "perfil": "A7",
+   "perfil_original": "A8, Desgarrador",
+   "tier": 4,
+   "precio": 130
+  }
+ ],
+ "legendarias": [
+  {
+   "clase": "Pícaro",
+   "n": "Ballesta de Sombra Larga",
+   "perfil": "12\", A3, PA(2), Letal(3), Perdición",
+   "precio": 160
+  },
+  {
+   "clase": "Bardo",
+   "n": "Laúd de Mil Voces",
+   "perfil": "12\", A5, PA(1), Oleada, Preciso",
+   "precio": 165
+  },
+  {
+   "clase": "Brujo",
+   "n": "Cetro de Huesos Cantores",
+   "perfil": "12\", A3, PA(1), Amplificador de hechizos, Perdición, Letal(3)",
+   "precio": 165
+  },
+  {
+   "clase": "Monje",
+   "n": "Bastón de Piedra Vacía",
+   "perfil": "A5, PA(1), Aplastar, Quebrar, Parada(3)",
+   "precio": 170
+  },
+  {
+   "clase": "Paladín",
+   "n": "Martillo del Sol Poniente",
+   "perfil": "A5, PA(1), Purgar, Quebrar, Parada(3)",
+   "precio": 175
+  },
+  {
+   "clase": "Mago",
+   "n": "Bastón del Arcano Eterno",
+   "perfil": "A3, PA(2), Amplificador de hechizos, Explosión(3)",
+   "precio": 175
+  },
+  {
+   "clase": "Explorador",
+   "n": "Arco del Cazador Eterno",
+   "perfil": "30\", A3, PA(2), Letal(3), Preciso",
+   "precio": 180
+  },
+  {
+   "clase": "Druida",
+   "n": "Arco de Raíz Viva",
+   "perfil": "18\", A4, PA(1), Amplificador de hechizos, Lacerar, Preciso",
+   "precio": 185
+  },
+  {
+   "clase": "Bardo",
+   "n": "Estoque del Último Verso",
+   "perfil": "A4, PA(2), Estocada, Preciso, Oleada",
+   "precio": 190
+  },
+  {
+   "clase": "Guerrero",
+   "n": "Lanza del Muro Férreo",
+   "perfil": "A5, PA(1), Afianzado(1), Contraataque, Imparable",
+   "precio": 190
+  },
+  {
+   "clase": "Monje",
+   "n": "Puño de Diez Inviernos",
+   "perfil": "A6, PA(1), Estocada, Pinchar",
+   "precio": 195
+  },
+  {
+   "clase": "Hechicero",
+   "n": "Báculo de Cinco Llamas",
+   "perfil": "A4, PA(2), Amplificador de hechizos, Desintegrar",
+   "precio": 200
+  },
+  {
+   "clase": "Explorador",
+   "n": "Ballesta de Cresta Alta",
+   "perfil": "24\", A4, PA(1), Anticobertura, Preciso, Letal(3)",
+   "precio": 200
+  },
+  {
+   "clase": "Paladín",
+   "n": "Espada Jurada de Plata",
+   "perfil": "A4, PA(2), Perdición, Purgar",
+   "precio": 205
+  },
+  {
+   "clase": "Clérigo",
+   "n": "Estandarte-báculo del Alba",
+   "perfil": "A4, PA(2), Amplificador de hechizos, Purgar, Parada(3)",
+   "precio": 210
+  },
+  {
+   "clase": "Guerrero",
+   "n": "Hoja de Cien Batallas",
+   "perfil": "A5, PA(2), Quebrar, Contraataque",
+   "precio": 210
+  },
+  {
+   "clase": "Brujo",
+   "n": "Hoz del Pacto Roto",
+   "perfil": "A4, PA(1), Amplificador de hechizos, Perdición, Lacerar",
+   "precio": 215
+  },
+  {
+   "clase": "Hechicero",
+   "n": "Vara de Tormenta Viva",
+   "perfil": "12\", A4, PA(2), Amplificador de hechizos, Oleada, Anticobertura",
+   "precio": 220
+  },
+  {
+   "clase": "Druida",
+   "n": "Cayado del Bosque Antiguo",
+   "perfil": "A5, PA(1), Amplificador de hechizos, Azote, Fragmentar",
+   "precio": 225
+  },
+  {
+   "clase": "Clérigo",
+   "n": "Maza de Luz Primera",
+   "perfil": "A5, PA(1), Amplificador de hechizos, Purgar, Quebrar",
+   "precio": 225
+  },
+  {
+   "clase": "Mago",
+   "n": "Cetro de Palabra Final",
+   "perfil": "18\", A4, PA(2), Amplificador de hechizos, Preciso",
+   "precio": 230
+  },
+  {
+   "clase": "Bárbaro",
+   "n": "Hacha del Furor Mudo",
+   "perfil": "A6, PA(1), Triturar, Aplastar",
+   "precio": 235
+  },
+  {
+   "clase": "Pícaro",
+   "n": "Navaja de Medianoche",
+   "perfil": "A4, PA(2), Desgarrador, Perdición",
+   "precio": 235
+  },
+  {
+   "clase": "Bárbaro",
+   "n": "Mandoble del Gran Desgarro",
+   "perfil": "A6, PA(2), Desgarrador",
+   "precio": 240
+  }
+ ],
+ "voces": [
+  {
+   "voz": "Custodios",
+   "n": "Cachiporra de guardia",
+   "perfil": "A2, Afianzado(1)",
+   "tier": 1,
+   "precio": 10,
+   "desc": "Porra de roble con casquillo de hierro de las rondas del Muro."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Ballesta de garita",
+   "perfil": "12\", A1, Preciso",
+   "tier": 1,
+   "precio": 5,
+   "desc": "Ballesta ligera de los centinelas de las garitas."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Alabarda de pasarela",
+   "perfil": "A3, Afianzado(1), Quebrar",
+   "tier": 2,
+   "precio": 35,
+   "desc": "Alabarda corta para defender los pasos estrechos sobre el Muro."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Ballesta de cuñas",
+   "perfil": "18\", A2, PA(1), Anticobertura",
+   "tier": 2,
+   "precio": 30,
+   "desc": "Dispara cuñas de hierro que revientan parapetos."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Espada de plata jurada",
+   "perfil": "A4, Purgar",
+   "tier": 3,
+   "precio": 65,
+   "desc": "Plata bendecida el día del alistamiento; purga lo que el Olvido toca."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Bastón de vigilante",
+   "perfil": "A3, PA(1), Amplificador de hechizos",
+   "tier": 3,
+   "precio": 75,
+   "desc": "Bastón de los vigilantes que mantienen las guardas del Muro."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Maza de Piedra Quieta",
+   "perfil": "A3, PA(2), Aplastar",
+   "tier": 4,
+   "precio": 90,
+   "desc": "Cabeza de piedra del Muro engastada en hierro; aplasta armaduras."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Arco de almenas",
+   "perfil": "24\", A3, PA(1), Preciso",
+   "tier": 4,
+   "precio": 90,
+   "desc": "Arco largo de los vigías, afinado para tiros de torre a torre."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Martillo del portón",
+   "perfil": "A4, PA(1), Parada(3), Afianzado(1)",
+   "tier": 4,
+   "precio": 105,
+   "desc": "Martillo de guarnición: pesado, lento y casi imposible de apartar."
+  },
+  {
+   "voz": "Custodios",
+   "n": "Hoja del Último Guardián",
+   "perfil": "A5, PA(2), Parada(3), Purgar",
+   "tier": 5,
+   "precio": 200,
+   "desc": "Hoja de plata de los Custodios más antiguos; se dice que nunca la han soltado."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Garrote de recaudador",
+   "perfil": "A2, Pinchar",
+   "tier": 1,
+   "precio": 10,
+   "desc": "Pesado y discreto: lo que persuade a un moroso."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Pistolita de gremio",
+   "perfil": "9\", A1, Asalto, Preciso",
+   "tier": 1,
+   "precio": 5,
+   "desc": "Arma de bolsillo de los guardias de caravana."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Ballesta de caravana",
+   "perfil": "18\", A3, Anticobertura",
+   "tier": 2,
+   "precio": 40,
+   "desc": "Ballesta de largo alcance con la que los gremios cuidan sus rutas."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Bastón de contable",
+   "perfil": "A3, Preciso, Pinchar",
+   "tier": 2,
+   "precio": 40,
+   "desc": "Bastón de ébano con contrapeso de plomo."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Trabuco de aduana",
+   "perfil": "12\", A2, PA(2), Explosión(3)",
+   "tier": 3,
+   "precio": 70,
+   "desc": "Trabuco corto cargado con metralla de monedas falsas."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Espada de duelo",
+   "perfil": "A4, Estocada",
+   "tier": 3,
+   "precio": 65,
+   "desc": "Espada larga de los duelistas que cobran las deudas de honor."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Lanzabombas de ingeniero",
+   "perfil": "18\", A2, PA(2), Explosión(3), Indirecto",
+   "tier": 4,
+   "precio": 100,
+   "desc": "Tubo de bronce de los ingenieros del Mercado: el estruendo sale por la culata."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Rifle largo de recuento",
+   "perfil": "24\", A2, PA(2), Letal(3), Preciso",
+   "tier": 4,
+   "precio": 95,
+   "desc": "Rifle de precisión que cuenta, uno a uno, a los enemigos de los gremios."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Vara de contabilidad arcana",
+   "perfil": "12\", A3, PA(1), Amplificador de hechizos, Preciso",
+   "tier": 4,
+   "precio": 95,
+   "desc": "Vara de los contables-magos que saldan cuentas con conjuros."
+  },
+  {
+   "voz": "Mercado",
+   "n": "Cañón de la Tesorería",
+   "perfil": "18\", A3, PA(3), Explosión(3), Anticobertura",
+   "tier": 5,
+   "precio": 205,
+   "desc": "Pieza única fundida con el oro de una deuda imposible de cobrar."
+  },
+  {
+   "voz": "Filo",
+   "n": "Daga de tinta",
+   "perfil": "A1, Desgarrador, Estocada",
+   "tier": 1,
+   "precio": 5,
+   "desc": "Daga de escribano con la punta ennegrecida: deja marca y no deja rastro."
+  },
+  {
+   "voz": "Filo",
+   "n": "Cerbatana del Filo",
+   "perfil": "12\", A1, Perdición",
+   "tier": 1,
+   "precio": 5,
+   "desc": "Dardos con veneno de pozo seco para trabajos silenciosos."
+  },
+  {
+   "voz": "Filo",
+   "n": "Estilete de contrato",
+   "perfil": "A3, Estocada, Fragmentar",
+   "tier": 2,
+   "precio": 40,
+   "desc": "Estilete que se desliza entre las costillas y las cláusulas."
+  },
+  {
+   "voz": "Filo",
+   "n": "Ballesta de manga",
+   "perfil": "12\", A2, PA(1), Letal(3)",
+   "tier": 2,
+   "precio": 35,
+   "desc": "Ballesta diminuta que se esconde en la manga de una capa."
+  },
+  {
+   "voz": "Filo",
+   "n": "Arco corto del informante",
+   "perfil": "18\", A2, PA(2), Perdición",
+   "tier": 3,
+   "precio": 75,
+   "desc": "Arco que se desmonta en tres piezas para pasar controles."
+  },
+  {
+   "voz": "Filo",
+   "n": "Bastón de confesor",
+   "perfil": "A2, PA(1), Amplificador de hechizos, Perdición",
+   "tier": 3,
+   "precio": 65,
+   "desc": "Bastón hueco donde se guardan los secretos que se confiesan."
+  },
+  {
+   "voz": "Filo",
+   "n": "Hoja de la deuda",
+   "perfil": "A3, PA(1), Perdición, Azote",
+   "tier": 4,
+   "precio": 105,
+   "desc": "Cada herida que causa queda apuntada en un libro que nadie ha visto."
+  },
+  {
+   "voz": "Filo",
+   "n": "Ballesta de cuello",
+   "perfil": "18\", A2, PA(2), Letal(3), Perdición",
+   "tier": 4,
+   "precio": 105,
+   "desc": "Ballesta de disparo plano: se apunta al cuello, rara vez se falla."
+  },
+  {
+   "voz": "Filo",
+   "n": "Cuchilla del silencio",
+   "perfil": "A4, PA(1), Lacerar",
+   "tier": 4,
+   "precio": 100,
+   "desc": "Cuchilla ancha que corta antes de que se oiga la respiración."
+  },
+  {
+   "voz": "Filo",
+   "n": "Guadaña del Quinteto",
+   "perfil": "A4, PA(2), Perdición, Segar",
+   "tier": 5,
+   "precio": 210,
+   "desc": "Hoz de cinco filos, una por cada candidato del Quinteto."
+  }
+ ]
+}

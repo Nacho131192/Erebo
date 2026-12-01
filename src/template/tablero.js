@@ -44,7 +44,9 @@ const G0=()=>({v:1,phase:"setup",d:1,hsel:null,ptsOv:0,round:0,al:1,nref:0,needE
  units:[],heroes:[],ev:null,mod:null,log:[],seq:1,cur:-1,act:null,last:null,over:"",aiDone:[],endInfo:null,tracks:[],prim:false,diary:""});
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return Object.assign(G0(),j)}catch(e){}return G0()}
 let G=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+/* Autoguardado (2026-12-01, petición de Nacho): al acabar la misión (victoria, derrota o fin) se guardan los héroes (XP, oro, objetos, heridas) y se suelta la copia
+   de seguridad de antes de empezar (G.snap). Mientras la misión sigue en curso, esa copia sirve para volver atrás si el jugador la abandona. */
+function save(){if(G.over&&G.snap){G.snap=null;try{hfSave()}catch(e){}try{toast("Partida guardada automáticamente")}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 const U={hcol:{},logCol:false,objCol:true,shOpen:false,ask:null,evNote:"",ruler:null,wave:null,open:false,sel:"",dest:null,drag:null,busy:false,sure:false,obs:false,tab:"log",info:"",dice:null,confirm:false,hinfo:null,evfx:null,wilAsk:null,prim:null,rinfo:null};
 
 /* ---------------------------------------------------------------- reglas y perfiles */
@@ -954,7 +956,10 @@ function heroStart(gh){const a=actor(gh.id),h=a.h;gh.act=1;gh.stc=true;gh.seen=l
  if(h.st.includes("af")){const t=statTest(h,"fue","Afligido · Fuerza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="af");else{wound(a,1);out.push("1 herida")}}
  if(h.st.includes("de")){const t=statTest(h,"des","Debilitado · Destreza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="de")}
  if(h.st.includes("en")){const t=statTest(h,"vol","Enfermo · Voluntad");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="en")}
+ gh.stNow=h.st.slice();   /* Norma de Nacho (2026-12-01): cada estado dura UNA activación; los que tiene ahora se van al terminar esta. Los que reciba durante ella (ya activado) se quedan hasta la siguiente. */
  if(out.length)log(`${h.name} se activa · ${out.join(" · ")}.`,"hr");else log(`${h.name} se activa.`,"hr");hfSync();checkOver()}
+/* Al terminar la activación de un héroe, se le van los estados con los que empezó (solo duran una activación). */
+function stEnd(gh){const h=heroOf(gh),L=(gh.stNow||[]).filter(s=>h.st.includes(s));gh.stNow=null;if(!L.length)return;h.st=h.st.filter(s=>!L.includes(s));log(`${h.name} deja de estar ${L.map(s=>ST_N[s]).join(", ")}: el estado duraba solo esta activación.`,"hr");hfSync()}
 /* pulgadas entre peanas: a esta distancia o menos es cuerpo a cuerpo (Atacar); a más, hay que cargar.
    La norma dice 1″; prueba de Nacho: 1,5″ (antes 2″). Parámetro interno: al jugador se le sigue diciendo «1″» (CT). */
 const CONTACT=1.5,CT="1″";
@@ -1274,7 +1279,7 @@ function shootTargets(a){const A=G.act,w=rwOf(a,A),hold=!!A&&(A.k==="hold"||A.k=
  if(A&&A.chain)L=L.filter(u=>u.id!==A.chain.from&&(!A.chain.r||(Math.hypot(u.x-A.chain.fp[0],u.y-A.chain.fp[1])-u.r)/BIN<=A.chain.r+.01));
  return L}
 function chargeTargets(a){const A=G.act;return liveUnits().filter(u=>gap(a,u)>CONTACT+.01&&(!A||!A.chain||(u.id!==A.chain.from&&(!A.chain.r||(Math.hypot(u.x-A.chain.fp[0],u.y-A.chain.fp[1])-u.r)/BIN<=A.chain.r+.01)))).map(u=>({u,c:chargePath(a,u,A&&A.lim)})).filter(x=>x.c&&x.c.ok)}
-function endAct(gh){gh.act=2;gh.advShot=false;G.cur=-1;G.act=null;U.dest=null;U.sel="";scrollBoard();if(heroesDone()){log("Todos los héroes han actuado. Turno de los enemigos.","rd");setTimeout(autoAI,900)}}
+function endAct(gh){stEnd(gh);gh.act=2;gh.advShot=false;G.cur=-1;G.act=null;U.dest=null;U.sel="";scrollBoard();if(heroesDone()){log("Todos los héroes han actuado. Turno de los enemigos.","rd");setTimeout(autoAI,900)}}
 
 /* ---------------------------------------------------------------- IA */
 /* Diagrama de las Core Rules: si al moverse puede disparar o cargar a un héroe → avanzar y disparar al más cercano,
@@ -2444,6 +2449,12 @@ function open(){if(U.open)return;U.open=true;
  if(G.phase==="ai"&&!U.busy&&!G.over)setTimeout(runAI,500);
  if(!U.zm&&G.phase!=="setup"&&G.phase!=="deploy")fitBoard();
  if(G.phase==="heroes"&&!G.over&&heroesDone())setTimeout(autoAI,700)}
+/* Salir del tablero con la misión en curso = abandonar la partida: se avisa de que el progreso se pierde y hay que empezarla de nuevo. */
+const inGame=()=>G.phase!=="setup"&&!G.over;
+function leave(){if(!U.open)return;if(inGame()){U.ask={t:"¿Abandonar la partida?",p:"Si sales ahora, el progreso de esta misión se perderá y tendrás que empezarla de nuevo. Los héroes volverán a como estaban antes de empezar.",yes:"Sí, abandonar",no:"Seguir jugando",fn:"abandon"};paint();return}close()}
+/* Devuelve a los héroes (heridas, poder, XP, oro, objetos) a como estaban al empezar la misión. */
+function restoreSnap(){if(!G.snap)return;try{const s=JSON.parse(G.snap);if(Array.isArray(s)){HS.splice(0,HS.length,...s);hfSync()}}catch(e){}G.snap=null}
+function abandon(){restoreSnap();const d=G.d,hs=G.hsel;G=G0();G.d=d;G.hsel=hs;U.ask=null;U.wave=null;U.prim=null;U.dice=null;U.evfx=null;U.busy=false;U.chest=null;U.ban=null;U.wilAsk=null;U.info="";U.sel="";U.dest=null;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}close();toast("Partida abandonada: el progreso de esa misión se ha perdido.")}
 function close(){if(!U.open)return;document.querySelectorAll("body > .tv-wbub").forEach(n=>n.remove());U.open=false;ROOT.classList.remove("on");FAB.setAttribute("aria-expanded","false");document.body.classList.remove("tvopen");if(typeof menuOrient==="function"&&!document.querySelector("#panel.open"))menuOrient();try{if(parent!==window)parent.postMessage({psnTv:false},"*")}catch(e){}setTimeout(()=>{if(!U.open){ROOT.hidden=true;MAIN.innerHTML=""}},380);FAB.focus({preventScroll:true})}
 
 /* ---------------------------------------------------------------- tablero: toques y arrastre */
@@ -2486,7 +2497,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  if(k!=="pmenu"&&k!=="reset")U.pmenu=false;
  if(k!=="toai")U.confirm=false;
  switch(k){
- case"close":close();return;
+ case"close":leave();return;
  case"obs":U.obs=!U.obs;break;
  case"noinfo":U.info="";break;
  case"uinfo":U.info=ds.id;U.hinfo=null;break;
@@ -2499,6 +2510,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"deploy":{const hs=selHeroes();hs.forEach(h=>{h.hp=h.hpMax;h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
   G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
+  G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
   G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc} (Sureste). Los centinelas salen al empezar la partida.`,"rd");break}
  /* (2026-11-29): esquina fija — el selector de esquina del despliegue ya no existe. */
  case"start":{const n=deploySentries();G.chests=[];placeChests(1+Math.floor(Math.random()*4));if(G.chests.length)log(`Aparecen ${G.chests.length} fichas de búsqueda, al azar.`,"rd");log(`Salen ${n} centinelas, cada uno a un cuadrante al azar.`,"rd");startGame();save();
@@ -2632,7 +2644,8 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"askyes":{const f=U.ask&&U.ask.fn;U.ask=null;
   if(f==="boss"){G.bossArmed=true;log("Pelea de jefe: el Heraldo del Umbral y su oleada de doble valor llegarán al final de esta ronda.","al")}
   else if(f==="finish"){G.over="won";G.noXP=!heroesInEsc();if(!G.noXP)missionRewards();log(G.noXP?"Misión finalizada sin escapar: los héroes se van sin experiencia ni oro.":"Los héroes escapan del pueblo con la experiencia y el botín.",G.noXP?"bad":"ok")}
-  else if(f==="surrender"){G.over="quit";log("Los héroes se rinden: la misión se da por perdida.","bad")}
+  else if(f==="surrender"){restoreSnap();G.over="quit";log("Los héroes se rinden: la misión se da por perdida y el progreso de esta partida se pierde.","bad")}
+  else if(f==="abandon"){abandon();return}
   break}
  case"hdtog":{const id=(G.heroes[+ds.i]||{}).id;if(id)U.hcol[id]=!U.hcol[id];break}
  case"hdall":G.heroes.forEach(gh=>{U.hcol[gh.id]=ds.v==="0"});break;
@@ -2659,7 +2672,7 @@ ROOT.addEventListener("click",e=>{if(U.wrule&&!(e.target.closest&&e.target.close
 /* Números metidos a mano en la bandeja de dados (sin repintar, para no perder el foco). */
 ROOT.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest(".tv-dsel");if(!s||!U.dice)return;U.dice.mv[+s.dataset.i]=+s.value;const b=$("#tvDapply");if(b)b.disabled=!U.dice.mv.every(Boolean)});
 ROOT.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("tv-log"))U.logOpen=e.target.open},true);
-FAB.addEventListener("click",()=>U.open?close():open());
+FAB.addEventListener("click",()=>U.open?leave():open());
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!U.open)return;if(typeof HC!=="undefined"&&HC.isOpen&&HC.isOpen())return;e.preventDefault();e.stopImmediatePropagation();
  if(U.ask){U.ask=null;paint();return}
  if(U.duel){if(U.duel.done)duOk();return}
@@ -2674,7 +2687,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!U.open)return;if(t
  if(U.hinfo){U.hinfo=null;paint();return}
  if(U.evfx){if(U.evfx.st==="done")evDone();return}
  if(U.dice)return;
- if(U.info){U.info="";paint();return}if(G.act&&!G.act.mv&&!U.busy){act("cancel");return}close()},true);
+ if(U.info){U.info="";paint();return}if(G.act&&!G.act.mv&&!U.busy){act("cancel");return}leave()},true);
 FAB.innerHTML=`<span class="tvf-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4.5" y="4.5" width="23" height="23" rx="2.5"/><path d="M16 4.5v23M4.5 16h23"/><circle cx="10.5" cy="10.5" r="2.6" class="h"/><path d="M21.5 18.6l2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z" class="e"/></svg></span><span class="tvf-tx"><b>Tablero</b><small>Prototipo</small></span>`;
 return{open,close,isOpen:()=>U.open,skills:()=>SKD.skills};
 })();

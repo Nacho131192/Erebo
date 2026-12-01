@@ -18,6 +18,8 @@ Los dos PDFs están en `docs/`: **`Core Rules v2.1.0.pdf`** y **`Campaign Builde
 - **Noche/Alba/Día**: empieza de noche (-1 a impactar al disparar, visión 12"), alba con los primeros refuerzos, día después.
 - Al terminar: los héroes recuperan 3 heridas y 3 de poder. Derrota: todos inconscientes a la vez = repiten el capítulo.
 - Estados: Aturdido, Afligido (Fuerza, 1 herida), Enfermo (Voluntad), Debilitado (Destreza, mueve la mitad), Afectado (gasta D3 de poder, -1 a tiradas de característica).
+- **Duración de los estados de héroe (norma de la casa, 2026-12-01, Nacho):** todo estado dura UNA activación del héroe. Si lo recibe antes de activarse en la ronda, afecta a esa activación y se va al terminarla. Si lo recibe ya activado (lo normal: lo echan los enemigos en su turno), lo mantiene durante la activación siguiente y se va al terminarla. Un estado recibido durante su propia activación cuenta como recibido «ya activado». Código: `heroStart` (guarda `gh.stNow`) y `stEnd` (al final de `endAct`).
+- **Guardado (2026-12-01, Nacho):** al acabar la misión (victoria, derrota o fin) se autoguardan los héroes (`save()` en `tablero.js` suelta la copia `G.snap`). Si el jugador sale del tablero con la misión en curso (X, Escape, clic fuera o Rendirse) sale el aviso «¿Abandonar la partida?»: el progreso de esa misión se pierde, los héroes vuelven a como estaban al desplegar (`G.snap`, hecha en `deploy`) y hay que empezarla de nuevo (`leave`/`abandon`/`restoreSnap`). Los cambios del hub (Taberna, creador) se guardan al momento con `hfSave()`, que además se llama al cambiar de pantalla (`NAV`) y al ocultar o cerrar la pestaña.
 
 ## 4. Reglas de la casa (no oficiales) — mantener etiquetadas
 

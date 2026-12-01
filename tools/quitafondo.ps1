@@ -1,9 +1,9 @@
-param([string]$In,[string]$Out,[int]$Border=10)
+param([string]$In,[string]$Out,[int]$Border=10,[switch]$SinHuecos)  # -SinHuecos: no vacía los blancos encerrados (papeles)
 Add-Type -AssemblyName System.Drawing
 Add-Type -TypeDefinition @"
 using System; using System.Drawing; using System.Drawing.Imaging; using System.Collections.Generic;
 public static class Cut {
-  public static void Run(string inp, string outp, int R) {
+  public static void Run(string inp, string outp, int R, bool holes) {
     Bitmap src = new Bitmap(inp);
     int w = src.Width, h = src.Height, pad = R + 4;
     int W = w + 2*pad, H = h + 2*pad;
@@ -17,7 +17,7 @@ public static class Cut {
       if(x>0)q.Enqueue(p-1); if(x<w-1)q.Enqueue(p+1); if(y>0)q.Enqueue(p-w); if(y<h-1)q.Enqueue(p+w); }
     // enclosed pure-white holes (inside bow, under tail...) -> background
     bool[] seen = new bool[w*h];
-    for (int s=0;s<w*h;s++){ if(bg[s]||seen[s]) continue; int r0=px[s*3],g0=px[s*3+1],b0=px[s*3+2]; if(!(Math.Min(r0,Math.Min(g0,b0))>=244 && Math.Max(r0,Math.Max(g0,b0))-Math.Min(r0,Math.Min(g0,b0))<=12)) continue;
+    for (int s=0;s<w*h && holes;s++){ if(bg[s]||seen[s]) continue; int r0=px[s*3],g0=px[s*3+1],b0=px[s*3+2]; if(!(Math.Min(r0,Math.Min(g0,b0))>=244 && Math.Max(r0,Math.Max(g0,b0))-Math.Min(r0,Math.Min(g0,b0))<=12)) continue;
       List<int> comp=new List<int>(); Queue<int> qq=new Queue<int>(); qq.Enqueue(s); seen[s]=true;
       while(qq.Count>0){ int p=qq.Dequeue(); comp.Add(p); int x=p%w,y=p/w; int[] nb={x>0?p-1:-1, x<w-1?p+1:-1, y>0?p-w:-1, y<h-1?p+w:-1};
         foreach(int t in nb){ if(t<0||bg[t]||seen[t]) continue; int r=px[t*3],g=px[t*3+1],b=px[t*3+2]; if(!(Math.Min(r,Math.Min(g,b))>=244 && Math.Max(r,Math.Max(g,b))-Math.Min(r,Math.Min(g,b))<=12)) continue; seen[t]=true; qq.Enqueue(t);} }
@@ -48,4 +48,4 @@ public static class Cut {
   }
 }
 "@ -ReferencedAssemblies System.Drawing
-[Cut]::Run($In,$Out,$Border)
+[Cut]::Run($In,$Out,$Border,-not $SinHuecos)

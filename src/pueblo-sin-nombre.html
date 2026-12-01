@@ -3279,10 +3279,125 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab .tbLvOk[disabled]{opacity:.35;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){#tab .tbUp{animation:none}#tab .tbLvM,#tab .tbLvC{transition:none}}
 
+/* ---------- La Tienda de Varek's Hold (tienda.js) ---------- */
+#tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
+#tienda[hidden]{display:none}
+#tienda .tdBg{position:absolute;inset:-40px;background:url(img/tienda/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#tienda .tdStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#tienda .tdImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .5s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#tienda.foco .tdImg{filter:brightness(.62) saturate(.85)}
+#tienda .tdVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* secciones: la zona se ilumina (la propia lámina recortada y aclarada) y el resto se apaga */
+#tienda .tdZ{position:absolute;inset:0;width:1792px;height:768px}
+#tienda .tdZ image{opacity:0;transition:opacity .35s;pointer-events:none}
+#tienda .tdZ g.on image{opacity:1}
+#tienda .tdHit{fill:transparent;cursor:pointer;outline:none}
+#tienda .tdLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#tienda .tdLab.on{opacity:1;transform:translate(-50%,0)}
+#tienda .tdLab .tdIc{display:block;width:38px;height:38px;margin:0 auto 4px;fill:none;stroke:#ffe3a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #000)}
+#tienda .tdLab b{display:block;font:700 34px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#tienda .tdLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#tienda .tdLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+/* vendedora (capa al doble de resolución) */
+#tienda .tdVend{all:unset;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
+#tienda .tdVend img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+#tienda .tdVend:hover,#tienda .tdVend:focus-visible{filter:brightness(1.06) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.4))}
+#tienda.foco .tdVend{filter:brightness(.62)}
+/* volver */
+#tienda .tdBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#tienda .tdBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tienda .tdBack:hover,#tienda .tdBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la vendedora (bocadillo C) */
+#tienda .tdBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(980px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#tienda .tdBoc.on{opacity:1;transform:translate(-50%,0)}
+#tienda.foco .tdBoc{opacity:0}
+#tienda .tdBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--td-oro)}
+#tienda .tdBocQ{display:block;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#tienda .tdBocQ em{font-style:normal;color:#f0b357}
+#tienda .tdBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--td-oro);font-size:15px;animation:tdLat 1.2s ease-in-out infinite}
+@keyframes tdLat{50%{transform:translateY(3px)}}
+
+/* ---------- catálogo (B): pliego de feria + hoja clavada ---------- */
+#tienda .tdCat{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 40%,rgba(5,6,10,.55) 30%,rgba(5,6,10,.88));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#tienda .tdCat[hidden]{display:none}
+#tienda.cat .tdBack,#tienda.cat .tdBoc{opacity:0;pointer-events:none}
+#tienda .tdX{all:unset;position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,14,9,.85);box-shadow:inset 0 0 0 1px var(--td-oro)}
+#tienda .tdX svg{width:18px;height:18px;stroke:var(--td-oro);stroke-width:2;fill:none;stroke-linecap:round}
+#tienda .tdX:hover,#tienda .tdX:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.4)}
+#tienda .tdDup{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,48px);width:100%;animation:tdAbre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tdAbre{from{opacity:0;transform:translateY(14px) scale(.985)}}
+/* el pliego: papel del contrato estirado y aclarado (como en el creador de héroes) */
+#tienda .tdPl{position:relative;flex:0 0 auto;width:min(560px,48vw);height:min(820px,calc(100dvh - 40px));transform:rotate(-.6deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+#tienda .tdPl::after{content:"";position:absolute;inset:0;background:rgba(239,225,196,.5);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;pointer-events:none}
+#tienda .tdPlIn{position:absolute;z-index:1;inset:6% 9% 6%;display:flex;flex-direction:column;gap:10px;min-height:0;color:var(--td-tinta)}
+#tienda .tdPlCab{text-align:center;display:grid;gap:2px}
+#tienda .tdFeria{display:block;margin-bottom:6px;padding:4px 0;border-top:2px solid var(--td-tinta);border-bottom:1px solid var(--td-tinta);font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:var(--td-lacre)}
+#tienda .tdEye{font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:var(--td-sepia)}
+#tienda .tdPlCab h3{margin:0;font:700 clamp(26px,4.6vh,44px)/1.05 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
+#tienda .tdLema{font:clamp(18px,3vh,26px)/1 "Pinyon Script","IM Fell English",cursive;color:var(--td-lacre)}
+#tienda .tdOrla{height:12px;flex:0 0 auto;background:center/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%236e4a2c' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%238a2230'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%236e4a2c'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%236e4a2c'/%3E%3C/svg%3E")}
+#tienda .tdPest{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#tienda .tdPest button{all:unset;cursor:pointer;padding:2px 8px 4px;border-bottom:2px solid transparent;font:600 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--td-sepia)}
+#tienda .tdPest button[aria-selected="true"]{color:var(--td-lacre);border-bottom-color:var(--td-lacre)}
+#tienda .tdPest button:focus-visible,#tienda .tdFil button:focus-visible,#tienda .tdFila:focus-visible{outline:2px solid var(--td-lacre);outline-offset:2px}
+#tienda .tdFil{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#tienda .tdFil button{all:unset;cursor:pointer;padding:1px 10px;border:1px solid rgba(110,74,44,.45);border-radius:20px;font:italic 15px/1.4 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
+#tienda .tdFil button[aria-pressed="true"]{background:rgba(110,74,44,.15);color:var(--td-tinta);border-color:rgba(110,74,44,.8)}
+#tienda .tdFilas{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+#tienda .tdVacio{height:100%;display:grid;place-content:center;text-align:center;gap:8px;padding:12px;color:var(--td-sepia)}
+#tienda .tdVac{width:56px;height:56px;margin:0 auto;opacity:.55;fill:none;stroke:var(--td-tinta);stroke-width:1.6;stroke-linecap:round}
+#tienda .tdVacio b,#tienda .tdNada b{font:600 17px/1.3 "Cinzel",Georgia,serif;letter-spacing:.05em;color:var(--td-tinta)}
+#tienda .tdVacio span,#tienda .tdNada span{font:italic 16px/1.4 "IM Fell English",Georgia,serif;max-width:30ch;margin:0 auto}
+#tienda .tdFila{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:8px 6px;border-bottom:1px dashed rgba(110,74,44,.4);cursor:pointer}
+#tienda .tdFila:hover,#tienda .tdFila[aria-selected="true"]{background:rgba(138,34,48,.08)}
+#tienda .tdMed{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:1.5px solid rgba(43,29,18,.55)}
+#tienda .tdMed img{width:100%;height:100%;object-fit:cover;max-width:none}
+#tienda .tdMed .tdIc{width:22px;height:22px;fill:none;stroke:var(--td-sepia);stroke-width:1.6}
+#tienda .tdFn{display:grid;min-width:0}
+#tienda .tdFn b{font:400 18px/1.2 "IM Fell English SC",Georgia,serif;color:var(--td-tinta)}
+#tienda .tdFn i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
+#tienda .tdPr{font:700 15px "Cinzel",Georgia,serif;color:var(--td-sepia);white-space:nowrap;font-variant-numeric:tabular-nums}
+#tienda .tdPie{display:flex;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35);font:14px/1.2 "IM Fell English SC",Georgia,serif;color:var(--td-sepia)}
+/* la hoja clavada: ficha del objeto */
+#tienda .tdHoja{position:relative;flex:0 0 auto;width:min(520px,44vw);height:min(760px,calc(100dvh - 90px));transform:rotate(-1.2deg);background:url(img/tienda/hoja.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+#tienda .tdHojaIn{position:absolute;inset:12% 12% 10%;display:flex;flex-direction:column;gap:12px;min-height:0;color:var(--td-tinta)}
+#tienda .tdNada{margin:auto;text-align:center;display:grid;gap:10px;color:var(--td-sepia)}
+#tienda .tdNada .tdVac{width:70px;height:70px}
+#tienda .tdHojaIn h4{margin:0;text-align:center;font:700 clamp(22px,3.6vh,32px)/1.1 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
+#tienda .tdTipo{margin-top:-6px;text-align:center;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--td-sepia)}
+#tienda .tdIlus{flex:0 1 32%;min-height:70px;display:grid;place-items:center;border:1.5px solid rgba(43,29,18,.55);outline:1px solid rgba(43,29,18,.3);outline-offset:4px;background:radial-gradient(closest-side,rgba(110,74,44,.12),transparent);overflow:hidden}
+#tienda .tdIlus img{max-width:100%;max-height:100%;object-fit:contain}
+#tienda .tdIlus .tdIc{width:56px;height:56px;fill:none;stroke:rgba(110,74,44,.6);stroke-width:1.2}
+#tienda .tdSt{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid rgba(43,29,18,.45);border-bottom:1px solid rgba(43,29,18,.45)}
+#tienda .tdSt div{padding:6px;text-align:center;border-left:1px dashed rgba(110,74,44,.4)}
+#tienda .tdSt div:first-child{border-left:0}
+#tienda .tdSt dt{font:12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--td-sepia)}
+#tienda .tdSt dd{margin:2px 0 0;font:700 18px/1.2 "Cinzel",Georgia,serif;color:var(--td-tinta)}
+#tienda .tdDesc{margin:0;font:16px/1.45 "IM Fell English",Georgia,serif;overflow:auto;min-height:0}
+#tienda .tdCompra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+#tienda .tdPrecio{display:flex;align-items:center;gap:6px;font:700 22px "Cinzel",Georgia,serif;font-variant-numeric:tabular-nums}
+#tienda .tdCoin{width:22px;height:22px}
+#tienda .tdLacre{all:unset;display:flex;align-items:center;gap:8px;font:700 15px "Cinzel",Georgia,serif;letter-spacing:.1em;color:var(--td-lacre);cursor:not-allowed;opacity:.75}
+#tienda .tdLacre span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#c2414f,#8a2230 55%,#5a1420);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.35);color:#f3d6b0;font:700 18px "Cinzel Decorative",Georgia,serif}
+/* pantallas bajas (móvil en horizontal) */
+@media (max-height:520px){
+ #tienda .tdBack{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px}
+ #tienda .tdBoc{padding:10px 20px 12px}#tienda .tdBocQ{font-size:17px}#tienda .tdBocN{font-size:12px}
+ #tienda .tdEye,#tienda .tdLema,#tienda .tdOrla{display:none}
+ #tienda .tdFeria{font-size:10px;margin-bottom:2px;padding:2px 0}
+ #tienda .tdPlIn{gap:6px}#tienda .tdPest button{font-size:12px}#tienda .tdFil button{font-size:13px}
+ #tienda .tdHoja{height:calc(100dvh - 40px)}#tienda .tdHojaIn{gap:6px}
+ #tienda .tdVac{width:36px;height:36px}#tienda .tdVacio b,#tienda .tdNada b{font-size:14px}#tienda .tdVacio span,#tienda .tdNada span{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#tienda .tdDup,#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
+/* con el catálogo abierto, el botón del tablero no tapa el pliego */
+body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}
+
 </style>
 
 <div class="view hub" id="hub"></div>
 <div class="view tabv" id="tab" hidden></div>
+<div class="view tiendav" id="tienda" hidden></div>
 <div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
@@ -3675,7 +3790,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
 let VIEW="hub",misY=0,swapT=0;
-const VW={hub:"#hub",tab:"#tab",camp:"#camp",home:"#home",m1:"#mis"};
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -3709,15 +3824,17 @@ function closeMesa(){
  setTimeout(()=>{if(!p.classList.contains("open"))p.inert=true},REDUCE?0:640);
 }
 function NAV(t){
+ try{hfSave()}catch(e){}   /* guarda los héroes antes de cambiar de pantalla */
  if(t==="open")return openMesa();
  if(t==="close")return closeMesa();
  if(!VW[t]||t===VIEW)return;
  const from=$(VW[VIEW]),to=$(VW[t]);
  if(VIEW==="m1"){closeMesa();misY=window.scrollY}
  if(VIEW==="tab")TAB.leave();
+ if(VIEW==="tienda")TIENDA.leave();
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -6070,6 +6187,8 @@ try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
  if(sv<4){HS=HS.filter(h=>!/^(Chester|Vandral)$/.test(h.name)).slice(0,HF_MAX);if(!HS.length)HS=hfDefault()}
  if(sv<4){localStorage.setItem("psn-heroes-seed","4");hfSave()}}catch(e){}
 function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}}
+/* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
+addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
 const hfKo=h=>h.hp<=0;
 const hfDebuff=(h,a)=>(a==="fue"&&h.st.includes("af"))||(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
 const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();
@@ -6676,7 +6795,9 @@ const G0=()=>({v:1,phase:"setup",d:1,hsel:null,ptsOv:0,round:0,al:1,nref:0,needE
  units:[],heroes:[],ev:null,mod:null,log:[],seq:1,cur:-1,act:null,last:null,over:"",aiDone:[],endInfo:null,tracks:[],prim:false,diary:""});
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return Object.assign(G0(),j)}catch(e){}return G0()}
 let G=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+/* Autoguardado (2026-12-01, petición de Nacho): al acabar la misión (victoria, derrota o fin) se guardan los héroes (XP, oro, objetos, heridas) y se suelta la copia
+   de seguridad de antes de empezar (G.snap). Mientras la misión sigue en curso, esa copia sirve para volver atrás si el jugador la abandona. */
+function save(){if(G.over&&G.snap){G.snap=null;try{hfSave()}catch(e){}try{toast("Partida guardada automáticamente")}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 const U={hcol:{},logCol:false,objCol:true,shOpen:false,ask:null,evNote:"",ruler:null,wave:null,open:false,sel:"",dest:null,drag:null,busy:false,sure:false,obs:false,tab:"log",info:"",dice:null,confirm:false,hinfo:null,evfx:null,wilAsk:null,prim:null,rinfo:null};
 
 /* ---------------------------------------------------------------- reglas y perfiles */
@@ -7857,7 +7978,10 @@ function heroStart(gh){const a=actor(gh.id),h=a.h;gh.act=1;gh.stc=true;gh.seen=l
  if(h.st.includes("af")){const t=statTest(h,"fue","Afligido · Fuerza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="af");else{wound(a,1);out.push("1 herida")}}
  if(h.st.includes("de")){const t=statTest(h,"des","Debilitado · Destreza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="de")}
  if(h.st.includes("en")){const t=statTest(h,"vol","Enfermo · Voluntad");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="en")}
+ gh.stNow=h.st.slice();   /* Norma de Nacho (2026-12-01): cada estado dura UNA activación; los que tiene ahora se van al terminar esta. Los que reciba durante ella (ya activado) se quedan hasta la siguiente. */
  if(out.length)log(`${h.name} se activa · ${out.join(" · ")}.`,"hr");else log(`${h.name} se activa.`,"hr");hfSync();checkOver()}
+/* Al terminar la activación de un héroe, se le van los estados con los que empezó (solo duran una activación). */
+function stEnd(gh){const h=heroOf(gh),L=(gh.stNow||[]).filter(s=>h.st.includes(s));gh.stNow=null;if(!L.length)return;h.st=h.st.filter(s=>!L.includes(s));log(`${h.name} deja de estar ${L.map(s=>ST_N[s]).join(", ")}: el estado duraba solo esta activación.`,"hr");hfSync()}
 /* pulgadas entre peanas: a esta distancia o menos es cuerpo a cuerpo (Atacar); a más, hay que cargar.
    La norma dice 1″; prueba de Nacho: 1,5″ (antes 2″). Parámetro interno: al jugador se le sigue diciendo «1″» (CT). */
 const CONTACT=1.5,CT="1″";
@@ -8177,7 +8301,7 @@ function shootTargets(a){const A=G.act,w=rwOf(a,A),hold=!!A&&(A.k==="hold"||A.k=
  if(A&&A.chain)L=L.filter(u=>u.id!==A.chain.from&&(!A.chain.r||(Math.hypot(u.x-A.chain.fp[0],u.y-A.chain.fp[1])-u.r)/BIN<=A.chain.r+.01));
  return L}
 function chargeTargets(a){const A=G.act;return liveUnits().filter(u=>gap(a,u)>CONTACT+.01&&(!A||!A.chain||(u.id!==A.chain.from&&(!A.chain.r||(Math.hypot(u.x-A.chain.fp[0],u.y-A.chain.fp[1])-u.r)/BIN<=A.chain.r+.01)))).map(u=>({u,c:chargePath(a,u,A&&A.lim)})).filter(x=>x.c&&x.c.ok)}
-function endAct(gh){gh.act=2;gh.advShot=false;G.cur=-1;G.act=null;U.dest=null;U.sel="";scrollBoard();if(heroesDone()){log("Todos los héroes han actuado. Turno de los enemigos.","rd");setTimeout(autoAI,900)}}
+function endAct(gh){stEnd(gh);gh.act=2;gh.advShot=false;G.cur=-1;G.act=null;U.dest=null;U.sel="";scrollBoard();if(heroesDone()){log("Todos los héroes han actuado. Turno de los enemigos.","rd");setTimeout(autoAI,900)}}
 
 /* ---------------------------------------------------------------- IA */
 /* Diagrama de las Core Rules: si al moverse puede disparar o cargar a un héroe → avanzar y disparar al más cercano,
@@ -9347,6 +9471,12 @@ function open(){if(U.open)return;U.open=true;
  if(G.phase==="ai"&&!U.busy&&!G.over)setTimeout(runAI,500);
  if(!U.zm&&G.phase!=="setup"&&G.phase!=="deploy")fitBoard();
  if(G.phase==="heroes"&&!G.over&&heroesDone())setTimeout(autoAI,700)}
+/* Salir del tablero con la misión en curso = abandonar la partida: se avisa de que el progreso se pierde y hay que empezarla de nuevo. */
+const inGame=()=>G.phase!=="setup"&&!G.over;
+function leave(){if(!U.open)return;if(inGame()){U.ask={t:"¿Abandonar la partida?",p:"Si sales ahora, el progreso de esta misión se perderá y tendrás que empezarla de nuevo. Los héroes volverán a como estaban antes de empezar.",yes:"Sí, abandonar",no:"Seguir jugando",fn:"abandon"};paint();return}close()}
+/* Devuelve a los héroes (heridas, poder, XP, oro, objetos) a como estaban al empezar la misión. */
+function restoreSnap(){if(!G.snap)return;try{const s=JSON.parse(G.snap);if(Array.isArray(s)){HS.splice(0,HS.length,...s);hfSync()}}catch(e){}G.snap=null}
+function abandon(){restoreSnap();const d=G.d,hs=G.hsel;G=G0();G.d=d;G.hsel=hs;U.ask=null;U.wave=null;U.prim=null;U.dice=null;U.evfx=null;U.busy=false;U.chest=null;U.ban=null;U.wilAsk=null;U.info="";U.sel="";U.dest=null;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}close();toast("Partida abandonada: el progreso de esa misión se ha perdido.")}
 function close(){if(!U.open)return;document.querySelectorAll("body > .tv-wbub").forEach(n=>n.remove());U.open=false;ROOT.classList.remove("on");FAB.setAttribute("aria-expanded","false");document.body.classList.remove("tvopen");if(typeof menuOrient==="function"&&!document.querySelector("#panel.open"))menuOrient();try{if(parent!==window)parent.postMessage({psnTv:false},"*")}catch(e){}setTimeout(()=>{if(!U.open){ROOT.hidden=true;MAIN.innerHTML=""}},380);FAB.focus({preventScroll:true})}
 
 /* ---------------------------------------------------------------- tablero: toques y arrastre */
@@ -9389,7 +9519,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  if(k!=="pmenu"&&k!=="reset")U.pmenu=false;
  if(k!=="toai")U.confirm=false;
  switch(k){
- case"close":close();return;
+ case"close":leave();return;
  case"obs":U.obs=!U.obs;break;
  case"noinfo":U.info="";break;
  case"uinfo":U.info=ds.id;U.hinfo=null;break;
@@ -9402,6 +9532,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"deploy":{const hs=selHeroes();hs.forEach(h=>{h.hp=h.hpMax;h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
   G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
+  G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
   G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc} (Sureste). Los centinelas salen al empezar la partida.`,"rd");break}
  /* (2026-11-29): esquina fija — el selector de esquina del despliegue ya no existe. */
  case"start":{const n=deploySentries();G.chests=[];placeChests(1+Math.floor(Math.random()*4));if(G.chests.length)log(`Aparecen ${G.chests.length} fichas de búsqueda, al azar.`,"rd");log(`Salen ${n} centinelas, cada uno a un cuadrante al azar.`,"rd");startGame();save();
@@ -9535,7 +9666,8 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"askyes":{const f=U.ask&&U.ask.fn;U.ask=null;
   if(f==="boss"){G.bossArmed=true;log("Pelea de jefe: el Heraldo del Umbral y su oleada de doble valor llegarán al final de esta ronda.","al")}
   else if(f==="finish"){G.over="won";G.noXP=!heroesInEsc();if(!G.noXP)missionRewards();log(G.noXP?"Misión finalizada sin escapar: los héroes se van sin experiencia ni oro.":"Los héroes escapan del pueblo con la experiencia y el botín.",G.noXP?"bad":"ok")}
-  else if(f==="surrender"){G.over="quit";log("Los héroes se rinden: la misión se da por perdida.","bad")}
+  else if(f==="surrender"){restoreSnap();G.over="quit";log("Los héroes se rinden: la misión se da por perdida y el progreso de esta partida se pierde.","bad")}
+  else if(f==="abandon"){abandon();return}
   break}
  case"hdtog":{const id=(G.heroes[+ds.i]||{}).id;if(id)U.hcol[id]=!U.hcol[id];break}
  case"hdall":G.heroes.forEach(gh=>{U.hcol[gh.id]=ds.v==="0"});break;
@@ -9562,7 +9694,7 @@ ROOT.addEventListener("click",e=>{if(U.wrule&&!(e.target.closest&&e.target.close
 /* Números metidos a mano en la bandeja de dados (sin repintar, para no perder el foco). */
 ROOT.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest(".tv-dsel");if(!s||!U.dice)return;U.dice.mv[+s.dataset.i]=+s.value;const b=$("#tvDapply");if(b)b.disabled=!U.dice.mv.every(Boolean)});
 ROOT.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("tv-log"))U.logOpen=e.target.open},true);
-FAB.addEventListener("click",()=>U.open?close():open());
+FAB.addEventListener("click",()=>U.open?leave():open());
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!U.open)return;if(typeof HC!=="undefined"&&HC.isOpen&&HC.isOpen())return;e.preventDefault();e.stopImmediatePropagation();
  if(U.ask){U.ask=null;paint();return}
  if(U.duel){if(U.duel.done)duOk();return}
@@ -9577,7 +9709,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!U.open)return;if(t
  if(U.hinfo){U.hinfo=null;paint();return}
  if(U.evfx){if(U.evfx.st==="done")evDone();return}
  if(U.dice)return;
- if(U.info){U.info="";paint();return}if(G.act&&!G.act.mv&&!U.busy){act("cancel");return}close()},true);
+ if(U.info){U.info="";paint();return}if(G.act&&!G.act.mv&&!U.busy){act("cancel");return}leave()},true);
 FAB.innerHTML=`<span class="tvf-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4.5" y="4.5" width="23" height="23" rx="2.5"/><path d="M16 4.5v23M4.5 16h23"/><circle cx="10.5" cy="10.5" r="2.6" class="h"/><path d="M21.5 18.6l2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z" class="e"/></svg></span><span class="tvf-tx"><b>Tablero</b><small>Prototipo</small></span>`;
 return{open,close,isOpen:()=>U.open,skills:()=>SKD.skills};
 })();
@@ -10136,7 +10268,7 @@ const L=[
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70]},
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
- {id:"tienda",n:"La Tienda",t:"Comprar y vender",p:[930,455,930,530,80,60]},
+ {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
 const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
  filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",herreria:"La forja aún está fría. La Herrería llegará más adelante.",
@@ -10166,7 +10298,8 @@ function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("o
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
- if(z.go==="tab"){NAV("tab");return}   /* Taberna rediseñada (2026-11-30): taberna.js */
+ if(z.go==="tab"){NAV("tab");return}
+ if(z.go==="tienda"){NAV("tienda");return}   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
@@ -10397,6 +10530,114 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  fit()}
 try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}});hfSave()}catch(e){}
 return{build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* ---------- La Tienda de Varek's Hold (2026-12-01) ----------
+   Se entra desde el hub («La Tienda»). Lámina img/tienda/sala.jpg (1792×768, frontal al mostrador; no incrustada: hay que subirla
+   junto a la página, igual que img/tienda/brunna.png y img/tienda/hoja.png). Maqueta elegida por Nacho (docs/notas/web-diseno.md §13):
+   lámina IV, vendedora Brunna (enana) en el poste entre Armaduras y Armas, secciones A (brillo de acuarela y nombre al pasar),
+   bocadillo C (cartela abajo con su nombre), catálogo B (pliego de feria a la izquierda + hoja clavada a la derecha), con ilustración.
+   Tres secciones: armaduras y escudos (izquierda), armas (centro), amuletos y accesorios (derecha). Posiciones en px de la lámina;
+   si cambia la lámina hay que medirlas otra vez. La capa de Brunna está al doble de resolución (tools/taberna-capa.ps1 -K 2).
+   SIN OBJETOS todavía (decisión de Nacho): ITEMS está vacío. Cada objeto será {n, tipo, img?, s:{clave:valor}, precio, d} y su
+   sección decide qué datos enseña la ficha (STATS). Comprar aún no hace nada. */
+const TIENDA=(()=>{
+const W0=1792,H0=768,VIS=[40,1752];
+const VEND={n:"Brunna Yunquefirme",img:"img/tienda/brunna.png",x:358,y:307.5,w:306.5,h:286.5};
+const ICO={
+ arm:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 3v18M5 9h14"/>',
+ arma:'<path d="M14.5 3H20v5.5L9 19.5 4.5 15z"/><path d="M7 13l4 4M3 21l3-3M5 16.5l2.5 2.5"/>',
+ amu:'<path d="M5 3c1 5 4 8 7 8s6-3 7-8"/><path d="M12 11l4 5-4 5-4-5z"/><circle cx="12" cy="16" r="1.2"/>'};
+const SEC=[
+ {k:"arm",n:"Armaduras y escudos",c:"Armaduras",t:"Cotas, petos y escudos",vac:"Aún no hay armaduras ni escudos",poly:"15,160 425,160 425,555 230,575 230,725 15,725",lab:[220,112],
+  st:[["def","Defensa"],["peso","Peso"],["clases","Clases"]],f:["Todas","Armaduras","Escudos","Protección mística"],pista:"su defensa y quién puede llevarla"},
+ {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,62],
+  st:[["alc","Alcance"],["atq","Ataques"],["reglas","Reglas"]],f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},
+ {k:"amu",n:"Amuletos y accesorios",c:"Amuletos",t:"Talismanes, anillos y reliquias",vac:"Aún no hay amuletos ni accesorios",poly:"1340,140 1780,140 1780,725 1340,725",lab:[1565,96],
+  st:[["efecto","Efecto"],["lugar","Lugar"],["cargas","Cargas"]],f:["Todos","Amuletos","Anillos","Reliquias"],pista:"su efecto"}];
+/* Catálogo vacío a propósito: los objetos se añadirán aquí. */
+const ITEMS={arm:[],arma:[],amu:[]};
+const FRASES=["¿Qué andas buscando, viajero? Aquí hay <em>de todo</em>: acero, cota y algún amuleto que otro.",
+ "Pasa, pasa. Si se corta, se para o se lleva al cuello, <em>lo tengo</em>.",
+ "Mira sin prisa. Armas en el centro, armaduras a un lado y <em>baratijas con poder</em> al otro.",
+ "¿Vienes del Muro? Entonces necesitarás <em>algo mejor</em> que lo que traes."];
+let built=false,sc=1,ox=0,oy=0,fr=0,typ=0,sec=-1,sel=-1,fil=0;
+const el=()=>document.getElementById("tienda");
+const q=s=>el().querySelector(s);
+const ico=(k,c)=>`<svg class="${c||"tdIc"}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+function html(){
+ return`<div class="tdBg" aria-hidden="true"></div>
+<div class="tdStage"><img class="tdImg" src="img/tienda/sala.jpg" width="${W0}" height="${H0}" alt="">
+<svg class="tdZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="tdLit"><feComponentTransfer><feFuncR type="linear" slope="1.45"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.1"/></feComponentTransfer></filter>
+${SEC.map((s,i)=>`<clipPath id="tdCp${i}"><polygon points="${s.poly}"/></clipPath>`).join("")}</defs>
+${SEC.map((s,i)=>`<g data-z="${i}"><image href="img/tienda/sala.jpg" width="${W0}" height="${H0}" clip-path="url(#tdCp${i})" filter="url(#tdLit)"/><polygon class="tdHit" points="${s.poly}" data-td="sec" data-i="${i}" tabindex="0" role="button" aria-label="Abrir el catálogo de ${s.n}"/></g>`).join("")}</svg>
+<button class="tdVend" type="button" data-td="habla" aria-label="Hablar con ${VEND.n}" style="left:${VEND.x}px;top:${VEND.y}px;width:${VEND.w}px;height:${VEND.h}px"><img src="${VEND.img}" alt=""></button>
+${SEC.map((s,i)=>`<div class="tdLab" data-l="${i}" style="left:${s.lab[0]}px;top:${s.lab[1]}px" aria-hidden="true">${ico(s.k)}<b>${s.n}</b><i>${s.t}</i></div>`).join("")}</div>
+<div class="tdVig" aria-hidden="true"></div>
+<button class="tdBack" type="button" data-td="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<div class="tdBoc" aria-live="polite"><span class="tdBocN">${VEND.n}</span><span class="tdBocQ"></span></div>
+<div class="tdCat" role="dialog" aria-modal="true" aria-label="Catálogo" hidden></div>`}
+/* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Taberna). */
+function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ q(".tdStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ E.style.setProperty("--tds",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+function hot(i){const E=el();E.classList.toggle("foco",i>=0);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".tdLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+/* Cartela de la vendedora: escribe la frase letra a letra (sin animación si se pide menos movimiento). */
+function habla(n){const b=q(".tdBoc"),t=q(".tdBocQ"),h=FRASES[n%FRASES.length];clearInterval(typ);
+ b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.innerHTML=h;return}
+ const p=h.replace(/<[^>]+>/g,"");let k=0;t.textContent="";
+ typ=setInterval(()=>{k+=2;if(k>=p.length){t.innerHTML=h;clearInterval(typ)}else t.textContent=p.slice(0,k)},22)}
+/* ---------- catálogo: pliego de feria (lista) + hoja clavada (ficha) ---------- */
+const COIN='<svg class="tdCoin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
+const VACIO='<svg class="tdVac" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50h44M14 50V22M50 50V22M10 22h44M14 36h36"/><path d="M22 22v-6M42 22v-6" opacity=".6"/></svg>';
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lista=()=>ITEMS[SEC[sec].k].filter(o=>!fil||o.tipo===SEC[sec].f[fil]);
+function filas(){const s=SEC[sec],L=lista();
+ if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
+ return L.map((o,i)=>`<button class="tdFila" type="button" data-td="item" data-i="${i}" aria-selected="${i===sel}"><span class="tdMed">${o.img?`<img src="${esc(o.img)}" alt="">`:ico(s.k)}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}</i></span><span class="tdPr">${esc(o.precio)} o</span></button>`).join("")}
+function ficha(){const s=SEC[sec],o=lista()[sel];
+ if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
+ return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo||s.c)}</div>
+ <div class="tdIlus">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.n)}">`:`<span>${ico(s.k)}</span>`}</div>
+ <dl class="tdSt">${s.st.map(([k,n])=>`<div><dt>${n}</dt><dd>${esc((o.s||{})[k]??"—")}</dd></div>`).join("")}</dl>
+ ${o.d?`<p class="tdDesc">${esc(o.d)}</p>`:""}
+ <div class="tdCompra"><span class="tdPrecio">${COIN}${esc(o.precio)} oro</span><button class="tdLacre" type="button" disabled title="Las compras llegarán más adelante"><span>C</span>Comprar</button></div>`}
+function cat(){const s=SEC[sec],C=q(".tdCat");
+ C.innerHTML=`<button class="tdX" type="button" data-td="cerrar" aria-label="Volver al mostrador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="tdDup">
+  <section class="tdPl" aria-label="Catálogo de ${s.n}"><div class="tdPlIn">
+   <header class="tdPlCab"><span class="tdFeria">Gran surtido · se compra y se vende</span><span class="tdEye">Catálogo de la casa · Varek's Hold</span><h3>${s.n}</h3><span class="tdLema">${s.t}</span></header>
+   <div class="tdOrla" aria-hidden="true"></div>
+   <div class="tdPest" role="tablist">${SEC.map((x,i)=>`<button type="button" role="tab" data-td="pest" data-i="${i}" aria-selected="${i===sec}">${x.c}</button>`).join("")}</div>
+   <div class="tdFil">${s.f.map((f,i)=>`<button type="button" data-td="fil" data-i="${i}" aria-pressed="${i===fil}">${f}</button>`).join("")}</div>
+   <div class="tdFilas">${filas()}</div>
+   <footer class="tdPie"><span>${lista().length} ${lista().length===1?"objeto":"objetos"}</span><span>Precios en oro</span></footer>
+  </div></section>
+  <section class="tdHoja" aria-label="Ficha del objeto"><div class="tdHojaIn">${ficha()}</div></section>
+ </div>`}
+function abrir(i){sec=i;sel=-1;fil=0;hot(-1);q(".tdBoc").classList.remove("on");cat();const C=q(".tdCat");C.hidden=false;el().classList.add("cat");
+ const x=C.querySelector(".tdX");if(x)x.focus({preventScroll:true})}
+function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;el().classList.remove("cat");
+ const h=q(`.tdHit[data-i="${sec}"]`);if(h)h.focus({preventScroll:true});sec=-1}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-td]");if(!b)return;const a=b.dataset.td,i=+b.dataset.i;
+  if(a==="sec")abrir(i);else if(a==="habla")habla(++fr);else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
+  else if(a==="pest"){sec=i;sel=-1;fil=0;cat()}
+  else if(a==="fil"){fil=i;sel=-1;cat()}
+  else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}});
+ E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".tdHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abrir(+h.dataset.i)}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW==="tienda"&&!q(".tdCat").hidden){e.preventDefault();cerrar()}});
+ q(".tdImg").addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
+ show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tienda")habla(fr)},450)},
+ focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();
 
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */
