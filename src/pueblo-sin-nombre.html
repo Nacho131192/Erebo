@@ -6411,7 +6411,6 @@ const PLUMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 C12 6 7 
 function head(){
   const t=ST.step===1?"Elige tu linaje":"Elige tu senda";
   return `<header class="slot-head"><div class="ttl"><small>Nuevo héroe</small><h1>${t}</h1></div>
-  <nav class="hsteps" aria-label="Pasos"><button class="hstp ${ST.step>1?"done":""}" type="button" data-act="step" data-s="1" ${ST.step===1?'aria-current="step"':""}><i>I</i><span>Raza</span></button><span class="lk" aria-hidden="true"></span><button class="hstp" type="button" data-act="step" data-s="2" ${ST.step===2?'aria-current="step"':""} ${ST.race==null?"disabled":""}><i>II</i><span>Clase</span></button></nav>
   <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button></header>`;
 }
 
