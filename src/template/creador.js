@@ -12,44 +12,56 @@ const D=HCDATA;
 /* ---------- las nueve razas (2026-12-01, petición de Nacho) ----------
    Ya no hay perfiles ni subrazas: se elige raza y clase. La raza aporta una sola regla (la primera de su antiguo primer perfil), su aspecto y los hechizos de la raza
    de respaldo (src). La clase decide la vida, el arma y las reglas que la raza «perdió» (EXTRA). Demonios: la clase decide el camino (CAMINOS), con la regla y los hechizos de ese camino.
-   Otras razas (Goblins, Ogros, Medianos, No muertos): solo se ven, con el cartel «Próximamente»; sus datos siguen en heroes-data.json. */
+   Otras razas (Ogros, Medianos, No muertos): solo se ven, con el cartel «Próximamente»; sus datos siguen en heroes-data.json. */
 const SRC={};D.facs.forEach((f,fi)=>f.races.forEach(r=>{r.fac=f;r.fi=fi;SRC[r.n]=r}));
 const facIx=n=>Math.max(0,D.facs.findIndex(f=>f.n===n));
 const RACES=[
- {n:"Bestias",en:"Beastfolk",src:"Saurios",rule:"Andarín",f:"Bestias",robust:1},
+ {n:"Bestias",en:"Beastfolk",src:"Saurios",cam:"Bestias",wr:1,f:"Bestias",robust:1},
  {n:"Demonios",en:"Daemons",src:"Demonios de la Guerra",cam:"Demonios",f:"Demonios"},
  {n:"Elfos",en:"Elves",src:"Elfos abisales",cam:"Elfos",f:"Elfos"},
- {n:"Enanos",en:"Dwarves",src:"Enanos",rule:"Impávido",f:"Enanos",robust:1},
- {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",rule:"Guerrero real",f:"Forasteros"},
- {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",rule:"Curtido en batalla",f:"Mercenarios"},
- {n:"Humanos",en:"Humans",src:"Imperio humano",rule:"Mantener la línea",f:"Humanos"},
- {n:"Pieles verdes",en:"Greenskins",src:"Orcos",rule:"Asesino cuerpo a cuerpo",f:"Pielesverdes",robust:1},
- {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Goblins","Ogros","Medianos","No muertos"]}];
+ {n:"Enanos",en:"Dwarves",src:"Enanos",cam:"Enanos",wr:1,f:"Enanos",robust:1},
+ {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",cam:"Forasteros",wr:1,f:"Forasteros"},
+ {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",cam:"Mercenarios",wr:1,f:"Mercenarios"},
+ {n:"Humanos",en:"Humans",src:"Imperio humano",cam:"Humanos",wr:1,f:"Humanos"},
+ {n:"Pieles verdes",en:"Greenskins",src:"Orcos",cam:"Pieles verdes",wr:1,f:"Pielesverdes",robust:1},
+ {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Ogros","Medianos","No muertos"]}];
 /* Ajustes de vida que esperan a las razas de «Otras razas»: Ogros nunca bajan de 12 (hpMin) y Medianos nunca pasan de 12 (hpMax); Ogros y Orcos son robustos. */
 const OTRAS_AJUSTE={"Ogros":{hpMin:12,robust:1},"Medianos":{hpMax:12}};
 RACES.forEach((r,i)=>{r.id=i;r.fi=facIx(r.f);r.ri=i;r.fac=D.facs[r.fi]});
-/* Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
+/* Todas las razas menos «Otras razas»: la clase decide el linaje (2026-12-01: Bestias, Enanos, Forasteros, Mercenarios, Humanos y Pieles verdes recuperan sus subrazas por clase). Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
    Cada camino usa la regla (la primera del antiguo primer perfil), los hechizos y la ilustración de su raza. */
 const CAMINOS={
  "Demonios":{"Contienda":{src:"Demonios de la Guerra",rule:"Ligado a la Contienda"},"Ansia":{src:"Demonios de la Lujuria",rule:"Ligado al Ansia"},"Podredumbre":{src:"Demonios de la Plaga",rule:"Ligado a la Podredumbre"},"Mutación":{src:"Demonios del Cambio",rule:"Ligado a la Mutación"}},
- "Elfos":{"Altos":{src:"Altos elfos",rule:"Alta cuna"},"Abisales":{src:"Elfos abisales",rule:"Andarín"},"Oscuros":{src:"Elfos oscuros",rule:"Hostigador"},"Silvanos":{src:"Elfos silvanos",rule:"Andarín"}}};
+ "Elfos":{"Altos":{src:"Altos elfos",rule:"Alta cuna"},"Abisales":{src:"Elfos abisales",rule:"Paso firme"},"Oscuros":{src:"Elfos oscuros",rule:"Acoso"},"Silvanos":{src:"Elfos silvanos",rule:"Paso firme"}},
+ "Bestias":{"Hombres bestia":{src:"Hombres bestia",rule:"Bestial"},"Hombres rata":{src:"Hombres rata",rule:"Escabullirse"},"Saurios":{src:"Saurios",rule:"Paso firme"}},
+ "Enanos":{"Enanos":{src:"Enanos",rule:"Impávido"},"Ciudad celeste":{src:"Enanos de la ciudad celeste",rule:"Bucanero"},"Volcánicos":{src:"Enanos volcánicos",rule:"Furioso"}},
+ "Forasteros":{"Acechadores de las sombras":{src:"Acechadores de las sombras",rule:"Asesino cuerpo a cuerpo"},"Celadores eternos":{src:"Celadores eternos",rule:"Celador"},"Imperio del Dragón":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
+ "Mercenarios":{"Mercenarios":{src:"Mercenarios",rule:"Veterano de mil filos"},"Guardias a sueldo":{src:"Guardias a sueldo",rule:"Guardián"},"Cazatesoros":{src:"Cazatesoros",rule:"Corredor"},"Sindicatos ocultos":{src:"Sindicatos ocultos",rule:"Niebla lúgubre"}},
+ "Humanos":{"Imperio humano":{src:"Imperio humano",rule:"Muro de escudos"},"Ducados de Vinci":{src:"Ducados de Vinci",rule:"Tecnología Vinci"},"Reino de los Ángeles":{src:"Reino de los Ángeles",rule:"Bendición angélica"},"Reinos caballerescos":{src:"Reinos caballerescos",rule:"Juramento del Valle"}},
+ "Pieles verdes":{"Orcos":{src:"Orcos",rule:"Asesino cuerpo a cuerpo"},"Goblins":{src:"Goblins",rule:"Travieso"}}};
 const CAMINO_DE={
  "Demonios":{"Bárbaro":"Contienda","Guerrero":"Contienda","Paladín":"Contienda","Bardo":"Ansia","Pícaro":"Ansia","Clérigo":"Podredumbre","Druida":"Podredumbre","Explorador":"Podredumbre","Mago":"Mutación","Hechicero":"Mutación","Brujo":"Mutación","Monje":"Mutación"},
- "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"}};
+ "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"},
+ "Bestias":{"Bárbaro":"Hombres bestia","Guerrero":"Hombres bestia","Paladín":"Hombres bestia","Monje":"Hombres bestia","Pícaro":"Hombres rata","Brujo":"Hombres rata","Hechicero":"Hombres rata","Bardo":"Hombres rata","Explorador":"Saurios","Druida":"Saurios","Mago":"Saurios","Clérigo":"Saurios"},
+ "Enanos":{"Guerrero":"Enanos","Paladín":"Enanos","Clérigo":"Enanos","Druida":"Enanos","Explorador":"Ciudad celeste","Pícaro":"Ciudad celeste","Mago":"Ciudad celeste","Bardo":"Ciudad celeste","Bárbaro":"Volcánicos","Monje":"Volcánicos","Hechicero":"Volcánicos","Brujo":"Volcánicos"},
+ "Forasteros":{"Pícaro":"Acechadores de las sombras","Explorador":"Acechadores de las sombras","Brujo":"Acechadores de las sombras","Monje":"Acechadores de las sombras","Paladín":"Celadores eternos","Guerrero":"Celadores eternos","Clérigo":"Celadores eternos","Bardo":"Celadores eternos","Bárbaro":"Imperio del Dragón","Mago":"Imperio del Dragón","Hechicero":"Imperio del Dragón","Druida":"Imperio del Dragón"},
+ "Mercenarios":{"Guerrero":"Mercenarios","Bárbaro":"Mercenarios","Bardo":"Mercenarios","Paladín":"Guardias a sueldo","Clérigo":"Guardias a sueldo","Monje":"Guardias a sueldo","Explorador":"Cazatesoros","Pícaro":"Cazatesoros","Druida":"Cazatesoros","Mago":"Sindicatos ocultos","Hechicero":"Sindicatos ocultos","Brujo":"Sindicatos ocultos"},
+ "Humanos":{"Guerrero":"Imperio humano","Bárbaro":"Imperio humano","Explorador":"Imperio humano","Pícaro":"Ducados de Vinci","Bardo":"Ducados de Vinci","Mago":"Ducados de Vinci","Paladín":"Reino de los Ángeles","Clérigo":"Reino de los Ángeles","Hechicero":"Reino de los Ángeles","Monje":"Reinos caballerescos","Druida":"Reinos caballerescos","Brujo":"Reinos caballerescos"},
+ "Pieles verdes":{"Bárbaro":"Orcos","Guerrero":"Orcos","Paladín":"Orcos","Monje":"Orcos","Explorador":"Orcos","Clérigo":"Orcos","Pícaro":"Goblins","Bardo":"Goblins","Brujo":"Goblins","Mago":"Goblins","Hechicero":"Goblins","Druida":"Goblins"}};
 const camDe=(r,c)=>r.cam&&c?CAMINOS[r.cam][CAMINO_DE[r.cam][c.n]]:null;
 /* Reglas que la raza ya no lleva y la clase aporta (ninguna raza tiene nada negativo: Lento ya no existe como regla de raza). */
-const EXTRA={"Bestias":{"Primigenio":["Bárbaro","Druida","Explorador"]},"Enanos":{"Robusto":["Bárbaro","Guerrero","Paladín"]},"Pieles verdes":{"Feroz":["Bárbaro","Guerrero","Paladín"]},"Elfos":{"Paso de ola":["Pícaro","Monje"],"Velo salvaje":["Druida","Explorador"]}};
+const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Robusto":["Guerrero","Paladín"]},"Pieles verdes":{"Feroz":["Bárbaro","Guerrero","Paladín"]},"Forasteros":{"Nacido de las sombras":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Velo salvaje":["Druida","Explorador"]}};
 /* Vida por clase (2026-12-01): 18 Bárbaro y Paladín; 12 Guerrero y Monje; 9 el resto. En razas robustas, Explorador, Druida y Clérigo suben a 12. */
 const HPC={"Bárbaro":18,"Paladín":18,"Guerrero":12,"Monje":12};
 const HP_ROBUSTO=["Explorador","Druida","Clérigo"];
 function hpFor(r,c){let h=HPC[c.n]||9;if(r.robust&&h===9&&HP_ROBUSTO.includes(c.n))h=12;if(r.hpMin)h=Math.max(h,r.hpMin);if(r.hpMax)h=Math.min(h,r.hpMax);return h}
 const hpRange=r=>{const a=D.classes.map(c=>hpFor(r,c));return Math.min(...a)+"–"+Math.max(...a)};
 const bk=(r,c)=>r&&!r.soon?SRC[camDe(r,c)?camDe(r,c).src:r.src]:null;
-const caminoDe=(r,c)=>r&&r.cam&&c?CAMINO_DE[r.cam][c.n]:"";
+const caminoDe=(r,c)=>{const k=r&&r.cam&&c?CAMINO_DE[r.cam][c.n]:"";return k===(r&&r.n)?"":k};
 function rulesFor(r,c){const a=[];if(r.cam){if(c)a.push(camDe(r,c).rule)}else a.push(r.rule);
   if(c){const x=EXTRA[r.n];if(x)Object.keys(x).forEach(k=>{if(x[k].includes(c.n))a.push(k)})}return a}
 /* Armas iniciales (2026-12-01). Tres papeles con los mismos dados (A3 todas): Carga A3 Embestida, Defensiva A3 Guardia(3), Distancia 18" A3 con una regla de sabor + Golpe (A1).
-   Cambia el nombre según la raza (o el camino). Los lanzadores y el Druida de Bestias llevan el Báculo del cenagal (A3, Foco arcano). */
+   Cambia el nombre según la raza (o el camino). Los lanzadores y el Druida de Bestias llevan el Báculo del cenagal (A3, Canal de poder). */
 const ROL={"Bárbaro":"c","Paladín":"c","Guerrero":"d","Monje":"d","Clérigo":"d","Bardo":"d","Druida":"d","Pícaro":"r","Explorador":"r","Mago":"r","Hechicero":"r","Brujo":"r"};
 const ARMAS={
  "Bestias":{c:"Lanza de colmillo",d:"Garrote de escamas",r:["Cerbatana de espinas","Desgarro"],g:"Zarpazo"},
@@ -67,8 +79,8 @@ const ARMAS={
  "Humanos":{c:"Lanza del Imperio",d:"Espada de la legión",r:["Arcabuz imperial","Penetración(1)"],g:"Puñetazo"},
  "Pieles verdes":{c:"Chuzo de guerra",d:"Tajadera orca",r:["Arco de tripa","Tajo certero"],g:"Mamporro"}};
 function weaponFor(r,c){
-  const A=ARMAS[r.cam?CAMINO_DE[r.cam][c.n]:r.n]||{};
-  if(r.n==="Bestias"&&["Mago","Hechicero","Brujo","Druida"].includes(c.n))return "Báculo del cenagal (A3, Foco arcano)";
+  const A=ARMAS[r.wr?r.n:(r.cam?CAMINO_DE[r.cam][c.n]:r.n)]||{};
+  if(r.n==="Bestias"&&["Mago","Hechicero","Brujo","Druida"].includes(c.n))return "Báculo del cenagal (A3, Canal de poder)";
   const rol=ROL[c.n];
   if(rol==="c")return `${A.c||"Lanza de guerra"} (A3, Embestida)`;
   if(rol==="d")return `${A.d||"Arma de mano"} (A3, Guardia(3))`;
@@ -88,7 +100,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
    Para añadir una raza hay que poner sus láminas en src/img/heroes/ y registrarla en ARC (nombre en inglés de la raza → prefijo del archivo). */
 const ART=%%HC_ART%%;
 const IMGD="img/heroes/";
-const ARC={"Saurians":"saurios","Daemons of War":"demonios-guerra","Daemons of Lust":"demonios-lujuria","Daemons of Plague":"demonios-plaga","Daemons of Change":"demonios-cambio","Deep-Sea Elves":"elfos-abisales"};
+const ARC={"Beastmen":"hombres-bestia","Ratmen":"hombres-rata","Saurians":"saurios","Daemons of War":"demonios-guerra","Daemons of Lust":"demonios-lujuria","Daemons of Plague":"demonios-plaga","Daemons of Change":"demonios-cambio","Deep-Sea Elves":"elfos-abisales"};
 const ACL={"Barbarian":"barbaro","Bard":"bardo","Warlock":"brujo","Cleric":"clerigo","Druid":"druida","Ranger":"explorador","Fighter":"guerrero","Sorcerer":"hechicero","Wizard":"mago","Monk":"monje","Paladin":"paladin","Rogue":"picaro"};
 const art=(r,c)=>{const b=bk(r,c),k=b&&c&&ARC[b.en]&&ACL[c.en]?ARC[b.en]+"-"+ACL[c.en]:null;return k&&ART[k]?{k,f:IMGD+k+".webp",b:IMGD+k+"-busto.webp"}:null};
 
@@ -196,7 +208,7 @@ const RG={
 /* reglas de raza */
 "Afortunado":["Lucky","Al disparar o cargar a enemigos a más de 9″ (disparo) o 6″ (carga), cada 6 natural al impactar causa 1 impacto extra."],
 "Alta cuna":["Highborn","+4″ de alcance al disparar y +2″ al cargar."],
-"Andarín":["Strider","Ignora los efectos del terreno difícil."],
+"Paso firme":["Strider","Ignora los efectos del terreno difícil."],
 "Arrasar":["Ravage","Una vez por ronda, en su turno de golpear en cuerpo a cuerpo y antes de atacar, tira {x} dados (si no está fatigada). Por cada 6+ el objetivo sufre 1 herida."],
 "Asalto de la unión":["Union Assault","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
 "Asesino cuerpo a cuerpo":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."],
@@ -206,7 +218,7 @@ const RG={
 "Celador":["Warden","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
 "Coraje bruto":["Brute Courage","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
 "Corredor":["Runner","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
-"Curtido en batalla":["Battle-Hardened","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
+"Veterano de mil filos":["Battle-Hardened","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Destructor":["Destroyer","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
 "Emboscada":["Ambush","Puede apartarse antes del despliegue y entrar en cualquier ronda después de la primera, a más de 9″ de los enemigos. No toma objetivos esa ronda."],
 "Enloquecido":["Crazed","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
@@ -220,8 +232,8 @@ const RG={
 "Feroz":["Ferocious","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
 "Furioso":["Furious","Al cargar, cada 6 natural al impactar causa 1 impacto extra."],
 "Guardián":["Guardian","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
-"Guerrero real":["Royal Warrior","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
-"Hostigador":["Harassing","Una vez por ronda puede moverse hasta 3″ después de disparar o de estar en cuerpo a cuerpo."],
+"Estirpe de guerra":["Royal Warrior","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
+"Acoso":["Harassing","Una vez por ronda puede moverse hasta 3″ después de disparar o de estar en cuerpo a cuerpo."],
 "Impávido":["Fearless","Cuando falla un chequeo de moral, tira un dado: con 4+ cuenta como superado."],
 "Juramentado del draco":["Drakesworn","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
 "Juramento del Valle":["Vale Oath","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
@@ -232,14 +244,14 @@ const RG={
 "Ligado a la Podredumbre":["Plaguebound","Cada herida que recibe se ignora con 6+."],
 "Ligado a la Mutación":["Changebound","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
 "Luchador impredecible":["Unpredictable Fighter","En cuerpo a cuerpo tira un dado: con 1-3, AP(+1) en sus armas; con 4-6, +1 a impactar."],
-"Mantener la línea":["Hold the Line","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
+"Muro de escudos":["Hold the Line","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Miedo":["Fear","En cuerpo a cuerpo, los enemigos cuentan con +{x} a sus heridas al decidir quién gana el combate."],
 "Nacido de las sombras":["Shadowborn","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
 "Niebla lúgubre":["Gloom-Mist","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
 "No muerto maldito":["Cursed Undead","Cada herida que recibe se ignora con 6+."],
 "Osificado":["Ossified","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
-"Paso de ola":["Wave-Step","Al activarse, puede moverse hasta D3″ adicionales."],
-"Primigenio":["Primal","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
+"Cresta veloz":["Wave-Step","Al activarse, puede moverse hasta D3″ adicionales."],
+"Instinto salvaje":["Primal","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
 "Regeneración":["Regeneration","Cada herida que recibe se ignora con 5+."],
 "Resistencia a hechizos":["Spell Resistance","Las heridas de hechizos se ignoran con 2+; las demás, con 6+."],
 "Robusto":["Sturdy","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
@@ -260,7 +272,7 @@ const RG={
 "Penetración":["AP","Cada impacto de esta arma reduce en {x} la Defensa de la víctima al bloquear."],
 "Embestida":["Thrust","Cuando carga, suma 1 al impacto y gana AP(+1) en cuerpo a cuerpo."],
 "Guardia":["Parry","Cuando recibe golpes en cuerpo a cuerpo, tira {x} dados por miniatura (como máximo uno por impacto). Cada 6+ detiene un golpe."],
-"Foco arcano":["Spell Amplifier","Suma 1 a todas las tiradas para lanzar hechizos."]
+"Canal de poder":["Spell Amplifier","Suma 1 a todas las tiradas para lanzar hechizos."]
 };
 const rk=n=>n.replace(/\(.*\)/,"").trim();
 const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};

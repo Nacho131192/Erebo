@@ -92,7 +92,7 @@ const RX={
  "Villain":["Villano","Las unidades de la IA a 12″ o menos (regla de la casa; el estándar es 6″) usan la Calidad del Villano en sus chequeos de moral si es mejor que la suya, mientras él no esté Aturdido."],
  "Immobile":["Inmóvil","Solo puede usar la acción Mantener."],
  "Limited":["Limitado","Solo puede usarse una vez por misión."],
- "Spell Amplifier":["Amplificador de hechizos","+1 a las tiradas de lanzamiento de hechizos."],
+ "Spell Amplifier":["Canal de poder","+1 a las tiradas de lanzamiento de hechizos."],
  "Defense":["Defensa","+X a las tiradas de Defensa."]};
 const nrm=t=>String(t||"").replace(/\(.*?\)/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9 ]/g," ").replace(/\s+/g," ").trim().toLowerCase();
 let CAT=null;
@@ -524,8 +524,8 @@ async function danRoll(id,pts){const a=actor(id),was=U.busy;if(!a||a.ko()||!(G.t
  else log(`${a.name} atraviesa el terreno peligroso sin heridas (${r.join(", ")}).`,"hr");
  hfSync();checkOver();paint()}
 /* Terreno difícil (Core Rules): si el camino entra en una zona difícil, en total no pasa de 6″. */
-function tReach(o,t,lim){const r=tReachRaw(o,t,lim);
- if(lim>6&&r&&r.len>6*BIN&&(G.ter||[]).some(z=>z.k==="dif"&&pathIn(z,r.pts)))return tReachRaw(o,t,6);return r}
+function tReach(o,t,lim,mover){const r=tReachRaw(o,t,lim);
+ if(lim>6&&r&&r.len>6*BIN&&!(mover&&has(mover,"Strider"))&&(G.ter||[]).some(z=>z.k==="dif"&&pathIn(z,r.pts)))return tReachRaw(o,t,6);return r}
 /* Reanimar (Core Rules): acción de habilidad y 3 de poder, a 3″ o menos de un héroe inconsciente. Le devuelve 3 heridas. Sin tirada. */
 const reviveTarget=a=>G.heroes.map(g=>actor(g.id)).filter(t=>t&&t.id!==a.id&&t.ko()&&gap(a,t)<=3.01);
 /* Reanima a t: gasta 3 de poder del héroe activo y le devuelve 3 heridas. */
@@ -690,6 +690,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   xr(melee&&o.charge&&hasR(A.rules,"Furious"),"Furioso (carga)");xr(wHas(w,"Surge"),`Oleada (${w.n})`);
   xr(!melee&&(wHas(w,"Relentless")||has(A,"Relentless"))&&gap(A,B)>9,"Implacable (disparo a más de 9″)");
   xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Feroz":has(A,"Savage")?"Salvaje":"Afortunado");
+  if(fatSix>0&&(has(A,"Primal")||has(A,"Royal Warrior"))){let ex=0;for(let j=0;j<fatSix;j++)if(hitOk(d6()))ex++;h+=ex;say(`${has(A,"Primal")?"Instinto salvaje":"Estirpe de guerra"}: +${fatSix} ataque${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} → ${ex} impacto${ex!==1?"s":""} (los nuevos 6 no se encadenan).`)}
   const rend=wHas(w,"Rending")&&!fat?six:0;
   /* Críticos (regla de la casa, decisión de Nacho 2026-11-20): cada 6 natural al impactar es un crítico y ese impacto
      solo se salva con otro 6. Vale para héroes y enemigos. No cuentan los de un atacante agotado o aturdido (solo impacta
@@ -767,10 +768,10 @@ function wound(B,n){if(n<=0)return;if(B.kind==="h"){B.h.hp=Math.max(0,B.h.hp-n);
    - Si falla, huye y sale de la mesa. */
 /* Umbral de vida para tirar moral: un cuarto de la vida máxima; si es muy baja para dividirla en cuartos (menos de 4), un tercio. Mínimo 1. */
 const moraleLimit=t=>Math.max(1,Math.floor(t>=4?t/4:t/3));
-async function morale(B,took,fear){if(B.kind==="h"||B.ko()||took<=0)return null;let half,why;
+async function morale(B,took,fear,far){if(B.kind==="h"||B.ko()||took<=0)return null;let half,why;
  {const u=B.g;if(u.m0>1){half=Math.ceil(Math.max(0,u.hp-fear*u.t)/u.t)<=1;why="Solo le queda una miniatura"}else{const lim=moraleLimit(u.t);half=u.hp-fear<=lim;why=`Le queda ${lim} de vida o menos`}}
  if(!half)return null;
- const m=moraleMod(B),pass=x=>!B.sh()&&(x===6||(x!==1&&x+m>=qMor(B)));
+ const m=moraleMod(B)+(far&&(has(B,"Battle-Hardened")||has(B,"Hold the Line"))?1:0),pass=x=>!B.sh()&&(x===6||(x!==1&&x+m>=qMor(B)));
  const[r]=await rollDice({n:1,own:B.kind==="h",ph:"mor",by:B.id,title:`Moral de ${B.name}`,sub:`${why}. Calidad ${qMor(B)}+${m?(m>0?", +":", ")+m:""}${B.sh()?" · Aturdida: falla seguro":""}`,need:`${Math.max(2,Math.min(6,qMor(B)-m))}+ aguanta`,ok:pass});
  let ok=pass(r);
  if(!ok&&hasR(B.rules,"Fearless")&&d6()>=4)ok=true;
@@ -805,7 +806,7 @@ async function fight(A,B,kind,fo){G.offerIgnore=null;camFrame([[A.x,A.y],[B.x,B.
   /* si nadie cae, el que carga se separa 1″ */
   if(ch&&!A.ko()&&!B.ko()){const dx=A.x-B.x,dy=A.y-B.y,l=Math.hypot(dx,dy)||1,p=tOut([A.x+dx/l*BIN,A.y+dy/l*BIN]);A.g.x=p[0];A.g.y=p[1]}}
  const fA=ruleN(A.rules,"Fear"),fB=ruleN(B.rules,"Fear");
- const mB=await morale(B,tB,melee?fA:0);if(mB)L.morale.push(mB);
+ const mB=await morale(B,tB,melee?fA:0,c.far);if(mB)L.morale.push(mB);
  for(const e of hitX){const X=actor(e.to.id);if(X){const mX=await morale(X,e.wounds,0);if(mX)L.morale.push(mX)}}
  if(melee){const mA=await morale(A,tA,fB);if(mA)L.morale.push(mA)}
  /* Efectos de habilidades que se disparan después de atacar (se evalúan con la distancia y el tipo de este ataque). */
@@ -1191,11 +1192,11 @@ function castHTML(){const C=U.cast;if(!C)return"";const gh=G.heroes[C.gi];if(!gh
   <div class="tv-row"><button type="button" class="tv-btn" data-tv="cs_go" ${need&&!C.tg.length?"disabled":""}>Tirar el dado (${Math.max(2,4-C.exT-C.exP)}+ surte efecto)</button><button type="button" class="tv-ghostb" data-tv="cs_back">Volver</button></div>`}
  return`<div class="tv-invv" data-tv="cs_x"></div><section class="tv-inv tv-cast" role="dialog" aria-label="Lanzar hechizos de ${esc(h.name)}"><button type="button" class="tv-ix" data-tv="cs_x" aria-label="Cerrar">×</button><p class="tv-lab">Lanzar hechizos · ${esc(sl.key)}</p><h3 class="tv-invt">${esc(h.name)}</h3><p class="tv-invg">Fichas de hechizo <b>${tok}</b>/6 · Poder <b>${h.pw}</b> · Antes de atacar, una vez por activación y gasta una acción</p><p class="tv-note">Las fichas se recuperan al empezar cada ronda (+${casterX(a)} por ser Lanzador(${casterX(a)}), máximo 6). Algunas habilidades y las pociones de maná dan más.</p><div class="tv-invl">${body}</div><div class="tv-row"><button type="button" class="tv-ghostb" data-tv="cs_end">Terminar de lanzar</button></div></section>`}
 /* Tirada del hechizo elegido: se pagan las fichas y el poder, se tira un dado (la tira el jugador) y con 4+ (con las bonificaciones) surte efecto. */
-async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroes[C.gi],a=actor(gh.id),h=a.h,sl=spellList(h),sp=sl.list[C.sp],S=spellSpec(sp),mod=C.exT+C.exP;
+async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroes[C.gi],a=actor(gh.id),h=a.h,sl=spellList(h),sp=sl.list[C.sp],S=spellSpec(sp),ampl=(a.wsAll||[]).some(w=>wHas(w,"Spell Amplifier"))?1:0,mod=C.exT+C.exP+ampl;
  if(S.kind!=="manual"&&!C.tg.length){toast("Elige un objetivo.");return}
  const tg=C.tg.slice(),tA=tg.map(i=>actor(i)).filter(Boolean);
  await scrollBoard();await duOpen("spell",a,tA[0]||null,{spell:sp,more:Math.max(0,tA.length-1)});
- const rp=rollDice({n:1,own:true,ph:"cast",by:a.id,title:`${h.name} lanza ${sp.es}`,sub:`Cuesta ${sp.cost} ficha${sp.cost>1?"s":""}${C.exT?`, +${C.exT} ficha${C.exT>1?"s":""} extra`:""}${C.exP?`, +${C.exP} de poder extra`:""}. Con 4+ surte efecto.`,need:`${Math.max(2,4-mod)}+ surte efecto`,ok:x=>x===6||(x!==1&&x+mod>=4)});
+ const rp=rollDice({n:1,own:true,ph:"cast",by:a.id,title:`${h.name} lanza ${sp.es}`,sub:`Cuesta ${sp.cost} ficha${sp.cost>1?"s":""}${C.exT?`, +${C.exT} ficha${C.exT>1?"s":""} extra`:""}${C.exP?`, +${C.exP} de poder extra`:""}${ampl?", +1 Canal de poder":""}. Con 4+ surte efecto.`,need:`${Math.max(2,4-mod)}+ surte efecto`,ok:x=>x===6||(x!==1&&x+mod>=4)});
  /* La ventana del hechizo se cierra mientras se tira: si queda encima, tapa el botón «Lanzar dados» de la bandeja y todo se bloquea. */
  paint();const[r]=await rp;
  endDice();U.busy=false;
@@ -1251,14 +1252,14 @@ const freeA=gh=>Math.max(0,leftA(gh));
 const atkTargets=a=>liveUnits().filter(u=>gap(a,u)<=CONTACT+.01);
 function moveLim(a,k){const A=G.act;if(A&&A.st==="move"&&A.lim!=null)return A.lim;const s=speed(a);return k==="adv"?s[0]:k==="rush"||k==="chg"?s[1]:0}
 /* Camino del héroe hasta p sin pasarse; no puede acabar a menos de 1″ de un enemigo (solo cargando). */
-function heroReach(a,p,lim){let r=tReach([a.x,a.y],p,lim);if(!r)return null;const en=liveUnits();
+function heroReach(a,p,lim){let r=tReach([a.x,a.y],p,lim,a);if(!r)return null;const en=liveUnits();
  const bad=q=>en.some(e=>Math.hypot(e.x-q[0],e.y-q[1])<a.r+e.r+BIN);
- if(bad(r.end)){let L=Math.min(r.len,lim*BIN);while(L>0){L-=BIN/2;const c=tReach([a.x,a.y],r.end,Math.max(0,L)/BIN);if(c&&!bad(c.end)){r=c;break}}if(L<=0)return{pts:[[a.x,a.y]],len:0,end:[a.x,a.y],cut:true}}
+ if(bad(r.end)){let L=Math.min(r.len,lim*BIN);while(L>0){L-=BIN/2;const c=tReach([a.x,a.y],r.end,Math.max(0,L)/BIN,a);if(c&&!bad(c.end)){r=c;break}}if(L<=0)return{pts:[[a.x,a.y]],len:0,end:[a.x,a.y],cut:true}}
  const occ=actors().filter(o=>o.id!==a.id&&o.kind==="h");if(occ.some(o=>Math.hypot(o.x-r.end[0],o.y-r.end[1])<o.r+a.r)){const f=freeSpot(r.end,a.r,a.id);r={...r,end:f,pts:[...r.pts.slice(0,-1),f]}}
  return r}
 /* Camino para cargar contra B: hasta quedar en contacto, sin pasar del tope de correr o cargar. */
 function chargePath(a,b,lim0){const lim=lim0!=null?lim0:Math.max(6,moveLim(a,"chg")+((has(a,"Highborn")||has(a,"Royal Legion"))?2:0)-((has(b,"Wild Veil")||has(b,"Shadowborn"))?2:0));const p=tPath([a.x,a.y],[b.x,b.y]);if(!p)return null;const need=p.len-touch(a,b);if(need>lim*BIN+.5)return{ok:false,len:need};
- const r=tReach([a.x,a.y],[b.x,b.y],Math.max(0,need)/BIN);return{ok:true,len:Math.max(0,need),pts:r?r.pts:[[a.x,a.y]],end:r?r.end:[a.x,a.y]}}
+ const r=tReach([a.x,a.y],[b.x,b.y],Math.max(0,need)/BIN,a);return{ok:true,len:Math.max(0,need),pts:r?r.pts:[[a.x,a.y]],end:r?r.end:[a.x,a.y]}}
 /* Arma a distancia elegida por el héroe (la primera si solo tiene una) y enemigos a los que puede disparar con ella. */
 const rwOf=(a,A)=>{const rw=a.ws.filter(isRanged);return rw.length?rw[Math.min((A&&A.rw)||0,rw.length-1)]:null};
 function shootTargets(a){const A=G.act,w=rwOf(a,A),hold=!!A&&(A.k==="hold"||A.k==="shoot");if(!w)return[];let L=liveUnits().filter(u=>canShoot(a,u,hold,w));
@@ -1285,7 +1286,7 @@ function aiPlan(a){const hs=aiTargets(a);if(!hs.length)return{k:"idle",why:liveH
  /* Mantener con un arma Indirect: dispara aunque no vea al héroe (Core Rules). */
  let shoot=null;if(rw.length){const now=hs.filter(h=>canShoot(a,h,true)).sort((x,y)=>gap(a,x)-gap(a,y));
   if(now.length)shoot={k:"hold",t:now[0],to:[a.x,a.y],pts:[[a.x,a.y]]};
-  else{const r=tReach([a.x,a.y],[cl.x,cl.y],s[0]);if(r){const stop=stopShort(a,r,cl);const g={...a,x:stop.end[0],y:stop.end[1]};const t=hs.filter(h=>canShoot(g,h,false)).sort((x,y)=>gap(g,x)-gap(g,y));if(t.length)shoot={k:"adv",t:t[0],to:stop.end,pts:stop.pts,g}}}}
+  else{const r=tReach([a.x,a.y],[cl.x,cl.y],s[0],a);if(r){const stop=stopShort(a,r,cl);const g={...a,x:stop.end[0],y:stop.end[1]};const t=hs.filter(h=>canShoot(g,h,false)).sort((x,y)=>gap(g,x)-gap(g,y));if(t.length)shoot={k:"adv",t:t[0],to:stop.end,pts:stop.pts,g}}}}
  const cp=!frozen&&(mw.length||ruleN(a.rules,"Impact"))?chargePath(a,cl):null,charge=cp&&cp.ok?{k:"chg",t:cl,to:cp.end,pts:cp.pts}:null;
  /* Daño esperado con UNA arma (la mejor), igual que cuando ataca de verdad. */
  const best=(X,T,ws,mel,chg)=>ws.length?Math.max(...ws.map(w=>expDmg(X,T,[w],mel,chg))):(chg?expDmg(X,T,[],mel,chg):0);
@@ -1294,11 +1295,11 @@ function aiPlan(a){const hs=aiTargets(a);if(!hs.length)return{k:"idle",why:liveH
  if(charge&&(!shoot||eC>eS))return{...charge,why:`${base}: cargar hace más daño (≈${eC.toFixed(1)} heridas) que disparar${shoot?` (≈${eS.toFixed(1)})`:""}.`};
  if(shoot)return{...shoot,why:`${base}: ${shoot.k==="hold"?"ya está a tiro, se queda quieta y dispara":"avanza para ponerse a tiro y dispara"} (≈${eS.toFixed(1)} heridas).`};
  if(frozen)return{k:"idle",why:"No puede moverse hasta el final de la ronda (habilidad de un héroe) y no tiene a nadie a tiro ni en contacto."};
- const r=tReach([a.x,a.y],[cl.x,cl.y],s[1]);const st=r?stopShort(a,r,cl):{end:[a.x,a.y],pts:[[a.x,a.y]]};
+ const r=tReach([a.x,a.y],[cl.x,cl.y],s[1],a);const st=r?stopShort(a,r,cl):{end:[a.x,a.y],pts:[[a.x,a.y]]};
  return{k:"rush",t:cl,to:st.end,pts:st.pts,why:`${base}: no llega a disparar ni a cargar, así que corre hacia ${cl.name}.`}}
 /* Al correr o avanzar no se acaba a menos de 1″ de un héroe (eso solo cargando). */
 function stopShort(a,r,h){const minD=a.r+h.r+BIN+1;let pts=r.pts,end=r.end;
- if(Math.hypot(end[0]-h.x,end[1]-h.y)<minD){const L=Math.max(0,r.len-(minD-Math.hypot(end[0]-h.x,end[1]-h.y)));const c=tReach([a.x,a.y],[h.x,h.y],L/BIN);if(c){pts=c.pts;end=c.end}}
+ if(Math.hypot(end[0]-h.x,end[1]-h.y)<minD){const L=Math.max(0,r.len-(minD-Math.hypot(end[0]-h.x,end[1]-h.y)));const c=tReach([a.x,a.y],[h.x,h.y],L/BIN,a);if(c){pts=c.pts;end=c.end}}
  const f=freeSpot(end,a.r,a.id);if(f[0]!==end[0]||f[1]!==end[1]){end=f;pts=[...pts.slice(0,-1),f]}
  return{pts,end}}
 const nextAI=()=>{const hs=liveHeroes();return liveUnits().filter(u=>!u.g.act).map(u=>({u,d:hs.length?Math.min(...hs.map(h=>gap(u,h))):0})).sort((x,y)=>x.d-y.d)[0]};
@@ -2523,7 +2524,7 @@ function act(k,b){const ds=b&&b.dataset||{};
   if(G.cur!==i){const a=actor(gh.id);if(!a||a.ko())break;G.cur=i;G.act=null;U.dest=null;U.sel=gh.id;if(!gh.stc)heroStart(gh);if(actor(gh.id).ko()){endAct(gh);break}}
   gh.act=1;const h=heroOf(gh);h.pw-=3;gh.ex=true;gh.exOpen=true;hfSync();log(`${h.name} gasta 3 de poder para una acción extra.`,"hr");break}
  case"toheroes":toHeroes();break;
- case"hero":{const i=+ds.i,gh=G.heroes[i],a=actor(gh.id);if(G.phase!=="heroes"||!a||a.ko()||gh.act===2||(G.cur>=0&&G.cur!==i))return;if(G.cur===i)break;G.cur=i;G.act=null;U.dest=null;U.sel=gh.id;const first=!gh.stc;gh.act=1;if(first)heroStart(gh);if(actor(gh.id).ko()){endAct(gh)}else if(first&&(G.ter||[]).some(z=>z.k==="dan")){U.busy=true;paint();danRoll(gh.id,null).then(()=>{U.busy=false;save();paint()})}break}
+ case"hero":{const i=+ds.i,gh=G.heroes[i],a=actor(gh.id);if(G.phase!=="heroes"||!a||a.ko()||gh.act===2||(G.cur>=0&&G.cur!==i))return;if(G.cur===i)break;G.cur=i;G.act=null;U.dest=null;U.sel=gh.id;const first=!gh.stc;gh.act=1;if(first)heroStart(gh);if(actor(gh.id).ko()){endAct(gh)}else if(first&&(G.ter||[]).some(z=>z.k==="dan")){U.busy=true;paint();danRoll(gh.id,null).then(()=>{U.busy=false;save();paint()})}else if(first&&has(actor(gh.id),"Wave-Step")){const v=d3();G.act={k:"adv",st:"move",free:true,lim:v,wi:0};log(`${heroOf(gh).name} puede moverse hasta ${v}″ más al activarse (Cresta veloz).`,"hr")}break}
  case"rally":{const gh=G.heroes[G.cur],h=heroOf(gh);h.st=h.st.filter(s=>s!=="at");log(`${h.name} pasa la activación quieto y deja de estar Aturdido.`,"hr");hfSync();endAct(gh);break}
  case"unimp":{const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,v=d3(),lost=Math.min(h.pw,v);h.pw-=lost;if(v>lost)wound(a,v-lost);h.st=h.st.filter(s=>s!=="ac");log(`${h.name} gasta ${v} de poder y deja de estar Afectado${v>lost?` (agotamiento: ${v-lost} heridas)`:""}.`,"hr");hfSync();checkOver();break}
  case"act":{const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,kk=ds.k;
@@ -2639,6 +2640,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  save();paint()}
 /* Tras una acción: puede hacer otra gastando 3 de poder (una sola), o terminar. */
 function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free)gh.done=(gh.done||[]).concat(k);G.act=null;U.dest=null;const h=heroOf(gh);
+ if(!free&&!rest&&!G.over&&G.phase==="heroes"&&(k==="shoot"||k==="atk"||k==="chg")){const a2=actor(gh.id);if(a2&&!a2.ko()&&h&&!hfKo(h)&&has(a2,"Harassing")&&gh.hrR!==G.round){gh.hrR=G.round;G.act={k:"adv",st:"move",free:true,lim:3,wi:0};log(`${h.name} puede moverse hasta 3″ más (Acoso).`,"hr");save();paint();return}}
  /* Descansar: no se puede hacer nada más (ni antes ni después). Si ya no quedan acciones, termina salvo que pueda pagar la extra
     o que le quede el disparo de Avanzar (solo si tiene arma a distancia y algún enemigo a tiro y a la vista). */
  if(rest||G.over||!h||hfKo(h)||(leftA(gh)<=0&&!canExtra(gh)&&!gh.advShot)){endAct(gh);return}}

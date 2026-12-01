@@ -299,7 +299,7 @@
   },
   "strider": {
    "n": "Strider",
-   "es": "Andarín",
+   "es": "Paso firme",
    "d": "Ignora los efectos del terreno difícil."
   },
   "ravage": {
@@ -349,7 +349,7 @@
   },
   "battle-hardened": {
    "n": "Battle-Hardened",
-   "es": "Curtido en batalla",
+   "es": "Veterano de mil filos",
    "d": "+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."
   },
   "destroyer": {
@@ -419,12 +419,12 @@
   },
   "royal warrior": {
    "n": "Royal Warrior",
-   "es": "Guerrero real",
+   "es": "Estirpe de guerra",
    "d": "Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."
   },
   "harassing": {
    "n": "Harassing",
-   "es": "Hostigador",
+   "es": "Acoso",
    "d": "Una vez por ronda puede moverse hasta 3″ después de disparar o de estar en cuerpo a cuerpo."
   },
   "fearless": {
@@ -484,7 +484,7 @@
   },
   "hold the line": {
    "n": "Hold the Line",
-   "es": "Mantener la línea",
+   "es": "Muro de escudos",
    "d": "+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."
   },
   "fear": {
@@ -514,12 +514,12 @@
   },
   "wave-step": {
    "n": "Wave-Step",
-   "es": "Paso de ola",
+   "es": "Cresta veloz",
    "d": "Al activarse, puede moverse hasta D3″ adicionales."
   },
   "primal": {
    "n": "Primal",
-   "es": "Primigenio",
+   "es": "Instinto salvaje",
    "d": "Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."
   },
   "regeneration": {
@@ -619,7 +619,7 @@
   },
   "spell amplifier": {
    "n": "Spell Amplifier",
-   "es": "Amplificador de hechizos",
+   "es": "Canal de poder",
    "d": "+1 a las tiradas de lanzamiento de hechizos."
   },
   "defense": {
