@@ -23,7 +23,7 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 /* ===== mapa ===== */
 /* P, WP, terrain… son el mapa vectorial antiguo: la página ya no lo dibuja, pero tools/mapa-misiones-guia.py los copia para la guía de composición. */
 /* La ficha de la misión empieza cerrada: al entrar se ve el mapa (decisión de Nacho, 2026-11-18). */
-const M={sel:0,open:false};
+const M={sel:0,open:false,pg:0,pg0:""};
 const P=[[395,598],[652,498],[316,408],[614,312],[360,212],[590,106]],VK=[500,742];
 const WP=[VK,[452,676],P[0],[528,566],P[1],[486,462],P[2],[468,352],P[3],[488,256],P[4],[470,150],P[5]];
 const SEG=(()=>{const o=[];for(let i=0;i<WP.length-1;i++){const p0=WP[i-1]||WP[i],p1=WP[i],p2=WP[i+1],p3=WP[i+2]||p2;o.push([p1,[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6],p2])}return o})();
@@ -183,10 +183,21 @@ function popHTML(){const i=M.sel,m=MIS[i],st=mst(i),lk=st==="lock";
    body+=`<p class="ctChips"><span>Alerta <b>${S.al}/6</b></span><span><b>${mk}</b> de 2 rastros</span></p>`}
   else if(i===0)body+=`<p class="ctNote">Al margen, a otra mano: «Si veis al Heraldo, no os debe nada. Podéis iros.»</p>`;
   if(!right){const t=st==="live"?"Continuar la partida":st==="done"?"Ver la misión":"Firmar el contrato";
-   right=`<button class="ctFirma${st==="open"?"":" signed"}" type="button" data-nav="m1"><span class="x2" aria-hidden="true">X</span>${CT_SIG}<i class="ln"></i><span class="t">${t}<span class="ar" aria-hidden="true">→</span></span></button>`}}
- return `<div class="ct ${st}"><i class="ctPuff"></i><div class="ctSheet"><button class="ctX" type="button" data-mclose aria-label="Cerrar la ficha">${XI}</button>
-  <div class="ctTxt"><div class="ctHead"><p class="ctEb">Contrato del Filo</p><p class="ctEb">Encargo nº ${m.n}</p></div><h2 class="ctTtl">${m.t}</h2><p class="ctHook${lk?" blur":""}"${lk?' aria-hidden="true"':""}>${m.h}</p>${body}</div>
-  <div class="ctFoot"><div class="ctFl"><span class="ctSeal" aria-hidden="true"></span><p class="ctSt"><i></i>${state}</p></div><div class="ctFr">${right}</div></div></div><i class="ctMotas"></i></div>`}
+   right=`<button class="ctFirma${st==="open"?"":" signed"}" type="button" data-ctbtn><span class="x2" aria-hidden="true">X</span>${CT_SIG}<i class="ln"></i><span class="t">${t}<span class="ar" aria-hidden="true">→</span></span></button>`}}
+ /* Primera hoja = la ficha de siempre; detrás van las del manuscrito (manuscrito.js). Las misiones selladas no tienen hojas. */
+ const np=lk?1:MANU.count(i);M.pg=0;
+ M.pg0=`<div class="ctTxt"><div class="ctHead"><p class="ctEb">Contrato del Filo</p><p class="ctEb">Encargo nº ${m.n}</p></div><h2 class="ctTtl">${m.t}</h2><p class="ctHook${lk?" blur":""}"${lk?' aria-hidden="true"':""}>${m.h}</p>${body}</div>
+  <div class="ctFoot"><div class="ctFl"><span class="ctSeal" aria-hidden="true"></span><p class="ctSt"><i></i>${state}</p></div><div class="ctFr">${right}</div></div>`;
+ return `<div class="ct ${st}" data-np="${np}"><i class="ctPuff"></i>${np>1?MANU.backs(i,np):""}<div class="ctSheet">${MANU.paper(i,0)}<button class="ctX" type="button" data-mclose aria-label="Cerrar la ficha">${XI}</button>
+  <div class="ctPg">${M.pg0}</div>${np>1?MANU.arrows(np,0):""}</div><i class="ctMotas"></i></div>`}
+/* Pasa de hoja: la de delante sale hacia un lado y entra la siguiente, con su propio papel y sus manchas. */
+function ctGo(d){const ct=document.querySelector("#mpop .ct");if(!ct||ct.dataset.busy)return;const np=+ct.dataset.np,k=M.pg+d;if(k<0||k>=np)return;
+ const sh=ct.querySelector(".ctSheet"),i=M.sel,m=MIS[i],o=d>0?1:-1;ct.dataset.busy=1;
+ const swap=()=>{M.pg=k;sh.querySelector(".ctPaper").outerHTML=MANU.paper(i,k);const pg=sh.querySelector(".ctPg");pg.innerHTML=k?MANU.page(i,k,m):M.pg0;
+  sh.querySelector(".ctArr.l").hidden=!k;sh.querySelector(".ctArr.r").hidden=k>=np-1;sh.querySelector(".ctDots").outerHTML=MANU.dots(np,k)};
+ if(REDUCE){swap();delete ct.dataset.busy;return}
+ const a=sh.animate([{transform:"none",opacity:1},{transform:`translateX(${-o*60}px) rotate(${-o*3}deg)`,opacity:0}],{duration:190,easing:"ease-in",fill:"forwards"});
+ a.onfinish=()=>{swap();const b=sh.animate([{transform:`translateX(${o*50}px) rotate(${o*2.5}deg)`,opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"ease-out"});a.cancel();b.onfinish=()=>delete ct.dataset.busy}}
 function idxHTML(){return `<p class="keb">La ruta hacia el norte</p>`+MIS.map((x,k)=>{const s=mst(k);return `<button type="button" class="s-${s}${k===M.sel?" on":""}" data-mi="${k}"><span class="n">${x.n}</span><span class="t">${x.t}<small>${SHORT[s]}${s==="live"?` · Ronda ${S.round}`:""}</small></span></button>`}).join("")}
 function map(){const el=$("#home"),sts=MIS.map((_,i)=>mst(i)),n=sts.filter(s=>s!=="lock").length;
  el.classList.toggle("popoff",!M.open);
@@ -256,7 +267,9 @@ function loreOpen(from){if(document.getElementById("lorOv"))return;loreFrom=from
  o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".lorx"))loreClose()});
  document.body.appendChild(o);o.querySelector(".lorx").focus({preventScroll:true})}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("lorOv")){e.preventDefault();e.stopPropagation();loreClose()}},true);
+document.addEventListener("keydown",e=>{if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&VIEW==="home"&&M.open&&!document.getElementById("lorOv")&&!e.target.closest("input,textarea,select")){ctGo(e.key==="ArrowRight"?1:-1)}});
 $("#home").addEventListener("click",e=>{const lb=e.target.closest("[data-lore]");if(lb){loreOpen(lb);return}
+ const gg=e.target.closest("[data-ctgo]");if(gg){ctGo(+gg.dataset.ctgo);return}
  if(e.target.closest("[data-nav]"))return;
  if(e.target.closest("[data-mclose]")||e.target.id==="mscrim"){M.open=false;$("#home").classList.add("popoff");return}
  const m=e.target.closest("[data-mi]");if(m)mselect(+m.dataset.mi)});

@@ -9,10 +9,75 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 /* ---------- datos ---------- */
 const D=HCDATA;
-D.facs=D.facs.map(f=>({...f,races:f.races.filter(r=>r.types.length)})).filter(f=>f.races.length);
-const RACES=[];
-D.facs.forEach((f,fi)=>f.races.forEach((r,ri)=>{r.fi=fi;r.ri=ri;r.fac=f;r.id=RACES.length;RACES.push(r)}));
-const HUES={"Bestias":30,"Caos":318,"Demonios":2,"Elfos":150,"Enanos":42,"Forasteros":180,"Gremios":205,"Humanos":228,"No muertos":270,"Pielesverdes":88};
+/* ---------- las nueve razas (2026-12-01, petición de Nacho) ----------
+   Ya no hay perfiles ni subrazas: se elige raza y clase. La raza aporta una sola regla (la primera de su antiguo primer perfil), su aspecto y los hechizos de la raza
+   de respaldo (src). La clase decide la vida, el arma y las reglas que la raza «perdió» (EXTRA). Demonios: la clase decide el camino (CAMINOS), con la regla y los hechizos de ese camino.
+   Otras razas (Goblins, Ogros, Medianos, No muertos): solo se ven, con el cartel «Próximamente»; sus datos siguen en heroes-data.json. */
+const SRC={};D.facs.forEach((f,fi)=>f.races.forEach(r=>{r.fac=f;r.fi=fi;SRC[r.n]=r}));
+const facIx=n=>Math.max(0,D.facs.findIndex(f=>f.n===n));
+const RACES=[
+ {n:"Bestias",en:"Beastfolk",src:"Saurios",rule:"Andarín",f:"Bestias",robust:1},
+ {n:"Demonios",en:"Daemons",src:"Demonios de la Guerra",cam:"Demonios",f:"Demonios"},
+ {n:"Elfos",en:"Elves",src:"Elfos abisales",cam:"Elfos",f:"Elfos"},
+ {n:"Enanos",en:"Dwarves",src:"Enanos",rule:"Impávido",f:"Enanos",robust:1},
+ {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",rule:"Guerrero real",f:"Forasteros"},
+ {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",rule:"Curtido en batalla",f:"Mercenarios"},
+ {n:"Humanos",en:"Humans",src:"Imperio humano",rule:"Mantener la línea",f:"Humanos"},
+ {n:"Pieles verdes",en:"Greenskins",src:"Orcos",rule:"Asesino cuerpo a cuerpo",f:"Pielesverdes",robust:1},
+ {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Goblins","Ogros","Medianos","No muertos"]}];
+/* Ajustes de vida que esperan a las razas de «Otras razas»: Ogros nunca bajan de 12 (hpMin) y Medianos nunca pasan de 12 (hpMax); Ogros y Orcos son robustos. */
+const OTRAS_AJUSTE={"Ogros":{hpMin:12,robust:1},"Medianos":{hpMax:12}};
+RACES.forEach((r,i)=>{r.id=i;r.fi=facIx(r.f);r.ri=i;r.fac=D.facs[r.fi]});
+/* Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
+   Cada camino usa la regla (la primera del antiguo primer perfil), los hechizos y la ilustración de su raza. */
+const CAMINOS={
+ "Demonios":{"Contienda":{src:"Demonios de la Guerra",rule:"Ligado a la Contienda"},"Ansia":{src:"Demonios de la Lujuria",rule:"Ligado al Ansia"},"Podredumbre":{src:"Demonios de la Plaga",rule:"Ligado a la Podredumbre"},"Mutación":{src:"Demonios del Cambio",rule:"Ligado a la Mutación"}},
+ "Elfos":{"Altos":{src:"Altos elfos",rule:"Alta cuna"},"Abisales":{src:"Elfos abisales",rule:"Andarín"},"Oscuros":{src:"Elfos oscuros",rule:"Hostigador"},"Silvanos":{src:"Elfos silvanos",rule:"Andarín"}}};
+const CAMINO_DE={
+ "Demonios":{"Bárbaro":"Contienda","Guerrero":"Contienda","Paladín":"Contienda","Bardo":"Ansia","Pícaro":"Ansia","Clérigo":"Podredumbre","Druida":"Podredumbre","Explorador":"Podredumbre","Mago":"Mutación","Hechicero":"Mutación","Brujo":"Mutación","Monje":"Mutación"},
+ "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"}};
+const camDe=(r,c)=>r.cam&&c?CAMINOS[r.cam][CAMINO_DE[r.cam][c.n]]:null;
+/* Reglas que la raza ya no lleva y la clase aporta (ninguna raza tiene nada negativo: Lento ya no existe como regla de raza). */
+const EXTRA={"Bestias":{"Primigenio":["Bárbaro","Druida","Explorador"]},"Enanos":{"Robusto":["Bárbaro","Guerrero","Paladín"]},"Pieles verdes":{"Feroz":["Bárbaro","Guerrero","Paladín"]},"Elfos":{"Paso de ola":["Pícaro","Monje"],"Velo salvaje":["Druida","Explorador"]}};
+/* Vida por clase (2026-12-01): 18 Bárbaro y Paladín; 12 Guerrero y Monje; 9 el resto. En razas robustas, Explorador, Druida y Clérigo suben a 12. */
+const HPC={"Bárbaro":18,"Paladín":18,"Guerrero":12,"Monje":12};
+const HP_ROBUSTO=["Explorador","Druida","Clérigo"];
+function hpFor(r,c){let h=HPC[c.n]||9;if(r.robust&&h===9&&HP_ROBUSTO.includes(c.n))h=12;if(r.hpMin)h=Math.max(h,r.hpMin);if(r.hpMax)h=Math.min(h,r.hpMax);return h}
+const hpRange=r=>{const a=D.classes.map(c=>hpFor(r,c));return Math.min(...a)+"–"+Math.max(...a)};
+const bk=(r,c)=>r&&!r.soon?SRC[camDe(r,c)?camDe(r,c).src:r.src]:null;
+const caminoDe=(r,c)=>r&&r.cam&&c?CAMINO_DE[r.cam][c.n]:"";
+function rulesFor(r,c){const a=[];if(r.cam){if(c)a.push(camDe(r,c).rule)}else a.push(r.rule);
+  if(c){const x=EXTRA[r.n];if(x)Object.keys(x).forEach(k=>{if(x[k].includes(c.n))a.push(k)})}return a}
+/* Armas iniciales (2026-12-01). Tres papeles con los mismos dados (A3 todas): Carga A3 Embestida, Defensiva A3 Guardia(3), Distancia 18" A3 con una regla de sabor + Golpe (A1).
+   Cambia el nombre según la raza (o el camino). Los lanzadores y el Druida de Bestias llevan el Báculo del cenagal (A3, Foco arcano). */
+const ROL={"Bárbaro":"c","Paladín":"c","Guerrero":"d","Monje":"d","Clérigo":"d","Bardo":"d","Druida":"d","Pícaro":"r","Explorador":"r","Mago":"r","Hechicero":"r","Brujo":"r"};
+const ARMAS={
+ "Bestias":{c:"Lanza de colmillo",d:"Garrote de escamas",r:["Cerbatana de espinas","Desgarro"],g:"Zarpazo"},
+ "Contienda":{c:"Martillo del estrago",d:"Hacha de brasas",g:"Garra infernal"},
+ "Ansia":{d:"Estoque del deseo",r:["Ballesta de súplicas","Ineludible"],g:"Garra infernal"},
+ "Podredumbre":{d:"Hoja de la podre",r:["Honda de pústulas","Ruina"],g:"Garra infernal"},
+ "Mutación":{d:"Cayado mudable",r:["Esfera de mutación","Desgarro"],g:"Garra infernal"},
+ "Altos":{c:"Lanza de la aurora",d:"Espada del alba",g:"Pomo de cristal"},
+ "Abisales":{d:"Arpón de bajamar",r:["Ballesta de coral","Certero"],g:"Empellón de marea"},
+ "Oscuros":{c:"Lanza de sombra",d:"Alfanje de la noche",r:["Ballesta de la viuda","Tajo certero"],g:"Zarpa velada"},
+ "Silvanos":{d:"Lanza de fresno",r:["Arco de savia","Desgarro"],g:"Zarcillo"},
+ "Enanos":{c:"Martillo de la forja",d:"Hacha del yunque",r:["Ballesta de hierro negro","Ruina"],g:"Cabezazo"},
+ "Forasteros":{c:"Lanza dracónica",d:"Espada de escamas",r:["Arco de cuerno de dragón","Certero"],g:"Puño de escama"},
+ "Mercenarios":{c:"Pica de compañía",d:"Espada de alquiler",r:["Arco de contrato","Desgarro"],g:"Codazo"},
+ "Humanos":{c:"Lanza del Imperio",d:"Espada de la legión",r:["Arcabuz imperial","Penetración(1)"],g:"Puñetazo"},
+ "Pieles verdes":{c:"Chuzo de guerra",d:"Tajadera orca",r:["Arco de tripa","Tajo certero"],g:"Mamporro"}};
+function weaponFor(r,c){
+  const A=ARMAS[r.cam?CAMINO_DE[r.cam][c.n]:r.n]||{};
+  if(r.n==="Bestias"&&["Mago","Hechicero","Brujo","Druida"].includes(c.n))return "Báculo del cenagal (A3, Foco arcano)";
+  const rol=ROL[c.n];
+  if(rol==="c")return `${A.c||"Lanza de guerra"} (A3, Embestida)`;
+  if(rol==="d")return `${A.d||"Arma de mano"} (A3, Guardia(3))`;
+  const q=A.r||["Arco corto","Certero"];
+  return `${q[0]} (18", A3, ${q[1]}), ${A.g||"Golpe"} (A1)`;
+}
+/* Perfil sintético (ya no hay perfiles): Calidad, Defensa y arma de la raza de respaldo; vida y reglas, de la raza y la clase. */
+function mk(r,c){if(!r||r.soon)return null;const t0=bk(r,c).types[0];return{n:"",cal:t0.cal,def:t0.def,w:c?weaponFor(r,c):t0.w,tough:c?hpFor(r,c):hpRange(r),rules:rulesFor(r,c)}}
+const HUES={"Bestias":30,"Demonios":2,"Elfos":150,"Enanos":42,"Forasteros":180,"Mercenarios":205,"Humanos":228,"No muertos":270,"Pielesverdes":88};
 const hueF=fi=>HUES[D.facs[fi].n]??220;
 const NAMES=["Aldric","Brenna","Corvin","Dahlia","Eldrin","Fenna","Garrick","Hilda","Ivor","Kaelen","Lysa","Morwen","Neris","Orsin","Pella","Quillon","Rhosyn","Soren","Talia","Ulric","Vessa","Wren","Ysolde","Zarek","Tamsin","Ilvane"];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -23,70 +88,21 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
    Para añadir una raza hay que poner sus láminas en src/img/heroes/ y registrarla en ARC (nombre en inglés de la raza → prefijo del archivo). */
 const ART=%%HC_ART%%;
 const IMGD="img/heroes/";
-const ARC={"Saurians":"saurios","Beastmen":"hombres-bestia","Ratmen":"hombres-rata","War Disciples":"discipulos-guerra","Lust Disciples":"discipulos-lujuria","Plague Disciples":"discipulos-plaga","Change Disciples":"discipulos-cambio","Havoc Warriors":"guerreros-caos","Daemons of War":"demonios-guerra","Daemons of Lust":"demonios-lujuria","Daemons of Plague":"demonios-plaga","Daemons of Change":"demonios-cambio","High Elves":"altos-elfos","Deep-Sea Elves":"elfos-abisales","Dark Elves":"elfos-oscuros","Wood Elves":"elfos-silvanos"};
+const ARC={"Saurians":"saurios","Daemons of War":"demonios-guerra","Daemons of Lust":"demonios-lujuria","Daemons of Plague":"demonios-plaga","Daemons of Change":"demonios-cambio","Deep-Sea Elves":"elfos-abisales"};
 const ACL={"Barbarian":"barbaro","Bard":"bardo","Warlock":"brujo","Cleric":"clerigo","Druid":"druida","Ranger":"explorador","Fighter":"guerrero","Sorcerer":"hechicero","Wizard":"mago","Monk":"monje","Paladin":"paladin","Rogue":"picaro"};
-const art=(r,c)=>{const k=r&&c&&ARC[r.en]&&ACL[c.en]?ARC[r.en]+"-"+ACL[c.en]:null;return k&&ART[k]?{k,f:IMGD+k+".webp",b:IMGD+k+"-busto.webp"}:null};
+const art=(r,c)=>{const b=bk(r,c),k=b&&c&&ARC[b.en]&&ACL[c.en]?ARC[b.en]+"-"+ACL[c.en]:null;return k&&ART[k]?{k,f:IMGD+k+".webp",b:IMGD+k+"-busto.webp"}:null};
 
-/* ---------- clases permitidas por raza (selección de Nacho, 2026-11-25) ----------
-   Cada raza solo ofrece las clases que le pegan (unas 230 combinaciones en total). Una raza sin entrada aquí ofrece todas. */
-const ALLOW={
-"Hombres bestia":["Bárbaro","Druida","Explorador","Guerrero","Brujo"],
-"Hombres rata":["Pícaro","Brujo","Hechicero","Explorador","Guerrero"],
-"Saurios":["Bárbaro","Brujo","Druida","Explorador","Guerrero","Hechicero","Pícaro"],
-"Discípulos de la Guerra":["Bárbaro","Guerrero","Brujo","Clérigo"],
-"Discípulos de la Lujuria":["Bardo","Pícaro","Brujo","Hechicero","Guerrero"],
-"Discípulos de la Plaga":["Clérigo","Druida","Brujo","Bárbaro","Guerrero"],
-"Discípulos del Cambio":["Mago","Hechicero","Brujo","Pícaro","Bardo"],
-"Guerreros del Caos":["Guerrero","Bárbaro","Paladín","Brujo"],
-"Demonios de la Guerra":["Bárbaro","Guerrero","Brujo"],
-"Demonios de la Lujuria":["Pícaro","Bardo","Brujo","Hechicero"],
-"Demonios de la Plaga":["Brujo","Bárbaro","Guerrero","Druida"],
-"Demonios del Cambio":["Hechicero","Mago","Brujo","Pícaro"],
-"Altos elfos":["Mago","Paladín","Guerrero","Bardo","Hechicero","Explorador","Clérigo"],
-"Elfos abisales":["Brujo","Hechicero","Mago","Pícaro","Explorador","Druida"],
-"Elfos oscuros":["Pícaro","Brujo","Hechicero","Guerrero","Explorador"],
-"Elfos silvanos":["Explorador","Druida","Bardo","Pícaro","Mago","Guerrero"],
-"Enanos":["Guerrero","Clérigo","Paladín","Bárbaro"],
-"Enanos de la ciudad celeste":["Guerrero","Mago","Paladín","Clérigo","Explorador"],
-"Enanos del Caos":["Guerrero","Bárbaro","Brujo","Clérigo"],
-"Enanos volcánicos":["Guerrero","Bárbaro","Hechicero","Clérigo","Brujo"],
-"Acechadores de las sombras":["Pícaro","Explorador","Brujo","Monje","Hechicero"],
-"Celadores eternos":["Paladín","Guerrero","Clérigo","Monje","Mago"],
-"Imperio del Dragón":["Monje","Guerrero","Paladín","Hechicero","Mago","Pícaro","Explorador"],
-"Medianos":["Pícaro","Bardo","Explorador","Druida","Clérigo"],
-"Ogros":["Bárbaro","Guerrero","Brujo","Druida"],
-"Alianzas menudas":["Pícaro","Bardo","Explorador","Mago","Clérigo"],
-"Cazatesoros":["Pícaro","Explorador","Guerrero","Mago","Bardo"],
-"Clanes brutos":["Bárbaro","Guerrero","Brujo","Druida"],
-"Fanáticos enloquecidos":["Clérigo","Bárbaro","Brujo","Monje","Paladín","Hechicero"],
-"Federaciones comerciales":["Bardo","Mago","Pícaro","Clérigo","Guerrero"],
-"Guardias a sueldo":["Guerrero","Paladín","Explorador","Clérigo","Monje"],
-"Mercenarios":["Guerrero","Explorador","Pícaro","Bárbaro","Bardo"],
-"Saqueadores de las afueras":["Bárbaro","Pícaro","Guerrero","Explorador","Brujo"],
-"Sindicatos ocultos":["Pícaro","Brujo","Monje","Bardo","Hechicero"],
-"Tribus furiosas":["Bárbaro","Druida","Explorador","Hechicero","Guerrero"],
-"Uniones mercantes":["Bardo","Pícaro","Mago","Guerrero","Clérigo","Explorador"],
-"Ducados de Vinci":["Bardo","Mago","Pícaro","Guerrero","Clérigo","Paladín"],
-"Imperio humano":["Guerrero","Paladín","Clérigo","Mago","Explorador"],
-"Reino de los Ángeles":["Paladín","Clérigo","Guerrero","Mago","Monje","Hechicero"],
-"Reinos caballerescos":["Paladín","Guerrero","Clérigo","Bardo","Explorador"],
-"No muertos fantasmales":["Brujo","Hechicero","Mago","Pícaro","Clérigo"],
-"No muertos momificados":["Clérigo","Brujo","Mago","Guerrero","Hechicero"],
-"No muertos osificados":["Guerrero","Bárbaro","Brujo","Paladín","Pícaro","Explorador"],
-"No muertos vampíricos":["Pícaro","Brujo","Hechicero","Guerrero","Bardo","Mago"],
-"Goblins":["Pícaro","Brujo","Hechicero","Explorador","Bardo","Guerrero"],
-"Orcos":["Bárbaro","Guerrero","Explorador","Brujo","Druida"]};
-const okCls=(r,c)=>!r||!ALLOW[r.n]||ALLOW[r.n].includes(c.n);
+/* Todas las clases están disponibles para todas las razas (2026-12-01; antes cada raza tenía una lista corta). */
+const okCls=()=>true;
 
 /* ---------- glifos de facción y de clase (rejilla de 48) ---------- */
 const FG={
 "Bestias":'<path d="M9 9C6 22 13 28 24 28s18-6 15-19"/><path d="M15 28l3 12 6 4 6-4 3-12"/><circle cx="19" cy="31" r="1.2"/><circle cx="29" cy="31" r="1.2"/>',
-"Caos":'<path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37"/><circle cx="24" cy="24" r="4"/>',
 "Demonios":'<path d="M9 10c1 9 5 12 10 12M39 10c-1 9-5 12-10 12"/><path d="M24 12c5 8 8 12 6 20-1 6-4 9-6 9s-5-3-6-9c-2-8 1-12 6-20z"/>',
 "Elfos":'<path d="M32 6A18 18 0 1 0 32 42 14 14 0 1 1 32 6z"/><path d="M36 14l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/>',
 "Enanos":'<path d="M13 9h22v11H13z"/><path d="M24 20v22M17 42h14M13 14H8m27 0h5"/>',
 "Forasteros":'<path d="M24 4l4 16 16 4-16 4-4 16-4-16L4 24l16-4z"/>',
-"Gremios":'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 16v16"/>',
+"Mercenarios":'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 16v16"/>',
 "Humanos":'<path d="M8 37V15l9 9 7-13 7 13 9-9v22z"/><path d="M8 42h32"/>',
 "No muertos":'<path d="M12 26c0-11 24-11 24 0v6h-6v6H18v-6h-6z"/><circle cx="18" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><path d="M24 30v3"/>',
 "Pielesverdes":'<path d="M7 22c4-9 30-9 34 0"/><path d="M13 22l-2 16 9-12M35 22l2 16-9-12"/><path d="M19 22h10"/>'};
@@ -123,7 +139,7 @@ function crestInner(r){
 }
 /* Emblema genérico de la raza (src/img/razas/<slug>.webp, archivo aparte). EMB = {nombre de la raza: slug} (lo rellena build.py en el marcador de abajo). Si una raza aún no lo tiene, se usa el escudo dibujado. */
 const EMB=%%HC_EMB%%;
-const emb=r=>(r&&EMB[r.n])?"img/razas/"+EMB[r.n]+".webp":"";
+const emb=r=>(r&&r.src&&EMB[r.src])?"img/razas/"+EMB[r.src]+".webp":"";
 const crest=(r,w=48)=>emb(r)?`<img class="glyph emb" src="${emb(r)}" width="${Math.round(w*1.2)}" height="${Math.round(w*1.2)}" alt="" aria-hidden="true">`:`<svg class="glyph" viewBox="0 0 64 76" width="${w}" height="${Math.round(w*76/64)}" aria-hidden="true">${crestInner(r)}</svg>`;
 const fig=(h)=>`<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 6c9 0 15 7 15 17 0 7-2 11-4 15l11 26H10l11-26c-2-4-4-8-4-15C17 13 23 6 32 6z" fill="hsl(${h} 28% 24%)"/><ellipse cx="32" cy="26" rx="8" ry="10" fill="#05060b"/><path d="M23 44c5 4 13 4 18 0" fill="none" stroke="#d9b86c" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
@@ -144,8 +160,6 @@ function statsFor(t,c){
   return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod,lanz:m.lanz,hab:m.hab,
     dc:t.cal-v(t.cal,m.cal),df:6-v(6,m.fue),dd:6-v(6,m.des),dv:6-v(6,m.vol)};
 }
-const hpTxt=r=>{const a=r.types.map(t=>t.tough);const lo=Math.min(...a),hi=Math.max(...a);return "Vida "+(lo===hi?lo:lo+"–"+hi)};
-const profTxt=r=>r.types.length+" perfil"+(r.types.length>1?"es":"");
 
 function statGrid(t,c,cls=""){
   const s=statsFor(t,c);
@@ -213,11 +227,10 @@ const RG={
 "Juramento del Valle":["Vale Oath","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
 "Legión real":["Royal Legion","+4″ de alcance al disparar y +2″ al cargar."],
 "Lento":["Slow","Se mueve -2″ al Avanzar y -4″ al Correr o Cargar."],
-"Ligado a la Guerra":["Warbound","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
-"Ligado a la Lujuria":["Lustbound","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
-"Ligado a la Plaga":["Plaguebound","Cada herida que recibe se ignora con 6+."],
-"Ligado al Cambio":["Changebound","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
-"Ligado al Caos":["Havocbound","Al disparar o cargar desde lejos (más de 9″ o 6″), sus armas ganan AP(+1)."],
+"Ligado a la Contienda":["Warbound","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
+"Ligado al Ansia":["Lustbound","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
+"Ligado a la Podredumbre":["Plaguebound","Cada herida que recibe se ignora con 6+."],
+"Ligado a la Mutación":["Changebound","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
 "Luchador impredecible":["Unpredictable Fighter","En cuerpo a cuerpo tira un dado: con 1-3, AP(+1) en sus armas; con 4-6, +1 a impactar."],
 "Mantener la línea":["Hold the Line","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Miedo":["Fear","En cuerpo a cuerpo, los enemigos cuentan con +{x} a sus heridas al decidir quién gana el combate."],
@@ -237,7 +250,17 @@ const RG={
 "Tenaz":["Tenacious","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Travieso":["Mischievous","Al atacar, el objetivo repite los 6 naturales de Defensa."],
 "Velo salvaje":["Wild Veil","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
-"Volador":["Flying","Puede atravesar unidades y terreno, e ignora el terreno difícil y el peligroso."]
+"Volador":["Flying","Puede atravesar unidades y terreno, e ignora el terreno difícil y el peligroso."],
+/* reglas de arma con nombre nuevo (2026-12-01, petición de Nacho). Mismo inglés que las antiguas: el motor del tablero las entiende igual. Las antiguas se conservan para los héroes ya creados. */
+"Desgarro":["Shred","Cada vez que el objetivo saca un 1 natural al intentar bloquear, recibe 1 herida más."],
+"Ruina":["Bane","El objetivo no puede regenerarse y debe volver a tirar cada 6 natural que saque en Defensa."],
+"Certero":["Precise","Suma 1 a la tirada para impactar."],
+"Tajo certero":["Rending","Anula la Regeneración. Cada 6 natural al impactar atraviesa mejor la armadura: AP(+4) en ese impacto."],
+"Ineludible":["Unstoppable","Anula la Regeneración y cualquier penalizador, salvo los que vengan de las reglas de quien lo porta."],
+"Penetración":["AP","Cada impacto de esta arma reduce en {x} la Defensa de la víctima al bloquear."],
+"Embestida":["Thrust","Cuando carga, suma 1 al impacto y gana AP(+1) en cuerpo a cuerpo."],
+"Guardia":["Parry","Cuando recibe golpes en cuerpo a cuerpo, tira {x} dados por miniatura (como máximo uno por impacto). Cada 6+ detiene un golpe."],
+"Foco arcano":["Spell Amplifier","Suma 1 a todas las tiradas para lanzar hechizos."]
 };
 const rk=n=>n.replace(/\(.*\)/,"").trim();
 const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};
@@ -255,7 +278,7 @@ function parseW(str){
     splitTop(m[3]).forEach(s=>{
       if(/^\d+"$/.test(s))rng=s;
       else if(/^A\d+$/.test(s))atk=s.slice(1);
-      else if(/^PA\(\d+\)$/.test(s))ap=s.match(/\d+/)[0];
+      else if(/^(PA|Penetración)\(\d+\)$/.test(s))ap=s.match(/\d+/)[0];
       else spe.push(s);
     });
     return{n:m[2],cnt:+(m[1]||1),rng,atk,ap,spe};
@@ -265,8 +288,8 @@ const tipChip=l=>`<button type="button" class="chip hc-tt" data-wr="${esc(l)}" a
 function weaponBlock(t,compact){
   if(compact)return `<div class="hc-chips"><span class="chip">${esc(t.w)}</span></div>`;
   const ws=parseW(t.w);
-  const rows=ws.map(w=>`<tr><th scope="row">${w.cnt>1?w.cnt+"× ":""}${esc(w.n)}</th><td>${w.rng}</td><td>${w.atk}</td><td>${w.ap==="—"?"—":`<button type="button" class="hc-tt hc-n" data-wr="AP(${w.ap})" aria-expanded="false">${w.ap}</button>`}</td><td class="spe">${w.spe.length?w.spe.map(tipChip).join(""):"—"}</td></tr>`).join("");
-  const tbl=`<div class="wtw"><table class="hc-wt"><thead><tr><th></th><th>RNG</th><th>ATK</th><th>AP</th><th>SPE</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const rows=ws.map(w=>`<tr><th scope="row">${w.cnt>1?w.cnt+"× ":""}${esc(w.n)}</th><td>${w.rng}</td><td>${w.atk}</td><td>${w.ap==="—"?"—":`<button type="button" class="hc-tt hc-n" data-wr="Penetración(${w.ap})" aria-expanded="false">${w.ap}</button>`}</td><td class="spe">${w.spe.length?w.spe.map(tipChip).join(""):"—"}</td></tr>`).join("");
+  const tbl=`<div class="wtw"><table class="hc-wt"><thead><tr><th></th><th>RNG</th><th>ATK</th><th>PEN</th><th>SPE</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   if(popOn())return tbl;
   const lab=[];ws.forEach(w=>{if(w.ap!=="—"&&!lab.includes("AP("+w.ap+")"))lab.push("AP("+w.ap+")");w.spe.forEach(s=>{if(!lab.includes(s))lab.push(s)})});
   return tbl+(lab.length?`<dl class="ex">${lab.map(exRow).join("")}</dl>`:"");
@@ -278,7 +301,6 @@ function rulesBlock(t,c,compact){
   if(popOn())return `<div class="hc-chips">${items.map(x=>`<button type="button" class="chip rl ${/^Lanzador/.test(x)?"sp":""}" data-rl="${esc(x)}" aria-expanded="false">${esc(x)}</button>`).join("")}</div>`;
   return `<dl class="ex">${items.map(exRow).join("")}</dl>`;
 }
-const typeSeg=(r)=>r.types.length>1?`<div class="wseg" role="group" aria-label="Perfil de la raza">${r.types.map((t,i)=>`<button type="button" data-act="type" data-i="${i}" aria-pressed="${i===ST.type}">${esc(t.n)}</button>`).join("")}</div>`:`<span class="chip hc-go">${esc(r.types[0].n)}</span>`;
 /* Habilidades iniciales: las de la clase y las comunes (petición de Nacho, 2026-11-20). Se ven solo con el nombre;
    al pasar el ratón sale una ventanita con lo que hace. */
 const COMUN_INI=[{"n": "Descanso de batalla", "en": "Battle Rest", "a": "Fuerza (Fue)", "t": "El Héroe recupera D3+1 de Poder."}, {"n": "Protector", "en": "Protector", "a": "Fuerza (Fue)", "t": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."}, {"n": "Toque curativo", "en": "Curing Touch", "a": "Destreza (Des)", "t": "El Héroe pierde un estado. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Concentración", "en": "Concentrate", "a": "Destreza (Des)", "t": "El Héroe sufre 1 herida y obtiene +2 en su próxima tirada de atributo."}, {"n": "Toque sanador", "en": "Healing Touch", "a": "Voluntad (Vol)", "t": "El Héroe recupera D3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Inspeccionar", "en": "Inspect", "a": "Voluntad (Vol)", "t": "El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 9\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."}];
@@ -293,10 +315,18 @@ function skillsPick(c,pv,t){
   <p class="hc-sub">De la clase</p><div class="skg">${cls}</div><p class="hc-sub">Comunes a todas las clases</p><div class="skg">${com}</div></div>`;
 }
 
+/* Paso 1: la regla de la raza en un recuadro grande (sin scroll). Demonios y Elfos: la decide la clase, y se ven las reglas de sus caminos. */
+const ARMA_NOTA=`<p class="hc-sub" style="margin:0">La decide la clase: carga, defensiva o de distancia.</p>`;
+function ruleBox(r){
+  if(r.cam)return `<div class="rbox"><b>La decide la clase</b><p>Cada clase lleva la regla de su camino. Toca una para ver qué hace.</p><div class="hc-chips">${Object.keys(CAMINOS[r.cam]).map(k=>`<button type="button" class="chip rl" data-rl="${esc(CAMINOS[r.cam][k].rule)}" aria-expanded="false">${esc(CAMINOS[r.cam][k].rule)}<small> · ${esc(k)}</small></button>`).join("")}</div></div>`;
+  const g=rtext(r.rule);
+  return `<div class="rbox"><b>${esc(r.rule)}</b>${g.en?`<em>${esc(g.en)}</em>`:""}<p>${esc(g.t)}</p></div>`;
+}
+
 /* ---------- estado ---------- */
-const ST={open:false,step:1,race:null,type:0,cls:null,name:"",q:"",openF:new Set([0]),hov:null,anim:true,created:[],picks:[]};
+const ST={open:false,step:1,race:null,cls:null,name:"",hov:null,anim:true,created:[],picks:[]};
 const R=()=>ST.race!=null?RACES[ST.race]:null;
-const T=()=>{const r=R();return r?r.types[Math.min(ST.type,r.types.length-1)]:null};
+const T=()=>mk(R(),C());
 const C=()=>ST.cls!=null?D.classes[ST.cls]:null;
 const needPicks=()=>{const c=C();return c?mods(c).hab:0};
 
@@ -310,7 +340,7 @@ function head(){
 function foot(){
   const r=R(),c=C(),t=T();
   const parts=[];
-  if(r)parts.push(`<span class="fs">${crest(r,22)}<b>${esc(r.n)}</b><small>${esc(t.n)}</small></span>`);
+  if(r)parts.push(`<span class="fs">${crest(r,22)}<b>${esc(r.n)}</b>${ST.step===2&&caminoDe(r,c)?`<small>${esc(caminoDe(r,c))}</small>`:""}</span>`);
   if(c&&ST.step===2)parts.push(`<span class="fs">${cGl(c,22)}<b>${esc(c.n)}</b></span>`);
   const need=needPicks(),ok=!!c&&ST.picks.length===need;
   if(c&&ST.step===2)parts.push(`<span class="chip ${ok?"hc-go":""}">Habilidades ${ST.picks.length}/${need}</span>`);
@@ -321,28 +351,19 @@ function foot(){
 
 /* ================= lista de razas ================= */
 function raceList(){
-  const q=ST.q.trim().toLowerCase();
-  let out="";
-  D.facs.forEach((f,fi)=>{
-    const rs=f.races.filter(r=>!q||(r.n+" "+r.en+" "+f.n).toLowerCase().includes(q));
-    if(!rs.length)return;
-    const open=q?true:ST.openF.has(fi);
-    out+=`<button class="fh" type="button" data-act="openf" data-f="${fi}" aria-expanded="${open}">${CHEV}${fGl(fi,20)}${esc(f.n)}<em>${rs.length}</em></button>`;
-    if(open)out+=rs.map(r=>{
-      const sel=ST.race===r.id,t=sel?T():null;
-      return `<div class="rr ${sel?"hc-sel":""}"><button type="button" data-act="race" data-id="${r.id}">${crest(r,30)}<span><b>${esc(r.n)}</b><small>${hpTxt(r)} · ${profTxt(r)}</small></span></button>${sel?`<div class="hc-rd"><div class="prof">${typeSeg(r)}</div><div class="prof"><div class="pv"><small>Calidad</small><b>${t.cal}+</b></div><div class="pv"><small>Defensa</small><b>${t.def}+</b></div><div class="pv"><small>Heridas</small><b>${t.tough}</b></div></div><div><div class="hc-lab" style="margin-bottom:4px">Arma base</div>${weaponBlock(t)}</div><div><div class="hc-lab" style="margin-bottom:8px">Reglas especiales</div>${rulesBlock(t,null)}</div></div>`:""}</div>`;
-    }).join("");
-  });
-  return out||`<p class="emp">Ninguna raza coincide con «${esc(ST.q)}».</p>`;
+  return RACES.map(r=>{
+    if(r.soon)return `<div class="rr soon" aria-disabled="true"><div class="rsn">${crest(r,44)}<span><b>${esc(r.n)}</b></span><em class="soonTag">Próximamente</em></div></div>`;
+    return `<div class="rr ${ST.race===r.id?"hc-sel":""}"><button type="button" data-act="race" data-id="${r.id}">${crest(r,44)}<span><b>${esc(r.n)}</b></span></button></div>`;
+  }).join("");
 }
 
 /* ================= hoja en vivo ================= */
 function effective(){
   const h=ST.hov;
-  let r=R(),t=T(),c=C(),pv=false;
-  if(h&&h.k==="r"&&h.i!==ST.race){r=RACES[h.i];t=r.types[0];pv=true}
+  let r=R(),c=ST.step===2?C():null,pv=false;
+  if(h&&h.k==="r"&&h.i!==ST.race){r=RACES[h.i];pv=true}
   if(h&&h.k==="c"&&h.i!==ST.cls){c=D.classes[h.i];pv=true}
-  return{r,t,c,pv};
+  return{r,t:mk(r,c),c,pv};
 }
 function sheetParts(){
   const {r,t,c,pv}=effective(),full=ST.step===2;
@@ -350,26 +371,29 @@ function sheetParts(){
   const A=full?art(r,c):null,E=emb(r),cr=r&&!E?`<span class="cr2">${crest(r,30)}</span>`:"";
   const por=A?`<button type="button" class="hc-por has art" data-act="zoom" aria-label="Ver la imagen completa del héroe"><span class="pi"><img src="${A.b}" alt="${esc(r.n+" · "+c.n)}"></span><span class="cam">Ver completa</span>${cr}</button>`
     :`<div class="hc-por${E?" emb":""}"><span class="pi">${E?`<img class="emb" src="${E}" alt="${esc(r.n)}">`:fig(r?hueF(r.fi):225)}</span>${cr}</div>`;
-  const sub=r?`${esc(r.n)} · ${esc(t.n)}${c?` · ${esc(c.n)}`:""}${pv?'<span class="pvw">Vista previa</span>':""}`:"Elige una raza para empezar";
+  const sub=r?`${esc(r.n)}${caminoDe(r,c)?` (${esc(caminoDe(r,c))})`:""}${c?` · ${esc(c.n)}`:""}${pv?'<span class="pvw">Vista previa</span>':""}`:"Elige una raza para empezar";
   let body="";
   if(!r)body=`<p class="emp">La ficha se irá rellenando con lo que elijas.<br>Pasa el ratón por la lista para ver cada opción.</p>`;
+  else if(!full)body=`<div><div class="sec-h"><span class="hc-lab">Características</span><small>Solo la raza</small></div>${statGrid(t,null)}</div>
+    <div><div class="sec-h"><span class="hc-lab">Arma base</span></div>${ARMA_NOTA}</div>
+    <div><div class="sec-h"><span class="hc-lab">Reglas especiales</span><small>De la raza</small></div>${ruleBox(r)}</div>`;
   else body=`<div><div class="sec-h"><span class="hc-lab">Características</span><small>${c?"Con los bonos de "+esc(c.n):"Solo la raza"}</small></div>${statGrid(t,c)}</div>
-    <div><div class="sec-h"><span class="hc-lab">Arma base</span></div>${weaponBlock(t,false)}</div>
-    <div><div class="sec-h"><span class="hc-lab">Reglas especiales</span></div>${rulesBlock(t,c,false)}${full&&c&&c.feat?`<div style="margin-top:12px">${featBlock(c)}</div>`:""}</div>
-    ${c&&full?skillsPick(c,pv,t):`<div><div class="sec-h"><span class="hc-lab">Habilidades iniciales</span></div><p class="emp" style="padding:14px">Las elegirás junto con la clase.</p></div>`}
+    <div><div class="sec-h"><span class="hc-lab">Arma base</span></div>${c?weaponBlock(t,false):ARMA_NOTA}</div>
+    <div><div class="sec-h"><span class="hc-lab">Reglas especiales</span></div>${rulesBlock(t,c,false)}${c&&c.feat?`<div style="margin-top:12px">${featBlock(c)}</div>`:""}</div>
+    ${c?skillsPick(c,pv,t):`<div><div class="sec-h"><span class="hc-lab">Habilidades iniciales</span></div><p class="emp" style="padding:14px">Las elegirás junto con la clase.</p></div>`}
     <div><div class="sec-h"><span class="hc-lab">Equipo</span></div><div class="hc-chips"><span class="chip hc-go">Oro inicial: 0</span></div></div>`;
   return{por,sub,body};
 }
-function C1(){return `<div class="sr"><input id="srch" type="search" placeholder="Buscar raza o facción…" value="${esc(ST.q)}" aria-label="Buscar raza" autocomplete="off"></div><div class="lst" data-keep="lst" id="rlist">${raceList()}</div>`}
-function C2(){return `<div class="ctl" data-keep="ctl">${D.classes.map((c,i)=>okCls(R(),c)?`<button class="ct" type="button" data-act="cls" data-i="${i}" aria-pressed="${ST.cls===i}"><span class="hc-gl">${cGl(c,26)}</span><b>${esc(c.n)}</b><span class="cm">${modChips(c).slice(0,3).map(x=>`<i>${x}</i>`).join("")}</span></button>`:"").join("")}</div>`}
+function C1(){return `<div class="lst" data-keep="lst" id="rlist">${raceList()}</div>`}
+function C2(){return `<div class="ctl" data-keep="ctl">${D.classes.map((c,i)=>okCls(R(),c)?`<button class="ct" type="button" data-act="cls" data-i="${i}" aria-pressed="${ST.cls===i}"><span class="hc-gl">${cGl(c,26)}</span><b>${esc(c.n)}</b><span class="cm">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}<i class="vd">Vida ${hpFor(R(),c)}</i></span></button>`:"").join("")}</div>`}
 function bodyC(){
   const p=sheetParts();
-  return `<div class="cw"><div class="cl">${ST.step===1?C1():C2()}</div><div class="cr" data-keep="cr"><div class="hc-sheet" aria-label="Ficha del héroe"><div class="sh1"><div id="shpor">${p.por}</div><div><input id="hname" type="text" value="${esc(ST.name)}" placeholder="Nombre" maxlength="24" aria-label="Nombre del héroe"><div class="hc-sub" id="shsub">${p.sub}</div></div><div class="hc-seal"><div><small>NIVEL</small><b>1</b></div></div></div><div id="shbody" style="display:flex;flex-direction:column;gap:18px">${p.body}</div></div></div></div>`;
+  return `<div class="cw"><div class="cl">${ST.step===1?C1():C2()}</div><div class="cr" data-keep="cr"><div class="hc-sheet" aria-label="Ficha del héroe"><div class="sh1"><div id="shpor">${p.por}</div><div><input id="hname" type="text" value="${esc(ST.name)}" placeholder="Nombre" maxlength="24" aria-label="Nombre del héroe"><div class="hc-sub" id="shsub">${p.sub}</div></div><div class="hc-seal"><div><small>NIVEL</small><b>1</b></div></div></div><div id="shbody" class="${ST.step===1?"s1":""}" style="display:flex;flex-direction:column;gap:18px">${p.body}</div></div></div></div>`;
 }
 function paintSheet(){
   const p=sheetParts();
   const a=$("#shpor"),b=$("#shsub"),c=$("#shbody");
-  if(a)a.innerHTML=p.por;if(b)b.innerHTML=p.sub;if(c)c.innerHTML=p.body;
+  if(a)a.innerHTML=p.por;if(b)b.innerHTML=p.sub;if(c){c.innerHTML=p.body;c.classList.toggle("s1",ST.step===1)}
   if(POP&&!POP.el.isConnected)hidePop();
 }
 
@@ -449,11 +473,11 @@ function buildHero(){
   if(c.feat)sk.push({g:"regla",n:c.feat.n,k:"Dote de clase",d:c.feat.t});
   ST.picks.slice().sort((a,b)=>a-b).forEach(i=>{const k=allSkills(c)[i];sk.push({g:"hab",n:k.n,k:k.a.split(" ")[0],d:k.t})});
   parseW(t.w).forEach(w=>{
-    const p=[];if(w.rng!=="—")p.push(w.rng);if(w.atk!=="—")p.push("A"+w.atk);if(w.ap!=="—")p.push("AP("+w.ap+")");w.spe.forEach(x=>p.push(x));
-    const ex=[];if(w.ap!=="—")ex.push(rtext("AP("+w.ap+")"));w.spe.forEach(x=>ex.push(rtext(x)));
+    const p=[];if(w.rng!=="—")p.push(w.rng);if(w.atk!=="—")p.push("A"+w.atk);if(w.ap!=="—")p.push("Penetración("+w.ap+")");w.spe.forEach(x=>p.push(x));
+    const ex=[];if(w.ap!=="—")ex.push(rtext("Penetración("+w.ap+")"));w.spe.forEach(x=>ex.push(rtext(x)));
     sk.push({g:"equipo",n:(w.cnt>1?w.cnt+"× ":"")+w.n,k:p.join(", "),d:ex.map(g=>g.n+": "+g.t).join(" ")});
   });
-  return{name:(ST.name||"").trim()||rnd(NAMES),raza:r.n+(r.types.length>1?" · "+t.n:""),prof:c.n,nivel:1,pts:0,
+  return{name:(ST.name||"").trim()||rnd(NAMES),raza:r.n,spk:bk(r,c).n,prof:c.n,nivel:1,pts:0,
     cal:s.cal,def:s.def,fue:s.fue,des:s.des,vol:s.vol,hp:s.hp,hpMax:s.hp,pw:s.pod,pwMax:s.pod,pot:0,gold:0,st:[],img:A?A.b:"",art:A?A.k:"",sk,c:HS.length};
 }
 
@@ -463,15 +487,13 @@ const ACT={
   step(b){const s=+b.dataset.s;if(s===1||ST.race!=null){ST.anim=true;ST.step=s;render()}},
   next(){if(ST.race!=null){ST.anim=true;ST.step=2;render()}},
   back(){ST.anim=true;ST.step=1;render()},
-  race(b){const id=+b.dataset.id;if(ST.race!==id){ST.race=id;ST.type=0;if(ST.cls!=null&&!okCls(RACES[id],D.classes[ST.cls])){ST.cls=null;ST.picks=[]}}ST.openF=new Set([RACES[id].fi]);render()},
-  type(b){ST.type=+b.dataset.i;render()},
+  race(b){const id=+b.dataset.id;if(RACES[id]&&!RACES[id].soon&&ST.race!==id){ST.race=id;ST.picks=[]}render()},
   cls(b){const i=+b.dataset.i;if(!okCls(R(),D.classes[i]))return;if(ST.cls!==i){ST.cls=i;ST.picks=[]}render();requestAnimationFrame(goSheet)},
   pick(b){
     const i=+b.dataset.i,n=needPicks(),k=ST.picks.indexOf(i);
     if(k>=0)ST.picks.splice(k,1);else{ST.picks.push(i);if(ST.picks.length>n)ST.picks.shift()}
     render();
   },
-  openf(b){const f=+b.dataset.f;ST.openF=ST.openF.has(f)?new Set():new Set([f]);render()},
   zoom:zoomOn,
   unzoom:zoomOff,
   create(){
@@ -492,7 +514,6 @@ ROOT.addEventListener("click",e=>{
   if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
 ROOT.addEventListener("input",e=>{
-  if(e.target.id==="srch"){ST.q=e.target.value;hidePop();const l=$("#rlist");if(l)l.innerHTML=raceList()}
   if(e.target.id==="hname")ST.name=e.target.value;
 });
 /* Escape: primero cierra la imagen completa, luego la ventanita de una regla; si no hay, cierra la creación. */
@@ -502,8 +523,7 @@ document.addEventListener("keydown",e=>{
   if($("#hzoom"))zoomOff();else if(POP)hidePop();else closeWin();
 },true);
 function open(){
-  Object.assign(ST,{step:1,race:null,type:0,cls:null,name:"",q:"",picks:[],hov:null});
-  ST.openF=new Set([0]);
+  Object.assign(ST,{step:1,race:null,cls:null,name:"",picks:[],hov:null});
   openWin();
 }
 /* full(h): imagen completa del héroe (según h.art) para el duelo y las vistas grandes; "" si no tiene ilustración. */

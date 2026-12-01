@@ -125,7 +125,7 @@
 .mpop .ct.live{--st:#6a4bc0}.mpop .ct.done{--st:#a87d34}.mpop .ct.lock{--st:#6b6150}
 .ct{position:relative;width:520px;color:var(--ink)}
 /* «plof»: cae desde un poco más cerca, se aplasta un pelo al tocar el mapa y se asienta; debajo, un soplo de aguada y motas de papel */
-.ctSheet{position:relative;width:520px;height:732px;background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55));animation:ctPlof .62s cubic-bezier(.3,0,.25,1) both}
+.ctSheet{position:relative;width:520px;height:732px;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55));animation:ctPlof .62s cubic-bezier(.3,0,.25,1) both}
 @keyframes ctPlof{0%{opacity:0;transform:translateY(-16px) scale(1.07) rotate(-1.2deg);filter:drop-shadow(0 58px 46px rgba(0,0,0,.28))}
  45%{opacity:1;transform:none;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}58%{transform:scale(1.012,.988)}74%{transform:scale(.997,1.004)}100%{transform:none;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}}
 .ctPuff{position:absolute;inset:-30px;z-index:-1;pointer-events:none;opacity:0;border-radius:42%;background:radial-gradient(closest-side,transparent 72%,rgba(214,200,170,.34) 84%,transparent 100%);animation:ctPuff .9s .26s ease-out both}

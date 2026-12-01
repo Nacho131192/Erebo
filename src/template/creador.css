@@ -17,9 +17,6 @@
 #hc .hc-chips{display:flex;flex-wrap:wrap;gap:6px}
 #hc .hc-lab{font:600 10.5px var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 #hc .glyph{display:block;flex:none}
-#hc .wseg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;border:1px solid var(--line);background:#0a0f1e}
-#hc .wseg button{min-height:30px;padding:4px 12px;border-radius:9px;border:0;background:transparent;font:600 12px var(--ui);color:var(--mu);text-align:left}
-#hc .wseg button[aria-pressed=true]{background:#232b49;color:var(--gold2)}
 #hc .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
 #hc .st{position:relative;padding:10px 6px 9px;border-radius:12px;border:1px solid var(--line);background:#0d1326;text-align:center}
 #hc .st small{display:block;font:600 9.5px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
@@ -82,11 +79,6 @@
 #hc .cl .sr input{width:100%;height:40px;padding:0 14px 0 38px;border-radius:12px;border:1px solid var(--line2);background:#0a0f1e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a0c2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 12px 50%/18px no-repeat;color:var(--ink)}
 #hc .cl .sr input::placeholder{color:var(--mu2)}
 #hc .cl .lst{flex:1;min-height:0;overflow:auto;padding:0 10px 14px;scrollbar-width:thin;scrollbar-color:#34406a transparent}
-#hc .fh{display:flex;align-items:center;gap:10px;width:100%;padding:10px 8px;border:0;background:transparent;text-align:left;font:700 12px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#b9a063;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1;background:#0b0e1b}
-#hc .fh .glyph{width:20px;height:20px}
-#hc .fh em{margin-left:auto;font:600 11px var(--num);font-style:normal;color:var(--mu2)}
-#hc .fh .cv{transition:transform .2s;color:var(--mu2);width:14px;height:14px}
-#hc .fh[aria-expanded=true] .cv{transform:rotate(90deg)}
 #hc .rr{display:flex;flex-direction:column;border-radius:12px;border:1px solid transparent;margin:3px 0}
 #hc .rr>button{display:flex;align-items:center;gap:11px;width:100%;padding:7px 9px;border:0;border-radius:11px;background:transparent;text-align:left}
 #hc .rr>button:hover{background:#121a33}
@@ -97,7 +89,7 @@
 #hc .rr .hc-rd{padding:2px 12px 12px 10px;display:flex;flex-direction:column;gap:10px}
 #hc .rr .hc-rd .pv b{font-size:17px}
 #hc .ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:6px 14px 16px;overflow:auto;align-content:start}
-#hc .ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:14px;border:1px solid var(--line);background:#0d1326;text-align:center;transition:border-color .2s,transform .2s}
+#hc .ct{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:14px;border:1px solid var(--line);background:#0d1326;text-align:center;transition:border-color .2s,transform .2s}
 #hc .ct:hover{border-color:#5a6aa0;transform:translateY(-2px)}
 #hc .ct .hc-gl{width:44px;height:44px;border-radius:50%;border:1px solid #8f6a1f;background:radial-gradient(circle,#1c1b22,#0c1124);display:grid;place-items:center;color:var(--gold2)}
 #hc .ct .hc-gl .glyph{width:26px;height:26px}
@@ -220,3 +212,22 @@
 #hc .hc-por .pi img.emb{object-fit:contain;padding:6%;background:none}
 #hc .hc-por.emb>.pi{background:radial-gradient(circle at 50% 30%,#26325c,#080b16);place-items:stretch}
 @media(max-width:700px){#hc .hc-por.emb{width:100px;height:100px}}
+
+/* Otras razas: se ven pero no se pueden elegir (cartel «Próximamente») */
+#hc .rr.soon{border:1px dashed #33416a;background:transparent;opacity:.78}
+#hc .rr.soon .rsn{display:flex;align-items:center;gap:11px;padding:7px 9px}
+#hc .rr.soon .rsn>span{flex:1;min-width:0}
+#hc .soonTag{flex:none;padding:2px 10px;border:1px solid #8f6a1f;border-radius:99px;font:600 10.5px var(--disp);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#d9b86c;white-space:nowrap}
+#hc .ct .cm .vd{color:#d9b86c;font-style:normal}
+/* lista de razas: solo icono grande y nombre (2026-12-01) */
+#hc .rr>button{gap:14px;padding:8px 12px}
+#hc .rr>button .glyph.emb{width:60px;height:60px;margin:-7px -6px -7px -6px}
+#hc .rr>button b{font-size:17px}
+#hc .rr.soon .rsn .glyph.emb{width:52px;height:52px;margin:-4px -4px -4px -2px}
+/* paso 1: la regla de la raza, en un recuadro grande */
+#hc .rbox{display:flex;flex-direction:column;gap:5px;padding:11px 14px;border:1px solid #8f6a1f;border-radius:14px;background:linear-gradient(#17161d,#0d1326)}
+#hc .rbox>b{font:600 13px var(--disp);letter-spacing:.04em;color:var(--gold2)}
+#hc .rbox>em{font:italic 500 12px var(--ui);color:var(--mu)}
+#hc .rbox>p{margin:0;font:500 12.5px/1.45 var(--ui);color:#d6dcef}
+#hc .rbox .chip small{display:inline;font:inherit;color:var(--mu);margin-left:2px}
+#hc #shbody.s1{gap:12px!important}

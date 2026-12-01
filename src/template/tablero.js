@@ -54,7 +54,7 @@ const hasR=(txt,name)=>new RegExp("\\b"+name+"\\b","i").test(String(txt||""));
 /* Un arma: «Bow (24", A3, AP(1), Rending)» → {n, rng (pulgadas, 0 = cuerpo a cuerpo), a, ap, sp:[…], x (copias)} */
 function weapon(n,k){let x=1;const c=String(n).match(/^(\d+)\s*[x×]\s*(.+)$/i);if(c){x=+c[1];n=c[2]}
  const w={n:String(n).trim(),rng:0,a:1,ap:0,sp:[],x};
- splitTop(k).forEach(p=>{let m;if((m=p.match(/^(\d+)\s*["″]$/)))w.rng=+m[1];else if((m=p.match(/^A(\d+)$/i)))w.a=+m[1];else if((m=p.match(/^AP\((\d+)\)$/i)))w.ap=+m[1];else w.sp.push(p)});
+ splitTop(k).forEach(p=>{let m;if((m=p.match(/^(\d+)\s*["″]$/)))w.rng=+m[1];else if((m=p.match(/^A(\d+)$/i)))w.a=+m[1];else if((m=p.match(/^(?:AP|Penetración)\((\d+)\)$/i)))w.ap=+m[1];else w.sp.push(p)});
  return w}
 function weaponsOf(line){const out=[];String(line||"").split(" · ").forEach(l=>splitTop(l).forEach(x=>{const m=x.match(/^(.+?)\s*\((.*)\)$/);out.push(m?weapon(m[1],m[2]):weapon(x,""))}));return out}
 const wHas=(w,n)=>w.sp.some(s=>new RegExp("^"+n+"\\b","i").test(s));
@@ -115,7 +115,7 @@ const hRules=h=>(h.sk||[]).filter(s=>s.g==="regla").map(s=>canonRule(s.n)).join(
 /* Reglas de arma que un héroe lleva como mejora suelta (p. ej. «Destructivo» en la lista de habilidades): se añaden a todas sus armas (2026-11-30). */
 const WPN_PERK=["Destructive","Precise","Anti-Cover","Smash"];
 const hWeapons=h=>{const ex=(h.sk||[]).filter(s=>s.g!=="equipo"&&s.g!=="regla"&&WPN_PERK.includes(canonRule(s.n))).map(s=>canonRule(s.n));
- return(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k)).map(s=>{const w=weapon(s.n,s.k);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
+ return(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k)).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
 /* Heraldo del Umbral (jefe, regla de la casa): Calidad 3+, Defensa 3+, Villain, Fear(3), Stealth, Caster(3), Tough según dificultad y nº de héroes
    (misma tabla que la mesa). Sus hechizos (Olvido, Borrado, Silencio) todavía no se aplican solos en el tablero. */
 const HVIDA=[[4,8,12,16],[5,10,15,20],[6,12,18,24],[7,14,21,28],[10,20,30,40]],BOSS_PTS=150;
@@ -1151,7 +1151,7 @@ function chestHint(a,dis){const t=chestTarget(a);if(!t)return`<em>Ningún cofre 
 const casterX=a=>a&&a.kind==="h"?ruleN(a.rules,"Caster"):0;
 function tokOf(gh){const a=actor(gh.id),X=casterX(a);if(X&&gh.tokR!==G.round){gh.tok=Math.min(6,(gh.tok||0)+X);gh.tokR=G.round}return gh.tok||0}
 /* Lista de hechizos de la raza del héroe (el nombre de la raza puede venir como «Raza · Perfil»). */
-function spellList(h){const k=nrm(String(h.raza||"").split("·")[0]);if(!k)return null;const keys=Object.keys(SPELLS);
+function spellList(h){if(h.spk&&SPELLS[h.spk])return{key:h.spk,list:SPELLS[h.spk]};const k=nrm(String(h.raza||"").split("·")[0]);if(!k)return null;const keys=Object.keys(SPELLS);
  const key=keys.find(g=>nrm(g)===k)||keys.find(g=>nrm(g).includes(k)||k.includes(nrm(g)));return key?{key,list:SPELLS[key]}:null}
 /* Qué pide el texto del hechizo: alcance, vista, tipo de objetivo y, si los hay, impactos y PA. */
 function spellSpec(sp){const t=sp.fx,m=t.match(/a (\d+)"/),num=w=>/dos/.test(w)?2:/tres/.test(w)?3:1;let kind="manual",n=1,x;
@@ -1360,7 +1360,7 @@ const DU_SK={human:["#ecc7a3","#9a684a"],elf:["#f3e0cc","#a98a76"],dwarf:["#e6ad
  rat:["#a3938a","#4a3e38"],liz:["#72ab9b","#22463c"],ogre:["#d6a684","#7a5038"],demon:["#c9564e","#561816"],undead:["#bcc7cf","#4c5864"],angel:["#f6e8d6","#b39c82"]};
 const DU_HAIR=["#2b1d14","#5a3a22","#8a6a3a","#c9a25a","#191919","#7a2c1a","#d9d2c4","#3b3f4a"];
 const duHash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
-function duRace(r){const n=nrm(r);return/elf/.test(n)?"elf":/enan/.test(n)?"dwarf":/orco/.test(n)?"orc":/goblin/.test(n)?"gob":/hombres bestia/.test(n)?"beast":/rata/.test(n)?"rat":/saur/.test(n)?"liz":/ogro/.test(n)?"ogre":/demon/.test(n)?"demon":/muert/.test(n)?"undead":/angel/.test(n)?"angel":"human"}
+function duRace(r){const n=nrm(r);return/pieles verdes/.test(n)?"orc":/^bestias/.test(n)?"liz":/elf/.test(n)?"elf":/enan/.test(n)?"dwarf":/orco/.test(n)?"orc":/goblin/.test(n)?"gob":/hombres bestia/.test(n)?"beast":/rata/.test(n)?"rat":/saur/.test(n)?"liz":/ogro/.test(n)?"ogre":/demon/.test(n)?"demon":/muert/.test(n)?"undead":/angel/.test(n)?"angel":"human"}
 function duHeroArt(a,P,w){const h=a.h,cl=DU_CL[nrm(h.prof||"").split(" ")[0]]||["#46557e","#141b33","none"],[c1,c2,hat]=cl,rk=duRace(h.raza),[s1,s2]=DU_SK[rk],hair=DU_HAIR[duHash(h.name)%DU_HAIR.length];
  const wide=rk==="ogre"?6:0,rx=27+wide,armor=/helm|great|horns/.test(hat),bald=hat==="band"||rk==="liz"||rk==="undead";
  const gl=a.kind==="h"?"#f0d79a":"#7fe0d4",gid=k=>`${P}${k}`;
