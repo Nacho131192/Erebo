@@ -76,7 +76,7 @@ const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 1
  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',minus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
  del:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
 const GH='<svg class="tbGh" viewBox="0 0 100 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M50 8c9 0 15 7 15 16s-5 15-9 17c14 3 24 12 26 28l3 34c1 6-4 9-9 9h-4l-2 40h-8l-3-38H41l-3 38h-8l-2-40h-4c-5 0-10-3-9-9l3-34c2-16 12-25 26-28-4-2-9-8-9-17S41 8 50 8z"/></svg>';
-const stp=(k,lbl)=>`<span class="tbStp"><button type="button" data-tb="inc" data-k="${k}" data-d="-1" aria-label="Restar ${lbl}">${IC.minus}</button><button type="button" data-tb="inc" data-k="${k}" data-d="1" aria-label="Sumar ${lbl}">${IC.plus}</button></span>`;
+/* La tablilla es solo de lectura (petición de Nacho, 2026-12-01): sin botones para subir o bajar vida, poder, pociones ni oro, ni para marcar estados. */
 
 function html(){return`<div class="tbBg" aria-hidden="true"></div>
 <div class="tbStage"><img class="tbImg" src="img/taberna/sala.jpg" width="${W0}" height="${H0}" alt="">
@@ -118,13 +118,13 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
  <header class="tbHead"><div class="tbName"><h2>${esc(h.name)}</h2><p class="tbSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div>
  <div class="tbXp"><span class="tbLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · nivel máximo"}</b><div class="tbW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div>${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} Elegir mejora</button>`:""}</div></header>
  <div class="tbColA">
- <div class="tbTrk"><div class="tbTk v"><span class="tbLab">Vida</span><b>${h.hp}<small> / ${h.hpMax}</small></b>${stp("hp","vida")}<div class="tbW"><i style="width:${pct(h.hp,h.hpMax)}%"></i></div></div>
- <div class="tbTk p"><span class="tbLab">Poder</span><b>${h.pw}<small> / ${h.pwMax}</small></b>${stp("pw","poder")}<div class="tbW"><i style="width:${pct(h.pw,h.pwMax)}%"></i></div></div></div>
+ <div class="tbTrk"><div class="tbTk v"><span class="tbLab">Vida</span><b>${h.hp}<small> / ${h.hpMax}</small></b><div class="tbW"><i style="width:${pct(h.hp,h.hpMax)}%"></i></div></div>
+ <div class="tbTk p"><span class="tbLab">Poder</span><b>${h.pw}<small> / ${h.pwMax}</small></b><div class="tbW"><i style="width:${pct(h.pw,h.pwMax)}%"></i></div></div></div>
  <div class="tbAtt">${HF_STAT.map(([c,nm])=>`<div class="${hfDebuff(h,c)?"dn":""}"><b>${esc(h[c])}+</b><span>${nm}</span></div>`).join("")}</div>
  <div class="tbTwo"><div class="tbBox tbBag">${IC.bag}<div class="tbBagIn"><span class="tbLab">Bolsa</span><ul>${B.map(x=>`<li><span>${esc(x.n)}</span>${x.q>1?`<em>×${x.q}</em>`:""}</li>`).join("")}
-   <li class="pot"><span>Poción de salud</span><em>×${h.pot}</em>${stp("pot","poción de salud")}</li></ul></div></div>
-  <div class="tbBox tbGold">${IC.coin}<div><span class="tbLab">Oro</span><b>${esc(h.gold)}</b></div>${stp("gold","oro")}</div></div>
- <div class="tbStates"><span class="tbLab">Estados</span><div class="tbChips">${HF_ST.map(([c,n])=>`<button type="button" class="tbChip${h.st.includes(c)?" on":""}" data-tb="st" data-k="${c}" aria-pressed="${h.st.includes(c)}" aria-describedby="tbst-${c}">${n}<span class="tbTip" role="tooltip" id="tbst-${c}">${HF_STX[c]}</span></button>`).join("")}</div></div>
+   <li class="pot"><span>Poción de salud</span><em>×${h.pot}</em></li></ul></div></div>
+  <div class="tbBox tbGold">${IC.coin}<div><span class="tbLab">Oro</span><b>${esc(h.gold)}</b></div></div></div>
+ <div class="tbStates"><span class="tbLab">Estados</span><div class="tbChips">${HF_ST.map(([c,n])=>`<span class="tbChip${h.st.includes(c)?" on":""}" tabindex="0" aria-describedby="tbst-${c}">${n}<span class="tbTip" role="tooltip" id="tbst-${c}">${HF_STX[c]}</span></span>`).join("")}</div></div>
  </div>
  <div class="tbColB"><div class="tbTabs" role="tablist">${TABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
  <div class="tbList" role="tabpanel">${lista(h)}</div></div>
@@ -157,9 +157,7 @@ function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.class
 function paint(){if(!built)return;seats();if(cur>=0){if(heroes()[cur]){size();repaint()}else close()}}
 /* Cambios en el héroe: se guardan y se repintan asiento y tablilla. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;
- if(a==="inc"){const k=b.dataset.k;h[k]=(+h[k]||0)+(+b.dataset.d);hfClamp(h)}
- else if(a==="st"){const k=b.dataset.k;h.st=h.st.includes(k)?h.st.filter(x=>x!==k):[...h.st,k]}
- else if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
+ if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
  else if(a==="del"){if(!delArm){delArm=true;repaint();return}
   const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;const E=el();cur=-1;E.querySelector(".tbModal").classList.remove("on");E.querySelector(".tbModal").setAttribute("aria-hidden","true");E.classList.remove("sel");seats();toast(`${nm} ha dejado la compañía.`);
   const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true});return}

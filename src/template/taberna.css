@@ -128,7 +128,7 @@
 #tab .tbGold .tbLab::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;vertical-align:-1px;background:radial-gradient(circle at 40% 35%,#f8e6b0,#c9a65e 70%,#8a6a2e)}
 #tab .tbGold .tbStp{align-self:flex-start;margin-top:8px}
 #tab .tbChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#tab .tbChip{all:unset;position:relative;cursor:pointer;padding:5px 12px;border-radius:999px;font:500 14.5px/1.2 "Cormorant Garamond",Georgia,serif;color:#cbbf9f;box-shadow:inset 0 0 0 1px rgba(201,166,94,.3);transition:background .2s,color .2s,box-shadow .2s}
+#tab .tbChip{all:unset;position:relative;cursor:default;padding:5px 12px;border-radius:999px;font:500 14.5px/1.2 "Cormorant Garamond",Georgia,serif;color:#cbbf9f;box-shadow:inset 0 0 0 1px rgba(201,166,94,.3);transition:background .2s,color .2s,box-shadow .2s}
 #tab .tbChip:hover,#tab .tbChip:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
 #tab .tbChip.on{color:#ffe1e6;background:rgba(184,70,92,.35);box-shadow:inset 0 0 0 1px #e58aa0}
 #tab .tbTip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:4;width:min(270px,60vw);padding:10px 12px;border-radius:10px;background:#0b0f1e;box-shadow:inset 0 0 0 1px rgba(201,166,94,.45),0 10px 24px rgba(0,0,0,.6);font:500 14.5px/1.38 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;white-space:normal}
