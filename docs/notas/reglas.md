@@ -13,7 +13,7 @@ Los dos PDFs están en `docs/`: **`Core Rules v2.1.0.pdf`** y **`Campaign Builde
 - **Fichas de búsqueda** (cofres): D3 + nº de héroes.
 - **Tamaño de oleada** = % de los puntos totales de los héroes según dificultad: **1=25%, 2=50%, 3=100%, 4=200%**.
 - **Objetivo principal: búsqueda por zonas** (3 marcadores, tirada de Wil, 5+ o el último). **Secundario**: tabla d6, se prepara al final de la ronda en que se cumple el principal y sube la Alertness en 3.
-- **XP** (D = dificultad 1-4): principal 2×D, secundario D, destruir oleada del jefe 2×D, máximo 5×D. **Oro de riesgo** 5×D. Nivel 2 con 3 XP, nivel 3 con 6 XP.
+- **XP** (D = dificultad 1-4): principal 2×D, secundario D, destruir oleada del jefe 2×D, máximo 5×D. **Oro de riesgo** 5×D. Niveles hasta el 20 con la tabla de `docs/niveles-heroes.md` (nivel 2 con 3 XP, nivel 3 con 6 XP…).
 - **Pelea de jefe** (opcional): tras ambos objetivos, al final de esa ronda llega una oleada de **doble valor** y no entran más refuerzos.
 - **Noche/Alba/Día**: empieza de noche (-1 a impactar al disparar, visión 12"), alba con los primeros refuerzos, día después.
 - Al terminar: los héroes recuperan 3 heridas y 3 de poder. Derrota: todos inconscientes a la vez = repiten el capítulo.

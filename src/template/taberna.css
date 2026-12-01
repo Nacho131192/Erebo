@@ -133,15 +133,6 @@
 #tab .tbChip.on{color:#ffe1e6;background:rgba(184,70,92,.35);box-shadow:inset 0 0 0 1px #e58aa0}
 #tab .tbTip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:4;width:min(270px,60vw);padding:10px 12px;border-radius:10px;background:#0b0f1e;box-shadow:inset 0 0 0 1px rgba(201,166,94,.45),0 10px 24px rgba(0,0,0,.6);font:500 14.5px/1.38 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;white-space:normal}
 #tab .tbChip:hover .tbTip,#tab .tbChip:focus-visible .tbTip{display:block}
-#tab .tbMan{padding:9px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(201,166,94,.18)}
-#tab .tbMan summary{cursor:pointer;font:italic 500 15px/1.2 "Cormorant Garamond",Georgia,serif;color:#a99a78}
-#tab .tbMan summary:hover,#tab .tbMan[open] summary{color:#f3dc9a}
-#tab .tbMan p{margin:8px 0;font:italic 500 14px/1.3 "Cormorant Garamond",Georgia,serif;color:#a99a78}
-#tab .tbManR{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-#tab .tbManR label{display:flex;flex-direction:column;gap:5px;font:400 12px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:#a99a78}
-#tab .tbManR input{width:84px;padding:7px 9px;border:0;border-radius:8px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(201,166,94,.3);color:#f6ecd2;font:600 15px/1 Cinzel,Georgia,serif}
-#tab .tbManR input:focus{outline:none;box-shadow:inset 0 0 0 1px #f3dc9a}
-#tab .tbManR button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e)}
 /* columna B: reglas, habilidades y equipo */
 #tab .tbColB{grid-area:b;min-width:0;display:flex;flex-direction:column;padding-left:30px;box-shadow:inset 1px 0 0 rgba(201,166,94,.18)}
 #tab .tbTabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(201,166,94,.22)}
@@ -187,3 +178,40 @@
  #tab .tbBack{top:calc(58px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));font-size:14px}#tab .tbParty{right:max(18px,env(safe-area-inset-right,0px));bottom:12px;padding:7px 12px}
  #tab .tbModal{padding:10px}#tab .tbCard{grid-template-columns:170px minmax(0,1fr)}#tab .tbBd{padding:18px 22px 14px 20px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}#tab .tbHead{flex-wrap:wrap;gap:10px}#tab .tbXp{flex-basis:100%}#tab .tbCard h2{font-size:24px}#tab .tbTk b{font-size:22px}#tab .tbPor img{inset:76px 10px 12px;height:calc(100% - 88px)}}
 @media (max-width:600px){#tab .tbCard{grid-template-columns:minmax(0,1fr)}#tab .tbPor{display:none}}
+
+/* ---------- Subida de nivel (2026-12-01) ---------- */
+#tab .tbUp{all:unset;box-sizing:border-box;grid-column:1/-1;margin-top:6px;padding:8px 14px;border-radius:10px;cursor:pointer;text-align:center;font:600 13px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e);box-shadow:0 0 18px rgba(255,207,115,.45);animation:tbPulse 2.4s ease-in-out infinite}
+#tab .tbUp:hover,#tab .tbUp:focus-visible{filter:brightness(1.08);box-shadow:0 0 0 2px #fff4cf,0 0 24px rgba(255,207,115,.7)}
+@keyframes tbPulse{50%{box-shadow:0 0 28px rgba(255,207,115,.75)}}
+#tab .tbPlate em.tbUpB{font:600 13px/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.08em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e);padding:3px 9px;border-radius:999px;box-shadow:0 0 14px rgba(255,207,115,.6);margin-top:2px}
+#tab .tbLvM{position:absolute;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;opacity:0;transition:opacity .3s}
+#tab .tbLvM.on{opacity:1;pointer-events:auto}
+#tab .tbLvC{position:relative;width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:26px 30px;border-radius:18px;color:#efe4c8;
+ background:radial-gradient(70% 60% at 100% 0%,rgba(201,166,94,.1),rgba(201,166,94,0) 70%),linear-gradient(160deg,#131b35,#0a0f1e 58%,#0b0d18);
+ box-shadow:inset 0 0 0 1px rgba(201,166,94,.7),inset 0 0 0 6px rgba(10,15,30,.92),inset 0 0 0 7px rgba(201,166,94,.25),0 34px 90px rgba(0,0,0,.8);transform:translateY(14px) scale(.98);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#tab .tbLvM.on .tbLvC{transform:none}
+#tab .tbLvH{display:flex;align-items:center;gap:18px}
+#tab .tbLvH h3{margin:4px 0 2px;font:600 30px/1 Cinzel,Georgia,serif;letter-spacing:.04em;color:#f3dc9a}
+#tab .tbLvP{margin:0;font:italic 500 18px/1.3 "Cormorant Garamond",Georgia,serif;color:#cbbf9f}
+#tab .tbLvP strong{color:#f3dc9a;font-weight:700}
+#tab .tbLvN{flex:none;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:radial-gradient(circle at 50% 38%,#1a2442,#0b1020 70%);box-shadow:inset 0 0 0 2px #c9a65e,inset 0 0 0 5px #0b1020,inset 0 0 0 6px rgba(201,166,94,.4),0 0 26px rgba(255,207,115,.35)}
+#tab .tbLvN small{font:600 10px/1 Cinzel,Georgia,serif;letter-spacing:.18em;color:#cbbf9f}
+#tab .tbLvN b{font:700 32px/1 Cinzel,Georgia,serif;color:#f3dc9a}
+#tab .tbLvO{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#tab .tbLvOp,#tab .tbLvS{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(201,166,94,.28);transition:box-shadow .2s,background .2s}
+#tab .tbLvOp b,#tab .tbLvS b{font:600 17px/1.15 Cinzel,Georgia,serif;color:#e8dcbc}
+#tab .tbLvOp small,#tab .tbLvS small{font:italic 500 15px/1.2 "Cormorant Garamond",Georgia,serif;color:#a99a78}
+#tab .tbLvS span{font:400 14px/1.3 "Cormorant Garamond",Georgia,serif;color:#cbbf9f}
+#tab .tbLvOp:hover:not([disabled]),#tab .tbLvS:hover:not([disabled]),#tab .tbLvOp:focus-visible,#tab .tbLvS:focus-visible{background:rgba(243,220,154,.08);box-shadow:inset 0 0 0 1px #f3dc9a}
+#tab .tbLvOp.on,#tab .tbLvS.on{background:rgba(243,220,154,.14);box-shadow:inset 0 0 0 2px #f3dc9a,0 0 18px rgba(255,207,115,.25)}
+#tab .tbLvOp[disabled],#tab .tbLvS[disabled]{opacity:.4;cursor:not-allowed}
+#tab .tbLvPk{display:flex;flex-direction:column;gap:10px}
+#tab .tbLvSk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+#tab .tbLvAt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#tab .tbLvF{display:flex;justify-content:flex-end;gap:12px;margin-top:2px}
+#tab .tbLvLater{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#a99a78;box-shadow:inset 0 0 0 1px rgba(201,166,94,.3)}
+#tab .tbLvLater:hover,#tab .tbLvLater:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
+#tab .tbLvOk{all:unset;cursor:pointer;padding:11px 22px;border-radius:999px;font:700 14px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e)}
+#tab .tbLvOk:hover:not([disabled]),#tab .tbLvOk:focus-visible{filter:brightness(1.08);box-shadow:0 0 20px rgba(255,207,115,.5)}
+#tab .tbLvOk[disabled]{opacity:.35;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){#tab .tbUp{animation:none}#tab .tbLvM,#tab .tbLvC{transition:none}}

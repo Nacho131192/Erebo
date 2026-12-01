@@ -37,7 +37,7 @@ Cada héroe recibe el XP y el oro de la misión. D es el nivel de dificultad (de
 | Máximo de XP | 5 × D | 5 | 10 | 15 | 20 |
 | Paga de riesgo (oro) | 5 × D | 5 | 10 | 15 | 20 |
 
-Un héroe sube a nivel 2 con 3 XP y a nivel 3 con 6 XP. Las fórmulas son las del Campaign Builder v2.1.0 de OPR.
+Un héroe sube a nivel 2 con 3 XP y a nivel 3 con 6 XP (tabla completa hasta el nivel 20 en `docs/niveles-heroes.md`). Las fórmulas son las del Campaign Builder v2.1.0 de OPR.
 
 ## Preparación
 

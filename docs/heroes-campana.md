@@ -23,25 +23,34 @@ Fuente: el creador de héroes (creador de héroes (web)), datos oficiales de One
 
 ## Cómo se sube de nivel
 
+> Versión vigente y programada en la web: `docs/niveles-heroes.md`.
+
 En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 
 | Nivel | XP total | Opciones |
 |---|---|---|
 | 1 | 0 | Héroe recién creado (bonos de la clase) |
-| 2 | 3 | Resistente(+1) **o** 1 habilidad |
+| 2 | 3 | Vida +1 **o** 1 habilidad |
 | 3 | 6 | +1 Fue **o** +1 Des **o** +1 Vol |
-| 4 | 12 | Resistente(+2) **o** Cal +1 |
+| 4 | 12 | Vida +2 **o** Cal +1 |
 | 5 | 18 | Pod +2 **o** 2 habilidades **o** Lanzador +1 (da Lanzador(1) a quien no lanza hechizos) · se desbloquean las habilidades Tier 2 |
-| 6 | 27 | Resistente(+1) **o** Pod +1 |
+| 6 | 27 | Vida +1 **o** Pod +1 |
 | 7 | 36 | +1 Fue **o** +1 Des **o** +1 Vol |
-| 8 | 48 | Resistente(+2) **o** Pod +2 |
+| 8 | 48 | Vida +2 **o** Pod +2 |
 | 9 | 60 | Pod +2 **o** 2 habilidades **o** Lanzador +1 · se desbloquean las habilidades Tier 3 |
-| 10 | 75 | Resistente(+1) **o** 1 habilidad |
+| 10 | 75 | Vida +1 **o** 1 habilidad |
 | 11 | 90 | +1 Fue **o** +1 Des **o** +1 Vol |
-| 12 | 108 | Resistente(+2) **o** Cal +1 |
+| 12 | 108 | Vida +2 **o** Cal +1 |
 | 13 | 126 | Pod +2 **o** 2 habilidades **o** Lanzador +1 |
-| 14 | 147 | Resistente(+1) **o** Pod +1 |
+| 14 | 147 | Vida +1 **o** Pod +1 |
 | 15 | 168 | +1 Fue **o** +1 Des **o** +1 Vol |
+| 16 | 192 | Vida +2 **o** Pod +2 |
+| 17 | 216 | +1 Fue **o** +1 Des **o** +1 Vol |
+| 18 | 243 | Vida +3 **o** Cal +1 |
+| 19 | 270 | Pod +2 **o** 2 habilidades **o** Lanzador +1 |
+| 20 | 300 | Vida +2 y Pod +1 **o** +1 a dos atributos distintos (Fue, Des, Vol) |
+
+**Nivel máximo: 20 (de la casa, 2026-12-01).** Los niveles 16 a 20 y su XP son invención de Nacho/Claude, no oficiales de OPR. Patrón de la XP: lo que se suma para pasar de nivel crece 3 cada dos niveles (3, 3, 6, 6, 9, 9, 12, 12, 15, 15, 18, 18, 21, 21, 24, 24, 27, 27, 30). Las opciones de 16 a 20 repiten el ciclo de 8 niveles de los anteriores (atributo en los impares, Vida/Pod/Cal en los pares, Pod+2/habilidades/Lanzador cada 4).
 
 **Lo que comprobé en el creador:**
 
@@ -49,7 +58,7 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 - Al elegir "1 habilidad" o "2 habilidades" puedes coger cualquiera de tu clase o de las comunes del tier desbloqueado: Tier 1 desde el nivel 2, Tier 2 desde el 5 y Tier 3 desde el 9.
 - **Los hechizos dependen de la facción, no de la clase.** Druida, Hechicero, Brujo y Mago empiezan con Lanzador(1). Cualquier otra clase puede conseguirlo eligiendo "Lanzador(1)" en el nivel 5, y entonces ve los hechizos de su facción. Lo comprobé con el Guerrero enano.
 - Las habilidades no dependen de la facción: ninguna es exclusiva de una raza.
-- Los niveles 9 a 15 salen del código de la web; no los verifiqué en el creador.
+- Los niveles 9 a 15 (y 16 a 20, de la casa) salen del código de la web; no los verifiqué en el creador.
 
 ## Clases: bonos iniciales
 

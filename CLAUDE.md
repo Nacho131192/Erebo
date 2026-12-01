@@ -38,6 +38,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Plan de la campaña I | `docs/campana-1.md` |
 | Lore de Varek's Hold | `docs/varek-hold.md` |
 | Las siete Rupturas | `docs/rupturas.md` |
+| Niveles de héroe (XP y mejoras, 1-20) | `docs/niveles-heroes.md` |
 | Héroes, clases, hechizos | `docs/heroes-campana-indice.md` (índice) → `docs/heroes-campana.md` |
 | Ejército de los Borrados | `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md` |
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |

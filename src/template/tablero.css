@@ -1258,3 +1258,5 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 /* La botonera de navegación no se pinta encima de la escena de duelo (2026-11-30). */
 body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
 .tv-wt tr.spent{opacity:.45;text-decoration:line-through}
+.tv-lvup{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(243,220,154,.1);box-shadow:inset 0 0 0 1px rgba(243,220,154,.45);color:#f3dc9a;font-size:14px;line-height:1.35}
+.tv-lvup b{font-weight:700}

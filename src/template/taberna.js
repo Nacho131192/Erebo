@@ -26,6 +26,46 @@ const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:w.replace
 /* Las reglas se guardan con su palabra clave inglesa («Defense(+1)»); al jugador se le muestran en español («Defensa (+1)»). */
 const esN=n=>{const r=(typeof TRAD!=="undefined"&&TRAD.reglas&&TRAD.reglas[TRB(n)])||null,v=(String(n).match(/\((.+)\)/)||[])[1];return r&&r.es?r.es+(v?` (${v})`:""):n};
 const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
+/* ---------- Niveles de los héroes (2026-12-01, petición de Nacho; tabla en docs/niveles-heroes.md) ----------
+   Nivel máximo 20 (de la casa). XPT[n] = XP total que hace falta para el nivel n. En cada nivel se elige UNA opción (OPS[n]).
+   La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman directamente). h.nivel solo sube aquí,
+   al elegir la mejora; h.lvH guarda lo elegido en cada nivel. Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel. */
+const NMAX=20,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,270,300];
+const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
+const oV=n=>({k:"vida",n,t:`Vida +${n}`}),oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
+const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));
+const OPS=[0,0,[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],[oP(2),oH(2),oL],[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],oA,[oV(3),oC],[oP(2),oH(2),oL],
+ [{k:"multi",parts:[oV(2),oP(1)],t:"Vida +2 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
+const lvl=h=>Math.min(NMAX,Math.max(1,+h.nivel||1));
+const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
+/* XP del héroe. La primera vez que se mira, un héroe cuyo nivel supera su XP (los de serie) sube a la XP de ese nivel. */
+const xpOf=h=>{if(!h.xs){h.xs=1;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
+const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
+const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+/* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 5, 3 desde el 9). */
+function pool(h,L){if(typeof TV==="undefined")return[];const tm=L>=9?3:L>=5?2:1,own=new Set((h.sk||[]).map(s=>nrmS(s.n))),pc=nrmS(h.prof);
+ return TV.skills().filter(s=>s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
+const casterIdx=h=>(h.sk||[]).findIndex(s=>s.g==="regla"&&/^(Lanzador|Caster)\(\d+\)/i.test(s.n));
+/* Por qué una opción no se puede elegir (cadena vacía si se puede). */
+function bad(h,o,L){if(o.k==="cal")return+h.cal<=2?"Ya es 2+":"";if(o.k==="attr")return+h[o.a]<=2?"Ya es 2+":"";
+ if(o.k==="attr2")return Object.keys(NAT).filter(a=>+h[a]>2).length<2?"Faltan atributos que mejorar":"";
+ if(o.k==="hab")return pool(h,L).length?"":"No quedan habilidades";return""}
+const need=(h,o,L)=>o.k==="hab"?Math.min(o.n,pool(h,L).length):o.k==="attr2"?2:0;
+/* Antes → después de cada parte de la mejora. */
+function eff(h,o){return(o.k==="multi"?o.parts:[o]).map(p=>p.k==="vida"?`Vida ${h.hpMax} → ${h.hpMax+p.n}`:p.k==="pod"?`Poder ${h.pwMax} → ${h.pwMax+p.n}`:p.k==="cal"?`Calidad ${h.cal}+ → ${Math.max(2,h.cal-1)}+`:
+ p.k==="attr"?`${NAT[p.a]} ${h[p.a]}+ → ${Math.max(2,h[p.a]-1)}+`:p.k==="lanz"?(()=>{const i=casterIdx(h),v=i>=0?+(h.sk[i].n.match(/\((\d+)\)/)||[0,0])[1]:0;return`Lanzador ${v?"("+v+")":"(ninguno)"} → (${v+1})`})():"").filter(Boolean).join(" · ")}
+function applyUp(h,o,sel,L){const out=[];
+ (o.k==="multi"?o.parts:[o]).forEach(p=>{
+  if(p.k==="vida"){h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n}`)}
+  else if(p.k==="pod"){h.pwMax=(+h.pwMax||0)+p.n;h.pw=(+h.pw||0)+p.n;out.push(`Poder +${p.n}`)}
+  else if(p.k==="cal"){h.cal=Math.max(2,+h.cal-1);out.push("Calidad +1")}
+  else if(p.k==="attr"){h[p.a]=Math.max(2,+h[p.a]-1);out.push(`+1 ${NAT[p.a]}`)}
+  else if(p.k==="attr2"){sel.forEach(a=>{h[a]=Math.max(2,+h[a]-1);out.push(`+1 ${NAT[a]}`)})}
+  else if(p.k==="lanz"){const i=casterIdx(h);if(i>=0){const v=+h.sk[i].n.match(/\((\d+)\)/)[1]+1;h.sk[i].n=h.sk[i].n.replace(/\(\d+\)/,`(${v})`);out.push(`Lanzador(${v})`)}
+   else{let d="";try{d=HC.rule("Lanzador(1)").t||""}catch(e){}h.sk=(h.sk||[]).concat({g:"regla",n:"Lanzador(1)",k:"",d});out.push("Lanzador(1)")}}
+  else if(p.k==="hab"){const P=pool(h,L);sel.forEach(n=>{const s=P.find(x=>x.n===n);if(s){h.sk=(h.sk||[]).concat({g:"hab",n:s.n,k:s.a,d:s.e});out.push(s.n)}})}});
+ h.nivel=L;h.lvH=(h.lvH||[]).concat({n:L,t:out.join(" · ")});hfClamp(h);return out.join(" · ")}
+
 const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 12.5h5"/></svg>',
  coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path d="M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg>',
  x:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>',l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -42,6 +82,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
+<div class="tbLvM" aria-hidden="true"><div class="tbScr"></div><div class="tbLvC" role="dialog" aria-modal="true" aria-label="Subida de nivel"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
 function seats(){const L=heroes(),E=el(),n=L.length;
@@ -51,7 +92,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;
    return`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)}">
     <button type="button" class="tbFig" data-tb="open" data-i="${i}" style="width:${w}px;height:${ht}px" aria-label="${esc(h.name)}: abrir su ficha"><img src="img/taberna/${k}.png" alt=""></button>
     <i class="tbRim" style="width:${Math.round(ht*.9)}px;height:${Math.round(ht*.9)}px;bottom:${Math.round(ht*.05)}px"></i>
-    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
+    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i>${pend(h)?`<em class="tbUpB">¡Sube de nivel!</em>`:""}<span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
   return`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${y}">
    <button type="button" class="tbFree" data-tb="new" style="width:${Math.round(hh*.62)}px;height:${hh}px" aria-label="Asiento libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span><span class="tbLbl">Asiento libre</span></button></div>`}).join("");
  E.querySelector(".tbPc").textContent=`${n} / ${HF_MAX}`;
@@ -67,11 +108,11 @@ function lista(h){const L=(h.sk||[]).filter(s=>s.g===tabK);
 
 /* Ficha del héroe (maqueta B, «tablilla central»): todos los datos del héroe. */
 function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),B=bolsa(h);
- const xm=5*S.d,xp=hfX()+(h.xpx||0);
+ const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h);
  return`<div class="tbPor"><span class="tbLv"><small>NIV</small><b>${esc(h.nivel)}</b></span><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="tbKo">Inconsciente</span>`:""}</div>
  <div class="tbBd"><button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
  <header class="tbHead"><div class="tbName"><h2>${esc(h.name)}</h2><p class="tbSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}${h.pts?` · ${esc(h.pts)} pts`:""}</p></div>
- <div class="tbXp"><span class="tbLab">XP de la campaña</span><b>${xp} / ${xm}</b><div class="tbW"><i style="width:${pct(xp,xm)}%"></i></div></div></header>
+ <div class="tbXp"><span class="tbLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · nivel máximo"}</b><div class="tbW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div>${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} Elegir mejora</button>`:""}</div></header>
  <div class="tbColA">
  <div class="tbTrk"><div class="tbTk v"><span class="tbLab">Vida</span><b>${h.hp}<small> / ${h.hpMax}</small></b>${stp("hp","vida")}<div class="tbW"><i style="width:${pct(h.hp,h.hpMax)}%"></i></div></div>
  <div class="tbTk p"><span class="tbLab">Poder</span><b>${h.pw}<small> / ${h.pwMax}</small></b>${stp("pw","poder")}<div class="tbW"><i style="width:${pct(h.pw,h.pwMax)}%"></i></div></div></div>
@@ -80,7 +121,6 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
    <li class="pot"><span>Poción de salud</span><em>×${h.pot}</em>${stp("pot","poción de salud")}</li></ul></div></div>
   <div class="tbBox tbGold">${IC.coin}<div><span class="tbLab">Oro</span><b>${esc(h.gold)}</b></div>${stp("gold","oro")}</div></div>
  <div class="tbStates"><span class="tbLab">Estados</span><div class="tbChips">${HF_ST.map(([c,n])=>`<button type="button" class="tbChip${h.st.includes(c)?" on":""}" data-tb="st" data-k="${c}" aria-pressed="${h.st.includes(c)}" aria-describedby="tbst-${c}">${n}<span class="tbTip" role="tooltip" id="tbst-${c}">${HF_STX[c]}</span></button>`).join("")}</div></div>
- <details class="tbMan"><summary>Añadir XP y oro de una misión jugada fuera de la web</summary><p>Apunta lo que ha ganado el héroe en una partida en casa.</p><div class="tbManR"><label><span>XP</span><input id="tbmXp" type="number" min="0" value="0"></label><label><span>Oro</span><input id="tbmGold" type="number" min="0" value="0"></label><button type="button" data-tb="addman">Añadir</button></div></details>
  </div>
  <div class="tbColB"><div class="tbTabs" role="tablist">${TABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
  <div class="tbList" role="tabpanel">${lista(h)}</div></div>
@@ -116,14 +156,37 @@ function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;
  if(a==="inc"){const k=b.dataset.k;h[k]=(+h[k]||0)+(+b.dataset.d);hfClamp(h)}
  else if(a==="st"){const k=b.dataset.k;h.st=h.st.includes(k)?h.st.filter(x=>x!==k):[...h.st,k]}
  else if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
- else if(a==="addman"){const E=el(),xp=Math.max(0,parseInt((E.querySelector("#tbmXp")||{}).value,10)||0),g=Math.max(0,parseInt((E.querySelector("#tbmGold")||{}).value,10)||0);
-  if(!xp&&!g)return;h.xpx=(h.xpx||0)+xp;h.gold=(+h.gold||0)+g;toast(`${h.name}: +${xp} XP y +${g} de oro.`)}
  else if(a==="del"){if(!delArm){delArm=true;repaint();return}
   const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;const E=el();cur=-1;E.querySelector(".tbModal").classList.remove("on");E.querySelector(".tbModal").setAttribute("aria-hidden","true");E.classList.remove("sel");seats();toast(`${nm} ha dejado la compañía.`);
   const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true});return}
  else return;
  delArm=false;hfSave();seats();repaint()}
-function leave(){close()}
+function leave(){lvClose();close()}
+/* ---------- Ventana de subida de nivel ---------- */
+let LV=null;
+const lvEl=()=>el().querySelector(".tbLvM");
+function lvHTML(){const h=heroes()[LV.i];if(!h)return"";const L=lvl(h)+1,ops=OPS[L],o=ops[LV.o],n=o?need(h,o,L):0,P=o&&o.k==="hab"?pool(h,L):[],tier=L>=9?3:L>=5?2:1;
+ const ok=o&&!bad(h,o,L)&&LV.sel.length===n;
+ let pick="";
+ if(o&&o.k==="hab")pick=`<div class="tbLvPk"><p class="tbLab">Elige ${n===1?"una habilidad":n+" habilidades"} · ${LV.sel.length} de ${n}</p><div class="tbLvSk">${P.map(s=>`<button type="button" class="tbLvS${LV.sel.includes(s.n)?" on":""}" data-tb="lvsk" data-n="${esc(s.n)}" aria-pressed="${LV.sel.includes(s.n)}"><b>${esc(s.n)}</b><small>${esc(s.cls==="Comunes"?"Común":s.cls)} · Tier ${s.tier||"inicial"} · ${esc(s.a)}</small><span>${esc(s.e)}</span></button>`).join("")}</div></div>`;
+ else if(o&&o.k==="attr2")pick=`<div class="tbLvPk"><p class="tbLab">Elige dos atributos · ${LV.sel.length} de 2</p><div class="tbLvAt">${Object.keys(NAT).map(a=>`<button type="button" class="tbLvS${LV.sel.includes(a)?" on":""}" data-tb="lvat" data-a="${a}" ${+h[a]<=2?"disabled":""} aria-pressed="${LV.sel.includes(a)}"><b>${NAT[a]}</b><small>${h[a]}+ → ${Math.max(2,h[a]-1)}+</small></button>`).join("")}</div></div>`;
+ return`<header class="tbLvH"><span class="tbLvN"><small>NIVEL</small><b>${L}</b></span><div><p class="tbLab">${esc(h.name)} · ${esc(h.prof||"Héroe")}</p><h3>Sube de nivel</h3><p class="tbLvP">Elige <strong>una</strong> mejora.${L===2||L===5||L===9?` Se abren las habilidades de Tier ${tier}.`:""}</p></div></header>
+ <div class="tbLvO" role="radiogroup" aria-label="Mejoras del nivel ${L}">${ops.map((x,j)=>{const b=bad(h,x,L);return`<button type="button" class="tbLvOp${LV.o===j?" on":""}" role="radio" aria-checked="${LV.o===j}" data-tb="lvopt" data-j="${j}" ${b?"disabled":""}><b>${esc(x.t)}</b><small>${b?esc(b):esc(eff(h,x)||(x.k==="hab"?"Una habilidad de tu clase o común":x.k==="attr2"?"Dos de Fuerza, Destreza y Voluntad":""))}</small></button>`}).join("")}</div>${pick}
+ <footer class="tbLvF"><button type="button" class="tbLvLater" data-tb="lvno">Más tarde</button><button type="button" class="tbLvOk" data-tb="lvok" ${ok?"":"disabled"}>Confirmar nivel ${L}</button></footer>`}
+function lvPaint(){const C=lvEl().querySelector(".tbLvC"),y=C.scrollTop;C.innerHTML=lvHTML();C.scrollTop=y}
+function lvOpen(i){const h=heroes()[i];if(!h||!pend(h))return;LV={i,o:-1,sel:[]};const M=lvEl();lvPaint();M.classList.add("on");M.setAttribute("aria-hidden","false");
+ requestAnimationFrame(()=>{const b=M.querySelector(".tbLvOp:not([disabled])");if(b)b.focus({preventScroll:true})})}
+function lvClose(){if(!LV)return;const M=lvEl();LV=null;M.classList.remove("on");M.setAttribute("aria-hidden","true")}
+function lvAct(b){const a=b.dataset.tb,h=LV&&heroes()[LV.i];if(!h){lvClose();return}const L=lvl(h)+1,o=OPS[L][LV.o];
+ if(a==="lvno"){lvClose();return}
+ if(a==="lvopt"){const j=+b.dataset.j;if(!bad(h,OPS[L][j],L)){LV.o=j;LV.sel=[]}}
+ else if(a==="lvsk"&&o){const n=b.dataset.n,k=LV.sel.indexOf(n),m=need(h,o,L);if(k>=0)LV.sel.splice(k,1);else{LV.sel.push(n);if(LV.sel.length>m)LV.sel.shift()}}
+ else if(a==="lvat"&&o){const n=b.dataset.a,k=LV.sel.indexOf(n);if(k>=0)LV.sel.splice(k,1);else{LV.sel.push(n);if(LV.sel.length>2)LV.sel.shift()}}
+ else if(a==="lvok"&&o&&!bad(h,o,L)&&LV.sel.length===need(h,o,L)){const txt=applyUp(h,o,LV.sel.slice(),L),i=LV.i;hfSave();seats();if(cur>=0)repaint();
+  if(pend(h)){LV={i,o:-1,sel:[]};lvPaint();toast(`${h.name} sube a nivel ${L}: ${txt}. Aún puede subir más.`)}else{lvClose();toast(`${h.name} sube a nivel ${L}: ${txt}.`)}return}
+ lvPaint()}
+/* Abre la ficha del primer héroe que puede subir y su ventana de mejora (al volver de una misión). */
+function levelUps(){const i=heroes().findIndex(h=>pend(h));if(i<0)return false;open(i);lvOpen(i);return true}
 
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
@@ -139,10 +202,13 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
+  else if(a==="lvl")lvOpen(+b.dataset.i);
+  else if(/^lv(opt|sk|at|ok|no)$/.test(a))lvAct(b);
   else act(b)});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW==="tab"&&cur>=0&&!(typeof HC!=="undefined"&&HC.isOpen())){e.preventDefault();close()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW==="tab"&&LV){e.preventDefault();lvClose();return}if(e.key==="Escape"&&VIEW==="tab"&&cur>=0&&!(typeof HC!=="undefined"&&HC.isOpen())){e.preventDefault();close()}});
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-return{build,fit,paint,leave,isOpen:()=>cur>=0,show(){build();paint();requestAnimationFrame(fit)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+try{HS.forEach(xpOf);hfSave()}catch(e){}
+return{build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
