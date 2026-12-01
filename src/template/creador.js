@@ -482,7 +482,7 @@ function buildHero(){
     const ex=[];if(w.ap!=="—")ex.push(rtext("Penetración("+w.ap+")"));w.spe.forEach(x=>ex.push(rtext(x)));
     sk.push({g:"equipo",n:(w.cnt>1?w.cnt+"× ":"")+w.n,k:p.join(", "),d:ex.map(g=>g.n+": "+g.t).join(" ")});
   });
-  return{name:(ST.name||"").trim()||rnd(NAMES),raza:r.n,spk:bk(r,c).n,prof:c.n,nivel:1,pts:0,
+  return{name:(ST.name||"").trim()||rnd(NAMES),raza:r.n,spk:bk(r,c).n,prof:c.n,nivel:1,pts:125,pb:1,
     cal:s.cal,def:s.def,fue:s.fue,des:s.des,vol:s.vol,hp:s.hp,hpMax:s.hp,pw:s.pod,pwMax:s.pod,pot:0,gold:0,st:[],img:A?A.b:"",art:A?A.k:"",sk,c:HS.length};
 }
 

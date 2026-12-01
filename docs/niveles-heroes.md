@@ -47,4 +47,18 @@ Lo que se suma para pasar al nivel siguiente crece 3 cada dos niveles: 3, 3, 6, 
 - **Habilidades:** se elige entre las de la clase del héroe y las comunes, de los tiers abiertos (Tier 1 desde el nivel 2, Tier 2 desde el 5, Tier 3 desde el 9), sin repetir las que ya tiene.
 - **Lanzador +1:** si el héroe ya lanza hechizos sube su nivel de lanzador; si no, recibe Lanzador(1). Los hechizos dependen de la facción.
 - **«+1 Fuerza» y similares** mejoran la tirada: 4+ pasa a 3+. Con **Vida +N** y **Poder +N** también sube el valor actual.
-- Pendiente: los puntos (`pts`) del héroe no cambian al subir de nivel.
+
+## Puntos del héroe (dato interno, nunca se muestran)
+
+Todos los héroes parten de **125 puntos** (`BASEPTS` en `taberna.js`; los de serie y los ya creados se pusieron a 125 una sola vez, marca `pb`). Con ellos se calcula el tamaño de las oleadas; el jugador solo elige la dificultad. Cada mejora de nivel suma según `docs/coste-heroes-creador.md`:
+
+| Mejora | Puntos |
+|---|---|
+| Poder +1 | +15 cada uno |
+| Habilidad | +5 cada una |
+| Lanzador +1 | +10 |
+| +1 Fuerza / Destreza / Voluntad | 0 mientras la suma de las tres siga en 16 o más; +5 por cada punto por debajo |
+| Calidad +1 | 5+→4+: 0 · 4+→3+: +10 · 3+→2+: +20 |
+| Vida +1 | +5 (+10 si ya tiene 18 o más de Vida); se redondea a múltiplos de 5 |
+
+El total se redondea a múltiplos de 5. En pantalla ya no sale en la Taberna ni en el tablero (se quitó «Puntos de los héroes» del despliegue); sigue saliendo el valor de la oleada enemiga.

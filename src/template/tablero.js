@@ -550,7 +550,7 @@ function log(t,k){G.log.unshift({r:G.round,t,k:k||""});G.log=G.log.slice(0,120)}
 
 /* ---------------------------------------------------------------- oleadas */
 const budget=()=>Math.round(heroPts()*PCT[G.d-1]/100);
-function heroPts(){if(G.ptsOv)return G.ptsOv;return selHeroes().reduce((s,h)=>s+(+h.pts||100),0)}
+function heroPts(){if(G.ptsOv)return G.ptsOv;return selHeroes().reduce((s,h)=>s+(+h.pts||125),0)}
 function selHeroes(){if(!G.hsel)G.hsel=HS.slice(0,4).map(h=>h.name);return G.hsel.map(n=>HS.find(h=>h.name===n)).filter(Boolean)}
 /* Sorteo: unidades de la lista del creador de héroes sin pasarse del valor, solo copias que no estén ya en la mesa.
    Varios intentos y se queda con el que más se acerca. */
@@ -2320,7 +2320,7 @@ function heroModal(){const gh=G.heroes.find(x=>x.id===U.hinfo),h=gh&&heroOf(gh);
   li=(arr,f)=>arr.length?arr.map(f).join(""):`<li class="tv-none">Ninguno</li>`,
   st=h.st.length?h.st.map(s=>ST_N[s]).join(", "):"Ninguno";
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="hiclose"></div><section class="tv-hmod" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(h.name)}">
-  <header class="tv-hmh"><span class="tv-hpic">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div><p class="tv-lab">${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</p><b class="tv-in">${esc(h.name)}</b><small class="tv-sub">${esc(h.raza||"")}${h.pts?" · "+h.pts+" pts":""}</small></div><button type="button" class="tv-ix" data-tv="hiclose" aria-label="Cerrar">×</button></header>
+  <header class="tv-hmh"><span class="tv-hpic">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div><p class="tv-lab">${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</p><b class="tv-in">${esc(h.name)}</b><small class="tv-sub">${esc(h.raza||"")}</small></div><button type="button" class="tv-ix" data-tv="hiclose" aria-label="Cerrar">×</button></header>
   <div class="tv-qd"><span><small>Calidad</small>${h.cal}+</span><span><small>Defensa</small>${h.def}+</span><span><small>Fuerza</small>${h.fue}+</span><span><small>Destreza</small>${h.des}+</span><span><small>Voluntad</small>${h.vol}+</span></div>
   <div class="tv-qd"><span><small>Vida</small>${h.hp}/${h.hpMax}</span><span><small>Poder</small>${h.pw}/${h.pwMax}</span><span><small>Pociones</small>${h.pot||0}</span><span><small>Oro</small>${h.gold||0}</span></div>
   <p class="tv-sub"><b>Estados:</b> ${st}</p>
@@ -2332,7 +2332,7 @@ function heroModal(){const gh=G.heroes.find(x=>x.id===U.hinfo),h=gh&&heroOf(gh);
 function setupPanel(){const hs=HS,sel=selHeroes(),b=budget();
  return`<div class="tv-setup"><div class="tv-shead"><p class="tv-lab">Nueva partida de prueba</p><h3 class="tv-stit"><span class="tv-cap">C</span>onfiguración de la partida</h3><p class="tv-sub">Una partida aparte de la de la mesa: no toca su ronda, su alerta ni sus oleadas. Las heridas, el poder y los estados sí se guardan en las fichas de los héroes. Cuando termines de prepararla, se despliega el tablero.</p></div>
  <div class="tv-sgrid"><div class="tv-sc1"><p class="tv-lab tv-srub">Dificultad</p><div class="tv-seg">${DIF.map((n,i)=>{const lk=i+1>=DIF_LOCK;return`<button type="button" class="${G.d===i+1?"on":""}${lk?" lock":""}" data-tv="dif" data-d="${i+1}" ${lk?`disabled aria-disabled="true" title="Bloqueada por ahora"`:""}><span class="tv-n">${lk?`<span class="tv-lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>`:["I","II","III","IV","V"][i]}</span><small>${n}</small></button>`}).join("")}</div>
- <div class="tv-sum"><span><small>Puntos de los héroes</small><b>${heroPts()}</b> <i>pts</i></span><span><small>Oleada (${PCT[G.d-1]} %)</small><b>${b}</b> <i>pts</i></span></div></div>
+ <div class="tv-sum"><span><small>Oleada (${PCT[G.d-1]} %)</small><b>${b}</b> <i>pts</i></span></div></div>
  <div class="tv-sc2"><p class="tv-lab tv-srub">Héroes (${sel.length})</p><div class="tv-hsel">${hs.map(h=>{const on=sel.includes(h);return`<button type="button" class="tv-hs${on?" on":""}${hfKo(h)?" ko":""}" data-tv="hsel" data-n="${esc(h.name)}"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><span><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · ${h.pts||"¿?"} pts · ${h.hp}/${h.hpMax} heridas</small></span><em>${on?"✓":""}</em></button>`}).join("")}</div>
  ${sel.some(h=>hfKo(h))?`<p class="tv-warnp">Hay héroes inconscientes (0 de vida). Cúralos en su ficha antes de empezar o no podrán moverse.</p>`:""}</div></div>
  <button type="button" class="tv-btn big tv-deploy" data-tv="deploy" ${sel.length?"":"disabled"}><span class="tv-st" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="29" stroke-width="1.5"/><circle cx="32" cy="32" r="23" stroke-width="1" stroke-dasharray="3 3"/><path d="M32 18 L38 32 L32 46 L26 32 Z" stroke-width="1.2"/></svg></span><span class="tv-dtxt"><b>Desplegar la mesa</b><small>Marca y estampa la orden</small></span></button></div>`}

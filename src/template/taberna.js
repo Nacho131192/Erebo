@@ -31,6 +31,10 @@ const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
    La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman directamente). h.nivel solo sube aquí,
    al elegir la mejora; h.lvH guarda lo elegido en cada nivel. Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel. */
 const NMAX=20,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,270,300];
+/* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
+   docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
+const BASEPTS=125;
+const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
 const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
 const oV=n=>({k:"vida",n,t:`Vida +${n}`}),oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
 const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));
@@ -54,17 +58,17 @@ const need=(h,o,L)=>o.k==="hab"?Math.min(o.n,pool(h,L).length):o.k==="attr2"?2:0
 /* Antes → después de cada parte de la mejora. */
 function eff(h,o){return(o.k==="multi"?o.parts:[o]).map(p=>p.k==="vida"?`Vida ${h.hpMax} → ${h.hpMax+p.n}`:p.k==="pod"?`Poder ${h.pwMax} → ${h.pwMax+p.n}`:p.k==="cal"?`Calidad ${h.cal}+ → ${Math.max(2,h.cal-1)}+`:
  p.k==="attr"?`${NAT[p.a]} ${h[p.a]}+ → ${Math.max(2,h[p.a]-1)}+`:p.k==="lanz"?(()=>{const i=casterIdx(h),v=i>=0?+(h.sk[i].n.match(/\((\d+)\)/)||[0,0])[1]:0;return`Lanzador ${v?"("+v+")":"(ninguno)"} → (${v+1})`})():"").filter(Boolean).join(" · ")}
-function applyUp(h,o,sel,L){const out=[];
+function applyUp(h,o,sel,L){const out=[];h.pts=+h.pts||BASEPTS;
  (o.k==="multi"?o.parts:[o]).forEach(p=>{
-  if(p.k==="vida"){h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n}`)}
-  else if(p.k==="pod"){h.pwMax=(+h.pwMax||0)+p.n;h.pw=(+h.pw||0)+p.n;out.push(`Poder +${p.n}`)}
-  else if(p.k==="cal"){h.cal=Math.max(2,+h.cal-1);out.push("Calidad +1")}
-  else if(p.k==="attr"){h[p.a]=Math.max(2,+h[p.a]-1);out.push(`+1 ${NAT[p.a]}`)}
-  else if(p.k==="attr2"){sel.forEach(a=>{h[a]=Math.max(2,+h[a]-1);out.push(`+1 ${NAT[a]}`)})}
-  else if(p.k==="lanz"){const i=casterIdx(h);if(i>=0){const v=+h.sk[i].n.match(/\((\d+)\)/)[1]+1;h.sk[i].n=h.sk[i].n.replace(/\(\d+\)/,`(${v})`);out.push(`Lanzador(${v})`)}
-   else{let d="";try{d=HC.rule("Lanzador(1)").t||""}catch(e){}h.sk=(h.sk||[]).concat({g:"regla",n:"Lanzador(1)",k:"",d});out.push("Lanzador(1)")}}
-  else if(p.k==="hab"){const P=pool(h,L);sel.forEach(n=>{const s=P.find(x=>x.n===n);if(s){h.sk=(h.sk||[]).concat({g:"hab",n:s.n,k:s.a,d:s.e});out.push(s.n)}})}});
- h.nivel=L;h.lvH=(h.lvH||[]).concat({n:L,t:out.join(" · ")});hfClamp(h);return out.join(" · ")}
+  if(p.k==="vida"){h.pts+=costVida(p.n,+h.hpMax);h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n}`)}
+  else if(p.k==="pod"){h.pts+=15*p.n;h.pwMax=(+h.pwMax||0)+p.n;h.pw=(+h.pw||0)+p.n;out.push(`Poder +${p.n}`)}
+  else if(p.k==="cal"){const n=Math.max(2,+h.cal-1);if(n<+h.cal)h.pts+=costCal(n);h.cal=n;out.push("Calidad +1")}
+  else if(p.k==="attr"){const c0=costAt(h);h[p.a]=Math.max(2,+h[p.a]-1);h.pts+=costAt(h)-c0;out.push(`+1 ${NAT[p.a]}`)}
+  else if(p.k==="attr2"){sel.forEach(a=>{const c0=costAt(h);h[a]=Math.max(2,+h[a]-1);h.pts+=costAt(h)-c0;out.push(`+1 ${NAT[a]}`)})}
+  else if(p.k==="lanz"){const i=casterIdx(h);if(i>=0){h.pts+=10;const v=+h.sk[i].n.match(/\((\d+)\)/)[1]+1;h.sk[i].n=h.sk[i].n.replace(/\(\d+\)/,`(${v})`);out.push(`Lanzador(${v})`)}
+   else{h.pts+=10;let d="";try{d=HC.rule("Lanzador(1)").t||""}catch(e){}h.sk=(h.sk||[]).concat({g:"regla",n:"Lanzador(1)",k:"",d});out.push("Lanzador(1)")}}
+  else if(p.k==="hab"){const P=pool(h,L);sel.forEach(n=>{const s=P.find(x=>x.n===n);if(s){h.pts+=5;h.sk=(h.sk||[]).concat({g:"hab",n:s.n,k:s.a,d:s.e});out.push(s.n)}})}});
+ h.nivel=L;h.pts=Math.round(h.pts/5)*5;h.lvH=(h.lvH||[]).concat({n:L,t:out.join(" · ")});hfClamp(h);return out.join(" · ")}
 
 const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 12.5h5"/></svg>',
  coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path d="M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg>',
@@ -111,7 +115,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
  const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h);
  return`<div class="tbPor"><span class="tbLv"><small>NIV</small><b>${esc(h.nivel)}</b></span><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="tbKo">Inconsciente</span>`:""}</div>
  <div class="tbBd"><button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
- <header class="tbHead"><div class="tbName"><h2>${esc(h.name)}</h2><p class="tbSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}${h.pts?` · ${esc(h.pts)} pts`:""}</p></div>
+ <header class="tbHead"><div class="tbName"><h2>${esc(h.name)}</h2><p class="tbSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div>
  <div class="tbXp"><span class="tbLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · nivel máximo"}</b><div class="tbW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div>${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} Elegir mejora</button>`:""}</div></header>
  <div class="tbColA">
  <div class="tbTrk"><div class="tbTk v"><span class="tbLab">Vida</span><b>${h.hp}<small> / ${h.hpMax}</small></b>${stp("hp","vida")}<div class="tbW"><i style="width:${pct(h.hp,h.hpMax)}%"></i></div></div>
@@ -209,6 +213,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-try{HS.forEach(xpOf);hfSave()}catch(e){}
+try{HS.forEach(h=>{xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}});hfSave()}catch(e){}
 return{build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
