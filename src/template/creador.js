@@ -102,8 +102,6 @@ function weaponFor(r,c){
 }
 /* Perfil sintético (ya no hay perfiles): Calidad, Defensa y arma de la raza de respaldo; vida y reglas, de la raza y la clase. */
 function mk(r,c){if(!r||r.soon)return null;const t0=bk(r,c).types[0];return{n:"",cal:t0.cal,def:t0.def,w:c?weaponFor(r,c):t0.w,tough:c?hpFor(r,c):hpRange(r),rules:rulesFor(r,c)}}
-const HUES={"Bestias":30,"Demonios":2,"Elfos":150,"Enanos":42,"Forasteros":180,"Mercenarios":205,"Humanos":228,"No muertos":270,"Pielesverdes":88};
-const hueF=fi=>HUES[D.facs[fi].n]??220;
 const NAMES=["Aldric","Brenna","Corvin","Dahlia","Eldrin","Fenna","Garrick","Hilda","Ivor","Kaelen","Lysa","Morwen","Neris","Orsin","Pella","Quillon","Rhosyn","Soren","Talia","Ulric","Vessa","Wren","Ysolde","Zarek","Tamsin","Ilvane"];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -120,17 +118,7 @@ const art=(r,c)=>{const b=bk(r,c),k=b&&c&&ARC[b.en]&&ACL[c.en]?ARC[b.en]+"-"+ACL
 /* Todas las clases están disponibles para todas las razas (2026-12-01; antes cada raza tenía una lista corta). */
 const okCls=()=>true;
 
-/* ---------- glifos de facción y de clase (rejilla de 48) ---------- */
-const FG={
-"Bestias":'<path d="M9 9C6 22 13 28 24 28s18-6 15-19"/><path d="M15 28l3 12 6 4 6-4 3-12"/><circle cx="19" cy="31" r="1.2"/><circle cx="29" cy="31" r="1.2"/>',
-"Demonios":'<path d="M9 10c1 9 5 12 10 12M39 10c-1 9-5 12-10 12"/><path d="M24 12c5 8 8 12 6 20-1 6-4 9-6 9s-5-3-6-9c-2-8 1-12 6-20z"/>',
-"Elfos":'<path d="M32 6A18 18 0 1 0 32 42 14 14 0 1 1 32 6z"/><path d="M36 14l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/>',
-"Enanos":'<path d="M13 9h22v11H13z"/><path d="M24 20v22M17 42h14M13 14H8m27 0h5"/>',
-"Forasteros":'<path d="M24 4l4 16 16 4-16 4-4 16-4-16L4 24l16-4z"/>',
-"Mercenarios":'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 16v16"/>',
-"Humanos":'<path d="M8 37V15l9 9 7-13 7 13 9-9v22z"/><path d="M8 42h32"/>',
-"No muertos":'<path d="M12 26c0-11 24-11 24 0v6h-6v6H18v-6h-6z"/><circle cx="18" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><path d="M24 30v3"/>',
-"Pielesverdes":'<path d="M7 22c4-9 30-9 34 0"/><path d="M13 22l-2 16 9-12M35 22l2 16-9-12"/><path d="M19 22h10"/>'};
+/* ---------- glifos de clase (rejilla de 48) ---------- */
 const CG={
 "Bárbaro":'<path d="M14 42L30 12"/><path d="M28 10C38 6 43 17 37 25l-8-7z"/>',
 "Bardo":'<circle cx="18" cy="31" r="9"/><circle cx="18" cy="31" r="2.6"/><path d="M25 24L38 11M36 7l5 5"/>',
@@ -145,28 +133,11 @@ const CG={
 "Paladín":'<path d="M24 5l16 6v13c0 9-7 16-16 20-9-4-16-11-16-20V11z"/><path d="M24 14v19M16 22h16"/>',
 "Pícaro":'<path d="M40 8L19 29M14 27l7 7M18 30L9 39"/><path d="M40 8l-3 8-5-5z"/>'};
 const gsvg=(inner,s)=>`<svg class="glyph" viewBox="0 0 48 48" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-const fGl=(fi,s=20)=>gsvg(FG[D.facs[fi].n]||FG["Forasteros"],s);
 const cGl=(c,s=28)=>gsvg(CG[c.n]||CG["Guerrero"],s);
-const CHEV='<svg class="cv" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 
-/* ---------- escudo heráldico por raza ---------- */
-let CID=0;
-function crestInner(r){
-  const id="cr"+(CID++),h=hueF(r.fi)+(r.ri%3)*7,div=(r.ri*3+r.fi)%8;
-  const A=`hsl(${h} 40% 16%)`,B=`hsl(${h} 48% 34%)`;
-  const sh="M32 3L58 11V36C58 54 46 66 32 73 18 66 6 54 6 36V11Z";
-  const F=[
-    '<rect x="0" y="0" width="32" height="80"/>','<rect x="0" y="0" width="64" height="38"/>','<path d="M0 0H64V76Z"/>',
-    '<path d="M6 54L32 32l26 22v10L32 42 6 64z"/>','<path d="M28 0h8v80h-8zM0 30h64v8H0z"/>',
-    '<path d="M0 8L8 0l56 68-8 8zM56 0l8 8L8 76 0 68z"/>','<path d="M0 0h32v38H0zM32 38h32v40H32z"/>','<path d="M14 0h8v80h-8zM42 0h8v80h-8z"/>'][div];
-  const glyph=FG[r.fac.n]||FG["Forasteros"];
-  return `<defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="64" height="80" fill="${A}"/><g fill="${B}">${F}</g><circle cx="32" cy="37" r="15" fill="${A}" opacity=".88"/></g><g transform="translate(20 25) scale(.5)" fill="none" stroke="#f3e2b0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">${glyph}</g><path d="${sh}" fill="none" stroke="#d9b86c" stroke-width="2.4"/><path d="M32 8L53 14V36C53 50 44 60 32 66 20 60 11 50 11 36V14Z" fill="none" stroke="#d9b86c" stroke-opacity=".35" stroke-width="1"/>`;
-}
 /* Emblema genérico de la raza (src/img/razas/<slug>.webp, archivo aparte). EMB = {nombre de la raza: slug} (lo rellena build.py en el marcador de abajo). Si una raza aún no lo tiene, se usa el escudo dibujado. */
 const EMB=%%HC_EMB%%;
 const emb=r=>(r&&r.src&&EMB[r.src])?"img/razas/"+EMB[r.src]+".webp":"";
-const crest=(r,w=48)=>emb(r)?`<img class="glyph emb" src="${emb(r)}" width="${Math.round(w*1.2)}" height="${Math.round(w*1.2)}" alt="" aria-hidden="true">`:`<svg class="glyph" viewBox="0 0 64 76" width="${w}" height="${Math.round(w*76/64)}" aria-hidden="true">${crestInner(r)}</svg>`;
-const fig=(h)=>`<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 6c9 0 15 7 15 17 0 7-2 11-4 15l11 26H10l11-26c-2-4-4-8-4-15C17 13 23 6 32 6z" fill="hsl(${h} 28% 24%)"/><ellipse cx="32" cy="26" rx="8" ry="10" fill="#05060b"/><path d="M23 44c5 4 13 4 18 0" fill="none" stroke="#d9b86c" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
 /* ---------- cálculo de la ficha inicial ---------- */
 function mods(c){
@@ -185,16 +156,6 @@ function statsFor(t,c){
   return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod,lanz:m.lanz,hab:m.hab,
     dc:t.cal-v(t.cal,m.cal),df:6-v(6,m.fue),dd:6-v(6,m.des),dv:6-v(6,m.vol)};
 }
-
-function statGrid(t,c,cls=""){
-  const s=statsFor(t,c);
-  const T=[["Calidad",s.cal+"+",s.dc],["Defensa",s.def+"+",0],["Fuerza",s.fue+"+",s.df],["Destreza",s.des+"+",s.dd],["Voluntad",s.vol+"+",s.dv]];
-  const one=(l,v,d,x="")=>`<div class="st ${d?"up":""} ${x}"><small>${l}</small><b>${v}</b>${d?`<i>▲${d}</i>`:""}</div>`;
-  return `<div class="sg ${cls}">${T.map(([l,v,d])=>one(l,v,d,c?"":(l==="Fuerza"||l==="Destreza"||l==="Voluntad"?"dim":""))).join("")}${one("Heridas",s.hp,0)}${one("Poder",s.pod,s.pod,c||s.pod?"":"dim")}</div>`;
-}
-const featBlock=c=>c.feat?`<div class="feat"><span class="tg">Dote de clase · una vez por partida</span><b>${esc(c.feat.n)}<em>${esc(c.feat.en)}</em></b><p>${esc(c.feat.t)}</p></div>`:"";
-const ATC={"Fuerza":"f","Destreza":"d","Voluntad":"v"};
-const CHECK='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- explicaciones de reglas (resumen propio; descripciones consultadas en el creador de héroes) ---------- */
 const RG={
@@ -290,8 +251,6 @@ const RG={
 const rk=n=>n.replace(/\(.*\)/,"").trim();
 const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};
 function rtext(label){const g=RG[rk(label)];return g?{n:label,en:g[0],t:g[1].replace(/\{x\}/g,rv(label)||"X")}:{n:label,en:"",t:"Todavía sin descripción."}}
-const popOn=()=>true;
-const exRow=x=>{const g=rtext(x);return `<div><dt>${esc(x)}${g.en?`<em>${esc(g.en)}</em>`:""}</dt><dd>${esc(g.t)}</dd></div>`};
 
 /* arma: "Gran pulso mágico (A8, Imparable)" → nombre, RNG, ATK, AP, SPE */
 function splitTop(s){const o=[];let d=0,c="";for(const ch of s){if(ch==="(")d++;if(ch===")")d--;if(ch===","&&d===0){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o.filter(Boolean)}
@@ -309,186 +268,207 @@ function parseW(str){
     return{n:m[2],cnt:+(m[1]||1),rng,atk,ap,spe};
   });
 }
-const tipChip=l=>`<button type="button" class="chip hc-tt" data-wr="${esc(l)}" aria-expanded="false">${esc(l)}</button>`;
-function weaponBlock(t,compact){
-  if(compact)return `<div class="hc-chips"><span class="chip">${esc(t.w)}</span></div>`;
-  const ws=parseW(t.w);
-  const rows=ws.map(w=>`<tr><th scope="row">${w.cnt>1?w.cnt+"× ":""}${esc(w.n)}</th><td>${w.rng}</td><td>${w.atk}</td><td>${w.ap==="—"?"—":`<button type="button" class="hc-tt hc-n" data-wr="Penetración(${w.ap})" aria-expanded="false">${w.ap}</button>`}</td><td class="spe">${w.spe.length?w.spe.map(tipChip).join(""):"—"}</td></tr>`).join("");
-  const tbl=`<div class="wtw"><table class="hc-wt"><thead><tr><th></th><th>RNG</th><th>ATK</th><th>PEN</th><th>SPE</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  if(popOn())return tbl;
-  const lab=[];ws.forEach(w=>{if(w.ap!=="—"&&!lab.includes("AP("+w.ap+")"))lab.push("AP("+w.ap+")");w.spe.forEach(s=>{if(!lab.includes(s))lab.push(s)})});
-  return tbl+(lab.length?`<dl class="ex">${lab.map(exRow).join("")}</dl>`:"");
-}
 const ruleItems=(t,c)=>{const a=["Vida("+t.tough+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
-function rulesBlock(t,c,compact){
-  const items=ruleItems(t,c);
-  if(compact)return `<div class="hc-chips">${items.map(x=>`<span class="chip ${/^Lanzador/.test(x)?"sp":""}">${esc(x)}</span>`).join("")}</div>`;
-  if(popOn())return `<div class="hc-chips">${items.map(x=>`<button type="button" class="chip rl ${/^Lanzador/.test(x)?"sp":""}" data-rl="${esc(x)}" aria-expanded="false">${esc(x)}</button>`).join("")}</div>`;
-  return `<dl class="ex">${items.map(exRow).join("")}</dl>`;
-}
 /* Habilidades iniciales: las de la clase y las comunes (petición de Nacho, 2026-11-20). Se ven solo con el nombre;
    al pasar el ratón sale una ventanita con lo que hace. */
 const COMUN_INI=[{"n": "Descanso de batalla", "en": "Battle Rest", "a": "Fuerza (Fue)", "t": "El Héroe recupera D3+1 de Poder."}, {"n": "Protector", "en": "Protector", "a": "Fuerza (Fue)", "t": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."}, {"n": "Toque curativo", "en": "Curing Touch", "a": "Destreza (Des)", "t": "El Héroe pierde un estado. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Concentración", "en": "Concentrate", "a": "Destreza (Des)", "t": "El Héroe sufre 1 herida y obtiene +2 en su próxima tirada de atributo."}, {"n": "Toque sanador", "en": "Healing Touch", "a": "Voluntad (Vol)", "t": "El Héroe recupera D3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Inspeccionar", "en": "Inspect", "a": "Voluntad (Vol)", "t": "El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 9\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."}];
 const allSkills=c=>c.skills.concat(COMUN_INI);
-function skillsPick(c,pv,t){
-  const all=allSkills(c),n=mods(c).hab,on=pv?[]:ST.picks;
-  const chip=(s,i)=>{const sel=on.includes(i),tip=`<span class="hc-tip" role="tooltip"><b>${esc(s.n)}</b><em>${esc(s.en)} · ${esc(s.a)}</em>${esc(s.t)}</span>`;
-    return pv?`<span class="skc">${esc(s.n)}${tip}</span>`:`<button type="button" class="skc hc-pick${sel?" on":""}" data-act="pick" data-i="${i}" aria-pressed="${sel}"><span class="hc-ck">${sel?CHECK:""}</span>${esc(s.n)}${tip}</button>`};
-  const cls=c.skills.map((s,i)=>chip(s,i)).join(""),com=COMUN_INI.map((s,k)=>chip(s,c.skills.length+k)).join("");
-  return `<div><div class="sec-h"><span class="hc-lab">Habilidades iniciales</span><small class="${!pv&&on.length===n?"okc":""}">${pv?`Elegirás ${n} de ${all.length}`:`Elegidas ${on.length} de ${n}`}</small></div>
-  ${t?`<p class="hc-sub">Arma base</p>${weaponBlock(t,false)}<p class="hc-sub">Reglas especiales</p>${rulesBlock(t,c,false)}`:""}
-  <p class="hc-sub">De la clase</p><div class="skg">${cls}</div><p class="hc-sub">Comunes a todas las clases</p><div class="skg">${com}</div></div>`;
-}
 
-/* Paso 1: la regla de la raza en un recuadro grande (sin scroll). Demonios y Elfos: la decide la clase, y se ven las reglas de sus caminos. */
-const ARMA_NOTA=`<p class="hc-sub" style="margin:0">La decide la clase: carga, defensiva o de distancia.</p>`;
-function ruleBox(r){
-  if(r.cam)return `<div class="rbox"><b>La decide la clase</b><p>Cada clase lleva la regla de su camino. Toca una para ver qué hace.</p><div class="hc-chips">${Object.keys(CAMINOS[r.cam]).map(k=>`<button type="button" class="chip rl" data-rl="${esc(CAMINOS[r.cam][k].rule)}" aria-expanded="false">${esc(CAMINOS[r.cam][k].rule)}<small> · ${esc(k)}</small></button>`).join("")}</div></div>`;
-  const g=rtext(r.rule);
-  return `<div class="rbox"><b>${esc(r.rule)}</b>${g.en?`<em>${esc(g.en)}</em>`:""}<p>${esc(g.t)}</p></div>`;
+/* ================= VISTA: «Hoja de alistamiento» (2026-12-01, elección de Nacho: maqueta B del manuscrito) =================
+   Mesa de noche con dos papeles: a la izquierda el pliego con los linajes (naipes) o las sendas (libro de cuentas);
+   a la derecha la hoja del héroe sobre el papel del contrato. Escenario fijo de 1360×800 que se escala a la ventana.
+   Maqueta: https://claude.ai/artifact/U43uxh2SSJJpp6ddUCHgod */
+const W0=1360,H0=800;
+let SCALE=1;
+
+/* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
+let TEX=false;
+function tex(w,h,base,blots,seed,grain,vig){
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
+  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  g.fillStyle=base;g.fillRect(0,0,w,h);
+  blots.forEach(([rgb,a,n,min,max])=>{for(let i=0;i<n;i++){const x=r()*w,y=r()*h,rad=(min+r()*(max-min))*w,gr=g.createRadialGradient(x,y,0,x,y,rad);
+    gr.addColorStop(0,`rgba(${rgb},${a*(.4+r()*.6)})`);gr.addColorStop(.7,`rgba(${rgb},${a*.3*r()})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(0,0,w,h)}});
+  const id=g.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*grain;d[i]+=n;d[i+1]+=n;d[i+2]+=n*.9}g.putImageData(id,0,0);
+  if(vig){const gr=g.createRadialGradient(w/2,h/2,w*.3,w/2,h/2,w*.75);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,vig);g.fillStyle=gr;g.fillRect(0,0,w,h)}
+  return `url(${c.toDataURL("image/jpeg",.86)})`;
+}
+const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+function textures(){
+  if(TEX)return;TEX=true;
+  const S=ROOT.style,ink="#4b3a24";
+  try{
+    S.setProperty("--hc-paper",tex(900,900,"#ead9b4",[["150,100,45",.16,22,.04,.22],["120,80,40",.12,40,.005,.02],["255,248,225",.25,10,.1,.3]],11,16,"rgba(120,75,30,.35)"));
+    S.setProperty("--hc-paper2",tex(700,900,"#e4cfa4",[["150,95,40",.18,18,.05,.25],["110,70,30",.14,50,.004,.018]],29,18,"rgba(110,65,25,.42)"));
+    S.setProperty("--hc-desk",tex(1000,600,"#0e1322",[["45,66,104",.32,16,.1,.35],["0,0,0",.4,12,.1,.3],["90,70,50",.12,6,.08,.2]],3,10,"rgba(0,0,0,.6)"));
+  }catch(e){}
+  S.setProperty("--hc-arrow",svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 20"><path d="M2 11 C14 8 26 12 40 9" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M33 3 L41 9 L33 16" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`));
 }
 
 /* ---------- estado ---------- */
-const ST={open:false,step:1,race:null,cls:null,name:"",hov:null,anim:true,created:[],picks:[]};
+const ST={open:false,step:1,race:null,cls:null,name:"",hov:null,picks:[],zoom:false,sealed:null};
 const R=()=>ST.race!=null?RACES[ST.race]:null;
 const T=()=>mk(R(),C());
 const C=()=>ST.cls!=null?D.classes[ST.cls]:null;
 const needPicks=()=>{const c=C();return c?mods(c).hab:0};
-
-/* ---------- ventana: cabecera y pie ---------- */
-function head(){
-  const t1=ST.step===1?"Elige tu linaje":"Elige tu senda";
-  return `<div class="wh"><div class="wtt"><small>Nuevo héroe</small><b>${t1}</b></div>
-  <div class="hc-steps"><button class="sp ${ST.step>1?"done":""}" type="button" data-act="step" data-s="1" ${ST.step===1?'aria-current="step"':""}><i>${ST.step>1?"✓":"1"}</i>Raza</button><span class="sl"></span><button class="sp" type="button" data-act="step" data-s="2" ${ST.step===2?'aria-current="step"':""} ${ST.race==null?"disabled":""}><i>2</i>Clase</button></div>
-  <div class="hr"><button class="xb" type="button" data-act="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
-}
-function foot(){
-  const r=R(),c=C(),t=T();
-  const parts=[];
-  if(r)parts.push(`<span class="fs">${crest(r,22)}<b>${esc(r.n)}</b>${ST.step===2&&caminoDe(r,c)?`<small>${esc(caminoDe(r,c))}</small>`:""}</span>`);
-  if(c&&ST.step===2)parts.push(`<span class="fs">${cGl(c,22)}<b>${esc(c.n)}</b></span>`);
-  const need=needPicks(),ok=!!c&&ST.picks.length===need;
-  if(c&&ST.step===2)parts.push(`<span class="chip ${ok?"hc-go":""}">Habilidades ${ST.picks.length}/${need}</span>`);
-  const sum=parts.length?parts.join('<i class="sep">›</i>'):'<span class="fs mu"><b>Aún no has elegido nada</b></span>';
-  const b=ST.step===1?`<button class="btn pri" type="button" data-act="next" ${r?"":"disabled"}>Siguiente →</button>`:`<button class="btn" type="button" data-act="back">← Atrás</button><button class="btn pri" type="button" data-act="create" ${ok?"":"disabled"} ${c&&!ok?`title="Elige ${need} habilidades"`:""}>Crear héroe</button>`;
-  return `<div class="wf"><div class="sum">${sum}</div><div class="btns">${b}</div></div>`;
-}
-
-/* ================= lista de razas ================= */
-function raceList(){
-  return RACES.map(r=>{
-    if(r.soon)return `<div class="rr soon" aria-disabled="true"><div class="rsn">${crest(r,44)}<span><b>${esc(r.n)}</b></span><em class="soonTag">Próximamente</em></div></div>`;
-    return `<div class="rr ${ST.race===r.id?"hc-sel":""}"><button type="button" data-act="race" data-id="${r.id}">${crest(r,44)}<span><b>${esc(r.n)}</b></span></button></div>`;
-  }).join("");
-}
-
-/* ================= hoja en vivo ================= */
 function effective(){
   const h=ST.hov;
   let r=R(),c=ST.step===2?C():null,pv=false;
-  if(h&&h.k==="r"&&h.i!==ST.race){r=RACES[h.i];pv=true}
+  if(h&&h.k==="r"&&h.i!==ST.race&&!RACES[h.i].soon){r=RACES[h.i];pv=true}
   if(h&&h.k==="c"&&h.i!==ST.cls){c=D.classes[h.i];pv=true}
   return{r,t:mk(r,c),c,pv};
 }
-function sheetParts(){
-  const {r,t,c,pv}=effective(),full=ST.step===2;
-  /* Con ilustración (raza + clase elegidas): el busto, que al pulsar abre la imagen completa. Sin ella: la silueta de siempre. No se sube ninguna foto. */
-  const A=full?art(r,c):null,E=emb(r),cr=r&&!E?`<span class="cr2">${crest(r,30)}</span>`:"";
-  const por=A?`<button type="button" class="hc-por has art" data-act="zoom" aria-label="Ver la imagen completa del héroe"><span class="pi"><img src="${A.b}" alt="${esc(r.n+" · "+c.n)}"></span><span class="cam">Ver completa</span>${cr}</button>`
-    :`<div class="hc-por${E?" emb":""}"><span class="pi">${E?`<img class="emb" src="${E}" alt="${esc(r.n)}">`:fig(r?hueF(r.fi):225)}</span>${cr}</div>`;
-  const sub=r?`${esc(r.n)}${caminoDe(r,c)?` (${esc(caminoDe(r,c))})`:""}${c?` · ${esc(c.n)}`:""}${pv?'<span class="pvw">Vista previa</span>':""}`:"Elige una raza para empezar";
-  let body="";
-  if(!r)body=`<p class="emp">La ficha se irá rellenando con lo que elijas.<br>Pasa el ratón por la lista para ver cada opción.</p>`;
-  else if(!full)body=`<div><div class="sec-h"><span class="hc-lab">Características</span><small>Solo la raza</small></div>${statGrid(t,null)}</div>
-    <div><div class="sec-h"><span class="hc-lab">Arma base</span></div>${ARMA_NOTA}</div>
-    <div><div class="sec-h"><span class="hc-lab">Reglas especiales</span><small>De la raza</small></div>${ruleBox(r)}</div>`;
-  else body=`<div><div class="sec-h"><span class="hc-lab">Características</span><small>${c?"Con los bonos de "+esc(c.n):"Solo la raza"}</small></div>${statGrid(t,c)}</div>
-    <div><div class="sec-h"><span class="hc-lab">Arma base</span></div>${c?weaponBlock(t,false):ARMA_NOTA}</div>
-    <div><div class="sec-h"><span class="hc-lab">Reglas especiales</span></div>${rulesBlock(t,c,false)}${c&&c.feat?`<div style="margin-top:12px">${featBlock(c)}</div>`:""}</div>
-    ${c?skillsPick(c,pv,t):`<div><div class="sec-h"><span class="hc-lab">Habilidades iniciales</span></div><p class="emp" style="padding:14px">Las elegirás junto con la clase.</p></div>`}
-    <div><div class="sec-h"><span class="hc-lab">Equipo</span></div><div class="hc-chips"><span class="chip hc-go">Oro inicial: 0</span></div></div>`;
-  return{por,sub,body};
-}
-function C1(){return `<div class="lst" data-keep="lst" id="rlist">${raceList()}</div>`}
-function C2(){return `<div class="ctl" data-keep="ctl">${D.classes.map((c,i)=>okCls(R(),c)?`<button class="ct" type="button" data-act="cls" data-i="${i}" aria-pressed="${ST.cls===i}"><span class="hc-gl">${cGl(c,26)}</span><b>${esc(c.n)}</b><span class="cm">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}<i class="vd">Vida ${hpFor(R(),c)}</i></span></button>`:"").join("")}</div>`}
-function bodyC(){
-  const p=sheetParts();
-  return `<div class="cw"><div class="cl">${ST.step===1?C1():C2()}</div><div class="cr" data-keep="cr"><div class="hc-sheet" aria-label="Ficha del héroe"><div class="sh1"><div id="shpor">${p.por}</div><div><input id="hname" type="text" value="${esc(ST.name)}" placeholder="Nombre" maxlength="24" aria-label="Nombre del héroe"><div class="hc-sub" id="shsub">${p.sub}</div></div><div class="hc-seal"><div><small>NIVEL</small><b>1</b></div></div></div><div id="shbody" class="${ST.step===1?"s1":""}" style="display:flex;flex-direction:column;gap:18px">${p.body}</div></div></div></div>`;
-}
-function paintSheet(){
-  const p=sheetParts();
-  const a=$("#shpor"),b=$("#shsub"),c=$("#shbody");
-  if(a)a.innerHTML=p.por;if(b)b.innerHTML=p.sub;if(c){c.innerHTML=p.body;c.classList.toggle("s1",ST.step===1)}
-  if(POP&&!POP.el.isConnected)hidePop();
+const RAZA_ART={"Bestias":"las Bestias","Demonios":"los Demonios","Elfos":"los Elfos","Enanos":"los Enanos","Forasteros":"los Forasteros","Mercenarios":"los Mercenarios","Humanos":"los Humanos","Pieles verdes":"los Pieles verdes"};
+const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 14 19 19 M19 5 C14 10 10 14 5 19"/></svg>';
+const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
+const PLUMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 C12 6 7 12 4 21"/><path d="M20 3 C19 9 15 13 9 14"/><path d="M14 8 L8 14"/></svg>';
+
+/* ---------- cabecera: título, pasos (pestañas de hojas) y cerrar ---------- */
+function head(){
+  const t=ST.step===1?"Elige tu linaje":"Elige tu senda";
+  return `<header class="slot-head"><div class="ttl"><small>Nuevo héroe</small><h1>${t}</h1></div>
+  <nav class="hsteps" aria-label="Pasos"><button class="hstp ${ST.step>1?"done":""}" type="button" data-act="step" data-s="1" ${ST.step===1?'aria-current="step"':""}><i>I</i><span>Raza</span></button><span class="lk" aria-hidden="true"></span><button class="hstp" type="button" data-act="step" data-s="2" ${ST.step===2?'aria-current="step"':""} ${ST.race==null?"disabled":""}><i>II</i><span>Clase</span></button></nav>
+  <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button></header>`;
 }
 
-/* ---------- ventanita de explicación ---------- */
-let POP=null;
-function showPop(el,label,pinned){
-  const w=$("#win");if(!w)return;
-  let p=$("#pop");
-  if(!p){p=document.createElement("div");p.id="pop";p.setAttribute("role","tooltip");w.appendChild(p)}
-  const g=rtext(label);
-  p.innerHTML=`<b>${esc(g.n)}</b>${g.en?`<em>${esc(g.en)}</em>`:""}<p>${esc(g.t)}</p>`;
-  p.hidden=false;
-  const wr=w.getBoundingClientRect(),er=el.getBoundingClientRect(),pw=Math.min(300,wr.width-24);
-  p.style.width=pw+"px";
-  p.style.left=Math.max(12,Math.min(er.left-wr.left,wr.width-pw-12))+"px";
-  let top=er.bottom-wr.top+8;
-  p.style.top=top+"px";
-  const h=p.offsetHeight;if(top+h>wr.height-8)p.style.top=Math.max(8,er.top-wr.top-h-8)+"px";
-  $$("[aria-expanded=true].rl,[aria-expanded=true].hc-tt").forEach(x=>x.setAttribute("aria-expanded","false"));
-  el.setAttribute("aria-expanded","true");
-  POP={el,label,pinned:!!pinned};
+/* ---------- columna izquierda: naipes de linaje / libro de cuentas de sendas ---------- */
+const ROT=[-1.6,1.2,-.6,1.5,-1.1,.7,-1.4,1,-.4];
+function raceList(){
+  return `<div class="races" role="list">${RACES.map((r,i)=>{
+    const E=emb(r),pic=E?`<img src="${E}" alt="" width="74" height="74">`:`<span class="gl">${gsvg('<path d="M24 6l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><circle cx="24" cy="24" r="19" stroke-dasharray="3 4"/>',46)}</span>`;
+    if(r.soon)return `<div class="rc soon" role="listitem" style="--rt:${ROT[i%9]}deg" aria-disabled="true" title="${esc(r.soon.join(", "))}"><span class="em">${pic}</span><b>${esc(r.n)}</b><span class="soon-t">Próximamente</span></div>`;
+    const sel=ST.race===r.id;
+    return `<button class="rc${sel?" sel":""}" type="button" role="listitem" data-act="race" data-id="${r.id}" data-hv="r:${r.id}" aria-pressed="${sel}" style="--rt:${ROT[i%9]}deg"><span class="em">${pic}</span><b>${esc(r.n)}</b></button>`;
+  }).join("")}</div>`;
 }
-function hidePop(){
-  const p=$("#pop");if(p)p.hidden=true;
-  $$("[aria-expanded=true].rl,[aria-expanded=true].hc-tt").forEach(x=>x.setAttribute("aria-expanded","false"));
-  POP=null;
-}
-function togglePop(el){
-  if(POP&&POP.el===el&&POP.pinned){hidePop();return}
-  showPop(el,el.dataset.rl||el.dataset.wr,true);
+function classList(){
+  const r=R();
+  return `<div class="classes">${D.classes.map((c,i)=>okCls(r,c)?`<button class="cc" type="button" data-act="cls" data-i="${i}" data-hv="c:${i}" aria-pressed="${ST.cls===i}"><span class="gl">${gsvg(CG[c.n]||CG["Guerrero"],30)}</span><b>${esc(c.n)}</b><span class="bn">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}</span><span class="vd"><small>Vida</small>${hpFor(r,c)}</span></button>`:"").join("")}</div>`;
 }
 
-/* ---------- imagen completa (al pulsar el busto) ---------- */
-function zoomOff(){const z=$("#hzoom");if(z)z.remove()}
-function zoomOn(){
-  const A=art(R(),C()),w=$("#win");if(!A||!w)return;
-  zoomOff();
-  const z=document.createElement("div");z.id="hzoom";z.className="hc-zoom";z.dataset.act="unzoom";z.setAttribute("role","dialog");z.setAttribute("aria-label","Imagen completa del héroe");
-  z.innerHTML=`<img src="${A.f}" alt="${esc(R().n+" · "+C().n)}"><button type="button" class="xb" data-act="unzoom" aria-label="Cerrar la imagen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  w.appendChild(z);
-  const x=$(".xb",z);if(x)x.focus({preventScroll:true});
+/* ---------- hoja del héroe ---------- */
+function portrait(r,c,pv){
+  const A=ST.step===2&&r&&c?art(r,c):null,E=emb(r);
+  const img=A?`<img src="${A.b}" alt="${esc(r.n+" · "+c.n)}">`:E?`<img class="e" src="${E}" alt="${esc(r.n)}">`:"";
+  const por=A&&!pv?`<button class="hpor" type="button" data-act="zoom" aria-label="Ver la imagen completa del héroe"><span class="pi">${img}</span><span class="zm">Ver completa</span></button>`:`<div class="hpor"><span class="pi">${img}</span></div>`;
+  const cam=r&&c?caminoDe(r,c):"";
+  const sub=r?`${esc(r.n)}${cam?` (${esc(cam)})`:""}${c?` · ${esc(c.n)}`:""}${pv?'<span class="pvw">Vista previa</span>':""}`:"Elige una raza para empezar";
+  const cron=r&&c?`Se alista en Varek's Hold: ${esc(c.n)} de ${RAZA_ART[r.n]||esc(r.n)}${cam?`, ${r.n==="Demonios"||r.n==="Elfos"?"camino":"linaje"} ${esc(cam)}`:""}.`:r?`Linaje elegido: ${esc(r.n)}. Falta la senda.`:"";
+  return `<div class="por-blk">${por}<div class="nm"><label for="hname">Nombre</label><div class="hrow"><input id="hname" type="text" value="${esc(ST.name)}" placeholder="escribe aquí su nombre" maxlength="24" autocomplete="off"><button class="hdice" type="button" data-act="rname" title="Nombre al azar" aria-label="Nombre al azar">${PLUMA}</button></div><p class="sub">${sub}</p>${cron?`<p class="cron">${cron}</p>`:""}</div><div class="lvl" aria-label="Nivel 1"><div><small>Nivel</small><b>1</b></div></div></div>`;
+}
+function statGrid(t,c){
+  const s=statsFor(t,c);
+  const L=[["Calidad",s.cal+"+",s.dc,0],["Defensa",s.def+"+",0,0],["Fuerza",s.fue+"+",s.df,!c],["Destreza",s.des+"+",s.dd,!c],["Voluntad",s.vol+"+",s.dv,!c],["Heridas",s.hp,0,0],["Poder",s.pod,s.pod,!c&&!s.pod]];
+  return `<section class="stats"><h3 class="lab">Características<small>${c?"Con los bonos de "+esc(c.n):"Solo la raza"}</small></h3><div class="sg">${L.map(([l,v,d,dim])=>`<div class="st${d?" hi":""}${dim?" dim":""}"><small>${l}</small><span class="sv">${v}</span>${d?`<i class="up">▲${d}</i>`:""}</div>`).join("")}</div></section>`;
+}
+const tg=(l,cls="",rt="",tip=l)=>`<button type="button" class="htg ${cls}"${rt?` style="--rt:${rt}"`:""} data-tip="${esc(tip)}" aria-expanded="false">${esc(l)}</button>`;
+const RT=["-1.2deg",".8deg","-.4deg","1.3deg","-.9deg"];
+const ARMA_NOTA=`<p class="note">La decide la clase: carga, defensiva o de distancia.</p>`;
+function weaponCards(t){
+  return parseW(t.w).map(w=>`<div class="hwcard"><span class="wn">${w.cnt>1?w.cnt+"× ":""}${esc(w.n)}</span><span class="wbx"><span class="bx"><small>RNG</small><b>${w.rng}</b></span><span class="bx"><small>ATK</small><b>${w.atk}</b></span><span class="bx"><small>PEN</small><b>${w.ap==="—"?"—":tg(w.ap,"pn","",`Penetración(${w.ap})`)}</b></span></span>${w.spe.length?`<span class="ws"><small class="sr">SPE</small>${w.spe.map(x=>tg(x)).join("")}</span>`:""}</div>`).join("");
+}
+const ruleTags=(t,c)=>`<div class="rl-list">${ruleItems(t,c).map((x,i)=>tg(x,/^Lanzador/.test(x)?"sp":"",RT[i%5])).join("")}</div>`;
+function weaponSec(t,c){return `<section class="wp"><h3 class="lab">Arma base</h3>${c?weaponCards(t):ARMA_NOTA}</section>`}
+function rulesSec(r,t,c){
+  if(!c){
+    let box;
+    if(r.cam){const K=CAMINOS[r.cam];box=`<div class="rbox"><b>La decide la clase</b><p>Cada clase lleva la regla de su camino. Toca una para ver qué hace.</p><div class="rl-list">${Object.keys(K).map((k,i)=>`<span>${tg(K[k].rule,"",RT[i%5])}<small>· ${esc(k)}</small></span>`).join("")}</div></div>`}
+    else{const g=rtext(r.rule);box=`<div class="rbox"><b>${esc(r.rule)}</b>${g.en?`<em>${esc(g.en)}</em>`:""}<p>${esc(g.t)}</p></div>`}
+    return `<section class="rules"><h3 class="lab">Reglas especiales<small>De la raza</small></h3>${box}</section>`;
+  }
+  const feat=c.feat?`<div class="feat"><span class="ft">Dote de clase · una vez por partida</span><b>${esc(c.feat.n)}<em>${esc(c.feat.en)}</em></b><p>${esc(c.feat.t)}</p></div>`:"";
+  return `<section class="rules"><h3 class="lab">Reglas especiales</h3>${ruleTags(t,c)}${feat}</section>`;
+}
+function skillsSec(c,pv,t){
+  if(!c)return `<section class="skills"><h3 class="lab">Habilidades iniciales</h3><p class="note">Las elegirás junto con la clase.</p></section>`;
+  const all=allSkills(c),n=mods(c).hab,on=pv?[]:ST.picks;
+  const at=s=>{const m=s.a.match(/\((\w+)\)/);return m?m[1]:""};
+  const one=(s,i)=>{const sel=on.includes(i);return `<button type="button" class="sk${sel?" on":""}" ${pv?"disabled":`data-act="pick"`} data-i="${i}" data-sk="${i}" aria-pressed="${sel}"><span class="hck" aria-hidden="true"></span><span>${esc(s.n)}</span><span class="at">${esc(at(s))}</span></button>`};
+  const ok=!pv&&on.length===n;
+  return `<section class="skills"><h3 class="lab">Habilidades iniciales<small class="${ok?"ok":""}">${pv?`Elegirás ${n} de ${all.length}`:`Elegidas ${on.length} de ${n}`}</small></h3>
+  ${t?`<p class="skh">Arma base</p><div class="wp">${weaponCards(t)}</div><p class="skh">Reglas especiales</p><div class="rules">${ruleTags(t,c)}</div>`:""}
+  <p class="skh">De la clase</p><div class="skg">${c.skills.map((s,i)=>one(s,i)).join("")}</div><p class="skh">Comunes a todas las clases</p><div class="skg">${COMUN_INI.map((s,k)=>one(s,c.skills.length+k)).join("")}</div></section>`;
+}
+function sheet(){
+  const {r,t,c,pv}=effective();
+  let body;
+  if(!r)body=`<p class="note emp">La ficha se irá rellenando con lo que elijas.<br>Pasa el ratón por la lista para ver cada opción.</p>`;
+  else if(ST.step===1)body=statGrid(t,null)+weaponSec(t,null)+rulesSec(r,t,null);
+  else body=statGrid(t,c)+weaponSec(t,c)+(c?rulesSec(r,t,c):`<section class="rules"><h3 class="lab">Reglas especiales</h3>${ruleTags(t,null)}</section>`)+skillsSec(c,pv,c?t:null)
+    +`<section class="eqs"><h3 class="lab">Equipo</h3><div class="eq"><span class="coin" aria-hidden="true"></span>Oro inicial: <b>0</b></div></section>`;
+  return `<div class="hsheet">${portrait(r,c,pv)}${body}</div>`;
 }
 
-/* ================= ventana ================= */
+/* ---------- pie: resumen y botones (tampones y lacre) ---------- */
+function foot(){
+  const r=R(),c=C(),parts=[];
+  if(r)parts.push(`<span class="fs">${emb(r)?`<img src="${emb(r)}" alt="">`:""}<b>${esc(r.n)}</b>${ST.step===2&&caminoDe(r,c)?`<small>${esc(caminoDe(r,c))}</small>`:""}</span>`);
+  if(c&&ST.step===2)parts.push(`<span class="fs">${cGl(c,22)}<b>${esc(c.n)}</b></span>`);
+  const need=needPicks(),ok=!!c&&ST.picks.length===need;
+  if(c&&ST.step===2)parts.push(`<span class="hcnt${ok?" ok":""}">Habilidades ${ST.picks.length}/${need}</span>`);
+  const sum=parts.length?parts.join('<i class="sep">›</i>'):'<span class="mu">Aún no has elegido nada</span>';
+  const left=need-ST.picks.length;
+  const miss=ST.step===2?(!c?`<span class="miss">Elige una clase</span>`:!ok?`<span class="miss">${left===1?"Falta 1 habilidad":`Faltan ${left} habilidades`}</span>`:""):"";
+  const b=ST.step===1?`<button class="btn hseal" type="button" data-act="next" ${r?"":"disabled"}><span>Siguiente</span></button>`
+    :`<button class="btn" type="button" data-act="back">← Atrás</button>${miss}<button class="btn hseal" type="button" data-act="create" ${ok?"":"disabled"}><span>Crear<br>héroe</span></button>`;
+  return `<footer class="slot-foot"><div class="sum">${sum}</div><div class="btns">${b}</div></footer>`;
+}
+
+/* ---------- pintar ---------- */
+function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><span class="pin"></span><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
 function render(){
   const w=$("#win");if(!w)return;
-  const keep={};$$("[data-keep]",w).forEach(e=>keep[e.dataset.keep]=[e.scrollLeft,e.scrollTop]);
-  const wb0=$("#wb");const wbs=wb0?wb0.scrollTop:0;
-  POP=null;
-  w.innerHTML=head()+`<div class="wb c${ST.anim?" anim":""}" id="wb">${bodyC()}</div>`+foot();
-  $$("[data-keep]",w).forEach(e=>{const k=keep[e.dataset.keep];if(k){e.scrollLeft=k[0];e.scrollTop=k[1]}});
-  if(wb0)$("#wb").scrollTop=wbs;
-  ST.anim=false;
+  const ch=$(".slot-ch",w),sh=$(".slot-sh",w),keep=[ch?ch.scrollTop:0,sh?sh.scrollTop:0];
+  hidePop();
+  w.innerHTML=deco()+head()+`<div class="slot-ch">${ST.step===1?raceList():classList()}</div><div class="slot-sh" id="shSlot">${sheet()}</div>`+foot()+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
+  const ch2=$(".slot-ch",w),sh2=$(".slot-sh",w);if(ch2)ch2.scrollTop=keep[0];if(sh2)sh2.scrollTop=keep[1];
 }
-function openWin(){
-  ST.open=true;ST.anim=true;
-  ROOT.innerHTML=`<div class="veil" id="veil"></div><div class="win" id="win" role="dialog" aria-modal="true" aria-label="Crear héroe"></div>`;
-  ROOT.hidden=false;document.body.style.overflow="hidden";
-  render();
-  const x=$(".xb");if(x)x.focus({preventScroll:true});
-}
-function closeWin(){ST.open=false;POP=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
-/* al elegir clase, la vista baja hasta la ficha con toda la información */
-function goSheet(){
-  const wb=$("#wb"),sh=$(".hc-sheet"),cw=$(".cw");if(!wb||!sh||!cw)return;
-  const stacked=getComputedStyle(cw).gridTemplateColumns.trim().split(/\s+/).length===1;
-  if(stacked)wb.scrollBy({top:sh.getBoundingClientRect().top-wb.getBoundingClientRect().top-8,behavior:"smooth"});
-  else{const cr=$(".cr");if(cr)cr.scrollTo({top:0,behavior:"smooth"})}
+function paintSheet(){const s=$("#shSlot");if(s){hidePop();s.innerHTML=sheet()}}
+function paintFoot(){const f=$("#win .slot-foot");if(f)f.outerHTML=foot()}
+function zoomHTML(){const A=art(R(),C());return A?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Imagen completa del héroe"><div class="fr"><img src="${A.f}" alt="${esc(R().n+" · "+C().n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la imagen">${XSVG}</button></div></div>`:""}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe creado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Taberna</button></div></div>`}
+
+/* ---------- escala del escenario ---------- */
+function fit(){
+  const f=$("#hcfit"),w=$("#win");if(!f||!w)return;
+  const aw=Math.max(200,innerWidth-24),ah=Math.max(200,innerHeight-24);
+  SCALE=Math.min(aw/W0,ah/H0,1.25);
+  f.style.width=W0*SCALE+"px";f.style.height=H0*SCALE+"px";
+  w.style.transform=`scale(${SCALE})`;
+  hidePop();
 }
 
+/* ---------- ventanita de explicación (nota clavada) ---------- */
+let POP=null;
+function showPop(el){
+  const w=$("#win");if(!w)return;
+  let p=$("#pop",w);
+  if(!p){p=document.createElement("div");p.id="pop";p.setAttribute("role","tooltip");w.appendChild(p)}
+  let n,en,t;
+  if(el.dataset.sk!=null){const s=allSkills(effective().c)[+el.dataset.sk];if(!s)return;n=s.n;en=s.en+" · "+s.a;t=s.t}
+  else{const g=rtext(el.dataset.tip);n=g.n;en=g.en;t=g.t}
+  p.innerHTML=`<b>${esc(n)}</b>${en?`<em>${esc(en)}</em>`:""}<p>${esc(t)}</p>`;
+  const wr=w.getBoundingClientRect(),er=el.getBoundingClientRect();
+  const x=(er.left-wr.left)/SCALE,y=(er.bottom-wr.top)/SCALE,top=(er.top-wr.top)/SCALE;
+  p.style.left=Math.max(20,Math.min(x-20,W0-340))+"px";p.style.top=(y+12)+"px";
+  const h=p.offsetHeight;if(y+12+h>H0-16)p.style.top=Math.max(12,top-h-12)+"px";
+  $$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));
+  if(el.classList.contains("htg"))el.setAttribute("aria-expanded","true");
+  POP={el};
+}
+function hidePop(){const p=$("#pop");if(p)p.remove();$$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));POP=null}
+
+/* ================= ventana ================= */
+function openWin(){
+  textures();
+  ST.open=true;
+  ROOT.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcDeckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="veil" id="veil"></div><div class="hcfit" id="hcfit"><div class="stage" id="win" role="dialog" aria-modal="true" aria-label="Crear héroe"></div></div>`;
+  ROOT.hidden=false;document.body.style.overflow="hidden";
+  render();fit();
+  const x=$(".xb");if(x)x.focus({preventScroll:true});
+}
+function closeWin(){ST.open=false;ST.zoom=false;ST.sealed=null;POP=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
+addEventListener("resize",()=>{if(ST.open)fit()});
 
 /* ---------- crear el héroe de la hoja de campaña ---------- */
 function buildHero(){
@@ -509,46 +489,58 @@ function buildHero(){
 /* ---------- acciones ---------- */
 const ACT={
   close:closeWin,
-  step(b){const s=+b.dataset.s;if(s===1||ST.race!=null){ST.anim=true;ST.step=s;render()}},
-  next(){if(ST.race!=null){ST.anim=true;ST.step=2;render()}},
-  back(){ST.anim=true;ST.step=1;render()},
-  race(b){const id=+b.dataset.id;if(RACES[id]&&!RACES[id].soon&&ST.race!==id){ST.race=id;ST.picks=[]}render()},
-  cls(b){const i=+b.dataset.i;if(!okCls(R(),D.classes[i]))return;if(ST.cls!==i){ST.cls=i;ST.picks=[]}render();requestAnimationFrame(goSheet)},
+  step(b){const s=+b.dataset.s;if(s===1||ST.race!=null){ST.step=s;ST.hov=null;render()}},
+  next(){if(ST.race!=null){ST.step=2;ST.hov=null;render()}},
+  back(){ST.step=1;ST.hov=null;render()},
+  race(b){const id=+b.dataset.id;if(RACES[id]&&!RACES[id].soon&&ST.race!==id){ST.race=id;ST.picks=[]}ST.hov=null;render()},
+  cls(b){const i=+b.dataset.i;if(!okCls(R(),D.classes[i]))return;if(ST.cls!==i){ST.cls=i;ST.picks=[]}ST.hov=null;render();const s=$(".slot-sh");if(s)s.scrollTo({top:0,behavior:"smooth"})},
   pick(b){
     const i=+b.dataset.i,n=needPicks(),k=ST.picks.indexOf(i);
     if(k>=0)ST.picks.splice(k,1);else{ST.picks.push(i);if(ST.picks.length>n)ST.picks.shift()}
-    render();
+    const s=$("#shSlot"),y=s?s.scrollTop:0;paintSheet();if(s)s.scrollTop=y;paintFoot();
   },
-  zoom:zoomOn,
-  unzoom:zoomOff,
+  rname(){ST.name=rnd(NAMES);const i=$("#hname");if(i)i.value=ST.name},
+  zoom(){ST.zoom=true;render()},
+  unzoom(){ST.zoom=false;render()},
   create(){
     if(!R()||!C()||!okCls(R(),C())||ST.picks.length!==needPicks())return;
     if(typeof HF_MAX!=="undefined"&&HS.length>=HF_MAX){closeWin();return}  /* compañía llena: cinco asientos en la Taberna */
-    const h=buildHero();
-    HS.push(h);hfSave();closeWin();
+    const h=buildHero(),r=R(),c=C(),cam=caminoDe(r,c);
+    HS.push(h);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
+    ST.sealed={n:h.name,d:`${c.n} de ${RAZA_ART[r.n]||r.n}${cam?" ("+cam+")":""}. Ya tiene su asiento en la Taberna.`};
+    render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
 ROOT.addEventListener("click",e=>{
   const t=e.target;
-  const tg=t.closest(".rl,.hc-tt");
-  if(tg){togglePop(tg);return}
-  if(POP&&!t.closest("#pop"))hidePop();
   if(t.id==="veil"){closeWin();return}
+  const tip=t.closest(".htg");
+  if(tip){if(POP&&POP.el===tip)hidePop();else showPop(tip);return}
+  if(POP&&!t.closest("#pop"))hidePop();
   const b=t.closest("[data-act]");
-  if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b);
+  if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
-ROOT.addEventListener("input",e=>{
-  if(e.target.id==="hname")ST.name=e.target.value;
+ROOT.addEventListener("input",e=>{if(e.target.id==="hname")ST.name=e.target.value});
+/* vista previa al pasar por la lista; explicación de cada habilidad al pasar el ratón */
+let HVT=null;
+ROOT.addEventListener("mouseover",e=>{
+  const h=e.target.closest("[data-hv]");
+  if(h){const [k,i]=h.dataset.hv.split(":"),nv={k,i:+i};if(!ST.hov||ST.hov.k!==nv.k||ST.hov.i!==nv.i){ST.hov=nv;clearTimeout(HVT);HVT=setTimeout(paintSheet,60)}return}
+  const sk=e.target.closest(".sk");if(sk&&(!POP||POP.el!==sk))showPop(sk);
 });
-/* Escape: primero cierra la imagen completa, luego la ventanita de una regla; si no hay, cierra la creación. */
+ROOT.addEventListener("mouseout",e=>{
+  const sk=e.target.closest(".sk");if(sk&&!sk.contains(e.relatedTarget)&&POP&&POP.el===sk)hidePop();
+  const ch=e.target.closest(".slot-ch");if(ch&&!ch.contains(e.relatedTarget)&&ST.hov){ST.hov=null;clearTimeout(HVT);HVT=setTimeout(paintSheet,60)}
+});
+/* Escape: primero la imagen completa, luego la ventanita; si no hay, cierra la creación. */
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||!ST.open)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if($("#hzoom"))zoomOff();else if(POP)hidePop();else closeWin();
+  if(ST.zoom){ST.zoom=false;render()}else if(POP)hidePop();else closeWin();
 },true);
 function open(){
-  Object.assign(ST,{step:1,race:null,cls:null,name:"",picks:[],hov:null});
+  Object.assign(ST,{step:1,race:null,cls:null,name:"",picks:[],hov:null,zoom:false,sealed:null});
   openWin();
 }
 /* full(h): imagen completa del héroe (según h.art) para el duelo y las vistas grandes; "" si no tiene ilustración. */
