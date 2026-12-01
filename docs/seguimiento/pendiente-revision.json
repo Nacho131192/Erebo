@@ -1,7 +1,7 @@
 {
   "file": "pendiente-revision.pdf",
   "title": "Pendiente de revisión",
-  "subtitle": "Dudas de reglas y de lore para consultar · Tablero virtual · actualizado el 23-11-2026",
+  "subtitle": "Dudas de reglas y de lore para consultar · Tablero virtual · actualizado el 1-12-2026",
   "live": "Documento vivo: estas dudas siguen abiertas y la lista se irá ampliando. Escribe la respuesta en su recuadro y marca «Resuelto» cuando esté decidido.",
   "legend": "Cada punto dice qué hace ahora la aplicación y qué dice la norma (Core Rules v2.1.0 y Campaign Builder v2.1.0 de OPR), para poder comparar.",
   "check_label": "Resuelto",
@@ -386,6 +386,83 @@
           "tag": "",
           "done": false,
           "text": "Auras: la unidad con el aura da la regla a las 2 unidades más cercanas en el momento de desplegarse (en refuerzos, entre las ya presentes). ¿Correcto?",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "r8",
+      "title": "Héroes, niveles y habilidades (1-12-2026)",
+      "goal": "",
+      "items": [
+        {
+          "id": "r-niveles-16-20",
+          "tag": "Casa",
+          "done": false,
+          "text": "Niveles 16 a 20 y su XP (192, 216, 243, 270 y 300) son de la casa, inventados siguiendo el patrón. ¿Se confirman las mejoras? El nivel 18 da Vida +3 y el 20 da Vida +2 y Poder +1, o +1 a dos atributos.",
+          "notes": ""
+        },
+        {
+          "id": "r-puntos-costes",
+          "tag": "",
+          "done": false,
+          "text": "Puntos que suma cada mejora: Calidad (4+→3+ +10, 3+→2+ +20) y Vida (5 por punto; 8 si ya tiene 18 o más; 15 si pasa de 22) salen de una sola figura del libro (Dwarf Champion), porque aquí no hay figura. ¿Se ajustan?",
+          "notes": ""
+        },
+        {
+          "id": "r-vida-22",
+          "tag": "",
+          "done": false,
+          "text": "Vida a 15 puntos por punto «si pasa de 22»: se aplicó con más de 22 (con 22 exactos cuesta 8). ¿O debe contar el 22?",
+          "notes": ""
+        },
+        {
+          "id": "r-pts-base",
+          "tag": "",
+          "done": false,
+          "text": "Todos los héroes parten de 125 puntos (antes Wakiisen 285 y Legolas 190). Las oleadas salen de la suma de los héroes: hay que probar que la dificultad se sigue notando.",
+          "notes": ""
+        },
+        {
+          "id": "r-tirada-propia",
+          "tag": "Casa",
+          "done": true,
+          "text": "Habilidades sobre uno mismo: tirada solo con un enemigo a 3″ o menos (también Furia, Endurecerse, Protección oscura y Concentración, que no gastan acción).",
+          "notes": "Decidido por Nacho (1-12-2026)."
+        },
+        {
+          "id": "r-poder-tirada",
+          "tag": "Casa",
+          "done": true,
+          "text": "Superar una tirada fallida de habilidad cuesta 1 de poder.",
+          "notes": "Decidido por Nacho (1-12-2026): 1 de poder (para el objetivo secundario siguen siendo 2)."
+        },
+        {
+          "id": "r-hab-quitadas",
+          "tag": "Casa",
+          "done": true,
+          "text": "Burla, Maldición rencorosa, Reagrupar, Voluntad de acero y Fortaleza no tenían efecto en el tablero.",
+          "notes": "Decidido por Nacho (1-12-2026): se eliminan del juego."
+        },
+        {
+          "id": "r-hab-desuso",
+          "tag": "",
+          "done": false,
+          "text": "Suprimir, Silencio y Salto quedan en desuso hasta tener hechizos de enemigos y saltos. ¿Cuándo se retoman?",
+          "notes": ""
+        },
+        {
+          "id": "r-reagrupar-texto",
+          "tag": "",
+          "done": false,
+          "text": "Reagrupar (Guerrero) y Voluntad de acero (Explorador) tenían exactamente el mismo texto en los datos: posible error al copiar del libro. Ya no existen; revisar si alguna regla parecida debía conservarse.",
+          "notes": ""
+        },
+        {
+          "id": "r-reglas-raza-prueba",
+          "tag": "",
+          "done": false,
+          "text": "Reglas de raza programadas en el tablero (Paso firme, Acoso, Instinto salvaje, Estirpe de guerra, Veterano de mil filos, Muro de escudos, Canal de poder): sin probar en una partida con enemigos a tiro.",
           "notes": ""
         }
       ]

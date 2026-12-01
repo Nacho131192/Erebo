@@ -1,7 +1,7 @@
 {
   "file": "hoja-de-ruta.pdf",
   "title": "Hoja de ruta del tablero virtual",
-  "subtitle": "El Pueblo Sin Nombre · Misión 1 · el juego base · actualizado el 23-11-2026",
+  "subtitle": "El Pueblo Sin Nombre · Misión 1 · el juego base · actualizado el 1-12-2026",
   "live": "Documento vivo: todo lo que hay aquí sigue pendiente de trabajo y se irá revisando, tachando y ampliando. Marca la casilla de cada punto cuando esté hecho.",
   "legend": "[Oficial] = Core Rules o Campaign Builder de OPR.   [Casa] = regla de la casa.   Una fase cada vez; dentro de cada fase, un punto cada vez. Al acabar cada punto: probar en el navegador, apuntarlo en CLAUDE.md y hacer commit en prueba-juego.",
   "check_label": "Hecho",
@@ -1052,6 +1052,117 @@
         }
       ],
       "notes": ""
+    },
+    {
+      "id": "f14",
+      "title": "Fase 14 · Taberna, creador de héroes y niveles (30-11 a 1-12-2026)",
+      "goal": "Los héroes viven en la Taberna, se crean con el creador, ganan XP al acabar misiones y suben hasta el nivel 20.",
+      "done_when": "Una misión entera acaba con subida de nivel: la pantalla final lleva a la Taberna y el héroe elige su mejora.",
+      "notes": "",
+      "items": [
+        {
+          "id": "f14-taberna",
+          "tag": "Casa",
+          "done": true,
+          "text": "La Taberna es la única ficha del héroe: 5 asientos fijos, tablilla de solo lectura (sin botones de subir/bajar ni estados editables; queda «Eliminar héroe»)."
+        },
+        {
+          "id": "f14-creador",
+          "tag": "Casa",
+          "done": true,
+          "text": "Creador de héroes como manuscrito («Hoja de alistamiento»): 9 razas con linajes por clase, armas iniciales por clase y reglas de raza renombradas. Sin los botones I Raza / II Clase."
+        },
+        {
+          "id": "f14-razas",
+          "tag": "Casa",
+          "done": true,
+          "text": "Forasteros pasa a «Pueblos de Alba» y Mercenarios a «Huestes de acero» (las claves internas de datos no cambian)."
+        },
+        {
+          "id": "f14-reglas-raza",
+          "tag": "Casa",
+          "done": false,
+          "text": "Reglas de raza programadas en el tablero (Paso firme, Acoso, Cresta veloz, Instinto salvaje, Estirpe de guerra, Veterano de mil filos, Muro de escudos, Canal de poder). Solo probadas Cresta veloz y «Dejarlo»."
+        },
+        {
+          "id": "f14-niveles",
+          "tag": "Casa",
+          "done": true,
+          "text": "Niveles 1-20 con XP acumulada (docs/niveles-heroes.md): lo que se suma para subir crece 3 cada dos niveles; mejoras por nivel (Vida, Poder, Calidad, atributos, habilidades, Lanzador). Niveles 16-20 de la casa."
+        },
+        {
+          "id": "f14-subida",
+          "tag": "Casa",
+          "done": true,
+          "text": "Subida de nivel: aviso «¡Sube de nivel!» en el asiento y en la ficha, ventana para elegir la mejora y, al ganar una misión, la pantalla final lleva a la Taberna y la abre. Probado con una misión simulada."
+        },
+        {
+          "id": "f14-subida-prueba",
+          "tag": "",
+          "done": false,
+          "text": "Probar una misión jugada entera hasta la subida de nivel, y las habilidades elegidas dentro del tablero."
+        },
+        {
+          "id": "f14-puntos",
+          "tag": "Casa",
+          "done": true,
+          "text": "Puntos de héroe: base 125, suben con cada mejora según docs/coste-heroes-creador.md y no se muestran en ninguna pantalla (tampoco el valor de la oleada enemiga). El jugador solo elige la dificultad."
+        },
+        {
+          "id": "f14-puntos-ajuste",
+          "tag": "",
+          "done": false,
+          "text": "Revisar los costes de puntos inventados (Calidad +10/+20 y Vida 5, 8 o 15 por punto) y el equilibrio de las oleadas con la base de 125."
+        },
+        {
+          "id": "f14-xp-manual",
+          "tag": "Casa",
+          "done": true,
+          "text": "Quitada la entrada manual de XP y oro de misiones jugadas fuera de la web: el juego es propio."
+        },
+        {
+          "id": "f14-tiradas",
+          "tag": "Casa",
+          "done": true,
+          "text": "Habilidades sobre uno mismo (también Furia, Endurecerse, Protección oscura y Concentración): tirada solo con un enemigo a 3″ o menos. Sobre aliados, sin tirada si están a 3″ o menos. Superar una tirada fallida cuesta 1 de poder."
+        },
+        {
+          "id": "f14-hab-quitadas",
+          "tag": "Casa",
+          "done": true,
+          "text": "Eliminadas Burla, Maldición rencorosa, Reagrupar, Voluntad de acero y Fortaleza. En desuso (no se ofrecen al subir de nivel): Suprimir, Silencio y Salto, hasta que se implementen (lista DESUSO en taberna.js)."
+        },
+        {
+          "id": "f14-hab-implementar",
+          "tag": "",
+          "done": false,
+          "text": "Implementar Suprimir, Silencio y Salto (necesitan hechizos de enemigos y saltos o desniveles) y volver a ofrecerlas."
+        },
+        {
+          "id": "f14-hab-manual",
+          "tag": "",
+          "done": false,
+          "text": "De las habilidades que quedan, 22 afectan a hechizos o fichas de búsqueda y 13 a zonas y marcadores: se anotan y se resuelven a mano."
+        },
+        {
+          "id": "f14-armas",
+          "tag": "Casa",
+          "done": false,
+          "text": "Armas con nombre propio por linaje (elegidas por Claude): pendientes del visto bueno de Nacho."
+        },
+        {
+          "id": "f14-tienda",
+          "tag": "",
+          "done": false,
+          "text": "Tienda con mejoras exclusivas de Elfos abisales, arte de las razas eliminadas y crear un héroe de punta a punta en el creador."
+        },
+        {
+          "id": "f14-mesa-pts",
+          "tag": "",
+          "done": false,
+          "text": "Panel oculto de la mesa de juego: aún enseña puntos de héroes y de unidades enemigas (no se toca sin permiso de Nacho)."
+        }
+      ]
     }
   ]
 }
