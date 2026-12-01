@@ -34,7 +34,7 @@ const NMAX=20,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,2
 /* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
    docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
 const BASEPTS=125;
-const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
+const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>22?15:hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
 const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
 const oV=n=>({k:"vida",n,t:`Vida +${n}`}),oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
 const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));

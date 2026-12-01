@@ -9236,7 +9236,7 @@ function heroModal(){const gh=G.heroes.find(x=>x.id===U.hinfo),h=gh&&heroOf(gh);
 function setupPanel(){const hs=HS,sel=selHeroes(),b=budget();
  return`<div class="tv-setup"><div class="tv-shead"><p class="tv-lab">Nueva partida de prueba</p><h3 class="tv-stit"><span class="tv-cap">C</span>onfiguración de la partida</h3><p class="tv-sub">Una partida aparte de la de la mesa: no toca su ronda, su alerta ni sus oleadas. Las heridas, el poder y los estados sí se guardan en las fichas de los héroes. Cuando termines de prepararla, se despliega el tablero.</p></div>
  <div class="tv-sgrid"><div class="tv-sc1"><p class="tv-lab tv-srub">Dificultad</p><div class="tv-seg">${DIF.map((n,i)=>{const lk=i+1>=DIF_LOCK;return`<button type="button" class="${G.d===i+1?"on":""}${lk?" lock":""}" data-tv="dif" data-d="${i+1}" ${lk?`disabled aria-disabled="true" title="Bloqueada por ahora"`:""}><span class="tv-n">${lk?`<span class="tv-lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>`:["I","II","III","IV","V"][i]}</span><small>${n}</small></button>`}).join("")}</div>
- <div class="tv-sum"><span><small>Oleada (${PCT[G.d-1]} %)</small><b>${b}</b> <i>pts</i></span></div></div>
+ </div>
  <div class="tv-sc2"><p class="tv-lab tv-srub">Héroes (${sel.length})</p><div class="tv-hsel">${hs.map(h=>{const on=sel.includes(h);return`<button type="button" class="tv-hs${on?" on":""}${hfKo(h)?" ko":""}" data-tv="hsel" data-n="${esc(h.name)}"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><span><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · ${h.pts||"¿?"} pts · ${h.hp}/${h.hpMax} heridas</small></span><em>${on?"✓":""}</em></button>`}).join("")}</div>
  ${sel.some(h=>hfKo(h))?`<p class="tv-warnp">Hay héroes inconscientes (0 de vida). Cúralos en su ficha antes de empezar o no podrán moverse.</p>`:""}</div></div>
  <button type="button" class="tv-btn big tv-deploy" data-tv="deploy" ${sel.length?"":"disabled"}><span class="tv-st" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="29" stroke-width="1.5"/><circle cx="32" cy="32" r="23" stroke-width="1" stroke-dasharray="3 3"/><path d="M32 18 L38 32 L32 46 L26 32 Z" stroke-width="1.2"/></svg></span><span class="tv-dtxt"><b>Desplegar la mesa</b><small>Marca y estampa la orden</small></span></button></div>`}
@@ -10215,7 +10215,7 @@ const NMAX=20,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,2
 /* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
    docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
 const BASEPTS=125;
-const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
+const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>22?15:hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
 const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
 const oV=n=>({k:"vida",n,t:`Vida +${n}`}),oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
 const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));

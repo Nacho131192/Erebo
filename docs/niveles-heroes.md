@@ -59,6 +59,6 @@ Todos los héroes parten de **125 puntos** (`BASEPTS` en `taberna.js`; los de se
 | Lanzador +1 | +10 |
 | +1 Fuerza / Destreza / Voluntad | 0 mientras la suma de las tres siga en 16 o más; +5 por cada punto por debajo |
 | Calidad +1 | 5+→4+: 0 · 4+→3+: +10 · 3+→2+: +20 |
-| Vida +1 | +5 (+10 si ya tiene 18 o más de Vida); se redondea a múltiplos de 5 |
+| Vida +1 | +5 (+10 si ya tiene 18 o más de Vida, +15 si pasa de 22); se redondea a múltiplos de 5 |
 
-El total se redondea a múltiplos de 5. En pantalla ya no sale en la Taberna ni en el tablero (se quitó «Puntos de los héroes» del despliegue); sigue saliendo el valor de la oleada enemiga.
+El total se redondea a múltiplos de 5. En pantalla ya no sale en la Taberna ni en el tablero (se quitó «Puntos de los héroes» del despliegue); tampoco sale el valor de la oleada enemiga (también interno).
