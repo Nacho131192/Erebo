@@ -294,7 +294,7 @@
   },
   "highborn": {
    "n": "Highborn",
-   "es": "Alta cuna",
+   "es": "Porte señorial",
    "d": "+4″ de alcance al disparar y +2″ al cargar."
   },
   "strider": {
@@ -314,27 +314,27 @@
   },
   "melee slayer": {
    "n": "Melee Slayer",
-   "es": "Asesino cuerpo a cuerpo",
+   "es": "Matagigantes",
    "d": "Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."
   },
   "angelic blessing": {
    "n": "Angelic Blessing",
-   "es": "Bendición angélica",
+   "es": "Aura sagrada",
    "d": "Cada herida que recibe se tira aparte: si es de un hechizo se ignora con 2+; si no, y la disparan o cargan desde lejos (más de 9″ o 6″), se ignora con 6+."
   },
   "bestial": {
    "n": "Bestial",
-   "es": "Bestial",
+   "es": "Mordida cruel",
    "d": "Al atacar, el objetivo repite los 6 naturales de Defensa."
   },
   "buccaneer": {
    "n": "Buccaneer",
-   "es": "Bucanero",
+   "es": "Puntería de corsario",
    "d": "+1 a impactar al disparar a enemigos a más de 9″."
   },
   "warden": {
    "n": "Warden",
-   "es": "Celador",
+   "es": "Piel de guardián",
    "d": "Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."
   },
   "brute courage": {
@@ -344,7 +344,7 @@
   },
   "runner": {
    "n": "Runner",
-   "es": "Corredor",
+   "es": "Pie veloz",
    "d": "Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."
   },
   "battle-hardened": {
@@ -374,7 +374,7 @@
   },
   "scurry": {
    "n": "Scurry",
-   "es": "Escabullirse",
+   "es": "Escurridizo",
    "d": "Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."
   },
   "empyrean spirit": {
@@ -404,17 +404,17 @@
   },
   "ferocious": {
    "n": "Ferocious",
-   "es": "Feroz",
+   "es": "Furia de horda",
    "d": "Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."
   },
   "furious": {
    "n": "Furious",
-   "es": "Furioso",
+   "es": "Ira desatada",
    "d": "Al cargar, cada 6 natural al impactar causa 1 impacto extra."
   },
   "guardian": {
    "n": "Guardian",
-   "es": "Guardián",
+   "es": "Escudo vivo",
    "d": "Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."
   },
   "royal warrior": {
@@ -429,7 +429,7 @@
   },
   "fearless": {
    "n": "Fearless",
-   "es": "Impávido",
+   "es": "Sin miedo",
    "d": "Cuando falla un chequeo de moral, tira un dado: con 4+ cuenta como superado."
   },
   "drakesworn": {
@@ -439,7 +439,7 @@
   },
   "vale oath": {
    "n": "Vale Oath",
-   "es": "Juramento del Valle",
+   "es": "Voto de honor",
    "d": "Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."
   },
   "royal legion": {
@@ -494,12 +494,12 @@
   },
   "shadowborn": {
    "n": "Shadowborn",
-   "es": "Nacido de las sombras",
+   "es": "Hijo de la penumbra",
    "d": "Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."
   },
   "gloom-mist": {
    "n": "Gloom-Mist",
-   "es": "Niebla lúgubre",
+   "es": "Bruma sombría",
    "d": "Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."
   },
   "cursed undead": {
@@ -534,7 +534,7 @@
   },
   "sturdy": {
    "n": "Sturdy",
-   "es": "Robusto",
+   "es": "Piel de roca",
    "d": "+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."
   },
   "fast": {
@@ -554,7 +554,7 @@
   },
   "vinci tech": {
    "n": "Vinci Tech",
-   "es": "Tecnología Vinci",
+   "es": "Mecanismo adaptable",
    "d": "Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."
   },
   "tenacious": {
@@ -564,12 +564,12 @@
   },
   "mischievous": {
    "n": "Mischievous",
-   "es": "Travieso",
+   "es": "Mala uva",
    "d": "Al atacar, el objetivo repite los 6 naturales de Defensa."
   },
   "wild veil": {
    "n": "Wild Veil",
-   "es": "Velo salvaje",
+   "es": "Manto del bosque",
    "d": "Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."
   },
   "flying": {

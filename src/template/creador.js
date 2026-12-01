@@ -16,14 +16,14 @@ const D=HCDATA;
 const SRC={};D.facs.forEach((f,fi)=>f.races.forEach(r=>{r.fac=f;r.fi=fi;SRC[r.n]=r}));
 const facIx=n=>Math.max(0,D.facs.findIndex(f=>f.n===n));
 const RACES=[
- {n:"Bestias",en:"Beastfolk",src:"Saurios",cam:"Bestias",wr:1,f:"Bestias",robust:1},
+ {n:"Bestias",en:"Beastfolk",src:"Saurios",cam:"Bestias",f:"Bestias",robust:1},
  {n:"Demonios",en:"Daemons",src:"Demonios de la Guerra",cam:"Demonios",f:"Demonios"},
  {n:"Elfos",en:"Elves",src:"Elfos abisales",cam:"Elfos",f:"Elfos"},
- {n:"Enanos",en:"Dwarves",src:"Enanos",cam:"Enanos",wr:1,f:"Enanos",robust:1},
- {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",cam:"Forasteros",wr:1,f:"Forasteros"},
- {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",cam:"Mercenarios",wr:1,f:"Mercenarios"},
- {n:"Humanos",en:"Humans",src:"Imperio humano",cam:"Humanos",wr:1,f:"Humanos"},
- {n:"Pieles verdes",en:"Greenskins",src:"Orcos",cam:"Pieles verdes",wr:1,f:"Pielesverdes",robust:1},
+ {n:"Enanos",en:"Dwarves",src:"Enanos",cam:"Enanos",f:"Enanos",robust:1},
+ {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",cam:"Forasteros",f:"Forasteros"},
+ {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",cam:"Mercenarios",f:"Mercenarios"},
+ {n:"Humanos",en:"Humans",src:"Imperio humano",cam:"Humanos",f:"Humanos"},
+ {n:"Pieles verdes",en:"Greenskins",src:"Orcos",cam:"Pieles verdes",f:"Pielesverdes",robust:1},
  {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Ogros","Medianos","No muertos"]}];
 /* Ajustes de vida que esperan a las razas de «Otras razas»: Ogros nunca bajan de 12 (hpMin) y Medianos nunca pasan de 12 (hpMax); Ogros y Orcos son robustos. */
 const OTRAS_AJUSTE={"Ogros":{hpMin:12,robust:1},"Medianos":{hpMax:12}};
@@ -32,25 +32,25 @@ RACES.forEach((r,i)=>{r.id=i;r.fi=facIx(r.f);r.ri=i;r.fac=D.facs[r.fi]});
    Cada camino usa la regla (la primera del antiguo primer perfil), los hechizos y la ilustración de su raza. */
 const CAMINOS={
  "Demonios":{"Contienda":{src:"Demonios de la Guerra",rule:"Ligado a la Contienda"},"Ansia":{src:"Demonios de la Lujuria",rule:"Ligado al Ansia"},"Podredumbre":{src:"Demonios de la Plaga",rule:"Ligado a la Podredumbre"},"Mutación":{src:"Demonios del Cambio",rule:"Ligado a la Mutación"}},
- "Elfos":{"Altos":{src:"Altos elfos",rule:"Alta cuna"},"Abisales":{src:"Elfos abisales",rule:"Paso firme"},"Oscuros":{src:"Elfos oscuros",rule:"Acoso"},"Silvanos":{src:"Elfos silvanos",rule:"Paso firme"}},
- "Bestias":{"Hombres bestia":{src:"Hombres bestia",rule:"Bestial"},"Hombres rata":{src:"Hombres rata",rule:"Escabullirse"},"Saurios":{src:"Saurios",rule:"Paso firme"}},
- "Enanos":{"Enanos":{src:"Enanos",rule:"Impávido"},"Ciudad celeste":{src:"Enanos de la ciudad celeste",rule:"Bucanero"},"Volcánicos":{src:"Enanos volcánicos",rule:"Furioso"}},
- "Forasteros":{"Acechadores de las sombras":{src:"Acechadores de las sombras",rule:"Asesino cuerpo a cuerpo"},"Celadores eternos":{src:"Celadores eternos",rule:"Celador"},"Imperio del Dragón":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
- "Mercenarios":{"Mercenarios":{src:"Mercenarios",rule:"Veterano de mil filos"},"Guardias a sueldo":{src:"Guardias a sueldo",rule:"Guardián"},"Cazatesoros":{src:"Cazatesoros",rule:"Corredor"},"Sindicatos ocultos":{src:"Sindicatos ocultos",rule:"Niebla lúgubre"}},
- "Humanos":{"Imperio humano":{src:"Imperio humano",rule:"Muro de escudos"},"Ducados de Vinci":{src:"Ducados de Vinci",rule:"Tecnología Vinci"},"Reino de los Ángeles":{src:"Reino de los Ángeles",rule:"Bendición angélica"},"Reinos caballerescos":{src:"Reinos caballerescos",rule:"Juramento del Valle"}},
- "Pieles verdes":{"Orcos":{src:"Orcos",rule:"Asesino cuerpo a cuerpo"},"Goblins":{src:"Goblins",rule:"Travieso"}}};
+ "Elfos":{"Altos":{src:"Altos elfos",rule:"Porte señorial"},"Abisales":{src:"Elfos abisales",rule:"Paso firme"},"Oscuros":{src:"Elfos oscuros",rule:"Acoso"},"Silvanos":{src:"Elfos silvanos",rule:"Paso firme"}},
+ "Bestias":{"Hijos de la manada":{src:"Hombres bestia",rule:"Mordida cruel"},"Clan del Chirrido":{src:"Hombres rata",rule:"Escurridizo"},"Hijos de la ciénaga":{src:"Saurios",rule:"Paso firme"}},
+ "Enanos":{"Casa de la montaña":{src:"Enanos",rule:"Sin miedo"},"Aeronautas de las nubes":{src:"Enanos de la ciudad celeste",rule:"Puntería de corsario"},"Hijos del magma":{src:"Enanos volcánicos",rule:"Ira desatada"}},
+ "Forasteros":{"Hermandad del velo":{src:"Acechadores de las sombras",rule:"Matagigantes"},"Guardia perpetua":{src:"Celadores eternos",rule:"Piel de guardián"},"Corte dracónica":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
+ "Mercenarios":{"Filos sin bandera":{src:"Mercenarios",rule:"Veterano de mil filos"},"Escudos de plata":{src:"Guardias a sueldo",rule:"Escudo vivo"},"Buscadores de reliquias":{src:"Cazatesoros",rule:"Pie veloz"},"Mano negra":{src:"Sindicatos ocultos",rule:"Bruma sombría"}},
+ "Humanos":{"Legión del Águila":{src:"Imperio humano",rule:"Muro de escudos"},"Casa del Engranaje":{src:"Ducados de Vinci",rule:"Mecanismo adaptable"},"Corte alada":{src:"Reino de los Ángeles",rule:"Aura sagrada"},"Orden de la Lanza":{src:"Reinos caballerescos",rule:"Voto de honor"}},
+ "Pieles verdes":{"Clan del Hierro":{src:"Orcos",rule:"Matagigantes"},"Horda menuda":{src:"Goblins",rule:"Mala uva"}}};
 const CAMINO_DE={
  "Demonios":{"Bárbaro":"Contienda","Guerrero":"Contienda","Paladín":"Contienda","Bardo":"Ansia","Pícaro":"Ansia","Clérigo":"Podredumbre","Druida":"Podredumbre","Explorador":"Podredumbre","Mago":"Mutación","Hechicero":"Mutación","Brujo":"Mutación","Monje":"Mutación"},
  "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"},
- "Bestias":{"Bárbaro":"Hombres bestia","Guerrero":"Hombres bestia","Paladín":"Hombres bestia","Monje":"Hombres bestia","Pícaro":"Hombres rata","Brujo":"Hombres rata","Hechicero":"Hombres rata","Bardo":"Hombres rata","Explorador":"Saurios","Druida":"Saurios","Mago":"Saurios","Clérigo":"Saurios"},
- "Enanos":{"Guerrero":"Enanos","Paladín":"Enanos","Clérigo":"Enanos","Druida":"Enanos","Explorador":"Ciudad celeste","Pícaro":"Ciudad celeste","Mago":"Ciudad celeste","Bardo":"Ciudad celeste","Bárbaro":"Volcánicos","Monje":"Volcánicos","Hechicero":"Volcánicos","Brujo":"Volcánicos"},
- "Forasteros":{"Pícaro":"Acechadores de las sombras","Explorador":"Acechadores de las sombras","Brujo":"Acechadores de las sombras","Monje":"Acechadores de las sombras","Paladín":"Celadores eternos","Guerrero":"Celadores eternos","Clérigo":"Celadores eternos","Bardo":"Celadores eternos","Bárbaro":"Imperio del Dragón","Mago":"Imperio del Dragón","Hechicero":"Imperio del Dragón","Druida":"Imperio del Dragón"},
- "Mercenarios":{"Guerrero":"Mercenarios","Bárbaro":"Mercenarios","Bardo":"Mercenarios","Paladín":"Guardias a sueldo","Clérigo":"Guardias a sueldo","Monje":"Guardias a sueldo","Explorador":"Cazatesoros","Pícaro":"Cazatesoros","Druida":"Cazatesoros","Mago":"Sindicatos ocultos","Hechicero":"Sindicatos ocultos","Brujo":"Sindicatos ocultos"},
- "Humanos":{"Guerrero":"Imperio humano","Bárbaro":"Imperio humano","Explorador":"Imperio humano","Pícaro":"Ducados de Vinci","Bardo":"Ducados de Vinci","Mago":"Ducados de Vinci","Paladín":"Reino de los Ángeles","Clérigo":"Reino de los Ángeles","Hechicero":"Reino de los Ángeles","Monje":"Reinos caballerescos","Druida":"Reinos caballerescos","Brujo":"Reinos caballerescos"},
- "Pieles verdes":{"Bárbaro":"Orcos","Guerrero":"Orcos","Paladín":"Orcos","Monje":"Orcos","Explorador":"Orcos","Clérigo":"Orcos","Pícaro":"Goblins","Bardo":"Goblins","Brujo":"Goblins","Mago":"Goblins","Hechicero":"Goblins","Druida":"Goblins"}};
+ "Bestias":{"Bárbaro":"Hijos de la manada","Guerrero":"Hijos de la manada","Paladín":"Hijos de la manada","Monje":"Hijos de la manada","Pícaro":"Clan del Chirrido","Brujo":"Clan del Chirrido","Hechicero":"Clan del Chirrido","Bardo":"Clan del Chirrido","Explorador":"Hijos de la ciénaga","Druida":"Hijos de la ciénaga","Mago":"Hijos de la ciénaga","Clérigo":"Hijos de la ciénaga"},
+ "Enanos":{"Guerrero":"Casa de la montaña","Paladín":"Casa de la montaña","Clérigo":"Casa de la montaña","Druida":"Casa de la montaña","Explorador":"Aeronautas de las nubes","Pícaro":"Aeronautas de las nubes","Mago":"Aeronautas de las nubes","Bardo":"Aeronautas de las nubes","Bárbaro":"Hijos del magma","Monje":"Hijos del magma","Hechicero":"Hijos del magma","Brujo":"Hijos del magma"},
+ "Forasteros":{"Pícaro":"Hermandad del velo","Explorador":"Hermandad del velo","Brujo":"Hermandad del velo","Monje":"Hermandad del velo","Paladín":"Guardia perpetua","Guerrero":"Guardia perpetua","Clérigo":"Guardia perpetua","Bardo":"Guardia perpetua","Bárbaro":"Corte dracónica","Mago":"Corte dracónica","Hechicero":"Corte dracónica","Druida":"Corte dracónica"},
+ "Mercenarios":{"Guerrero":"Filos sin bandera","Bárbaro":"Filos sin bandera","Bardo":"Filos sin bandera","Paladín":"Escudos de plata","Clérigo":"Escudos de plata","Monje":"Escudos de plata","Explorador":"Buscadores de reliquias","Pícaro":"Buscadores de reliquias","Druida":"Buscadores de reliquias","Mago":"Mano negra","Hechicero":"Mano negra","Brujo":"Mano negra"},
+ "Humanos":{"Guerrero":"Legión del Águila","Bárbaro":"Legión del Águila","Explorador":"Legión del Águila","Pícaro":"Casa del Engranaje","Bardo":"Casa del Engranaje","Mago":"Casa del Engranaje","Paladín":"Corte alada","Clérigo":"Corte alada","Hechicero":"Corte alada","Monje":"Orden de la Lanza","Druida":"Orden de la Lanza","Brujo":"Orden de la Lanza"},
+ "Pieles verdes":{"Bárbaro":"Clan del Hierro","Guerrero":"Clan del Hierro","Paladín":"Clan del Hierro","Monje":"Clan del Hierro","Explorador":"Clan del Hierro","Clérigo":"Clan del Hierro","Pícaro":"Horda menuda","Bardo":"Horda menuda","Brujo":"Horda menuda","Mago":"Horda menuda","Hechicero":"Horda menuda","Druida":"Horda menuda"}};
 const camDe=(r,c)=>r.cam&&c?CAMINOS[r.cam][CAMINO_DE[r.cam][c.n]]:null;
 /* Reglas que la raza ya no lleva y la clase aporta (ninguna raza tiene nada negativo: Lento ya no existe como regla de raza). */
-const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Robusto":["Guerrero","Paladín"]},"Pieles verdes":{"Feroz":["Bárbaro","Guerrero","Paladín"]},"Forasteros":{"Nacido de las sombras":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Velo salvaje":["Druida","Explorador"]}};
+const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Piel de roca":["Guerrero","Paladín"]},"Pieles verdes":{"Furia de horda":["Bárbaro","Guerrero","Paladín"]},"Forasteros":{"Hijo de la penumbra":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Manto del bosque":["Druida","Explorador"]}};
 /* Vida por clase (2026-12-01): 18 Bárbaro y Paladín; 12 Guerrero y Monje; 9 el resto. En razas robustas, Explorador, Druida y Clérigo suben a 12. */
 const HPC={"Bárbaro":18,"Paladín":18,"Guerrero":12,"Monje":12};
 const HP_ROBUSTO=["Explorador","Druida","Clérigo"];
@@ -64,7 +64,9 @@ function rulesFor(r,c){const a=[];if(r.cam){if(c)a.push(camDe(r,c).rule)}else a.
    Cambia el nombre según la raza (o el camino). Los lanzadores y el Druida de Bestias llevan el Báculo del cenagal (A3, Canal de poder). */
 const ROL={"Bárbaro":"c","Paladín":"c","Guerrero":"d","Monje":"d","Clérigo":"d","Bardo":"d","Druida":"d","Pícaro":"r","Explorador":"r","Mago":"r","Hechicero":"r","Brujo":"r"};
 const ARMAS={
- "Bestias":{c:"Lanza de colmillo",d:"Garrote de escamas",r:["Cerbatana de espinas","Desgarro"],g:"Zarpazo"},
+ "Hijos de la manada":{c:"Colmillo de toro",d:"Garrote nudoso"},
+ "Clan del Chirrido":{d:"Daga de cloaca",r:["Honda de chatarra","Desgarro"],g:"Mordisco"},
+ "Hijos de la ciénaga":{d:"Maza de junco",r:["Cerbatana de ranas","Desgarro"],g:"Coletazo"},
  "Contienda":{c:"Martillo del estrago",d:"Hacha de brasas",g:"Garra infernal"},
  "Ansia":{d:"Estoque del deseo",r:["Ballesta de súplicas","Ineludible"],g:"Garra infernal"},
  "Podredumbre":{d:"Hoja de la podre",r:["Honda de pústulas","Ruina"],g:"Garra infernal"},
@@ -73,11 +75,22 @@ const ARMAS={
  "Abisales":{d:"Arpón de bajamar",r:["Ballesta de coral","Certero"],g:"Empellón de marea"},
  "Oscuros":{c:"Lanza de sombra",d:"Alfanje de la noche",r:["Ballesta de la viuda","Tajo certero"],g:"Zarpa velada"},
  "Silvanos":{d:"Lanza de fresno",r:["Arco de savia","Desgarro"],g:"Zarcillo"},
- "Enanos":{c:"Martillo de la forja",d:"Hacha del yunque",r:["Ballesta de hierro negro","Ruina"],g:"Cabezazo"},
- "Forasteros":{c:"Lanza dracónica",d:"Espada de escamas",r:["Arco de cuerno de dragón","Certero"],g:"Puño de escama"},
- "Mercenarios":{c:"Pica de compañía",d:"Espada de alquiler",r:["Arco de contrato","Desgarro"],g:"Codazo"},
- "Humanos":{c:"Lanza del Imperio",d:"Espada de la legión",r:["Arcabuz imperial","Penetración(1)"],g:"Puñetazo"},
- "Pieles verdes":{c:"Chuzo de guerra",d:"Tajadera orca",r:["Arco de tripa","Tajo certero"],g:"Mamporro"}};
+ "Casa de la montaña":{c:"Pico de guerra",d:"Hacha de barba"},
+ "Aeronautas de las nubes":{d:"Sable de cubierta",r:["Arcabuz de góndola","Ruina"],g:"Culatazo"},
+ "Hijos del magma":{c:"Martillo de lava",d:"Hacha de ceniza",r:["Ballesta de obsidiana","Ruina"],g:"Puño de roca"},
+ "Hermandad del velo":{d:"Hoja gemela",r:["Ballesta de la mortaja","Certero"],g:"Zarpazo silente"},
+ "Guardia perpetua":{c:"Alabarda de centinela",d:"Espada del guardián"},
+ "Corte dracónica":{c:"Lanza de ala",d:"Cimitarra real",r:["Arco de colmillo","Certero"],g:"Zarpa dracónica"},
+ "Filos sin bandera":{c:"Chuzo de viaje",d:"Hoja de contrato"},
+ "Escudos de plata":{c:"Lanza de guardia",d:"Maza de plata"},
+ "Buscadores de reliquias":{d:"Pico de excavación",r:["Arcabuz de explorador","Desgarro"],g:"Pala"},
+ "Mano negra":{d:"Navaja de contrato",r:["Ballestilla de manga","Desgarro"],g:"Navaja"},
+ "Legión del Águila":{c:"Pilum del águila",d:"Gladio de la legión",r:["Mosquete de cohorte","Penetración(1)"],g:"Escudazo"},
+ "Casa del Engranaje":{d:"Espada de resorte",r:["Rifle de relojería","Penetración(1)"],g:"Llave inglesa"},
+ "Corte alada":{c:"Lanza celestial",d:"Espada del coro",r:["Arco de rayo","Penetración(1)"],g:"Puño de luz"},
+ "Orden de la Lanza":{d:"Mandoble de la orden",r:["Ballesta de torneo","Penetración(1)"],g:"Guantelete"},
+ "Clan del Hierro":{c:"Chuzo de hierro",d:"Hacha del clan",r:["Arco de cuerno","Tajo certero"],g:"Testarazo"},
+ "Horda menuda":{d:"Cuchillo mellado",r:["Honda de trapo","Tajo certero"],g:"Mordisco de goblin"}};
 function weaponFor(r,c){
   const A=ARMAS[r.wr?r.n:(r.cam?CAMINO_DE[r.cam][c.n]:r.n)]||{};
   if(r.n==="Bestias"&&["Mago","Hechicero","Brujo","Druida"].includes(c.n))return "Báculo del cenagal (A3, Canal de poder)";
@@ -207,36 +220,36 @@ const RG={
 "Lanzador":["Caster","Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."],
 /* reglas de raza */
 "Afortunado":["Lucky","Al disparar o cargar a enemigos a más de 9″ (disparo) o 6″ (carga), cada 6 natural al impactar causa 1 impacto extra."],
-"Alta cuna":["Highborn","+4″ de alcance al disparar y +2″ al cargar."],
+"Porte señorial":["Highborn","+4″ de alcance al disparar y +2″ al cargar."],
 "Paso firme":["Strider","Ignora los efectos del terreno difícil."],
 "Arrasar":["Ravage","Una vez por ronda, en su turno de golpear en cuerpo a cuerpo y antes de atacar, tira {x} dados (si no está fatigada). Por cada 6+ el objetivo sufre 1 herida."],
 "Asalto de la unión":["Union Assault","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
-"Asesino cuerpo a cuerpo":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."],
-"Bendición angélica":["Angelic Blessing","Cada herida que recibe se tira aparte: si es de un hechizo se ignora con 2+; si no, y la disparan o cargan desde lejos (más de 9″ o 6″), se ignora con 6+."],
-"Bestial":["Bestial","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Bucanero":["Buccaneer","+1 a impactar al disparar a enemigos a más de 9″."],
-"Celador":["Warden","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
+"Matagigantes":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."],
+"Aura sagrada":["Angelic Blessing","Cada herida que recibe se tira aparte: si es de un hechizo se ignora con 2+; si no, y la disparan o cargan desde lejos (más de 9″ o 6″), se ignora con 6+."],
+"Mordida cruel":["Mordida cruel","Al atacar, el objetivo repite los 6 naturales de Defensa."],
+"Puntería de corsario":["Buccaneer","+1 a impactar al disparar a enemigos a más de 9″."],
+"Piel de guardián":["Warden","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
 "Coraje bruto":["Brute Courage","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
-"Corredor":["Runner","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
+"Pie veloz":["Runner","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
 "Veterano de mil filos":["Battle-Hardened","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Destructor":["Destroyer","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
 "Emboscada":["Ambush","Puede apartarse antes del despliegue y entrar en cualquier ronda después de la primera, a más de 9″ de los enemigos. No toma objetivos esa ronda."],
 "Enloquecido":["Crazed","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
 "Equipo exótico":["Exotic Gear","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."],
-"Escabullirse":["Scurry","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
+"Escurridizo":["Scurry","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
 "Espíritu empíreo":["Empyrean Spirit","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
 "Esquiva":["Dodge","Mientras no esté fatigada, los enemigos tienen -1 a impactar contra ella en cuerpo a cuerpo."],
 "Etéreo":["Ethereal","Una vez por activación, antes de atacar, puede recolocarse hasta 6″. Si lo hace, se mueve -6″ al Avanzar y al Correr o Cargar hasta el final de esa activación."],
 "Experto versátil":["Versatile Expert","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar."],
 "Explorador":["Scout","Puede apartarse y desplegarse después de todas las demás unidades, a menos de 9″ de su zona y a más de 9″ de enemigos que no sean Exploradores."],
-"Feroz":["Ferocious","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
-"Furioso":["Furious","Al cargar, cada 6 natural al impactar causa 1 impacto extra."],
-"Guardián":["Guardian","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
+"Furia de horda":["Ferocious","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
+"Ira desatada":["Furious","Al cargar, cada 6 natural al impactar causa 1 impacto extra."],
+"Escudo vivo":["Guardian","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
 "Estirpe de guerra":["Royal Warrior","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
 "Acoso":["Harassing","Una vez por ronda puede moverse hasta 3″ después de disparar o de estar en cuerpo a cuerpo."],
-"Impávido":["Fearless","Cuando falla un chequeo de moral, tira un dado: con 4+ cuenta como superado."],
+"Sin miedo":["Fearless","Cuando falla un chequeo de moral, tira un dado: con 4+ cuenta como superado."],
 "Juramentado del draco":["Drakesworn","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
-"Juramento del Valle":["Vale Oath","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
+"Voto de honor":["Vale Oath","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
 "Legión real":["Royal Legion","+4″ de alcance al disparar y +2″ al cargar."],
 "Lento":["Slow","Se mueve -2″ al Avanzar y -4″ al Correr o Cargar."],
 "Ligado a la Contienda":["Warbound","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
@@ -246,22 +259,22 @@ const RG={
 "Luchador impredecible":["Unpredictable Fighter","En cuerpo a cuerpo tira un dado: con 1-3, AP(+1) en sus armas; con 4-6, +1 a impactar."],
 "Muro de escudos":["Hold the Line","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Miedo":["Fear","En cuerpo a cuerpo, los enemigos cuentan con +{x} a sus heridas al decidir quién gana el combate."],
-"Nacido de las sombras":["Shadowborn","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
-"Niebla lúgubre":["Gloom-Mist","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
+"Hijo de la penumbra":["Shadowborn","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
+"Bruma sombría":["Gloom-Mist","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
 "No muerto maldito":["Cursed Undead","Cada herida que recibe se ignora con 6+."],
 "Osificado":["Ossified","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
 "Cresta veloz":["Wave-Step","Al activarse, puede moverse hasta D3″ adicionales."],
 "Instinto salvaje":["Primal","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
 "Regeneración":["Regeneration","Cada herida que recibe se ignora con 5+."],
 "Resistencia a hechizos":["Spell Resistance","Las heridas de hechizos se ignoran con 2+; las demás, con 6+."],
-"Robusto":["Sturdy","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
+"Piel de roca":["Sturdy","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
 "Rápido":["Fast","Se mueve +2″ al Avanzar y +4″ al Correr o Cargar."],
 "Salvaje":["Savage","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
 "Saqueador":["Raider","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Tecnología Vinci":["Vinci Tech","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."],
+"Mecanismo adaptable":["Vinci Tech","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."],
 "Tenaz":["Tenacious","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
-"Travieso":["Mischievous","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Velo salvaje":["Wild Veil","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
+"Mala uva":["Mischievous","Al atacar, el objetivo repite los 6 naturales de Defensa."],
+"Manto del bosque":["Wild Veil","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
 "Volador":["Flying","Puede atravesar unidades y terreno, e ignora el terreno difícil y el peligroso."],
 /* reglas de arma con nombre nuevo (2026-12-01, petición de Nacho). Mismo inglés que las antiguas: el motor del tablero las entiende igual. Las antiguas se conservan para los héroes ya creados. */
 "Desgarro":["Shred","Cada vez que el objetivo saca un 1 natural al intentar bloquear, recibe 1 herida más."],

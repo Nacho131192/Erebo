@@ -374,11 +374,11 @@ function ctxOf(A,B,o){o=o||{};const gp=gap(A,B);return{melee:!!o.melee,charge:!!
 /* Reglas pasivas (heroes y enemigos). «Desde lejos» = disparo a más de 9″ o carga desde más de 6″. */
 const ruleHitL=(A,B,c)=>{const L=[];if(c.melee&&has(B,"Dodge")&&!isFat(B))L.push([`Esquiva de ${B.name}`,-1]);
  if(has(B,"Enhanced Empyrean Spirit")||B.g.ees||(c.far&&(has(B,"Empyrean Spirit")||has(B,"Changebound")||has(B,"Gloom-Mist"))))L.push([`Espíritu empíreo de ${B.name}`,-1]);
- if(c.melee&&A.g.vsp)L.push(["Espíritus feroces",1]);if(A.kind==="u"&&has(A,"Precision Feat")&&!A.g.pfUsed)L.push(["Hazaña de precisión",1]);if(!c.melee&&c.gap>9&&has(A,"Buccaneer"))L.push(["Bucanero",1]);return L};
+ if(c.melee&&A.g.vsp)L.push(["Espíritus feroces",1]);if(A.kind==="u"&&has(A,"Precision Feat")&&!A.g.pfUsed)L.push(["Hazaña de precisión",1]);if(!c.melee&&c.gap>9&&has(A,"Buccaneer"))L.push(["Puntería de corsario",1]);return L};
 const ruleHit=(A,B,c)=>ruleHitL(A,B,c).reduce((s,x)=>s+x[1],0);
-const ruleDefL=(T,c)=>{const L=[];if(c.far&&(has(T,"Sturdy")||has(T,"Tenacious")))L.push([has(T,"Sturdy")?"Robusto":"Tenaz",1]);if(has(T,"Shielded"))L.push(["Escudado",1]);return L};
+const ruleDefL=(T,c)=>{const L=[];if(c.far&&(has(T,"Sturdy")||has(T,"Tenacious")))L.push([has(T,"Sturdy")?"Piel de roca":"Tenaz",1]);if(has(T,"Shielded"))L.push(["Escudado",1]);return L};
 const ruleDef=(T,c)=>ruleDefL(T,c).reduce((s,x)=>s+x[1],0);   /* Shielded: +1 a la Defensa salvo contra hechizos (los hechizos usan autoHits, que no pasa por aquí) */
-const ruleApL=(A,T,c)=>{const L=[];if(c.far&&has(A,"Havocbound"))L.push(["Havocbound",1]);if(c.melee&&c.charge&&has(A,"Melee Slayer")&&T.tou>=3)L.push(["Asesino cuerpo a cuerpo",2]);return L};
+const ruleApL=(A,T,c)=>{const L=[];if(c.far&&has(A,"Havocbound"))L.push(["Havocbound",1]);if(c.melee&&c.charge&&has(A,"Melee Slayer")&&T.tou>=3)L.push(["Matagigantes",2]);return L};
 const ruleAp=(A,T,c)=>ruleApL(A,T,c).reduce((s,x)=>s+x[1],0);
 const ruleApRed=T=>(has(T,"Guardian")||has(T,"Warden")||has(T,"Ossified"))?1:0;
 const ruleRegen=T=>has(T,"Regeneration")?5:(has(T,"Cursed Undead")||has(T,"Plaguebound"))?6:0;
@@ -687,9 +687,9 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   let h=0,six=0;v.forEach(r=>{const hit=hitOk(r);if(hit){h++;if(r===6)six++}if(out.rolls.length<40)out.rolls.push({r,ok:hit})});
   const fatSix=fat?0:six;
   const xr=(cond,name)=>{if(cond&&fatSix>0){h+=fatSix;say(`${name}: +${fatSix} impacto${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} al impactar.`)}};
-  xr(melee&&o.charge&&hasR(A.rules,"Furious"),"Furioso (carga)");xr(wHas(w,"Surge"),`Oleada (${w.n})`);
+  xr(melee&&o.charge&&hasR(A.rules,"Furious"),"Ira desatada (carga)");xr(wHas(w,"Surge"),`Oleada (${w.n})`);
   xr(!melee&&(wHas(w,"Relentless")||has(A,"Relentless"))&&gap(A,B)>9,"Implacable (disparo a más de 9″)");
-  xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Feroz":has(A,"Savage")?"Salvaje":"Afortunado");
+  xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Furia de horda":has(A,"Savage")?"Salvaje":"Afortunado");
   if(fatSix>0&&(has(A,"Primal")||has(A,"Royal Warrior"))){let ex=0;for(let j=0;j<fatSix;j++)if(hitOk(d6()))ex++;h+=ex;say(`${has(A,"Primal")?"Instinto salvaje":"Estirpe de guerra"}: +${fatSix} ataque${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} → ${ex} impacto${ex!==1?"s":""} (los nuevos 6 no se encadenan).`)}
   const rend=wHas(w,"Rending")&&!fat?six:0;
   /* Críticos (regla de la casa, decisión de Nacho 2026-11-20): cada 6 natural al impactar es un crítico y ese impacto
@@ -728,7 +728,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   const dwh=[],aph=[],dB=defMod(T);if(dB)dwh.push(`Defensa(X), estado o evento ${sg(dB)}`);if(cv)dwh.push("cobertura +1");dwh.push(...fxWhy(T,"def",cT));ruleDefL(T,cT).forEach(x=>dwh.push(`${x[0]} ${sg(x[1])}`));
   aph.push(...fxWhy(A,"ap",cT));ruleApL(A,T,cT).forEach(x=>aph.push(`${x[0]} AP ${sg(x[1])}`));if(melee&&o.upf>=1&&o.upf<=3)aph.push("Luchador impredecible AP +1");
   if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
-  fxList(T,"apRed",cT).forEach(e=>aph.push(`${e.id||"efecto"} AP −${e.v}`));if(ruleApRed(T))aph.push("Guardián/Celador AP −1");
+  fxList(T,"apRed",cT).forEach(e=>aph.push(`${e.id||"efecto"} AP −${e.v}`));if(ruleApRed(T))aph.push("Escudo vivo / Piel de guardián AP −1");
   const rrw=[];if(wHas(w,"Bane"))rrw.push("Perdición");if(has(A,"Mischievous")||has(A,"Bestial")||has(A,"Raider"))rrw.push("regla del atacante");if(wHas(w,"Smash")&&w.rng>0&&gap(A,T)>w.rng/2)rrw.push("Aplastar");
   const whyTxt=[dwh.length?`A la defensa: ${dwh.join(", ")}`:"",aph.length?`AP: ${aph.join(", ")}`:"",rrw.length?`repite los 6 de defensa (${rrw.join(", ")})`:""].filter(Boolean).join(" · ");
   const v=await rollDice({n:hitsN,own:ownT,ph:"def",by:T.id,groups,title:`${T.name} se defiende de ${A.name}`,
