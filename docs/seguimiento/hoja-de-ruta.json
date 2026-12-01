@@ -1,1168 +1,1534 @@
 {
   "file": "hoja-de-ruta.pdf",
-  "title": "Hoja de ruta del tablero virtual",
-  "subtitle": "El Pueblo Sin Nombre · Misión 1 · el juego base · actualizado el 1-12-2026",
-  "live": "Documento vivo: todo lo que hay aquí sigue pendiente de trabajo y se irá revisando, tachando y ampliando. Marca la casilla de cada punto cuando esté hecho.",
-  "legend": "[Oficial] = Core Rules o Campaign Builder de OPR.   [Casa] = regla de la casa.   Una fase cada vez; dentro de cada fase, un punto cada vez. Al acabar cada punto: probar en el navegador, apuntarlo en CLAUDE.md y hacer commit en prueba-juego.",
+  "title": "Hoja de ruta completa · Érebo — El Pueblo Sin Nombre",
+  "subtitle": "De la web actual a un juego publicado en Steam · estado revisado el 1-12-2026",
+  "live": "Documento vivo: marca la casilla de cada punto cuando esté hecho. Esfuerzo: S = días · M = 1-3 semanas · L = 1-2 meses · XL = varios meses.",
+  "legend": "[Oficial] = regla de OPR.   [Casa] = regla de la casa.   [Bloqueante] = hay que decidirlo antes de seguir. Respeta las reglas permanentes de CLAUDE.md: español, tinta y acuarela, solo herramientas gratuitas/open source (preguntar antes de instalar), «Neth» nunca visible hasta la misión 6.",
   "check_label": "Hecho",
   "notes_label": "Notas",
   "sections": [
     {
-      "id": "f0",
-      "title": "Fase 0 · Asentar lo que ya hay",
-      "goal": "Revisar lo hecho en los últimos commits y ajustarlo a lo acordado.",
-      "items": [
-        {
-          "id": "f0-alerta",
-          "tag": "Casa",
-          "done": true,
-          "text": "Alerta: dado al final de la ronda (1-5 = +1, 6 = +2). Sin enemigos en la mesa no se tira: cartel y +2 [Oficial]."
-        },
-        {
-          "id": "f0-contacto",
-          "tag": "Casa",
-          "done": true,
-          "text": "Distancia de contacto 1,5 pulgadas por dentro; los textos dicen siempre 1 pulgada."
-        },
-        {
-          "id": "f0-moral",
-          "tag": "Casa",
-          "done": true,
-          "text": "Moral: los héroes no tiran; unidad de varias miniaturas, cuando le queda una; de una miniatura, al perder 2/3 de sus heridas. Si falla, huye."
-        },
-        {
-          "id": "f0-ataques",
-          "tag": "",
-          "done": true,
-          "text": "Ataques de las unidades enemigas: la A del perfil es de la unidad entera y se reparte entre sus miniaturas."
-        },
-        {
-          "id": "f0-tough",
-          "tag": "",
-          "done": false,
-          "text": "Heridas (Tough) de las unidades de varias miniaturas: decidir si son por miniatura o de la unidad entera (ver la lista de revisión)."
-        },
-        {
-          "id": "f0-pruebas",
-          "tag": "",
-          "done": false,
-          "text": "Probar lo que nunca se probó: Cargar con la bandeja de dados, varios héroes a la vez, tiradas grandes, varias oleadas."
-        },
-        {
-          "id": "f0-claude",
-          "tag": "",
-          "done": true,
-          "text": "Poner CLAUDE.md al día con todo lo anterior."
-        }
-      ],
-      "done_when": "Una partida de 3-4 rondas sin objetivos funciona según la norma acordada.",
-      "notes": ""
-    },
-    {
-      "id": "f05",
-      "title": "Fase 0.5 · Combate a distancia",
-      "goal": "Terminar el combate de héroes y enemigos con las armas a distancia.",
-      "items": [
-        {
-          "id": "f05-heroe",
-          "tag": "Oficial",
-          "done": true,
-          "text": "El héroe dispara con Mantener o tras Avanzar; elige el arma si tiene varias. Una sola arma por acción [Casa]."
-        },
-        {
-          "id": "f05-ia",
-          "tag": "Casa",
-          "done": true,
-          "text": "La IA elige arma: al azar en dificultad 1-2; la de más daño esperado en 3-4."
-        },
-        {
-          "id": "f05-reglas",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Reglas de las armas: Blast (reparto y tope por miniaturas), Indirect, Unstoppable, Rending, Reliable, Relentless, Stealth, noche y alba."
-        },
-        {
-          "id": "f05-disparar",
-          "tag": "",
-          "done": true,
-          "text": "Botón Disparar en el panel del héroe (Mantener ya solo se queda quieto)."
-        },
-        {
-          "id": "f05-dadosia",
-          "tag": "Casa",
-          "done": true,
-          "text": "Los dados de los enemigos (ataque y defensa) los tira siempre la IA; el jugador solo tira los de sus héroes."
-        },
-        {
-          "id": "f05-criticos",
-          "tag": "Casa",
-          "done": true,
-          "text": "Críticos: cada 6 natural al impactar solo se salva con otro 6, para héroes y enemigos."
-        },
-        {
-          "id": "f05-contador",
-          "tag": "",
-          "done": true,
-          "text": "Contador de acciones en la tarjeta de cada héroe (le quedan, gastadas, perdidas y la extra con 3 de poder)."
-        },
-        {
-          "id": "f05-cobertura",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Cobertura: las casas cortan la línea de visión (no se dispara detrás); el terreno bajo (el pozo, y lo que se añada: muros, arbustos) da +1 a la defensa contra disparos y se puede disparar a través. Blast la ignora [Casa]."
-        }
-      ],
-      "done_when": "Héroes e IA disparan con sus armas reales y los dados salen como dice la norma.",
-      "notes": ""
-    },
-    {
-      "id": "f1",
-      "title": "Fase 1 · Objetivo principal: los dos rastros",
-      "goal": "Hecho el 20-11-2026 salvo el efecto del diario, que espera a la pelea de jefe.",
-      "items": [
-        {
-          "id": "f1-marcadores",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Colocar los 2 rastros como braseros: un cuadrante distinto cada uno, pegados a una casa, a 7 pulgadas o más de los límites de los cuadrantes y a 10 pulgadas o más de los héroes desplegados. [Oficial/Casa]"
-        },
-        {
-          "id": "f1-descubrir",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Acción «Recuperar rastro» (habilidad): a 1 pulgada de un rastro, tirada de Voluntad (2 de poder para superarla); el brasero se enciende."
-        },
-        {
-          "id": "f1-sinatajo",
-          "tag": "Casa",
-          "done": true,
-          "text": "El principal solo se cumple al recuperar los 2 rastros (sin la tirada de 5+)."
-        },
-        {
-          "id": "f1-diario",
-          "tag": "Casa",
-          "done": false,
-          "text": "Diario del olvidado: lo lleva quien retira el último (ya se anota y se avisa); falta el AP(1) contra el Heraldo, que va con la pelea de jefe."
-        },
-        {
-          "id": "f1-contador",
-          "tag": "",
-          "done": true,
-          "text": "Contador «Rastros n/3» en el panel y en el registro."
-        }
-      ],
-      "done_when": "Se pueden retirar los tres rastros y el juego anuncia el principal cumplido.",
-      "notes": ""
-    },
-    {
-      "id": "f2",
-      "title": "Fase 2 · Fichas de búsqueda y cofres",
+      "id": "s1",
+      "title": "Fase 0 · Decisiones bloqueantes (antes de escribir más código)",
       "goal": "",
       "items": [
         {
-          "id": "f2-fichas",
-          "tag": "Oficial",
+          "id": "n1-0",
+          "tag": "Bloqueante",
           "done": false,
-          "text": "Colocar D3 + número de héroes fichas de búsqueda."
+          "text": "Licencia de las reglas OPR. Comprobar los términos de uso comercial de One Page Rules (Age of Fantasy: Quest) y de las reglas de Wakiisen/creador de héroes. Una cosa es una herramienta fan gratuita y otra venderlo en Steam. Si no se permite: pedir permiso por escrito, o sustituir las reglas por un sistema propio inspirado (cambia nombres, tablas y textos). S pero decide todo el proyecto."
         },
         {
-          "id": "f2-abrir",
-          "tag": "Oficial",
+          "id": "n1-1",
+          "tag": "Bloqueante",
           "done": false,
-          "text": "Abrirlas con una acción (Descubrir)."
+          "text": "Ambientación propia y marcas. Revisar que Érebo, las razas (hay muchas con aire de Warhammer: demonios del Caos, hombres-rata, hombres-bestia, saurios…) y los nombres de clase/facción no infrinjan propiedad ajena. Para vender hay que renombrar o rediseñar lo que sea reconocible. M"
         },
         {
-          "id": "f2-tablas",
-          "tag": "Casa",
+          "id": "n1-2",
+          "tag": "Bloqueante",
           "done": false,
-          "text": "Tabla de contenido y subtablas: peligro, elixires, bombas, pociones, tesoro maldito (5×D de oro y un Borrado débil)."
+          "text": "Arte generado con IA. Steam exige declarar el uso de IA generativa en el contenido. Decidir: declararlo y mantener la política, o sustituir por arte propio/ilustrador. Revisar la licencia de uso comercial de Pollinations y de cada modelo ( flux , z-image-turbo ). S"
         },
         {
-          "id": "f2-usar",
+          "id": "n1-3",
           "tag": "",
           "done": false,
-          "text": "Inventario del héroe y usar objetos en la partida."
+          "text": "Definir el producto: ¿juego en solitario contra IA con campaña guardada (recomendado), o herramienta para jugar en mesa física? Esta hoja de ruta asume lo primero."
+        },
+        {
+          "id": "n1-4",
+          "tag": "",
+          "done": false,
+          "text": "Alcance del lanzamiento 1.0: propuesta realista = campaña I completa (6 misiones) + creador de héroes + modos extra. Todo lo demás, a Early Access o DLC."
+        },
+        {
+          "id": "n1-5",
+          "tag": "",
+          "done": false,
+          "text": "Modelo de negocio y precio objetivo. Decidir demo gratuita (misión 1) + juego completo de pago."
+        },
+        {
+          "id": "n1-6",
+          "tag": "",
+          "done": false,
+          "text": "Plataformas: Windows primero; Linux/Steam Deck después; macOS opcional (exige firma y notarización de pago). Móvil fuera del 1.0."
+        },
+        {
+          "id": "n1-7",
+          "tag": "",
+          "done": false,
+          "text": "Nombre del juego (el título de Steam debe poder registrarse y no estar en uso). Comprobar disponibilidad y dominio."
+        },
+        {
+          "id": "n1-8",
+          "tag": "",
+          "done": false,
+          "text": "Presupuesto de tiempo y herramientas y qué se subcontrata (música, ilustración, QA)."
         }
       ],
-      "done_when": "Un héroe abre un cofre, guarda lo que sale y lo usa.",
-      "notes": ""
+      "notes": "Nada de esta fase está decidido todavía. El proyecto funciona de hecho como juego en solitario contra la IA con campaña guardada en el navegador (base de la decisión 1.3), pero no está confirmado."
     },
     {
-      "id": "f3",
-      "title": "Fase 3 · Objetivo secundario",
+      "id": "s2",
+      "title": "Fase 1 · 1.1 Cerrar el pendiente documentado ( docs/seguimiento/*.json )",
       "goal": "",
       "items": [
         {
-          "id": "f3-preparar",
-          "tag": "Casa",
-          "done": true,
-          "text": "Se activa al cumplir el principal. Único secundario: «Contener el Olvido»."
+          "id": "n2-0",
+          "tag": "",
+          "done": false,
+          "text": "Decidir y aplicar Tough de unidades de varias miniaturas (por miniatura o unidad entera). S"
         },
         {
-          "id": "f3-seis",
+          "id": "n2-1",
           "tag": "",
           "done": true,
-          "text": "Programar «Contener el Olvido» (versión actual): tirada de Voluntad con un héroe a 3 pulgadas o menos del pozo y sin ningún enemigo a menos de 5 pulgadas del pozo. Si falla, puede gastar 2 de poder."
+          "text": "Moral: qué pasa al fallar (huir vs. Aturdido), cuándo se tira (mitad o menos, también héroes) y Tough 9+ con D3 heridas. S"
         },
         {
-          "id": "f3-aviso",
+          "id": "n2-2",
+          "tag": "",
+          "done": false,
+          "text": "Contraataque en melé [Oficial]: el defensor devuelve golpes; Counter. M"
+        },
+        {
+          "id": "n2-3",
+          "tag": "",
+          "done": false,
+          "text": "Terreno: regla de «la mayoría» de miniaturas dentro; peligroso en unidades. S"
+        },
+        {
+          "id": "n2-4",
           "tag": "",
           "done": true,
-          "text": "Marcador o condición en el mapa y aviso al cumplirlo: anillo de 5 pulgadas en el pozo, acción en la columna de acciones, caja en objetivos y cartel al cumplirlo."
+          "text": "Arma por acción: decidir entre una sola arma [Casa] o todas las armas [Oficial]. S"
+        },
+        {
+          "id": "n2-5",
+          "tag": "",
+          "done": true,
+          "text": "Derrota (todos inconscientes) con repetición del capítulo. S"
+        },
+        {
+          "id": "n2-6",
+          "tag": "",
+          "done": true,
+          "text": "Marcar misión cumplida en el mapa de misiones. S"
+        },
+        {
+          "id": "n2-7",
+          "tag": "",
+          "done": true,
+          "text": "Quitar el botón temporal «Cumplir objetivo principal (prueba)». S"
+        },
+        {
+          "id": "n2-8",
+          "tag": "",
+          "done": false,
+          "text": "Verificar el bug móvil del selector de misiones en un móvil real (parpadeo y reinicio). S"
         }
       ],
-      "done_when": "Se pueden jugar y cumplir los 6 secundarios.",
-      "notes": ""
+      "notes": "Hecho: moral con huida, una sola arma por acción [Casa], derrota (ventana «Todos han caído» con reiniciar), misión «Cumplida» en el mapa y botón de prueba quitado. Abierto: Tough de unidades de varias miniaturas (decisión en la lista de revisión), contraataque en melé (no está), regla de «la mayoría» en el terreno, bug móvil resuelto pero sin verificar en un móvil real."
     },
     {
-      "id": "f4",
-      "title": "Fase 4 · Escapar, derrota y recompensas",
+      "id": "s3",
+      "title": "Fase 1 · 1.2 Pruebas que nunca se hicieron",
       "goal": "",
       "items": [
         {
-          "id": "f4-escapar",
-          "tag": "Casa",
-          "done": true,
-          "text": "Escapar del pueblo: zona de escape de 6 pulgadas en la esquina más alejada de los héroes, que aparece al cumplir el principal. Dentro, escapan con XP y oro; fuera, la misión se da por finalizada sin XP ni oro (con aviso)."
-        },
-        {
-          "id": "f4-derrota",
-          "tag": "Oficial",
-          "done": false,
-          "text": "Derrota: todos inconscientes a la vez; se repite el capítulo."
-        },
-        {
-          "id": "f4-xp",
-          "tag": "Oficial",
-          "done": true,
-          "text": "XP (2×D principal, D secundario, 2×D+1 Heraldo, máximo 5×D) y oro de 5×D al escapar. [Oficial/Casa]"
-        },
-        {
-          "id": "f4-recuperar",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Al escapar, los héroes vivos recuperan todas las heridas y todo el poder (decisión de Nacho, más que las 3 y 3 oficiales)."
-        },
-        {
-          "id": "f4-mapa",
+          "id": "n3-0",
           "tag": "",
           "done": false,
-          "text": "Marcar la misión cumplida en el mapa de misiones."
+          "text": "Carga con la bandeja de dados, varios héroes a la vez, tiradas grandes, varias oleadas. M"
+        },
+        {
+          "id": "n3-1",
+          "tag": "",
+          "done": false,
+          "text": "Pelea del Heraldo completa en las cuatro dificultades. M"
+        },
+        {
+          "id": "n3-2",
+          "tag": "",
+          "done": false,
+          "text": "Dados reales de Ataque de cruce, Cosecha, Escudado, Emboscada con varios héroes. S"
+        },
+        {
+          "id": "n3-3",
+          "tag": "",
+          "done": false,
+          "text": "Zoom y táctil en pantalla táctil real. S"
         }
       ],
-      "done_when": "HITO: la Misión 1 se puede jugar entera en la aplicación (sin jefe).",
-      "notes": ""
+      "notes": "Nada de esto se ha probado todavía con dados reales ni en pantalla táctil real."
     },
     {
-      "id": "f5",
-      "title": "Fase 5 · Más acciones de los héroes",
+      "id": "s4",
+      "title": "Fase 1 · 1.3 Deuda técnica (necesaria para crecer y para empaquetar)",
       "goal": "",
       "items": [
         {
-          "id": "f5-generales",
-          "tag": "Oficial",
-          "done": false,
-          "text": "Acciones generales: Empujar (descartado por decisión de Nacho: no se añade a la aplicación)."
-        },
-        {
-          "id": "f5-escabullirse",
-          "tag": "Casa",
-          "done": true,
-          "text": "Escabullirse (regla de la casa): con un enemigo a 1″ o menos, tirada de Destreza; si la pasa, se mueve hasta D3″ y acaba a más de 1″ de los enemigos. Si falla, puede gastar 2 de poder."
-        },
-        {
-          "id": "f5-revivir",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Revivir a un aliado inconsciente (Core Rules): acción de habilidad y 3 de poder, a 3″ o menos; le devuelve 3 heridas. Sin tirada. Si hay varios, el jugador elige a cuál."
-        },
-        {
-          "id": "f5-habilidades",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Habilidades del héroe: se usan desde el panel y las ventanas (ver la fase 5.5)."
-        },
-        {
-          "id": "f5-panel",
+          "id": "n4-0",
           "tag": "",
           "done": false,
-          "text": "Panel de acciones que solo muestra lo que se puede hacer en ese momento."
+          "text": "final-tpl.html mezcla CSS+HTML+JS; partir en módulos (motor de reglas, IA, UI, datos, audio). Sin romper build.py . L"
+        },
+        {
+          "id": "n4-1",
+          "tag": "",
+          "done": false,
+          "text": "Separar motor de reglas de la interfaz para poder probarlo sin navegador. L"
+        },
+        {
+          "id": "n4-2",
+          "tag": "",
+          "done": false,
+          "text": "Tests automáticos del motor (tiradas con semilla fija, casos de reglas, regresión). Imprescindible antes de añadir 200 habilidades más. L"
+        },
+        {
+          "id": "n4-3",
+          "tag": "",
+          "done": false,
+          "text": "RNG con semilla y registro de partida (reproducible para depurar y para repeticiones). M"
+        },
+        {
+          "id": "n4-4",
+          "tag": "",
+          "done": false,
+          "text": "Sistema de datos externos (JSON) para héroes, enemigos, armas, habilidades, eventos, textos. M"
+        },
+        {
+          "id": "n4-5",
+          "tag": "",
+          "done": false,
+          "text": "Capa de guardado versionado con migraciones (hoy localStorage sin versión robusta). M"
+        },
+        {
+          "id": "n4-6",
+          "tag": "",
+          "done": false,
+          "text": "Integración continua local (lint + tests + build) y control de versiones con etiquetas. S"
+        },
+        {
+          "id": "n4-7",
+          "tag": "",
+          "done": false,
+          "text": "Reducir el peso: 337 MB de assets → optimizar (WebP/AVIF, audio comprimido, atlas). M"
         }
       ],
-      "done_when": "",
+      "notes": "Parcial: la web ya se parte en archivos de plantilla (tablero, creador, hub, manuscrito, taberna…) que une build.py, y hay JSON de datos (héroes, habilidades, reglas, hechizos, traducciones), pero final-tpl.html sigue mezclando CSS, HTML y JS. No hay tests, ni semilla de RNG, ni guardado versionado; una sola etiqueta de git. Los assets pesan hoy unos 45 MB (src/img 21 MB + assets 24 MB), no 337 MB."
+    },
+    {
+      "id": "s5",
+      "title": "Fase 2 · Cerrar el motor de juego: héroes, enemigos, armas",
+      "goal": "La meta es una matriz de verificación: cada habilidad, regla, arma y hechizo tiene (a) descripción en español, (b) implementación, (c) prueba automática, (d) estado en la matriz.",
+      "items": [],
       "notes": ""
     },
     {
-      "id": "f55",
-      "title": "Fase 5.5 · Reglas y habilidades de héroes y enemigos",
-      "goal": "Catálogo en español e inglés, ventanita al pulsar, uso de las habilidades y reglas pasivas en el combate.",
-      "items": [
-        {
-          "id": "f55-ventana",
-          "tag": "",
-          "done": true,
-          "text": "Ventana al pulsar una regla o habilidad (héroes, enemigos y reglas de armas): qué significa y si el tablero la aplica sola."
-        },
-        {
-          "id": "f55-uso",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Usar habilidades de héroe: tirada de su característica (1 de poder si falla), objetivos a su alcance, poder X, y la pestaña se resalta mientras el efecto está activo."
-        },
-        {
-          "id": "f55-dotes",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Dotes de clase: una vez por partida, al activarse, sin acción ni tirada."
-        },
-        {
-          "id": "f55-efectos",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Efectos de las habilidades: bonos y penalizadores, impactos y heridas extra, curas, poder, empujar y atraer, moral de enemigos, colocarse, cargar o disparar al instante y acciones encadenadas."
-        },
-        {
-          "id": "f55-pasivas",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Reglas pasivas: Ferocious, Mischievous, Dodge, Parry, Brace, Deadly, Wild Veil, Guardian, Sturdy, Runner y otras 40, tanto para enemigos como para héroes (los del creador, en español)."
-        },
-        {
-          "id": "f55-registro",
-          "tag": "",
-          "done": true,
-          "text": "Registro de actividad: los nombres de habilidades, dotes y reglas salen subrayados y al pulsarlos se abre su ventana."
-        },
-        {
-          "id": "f55-scout",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Scout: un solo uso al desplegarse (hasta 9″), la IA lo usa siempre en dificultad 3-4 y una de cada dos veces en 1-2; héroes con Scout, hasta 19″ de su esquina."
-        },
-        {
-          "id": "f55-descr",
-          "tag": "",
-          "done": false,
-          "text": "Descripciones que faltan: Instinctive, Hero, Caster Group, Good Fighter, Takedown Strike, Takedown, Bounding, Crossing Attack y Traversal."
-        },
-        {
-          "id": "f55-zonas",
-          "tag": "",
-          "done": false,
-          "text": "Marcadores temporales de las habilidades (nube de niebla, espinas, grasa, humo, fuego…): 14 se resuelven a mano. Las zonas de terreno ya funcionan con los eventos de la Ruptura; falta enlazarlas con estas habilidades."
-        },
-        {
-          "id": "f55-fichas",
-          "tag": "",
-          "done": false,
-          "text": "Habilidades de fichas de búsqueda (Inspeccionar, Pájaro rastreador, Visión mental, Juego de manos): esperan a la fase 2."
-        },
-        {
-          "id": "f55-hechizos",
-          "tag": "",
-          "done": false,
-          "text": "Habilidades de hechizos (unas 20): esperan a la fase 7."
-        },
-        {
-          "id": "f55-resto",
-          "tag": "",
-          "done": false,
-          "text": "Reglas de raza sin aplicar: despliegue (Scout, Ambush, Union Assault…), ataques extra (Crazed, Primal, Royal Warrior), Ravage, Hostigador, Etéreo, Equipo exótico y similares que se eligen al activarse."
-        },
-        {
-          "id": "f55-monturas",
-          "tag": "",
-          "done": false,
-          "text": "Monturas: los goblins en lobo llevan una montura de araña cuya regla es Scout (un solo uso al desplegarse, no cambia el movimiento). Aplicado: la IA lo usa siempre en dificultad 3-4 y una de cada dos veces en 1-2."
-        }
-      ],
-      "done_when": "",
-      "notes": ""
-    },
-    {
-      "id": "f6",
-      "title": "Fase 6 · Terreno y enemigos más listos",
+      "id": "s6",
+      "title": "Fase 2 · 2.1 Héroes",
       "goal": "",
       "items": [
         {
-          "id": "f6-terreno",
-          "tag": "Oficial",
+          "id": "n6-0",
+          "tag": "",
           "done": false,
-          "text": "Terreno en la mesa «Sala de guerra» (cobertura, difícil y peligroso) y línea de visión más fina. El tablero virtual ya lo tiene (fase 12)."
+          "text": "Matriz 12 clases × 46 razas: perfil, habilidades iniciales, progresión por nivel hasta el máximo. L"
         },
         {
-          "id": "f6-ambush",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Ambush (D3 rondas después, a 6 pulgadas de un Objetivo de IA) y Scout."
+          "id": "n6-1",
+          "tag": "",
+          "done": false,
+          "text": "Implementar y probar todas las habilidades de clase (hoy hay descripciones sin aplicar: Instinctive, Hero, Caster Group, Good Fighter, Takedown Strike, Bounding, Crossing Attack, Traversal…). L"
         },
         {
-          "id": "f6-sorpresas",
-          "tag": "Casa",
+          "id": "n6-2",
+          "tag": "",
           "done": false,
-          "text": "Sorpresas por oleada (unidad con Ambush; Caster que da +1 a los Borrados)."
+          "text": "Reglas de raza sin aplicar: Scout, Ambush, Union Assault, Crazed, Primal, Royal Warrior, Ravage, Hostigador, Etéreo… L"
         },
         {
-          "id": "f6-objia",
-          "tag": "Oficial",
+          "id": "n6-3",
+          "tag": "",
           "done": false,
-          "text": "Objetivos de IA: la IA protege los marcadores en vez de ir siempre al héroe más cercano."
+          "text": "Magia de héroes: fichas de hechizo, poder, alcance, tirada, resistencia a hechizos del enemigo, ~20 habilidades de hechizo pendientes. L"
         },
         {
-          "id": "f6-cohesion",
-          "tag": "Oficial",
+          "id": "n6-4",
+          "tag": "",
           "done": false,
-          "text": "Cohesión por miniatura, si hace falta."
+          "text": "Estados completos (Aturdido, Afligido, Enfermo, Debilitado, Afectado, Inconsciente) con duración e iconos. M"
+        },
+        {
+          "id": "n6-5",
+          "tag": "",
+          "done": false,
+          "text": "Acciones especiales por clase y panel que solo muestra lo posible en ese momento. M"
+        },
+        {
+          "id": "n6-6",
+          "tag": "",
+          "done": false,
+          "text": "Subida de nivel: elección de habilidades, ramas, reasignación (respec). M"
+        },
+        {
+          "id": "n6-7",
+          "tag": "",
+          "done": false,
+          "text": "Compañeros (héroes de historia que se unen a la mesa: p. ej. Orwen Savia): control, IA y arco narrativo. M"
         }
       ],
-      "done_when": "",
-      "notes": ""
+      "notes": "Parcial: Magia de héroes funciona (fichas, poder, alcance, tirada y Resistencia a hechizos del enemigo; Suprimir y Silencio ya aplicados), pero quedan unas 20 habilidades de hechizos y fichas a mano. Estados Aturdido, Afligido, Enfermo, Debilitado y Afectado existen; faltan iconos y duraciones revisadas. Subida de nivel 1-20 con elección de mejora y habilidad hecha; faltan ramas y reasignación. Reglas de raza: Scout, Ambush y otras ya van; faltan Union Assault, Crazed, Primal, Royal Warrior y más."
     },
     {
-      "id": "f7",
-      "title": "Fase 7 · Magia",
-      "goal": "Va antes del jefe porque el Heraldo lanza hechizos.",
-      "items": [
-        {
-          "id": "f7-heroes",
-          "tag": "Oficial",
-          "done": false,
-          "text": "Caster de los héroes: fichas de hechizo, poder, alcance y tirada."
-        },
-        {
-          "id": "f7-ia",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Caster de la IA: elige un hechizo al azar y gasta todas sus fichas."
-        }
-      ],
-      "done_when": "",
-      "notes": ""
-    },
-    {
-      "id": "f8",
-      "title": "Fase 8 · Pelea de jefe (opcional)",
+      "id": "s7",
+      "title": "Fase 2 · 2.2 Enemigos",
       "goal": "",
       "items": [
         {
-          "id": "f8-activar",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Se activa tras los dos objetivos; al final de esa ronda llega una oleada de doble valor y no entran más refuerzos."
-        },
-        {
-          "id": "f8-heraldo",
-          "tag": "Casa",
+          "id": "n7-0",
+          "tag": "",
           "done": false,
-          "text": "Heraldo del Umbral en el tablero: vida (Tough) según dificultad y número de héroes, Fear, Stealth, Caster, aparece en la zona de escape al luchar contra él. Sus hechizos (Olvido, Borrado, Silencio) ya se aplican solos con el Caster de la IA (23-11-2026)."
+          "text": "Ejército de los Borrados completo ( docs/ejercito-borrados-es.md ): todas las unidades en el motor. L"
         },
         {
-          "id": "f8-tough9",
-          "tag": "Oficial",
+          "id": "n7-1",
+          "tag": "",
           "done": false,
-          "text": "No queda Aturdido con Tough 9+; cada moral fallida le hace D3 heridas."
+          "text": "Bestiario por misión: cultistas, Borrados, animales, olvidados, unidades de bosque y cripta. L"
         },
         {
-          "id": "f8-diario",
-          "tag": "Casa",
-          "done": true,
-          "text": "El Diario del olvidado da +1 de AP contra el Heraldo en la pelea de jefe. [Casa]"
+          "id": "n7-2",
+          "tag": "",
+          "done": false,
+          "text": "IA mejor: proteger objetivos, focalizar, flanquear, retirarse, usar cobertura, respetar Fear/Stealth/Caster. L"
         },
         {
-          "id": "f8-final",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Final con el Heraldo desaparecido: XP y oro extra según la tabla de la misión I (+1 de XP y +5 de oro por héroe). [Oficial/Casa]"
+          "id": "n7-3",
+          "tag": "",
+          "done": false,
+          "text": "Jefes con fases: Heraldo (hechizos Olvido/Borrado/Silencio), el Umbral, jefe de misión 6; mecánicas únicas, telegrafiado, invocaciones. L"
+        },
+        {
+          "id": "n7-4",
+          "tag": "",
+          "done": false,
+          "text": "Élites y campeones aleatorios con modificadores (afijos) para rejugabilidad. M"
+        },
+        {
+          "id": "n7-5",
+          "tag": "",
+          "done": false,
+          "text": "Equilibrado por dificultad (Principiante → Legendario; desbloquear Abisal). L"
         }
       ],
-      "done_when": "HITO: la Misión 1 completa, con jefe.",
-      "notes": ""
+      "notes": "Parcial: las tablas del ejército (18 unidades base y 36 variantes) y sus reglas ya están en el tablero; falta aplicar el PDF nuevo del ejército cuando lo pase Nacho. Heraldo con hechizos y Lanzador por dificultad aplicados (2026-12-01); no hay fases de jefe. IA con arma, Scout, Ambush y Etéreo; faltan proteger objetivos, flanquear y retirarse."
     },
     {
-      "id": "f9",
-      "title": "Fase 9 · Pulido",
+      "id": "s8",
+      "title": "Fase 2 · 2.3 Armas y equipo",
       "goal": "",
       "items": [
         {
-          "id": "f9-equilibrio",
+          "id": "n8-0",
           "tag": "",
           "done": false,
-          "text": "Equilibrio: probar las dificultades (hay 5; la quinta, Abisal, está bloqueada) y la vida del Heraldo."
+          "text": "Catálogo completo: armas cuerpo a cuerpo y a distancia, reglas (Blast, Indirect, Rending, Reliable, Relentless, Unstoppable…), todas verificadas. L"
         },
         {
-          "id": "f9-narracion",
+          "id": "n8-1",
           "tag": "",
           "done": false,
-          "text": "Narración de cada ronda dentro del tablero."
+          "text": "Armaduras, escudos, anillos, amuletos, reliquias con efectos. M"
         },
         {
-          "id": "f9-arte",
+          "id": "n8-2",
           "tag": "",
           "done": false,
-          "text": "Parte artística (fichas, sonido), móvil y táctil. El mapa del continente está archivado: ver la fase 11."
+          "text": "Rareza y objetos únicos de campaña (diario del olvidado, corazón de raíz…). M"
         },
         {
-          "id": "f9-mesa",
+          "id": "n8-3",
           "tag": "",
           "done": false,
-          "text": "Decidir si el tablero virtual sustituye a la mesa o conviven."
+          "text": "Objetos consumibles: poción, elixires, bombas, usables en cualquier turno y en la pelea de jefe. M"
+        },
+        {
+          "id": "n8-4",
+          "tag": "",
+          "done": false,
+          "text": "Durabilidad/encantamientos/mejoras en el herrero (opcional, valorar). M"
+        },
+        {
+          "id": "n8-5",
+          "tag": "",
+          "done": false,
+          "text": "Munición o recarga (si se decide). S"
         }
       ],
-      "done_when": "",
+      "notes": "Parcial: armas con Blast, Indirect, Unstoppable, Rending, Reliable, Relentless y Stealth ya aplicadas; pociones, elixires y bombas funcionan (una acción las bombas), pero sin armaduras ni anillos y sin probar el uso durante la pelea de jefe."
+    },
+    {
+      "id": "s9",
+      "title": "Fase 2 · 2.4 Terreno y mundo",
+      "goal": "",
+      "items": [
+        {
+          "id": "n9-0",
+          "tag": "",
+          "done": false,
+          "text": "Terreno completo: cobertura, difícil, peligroso, línea de visión fina, altura, ruinas, agua, puertas. L"
+        },
+        {
+          "id": "n9-1",
+          "tag": "",
+          "done": false,
+          "text": "Elementos interactivos: palancas, cofres, trampas, altares, puertas cerradas, hogueras. M"
+        },
+        {
+          "id": "n9-2",
+          "tag": "",
+          "done": false,
+          "text": "Clima y hora (noche/alba/día ya existe): niebla, lluvia, efectos del Olvido. M"
+        },
+        {
+          "id": "n9-3",
+          "tag": "",
+          "done": false,
+          "text": "Mapas por misión con editor de escenarios interno. L"
+        }
+      ],
+      "notes": "Parcial: cobertura, terreno difícil y peligroso, línea de visión por casas, terreno de la Ruptura y cofres (fichas de búsqueda) ya van. Faltan altura, agua, puertas, palancas y trampas; solo hay noche/alba/día, sin clima."
+    },
+    {
+      "id": "s10",
+      "title": "Fase 3 · Sistemas de juego de rol (lo que un RPG espera)",
+      "goal": "",
+      "items": [
+        {
+          "id": "n10-0",
+          "tag": "",
+          "done": false,
+          "text": "Campaña persistente: guardados múltiples, autoguardado, continuar, borrado seguro. M"
+        },
+        {
+          "id": "n10-1",
+          "tag": "",
+          "done": false,
+          "text": "Hub: Varek's Hold navegable entre misiones (taberna, herrería, mercado, cuartel del Muro, el Filo): pantallas ilustradas con elecciones. L"
+        },
+        {
+          "id": "n10-2",
+          "tag": "",
+          "done": false,
+          "text": "Tienda y economía: comprar, vender, precios por reputación, botín aleatorio por nivel. M"
+        },
+        {
+          "id": "n10-3",
+          "tag": "",
+          "done": false,
+          "text": "Inventario compartido y por héroe, comparación de objetos, equipamiento. M"
+        },
+        {
+          "id": "n10-4",
+          "tag": "",
+          "done": true,
+          "text": "Progresión de campaña: XP, niveles, puntos de habilidad, árbol de clase. M"
+        },
+        {
+          "id": "n10-5",
+          "tag": "",
+          "done": false,
+          "text": "Reputación con las tres Voces (Muro, Mercado, Filo): consecuencias, descuentos, misiones exclusivas. M"
+        },
+        {
+          "id": "n10-6",
+          "tag": "",
+          "done": false,
+          "text": "Diálogos con elecciones y comprobaciones de característica; sistema de variables de historia. L"
+        },
+        {
+          "id": "n10-7",
+          "tag": "",
+          "done": false,
+          "text": "Decisiones con peso: finales múltiples, quién vive, qué se recuerda y qué se olvida (encaja con el tema del borrado). L"
+        },
+        {
+          "id": "n10-8",
+          "tag": "",
+          "done": false,
+          "text": "Diario de misión y bitácora: objetivos, pistas, mapa de la zona. M"
+        },
+        {
+          "id": "n10-9",
+          "tag": "",
+          "done": false,
+          "text": "Códice / enciclopedia: bestiario, lugares, personajes, objetos, entradas que se desbloquean al descubrir. M"
+        },
+        {
+          "id": "n10-10",
+          "tag": "",
+          "done": false,
+          "text": "Misiones secundarias y encargos repetibles entre misiones principales. L"
+        },
+        {
+          "id": "n10-11",
+          "tag": "",
+          "done": false,
+          "text": "Campamento y descanso: recuperación, riesgo de evento, conversación entre héroes. M"
+        },
+        {
+          "id": "n10-12",
+          "tag": "",
+          "done": false,
+          "text": "Relaciones entre héroes (conversaciones, bonos de pareja). Opcional, da mucha personalidad. M"
+        },
+        {
+          "id": "n10-13",
+          "tag": "",
+          "done": false,
+          "text": "Crafting/mejoras (opcional). M"
+        },
+        {
+          "id": "n10-14",
+          "tag": "",
+          "done": false,
+          "text": "Modos de juego: campaña, misión suelta, modo horda infinito, desafíos diarios con semilla, permadeath opcional. L"
+        },
+        {
+          "id": "n10-15",
+          "tag": "",
+          "done": false,
+          "text": "Dificultades y asistencias (ajustes finos, sin penalizar logros). S"
+        },
+        {
+          "id": "n10-16",
+          "tag": "",
+          "done": false,
+          "text": "Logros propios (se enlazan luego con los de Steam). M"
+        },
+        {
+          "id": "n10-17",
+          "tag": "",
+          "done": false,
+          "text": "Estadísticas de campaña (turnos, bajas, tiradas, críticos) y pantalla de resumen al final de misión. M"
+        },
+        {
+          "id": "n10-18",
+          "tag": "",
+          "done": false,
+          "text": "Nueva partida+ con héroes mantenidos y enemigos escalados. M"
+        }
+      ],
+      "notes": "Hecho: progresión de campaña (XP, niveles 1-20, mejoras y habilidades). Parcial: el hub de Varek's Hold es navegable con la Taberna funcional, pero la Tienda, la Herrería y los cuarteles están en «Próximamente»; inventario solo del héroe activo; guardado automático en localStorage (una sola partida); cinco dificultades, sin asistencias; resumen de misión con rondas y bajas, sin estadísticas de campaña."
+    },
+    {
+      "id": "s11",
+      "title": "Fase 4 · Contenido de campaña",
+      "goal": "",
+      "items": [
+        {
+          "id": "n11-0",
+          "tag": "",
+          "done": false,
+          "text": "Misión 1 pulida y con tutorial integrado. M"
+        },
+        {
+          "id": "n11-1",
+          "tag": "",
+          "done": false,
+          "text": "Misión 2 · El camino de las raíces: probar contrarreloj, control de Orwen, 36 eventos del bosque, secundario del corazón de raíz; llevarla a la web/juego. L"
+        },
+        {
+          "id": "n11-2",
+          "tag": "",
+          "done": false,
+          "text": "Misión 3 · La aldea de los callados: escribir, mapear, probar. L"
+        },
+        {
+          "id": "n11-3",
+          "tag": "",
+          "done": false,
+          "text": "Misión 4 · La emboscada: el aldeano infiltrado. L"
+        },
+        {
+          "id": "n11-4",
+          "tag": "",
+          "done": false,
+          "text": "Misión 5 · La cripta primordial: rehenes, corazones secos, aparición del Umbral. L"
+        },
+        {
+          "id": "n11-5",
+          "tag": "",
+          "done": false,
+          "text": "Misión 6 · El corazón del borrado: jefe final, revelación de Neth, gancho para la campaña II. L"
+        },
+        {
+          "id": "n11-6",
+          "tag": "",
+          "done": false,
+          "text": "Misiones intermedias (1-2 por acto) para ritmo y botín. L"
+        },
+        {
+          "id": "n11-7",
+          "tag": "",
+          "done": false,
+          "text": "Variaciones de cada misión (zonas aleatorias, enemigos alternativos) para rejugar. M"
+        },
+        {
+          "id": "n11-8",
+          "tag": "",
+          "done": false,
+          "text": "Campaña II (otro Primordial/Ruptura), tras el 1.0. XL"
+        },
+        {
+          "id": "n11-9",
+          "tag": "",
+          "done": false,
+          "text": "Misiones de bonificación ligadas al lore (los cartógrafos, la patrulla del Muro). M"
+        }
+      ],
+      "notes": "Solo la misión 1 está jugable. La misión 2 está escrita y revisada (docs/mision-2.md) pero sin probar ni llevada a la web; las 3-6 solo esbozadas en docs/campana-1.md."
+    },
+    {
+      "id": "s12",
+      "title": "Fase 5 · Lore y narrativa para meter al jugador en el mundo",
+      "goal": "",
+      "items": [
+        {
+          "id": "n12-0",
+          "tag": "",
+          "done": false,
+          "text": "Biblia del mundo consolidada: cosmología, Primordiales, las siete Rupturas, geografía, calendario, religión, economía. (Ya hay docs/varek-hold.md y docs/rupturas.md .) M"
+        },
+        {
+          "id": "n12-1",
+          "tag": "",
+          "done": false,
+          "text": "Grafía definitiva de nombres (Voces, ciudades, accidentes del mapa). S"
+        },
+        {
+          "id": "n12-2",
+          "tag": "",
+          "done": false,
+          "text": "Mapa del continente y mapas de cada región (estilo tinta y acuarela). L"
+        },
+        {
+          "id": "n12-3",
+          "tag": "",
+          "done": false,
+          "text": "Personajes recurrentes con voz propia: Orwen Savia, el contacto del Filo, el Heraldo, el Umbral, aliados, rival, mentor. L"
+        },
+        {
+          "id": "n12-4",
+          "tag": "",
+          "done": false,
+          "text": "Prólogo y epílogo jugables, introducción cinemática. M"
+        },
+        {
+          "id": "n12-5",
+          "tag": "",
+          "done": false,
+          "text": "Textos encontrados: diarios, cartas, inscripciones, carteles, rumores en la taberna. Cientos de piezas cortas que construyen el mundo. L"
+        },
+        {
+          "id": "n12-6",
+          "tag": "",
+          "done": false,
+          "text": "Lore escalonado: el jugador descubre capas (superficial en el selector, profundo en el códice). Cuidar los secretos: Neth solo en la misión 6, el Heraldo «desaparece». M"
+        },
+        {
+          "id": "n12-7",
+          "tag": "",
+          "done": false,
+          "text": "Historias de cada héroe según raza/clase (trasfondo y gancho personal). L"
+        },
+        {
+          "id": "n12-8",
+          "tag": "",
+          "done": false,
+          "text": "Historias de facciones: Culto del Umbral, Custodios, Mercado, Filo. M"
+        },
+        {
+          "id": "n12-9",
+          "tag": "",
+          "done": false,
+          "text": "Cinemáticas de tinta en puntos clave (ver Fase 6). L"
+        },
+        {
+          "id": "n12-10",
+          "tag": "",
+          "done": false,
+          "text": "Guía de tono y estilo de escritura (voz narrativa, vocabulario, lo que se «olvida»). S"
+        },
+        {
+          "id": "n12-11",
+          "tag": "",
+          "done": false,
+          "text": "Narración por voz: hoy aparcada; retomar si se confirma licencia y herramienta gratuita. M"
+        },
+        {
+          "id": "n12-12",
+          "tag": "",
+          "done": false,
+          "text": "Localización: redactar en español primero; preparar el sistema para inglés. M"
+        }
+      ],
+      "notes": "Parcial: docs/varek-hold.md y docs/rupturas.md recogen cosmología, ciudad, Voces y las siete Rupturas; faltan calendario, religión y economía. Mapa del continente archivado sin elegir; grafía de nombres pendiente."
+    },
+    {
+      "id": "s13",
+      "title": "Fase 6 · Pantallas de carga animadas y presentación narrativa",
+      "goal": "",
+      "items": [
+        {
+          "id": "n13-0",
+          "tag": "",
+          "done": false,
+          "text": "Sistema de pantalla de carga reutilizable: tinta que se dibuja, acuarela que se extiende, texto que aparece letra a letra o se «borra» (tema del Olvido). M"
+        },
+        {
+          "id": "n13-1",
+          "tag": "",
+          "done": false,
+          "text": "Colección de cargas con historia: una por misión + cargas de hub + cargas de combate; cada una cuenta un fragmento de lore. 20-40 piezas. L"
+        },
+        {
+          "id": "n13-2",
+          "tag": "",
+          "done": false,
+          "text": "Cargas secuenciales: si una misión tarda, avanzan 2-4 viñetas contando una historia completa. M"
+        },
+        {
+          "id": "n13-3",
+          "tag": "",
+          "done": false,
+          "text": "Consejos de juego y lore alternados, sin repetirse. S"
+        },
+        {
+          "id": "n13-4",
+          "tag": "",
+          "done": false,
+          "text": "Cargas que reflejan las decisiones del jugador (qué se recuerda y qué no). M"
+        },
+        {
+          "id": "n13-5",
+          "tag": "",
+          "done": false,
+          "text": "Introducción animada (logo, título, «Varek's Hold amanece como siempre…»). L"
+        },
+        {
+          "id": "n13-6",
+          "tag": "",
+          "done": false,
+          "text": "Cinemáticas de capítulo: viñetas animadas con parallax, partículas de tinta, sombras. L"
+        },
+        {
+          "id": "n13-7",
+          "tag": "",
+          "done": false,
+          "text": "Menú principal vivo: fondo animado que cambia según el progreso. M"
+        },
+        {
+          "id": "n13-8",
+          "tag": "",
+          "done": false,
+          "text": "Transiciones entre pantallas con tinta y niebla (ya hay base en el selector de misiones). M"
+        },
+        {
+          "id": "n13-9",
+          "tag": "",
+          "done": true,
+          "text": "Pantalla de victoria/derrota con resumen narrativo. M"
+        },
+        {
+          "id": "n13-10",
+          "tag": "",
+          "done": false,
+          "text": "Créditos animados y agradecimientos. S"
+        },
+        {
+          "id": "n13-11",
+          "tag": "",
+          "done": false,
+          "text": "Rendimiento: las animaciones no deben repetir el bug del móvil (bucles requestAnimationFrame sin parar). S"
+        }
+      ],
+      "notes": "Hecho: pantalla de victoria/derrota con resumen. Parcial: hay una pantalla de carga inicial (#kload) y una base de transiciones en el selector, pero no hay sistema reutilizable ni colección de cargas. El bug móvil de bucles de animación se arregló pero falta verificarlo en un móvil real."
+    },
+    {
+      "id": "s14",
+      "title": "Fase 7 · Arte, animación e interfaz",
+      "goal": "",
+      "items": [
+        {
+          "id": "n14-0",
+          "tag": "",
+          "done": false,
+          "text": "Guía de arte definitiva (paleta, pinceladas, iconos, tipografía). S"
+        },
+        {
+          "id": "n14-1",
+          "tag": "",
+          "done": false,
+          "text": "Retratos de héroes por raza y clase (hay 46 razas × 12 clases: acotar y reutilizar). XL"
+        },
+        {
+          "id": "n14-2",
+          "tag": "",
+          "done": false,
+          "text": "Miniaturas/sprites del tablero con peana, sombra, estados y orientación. L"
+        },
+        {
+          "id": "n14-3",
+          "tag": "",
+          "done": false,
+          "text": "Animaciones de combate: golpe, disparo, hechizo, muerte, huida, curación. L"
+        },
+        {
+          "id": "n14-4",
+          "tag": "",
+          "done": false,
+          "text": "VFX de hechizos y estados (partículas, humo, niebla del Olvido). L"
+        },
+        {
+          "id": "n14-5",
+          "tag": "",
+          "done": false,
+          "text": "Iconografía: habilidades, armas, estados, objetos, logros. L"
+        },
+        {
+          "id": "n14-6",
+          "tag": "",
+          "done": false,
+          "text": "Fichas de enemigos y jefes con retrato. L"
+        },
+        {
+          "id": "n14-7",
+          "tag": "",
+          "done": false,
+          "text": "UI coherente: botones de tinta, ventanas emergentes, tooltips, escalado 1080p/1440p/4K/ultrawide. L"
+        },
+        {
+          "id": "n14-8",
+          "tag": "",
+          "done": true,
+          "text": "Cámara del tablero: zoom, arrastre, enfoque en acción, vista cenital/isométrica (valorar). M"
+        },
+        {
+          "id": "n14-9",
+          "tag": "",
+          "done": false,
+          "text": "Accesibilidad visual: daltonismo, contraste alto, tamaño de texto, reducir movimiento. M"
+        },
+        {
+          "id": "n14-10",
+          "tag": "",
+          "done": false,
+          "text": "Revisión de coste de imágenes y estilo uniforme (no mezclar modelos). S"
+        }
+      ],
+      "notes": "Hecho: cámara del tablero (zoom anclado, arrastre, enfoque en la acción). Parcial: retratos de las 9 razas y del Heraldo, escena de duelo con retratos y efectos, fichas en el tablero con peana; sin guía de arte definitiva, sin iconografía completa ni accesibilidad."
+    },
+    {
+      "id": "s15",
+      "title": "Fase 8 · Audio",
+      "goal": "",
+      "items": [
+        {
+          "id": "n15-0",
+          "tag": "",
+          "done": false,
+          "text": "Música original o con licencia libre/comercial clara: menú, hub, exploración, combate, jefe, victoria, derrota, créditos. XL"
+        },
+        {
+          "id": "n15-1",
+          "tag": "",
+          "done": false,
+          "text": "Música adaptativa: capas que cambian con la alerta y las oleadas. M"
+        },
+        {
+          "id": "n15-2",
+          "tag": "",
+          "done": false,
+          "text": "Ambiente por misión: viento, bosque, cripta, aldea, niebla. M"
+        },
+        {
+          "id": "n15-3",
+          "tag": "",
+          "done": false,
+          "text": "Efectos de sonido: dados, golpes, flechas, hechizos, pasos, interfaz, estados. L"
+        },
+        {
+          "id": "n15-4",
+          "tag": "",
+          "done": false,
+          "text": "Voces: narrador y personajes clave (si se hacen). L"
+        },
+        {
+          "id": "n15-5",
+          "tag": "",
+          "done": false,
+          "text": "Mezcla y normalización, ajustes de volumen por canal, subtítulos. M"
+        },
+        {
+          "id": "n15-6",
+          "tag": "",
+          "done": false,
+          "text": "Audio en formatos ligeros (OGG) y carga diferida. S"
+        }
+      ],
+      "notes": "Solo existe una narración de ejemplo (assets/audio/antes-de-empezar.mp3). Sin música, efectos ni ajustes de volumen."
+    },
+    {
+      "id": "s16",
+      "title": "Fase 9 · Experiencia de usuario",
+      "goal": "",
+      "items": [
+        {
+          "id": "n16-0",
+          "tag": "",
+          "done": false,
+          "text": "Tutorial guiado (misión 0 o misión 1 con ayudas contextuales): movimiento, disparo, melé, magia, estados, objetivos, alerta. L"
+        },
+        {
+          "id": "n16-1",
+          "tag": "",
+          "done": true,
+          "text": "Ayuda en juego: glosario de reglas al pasar el ratón, historial de tiradas explicado. M"
+        },
+        {
+          "id": "n16-2",
+          "tag": "",
+          "done": false,
+          "text": "Registro de combate legible y filtrable. M"
+        },
+        {
+          "id": "n16-3",
+          "tag": "",
+          "done": false,
+          "text": "Deshacer en el turno y confirmaciones en acciones costosas. M"
+        },
+        {
+          "id": "n16-4",
+          "tag": "",
+          "done": false,
+          "text": "Opciones: gráficos, audio, teclas, idioma, accesibilidad, velocidad de animación, tiradas automáticas/manuales. M"
+        },
+        {
+          "id": "n16-5",
+          "tag": "",
+          "done": false,
+          "text": "Controles: ratón y teclado, atajos, mando (necesario para Steam Deck). L"
+        },
+        {
+          "id": "n16-6",
+          "tag": "",
+          "done": false,
+          "text": "Modo táctil (si se lanza en móvil). L"
+        },
+        {
+          "id": "n16-7",
+          "tag": "",
+          "done": false,
+          "text": "Rendimiento: 60 fps estables en equipos modestos, carga rápida, memoria acotada. M"
+        },
+        {
+          "id": "n16-8",
+          "tag": "",
+          "done": false,
+          "text": "Partidas largas: pausa, reanudar, guardado rápido. S"
+        }
+      ],
+      "notes": "Hecho: ventana de ayuda al pulsar cualquier regla o habilidad, y registro con nombres subrayados. Parcial: registro plegable (no filtrable), confirmaciones en acciones costosas (sin deshacer), zoom táctil y marco móvil sin probar en un móvil real, guardado automático (sin menú de pausa)."
+    },
+    {
+      "id": "s17",
+      "title": "Fase 10 · Calidad, pruebas y datos",
+      "goal": "",
+      "items": [
+        {
+          "id": "n17-0",
+          "tag": "",
+          "done": false,
+          "text": "Plan de pruebas por fase, con casos de regresión del motor. M"
+        },
+        {
+          "id": "n17-1",
+          "tag": "",
+          "done": false,
+          "text": "Pruebas de equilibrio automáticas: miles de partidas simuladas con IA para detectar dificultades rotas, combos y habilidades inútiles. L"
+        },
+        {
+          "id": "n17-2",
+          "tag": "",
+          "done": false,
+          "text": "Tester humanos externos: 5-10 personas ajenas, sesiones grabadas, cuestionario. M"
+        },
+        {
+          "id": "n17-3",
+          "tag": "",
+          "done": false,
+          "text": "Registro de errores (log local + informe opcional). M"
+        },
+        {
+          "id": "n17-4",
+          "tag": "",
+          "done": false,
+          "text": "Pruebas de compatibilidad: distintas resoluciones, GPUs, Windows 10/11, Linux, Steam Deck. M"
+        },
+        {
+          "id": "n17-5",
+          "tag": "",
+          "done": false,
+          "text": "Pruebas de guardado/corrupción y migración entre versiones. M"
+        },
+        {
+          "id": "n17-6",
+          "tag": "",
+          "done": false,
+          "text": "Telemetría opcional y anónima (con consentimiento, cumpliendo RGPD). M"
+        },
+        {
+          "id": "n17-7",
+          "tag": "",
+          "done": false,
+          "text": "Beta cerrada con claves de Steam. M"
+        }
+      ],
       "notes": ""
     },
     {
-      "id": "f10",
-      "title": "Fase 10 · Mesa de juego y página de la misión (hecho el 18-21 nov)",
-      "goal": "Lo que se construyó en la mesa y en la web de la misión, aparte del tablero virtual. Resumen de CLAUDE.md.",
+      "id": "s18",
+      "title": "Fase 11 · Empaquetado como ejecutable",
+      "goal": "Opciones gratuitas/open source (preguntar antes de instalar cualquiera): Recomendación: Electron para el primer lanzamiento (camino más corto y probado con Steam); reevaluar si el peso o rendimiento molestan.",
       "items": [
         {
-          "id": "f10-sala",
-          "tag": "",
-          "done": true,
-          "text": "Mesa «Sala de guerra» con tablero táctico, héroes movibles, obstáculos calcados de la imagen y fondo elegido."
-        },
-        {
-          "id": "f10-dificultad",
-          "tag": "",
-          "done": true,
-          "text": "Cinco dificultades: Principiante, Intermedio, Experto, Legendario y Abisal (bloqueada)."
-        },
-        {
-          "id": "f10-oleadas",
-          "tag": "",
-          "done": true,
-          "text": "Primera oleada obligatoria tras el evento; ventanas con las unidades; oleadas de alerta en su desplegable; posiciones 1-4."
-        },
-        {
-          "id": "f10-alerta",
-          "tag": "Casa",
-          "done": true,
-          "text": "Dado de alerta al avanzar la ronda (1-5 = +1, 6 = +2); con el pozo sellado no se tira ni sube."
-        },
-        {
-          "id": "f10-evento",
-          "tag": "",
-          "done": true,
-          "text": "El evento de Neth pasa a llamarse «Evento de la Ruptura» (el nombre de Neth ya no sale en textos visibles)."
-        },
-        {
-          "id": "f10-secundario",
-          "tag": "Casa",
-          "done": true,
-          "text": "Objetivo secundario único «Contener el Olvido»: velas por ronda sellada; tres seguidas lo cumplen."
-        },
-        {
-          "id": "f10-heraldo",
-          "tag": "Casa",
-          "done": true,
-          "text": "Heraldo: vida por dificultad y héroes, ficha con ventanitas; al marcarlo desaparece (+5 oro y +1 XP por héroe) y entra una última oleada."
-        },
-        {
-          "id": "f10-final",
-          "tag": "",
-          "done": true,
-          "text": "Final de la misión I: confirmación de escape, resumen, finalizar misión y desbloqueo de la misión II."
-        },
-        {
-          "id": "f10-creador",
-          "tag": "",
-          "done": true,
-          "text": "Creador de héroes con datos reales del creador de héroes, ficha movible e importador traducido."
-        }
-      ],
-      "done_when": "",
-      "notes": ""
-    },
-    {
-      "id": "f11",
-      "title": "Fase 11 · Lore del mundo y mapa (18-21 nov)",
-      "goal": "Todo está en docs/varek-hold.md, docs/rupturas.md y docs/mapa-erebo.md. Lo hecho está marcado; lo que sigue abierto, no.",
-      "items": [
-        {
-          "id": "f11-voces",
-          "tag": "",
-          "done": true,
-          "text": "Varek's Hold: las tres Voces y cómo se elige cada una (Custodios entre ellos, Mercado por mayoría absoluta cada 4 años, Filo por Quinteto con voto desde teniente)."
-        },
-        {
-          "id": "f11-desempates",
-          "tag": "",
-          "done": true,
-          "text": "Desempates: Muro (voto de la Voz saliente y, si no puede, el Custodio más antiguo); Mercado (gana la menor deuda). Decisiones entre las tres Voces: unanimidad."
-        },
-        {
-          "id": "f11-ciudad",
-          "tag": "",
-          "done": true,
-          "text": "Ciudad con costa y siete distritos (nombres provisionales); el Muro, zona prohibida y lugar de peregrinación; juicio de intrusos por la Voz del Muro y sus tres oficiales."
-        },
-        {
-          "id": "f11-personajes",
-          "tag": "",
-          "done": true,
-          "text": "Las tres Voces actuales con nombre, personalidad y agenda (Muro: ocultar su debilidad; Mercado: centro financiero; Filo: descubrir qué hay tras el muro)."
-        },
-        {
-          "id": "f11-mision",
-          "tag": "",
-          "done": true,
-          "text": "Misión 1: tres rastros, sin Neth en textos, mercader y patrulla del Muro, plata comprada por el Mercado (secreto), prólogo con inicio de historia."
-        },
-        {
-          "id": "f11-panel",
-          "tag": "",
-          "done": true,
-          "text": "Botón «Lo que aún se recuerda» en el selector de misiones, con cosmología, ciudad, Voces, Muro y pueblo."
-        },
-        {
-          "id": "f11-rupturas",
-          "tag": "",
-          "done": true,
-          "text": "Siete Rupturas aprobadas (Muro, Eryn, Orum, Sael, Varek, Kael y Vael) con lámina y texto."
-        },
-        {
-          "id": "f11-mapas",
-          "tag": "",
-          "done": true,
-          "text": "Mapa del continente: dos rondas de bocetos (pergamino, nocturna, acuarela, grabado y cuatro geografías). Ninguno elegido; archivados."
-        },
-        {
-          "id": "f11-github",
-          "tag": "",
-          "done": true,
-          "text": "Todo subido a GitHub (rama main)."
-        },
-        {
-          "id": "f11-mapa-rehacer",
+          "id": "n18-0",
           "tag": "",
           "done": false,
-          "text": "Mapa del continente: rehacer con las ideas que Nacho quiera conservar (estilo nocturno, tierra que sigue al este y al norte, anillo del Muro, siete Rupturas)."
+          "text": "Prototipo de empaquetado con el juego actual dentro del contenedor elegido. M"
         },
         {
-          "id": "f11-nombres",
+          "id": "n18-1",
           "tag": "",
           "done": false,
-          "text": "Confirmar la grafía de los nombres de las Voces (Orsen Valdrake, Lysa Brannoc) y los de ciudades, puertos y accidentes del mapa."
+          "text": "Convertir rutas y recursos a empaquetado local, sin depender de URLs ni del artefacto web. M"
         },
         {
-          "id": "f11-geografia",
+          "id": "n18-2",
           "tag": "",
           "done": false,
-          "text": "Geografía del prólogo: dónde están el muro y el pueblo uno respecto al otro."
+          "text": "Almacenamiento nativo de partidas (carpeta de usuario) en vez de localStorage . M"
         },
         {
-          "id": "f11-custodios",
+          "id": "n18-3",
           "tag": "",
           "done": false,
-          "text": "Cómo entra un nuevo Custodio, qué se sabe de los reclutadores y dónde se reúnen los peregrinos."
+          "text": "Pantalla completa, ventana, resolución, vsync. S"
         },
         {
-          "id": "f11-pista",
+          "id": "n18-4",
           "tag": "",
           "done": false,
-          "text": "Decidir si el texto da alguna pista de que la plata del contrato viene del Mercado, o se queda oculta."
+          "text": "Instalador de Windows (y paquete Linux; macOS opcional). M"
         },
         {
-          "id": "f11-siguiente",
+          "id": "n18-5",
           "tag": "",
           "done": false,
-          "text": "Misiones II-VI (Eryn, asedio, Concordancia, Deudores de Vael, villano final): cuando se retomen, usar el lore ya fijado."
+          "text": "Firma de código (certificado de pago; recomendable para evitar avisos de SmartScreen). M"
         },
         {
-          "id": "f11-tablero",
+          "id": "n18-6",
           "tag": "",
           "done": false,
-          "text": "Pasar al tablero virtual los cambios de la misión: evento de la Ruptura, secundario «Contener el Olvido» y vida del Heraldo."
+          "text": "Actualizaciones: si se publica en Steam, las gestiona Steam. S"
         },
         {
-          "id": "f11-m2",
-          "tag": "",
-          "done": true,
-          "text": "Misión 2 «El camino de las raíces» desarrollada y revisada (docs/mision-2.md): diario de los cartógrafos con el mapa dentro, Orwen Savia de la patrulla del Muro y contrarreloj del Olvido. Nacho la dio por buena."
-        },
-        {
-          "id": "f11-m2-prueba",
-          "tag": "Casa",
-          "done": false,
-          "text": "Probar la Misión 2 en mesa: avance de 6 pulgadas por ronda, reaparición de los olvidados, quién controla a Orwen (jugador o IA) y dificultad de escapar con el diario."
-        },
-        {
-          "id": "f11-m2-web",
+          "id": "n18-7",
           "tag": "",
           "done": false,
-          "text": "Llevar la Misión 2 a la web: página de la misión, mesa, regla del Olvido, guía y oleadas."
+          "text": "Ofuscado y protección básica de assets (opcional; Steam DRM es opcional). S"
         },
         {
-          "id": "f11-m2-eventos",
-          "tag": "Casa",
-          "done": false,
-          "text": "Listar los 36 eventos del bosque de la Misión 2 y modificar algunos, empezando por el 36 (El Olvido se adelanta) y el 41 (El Olvido vacila)."
-        },
-        {
-          "id": "f11-m2-xp",
-          "tag": "Casa",
-          "done": false,
-          "text": "Ajustar la experiencia de la Misión 2 (hoy 2×D principal, D secundario, sin jefe)."
-        }
-      ],
-      "done_when": "",
-      "notes": ""
-    },
-    {
-      "id": "f10",
-      "title": "Fase 10 · Tanda 5 del tablero (22-11-2026)",
-      "goal": "Ajustes pedidos por Nacho tras probar la partida de punta a punta.",
-      "items": [
-        {
-          "id": "f10-furia",
-          "tag": "Casa",
-          "done": true,
-          "text": "Furia de Wakiisen: +2 a todas las tiradas de cuerpo a cuerpo de la ronda (antes solo en cargas). Pendiente de probar con dados reales."
-        },
-        {
-          "id": "f10-extra",
-          "tag": "",
-          "done": true,
-          "text": "Acción extra con poder: el botón solo aparece en el héroe que está activo."
-        },
-        {
-          "id": "f10-linea",
-          "tag": "",
-          "done": true,
-          "text": "Reglas y habilidades: se despliegan bajo su nombre, sin ventana emergente."
-        },
-        {
-          "id": "f10-entendido",
-          "tag": "",
-          "done": true,
-          "text": "Oleadas (y Antes de empezar): botón «Entendido» flotante arriba a la derecha."
-        },
-        {
-          "id": "f10-evento",
-          "tag": "",
-          "done": true,
-          "text": "Al avanzar de ronda ya no sale el cartel del evento; solo en la ronda 1."
-        },
-        {
-          "id": "f10-principal",
-          "tag": "",
-          "done": true,
-          "text": "El cartel de objetivo principal se queda hasta tocarlo."
-        },
-        {
-          "id": "f10-heraldo",
-          "tag": "",
-          "done": true,
-          "text": "Heraldo del Umbral: ficha en el tablero morada y un poco mayor."
-        },
-        {
-          "id": "f10-registro",
-          "tag": "",
-          "done": true,
-          "text": "Registro de actividad plegable (sale plegado); el panel de combate sigue desplegado."
-        },
-        {
-          "id": "f10-armas",
-          "tag": "",
-          "done": true,
-          "text": "Nombres largos de arma en la columna de héroes: se parten en líneas y no se solapan. Pendiente de comprobar con armas largas reales."
-        },
-        {
-          "id": "f10-acciones",
-          "tag": "",
-          "done": true,
-          "text": "Columna de acciones con más altura."
-        },
-        {
-          "id": "f10-plegar",
-          "tag": "",
-          "done": true,
-          "text": "Botones de plegar con la misma ambientación (solo flechas)."
-        },
-        {
-          "id": "f10-cerco",
-          "tag": "",
-          "done": true,
-          "text": "Héroe activo: mientras gasta acciones solo se ve su ficha; la de quien ya actuó se oscurece."
-        },
-        {
-          "id": "f10-ventana",
-          "tag": "",
-          "done": true,
-          "text": "Ventana de objetivos sobre las fichas de héroe: casillas, luchar contra el jefe (opcional), finalizar misión y rendirse."
-        },
-        {
-          "id": "f10-temporal",
+          "id": "n18-8",
           "tag": "",
           "done": false,
-          "text": "Quitar el botón temporal «Cumplir objetivo principal (prueba)» cuando ya no haga falta (y su acción devprim)."
+          "text": "Compilación reproducible con un solo comando; versión visible en el menú. M"
+        },
+        {
+          "id": "n18-9",
+          "tag": "",
+          "done": false,
+          "text": "Antivirus: probar que el ejecutable no da falsos positivos. S"
         }
       ],
       "notes": ""
     },
     {
-      "id": "f11",
-      "title": "Fase 11 · Tanda 9 del tablero (22-11-2026)",
-      "goal": "Cofres, final de misión y derrota, diario, oleadas y despliegue.",
+      "id": "s19",
+      "title": "Fase 12 · 12.1 Cuenta y trámites",
+      "goal": "",
       "items": [
         {
-          "id": "f11-cofres",
-          "tag": "Casa",
-          "done": true,
-          "text": "Cofres: 2 a 6 repartidos por el mapa, fuera de obstáculos. Abrir con tirada de Voluntad a 6″ o menos (más de 1″); a 1″ o menos se abre sin tirada. Contenido tirado al abrir y recogido al llegar a 1″; clic en el cofre para ver qué trae."
-        },
-        {
-          "id": "f11-final",
-          "tag": "",
-          "done": true,
-          "text": "Final de misión en ventana centrada: resultado, principal, secundario, Heraldo, rondas jugadas y enemigos eliminados, con nueva partida, reiniciar o cerrar."
-        },
-        {
-          "id": "f11-derrota",
-          "tag": "",
-          "done": true,
-          "text": "Derrota en la misma ventana: objetivos cumplidos, texto de ánimo y botones de reiniciar o salir."
-        },
-        {
-          "id": "f11-diario",
-          "tag": "",
-          "done": true,
-          "text": "Diario del olvidado: +1 de AP contra el Heraldo."
-        },
-        {
-          "id": "f11-alerta-baja",
-          "tag": "Casa",
-          "done": true,
-          "text": "Norma de la casa: sin enemigos al acabar la ronda con la alerta por debajo de 3, llega una oleada extra del 50 % de la normal (sin evento, sin subir la alerta)."
-        },
-        {
-          "id": "f11-oleada",
-          "tag": "",
-          "done": true,
-          "text": "Al llegar la alerta a 6 la oleada siempre sale, aunque todas las copias de la lista estén en mesa (se repiten)."
-        },
-        {
-          "id": "f11-despliegue",
-          "tag": "",
-          "done": true,
-          "text": "Desplegar la mesa solo coloca a los héroes; los centinelas salen al pulsar Empezar la partida."
-        },
-        {
-          "id": "f11-ventana-oleada",
-          "tag": "",
-          "done": true,
-          "text": "Ventana de oleada con «Entra una oleada · ¡preparaos!» y frase; el Heraldo primero, con foto y nombre en mayúsculas."
-        },
-        {
-          "id": "f11-acciones",
-          "tag": "",
-          "done": true,
-          "text": "Acción extra y habilidades del héroe como acciones; «Terminar activación» encima de las acciones."
-        },
-        {
-          "id": "f11-cofres-efectos",
+          "id": "n19-0",
           "tag": "",
           "done": false,
-          "text": "Efectos a mano de los cofres: los peligros y el Borrado débil del tesoro maldito solo se anotan en el registro."
+          "text": "Cuenta Steamworks (persona física o empresa). Decidir autónomo/sociedad según la previsión de ingresos. S"
         },
         {
-          "id": "f11-cofres-tras",
-          "tag": "Casa",
-          "done": true,
-          "text": "Cofres: aparecen al empezar la partida, con los héroes ya desplegados."
+          "id": "n19-1",
+          "tag": "",
+          "done": false,
+          "text": "Datos fiscales y bancarios (impuestos, W-8BEN si procede, IBAN). M"
+        },
+        {
+          "id": "n19-2",
+          "tag": "",
+          "done": false,
+          "text": "Steam Direct: pagar la cuota por aplicación (recuperable al superar cierto umbral de ventas; confirmar importe vigente). S"
+        },
+        {
+          "id": "n19-3",
+          "tag": "",
+          "done": false,
+          "text": "Comprobar identidad y verificación (puede tardar días). S"
+        },
+        {
+          "id": "n19-4",
+          "tag": "",
+          "done": false,
+          "text": "Asesoría fiscal sobre IVA, retenciones y alta de actividad en España. M"
         }
       ],
       "notes": ""
     },
     {
-      "id": "f12",
-      "title": "Fase 12 · Tanda 10 del tablero (22-11-2026)",
-      "goal": "Derrota con reinicio o salida, cofres tras el despliegue, reanimar y terreno de la Ruptura.",
+      "id": "s20",
+      "title": "Fase 12 · 12.2 Página de tienda",
+      "goal": "",
       "items": [
         {
-          "id": "f12-derrota",
-          "tag": "Casa",
-          "done": true,
-          "text": "Todos inconscientes a la vez: ventana «Todos han caído» con Reiniciar la misión y Salir al selector de misiones."
-        },
-        {
-          "id": "f12-reanimar",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Reanimar (Core Rules): acción de habilidad y 3 de poder, a 3″ o menos de un héroe inconsciente; le devuelve 3 heridas. Sin tirada."
-        },
-        {
-          "id": "f12-elegir",
-          "tag": "Casa",
-          "done": true,
-          "text": "Si hay varios inconscientes a 3″, el jugador elige a cuál reanimar."
-        },
-        {
-          "id": "f12-terreno",
-          "tag": "Oficial/Casa",
-          "done": true,
-          "text": "Terreno de la Ruptura (tablero virtual): zonas orgánicas que aparecen con un evento y duran lo que diga el evento. Peligroso (31), difícil (34) y cobertura (35); su efecto sale en la tarjeta del evento."
-        },
-        {
-          "id": "f12-terreno-mesa",
-          "tag": "Casa",
+          "id": "n20-0",
+          "tag": "",
           "done": false,
-          "text": "El mismo terreno en la mesa «Sala de guerra» (hoy solo está en el tablero virtual)."
+          "text": "Página «Próximamente» publicada con la mayor antelación posible (se recomienda varias semanas antes del lanzamiento para acumular lista de deseados). M"
         },
         {
-          "id": "f12-eventos",
-          "tag": "Casa",
+          "id": "n20-1",
+          "tag": "",
           "done": false,
-          "text": "Decidir qué otros eventos de la Ruptura crean terreno (ahora solo tres de los 36)."
+          "text": "Cápsulas e imágenes con las medidas exactas que pide Steam (cápsula principal, pequeña, vertical, héroe, logo). M"
         },
         {
-          "id": "f12-fichas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Fichas de búsqueda = cofres: al empezar, 1-4 al azar (mitad por cuadrantes, mitad por esquinas), con tope de 8 en el tablero."
-        },
-        {
-          "id": "f12-ev43",
-          "tag": "Oficial/Casa",
-          "done": true,
-          "text": "Evento 43 «Mapa olvidado»: coloca D3 fichas a 6″ del centro de cuadrantes distintos, sin pasar de 8 en el tablero."
-        },
-        {
-          "id": "f12-ev62",
-          "tag": "Oficial/Casa",
-          "done": true,
-          "text": "Evento 62 «Visión profética»: revela D3 fichas sin revelar. Icono en la esquina y ventanita con su contenido al pulsarlas."
-        },
-        {
-          "id": "f12-inv",
-          "tag": "Casa",
-          "done": true,
-          "text": "Inventario del héroe activo (botón sobre «Elige su acción»): objetos con su efecto, Usar, oro. Se cierra con la X o pulsando fuera."
-        },
-        {
-          "id": "f12-objetos",
-          "tag": "Casa",
-          "done": true,
-          "text": "Los objetos de cofres y eventos van al inventario en cuanto se obtienen."
-        },
-        {
-          "id": "f12-pendiente-tokens",
-          "tag": "Casa",
+          "id": "n20-2",
+          "tag": "",
           "done": false,
-          "text": "Fichas: el 1-4 / 5-6 del dado de posición lo decide la app al azar (no el jugador)."
+          "text": "Capturas de pantalla (mínimo 5, estilo coherente, sin interfaz de prueba). S"
         },
         {
-          "id": "f12-inv-heroes",
-          "tag": "Casa",
+          "id": "n20-3",
+          "tag": "",
           "done": false,
-          "text": "Inventario de los héroes que no están activos (ahora solo el activo); y el uso de objetos durante la pelea de jefe, sin probar."
+          "text": "Tráiler (30-60 s, primeros 5 s decisivos) en tinta y acuarela. L"
         },
         {
-          "id": "f12-acciones-item",
-          "tag": "Casa",
-          "done": true,
-          "text": "Bombas: una acción. Pociones y elixires: sin acción, una vez por tipo, por héroe y por ronda."
+          "id": "n20-4",
+          "tag": "",
+          "done": false,
+          "text": "Descripción corta y larga, etiquetas (tags) y géneros bien elegidos. S"
         },
         {
-          "id": "f12-escabullirse",
-          "tag": "Casa",
-          "done": true,
-          "text": "Escabullirse en el tablero virtual (acción de habilidad). Revisar la regla de la casa en la lista de dudas."
+          "id": "n20-5",
+          "tag": "",
+          "done": false,
+          "text": "Idiomas admitidos y localización de la página. S"
         },
         {
-          "id": "f12-zoom",
-          "tag": "Casa",
-          "done": true,
-          "text": "Zoom del mapa: pellizco en móvil, botones + y − y arrastre con el ratón o un dedo."
+          "id": "n20-6",
+          "tag": "",
+          "done": false,
+          "text": "Clasificación de edad (cuestionario de contenido) y declaración de IA generativa. S"
         },
         {
-          "id": "f12-cofre-tirada",
-          "tag": "Casa",
-          "done": true,
-          "text": "La acción Abrir cofre indica si hay tirada de Voluntad según la distancia; el recuadro del cofre se cierra al volver a pulsar o al salir el ratón."
+          "id": "n20-7",
+          "tag": "",
+          "done": false,
+          "text": "Requisitos del sistema reales (medidos). S"
         },
         {
-          "id": "f12-pestanas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Las pestañas no hacen subir la pantalla al abrirse o cerrarse."
-        },
-        {
-          "id": "f12-finalizar",
-          "tag": "Casa",
-          "done": true,
-          "text": "Finalizar misión brilla con los dos héroes en la zona de escape y sin enemigos en ella; con los objetivos cerrados brilla su botón."
-        },
-        {
-          "id": "f12-extras",
-          "tag": "Casa",
-          "done": true,
-          "text": "El resumen de la misión muestra XP y oro de la misión más los extras de cofres y eventos."
+          "id": "n20-8",
+          "tag": "",
+          "done": false,
+          "text": "Precio, descuentos de lanzamiento y regionalización. S"
         }
       ],
       "notes": ""
     },
     {
-      "id": "f13",
-      "title": "Fase 13 · Ejército de los Borrados y zoom anclado (23-11-2026)",
-      "goal": "Tablas de unidades, glosario de reglas, reglas del ejército en el tablero y zoom que sigue al dedo.",
+      "id": "s21",
+      "title": "Fase 12 · 12.3 Integración técnica con el SDK",
+      "goal": "",
       "items": [
         {
-          "id": "f13-tablas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Tablas del ejército de los Borrados (18 unidades base, 36 variantes y el Heraldo por dificultad) en español, con glosario de reglas en la última página (docs/ejercito-borrados.pdf)."
-        },
-        {
-          "id": "f13-glosario",
-          "tag": "",
-          "done": true,
-          "text": "Glosario de reglas en español, inglés y descripción (glosario-borrados.json) metido en el catálogo del tablero (reglas-ghostly.json)."
-        },
-        {
-          "id": "f13-reglas",
-          "tag": "Oficial",
-          "done": true,
-          "text": "Reglas del ejército en los enemigos del tablero: Espíritu empíreo mejorado, Escudado, Resistencia a hechizos, Cosecha, Hazaña de precisión, Implacable, auras, Etéreo, Marca de perdición, Ataque de cruce, Emboscada, Villano a 12″ y Caster de la IA con sus hechizos (también los del Heraldo)."
-        },
-        {
-          "id": "f13-zoom",
-          "tag": "",
-          "done": true,
-          "text": "El zoom del mapa se hace donde pones los dedos o el cursor (antes acercaba siempre al centro): el pellizco acerca y mueve a la vez, y la rueda o el pellizco del trackpad acercan hacia el cursor. Los botones + y − siguen acercando al centro."
-        },
-        {
-          "id": "f13-aplicar",
+          "id": "n21-0",
           "tag": "",
           "done": false,
-          "text": "Cuando Nacho vuelva a pasar el PDF del ejército: aplicar las unidades al ejército que sale en pantalla (no antes)."
+          "text": "Steamworks SDK / steamworks.js integrado en el contenedor. M"
         },
         {
-          "id": "f13-prueba",
+          "id": "n21-1",
           "tag": "",
           "done": false,
-          "text": "Probar con dados reales Ataque de cruce, Cosecha y Escudado, y la Emboscada con varios héroes; probar el zoom en una pantalla táctil real."
+          "text": "Logros de Steam enlazados a los logros del juego. M"
         },
         {
-          "id": "f13-hechizos-heroes",
+          "id": "n21-2",
           "tag": "",
           "done": false,
-          "text": "Los hechizos de los héroes no tienen en cuenta la Resistencia a hechizos del enemigo (ahora cuentan como heridas normales)."
+          "text": "Steam Cloud para partidas guardadas. M"
+        },
+        {
+          "id": "n21-3",
+          "tag": "",
+          "done": false,
+          "text": "Estadísticas y tablas de clasificación (modo horda, desafío diario). M"
+        },
+        {
+          "id": "n21-4",
+          "tag": "",
+          "done": false,
+          "text": "Rich Presence y overlay de Steam funcionando. S"
+        },
+        {
+          "id": "n21-5",
+          "tag": "",
+          "done": false,
+          "text": "Steam Input / mando y compatibilidad con Steam Deck (solicitar verificación). L"
+        },
+        {
+          "id": "n21-6",
+          "tag": "",
+          "done": false,
+          "text": "Cromos, insignias y fondos (opcional, tras lanzamiento). M"
+        },
+        {
+          "id": "n21-7",
+          "tag": "",
+          "done": false,
+          "text": "Taller de Steam (mods, héroes y misiones de la comunidad; muy coherente con un creador de héroes). XL"
         }
       ],
       "notes": ""
     },
     {
-      "id": "f14",
-      "title": "Fase 14 · Taberna, creador de héroes y niveles (30-11 a 1-12-2026)",
-      "goal": "Los héroes viven en la Taberna, se crean con el creador, ganan XP al acabar misiones y suben hasta el nivel 20.",
-      "done_when": "Una misión entera acaba con subida de nivel: la pantalla final lleva a la Taberna y el héroe elige su mejora.",
-      "notes": "",
+      "id": "s22",
+      "title": "Fase 12 · 12.4 Subida y revisión",
+      "goal": "",
       "items": [
         {
-          "id": "f14-taberna",
-          "tag": "Casa",
-          "done": true,
-          "text": "La Taberna es la única ficha del héroe: 5 asientos fijos, tablilla de solo lectura (sin botones de subir/bajar ni estados editables; queda «Eliminar héroe»)."
-        },
-        {
-          "id": "f14-creador",
-          "tag": "Casa",
-          "done": true,
-          "text": "Creador de héroes como manuscrito («Hoja de alistamiento»): 9 razas con linajes por clase, armas iniciales por clase y reglas de raza renombradas. Sin los botones I Raza / II Clase."
-        },
-        {
-          "id": "f14-razas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Forasteros pasa a «Pueblos de Alba» y Mercenarios a «Huestes de acero» (las claves internas de datos no cambian)."
-        },
-        {
-          "id": "f14-reglas-raza",
-          "tag": "Casa",
-          "done": false,
-          "text": "Reglas de raza programadas en el tablero (Paso firme, Acoso, Cresta veloz, Instinto salvaje, Estirpe de guerra, Veterano de mil filos, Muro de escudos, Canal de poder). Solo probadas Cresta veloz y «Dejarlo»."
-        },
-        {
-          "id": "f14-niveles",
-          "tag": "Casa",
-          "done": true,
-          "text": "Niveles 1-20 con XP acumulada (docs/niveles-heroes.md): lo que se suma para subir crece 3 cada dos niveles; mejoras por nivel (Vida, Poder, Calidad, atributos, habilidades, Lanzador). Niveles 16-20 de la casa."
-        },
-        {
-          "id": "f14-subida",
-          "tag": "Casa",
-          "done": true,
-          "text": "Subida de nivel: aviso «¡Sube de nivel!» en el asiento y en la ficha, ventana para elegir la mejora y, al ganar una misión, la pantalla final lleva a la Taberna y la abre. Probado con una misión simulada."
-        },
-        {
-          "id": "f14-subida-prueba",
+          "id": "n22-0",
           "tag": "",
           "done": false,
-          "text": "Probar una misión jugada entera hasta la subida de nivel, y las habilidades elegidas dentro del tablero."
+          "text": "Configurar depósitos (depots) y ramas con SteamPipe. M"
         },
         {
-          "id": "f14-puntos",
-          "tag": "Casa",
-          "done": true,
-          "text": "Puntos de héroe: base 125, suben con cada mejora según docs/coste-heroes-creador.md y no se muestran en ninguna pantalla (tampoco el valor de la oleada enemiga). El jugador solo elige la dificultad."
-        },
-        {
-          "id": "f14-puntos-ajuste",
+          "id": "n22-1",
           "tag": "",
           "done": false,
-          "text": "Revisar los costes de puntos inventados (Calidad +10/+20 y Vida 5, 8 o 15 por punto) y el equilibrio de las oleadas con la base de 125."
+          "text": "Subir builds a rama privada de pruebas. S"
         },
         {
-          "id": "f14-xp-manual",
-          "tag": "Casa",
-          "done": true,
-          "text": "Quitada la entrada manual de XP y oro de misiones jugadas fuera de la web: el juego es propio."
-        },
-        {
-          "id": "f14-tiradas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Habilidades sobre uno mismo (también Furia, Endurecerse, Protección oscura y Concentración): tirada solo con un enemigo a 3″ o menos. Sobre aliados, sin tirada si están a 3″ o menos. Superar una tirada fallida cuesta 1 de poder."
-        },
-        {
-          "id": "f14-hab-quitadas",
-          "tag": "Casa",
-          "done": true,
-          "text": "Eliminadas Burla, Maldición rencorosa, Reagrupar, Voluntad de acero y Fortaleza. En desuso (no se ofrecen al subir de nivel): Suprimir, Silencio y Salto, hasta que se implementen (lista DESUSO en taberna.js)."
-        },
-        {
-          "id": "f14-hab-implementar",
+          "id": "n22-2",
           "tag": "",
           "done": false,
-          "text": "Implementar Suprimir, Silencio y Salto (necesitan hechizos de enemigos y saltos o desniveles) y volver a ofrecerlas."
+          "text": "Enviar la página de tienda a revisión (suele tardar varios días). S"
         },
         {
-          "id": "f14-hab-manual",
+          "id": "n22-3",
           "tag": "",
           "done": false,
-          "text": "De las habilidades que quedan, 22 afectan a hechizos o fichas de búsqueda y 13 a zonas y marcadores: se anotan y se resuelven a mano."
+          "text": "Enviar el build a revisión (otra revisión aparte). S"
         },
         {
-          "id": "f14-armas",
-          "tag": "Casa",
-          "done": false,
-          "text": "Armas con nombre propio por linaje (elegidas por Claude): pendientes del visto bueno de Nacho."
-        },
-        {
-          "id": "f14-tienda",
+          "id": "n22-4",
           "tag": "",
           "done": false,
-          "text": "Tienda con mejoras exclusivas de Elfos abisales, arte de las razas eliminadas y crear un héroe de punta a punta en el creador."
+          "text": "Corregir observaciones de Valve y reenviar. S"
         },
         {
-          "id": "f14-mesa-pts",
+          "id": "n22-5",
           "tag": "",
           "done": false,
-          "text": "Panel oculto de la mesa de juego: aún enseña puntos de héroes y de unidades enemigas (no se toca sin permiso de Nacho)."
+          "text": "Fecha de lanzamiento fijada con colchón (evitar solapamientos con grandes lanzamientos). S"
         }
-      ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s23",
+      "title": "Fase 12 · 12.5 Antes y después del lanzamiento",
+      "goal": "",
+      "items": [
+        {
+          "id": "n23-0",
+          "tag": "",
+          "done": false,
+          "text": "Demo gratuita (misión 1 y creador de héroes) y participación en Steam Next Fest u otros festivales. M"
+        },
+        {
+          "id": "n23-1",
+          "tag": "",
+          "done": false,
+          "text": "Claves para prensa y creadores de contenido. M"
+        },
+        {
+          "id": "n23-2",
+          "tag": "",
+          "done": false,
+          "text": "Comunidad: Discord, canal de novedades, hilo de la página de Steam. M"
+        },
+        {
+          "id": "n23-3",
+          "tag": "",
+          "done": false,
+          "text": "Soporte post-lanzamiento: parches, hotfix, atención a reseñas. L"
+        },
+        {
+          "id": "n23-4",
+          "tag": "",
+          "done": false,
+          "text": "Hoja de ruta pública del contenido posterior (campaña II, modo horda, taller). S"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s24",
+      "title": "Fase 13 · Marketing y comunidad (paralelo desde la Fase 4)",
+      "goal": "",
+      "items": [
+        {
+          "id": "n24-0",
+          "tag": "",
+          "done": false,
+          "text": "Identidad de marca: logo, dominio, redes sociales, estilo visual de comunicación. M"
+        },
+        {
+          "id": "n24-1",
+          "tag": "",
+          "done": false,
+          "text": "Registro de desarrollo (devlog) público con capturas del progreso. S por entrada"
+        },
+        {
+          "id": "n24-2",
+          "tag": "",
+          "done": false,
+          "text": "Lista de correo y servidor de Discord. M"
+        },
+        {
+          "id": "n24-3",
+          "tag": "",
+          "done": false,
+          "text": "Contacto con medios y canales de rol, tácticos y juegos de mesa. M"
+        },
+        {
+          "id": "n24-4",
+          "tag": "",
+          "done": false,
+          "text": "Estrategia de listas de deseados (objetivo orientativo antes del lanzamiento). M"
+        },
+        {
+          "id": "n24-5",
+          "tag": "",
+          "done": false,
+          "text": "Material para prensa (press kit): logos, capturas, tráiler, ficha de datos. S"
+        },
+        {
+          "id": "n24-6",
+          "tag": "",
+          "done": false,
+          "text": "Colaboración con la comunidad de One Page Rules (si la licencia lo permite). M"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s25",
+      "title": "Fase 14 · Legal y administrativo",
+      "goal": "",
+      "items": [
+        {
+          "id": "n25-0",
+          "tag": "",
+          "done": false,
+          "text": "Términos y política de privacidad (RGPD; obligatoria si hay telemetría o cuenta). M"
+        },
+        {
+          "id": "n25-1",
+          "tag": "",
+          "done": false,
+          "text": "EULA del juego. S"
+        },
+        {
+          "id": "n25-2",
+          "tag": "",
+          "done": false,
+          "text": "Licencias de terceros de todo el software y fuentes (inventario con licencias). M"
+        },
+        {
+          "id": "n25-3",
+          "tag": "",
+          "done": false,
+          "text": "Licencias de música, tipografías, sonidos e imágenes documentadas. M"
+        },
+        {
+          "id": "n25-4",
+          "tag": "",
+          "done": false,
+          "text": "Registro de marca del nombre y logo (opcional, recomendable). M"
+        },
+        {
+          "id": "n25-5",
+          "tag": "",
+          "done": false,
+          "text": "Alta fiscal y contabilidad de los ingresos de Steam. M"
+        },
+        {
+          "id": "n25-6",
+          "tag": "",
+          "done": false,
+          "text": "Copias de seguridad del proyecto fuera del repositorio. S"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s26",
+      "title": "Fase 15 · Después del 1.0",
+      "goal": "",
+      "items": [
+        {
+          "id": "n26-0",
+          "tag": "",
+          "done": false,
+          "text": "Parches de equilibrio y correcciones según reseñas."
+        },
+        {
+          "id": "n26-1",
+          "tag": "",
+          "done": false,
+          "text": "Campaña II y nuevos Primordiales/Rupturas."
+        },
+        {
+          "id": "n26-2",
+          "tag": "",
+          "done": false,
+          "text": "Soporte de mods y Taller de Steam."
+        },
+        {
+          "id": "n26-3",
+          "tag": "",
+          "done": false,
+          "text": "Modos nuevos: cooperativo local u online, desafíos semanales, modo narrativo."
+        },
+        {
+          "id": "n26-4",
+          "tag": "",
+          "done": false,
+          "text": "Portado a otras plataformas (macOS, consolas, móvil) si el rendimiento y las ventas lo justifican."
+        },
+        {
+          "id": "n26-5",
+          "tag": "",
+          "done": false,
+          "text": "Localización a más idiomas guiada por las ventas por región."
+        },
+        {
+          "id": "n26-6",
+          "tag": "",
+          "done": false,
+          "text": "DLC y banda sonora a la venta."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s99",
+      "title": "Hitos recomendados",
+      "goal": "Consejo de calendario: publica la página de Steam y empieza a recoger deseados en cuanto tengas el vertical slice (H2). No esperes al final.",
+      "items": [
+        {
+          "id": "h0",
+          "tag": "",
+          "done": false,
+          "text": "H0 · Decisión: Fase 0 completa. Para pasar al siguiente: Licencia OPR resuelta; alcance y nombre fijados."
+        },
+        {
+          "id": "h1",
+          "tag": "",
+          "done": false,
+          "text": "H1 · Base sólida: Fase 1. Para pasar al siguiente: Motor separado y con tests; misión 1 sin bugs conocidos."
+        },
+        {
+          "id": "h2",
+          "tag": "",
+          "done": false,
+          "text": "H2 · Vertical slice: Misión 1 con arte, audio, carga animada, tutorial y guardado. Para pasar al siguiente: Una persona ajena la juega entera sin ayuda."
+        },
+        {
+          "id": "h3",
+          "tag": "",
+          "done": false,
+          "text": "H3 · Motor completo: Fase 2. Para pasar al siguiente: Matriz de habilidades al 100 % verificada."
+        },
+        {
+          "id": "h4",
+          "tag": "",
+          "done": false,
+          "text": "H4 · RPG: Fase 3. Para pasar al siguiente: Hub, inventario, progresión y reputación funcionando."
+        },
+        {
+          "id": "h5",
+          "tag": "",
+          "done": false,
+          "text": "H5 · Contenido: Fases 4, 5 y 6. Para pasar al siguiente: Seis misiones jugables con historia, cargas y cinemáticas."
+        },
+        {
+          "id": "h6",
+          "tag": "",
+          "done": false,
+          "text": "H6 · Producción: Fases 7, 8 y 9. Para pasar al siguiente: Arte, música y UX terminados."
+        },
+        {
+          "id": "h7",
+          "tag": "",
+          "done": false,
+          "text": "H7 · Calidad: Fase 10. Para pasar al siguiente: Beta cerrada sin errores graves."
+        },
+        {
+          "id": "h8",
+          "tag": "",
+          "done": false,
+          "text": "H8 · Ejecutable: Fase 11. Para pasar al siguiente: Instalador estable; Steamworks integrado."
+        },
+        {
+          "id": "h9",
+          "tag": "",
+          "done": false,
+          "text": "H9 · Steam: Fase 12. Para pasar al siguiente: Página «Próximamente» publicada (ideal: ya en H2/H3)."
+        },
+        {
+          "id": "h10",
+          "tag": "",
+          "done": false,
+          "text": "H10 · Lanzamiento: Revisión de Valve superada. Para pasar al siguiente: Fecha confirmada."
+        }
+      ],
+      "notes": "Ningún hito está cerrado. Estado real: entre H1 y H2 (misión 1 jugable con arte y hub, sin tests ni audio)."
     }
   ]
 }

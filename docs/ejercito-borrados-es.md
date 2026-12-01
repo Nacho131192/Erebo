@@ -77,7 +77,7 @@ Cambios respecto a la base, con su coste (Δ).
 
 ## Tabla 3 · Heraldo del Umbral (J01) por dificultad
 
-**Propuesta mía para revisar.** Lo que ya está fijado en tu misión: Calidad 3+, Defensa 3+, *Villano, Miedo(3), Sigilo, Lanzador(3)*, hoz del vacío A4 PA(2) *Desgarrador*, hechizos Olvido (1), Borrado (2), Silencio (3), y la vida (Vida) según dificultad y nº de héroes. Eso corresponde a **Experto**; el resto de niveles los he escalado yo, igual que el coste.
+**Aplicada en el tablero virtual (2026-12-01); Nacho confirmó Calidad 3+ y Defensa 3+ también en Abisal** (su dificultad ya es alta por la Vida y las reglas). Lo que ya está fijado en tu misión: Calidad 3+, Defensa 3+, *Villano, Miedo(3), Sigilo, Lanzador(3)*, hoz del vacío A4 PA(2) *Desgarrador*, hechizos Olvido (1), Borrado (2), Silencio (3), y la vida (Vida) según dificultad y nº de héroes. Eso corresponde a **Experto**; el resto de niveles los he escalado yo, igual que el coste.
 
 | Dificultad | Cal. | Def. | Equipamiento | Reglas especiales | Hechizos | Coste |
 | --- | --- | --- | --- | --- | --- | --- |

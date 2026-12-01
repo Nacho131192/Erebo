@@ -48,7 +48,7 @@ const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 5, 3 desde el 9). */
 /* Habilidades en desuso (sin efecto en el tablero hasta que se implementen): no se ofrecen al subir de nivel. */
-const DESUSO=["Suprimir","Silencio","Salto"];
+const DESUSO=[];
 function pool(h,L){if(typeof TV==="undefined")return[];const tm=L>=9?3:L>=5?2:1,own=new Set((h.sk||[]).map(s=>nrmS(s.n))),pc=nrmS(h.prof);
  return TV.skills().filter(s=>!DESUSO.includes(s.n)&&s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
 const casterIdx=h=>(h.sk||[]).findIndex(s=>s.g==="regla"&&/^(Lanzador|Caster)\(\d+\)/i.test(s.n));

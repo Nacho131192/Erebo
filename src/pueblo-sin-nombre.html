@@ -7021,8 +7021,14 @@ const hWeapons=h=>{const ex=(h.sk||[]).filter(s=>s.g!=="equipo"&&s.g!=="regla"&&
  return(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k)).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
 /* Heraldo del Umbral (jefe, regla de la casa): Calidad 3+, Defensa 3+, Villain, Fear(3), Stealth, Caster(3), Tough según dificultad y nº de héroes
    (misma tabla que la mesa). Sus hechizos (Olvido, Borrado, Silencio) todavía no se aplican solos en el tablero. */
-const HVIDA=[[4,8,12,16],[5,10,15,20],[6,12,18,24],[7,14,21,28],[10,20,30,40]],BOSS_PTS=150;
-const HERALDO=()=>({name:"Heraldo del Umbral",q:3,d:3,rules:`Tough(${HVIDA[Math.max(0,Math.min(4,G.d-1))][Math.max(0,Math.min(3,(G.heroes.length||1)-1))]}), Villain, Fear(3), Stealth, Caster(3)`,w:"Hoz del vacío (A4, AP(2), Rending)",mod:1,pts:BOSS_PTS,n:1});
+const HVIDA=[[4,8,12,16],[5,10,15,20],[6,12,18,24],[7,14,21,28],[10,20,30,40]];
+/* Heraldo por dificultad (docs/ejercito-borrados-es.md, tabla 3; 2026-12-01): Calidad/Defensa, Lanzador, Miedo, reglas extra, arma y puntos.
+   Principiante solo lanza Olvido y Borrado. Abisal es casi imposible de abatir sin tocar Calidad ni Defensa (3+): Vida 10-40, Miedo(6), Etéreo y Resistencia a hechizos. */
+const HER_D=[{q:3,d:3,c:2,f:3,x:"",w:"Hoz del vacío (A3, AP(1), Rending)",pts:110},{q:3,d:3,c:3,f:3,x:"",w:"Hoz del vacío (A4, AP(1), Rending)",pts:130},
+ {q:3,d:3,c:3,f:3,x:"",w:"Hoz del vacío (A4, AP(2), Rending)",pts:150},{q:3,d:3,c:3,f:3,x:", Spell Resistance",w:"Hoz del vacío (A6, AP(2), Rending)",pts:190},
+ {q:3,d:3,c:4,f:6,x:", Spell Resistance, Ethereal",w:"Hoz del vacío (A8, AP(3), Rending)",pts:250}];
+const herD=()=>HER_D[Math.max(0,Math.min(4,G.d-1))],BOSS_PTS_F=()=>herD().pts;
+const HERALDO=()=>{const H=herD();return{name:"Heraldo del Umbral",q:H.q,d:H.d,rules:`Tough(${HVIDA[Math.max(0,Math.min(4,G.d-1))][Math.max(0,Math.min(3,(G.heroes.length||1)-1))]}), Villain, Fear(${H.f}), Stealth, Caster(${H.c})${H.x}`,w:H.w,mod:1,pts:H.pts,n:1}};
 /* Ejército enemigo del tablero virtual (2026-11-23): los Borrados de docs/ejercito-borrados-es.md (18 unidades base y 36 variantes),
    en el formato del creador de héroes (el mismo que parseArmy). La mesa sigue con su lista. */
 const BORR_TXT=`++ Ejército de los Borrados (docs/ejercito-borrados-es.md) [Borrados] ++
@@ -7268,7 +7274,7 @@ const sg=v=>(v>0?"+":"−")+Math.abs(v);
 const FXW={melee:"cuerpo a cuerpo",charge:"al cargar",shoot:"al disparar",mshort:"a 12″ o menos",mfar:"a más de 12″",sfar:"disparo a más de 12″",shaken:"contra aturdidas",cunseen:"carga sin ser visto",sunseen:"disparo sin ser visto"};
 function fxDesc(e){const v=+e.v||0,w=e.w&&e.w!=="all"&&FXW[e.w]?` (${FXW[e.w]})`:"";
  const t={hit:`${sg(v)} a impactar`,ap:`AP ${sg(v)}`,def:`${sg(v)} a la defensa`,xhit:`+${v} impacto extra`,xwound:`+${v} herida extra`,xhitTaken:`recibe +${v} impacto`,xwoundTaken:`recibe +${v} herida`,
-  evade:`${sg(-v)} a impactarle`,hitTaken:`${sg(v)} a impactarle`,apRed:`AP −${v} recibido`,mv:`+${v}″ de movimiento`,range:`${sg(v)}″ de alcance`,nofat:"no se agota",hide:"oculto",ignore:`ignora impactos con ${e.v}+`,stat:`${sg(v)} a tiradas de característica`,thorns:"reprimenda",nomove:"no se mueve",cowerAfter:"tras el ataque, el enemigo tira moral y, si falla, queda aturdido",pushAfter:`tras el ataque, empuja ${e.v||""}″`,debuffOnHit:"el enemigo alcanzado queda con −1 a impactar",onKill:"al eliminar a un enemigo, hace algo más",chain:"puede encadenar otra acción",healBonus:`la próxima cura da +${v}`,untarget:"los enemigos no lo eligen",noTarget:"ciertos enemigos no lo eligen",spores:"esporas",rush:"corre más",adv:"avanza más",nota:"anotada"}[e.k];
+  evade:`${sg(-v)} a impactarle`,hitTaken:`${sg(v)} a impactarle`,apRed:`AP −${v} recibido`,mv:`+${v}″ de movimiento`,range:`${sg(v)}″ de alcance`,nofat:"no se agota",cast:`${sg(v)} al lanzar hechizos`,leap:"supera las tiradas de salto",hide:"oculto",ignore:`ignora impactos con ${e.v}+`,stat:`${sg(v)} a tiradas de característica`,thorns:"reprimenda",nomove:"no se mueve",cowerAfter:"tras el ataque, el enemigo tira moral y, si falla, queda aturdido",pushAfter:`tras el ataque, empuja ${e.v||""}″`,debuffOnHit:"el enemigo alcanzado queda con −1 a impactar",onKill:"al eliminar a un enemigo, hace algo más",chain:"puede encadenar otra acción",healBonus:`la próxima cura da +${v}`,untarget:"los enemigos no lo eligen",noTarget:"ciertos enemigos no lo eligen",spores:"esporas",rush:"corre más",adv:"avanza más",nota:"anotada"}[e.k];
  return(t||e.k)+w}
 const fxWhy=(a,k,c,mult)=>fxList(a,k,c).map(e=>`${e.id||"efecto"} ${sg((+e.v||0)*(mult||1))}`);
 const keepsHalf=T=>T.kind==="h"?T.h.hp*2>T.h.hpMax:(T.g.m0>1?T.models()*2>T.g.m0:T.g.hp*2>T.g.t*T.g.m0);
@@ -7772,7 +7778,7 @@ async function endRound(){G.mod=null;{const g=(G.ter||[]).filter(z=>z.until<=G.r
  const prevAl=G.al,add=none||v===6?2:1;let al=G.al+add,rf=false;
  if(al>=6){al=1;rf=!G.boss&&!G.bossArmed}   /* con la pelea de jefe armada o en curso no entran refuerzos por alerta */
  const info={r:G.round,add,die:v,none,rf,n:0};G.al=al;
- if(G.bossArmed&&!G.boss){G.bossArmed=false;G.boss=true;info.boss=true;info.rf=true;info.n=reinforce(Math.max(0,2*budget()-BOSS_PTS),true)}
+ if(G.bossArmed&&!G.boss){G.bossArmed=false;G.boss=true;info.boss=true;info.rf=true;info.n=reinforce(Math.max(0,2*budget()-BOSS_PTS_F()),true)}
  else if(rf)info.n=reinforce();
  else if(none){info.xn=spawnBasics()}   /* norma (2026-11-24): sin enemigos en la mesa y sin refuerzos, 2 básicos de menos puntos en un cuadrante al azar */
  log(`Fin de la ronda ${G.round}: ${none?"no queda ningún enemigo en la mesa":"dado de alerta "+v} → Alertness +${add} → ${rf?"6: ¡refuerzos!":G.al+"/6"}.`,"rd");
@@ -8559,11 +8565,11 @@ async function aiCaster(a){const X=ruleN(a.rules,"Caster");if(!X||a.ko()||a.sh()
   case"olvido":case"borrado":tg=near(12,false)[0]||null;break;
   case"silencio":{const l=T.filter(h=>gap(a,h)<=9);tg=l.length?l:null;break}}
  if(!tg){log(`${a.name} elige ${sp[0]}, pero no tiene objetivo válido: no lanza.`,"ai");return}
- u.tok=0;let mod=0;const tL=Array.isArray(tg)?tg:[tg];
+ u.tok=0;let mod=fxSum(a,"cast");if(mod)log(`${a.name}: ${sg(mod)} al lanzamiento por Suprimir/Silencio.`,"hr");const tL=Array.isArray(tg)?tg:[tg];
  await duOpen("spell",a,tL[0],{spell:{es:sp[0],cost:sp[2],fx:SP_TXT[sp[1]]},more:tL.length-1});
  for(const h of liveHeroes()){if(!has(h,"Caster")||gap(a,h)>18||!los(a,h))continue;
   for(let k=0;k<3&&h.h.pw>=1;k++){if(await askPay(h.h,1,`restar −1 al lanzamiento de ${sp[0]} de ${a.name}`)){h.h.pw-=1;hfSync();mod-=1;log(`${h.name} gasta 1 de poder: −1 al lanzamiento de ${a.name}.`,"hr")}else break}}
- const need=4;const[r]=await rollDice({n:1,own:false,ph:"cast",by:a.id,title:`${a.name} lanza ${sp[0]}`,sub:`Lanzador(${X}): gasta ${tok} ficha${tok===1?"":"s"}. Con 4+ surte efecto${mod?` (${mod} por poder gastado)`:""}.`,need:"4+ surte efecto",ok:x=>x===6||(x!==1&&x+mod>=need)});
+ const need=4;const[r]=await rollDice({n:1,own:false,ph:"cast",by:a.id,title:`${a.name} lanza ${sp[0]}`,sub:`Lanzador(${X}): gasta ${tok} ficha${tok===1?"":"s"}. Con 4+ surte efecto${mod?` (${mod>0?"+":""}${mod} por poder y efectos)`:""}.`,need:"4+ surte efecto",ok:x=>x===6||(x!==1&&x+mod>=need)});
  const ok=r===6||(r!==1&&r+mod>=need);endDice();
  if(!ok){log(`${a.name} lanza ${sp[0]}: dado ${r}${mod?" "+mod:""} → el hechizo falla.`,"ai");await duCast(false);await duEnd(duSpellInfo(false));return}
  await duCast(true);
@@ -8791,7 +8797,6 @@ const O={fx:(k,v,w,x)=>({op:"fx",e:{k,v:v||0,w:w||"all",...x}}),moral:(...then)=
 const ZN=t=>`Crea ${t} o un marcador temporal. El tablero todavía no tiene zonas ni marcadores temporales: resuélvelo a mano.`;
 const NO_MORAL="En este tablero los héroes no tiran moral, así que nunca quedan acobardados: esta habilidad no tiene efecto.";
 const NO_STAT="Los enemigos no hacen tiradas de característica en este tablero, así que esta habilidad no tiene efecto.";
-const NO_SPELL="Afecta a las tiradas de lanzamiento de hechizos de los enemigos, y los enemigos todavía no lanzan hechizos (fase 7): no tiene efecto por ahora.";
 const HS_="los hechizos",FT_="las fichas de búsqueda",SP_="las fichas de hechizo";
 const SKX={
 /* Bárbaro */
@@ -8917,7 +8922,7 @@ const SKX={
 "Descanso elemental":{x:{max:3},self:[O.pwLose("X"),O.heal("X+2")]},
 "Golpe elemental":{x:{max:3},self:[O.pwLose("X")],foe:{n:1,r:12},ops:[O.hits("X+1")]},
 "Derribar":{buff:[E("cowerAfter",0,"mshort",{once:1})]},
-"Suprimir":{inert:NO_SPELL},
+"Suprimir":{foe:{n:1,r:9},ops:[O.fx("cast",-2)]},
 "Visión mental":{later:FT_},
 "Protección elemental":{x:{max:3},self:[O.pwLose("X")],buff:[E("def","X+1","all",{once:1})]},
 "Paso sombrío":{place:{v:"2D3+1"}},
@@ -8962,13 +8967,13 @@ const SKX={
 "Imparable":{buff:[E("nofat")]},
 "Paralizar":{foe:{n:1,r:9},ops:[O.fx("nomove")]},
 "Imagen especular":{manual:"Coloca un marcador de imagen especular a 3″ que los enemigos tratan como un héroe. El tablero todavía no tiene marcadores: resuélvelo a mano."},
-"Salto":{inert:"El tablero todavía no tiene saltos ni desniveles, así que esta habilidad no tiene efecto por ahora."},
+"Salto":{buff:[E("leap")]},
 "Santuario":{manual:ZN("una zona de terreno de cobertura")},
 "Aterrorizar":{foe:{n:1,r:3},ops:[O.moral(O.cow)]},
 "Golpe giratorio":{manual:ZN("una zona de terreno peligroso")},
 "Tiro lejano":{buff:[E("range",6)]},
 "Desplazamiento":{place:{v:"D3+3"}},
-"Silencio":{inert:NO_SPELL},
+"Silencio":{foe:{n:1,r:18},ops:[O.fx("cast",-1)]},
 "Confusión":{manual:"Una unidad enemiga pasa a contar como un héroe para los demás enemigos. La IA todavía no admite señuelos: resuélvelo a mano."},
 /* Dotes de clase (una vez por partida, al activarse; sin acción ni tirada) */
 "Frenesí bárbaro":{self:[O.pw("D3")]},
@@ -10225,7 +10230,7 @@ const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 5, 3 desde el 9). */
 /* Habilidades en desuso (sin efecto en el tablero hasta que se implementen): no se ofrecen al subir de nivel. */
-const DESUSO=["Suprimir","Silencio","Salto"];
+const DESUSO=[];
 function pool(h,L){if(typeof TV==="undefined")return[];const tm=L>=9?3:L>=5?2:1,own=new Set((h.sk||[]).map(s=>nrmS(s.n))),pc=nrmS(h.prof);
  return TV.skills().filter(s=>!DESUSO.includes(s.n)&&s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
 const casterIdx=h=>(h.sk||[]).findIndex(s=>s.g==="regla"&&/^(Lanzador|Caster)\(\d+\)/i.test(s.n));

@@ -42,7 +42,8 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Héroes, clases, hechizos | `docs/heroes-campana-indice.md` (índice) → `docs/heroes-campana.md` |
 | Ejército de los Borrados | `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md` |
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
-| Hoja de ruta / dudas de reglas | `docs/seguimiento/*.json` → `py tools/seguimiento.py` |
+| Hoja de ruta (hasta Steam, fases 0-15; la de Nacho, 2026-12-01) | `docs/seguimiento/hoja-de-ruta.json` → `py tools/seguimiento.py` (PDF con casillas). Original: `docs/hoja-de-ruta-erebo.pdf` |
+| Dudas de reglas | `docs/seguimiento/pendiente-revision.json` → mismo script |
 
 ## 4. Notas detalladas (leer solo lo que toque)
 

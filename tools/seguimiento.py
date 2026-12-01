@@ -13,7 +13,7 @@ import json, re, sys, zlib, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "docs" / "seguimiento"
-SRCS = ["hoja-de-ruta.json", "pendiente-revision.json"]
+SRCS = ["hoja-de-ruta.json", "pendiente-revision.json"]   # hoja de ruta nueva (hasta Steam) desde el 2026-12-01
 
 # ------------------------------------------------------------------ texto
 W = {32: 278, 33: 278, 34: 355, 35: 556, 36: 556, 37: 889, 38: 667, 39: 191, 40: 333, 41: 333, 42: 389, 43: 584, 44: 278,
