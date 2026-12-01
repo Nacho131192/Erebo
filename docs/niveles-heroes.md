@@ -44,7 +44,7 @@ Lo que se suma para pasar al nivel siguiente crece 3 cada dos niveles: 3, 3, 6, 
 
 ## Notas
 
-- **Habilidades:** se elige entre las de la clase del héroe y las comunes, de los tiers abiertos (Tier 1 desde el nivel 2, Tier 2 desde el 5, Tier 3 desde el 9), sin repetir las que ya tiene.
+- **Habilidades:** se elige entre las de la clase del héroe y las comunes, de los tiers abiertos (Tier 1 desde el nivel 2, Tier 2 desde el 5, Tier 3 desde el 9), sin repetir las que ya tiene.  Suprimir, Silencio y Salto están en desuso (sin efecto en el tablero) y no se ofrecen.
 - **Lanzador +1:** si el héroe ya lanza hechizos sube su nivel de lanzador; si no, recibe Lanzador(1). Los hechizos dependen de la facción.
 - **«+1 Fuerza» y similares** mejoran la tirada: 4+ pasa a 3+. Con **Vida +N** y **Poder +N** también sube el valor actual.
 

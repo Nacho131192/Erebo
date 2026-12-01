@@ -20,23 +20,23 @@ const RACES=[
  {n:"Demonios",en:"Daemons",src:"Demonios de la Guerra",cam:"Demonios",f:"Demonios"},
  {n:"Elfos",en:"Elves",src:"Elfos abisales",cam:"Elfos",f:"Elfos"},
  {n:"Enanos",en:"Dwarves",src:"Enanos",cam:"Enanos",f:"Enanos",robust:1},
- {n:"Forasteros",en:"Outsiders",src:"Imperio del Dragón",cam:"Forasteros",f:"Forasteros"},
- {n:"Mercenarios",en:"Mercenaries",src:"Mercenarios",cam:"Mercenarios",f:"Mercenarios"},
+ {n:"Pueblos de Alba",en:"Outsiders",src:"Imperio del Dragón",cam:"Pueblos de Alba",f:"Forasteros"},
+ {n:"Huestes de acero",en:"Mercenaries",src:"Mercenarios",cam:"Huestes de acero",f:"Mercenarios"},
  {n:"Humanos",en:"Humans",src:"Imperio humano",cam:"Humanos",f:"Humanos"},
  {n:"Pieles verdes",en:"Greenskins",src:"Orcos",cam:"Pieles verdes",f:"Pielesverdes",robust:1},
  {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Ogros","Medianos","No muertos"]}];
 /* Ajustes de vida que esperan a las razas de «Otras razas»: Ogros nunca bajan de 12 (hpMin) y Medianos nunca pasan de 12 (hpMax); Ogros y Orcos son robustos. */
 const OTRAS_AJUSTE={"Ogros":{hpMin:12,robust:1},"Medianos":{hpMax:12}};
 RACES.forEach((r,i)=>{r.id=i;r.fi=facIx(r.f);r.ri=i;r.fac=D.facs[r.fi]});
-/* Todas las razas menos «Otras razas»: la clase decide el linaje (2026-12-01: Bestias, Enanos, Forasteros, Mercenarios, Humanos y Pieles verdes recuperan sus subrazas por clase). Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
+/* Todas las razas menos «Otras razas»: la clase decide el linaje (2026-12-01: Bestias, Enanos, Pueblos de Alba, Huestes de acero, Humanos y Pieles verdes recuperan sus subrazas por clase). Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
    Cada camino usa la regla (la primera del antiguo primer perfil), los hechizos y la ilustración de su raza. */
 const CAMINOS={
  "Demonios":{"Contienda":{src:"Demonios de la Guerra",rule:"Ligado a la Contienda"},"Ansia":{src:"Demonios de la Lujuria",rule:"Ligado al Ansia"},"Podredumbre":{src:"Demonios de la Plaga",rule:"Ligado a la Podredumbre"},"Mutación":{src:"Demonios del Cambio",rule:"Ligado a la Mutación"}},
  "Elfos":{"Altos":{src:"Altos elfos",rule:"Porte señorial"},"Abisales":{src:"Elfos abisales",rule:"Paso firme"},"Oscuros":{src:"Elfos oscuros",rule:"Acoso"},"Silvanos":{src:"Elfos silvanos",rule:"Paso firme"}},
  "Bestias":{"Hijos de la manada":{src:"Hombres bestia",rule:"Mordida cruel"},"Clan del Chirrido":{src:"Hombres rata",rule:"Escurridizo"},"Hijos de la ciénaga":{src:"Saurios",rule:"Paso firme"}},
  "Enanos":{"Casa de la montaña":{src:"Enanos",rule:"Sin miedo"},"Aeronautas de las nubes":{src:"Enanos de la ciudad celeste",rule:"Puntería de corsario"},"Hijos del magma":{src:"Enanos volcánicos",rule:"Ira desatada"}},
- "Forasteros":{"Hermandad del velo":{src:"Acechadores de las sombras",rule:"Matagigantes"},"Guardia perpetua":{src:"Celadores eternos",rule:"Piel de guardián"},"Corte dracónica":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
- "Mercenarios":{"Filos sin bandera":{src:"Mercenarios",rule:"Veterano de mil filos"},"Escudos de plata":{src:"Guardias a sueldo",rule:"Escudo vivo"},"Buscadores de reliquias":{src:"Cazatesoros",rule:"Pie veloz"},"Mano negra":{src:"Sindicatos ocultos",rule:"Bruma sombría"}},
+ "Pueblos de Alba":{"Hermandad del velo":{src:"Acechadores de las sombras",rule:"Matagigantes"},"Guardia perpetua":{src:"Celadores eternos",rule:"Piel de guardián"},"Corte dracónica":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
+ "Huestes de acero":{"Filos sin bandera":{src:"Mercenarios",rule:"Veterano de mil filos"},"Escudos de plata":{src:"Guardias a sueldo",rule:"Escudo vivo"},"Buscadores de reliquias":{src:"Cazatesoros",rule:"Pie veloz"},"Mano negra":{src:"Sindicatos ocultos",rule:"Bruma sombría"}},
  "Humanos":{"Legión del Águila":{src:"Imperio humano",rule:"Muro de escudos"},"Casa del Engranaje":{src:"Ducados de Vinci",rule:"Mecanismo adaptable"},"Corte alada":{src:"Reino de los Ángeles",rule:"Aura sagrada"},"Orden de la Lanza":{src:"Reinos caballerescos",rule:"Voto de honor"}},
  "Pieles verdes":{"Clan del Hierro":{src:"Orcos",rule:"Matagigantes"},"Horda menuda":{src:"Goblins",rule:"Mala uva"}}};
 const CAMINO_DE={
@@ -44,13 +44,13 @@ const CAMINO_DE={
  "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"},
  "Bestias":{"Bárbaro":"Hijos de la manada","Guerrero":"Hijos de la manada","Paladín":"Hijos de la manada","Monje":"Hijos de la manada","Pícaro":"Clan del Chirrido","Brujo":"Clan del Chirrido","Hechicero":"Clan del Chirrido","Bardo":"Clan del Chirrido","Explorador":"Hijos de la ciénaga","Druida":"Hijos de la ciénaga","Mago":"Hijos de la ciénaga","Clérigo":"Hijos de la ciénaga"},
  "Enanos":{"Guerrero":"Casa de la montaña","Paladín":"Casa de la montaña","Clérigo":"Casa de la montaña","Druida":"Casa de la montaña","Explorador":"Aeronautas de las nubes","Pícaro":"Aeronautas de las nubes","Mago":"Aeronautas de las nubes","Bardo":"Aeronautas de las nubes","Bárbaro":"Hijos del magma","Monje":"Hijos del magma","Hechicero":"Hijos del magma","Brujo":"Hijos del magma"},
- "Forasteros":{"Pícaro":"Hermandad del velo","Explorador":"Hermandad del velo","Brujo":"Hermandad del velo","Monje":"Hermandad del velo","Paladín":"Guardia perpetua","Guerrero":"Guardia perpetua","Clérigo":"Guardia perpetua","Bardo":"Guardia perpetua","Bárbaro":"Corte dracónica","Mago":"Corte dracónica","Hechicero":"Corte dracónica","Druida":"Corte dracónica"},
- "Mercenarios":{"Guerrero":"Filos sin bandera","Bárbaro":"Filos sin bandera","Bardo":"Filos sin bandera","Paladín":"Escudos de plata","Clérigo":"Escudos de plata","Monje":"Escudos de plata","Explorador":"Buscadores de reliquias","Pícaro":"Buscadores de reliquias","Druida":"Buscadores de reliquias","Mago":"Mano negra","Hechicero":"Mano negra","Brujo":"Mano negra"},
+ "Pueblos de Alba":{"Pícaro":"Hermandad del velo","Explorador":"Hermandad del velo","Brujo":"Hermandad del velo","Monje":"Hermandad del velo","Paladín":"Guardia perpetua","Guerrero":"Guardia perpetua","Clérigo":"Guardia perpetua","Bardo":"Guardia perpetua","Bárbaro":"Corte dracónica","Mago":"Corte dracónica","Hechicero":"Corte dracónica","Druida":"Corte dracónica"},
+ "Huestes de acero":{"Guerrero":"Filos sin bandera","Bárbaro":"Filos sin bandera","Bardo":"Filos sin bandera","Paladín":"Escudos de plata","Clérigo":"Escudos de plata","Monje":"Escudos de plata","Explorador":"Buscadores de reliquias","Pícaro":"Buscadores de reliquias","Druida":"Buscadores de reliquias","Mago":"Mano negra","Hechicero":"Mano negra","Brujo":"Mano negra"},
  "Humanos":{"Guerrero":"Legión del Águila","Bárbaro":"Legión del Águila","Explorador":"Legión del Águila","Pícaro":"Casa del Engranaje","Bardo":"Casa del Engranaje","Mago":"Casa del Engranaje","Paladín":"Corte alada","Clérigo":"Corte alada","Hechicero":"Corte alada","Monje":"Orden de la Lanza","Druida":"Orden de la Lanza","Brujo":"Orden de la Lanza"},
  "Pieles verdes":{"Bárbaro":"Clan del Hierro","Guerrero":"Clan del Hierro","Paladín":"Clan del Hierro","Monje":"Clan del Hierro","Explorador":"Clan del Hierro","Clérigo":"Clan del Hierro","Pícaro":"Horda menuda","Bardo":"Horda menuda","Brujo":"Horda menuda","Mago":"Horda menuda","Hechicero":"Horda menuda","Druida":"Horda menuda"}};
 const camDe=(r,c)=>r.cam&&c?CAMINOS[r.cam][CAMINO_DE[r.cam][c.n]]:null;
 /* Reglas que la raza ya no lleva y la clase aporta (ninguna raza tiene nada negativo: Lento ya no existe como regla de raza). */
-const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Piel de roca":["Guerrero","Paladín"]},"Pieles verdes":{"Furia de horda":["Bárbaro","Guerrero","Paladín"]},"Forasteros":{"Hijo de la penumbra":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Manto del bosque":["Druida","Explorador"]}};
+const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Piel de roca":["Guerrero","Paladín"]},"Pieles verdes":{"Furia de horda":["Bárbaro","Guerrero","Paladín"]},"Pueblos de Alba":{"Hijo de la penumbra":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Manto del bosque":["Druida","Explorador"]}};
 /* Vida por clase (2026-12-01): 18 Bárbaro y Paladín; 12 Guerrero y Monje; 9 el resto. En razas robustas, Explorador, Druida y Clérigo suben a 12. */
 const HPC={"Bárbaro":18,"Paladín":18,"Guerrero":12,"Monje":12};
 const HP_ROBUSTO=["Explorador","Druida","Clérigo"];
@@ -318,7 +318,7 @@ function effective(){
   if(h&&h.k==="c"&&h.i!==ST.cls){c=D.classes[h.i];pv=true}
   return{r,t:mk(r,c),c,pv};
 }
-const RAZA_ART={"Bestias":"las Bestias","Demonios":"los Demonios","Elfos":"los Elfos","Enanos":"los Enanos","Forasteros":"los Forasteros","Mercenarios":"los Mercenarios","Humanos":"los Humanos","Pieles verdes":"los Pieles verdes"};
+const RAZA_ART={"Bestias":"las Bestias","Demonios":"los Demonios","Elfos":"los Elfos","Enanos":"los Enanos","Pueblos de Alba":"los Pueblos de Alba","Huestes de acero":"las Huestes de acero","Humanos":"los Humanos","Pieles verdes":"los Pieles verdes"};
 const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 14 19 19 M19 5 C14 10 10 14 5 19"/></svg>';
 const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
 const PLUMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 C12 6 7 12 4 21"/><path d="M20 3 C19 9 15 13 9 14"/><path d="M14 8 L8 14"/></svg>';

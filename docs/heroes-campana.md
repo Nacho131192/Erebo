@@ -148,7 +148,6 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 | Habilidad | Nombre original | Atributo | Efecto |
 |---|---|---|---|
 | Canción del descanso | Song of Rest | Fuerza (Fue) | Elige otros dos héroes aliados a 9" o menos, que recuperan 1 de Poder cada uno. |
-| Burla | Mockery | Destreza (Des) | Elige dos unidades enemigas a 9" o menos, que obtienen -1 en su próxima tirada de atributo cada una. |
 | Canción protectora | Warding Song | Voluntad (Vol) | Elige otra unidad aliada a 9" o menos, que obtiene +2 en las tiradas de Def la próxima vez que reciba impactos. |
 
 ### Brujo (Warlock)
@@ -283,7 +282,6 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 
 | Habilidad | Nombre original | Atributo | Efecto |
 |---|---|---|---|
-| Voluntad de acero | Steel Will | Fuerza (Fue) | Los Héroes pueden usar esta acción de Habilidad incluso estando Acobardados. El Héroe deja de estar Acobardado. |
 | Disparo de oleada | Surge Shot | Destreza (Des) | El Héroe puede hacer inmediatamente una acción de Mantener posición y disparar a un objetivo a 12" o menos. |
 | Pájaro rastreador | Tracking Bird | Voluntad (Vol) | El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 18" o menos. |
 
@@ -305,7 +303,6 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 |---|---|---|---|
 | Superioridad en combate | Combat Superiority | Fuerza (Fue) | Hasta el final de la ronda, la próxima vez que el Héroe ataque a un enemigo cuerpo a cuerpo o le dispare desde 12" o menos, si causa al menos un impacto, causa un impacto adicional. |
 | Evasivo | Evasive | Destreza (Des) | Hasta el final de la ronda, la próxima vez que un enemigo ataque al Héroe, obtiene -1 para impactar. |
-| Reagrupar | Rally | Voluntad (Vol) | Los Héroes pueden usar esta acción de Habilidad incluso estando Acobardados. El Héroe deja de estar Acobardado. |
 
 **Tier 1 (desde el nivel 2)**
 
@@ -457,7 +454,6 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 |---|---|---|---|
 | Control rencoroso | Spiteful Control | Fuerza (Fue) | Elige dos unidades enemigas a 3" o menos, que no pueden moverse hasta el final de la ronda. |
 | Velocidad ancestral | Ancient Speed | Destreza (Des) | Elige otra unidad aliada a 6" o menos. La unidad obtiene +1" al Avanzar y +2" al Correr/Cargar hasta el final de la ronda. |
-| Maldición rencorosa | Spiteful Curse | Voluntad (Vol) | Elige dos unidades enemigas a 6" o menos, que obtienen -1 en su próxima tirada de atributo cada una. |
 
 **Tier 2 (desde el nivel 5)**
 
@@ -544,7 +540,6 @@ En cada nivel eliges **una** de las opciones. La experiencia (XP) es acumulada.
 | Imagen especular | Mirror Image | Destreza (Des) | Coloca un marcador de imagen especular a 3" o menos. Los enemigos tratan el marcador como un Héroe. Retira el marcador al final de 3 rondas, o cuando un enemigo se mueva a 1" o menos de él. |
 | Salto | Leap | Destreza (Des) | El Héroe supera automáticamente todas las tiradas de salto hasta el final de la ronda. |
 | Santuario | Sanctuary | Voluntad (Vol) | La zona a 3" o menos del Héroe cuenta como Terreno de cobertura para las unidades aliadas hasta el final de la ronda. |
-| Fortaleza | Fortitude | Voluntad (Vol) | El Héroe supera automáticamente todos los chequeos de moral hasta el final de la ronda. |
 
 **Tier 3 (desde el nivel 9)**
 

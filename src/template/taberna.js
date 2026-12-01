@@ -22,7 +22,7 @@ let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="regla",delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
 /* Raza en singular para la ficha («Elfos silvanos» → «Elfo silvano»); el dato guardado no cambia. */
-const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:w.replace(/([oa])s$/i,"$1")).join(" ");
+const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:/^huestes$/i.test(w)?w.slice(0,-1):w.replace(/([oa])s$/i,"$1")).join(" ");
 /* Las reglas se guardan con su palabra clave inglesa («Defense(+1)»); al jugador se le muestran en español («Defensa (+1)»). */
 const esN=n=>{const r=(typeof TRAD!=="undefined"&&TRAD.reglas&&TRAD.reglas[TRB(n)])||null,v=(String(n).match(/\((.+)\)/)||[])[1];return r&&r.es?r.es+(v?` (${v})`:""):n};
 const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
@@ -47,8 +47,10 @@ const xpOf=h=>{if(!h.xs){h.xs=1;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}ret
 const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 5, 3 desde el 9). */
+/* Habilidades en desuso (sin efecto en el tablero hasta que se implementen): no se ofrecen al subir de nivel. */
+const DESUSO=["Suprimir","Silencio","Salto"];
 function pool(h,L){if(typeof TV==="undefined")return[];const tm=L>=9?3:L>=5?2:1,own=new Set((h.sk||[]).map(s=>nrmS(s.n))),pc=nrmS(h.prof);
- return TV.skills().filter(s=>s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
+ return TV.skills().filter(s=>!DESUSO.includes(s.n)&&s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
 const casterIdx=h=>(h.sk||[]).findIndex(s=>s.g==="regla"&&/^(Lanzador|Caster)\(\d+\)/i.test(s.n));
 /* Por qué una opción no se puede elegir (cadena vacía si se puede). */
 function bad(h,o,L){if(o.k==="cal")return+h.cal<=2?"Ya es 2+":"";if(o.k==="attr")return+h[o.a]<=2?"Ya es 2+":"";
@@ -211,6 +213,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-try{HS.forEach(h=>{xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}});hfSave()}catch(e){}
+try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}});hfSave()}catch(e){}
 return{build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

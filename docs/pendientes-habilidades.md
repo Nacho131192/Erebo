@@ -28,7 +28,6 @@ Ya implementadas en esta tanda: Preciso, Destructivo, Aplastar, Anticobertura, C
 
 | Estado | Habilidad | Nota del código |
 |---|---|---|
-| SIN EFECTO | Burla | NO_STAT |
 | SE ANOTA | Pacto de fuerza | HS_ |
 | SE ANOTA | Pacto de sabiduría | HS_ |
 | SE ANOTA | Pacto de habilidad | HS_ |
@@ -37,9 +36,7 @@ Ya implementadas en esta tanda: Preciso, Destructivo, Aplastar, Anticobertura, C
 | A MANO | Nube de niebla | ZN("una zona de terreno de cobertura") |
 | A MANO | Crecimiento de pinchos | ZN("una zona de terreno difícil") |
 | A MANO | Muro de espinas | ZN("una zona de terreno peligroso") |
-| SIN EFECTO | Voluntad de acero | NO_MORAL |
 | SE ANOTA | Pájaro rastreador | FT_ |
-| SIN EFECTO | Reagrupar | NO_MORAL |
 | SE ANOTA | Mareas del caos | HS_ |
 | SE ANOTA | Hechizo lejano | HS_,self:[O.pwLose("X")] |
 | SE ANOTA | Hechizo gemelo | HS_,self:[O.pwLose("D3+2")] |
@@ -57,7 +54,6 @@ Ya implementadas en esta tanda: Preciso, Destructivo, Aplastar, Anticobertura, C
 | SE ANOTA | Duplicación | HS_,self:[O.pwLose("D3")] |
 | SIN EFECTO | Suprimir | NO_SPELL |
 | SE ANOTA | Visión mental | FT_ |
-| SIN EFECTO | Maldición rencorosa | NO_STAT |
 | A MANO | Embaucador | "Coloca un marcador señuelo a 3″ que los enemigos tratan com |
 | SE ANOTA | Juego de manos | FT_ |
 | A MANO | Infiltrarse | "Con esta habilidad no puede moverse si en algún momento que |
@@ -67,7 +63,6 @@ Ya implementadas en esta tanda: Preciso, Destructivo, Aplastar, Anticobertura, C
 | A MANO | Imagen especular | "Coloca un marcador de imagen especular a 3″ que los enemigo |
 | SIN EFECTO | Salto | "El tablero todavía no tiene saltos ni desniveles, así que e |
 | A MANO | Santuario | ZN("una zona de terreno de cobertura") |
-| SIN EFECTO | Fortaleza | NO_MORAL |
 | A MANO | Golpe giratorio | ZN("una zona de terreno peligroso") |
 | SIN EFECTO | Silencio | NO_SPELL |
 | A MANO | Confusión | "Una unidad enemiga pasa a contar como un héroe para los dem |

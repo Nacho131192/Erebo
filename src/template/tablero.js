@@ -35,7 +35,7 @@ const inch=n=>(Math.round(n*10)/10).toLocaleString("es-ES",{maximumFractionDigit
 const QC=[[150,150],[450,150],[450,450],[150,450]],CC=[[58,58],[542,58],[542,542],[58,542]];
 const HERO_CORNER=3;   /* Esquina fija de los héroes (2026-11-29): siempre la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
 const QN=["I","II","III","IV"];
-/* La 5 (Abisal) está bloqueada: no se puede elegir todavía. Su % es provisional. Solo en ella las habilidades tipo Furia piden tirada. */
+/* La 5 (Abisal) está bloqueada: no se puede elegir todavía. Su % es provisional. */
 const PCT=[25,50,100,200,300],DIF=["Principiante","Intermedio","Experto","Legendario","Abisal"],DIF_LOCK=5;
 const SPREAD=[[0,0],[30,10],[-26,22],[8,-30],[-24,-24],[30,-22],[-32,-4],[20,30],[-8,34],[36,24]];
 
@@ -1915,7 +1915,6 @@ const SKX={
 "Canción del miedo":{foe:{n:2,r:9},ops:[O.moral(O.cow)]},
 "Encantar":{foe:{n:1,r:6},ops:[O.fx("noTarget",0,"all",{hero:"@"})]},
 "Canción del descanso":{ally:{n:2,r:9},ops:[O.pw(1)]},
-"Burla":{inert:NO_STAT},
 "Canción protectora":{ally:{n:1,r:9},ops:[O.fx("def",2,"all",{once:1})]},
 /* Brujo */
 "Pacto de fuerza":{cost:{wd:1},later:HS_},
@@ -1963,7 +1962,6 @@ const SKX={
 "Ráfaga del acechador":{buff:[E("chain",0,"shoot",{once:1,kind:"shoot",when:"kill"})]},
 "Mascota acechadora":{buff:[E("xhit",1,"mfar",{once:1})]},
 "Marca del cazador":{foe:{n:1,r:99,min:12},special:"hunter"},
-"Voluntad de acero":{inert:NO_MORAL},
 "Disparo de oleada":{free:{kind:"shoot",r:12}},
 "Pájaro rastreador":{later:FT_},
 "Matagigantes":{buff:[E("ap",1)]},
@@ -1972,7 +1970,6 @@ const SKX={
 /* Guerrero */
 "Superioridad en combate":{buff:[E("xhit",1,"mshort",{once:1})]},
 "Evasivo":{buff:[E("evade",1,"all",{once:1})]},
-"Reagrupar":{inert:NO_MORAL},
 "Ataque desarmante":{buff:[E("debuffOnHit",0,"mshort",{once:1,fx:{k:"hit",v:-1,w:"all"}})]},
 "Ataque de barrido":{buff:[E("chain",0,"charge",{once:1,kind:"chg",r:3})]},
 "Provocar":{foe:{n:2,r:9},ops:[O.moral(O.pull(6))]},
@@ -2027,7 +2024,6 @@ const SKX={
 "Arma ancestral":{ally:{n:1,r:6},ops:[O.fx("hit",2,"all",{once:1})]},
 "Control rencoroso":{foe:{n:2,r:3},ops:[O.fx("nomove")]},
 "Velocidad ancestral":{ally:{n:1,r:6},ops:[O.fx("mv",0,"all",{adv:1,rush:2})]},
-"Maldición rencorosa":{inert:NO_STAT},
 "Reprimenda devota":{ally:{n:1,r:6,self:1},ops:[O.fx("thorns","D3","all",{once:1})]},
 "Voto rencoroso":{foe:{n:1,r:6},ops:[O.fx("xwoundTaken",1,"all",{once:1})]},
 "Poderío vengativo":{buff:[E("ap",1)]},
@@ -2065,7 +2061,6 @@ const SKX={
 "Imagen especular":{manual:"Coloca un marcador de imagen especular a 3″ que los enemigos tratan como un héroe. El tablero todavía no tiene marcadores: resuélvelo a mano."},
 "Salto":{inert:"El tablero todavía no tiene saltos ni desniveles, así que esta habilidad no tiene efecto por ahora."},
 "Santuario":{manual:ZN("una zona de terreno de cobertura")},
-"Fortaleza":{inert:NO_MORAL},
 "Aterrorizar":{foe:{n:1,r:3},ops:[O.moral(O.cow)]},
 "Golpe giratorio":{manual:ZN("una zona de terreno peligroso")},
 "Tiro lejano":{buff:[E("range",6)]},
@@ -2106,7 +2101,9 @@ const selfOnly=(SX,R,a)=>!!SX&&!SX.foe&&!SX.place&&!SX.free&&(!SX.ally||!(R.sel|
 /* ¿Pide tirada de característica? Las de uno mismo la saltan salvo que esté en contacto con un enemigo; las de tipo Furia, solo en dificultad 3-4. */
 /* Habilidades sobre héroes amigos (2026-11-30, petición de Nacho): si todos los elegidos están a 3″ o menos no hace falta tirada; si alguno está más lejos, sí. */
 const allNear=(SX,R,a)=>!!SX&&!!SX.ally&&!SX.foe&&(R.sel||[]).filter(id=>id!==a.id).every(id=>{const t=actor(id);return!t||gap(a,t)<=3.01});
-const needsRoll=(SX,R,a)=>freeSelf(SX)?G.d>=DIF_LOCK:selfOnly(SX,R,a)?atkTargets(a).length>0:allNear(SX,R,a)?false:true;
+/* Petición de Nacho (2026-12-01): sobre uno mismo (también Furia, Endurecerse, Protección oscura y Concentración) solo se tira si hay un enemigo a 3″ o menos. */
+const nearFoe=a=>liveUnits().some(u=>gap(a,u)<=3.01);
+const needsRoll=(SX,R,a)=>selfOnly(SX,R,a)?nearFoe(a):allNear(SX,R,a)?false:true;
 /* Habilidades que por sí solas no hacen nada (solo dan un bono o un penalizador a lo que venga después): no gastan acción (petición de Nacho, 2026-11-30). */
 const fxOnly=a=>!a||a.every(o=>o.op==="fx");
 const noAct=SX=>freeSelf(SX)||!!(SX&&!SX.cost&&!SX.place&&!SX.free&&!SX.special&&!SX.later&&!SX.manual&&!SX.inert&&fxOnly(SX.self)&&fxOnly(SX.ops)&&(SX.buff||(SX.ops&&SX.ops.length)));
@@ -2143,7 +2140,7 @@ function useSection(R,inf,o){
  if(SX.free)h+=`<p class="tv-sub">Tras la tirada hace inmediatamente ${SX.free.kind==="chg"?"una carga":"una acción de Mantener y disparar"} contra un objetivo a ${SX.free.r}″ o menos, sin gastar otra acción.</p>`;
  const why=usableWhy(gh,o,inf,SX,R),key={Fuerza:"fue",Destreza:"des",Voluntad:"vol"}[inf.a],m=key?statMod(o.h,key):0;
  h+=`<div class="tv-row"><button type="button" class="tv-btn" data-tv="ruse" ${why?"disabled":""}>${inf.kind==="dote"?"Usar la dote":"Usar la habilidad"}</button></div>`;
- h+=why?`<p class="tv-sub why">${esc(why)}</p>`:inf.kind==="dote"?`<p class="tv-sub">Se aplica directamente, sin tirada.</p>`:(needsRoll(SX,R,o)?`<p class="tv-sub">Tira ${esc(inf.a)} ${o.h[key]}+${m?(m>0?", +":", ")+m:""}${noAct(SX)?" (no gasta acción)":" (1 acción)"}${SX.ally&&!SX.foe&&(R.sel||[]).some(id=>id!==o.id)?" · algún héroe elegido está a más de 3″":""}. Si falla, podrá gastar 1 de poder.</p>`:`<p class="tv-sub">${freeSelf(SX)?"No gasta acción y se aplica sin tirada (solo la dificultad EXTREMA la pide).":(allNear(SX,R,o)&&(R.sel||[]).some(id=>id!==o.id)?`Todos los héroes elegidos están a 3″ o menos: se aplica directamente, sin tirada.${noAct(SX)?" No gasta acción.":""}`:`Es sobre sí mismo y no está en contacto con ningún enemigo: se aplica directamente, sin tirada.${noAct(SX)?" No gasta acción.":""}`)}</p>`);
+ h+=why?`<p class="tv-sub why">${esc(why)}</p>`:inf.kind==="dote"?`<p class="tv-sub">Se aplica directamente, sin tirada.</p>`:(needsRoll(SX,R,o)?`<p class="tv-sub">Tira ${esc(inf.a)} ${o.h[key]}+${m?(m>0?", +":", ")+m:""}${noAct(SX)?" (no gasta acción)":" (1 acción)"}${SX.ally&&!SX.foe&&(R.sel||[]).some(id=>id!==o.id)?" · algún héroe elegido está a más de 3″":""}. Si falla, podrá gastar 1 de poder.</p>`:`<p class="tv-sub">${allNear(SX,R,o)&&(R.sel||[]).some(id=>id!==o.id)?`Todos los héroes elegidos están a 3″ o menos: se aplica directamente, sin tirada.${noAct(SX)?" No gasta acción.":""}`:`Es sobre sí mismo y no hay ningún enemigo a 3″ o menos: se aplica directamente, sin tirada.${noAct(SX)?" No gasta acción.":""}`}</p>`);
  return h}
 /* La ventana de una regla o habilidad: qué significa y cómo se aplica en el tablero. */
 function ruleBody(R){const inf=ruleInfo(R.l),o=R.o?actor(R.o):null,SX=inf.kind!=="regla"?SKX[inf.n]:null;
@@ -2151,7 +2148,7 @@ function ruleBody(R){const inf=ruleInfo(R.l),o=R.o?actor(R.o):null,SX=inf.kind!=
  const state=inf.kind==="regla"?(isAuto(inf)?stOk("Se aplica sola en el tablero"):stNo("Todavía no se aplica sola en el tablero")):
   !SX?stNo("Sin datos de aplicación"):SX.inert?stNo("Sin efecto en este tablero"):(SX.later||SX.manual)?stNo("Se anota; el efecto se resuelve a mano"):stOk("Se aplica sola en el tablero");
  const freeSpec=freeSelf(SX),selfSpec=SX&&!SX.foe&&!SX.place&&!SX.free&&(!SX.ally||SX.ally.self&&SX.ally.n<=1)&&(SX.buff||SX.self);
- const meta=inf.kind!=="regla"?`<p class="tv-sub">${inf.kind==="dote"?"Se usa al activarse, sin gastar acción ni tirada.":(freeSpec?`No gasta acción (se hace antes de atacar) · tirada de <b>${esc(inf.a)}</b> solo en la dificultad EXTREMA. Si falla, el héroe puede gastar 1 de poder para superarla.`:`${noAct(SX)?"No gasta acción (por sí sola no hace nada: mejora lo que haga después)":"Acción de habilidad (1 acción)"} · tirada de <b>${esc(inf.a)}</b>${selfSpec?", salvo que sea sobre sí mismo y no esté en contacto con un enemigo (entonces se aplica sin tirada)":(SX&&SX.ally&&!SX.foe?", salvo que todos los héroes elegidos estén a 3″ o menos (entonces se aplica sin tirada)":"")}. Si falla, el héroe puede gastar 1 de poder para superarla.`)}${inf.cls&&inf.cls!=="Comunes"?` · ${esc(inf.cls)}${inf.tier>0?`, tier ${inf.tier}`:""}`:""}</p>`:"";
+ const meta=inf.kind!=="regla"?`<p class="tv-sub">${inf.kind==="dote"?"Se usa al activarse, sin gastar acción ni tirada.":(freeSpec?`No gasta acción (se hace antes de atacar) · tirada de <b>${esc(inf.a)}</b> solo si hay un enemigo a 3″ o menos (si no, se aplica sin tirada). Si falla, el héroe puede gastar 1 de poder para superarla.`:`${noAct(SX)?"No gasta acción (por sí sola no hace nada: mejora lo que haga después)":"Acción de habilidad (1 acción)"} · tirada de <b>${esc(inf.a)}</b>${selfSpec?", salvo que sea sobre sí mismo y no haya ningún enemigo a 3″ o menos (entonces se aplica sin tirada)":(SX&&SX.ally&&!SX.foe?", salvo que todos los héroes elegidos estén a 3″ o menos (entonces se aplica sin tirada)":"")}. Si falla, el héroe puede gastar 1 de poder para superarla.`)}${inf.cls&&inf.cls!=="Comunes"?` · ${esc(inf.cls)}${inf.tier>0?`, tier ${inf.tier}`:""}`:""}</p>`:"";
  return`
   <header><p class="tv-lab">${MOD_TAG[inf.kind]}${o?` · ${esc(o.name)}`:""}</p><b class="tv-in">${esc(esN(R.l))}</b><button type="button" class="tv-ix" data-tv="rclose" aria-label="Cerrar">×</button></header>
   ${inf.t?`<p class="tv-rtext">${esc(inf.t)}</p>`:`<p class="tv-rtext none">Todavía no tengo la descripción de esta regla: no está en la investigación guardada. Cópiala de su ficha del creador de héroes y dímela para añadirla. Queda apuntada como pendiente de revisión.</p>`}
