@@ -4,6 +4,8 @@ Lista para completar a mano (2026-11-30). La implementación va en `src/template
 
 ## 1. Reglas de arma sin descripción ni efecto
 
+**Resuelto el 2026-12-02** (regla de la casa, textos en `creador.js`, `RG`). Limitado ya llevaba la cuenta. La tabla queda como historial.
+
 No están en los PDF del reglamento ni en las notas: hace falta el texto oficial del creador de héroes. Las armas con estas reglas se usan hoy como si no las tuvieran.
 
 | Español | Inglés | Usos en `docs/heroes-campana.md` | Qué falta |

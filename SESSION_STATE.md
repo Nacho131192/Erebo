@@ -29,6 +29,27 @@ Campaña para el escenario Érebo, entregada como web de una sola página (mapa 
 - `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc` y botonera `.tv-navpad`.
 - `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
 
+## Accesorios y reglas de arma (2026-12-02, tarde) — sin subir
+16 reglas de arma de la casa y accesorios A–K y moral programados; lo opcional lo elige el jugador (`eqAsk`). Pendiente: descuentos al hacer la tienda (recordárselo), descripciones, pantalla de equipar. Hecho después: no ser objetivo, Firme → Voluntad, Proteger → interponerse (+2 Def a un aliado a 3″), niveles por tier 1/5/10/15/17 (Voces según su tier) y tier de los 3 escudos originales. Detalle en `docs/equipo-heroes.md`.
+
+## Equipo aplicado en combate (2026-12-02) — sin subir
+`EQ.mods`/`EQ.sync` + ganchos en `tablero.js`; detalle y lo que falta en `docs/equipo-heroes.md`. 45 armas mágicas/arneses apartadas a `assets/borradores/armas-aparcadas.md` (quedan 465); no hay armas «sin manos». Probado solo con script en el navegador; Nacho probará en partida.
+
+## Ranuras de equipo en el motor (2026-12-02) — sin subir
+`docs/equipo-heroes.md`. Nuevos: `src/template/equipo.js` (`EQ`), `tools/equipo.py` (genera `equipo-data.json` y `docs/armas-por-manos.md`); tocados `build.py`, `final-tpl.html`, `tablero.js` (`hWeapons` usa `EQ.weapons`). Probado en el navegador (validación); no probado un ataque en partida con arma equipada. Falta pantalla de equipar y aplicar efectos de Defensa/accesorios.
+
+## Precios NO definitivos (2026-12-02, regla de Nacho)
+Todos los precios (armas, escudos, armaduras, accesorios) quedan puestos pero provisionales: hay que probarlos antes de fijarlos. Anotado en cada documento y en la lista de revisión.
+
+## Anillos y colgantes (2026-12-02) — propuesta, sin visto bueno
+`docs/accesorios-por-tier.md`: 75 accesorios; 2 anillos + 1 colgante por héroe. Pendiente: reglas de cofre y trampas, cargar en tienda, programar.
+
+## Armaduras por tier (2026-12-02) — propuesta, sin visto bueno
+`docs/armaduras-por-tier.md`: 43 (2 ligeras, 2 medias, 2 pesadas y 2 místicas por tier + 1 por Voz). Define Pesado, Muy pesado y Resguardo. Los 4 escudos originales renombrados (común, largo, grande, pintado). Reglas de armadura aprobadas; tope de Defensa +5 con «Peso aplastante» (no Correr, −1 Destreza); sin armadura de Voz para magos. Pendiente: tier de 3 escudos originales, accesorios.
+
+## Escudos por tier (2026-12-02) — propuesta, sin visto bueno
+`docs/escudos-por-tier.md`: 23 escudos (4 por tier 1–5 + 1 por Voz, Maestra), precio por Vida 9/12/18 (×1,3 / ×1,8), rodelas y broqueles también para Bardo/Pícaro/Brujo, 10 reglas de escudo nuevas (Atrincherado, Desviar, Resistencia a hechizos, Proteger, Represalia, Reflejar, Velo, Cobertura viva, Bloqueo total, Pesado). Generado con un script de un solo uso. Siguiente: accesorios (anillos, amuletos, reliquias). Nada cargado en la tienda ni programado.
+
 ## Tienda (2026-12-01) — HECHA y subida a GitHub (main)
 Vista `#tienda` (`tienda.js`/`tienda.css`, imágenes `src/img/tienda/`), desde «La Tienda» del hub. Elección de Nacho: lámina IV, Brunna entre Armaduras y Armas, secciones A, bocadillo C, catálogo B con ilustración. Sin objetos (`ITEMS` vacío) y «Comprar» desactivado. Detalle en `docs/notas/web-diseno.md` §13. Pendiente: objetos, compra/oro, y al publicar el artefacto principal subir `img/tienda/*`.
 

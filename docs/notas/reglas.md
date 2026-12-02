@@ -40,3 +40,6 @@ Los dos PDFs están en `docs/`: **`Core Rules v2.1.0.pdf`** y **`Campaign Builde
 
 Todo el contenido de la misión (texto literal) está en `docs/mision-1.md`. Es la fuente de verdad. Ese archivo es la exportación del documento de Claude Docs "El Pueblo Sin Nombre – Misión 1: El pueblo vacío".
 
+## Posible cambio a D8 (2026-12-02, de la casa, SIN decidir)
+
+Si el D6 da poco rango para tantas armas y armaduras, cabe pasar las tiradas a D8. No se aplica: Nacho lo decidirá tras jugar partidas.

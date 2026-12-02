@@ -1260,3 +1260,12 @@ body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
 .tv-wt tr.spent{opacity:.45;text-decoration:line-through}
 .tv-lvup{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(243,220,154,.1);box-shadow:inset 0 0 0 1px rgba(243,220,154,.45);color:#f3dc9a;font-size:14px;line-height:1.35}
 .tv-lvup b{font-weight:700}
+
+/* Ventanita de los usos del equipo */
+.tv-eqask{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,18,.62)}
+.tv-eqask>div{max-width:380px;width:100%;background:#1b1730;border:1px solid #d9b86c;border-radius:10px;padding:18px;color:#efe6d2;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.tv-eqask b{display:block;font-size:1.1rem;color:#f3dc9a;margin-bottom:8px}
+.tv-eqask p{margin:0 0 14px;line-height:1.4}
+.tv-eqask span{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tv-eqask button{padding:9px 18px;border-radius:7px;border:1px solid #d9b86c;cursor:pointer;font:inherit;background:transparent;color:#efe6d2}
+.tv-eqask button[data-y="1"]{background:#d9b86c;color:#1b1730;font-weight:700}

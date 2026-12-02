@@ -1,5 +1,7 @@
 # Inventario de equipo y consumibles de los héroes
 
+> **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
+
 Generado el 2026-12-01 a partir de `docs/heroes-campana.md` (tienda común, L555 en adelante). Las armas están en `docs/inventario-armas.md`.
 
 ## Resumen de cantidades
@@ -7,14 +9,14 @@ Generado el 2026-12-01 a partir de `docs/heroes-campana.md` (tienda común, L555
 | Tipo | Cantidad |
 |---|---:|
 | Armas distintas | 507 (253 cuerpo a cuerpo · 254 a distancia) · +30 nuevas en `docs/armas-por-tier.md` |
-| Armaduras ligeras | 1 |
-| Armaduras medias | 1 |
-| Armaduras pesadas | 1 |
-| Escudos | 1 |
-| Protecciones místicas | 1 |
+| Armaduras ligeras | 1 original · lista ampliada en `docs/armaduras-por-tier.md` |
+| Armaduras medias | 1 original · lista ampliada en `docs/armaduras-por-tier.md` |
+| Armaduras pesadas | 1 original · lista ampliada en `docs/armaduras-por-tier.md` |
+| Escudos | 4 (nombres nuevos en `docs/escudos-por-tier.md`) · +22 nuevos en `docs/escudos-por-tier.md` |
+| Protecciones místicas | 1 original · lista ampliada en `docs/armaduras-por-tier.md` |
 | Consumibles | 33 (10 elixires · 13 bombas · 10 pociones) |
 
-**No hay anillos, amuletos, reliquias ni otros accesorios** en los documentos ni en el código: habría que diseñarlos.
+**Anillos y colgantes:** no había ninguno en el material original; los 75 diseñados están en `docs/accesorios-por-tier.md`.
 
 ## Armaduras, escudos y protección mística
 

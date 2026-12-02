@@ -1,5 +1,7 @@
 # Armas por tier (clasificación, renombrado y armas nuevas de las Voces)
 
+> **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
+
 Versión del 2026-12-01 (segunda). Parte de `docs/inventario-armas.md`, que sale de la tienda por facción de `docs/heroes-campana.md`. **Todos los nombres de las armas se han cambiado** por otros parecidos (la columna «Nombre anterior» da el original). **Las estadísticas se han ajustado** para que cada arma tenga un perfil distinto; el perfil original aparece cuando se tocó. Niveles y precios son propuesta de la casa.
 
 ## Cómo se ha clasificado
@@ -16,17 +18,17 @@ Versión del 2026-12-01 (segunda). Parte de `docs/inventario-armas.md`, que sale
 
 | Tier | Nombre | Nivel mínimo del héroe | Precio sugerido | Armas de tienda | Armas de las Voces |
 |---:|---|---:|---|---:|---:|
-| 0 | Inicial | — | no se compra | 30 | 0 |
-| 1 | Corriente | 1 | 5–15 g | 118 | 6 |
-| 2 | Curtida | 4 | 25–45 g | 106 | 6 |
-| 3 | Selecta | 7 | 55–80 g | 99 | 6 |
-| 4 | Maestra | 10 | 90–130 g | 103 | 9 |
-| 5 | Legendaria | 15 | 160–240 g | 24 | 3 |
-| **Total** | | | | **480** | **30** |
+| 0 | Inicial | — | no se compra | 26 | 0 |
+| 1 | Corriente | 1 | 5–15 g | 95 | 6 |
+| 2 | Curtida | 5 | 25–45 g | 98 | 6 |
+| 3 | Selecta | 10 | 55–80 g | 96 | 6 |
+| 4 | Maestra | 15 | 90–130 g | 96 | 9 |
+| 5 | Legendaria | 17 | 160–240 g | 24 | 3 |
+| **Total** | | | | **435** | **30** |
 
-Catálogo completo: **510 armas**.
+Catálogo completo: **465 armas**. El 2026-12-02 se apartaron 45 (descargas mágicas, gritos, miradas y arneses) a `assets/borradores/armas-aparcadas.md`.
 
-## Tier 0 · Armas iniciales (30)
+## Tier 0 · Armas iniciales (26)
 
 Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 
@@ -39,12 +41,9 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Bisarma de víboras | Cuerpo a cuerpo | A2, Explosión(3), Perdición | Guja de serpientes maestra |
 | Bisarma guadañadora | Cuerpo a cuerpo | A1, PA(2), Explosión(3) | Gran guja segadora maestra |
 | Cepa ahogadora | Cuerpo a cuerpo | A1, Perdición | Raíz estranguladora |
-| Correaje de asalto | Distancia 12" | 12", A3, Asalto | Arnés de abordaje |
 | Dalla | Cuerpo a cuerpo | A1, PA(2), Letal(3), Perdición | Guadaña de la Plaga |
-| Enorme latido prodigioso | Cuerpo a cuerpo | A8, Imparable | Gran pulso mágico |
 | Envite | Cuerpo a cuerpo | A1 | Golpe |
 | Envite II | Cuerpo a cuerpo | A2 | Golpe |
-| Esferas de lumbre | Distancia 12" | 12", A1, Asalto | Bolas de fuego |
 | Falces guadañadoras dobles | Cuerpo a cuerpo | A4, Triturar | Hoces segadoras dobles |
 | Lira diabólica | Distancia 18" | 18", A3, Imparable | Arpa infernal |
 | Láminas de rastreador | Cuerpo a cuerpo | A8 | Hojas de acechador |
@@ -58,12 +57,11 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Piezas de mano | Cuerpo a cuerpo | A4 | Armas de mano dobles |
 | Vara hilandera | Distancia 9" | 9", A4, Imparable | Rama tejedora |
 | Varilla de rastreador | Distancia 12" | 12", A4, Destructivo | Varita de acechador maestra |
-| Vocerío de plañidera | Distancia 9" | 9", A4, Perdición | Grito de banshee |
 | Zarpas aceradas | Cuerpo a cuerpo | A4 | Garras afiladas |
 | Zarpas de ascuas | Cuerpo a cuerpo | A6, Estocada | Garras de llamas |
 | Zarpas de terror | Cuerpo a cuerpo | A3, Triturar | Garras de horror |
 
-## Tier 1 · Corriente (118 armas · nivel 1+ · 5–15 g)
+## Tier 1 · Corriente (95 armas · nivel 1+ · 5–15 g)
 
 | Arma | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---:|
@@ -80,7 +78,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Azagayas | Distancia 12" | 12", A1, Asalto, Anticobertura | 12", A1, Asalto | Jabalinas | 5 g |
 | Azagayas con espinas | Distancia 9" | 9", A1, Asalto, Azote | — | Jabalinas con púas | 5 g |
 | Azagayas contundentes | Distancia 12" | 12", A1, PA(2), Asalto | — | Jabalinas pesadas | 10 g |
-| Bramido condenado | Distancia 12" | 12", A1, Asalto, Estocada | 12", A1, Asalto | Alarido maldito | 5 g |
 | Cargas | Distancia 12" | 12", A1, Explosión(3), Indirecto, Asalto | — | Bombas de metralla | 10 g |
 | Cargas abrasadoras | Distancia 6" | 6", A1, Anticobertura, Asalto, Preciso | — | Bombas incendiarias | 5 g |
 | Cargas abrasadoras contundentes | Distancia 6" | 6", A1, Explosión(3), Asalto, Preciso, Estocada | 6", A1, Explosión(3), Asalto, Preciso | Bombas incendiarias pesadas | 10 g |
@@ -100,7 +97,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Centellas esquirla arrojadizas | Distancia 9" | 9", A1, PA(1), Asalto, Demoler | — | Estrellas astilla arrojadizas | 10 g |
 | Cepa flagelo | Distancia 12" | 12", A1, Asalto, Oleada | 12", A1, Asalto | Raíz látigo | 10 g |
 | Clavos arrojadizos | Distancia 9" | 9", A1, Asalto, Perdición, Lacerar | 9", A1, Asalto, Perdición | Pinchos arrojadizos | 10 g |
-| Correaje mortero | Distancia 18" | 18", A1, PA(2), Letal(3), Pinchar | 18", A1, PA(2), Letal(3) | Arnés cañón | 15 g |
 | Cuadrillos condenados | Distancia 9" | 9", A1, Asalto, Fragmentar | — | Virotes malditos | 5 g |
 | Cuadrillos lóbregos | Distancia 9" | 9", A1, Asalto, Perdición, Anticobertura | 9", A1, Asalto, Perdición | Virotes oscuros | 10 g |
 | Cuadrillos mortales | Distancia 9" | 9", A1, PA(2), Letal(3), Asalto, Aplastar | 9", A1, PA(2), Letal(3), Asalto | Virotes letales | 15 g |
@@ -114,13 +110,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Enorme martillo consumado | Cuerpo a cuerpo | A1, PA(2), Explosión(3), Pinchar | A1, PA(2), Explosión(3) | Gran martillo maestro | 15 g |
 | Enorme martillo frenético | Cuerpo a cuerpo | A1, PA(2), Letal(3), Preciso | — | Gran martillo berserker | 15 g |
 | Enorme tizona guadañadora | Cuerpo a cuerpo | A1, PA(2), Letal(3), Triturar | — | Gran espada segadora | 15 g |
-| Envite condenado | Distancia 9" | 9", A1, PA(1), Asalto, Perforar | — | Golpe maldito | 10 g |
-| Envite de espíritus | Distancia 12" | 12", A1, PA(2), Asalto, Anticobertura | 12", A1, PA(2), Asalto | Golpe de almas | 10 g |
-| Envite del numen | Distancia 9" | 9", A1, Asalto, Oleada | 9", A1, Anticobertura, Asalto, Oleada | Golpe del dios piraña | 5 g |
-| Envite falange | Distancia 9" | 9", A1, Asalto, Triturar, Quebrar | 9", A1, Asalto, Triturar | Golpe del dios dáctilo | 10 g |
-| Envite saurio | Distancia 9" | 9", A1, Desgarrador, Asalto, Quebrar | 9", A1, Desgarrador, Asalto | Golpe del dios lagarto | 10 g |
-| Envite sutil | Distancia 9" | 9", A1, Asalto, Perdición, Estocada | 9", A1, Asalto, Perdición | Golpe espiritual | 10 g |
-| Envite víbora | Distancia 9" | 9", A1, Perdición | 9", A1, Asalto, Perdición | Golpe del dios serpiente | 5 g |
 | Espolones arrojadizos | Distancia 12" | 12", A1 | 12", A1, Asalto | Picos arrojadizos | 5 g |
 | Estiletes arrojadizas | Distancia 12" | 12", A1, Asalto, Fragmentar | 12", A1, Asalto | Dagas arrojadizas | 5 g |
 | Flagelo de lid | Distancia 6" | 6", A1, Explosión(3), Asalto, Preciso | — | Látigo de combate | 10 g |
@@ -157,20 +146,8 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Pistola perversa | Distancia 12" | 12", A1, Asalto, Purgar | — | Pistola maléfica | 10 g |
 | Pistola ponzoñosa | Distancia 9" | 9", A1, Asalto, Perdición, Aplastar | 9", A1, Asalto, Perdición | Pistola tóxica | 10 g |
 | Pistola sideral | Distancia 12" | 12", A1, Asalto, Preciso | 12", A1, Asalto | Pistola celeste | 10 g |
-| Proyectil perverso | Distancia 12" | 12", A1, Asalto, Perdición | 9", A1, Asalto, Perdición | Proyectil maléfico | 10 g |
-| Proyectil prodigioso | Distancia 9" | 9", A1, Asalto, Imparable | — | Proyectil mágico | 5 g |
 | Puñales arrojadizos | Distancia 18" | 18", A1, Asalto | 12", A1, Asalto | Cuchillos arrojadizos | 5 g |
 | Puñales emponzoñados | Distancia 9" | 9", A1, Asalto, Perdición, Oleada | 9", A1, Asalto, Perdición | Cuchillos envenenados | 10 g |
-| Sacudida | Distancia 12" | 12", A1, Explosión(3), Asalto, Anticobertura | 12", A1, Explosión(3), Asalto | Descarga mágica | 10 g |
-| Sacudida abismal | Distancia 6" | 6", A1, Asalto, Preciso | 6", A1, Anticobertura, Asalto, Preciso | Descarga abisal | 5 g |
-| Sacudida de dalla | Distancia 9" | 9", A1, PA(1), Asalto, Segar | — | Descarga de guadaña | 10 g |
-| Sacudida de espíritus | Distancia 9" | 9", A1, Asalto, Perdición, Pinchar | 9", A1, Asalto, Perdición | Descarga de almas | 10 g |
-| Sacudida de glaciar | Distancia 9" | 9", A1, PA(2), Letal(3), Asalto, Estocada | 9", A1, PA(2), Letal(3), Asalto | Descarga de hielo | 15 g |
-| Sacudida de lumbre | Distancia 6" | 6", A1, Explosión(3), Asalto, Preciso, Anticobertura | 6", A1, Explosión(3), Asalto, Preciso | Descarga de fuego | 10 g |
-| Sacudida de sierpe | Distancia 6" | 6", A1, Anticobertura, Asalto, Preciso, Estocada | 6", A1, Anticobertura, Asalto, Preciso | Descarga de dragón | 5 g |
-| Sacudida del monte | Distancia 9" | 9", A1, Asalto, Triturar, Pinchar | 9", A1, Asalto, Triturar | Descarga del bosque | 5 g |
-| Sacudida lóbrega | Distancia 9" | 9", A1, Asalto, Triturar, Estocada | 9", A1, Asalto, Triturar | Descarga oscura | 10 g |
-| Sacudida prodigiosa | Distancia 9" | 9", A1, Asalto, Triturar, Anticobertura | 9", A1, Asalto, Triturar | Descarga mágica | 10 g |
 | Segures arrojadizas | Distancia 12" | 12", A1, Asalto | — | Hachas arrojadizas | 5 g |
 | Segures de colada | Distancia 12" | 12", A1, Asalto, Demoler | — | Hachas de lava arrojadizas | 5 g |
 | Segures de lava | Distancia 9" | 9", A1, PA(1), Asalto, Pinchar | 9", A1, PA(1), Asalto | Hachas de magma arrojadizas | 10 g |
@@ -178,15 +155,13 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Teas de ascuas | Distancia 6" | 6", A1, Anticobertura, Asalto, Preciso, Pinchar | 6", A1, Anticobertura, Asalto, Preciso | Antorchas de llamas | 5 g |
 | Tirador de bocamanga | Distancia 9" | 9", A1, PA(1), Asalto, Anticobertura | 9", A1, PA(1), Asalto | Disparador de manga | 10 g |
 | Tisanas ponzoñosas | Distancia 9" | 9", A1, Asalto, Perdición, Fragmentar | 9", A1, Asalto, Perdición | Pociones tóxicas | 10 g |
-| Torrente prodigioso | Distancia 9" | 9", A2, Asalto, Preciso, Pinchar | — | Chorro mágico | 15 g |
 | Tridente sideral | Cuerpo a cuerpo | A1, PA(2), Letal(3), Estocada | — | Tridente celeste | 15 g |
 | Tridentes de tempestad | Distancia 9" | 9", A1, PA(2), Letal(3), Asalto, Lacerar | 9", A1, PA(2), Letal(3), Asalto | Tridentes de tormenta | 15 g |
 | Triunfador de tres | Distancia 6" | 6", A1, PA(4), Letal(3), Asalto | — | Vencedor de tres pinchos | 15 g |
 | Varilla lóbrega | Distancia 12" | 12", A1, PA(1), Explosión(3), Preciso | — | Varita umbría | 15 g |
-| Vista paralizante | Distancia 9" | 9", A1, PA(2), Letal(3), Asalto, Preciso | — | Mirada petrificante | 15 g |
 | Zarpas letales contundentes | Cuerpo a cuerpo | A1, PA(1), Letal(3), Preciso, Quebrar | — | Garras asesinas pesadas | 15 g |
 
-## Tier 2 · Curtida (106 armas · nivel 4+ · 25–45 g)
+## Tier 2 · Curtida (98 armas · nivel 5+ · 25–45 g)
 
 | Arma | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---:|
@@ -234,13 +209,10 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Clavo | Cuerpo a cuerpo | A1, PA(4), Letal(3), Antirregeneración, Anticobertura | A1, PA(4), Letal(3), Antirregeneración | Pincho de rama maestro | 30 g |
 | Clavo de vara | Cuerpo a cuerpo | A1, PA(4), Letal(3), Estocada | A1, PA(4), Letal(3) | Pincho de rama | 30 g |
 | Colosales azagayas | Distancia 12" | 12", A2, PA(2), Asalto | — | Grandes jabalinas | 35 g |
-| Correaje de cañonero | Distancia 24" | 24", A3, Anticobertura | 24", A3 | Arnés de artillero | 40 g |
 | Cuchilla condenada | Cuerpo a cuerpo | A3, Fragmentar | — | Hoja maldita | 30 g |
 | Cuchilla-pica | Cuerpo a cuerpo | A3, Estocada, Lacerar | A3, Estocada | Hoja-lanza | 35 g |
 | Enorme dalla | Cuerpo a cuerpo | A1, PA(4), Letal(3), Anticobertura | A1, PA(4), Letal(3) | Gran guadaña | 30 g |
 | Enorme dalla consumada | Cuerpo a cuerpo | A1, PA(4), Letal(3), Antirregeneración, Pinchar | A1, PA(4), Letal(3), Antirregeneración | Gran guadaña maestra | 30 g |
-| Envite barracuda | Distancia 9" | 9", A3, Anticobertura, Asalto, Oleada, Pinchar | 9", A3, Anticobertura, Asalto, Oleada | Golpe del dios piraña | 40 g |
-| Envite del risco | Distancia 9" | 9", A3, Asalto, Triturar, Anticobertura | 9", A3, Asalto, Triturar | Golpe del dios dáctilo | 40 g |
 | Escupelava extenso veloz | Distancia 24" | 24", A3, Demoler | — | Lanzalava largo rápida | 45 g |
 | Estilete | Cuerpo a cuerpo | A3, Anticobertura | A3 | Daga | 30 g |
 | Estiletes | Distancia 12" | 12", A3, Asalto, Estocada | 12", A3, Asalto | Dagas arrojadizas | 40 g |
@@ -255,7 +227,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Láminas del resquemor | Cuerpo a cuerpo | A3, Desgarrador, Estocada | A3, Desgarrador | Hojas del rencor | 40 g |
 | Malla | Distancia 9" | 9", A3, Desgarrador, Asalto, Anticobertura | 9", A3, Desgarrador, Asalto | Red con púas | 40 g |
 | Malla de montaraz | Distancia 9" | 9", A3, Desgarrador, Asalto, Pinchar | 9", A3, Desgarrador, Asalto | Red de trampero | 35 g |
-| Marejada prodigiosa | Distancia 9" | 9", A3, Asalto, Imparable, Pinchar | 9", A3, Asalto, Imparable | Oleada mágica | 40 g |
 | Martillo bólido | Cuerpo a cuerpo | A2, Explosión(3), Triturar | — | Martillo meteoro | 35 g |
 | Martillo de destripador | Cuerpo a cuerpo | A2, Explosión(3), Estocada | — | Gran martillo de carnicero | 30 g |
 | Martillo frenético | Cuerpo a cuerpo | A1, PA(3), Letal(3), Preciso | — | Gran martillo berserker maestro | 25 g |
@@ -277,10 +248,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Pistola salvaje veloz | Distancia 9" | 9", A3, Asalto, Azote | — | Pistola bruta rápida | 35 g |
 | Pistola sideral veloz | Distancia 12" | 12", A3, Asalto, Lacerar | 12", A3, Asalto | Pistola celeste rápida | 40 g |
 | Porra perpetua | Cuerpo a cuerpo | A2, PA(1), Explosión(3), Pinchar | A2, PA(1), Explosión(3) | Maza eterna | 45 g |
-| Proyectil prodigioso contundente | Distancia 18" | 18", A3, Triturar, Pinchar | 18", A3, Triturar | Proyectil mágico pesado | 45 g |
 | Puñales | Distancia 18" | 18", A3, Asalto | 12", A3, Asalto | Cuchillos arrojadizos | 40 g |
-| Sacudida prodigiosa contundente | Distancia 9" | 9", A3, Asalto, Triturar, Pinchar | 9", A3, Asalto, Triturar | Descarga mágica pesada | 35 g |
-| Sacudida taumaturga | Distancia 24" | 24", A2, Explosión(3) | — | Descarga hechicera | 35 g |
 | Segadera de zarpa | Cuerpo a cuerpo | A3, Fractura, Preciso | — | Hoz de garra | 40 g |
 | Segadera guadañadora | Cuerpo a cuerpo | A3, Triturar, Lacerar | A3, Triturar | Hoz segadora | 40 g |
 | Segur de ascuas | Cuerpo a cuerpo | A3, Estocada, Pinchar | A3, Estocada | Hacha de llamas | 35 g |
@@ -295,9 +263,8 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Tizona sideral consumada | Cuerpo a cuerpo | A3, PA(1) | — | Espada celeste maestra | 45 g |
 | Tridente sideral consumado | Cuerpo a cuerpo | A1, PA(3), Letal(3), Estocada | — | Tridente celeste maestro | 25 g |
 | Varilla de tormento | Distancia 12" | 12", A1, PA(4), Letal(3) | — | Varita de pesadilla | 25 g |
-| Vista fatal | Distancia 9" | 9", A3, Asalto, Imparable | — | Mirada mortal | 35 g |
 
-## Tier 3 · Selecta (99 armas · nivel 7+ · 55–80 g)
+## Tier 3 · Selecta (96 armas · nivel 10+ · 55–80 g)
 
 | Arma | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---:|
@@ -330,7 +297,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Cepa | Cuerpo a cuerpo | A3, Perdición, Preciso | A3, Perdición | Raíz estranguladora | 70 g |
 | Cimitarra lóbrego | Cuerpo a cuerpo | A3, PA(1), Lacerar | — | Alfanje oscuro | 60 g |
 | Clavos | Distancia 9" | 9", A3, Asalto, Perdición, Quebrar | 9", A3, Asalto, Perdición | Pinchos arrojadizos | 70 g |
-| Correaje del esencia | Distancia 24" | 24", A3, Anticobertura, Destructivo | — | Arnés del éter | 60 g |
 | Cuadrillos lóbregos contundentes | Distancia 18" | 18", A3, Triturar, Anticobertura | 18", A3, Triturar | Virotes oscuros pesados | 55 g |
 | Cuchilla ceremonial | Cuerpo a cuerpo | A3, PA(1), Oleada, Pinchar | A3, PA(1), Oleada | Hoja ritual | 70 g |
 | Cuchilla condenada consumada | Cuerpo a cuerpo | A3, PA(1), Fragmentar | — | Hoja maldita maestra | 60 g |
@@ -339,7 +305,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Dalla doble | Cuerpo a cuerpo | A2, PA(3), Segar | — | Guadaña doble | 60 g |
 | Dalla doble consumada | Cuerpo a cuerpo | A2, PA(4), Segar | — | Guadaña doble maestra | 80 g |
 | Disco condenado contundente | Distancia 24" | 24", A3, Lacerar, Pinchar | 24", A3, Lacerar | Chakram maldito pesado | 60 g |
-| Embate prodigioso | Distancia 9" | 9", A3, PA(1), Anticobertura, Asalto | — | Choque mágico | 60 g |
 | Enorme arco breve | Distancia 18" | 18", A3, PA(1), Aplastar, Pinchar | 18", A3, PA(1), Aplastar | Gran arco corto de caza rápido | 80 g |
 | Enorme arco consagrado | Distancia 18" | 18", A3, PA(1), Quebrar, Pinchar | 18", A3, PA(1), Quebrar | Gran arco bendito | 80 g |
 | Enorme azote | Cuerpo a cuerpo | A3, PA(1), Oleada | — | Gran mangual | 60 g |
@@ -353,7 +318,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Fundíbulo extensa contundente | Distancia 18" | 18", A3, Perdición, Anticobertura | 18", A3, Perdición | Honda larga pesada | 75 g |
 | Fusil de pabilo | Distancia 18" | 18", A3, PA(1) | — | Rifle de mecha rápido | 60 g |
 | Fusil repetidor | Distancia 24" | 24", A3, Anticobertura, Oleada | 18", A3, Anticobertura, Oleada | Rifle gatling | 60 g |
-| Lamento espeluznante | Distancia 9" | 9", A4, Triturar | — | Chillido escalofriante | 55 g |
 | Láminas | Cuerpo a cuerpo | A3, PA(1), Desgarrador, Anticobertura | A3, PA(1), Desgarrador | Hojas del rencor maestras | 75 g |
 | Manopla endemoniado | Cuerpo a cuerpo | A3, PA(2), Pinchar | A3, PA(2) | Guantelete demoníaco | 80 g |
 | Martillo | Cuerpo a cuerpo | A2, PA(2), Explosión(3), Impreciso, Estocada | — | Gran martillo de carnicero maestro | 60 g |
@@ -401,7 +365,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Zarpas letales | Cuerpo a cuerpo | A3, PA(1), Quebrar | — | Garras asesinas | 60 g |
 | Zarpas ponzoñosas | Cuerpo a cuerpo | A3, Perdición, Quebrar | A3, Perdición | Garras tóxicas | 65 g |
 
-## Tier 4 · Maestra (103 armas · nivel 10+ · 90–130 g)
+## Tier 4 · Maestra (96 armas · nivel 15+ · 90–130 g)
 
 | Arma | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---:|
@@ -434,7 +398,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Cuernos acerados | Cuerpo a cuerpo | A3, PA(2), Letal(3) | A3, PA(4), Letal(3) | Colmillos afilados | 110 g |
 | Dalla consumada | Cuerpo a cuerpo | A3, PA(2), Segar | — | Guadaña maestra | 100 g |
 | Disco condenado | Distancia 24" | 24", A5, Lacerar | 24", A6, Lacerar | Chakram maldito pesado | 120 g |
-| Embate taumaturgo | Distancia 18" | 18", A6 | 18", A6, PA(1), Anticobertura | Choque hechicero | 120 g |
 | Enorme azote consumado | Cuerpo a cuerpo | A3, PA(2), Oleada | — | Gran mangual maestro | 95 g |
 | Enorme pieza consumada | Cuerpo a cuerpo | A3, PA(4) | — | Gran arma maestra | 120 g |
 | Enorme pieza contundente | Cuerpo a cuerpo | A4, PA(2) | — | Gran arma pesada | 120 g |
@@ -451,8 +414,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Garfios | Distancia 9" | 9", A3, PA(2), Letal(3), Asalto | — | Arpones de caza | 110 g |
 | Garrocha sideral | Cuerpo a cuerpo | A3, PA(2), Anticobertura | A3, PA(2) | Pica celeste | 90 g |
 | Garrocha sideral consumada | Cuerpo a cuerpo | A3, PA(3), Anticobertura | A3, PA(4) | Pica celeste maestra | 110 g |
-| Gemido ominoso | Distancia 12" | 12", A4, PA(1), Anticobertura | 12", A4, PA(1) | Aullido inquietante | 100 g |
-| Latido prodigioso | Cuerpo a cuerpo | A5, Imparable, Pinchar | A6, Imparable | Pulso mágico | 115 g |
 | Manopla endemoniado consumado | Cuerpo a cuerpo | A3, PA(4), Pinchar | A3, PA(4) | Guantelete demoníaco maestro | 130 g |
 | Martillo consumado | Cuerpo a cuerpo | A2, PA(4), Letal(3), Antirregeneración, Anticobertura | A2, PA(4), Letal(3), Antirregeneración | Gran martillo maestro | 115 g |
 | Martillo titán | Cuerpo a cuerpo | A2, PA(4), Letal(3), Estocada | A2, PA(4), Letal(3) | Martillo gigante | 110 g |
@@ -486,10 +447,6 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Porra de vara | Cuerpo a cuerpo | A3, PA(2), Estocada | A3, PA(2) | Maza de rama | 95 g |
 | Porra del hado | Cuerpo a cuerpo | A2, PA(4), Letal(3), Quebrar | A2, PA(4), Letal(3) | Maza del destino | 110 g |
 | Porra lóbrego | Cuerpo a cuerpo | A4, PA(1), Preciso, Pinchar | — | Maza de cristal oscuro maestra | 110 g |
-| Proyectil | Distancia 12" | 12", A6, Triturar | 18", A6, Triturar | Proyectil mágico pesado | 130 g |
-| Relámpago taumaturgo | Distancia 12" | 12", A2, PA(4), Letal(3) | — | Rayo hechicero | 95 g |
-| Sacudida de helada | Distancia 24" | 24", A2, PA(1), Explosión(6) | — | Descarga de escarcha | 115 g |
-| Sacudida de témpanos | Distancia 18" | 18", A2, PA(3), Letal(6) | — | Descarga de carámbanos | 115 g |
 | Segur astral | Cuerpo a cuerpo | A5, Desgarrador, Estocada | A6, Desgarrador | Hacha celestial | 115 g |
 | Segur consumada | Cuerpo a cuerpo | A3, PA(1), Perdición, Lacerar | A3, PA(1), Perdición | Hacha del león maestra | 105 g |
 | Segur de destripador | Cuerpo a cuerpo | A2, PA(4), Letal(3), Anticobertura | A2, PA(4), Letal(3) | Gran hacha de carnicero | 105 g |
@@ -509,7 +466,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Zarpas aceradas consumadas | Cuerpo a cuerpo | A5, PA(1), Pinchar | A6, PA(1), Desgarrador | Garras afiladas maestras | 125 g |
 | Zarpas ponzoñosas consumadas | Cuerpo a cuerpo | A3, PA(1), Perdición, Estocada | A3, PA(1), Perdición | Garras tóxicas maestras | 105 g |
 
-## Tier 5 · Legendaria (24 armas · nivel 15+ · 160–240 g)
+## Tier 5 · Legendaria (24 armas · nivel 17+ · 160–240 g)
 
 Dos por clase. Las 24 son de tienda; cada una la puede comprar un héroe de su clase.
 

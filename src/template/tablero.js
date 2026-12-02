@@ -66,7 +66,7 @@ const isMelee=w=>!w.rng||wHas(w,"Assault"),isRanged=w=>w.rng>0;
    (Goblins arqueros [3], Shortbow A6 = 6 dados con los tres vivos, 2 por miniatura). Cada miniatura que cae
    resta su parte: con dos vivos, 4; con uno, 2. Si no sale exacto, se redondea hacia arriba. Un héroe tira su A. */
 const perM=(A,w)=>A.kind==="u"?w.a*w.x/Math.max(1,A.g.m0):w.a*w.x;
-const nAtk=(A,w)=>A.kind==="u"?Math.ceil(perM(A,w)*A.models()-1e-9):w.a*w.x;
+const nAtk=(A,w)=>{if(A.kind==="u")return Math.ceil(perM(A,w)*A.models()-1e-9);const m=eqm(A);return w.a*w.x+(m.meleeAtk&&!(w.rng>0)?m.meleeAtk:0)+(m.rage&&A.h.hp<=A.h.hpMax*m.rageAt?m.rage:0)};
 const fmtN=v=>(Math.round(v*100)/100).toLocaleString("es-ES");
 const atkWhy=(A,w)=>{if(A.kind!=="u")return`A${w.a}${w.x>1?" × "+w.x+" armas":""}`;const m=A.models(),m0=A.g.m0;
  return m0>1?`A${w.a*w.x} de la unidad entera (${fmtN(perM(A,w))} por miniatura) · ${m} de ${m0} ${m0===1?"miniatura":"miniaturas"} en pie`:`A${w.a*w.x}`};
@@ -112,12 +112,15 @@ function ruleInfo(label){const C=cat(),k=nrm(label),x=((String(label).match(/\((
  const r=C.rg[k];if(r)return{kind:"regla",n:r.n,en:r.en,t:r.t.replace(/\{x\}/g,x||"X"),x};
  return{kind:"regla",n:label,en:"",t:"",x,none:true}}
 /* Nombre de regla en inglés (el idioma del motor), conservando el número: «Furioso» → «Furious», «Miedo(2)» → «Fear(2)». */
-function canonRule(n){const m=String(n).match(/^(.*?)(\(.*\))?$/),r=cat().rg[nrm(m[1])];return r&&r.en?r.en+(m[2]||""):String(n)}
+/* Reglas de arma del catálogo que no están en el glosario del creador y que el motor conoce por su nombre inglés. */
+const RG_ALIAS={"Anticobertura":"Anti-Cover","Amplificador de hechizos":"Spell Amplifier","Segar":"Reap","Limitado":"Limited","Fiable":"Reliable","Implacable":"Relentless"};
+function canonRule(n){const m=String(n).match(/^(.*?)(\(.*\))?$/),r=cat().rg[nrm(m[1])];return RG_ALIAS[m[1]]?RG_ALIAS[m[1]]+(m[2]||""):r&&r.en?r.en+(m[2]||""):String(n)}
 const hRules=h=>(h.sk||[]).filter(s=>s.g==="regla").map(s=>canonRule(s.n)).join(", ");
 /* Reglas de arma que un héroe lleva como mejora suelta (p. ej. «Destructivo» en la lista de habilidades): se añaden a todas sus armas (2026-11-30). */
 const WPN_PERK=["Destructive","Precise","Anti-Cover","Smash"];
 const hWeapons=h=>{const ex=(h.sk||[]).filter(s=>s.g!=="equipo"&&s.g!=="regla"&&WPN_PERK.includes(canonRule(s.n))).map(s=>canonRule(s.n));
- return(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k)).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
+ const eq=EQ.weapons(h); /* armas equipadas (equipo.js); sin equipo, las de la ficha */
+ return(eq.length?eq:(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k))).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
 /* Heraldo del Umbral (jefe, regla de la casa): Calidad 3+, Defensa 3+, Villain, Fear(3), Stealth, Caster(3), Tough según dificultad y nº de héroes
    (misma tabla que la mesa). Sus hechizos (Olvido, Borrado, Silencio) todavía no se aplican solos en el tablero. */
 const HVIDA=[[4,8,12,16],[5,10,15,20],[6,12,18,24],[7,14,21,28],[10,20,30,40]];
@@ -322,9 +325,66 @@ const grantTxt=u=>(u.gr||[]).filter(g=>{const o=G.units.find(x=>x.id===g.from);r
 /* Actor: vista común de un héroe o una unidad para mover y combatir. */
 /* Limitado: un arma con esta regla solo se usa una vez por partida (por héroe o unidad). Las gastadas no están en ws; wsAll las conserva para mostrarlas. */
 const limW=(ws,g)=>ws.filter(w=>!(wHas(w,"Limited")&&(g.lim||[]).includes(w.n)));
+/* ---- equipo (equipo.js): efectos en combate. gh.eqU guarda los usos gastados en la misión. ---- */
+function eqm(a){return a&&a.kind==="h"?EQ.mods(a.h):{}}
+function eqUse(gh,k,max){gh.eqU=gh.eqU||{};if((gh.eqU[k]||0)>=max)return false;gh.eqU[k]=(gh.eqU[k]||0)+1;return true}
+/* Parada y Afianzado de las armas protegen a quien las lleva (cuenta la mejor), tenga o no equipo. */
+function wpnRules(rules,ws){let r=rules;for(const name of["Parry","Brace"]){const v=Math.max(0,...ws.filter(isMelee).map(w=>ruleN(w.sp.join(", "),name)));
+ if(v>ruleN(r,name))r=r.split(", ").filter(x=>x&&!new RegExp("^"+name+"\\(","i").test(x)).concat(`${name}(${v})`).join(", ")}return r}
+function eqRules(rules,h,gh){if(!h.eq)return rules;const m=EQ.mods(h);let r=rules;
+ const num=(name,v)=>{if(!v)return;const t=ruleN(r,name)+v;r=r.split(", ").filter(x=>x&&!new RegExp("^"+name+"\\(","i").test(x)).concat(`${name}(${t})`).join(", ")};
+ const flag=(name,on)=>{if(on&&!hasR(r,name))r=r?r+", "+name:name};
+ num("Parry",m.parry);num("Brace",m.brace);num("Impact",(m.impact||0)+(m.impactFirst&&!(gh.eqU||{}).imp?m.impactFirst:0));
+ flag("Stealth",m.veil);flag("Strider",m.strider);flag("Harassing",m.harass);flag("Shielded",m.shielded);flag("Regeneration",m.regen);flag("Runner",m.runner);
+ return r}
+/* Defensa que solo cuenta en ciertos ataques (la general ya va en defMod), respetando el máximo de +5. */
+function eqDefExtra(T,melee){if(T.kind!=="h")return 0;const m=eqm(T),d=m.def||0,x=melee?m.defMelee||0:(m.defShot||0)+(m.defHold&&["hold","shoot"].includes(T.g.lk)?m.defHold:0);return Math.min(5,d+x)-d}
+function eqHit(A,B,melee){const a=eqm(A),b=eqm(B);let v=a.hitAll||0;
+ if(!melee){if(a.hitFar&&gap(A,B)>12)v+=a.hitFar;if(a.hitStill&&!(A.g.done||[]).some(k=>k==="adv"||k==="rush"||k==="chg"))v+=a.hitStill}
+ if(b.evade)v-=b.evade;
+ if(melee&&b.scare&&(b.scare>1||B.g.scR!==G.round))v-=1;
+ return v}
+/* Un héroe que cae puede salvarse por su equipo. */
+function eqSurvive(B){if(B.h.hp>0)return;const m=EQ.mods(B.h);
+ if(m.last&&eqUse(B.g,"last",1)){B.h.hp=1;log(`${B.name}: Último aliento, se queda con 1 de Vida.`,"ok")}
+ else if(m.rise&&eqUse(B.g,"rise",1)){B.h.hp=m.rise==="half"?Math.ceil(B.h.hpMax/2):Math.min(B.h.hpMax,m.rise);log(`${B.name} vuelve a levantarse con ${B.h.hp} de Vida (colgante).`,"ok")}}
+/* Ventanita para los usos que decide el jugador. Devuelve una promesa: true = usarlo. */
+function eqAsk(title,text,yes){return new Promise(res=>{const d=document.createElement("div");d.className="tv-eqask";
+ d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(title)}"><b>${esc(title)}</b><p>${esc(text)}</p><span><button type="button" class="tv-btn" data-y="1">${esc(yes||"Usarlo")}</button><button type="button" class="tv-ghostb" data-y="0">No usar</button></span></div>`;
+ d.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");e.stopPropagation();if(!b)return;d.remove();res(b.dataset.y==="1")});
+ document.body.appendChild(d);d.querySelector("button").focus()})}
+const eqLeft=(gh,k,max)=>Math.max(0,(max||0)-((gh.eqU||{})[k]||0));
+/* Pregunta y, si acepta, gasta un uso. */
+async function eqOffer(gh,k,max,title,text,yes){const n=eqLeft(gh,k,max);if(!n)return false;
+ if(!await eqAsk(title,max<99?`${text} (${n===1?"queda 1 uso":"quedan "+n+" usos"} en esta misión)`:text,yes))return false;eqUse(gh,k,max);return true}
+/* Repetir un dado fallado (anillos del dado). */
+async function eqReroll(o,v){const gh=o.by&&G.heroes.find(g=>g.id===o.by);if(!gh||!o.own||!o.ok)return v;const h=heroOf(gh),max=h&&EQ.mods(h).reDie;if(!max)return v;
+ const i=v.findIndex((r,k)=>!o.ok(r,k));if(i<0)return v;
+ if(!await eqOffer(gh,"rd",max,`${h.name}: repetir un dado`,`En «${o.title}» has fallado con un ${v[i]}. ¿Repetir ese dado?`,"Repetir"))return v;
+ const r=d6(),out=v.slice();out[i]=r;log(`${h.name} repite un dado: ${v[i]} → ${r}.`,"hr");toast(`Dado repetido: ${v[i]} → ${r}`);return out}
+/* +1 a un atributo una vez por misión (anillo de la disciplina) y repetición, tras fallar un chequeo de estado. */
+async function eqStatRetry(gh,fails){const h=heroOf(gh),m=EQ.mods(h),a=actor(gh.id);
+ for(const f of fails){if(!h.st.includes(f.st))continue;let ok=false;
+  if(m.attrOnce&&((h.eq.atributos||[])[0]===f.k)&&f.r!==1&&f.r+f.m+1>=h[f.k]&&await eqOffer(gh,"attr",1,`${h.name}: Anillo de la disciplina`,`Has sacado ${f.r} en ${f.label}. Con +1 lo superas.`,"Sumar +1"))ok=true;
+  if(!ok&&m.reDie&&await eqOffer(gh,"rd",m.reDie,`${h.name}: repetir un dado`,`Has fallado ${f.label} con un ${f.r}. ¿Repetir el dado?`,"Repetir")){const r=d6();ok=r===6||(r!==1&&r+f.m>=h[f.k]);log(`${h.name} repite el dado de ${f.label}: ${r} → ${ok?"pasa":"falla"}.`,"hr")}
+  if(ok){h.st=h.st.filter(s=>s!==f.st);gh.stNow=(gh.stNow||[]).filter(s=>s!==f.st);if(f.st==="af")h.hp=Math.min(h.hpMax,h.hp+1)}}
+ hfSync();save();paint()}
+/* Anillo del ojo atento: al activarse, ver qué guarda un cofre cercano. */
+async function eqPeek(gh){const a=actor(gh.id);if(!a||a.ko()||!EQ.mods(a.h).reveal)return;
+ const t=(G.chests||[]).find(t=>t.st==="closed"&&!t.rev&&chestGap(a,t)<=6.01);if(!t)return;
+ if(!await eqAsk(`${a.h.name}: Anillo del ojo atento`,"Hay un cofre a 6″ o menos. ¿Mirar qué guarda?","Mirar"))return;
+ t.c=t.c||rollChest();t.rev=true;log(`${a.h.name} descubre lo que guarda un cofre cercano: ${t.c.title}.`,"ok");toast(`El cofre guarda: ${t.c.title}`);save();paint()}
+/* Botón de teletransporte (colgantes del parpadeo y del umbral). */
+function eqBar(gh,a){const m=eqm(a),n=m.teleD?eqLeft(gh,"tele",m.teleN):0;
+ return n?`<button type="button" class="tv-btn alt" data-tv="eqtele">Teletransporte ${m.teleD}″ (${n})</button>`:""}
+/* Al desplegar: fichas de hechizo extra y objeto gratis. */
+function eqDeploy(){G.heroes.forEach(gh=>{const h=heroOf(gh);if(!h)return;const m=EQ.mods(h);if(m.tok)gh.tok=Math.min(6,m.tok);
+ h.inv=(h.inv||[]).filter(i=>!i.eqFree);
+ if(m.freeItem){const ks=Object.keys(ITEMS).filter(k=>/^(elx|bmb)_/.test(k)),k=ks[Math.floor(Math.random()*ks.length)];addItem(h,k);h.inv[h.inv.length-1].eqFree=1;log(`${h.name} recibe gratis: ${ITEMS[k].n} (colgante).`,"ok")}})}
 function actor(id){
  if(id[0]==="h"){const gh=G.heroes.find(x=>x.id===id);if(!gh)return null;const h=heroOf(gh);if(!h)return null;
-  const rules=hRules(h);
+  {const m=EQ.mods(h);if(m.immEn||m.immAf)h.st=h.st.filter(s=>!(s==="en"&&m.immEn)&&!(s==="af"&&m.immAf))}
+  const rules=eqRules(wpnRules(hRules(h),hWeapons(h)),h,gh);
   return{id,kind:"h",g:gh,h,name:h.name,q:h.cal,d:h.def,tou:h.hpMax,rules,ws:limW(hWeapons(h),gh),wsAll:hWeapons(h),x:gh.x,y:gh.y,r:11,models:()=>hfKo(h)?0:1,
    sh:()=>h.st.includes("at"),ko:()=>hfKo(h)}}
  const u=G.units.find(x=>x.id===id);if(!u)return null;const a=uArmy(u);
@@ -347,6 +407,7 @@ function speed(a){if(a.ko())return[0,0];let s=hasR(a.rules,"Fast")||hasR(a.rules
  if(a.kind==="h"){const m=G.mod;if(m&&m.k==="mov"&&m.h===a.g.hi)s=[s[0]+2,s[1]+4]}
  fxOf(a).filter(e=>e.k==="mv").forEach(e=>{s=[s[0]+(e.adv||0),s[1]+(e.rush||0)]});
  if(a.kind==="u"&&a.g.eth===G.round)s=[Math.max(0,s[0]-6),Math.max(0,s[1]-6)];   /* Ethereal usado esta ronda */
+ {const q=eqm(a),pen=q.heavy||0,mv=q.move||0;if(pen||mv)s=[Math.max(0,s[0]-pen+mv),Math.max(0,s[1]-2*pen+mv)]}
  if(a.kind==="h"&&a.h.st.includes("de"))s=s.map(v=>v/2);
  return[Math.min(16,s[0]),Math.min(16,s[1])]}
 
@@ -405,14 +466,18 @@ async function autoHits(src,T,n,ap,opt){n=Math.max(0,n|0);if(n<=0||T.ko())return
  const blk=r=>r===6||(r!==1&&r-ape+dm>=T.d);
  let v=await rollDice({n,own:T.kind==="h",ph:"def",by:T.id,title:`${T.name} se defiende de ${src}`,sub:`${n} impacto${n>1?"s":""} · Defensa ${T.d}+${ap?`, AP(${ap})`:""}${dm?(dm>0?", +":", ")+dm+" a la defensa":""}`,need:`${Math.max(2,Math.min(6,T.d+ape-dm))}+ se salva`,ok:blk});
  if(opt&&opt.reap&&(T.sh()||isFat(T)))v=v.map(r=>blk(r)&&r>=4?d6():r);   /* Reap: repite las defensas con éxito de 4-6 */
- let w=0,sr=0;v.forEach(r=>{if(!blk(r)){if(reg&&d6()>=reg)return;if(opt&&opt.spell&&has(T,"Spell Resistance")&&d6()>=2){sr++;return}w++}});endDice();if(sr)log(`${T.name}: Resistencia a hechizos ignora ${sr} herida${sr>1?"s":""} del hechizo (2+).`,"sho");wound(T,w);hfSync();
+ const q=eqm(T),thr=Math.min(reg||7,q.ward||7);let w=0,sr=0,sw=0;v.forEach(r=>{if(!blk(r)){if(thr<7&&d6()>=thr)return;if(opt&&opt.spell&&q.spellWard&&d6()>=q.spellWard){sw++;return}if(opt&&opt.spell&&has(T,"Spell Resistance")&&d6()>=2){sr++;return}w++}});endDice();if(sw)log(`${T.name}: su equipo ignora ${sw} herida${sw>1?"s":""} del hechizo.`,"sho");if(sr)log(`${T.name}: Resistencia a hechizos ignora ${sr} herida${sr>1?"s":""} del hechizo (2+).`,"sho");wound(T,w);hfSync();
  log(`${src}: ${T.name} recibe ${n} impacto${n>1?"s":""} y sufre ${w} herida${w===1?"":"s"}.`,"sho");
  if(T.kind==="u"&&w>0){const mo=await morale(T,w,0);if(mo)log(mo,"sho")}
  return w}
 /* Antes de activarse una unidad: sus marcadores de esporas (Círculo de esporas) se tiran. */
 async function sporeCheck(a){for(const e of fxOf(a).filter(e=>e.k==="spores")){if(a.ko())break;const r=d6();
  if(r>=4){a.g.fx.splice(a.g.fx.indexOf(e),1);log(`${a.name}: se retira un marcador de esporas (${r}).`,"ok")}else{log(`${a.name}: marcador de esporas (${r}): 1 impacto.`,"ok");await autoHits("Círculo de esporas",a,1,0)}}}
-function aiTargets(a){return liveHeroes().filter(h=>!fxOf(h).some(e=>e.k==="untarget"||(e.k==="hide"&&!e.broken))&&!fxOf(a).some(e=>e.k==="noTarget"&&e.hero===h.id))}
+/* Colgantes de «no ser objetivo»: a más de 12″ no se le dispara ni carga (ausencia, Lengua Muda); con la niebla va el último
+   si otro héroe sin ella está igual de cerca (hasta 1″ más lejos). */
+const eqFar=(a,b)=>!!eqm(b).untFar&&gap(a,b)>12;
+function aiTargets(a){const L=aiTargetsBase(a),near=L.filter(h=>!eqm(h).untLast||!L.some(o=>o.id!==h.id&&!eqm(o).untLast&&gap(a,o)<=gap(a,h)+1));return near}
+function aiTargetsBase(a){return liveHeroes().filter(h=>!fxOf(h).some(e=>e.k==="untarget"||(e.k==="hide"&&!e.broken))&&!fxOf(a).some(e=>e.k==="noTarget"&&e.hero===h.id))}
 const ghOf=h=>G.heroes.find(g=>{const x=HS[g.hi];return x===h||(x&&x.name===h.name)});
 function statUsed(h){const g=ghOf(h);if(g&&g.fx)g.fx=g.fx.filter(e=>e.k!=="stat")}
 const useMv=gh=>{gh.fx=(gh.fx||[]).filter(e=>!(e.k==="mv"&&e.once))};
@@ -523,7 +588,7 @@ function addTer(spec,src){const until=G.round+spec.dur-1,zs=placeTer(spec.k,spec
 function terSVG(){return(G.ter||[]).map(z=>{const d=TERX[z.k];return`<g class="tv-ter ${z.k}" pointer-events="none"><path d="M${z.pts.map(p=>p.join(" ")).join("L")}Z"/><text x="${z.c[0]}" y="${z.c[1]-2}" class="t">${d.tag}</text><text x="${z.c[0]}" y="${z.c[1]+11}" class="s">${z.until>G.round?"hasta la ronda "+z.until:"solo esta ronda"}</text></g>`}).join("")}
 /* Terreno peligroso (Core Rules): quien cruza la zona o empieza su activación dentro tira tantos dados como heridas le queden;
    cada 1 es una herida. A los héroes los tira el jugador; a las unidades, la IA (se ven en la bandeja). */
-async function danRoll(id,pts){const a=actor(id),was=U.busy;if(!a||a.ko()||!(G.ter||[]).some(z=>z.k==="dan"))return;
+async function danRoll(id,pts){const a=actor(id),was=U.busy;if(!a||a.ko()||eqm(a).warm||!(G.ter||[]).some(z=>z.k==="dan"))return;
  if(!G.ter.some(z=>z.k==="dan"&&(inZone(z,[a.x,a.y])||(pts&&pathIn(z,pts)))))return;
  const left=a.kind==="h"?a.h.hp:a.g.hp;if(left<=0)return;
  const r=await rollDice({n:left,own:a.kind==="h",title:`${a.name} pisa terreno peligroso`,sub:`Tira ${left} dado${left>1?"s":""}, uno por cada herida que le queda. Cada 1 es una herida.`,need:"1 = herida",ok:x=>x!==1});
@@ -610,17 +675,19 @@ function placeHeroes(c){G.hc=c;const s=CC[c-1][0]<300?1:-1,t=CC[c-1][1]<300?1:-1
 
 /* ---------------------------------------------------------------- tiradas */
 /* Tirada de característica de un héroe (Str/Dex/Wil): eventos y Afectado (−1 a todas) cuentan. 6 siempre pasa, 1 siempre falla. */
-function statMod(h,k){let m=0;const ev=G.mod;if(ev&&ev.k==="st"&&ev.s===k&&(ev.h<0||ev.h===HS.indexOf(h)))m+=ev.v;if(h.st.includes("ac"))m-=1;const g=ghOf(h);if(g)(g.fx||[]).forEach(e=>{if(e.k==="stat")m+=e.v});return m}
+function statMod(h,k){let m=0;const ev=G.mod;if(ev&&ev.k==="st"&&ev.s===k&&(ev.h<0||ev.h===HS.indexOf(h)))m+=ev.v;if(h.st.includes("ac"))m-=1;if(k==="des"&&EQ.mods(h).crush)m-=1;{const q=EQ.mods(h);if(k==="vol"){m+=q.vol||0;const me=g=>actor(g.id),t=ghOf(h),a=t&&me(t);
+ if(a&&G.heroes.some(g=>{const o=g!==t&&me(g);return o&&!o.ko()&&eqm(o).aura&&gap(o,a)<=eqm(o).aura+.01}))m+=1}
+ if(q.attrTwo&&(h.eq.atributos||[]).slice(q.attrOnce?1:0).includes(k))m+=1}const g=ghOf(h);if(g)(g.fx||[]).forEach(e=>{if(e.k==="stat")m+=e.v});return m}
 function statTest(h,k,label){const r=d6(),m=statMod(h,k);statUsed(h);
- const ok=r===6||(r!==1&&r+m>=h[k]);return{r,m,ok,txt:`${label} ${h[k]}+: ${r}${m?(m>0?"+":"")+m:""} → ${ok?"pasa":"falla"}`}}
+ const ok=r===6||(r!==1&&r+m>=h[k]);return{r,m,ok,k,label,txt:`${label} ${h[k]}+: ${r}${m?(m>0?"+":"")+m:""} → ${ok?"pasa":"falla"}`}}
 const hitMod=(a,melee)=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="hit")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hitm"&&melee)m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hits"&&!melee)m+=ev.v}if(a.kind==="h"&&a.h.st.includes("ac"))m-=1;return m};
-const defMod=b=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="def")m+=ev.v;if(b.kind==="h"&&ev.h===b.g.hi&&ev.k==="defh")m+=ev.v}m+=ruleN(b.rules,"Defense");if(b.kind==="h"&&b.h.st.includes("ac"))m-=1;return m};
-const rngMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="rng")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="rngh")m+=ev.v}m+=fxOf(a).filter(e=>e.k==="range").reduce((t,e)=>t+e.v,0)+((has(a,"Highborn")||has(a,"Royal Legion"))?4:0);return m};
+const defMod=b=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="def")m+=ev.v;if(b.kind==="h"&&ev.h===b.g.hi&&ev.k==="defh")m+=ev.v}m+=ruleN(b.rules,"Defense")+(eqm(b).def||0);if(b.kind==="h"&&b.h.st.includes("ac"))m-=1;return m};
+const rngMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="rng")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="rngh")m+=ev.v}m+=fxOf(a).filter(e=>e.k==="range").reduce((t,e)=>t+e.v,0)+((has(a,"Highborn")||has(a,"Royal Legion"))?4:0)+(eqm(a).shotRange||0);return m};
 const moraleMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="mor")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="morh")m+=ev.v}if(a.kind==="h"&&a.h.st.includes("ac"))m-=1;return m};
 const inRange=(a,b,w)=>gap(a,b)<=w.rng+rngMod(a)-rngRed(b)+.01;
 /* ¿Puede disparar a b con el arma w? A tiro y a la vista. Indirect: con Mantener puede disparar sin línea de visión
    (las casas no la cortan), pero de noche sigue sin ver más allá de 12″. */
-const wCan=(a,b,w,hold)=>isRanged(w)&&inRange(a,b,w)&&(los(a,b)||(hold&&wHas(w,"Indirect")&&(!night()||gap(a,b)<=12)));
+const wCan=(a,b,w,hold)=>isRanged(w)&&!(a.kind==="u"&&eqFar(a,b))&&inRange(a,b,w)&&(los(a,b)||(hold&&wHas(w,"Indirect")&&(!night()||gap(a,b)<=12)));
 const canShoot=(a,b,hold,w)=>w?wCan(a,b,w,hold):a.ws.some(x=>wCan(a,b,x,hold));
 const shootWs=(a,b,hold)=>a.ws.filter(w=>wCan(a,b,w,hold));
 
@@ -643,7 +710,7 @@ function allyInLine(A,B){if(A.kind!=="h")return null;const ax=A.x,ay=A.y,dx=B.x-
  return liveHeroes().map(h=>actor(h.id)).filter(o=>o&&o.id!==A.id&&o.id!==B.id).find(o=>{const t=((o.x-ax)*dx+(o.y-ay)*dy)/L2;if(t<=0||t>=1)return false;return Math.hypot(ax+t*dx-o.x,ay+t*dy-o.y)<=o.r})||null}
 function planAtk(A,B,ws,o){const melee=!!o.melee,fat=melee&&(isFat(A)||A.sh()),sh=A.sh(),ownA=A.kind==="h",c=ctxOf(A,B,o),Uu=o.used;
  const ally=melee?null:allyInLine(A,B);
- return ws.map(w=>{const n=nAtk(A,w);let Q=wHas(w,"Reliable")?2:A.q,m=hitMod(A,melee);const why=[],add=(t,v)=>{if(v)why.push(`${t} ${sg(v)}`)};
+ return ws.map(w=>{const n=nAtk(A,w)+(wHas(w,"Azote")&&B.models()>=3?1:0);let Q=wHas(w,"Reliable")?2:A.q,m=hitMod(A,melee);const why=[],add=(t,v)=>{if(v)why.push(`${t} ${sg(v)}`)};
   if(Q===2&&wHas(w,"Reliable"))why.push("Fiable: impacta con 2+");
   add("estado o evento de la Ruptura",m);
   if(!melee){if(night()||dawn()){m-=1;add(night()?"Noche":"Alba",-1)}if(hasR(B.rules,"Stealth")&&gap(A,B)>9){m-=1;add(`Sigilo de ${B.name}`,-1)}if(ally){m-=1;add(`${ally.name} en medio`,-1)}}
@@ -655,6 +722,10 @@ function planAtk(A,B,ws,o){const melee=!!o.melee,fat=melee&&(isFat(A)||A.sh()),s
   if(wHas(w,"Unstoppable")&&m<0){m=0;why.push("Imparable ignora los negativos")}
   if(melee&&o.charge&&wHas(w,"Thrust")){m+=1;add("Estocada al cargar",1)}
   if(wHas(w,"Precise")){m+=1;add("Preciso",1)}
+  {const e=eqHit(A,B,melee);if(e){m+=e;add("Equipo",e)}}
+  if(wHas(w,"Diezmar")&&!keepsHalf(B)){m+=1;add("Diezmar",1)}
+  if(wHas(w,"Impreciso")){m-=1;add("Impreciso",-1)}
+  if(o.charge&&wHas(w,"Engorroso")){m-=1;add("Engorroso al cargar",-1)}
   const only6=fat||(sh&&melee),hitOk=r=>only6?r===6:(r===6||(r!==1&&r+m>=Q));
   return{w,n,Q,m,why,only6,fat,own:ownA,hitOk,title:`${A.name} ${melee?"golpea a":"dispara a"} ${B.name}`,
    sub:`${w.n} · ${atkWhy(A,w)} = ${n} ataques · Calidad ${Q}+${m?(m>0?", +":", ")+m+" al impactar":""}${ally?` · ${ally.name} en medio (+1 para impactar)`:""}${only6?" · agotado o aturdido: solo 6 (sin críticos)":" · cada 6 es crítico: solo se salva con otro 6"}${why.length?` · Modificadores: ${why.join(", ")}`:""}`,
@@ -667,6 +738,17 @@ async function preRollGroup(B,list){
  const groups=list.map((x,i)=>({label:x.A.name,n:plans[i].reduce((s,p)=>s+p.n,0)})).filter(g=>g.n>0);
  const v=dieP.length?await rollDice({n:dieP.length,own:false,title:`Ataque conjunto contra ${B.name}`,sub:"Cada grupo de dados es una unidad: un dado impacta según lo que marca su tirada.",need:"",ok:(r,i)=>dieP[i].hitOk(r),groups}):[];
  let k=0;return plans.map(ps=>ps.map(p=>{const arr=v.slice(k,k+p.n);k+=p.n;return arr}))}
+/* PA extra de las reglas de arma de la casa. */
+function wpnAp(A,T,w,melee,o){let x=0;
+ if(wHas(w,"Desintegrar")&&T.d<=3)x+=2;
+ if(wHas(w,"Aniquilar")&&T.tou>=9)x+=2;
+ if(wHas(w,"Perforar")&&(melee?o.charge:gap(A,T)<=w.rng/2))x+=1;
+ return x}
+/* Proteger: un aliado cercano puede interponerse (+2 a la Defensa del atacado, sin pasar de +5); lo decide el jugador, una vez por ronda. */
+async function eqGuard(T,have,n){if(T.kind!=="h")return 0;const add=Math.min(2,5-have);if(add<=0)return 0;
+ for(const g of G.heroes){const o=g.id!==T.id&&actor(g.id);if(!o||o.ko()||!eqm(o).guard||g.gdR===G.round||gap(o,T)>3.01)continue;
+  if(await eqAsk(`${o.name}: Proteger`,`${T.name} va a recibir ${n} impacto${n>1?"s":""}. ¿Interponerte para darle +${add} a la Defensa? (una vez por ronda)`,"Proteger")){g.gdR=G.round;return add}}
+ return 0}
 async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds:0,att:0,rolls:[],blocks:[],lines:[],selfW:0};
  const Uu=o.used=o.used||[];
  /* Cada efecto que cambia el resultado se anota en el registro Y en la escena de duelo, con su causa (2026-11-30). */
@@ -678,6 +760,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
  const cnt=o.charge&&!fat&&hasCounter(B)&&!isFat(B)&&!B.sh()?(B.kind==="u"?Math.max(1,B.models()):1):0;
  const imp=o.charge&&!fat?Math.max(0,ruleN(A.rules,"Impact")-(isFat(B)?0:ruleN(B.rules,"Brace"))-cnt):0;
  if(cnt&&ruleN(A.rules,"Impact")>0)say(`${B.name}: Contraataque, ${A.name} pierde ${cnt} dado${cnt>1?"s":""} de Impact al cargar.`);
+ if(imp&&A.kind==="h")eqUse(A.g,"imp",1);
  const pool=[];
  if(imp){const v=await rollDice({n:imp,own:ownA,ph:"imp",by:A.id,title:`${A.name}: Impact(${imp})`,sub:`Al cargar, cada dado es un impacto con 2+ (AP 0) contra ${B.name}.`,need:"2+ impacta",ok:r=>r>=2});
   const h=v.filter(r=>r>=2).length;pool.push({w:{n:"Impact",ap:0,sp:[]},hits:h,six:0,crit:0,att:imp});out.att+=imp;out.lines.push(`Impact(${imp}): ${h} impactos`)}
@@ -699,7 +782,10 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   xr(!melee&&(wHas(w,"Relentless")||has(A,"Relentless"))&&gap(A,B)>9,"Implacable (disparo a más de 9″)");
   xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Furia de horda":has(A,"Savage")?"Salvaje":"Afortunado");
   if(fatSix>0&&(has(A,"Primal")||has(A,"Royal Warrior"))){let ex=0;for(let j=0;j<fatSix;j++)if(hitOk(d6()))ex++;h+=ex;say(`${has(A,"Primal")?"Instinto salvaje":"Estirpe de guerra"}: +${fatSix} ataque${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} → ${ex} impacto${ex!==1?"s":""} (los nuevos 6 no se encadenan).`)}
-  const rend=wHas(w,"Rending")&&!fat?six:0;
+  {const k=Math.min(fatSix,eqm(A).sixes||0);if(k){h+=k;say(`Anillo: +${k} impacto${k>1?"s":""} extra por los 6 naturales.`)}}
+  xr(wHas(w,"Fragmentar")&&B.models()>=3,"Fragmentar");
+  if(wHas(w,"Peligroso")&&v.includes(1)){out.selfW+=1;say(`Peligroso (${w.n}): ${A.name} sufre 1 herida.`)}
+  const rend=wHas(w,"Rending")&&!fat?six:0,pin=wHas(w,"Pinchar")&&!fat?six:0;
   /* Críticos (regla de la casa, decisión de Nacho 2026-11-20): cada 6 natural al impactar es un crítico y ese impacto
      solo se salva con otro 6. Vale para héroes y enemigos. No cuentan los de un atacante agotado o aturdido (solo impacta
      con 6) ni los impactos extra de reglas y habilidades. */
@@ -713,47 +799,58 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   if(bl&&h>0){const tot=h*bl,side=B.kind==="h"?liveHeroes():liveUnits(),T=[B].concat(side.filter(x=>x.id!==B.id&&gap(B,x)<=3.01)),cap=T.map(x=>Math.max(1,x.models())),got=T.map(()=>0);
    let left=tot;for(let guard=0;left>0&&guard<500;guard++){let any=false;for(let i=0;i<T.length&&left>0;i++)if(got[i]<cap[i]){got[i]++;left--;any=true}if(!any)break}
    /* Rending: los 6 siguen siendo 6 solo en los impactos originales; se quedan en el objetivo. */
-   pool.push({w,hits:got[0],six:Math.min(rend,got[0]),crit:Math.min(crit,got[0]),att:n,to:B});
+   pool.push({w,hits:got[0],pin:Math.min(pin,got[0]),six:Math.min(rend,got[0]),crit:Math.min(crit,got[0]),att:n,to:B});
    T.slice(1).forEach((X,i)=>{if(got[i+1])pool.push({w,hits:got[i+1],six:0,crit:0,att:0,to:X})});
    say(`Explosión(${bl}): ${h} impactos × ${bl} = ${tot} → ${T.map((X,i)=>`${X.name} ${got[i]}`).join(", ")}${left>0?` (${left} se pierden: no hay más miniaturas)`:""}`);h=got[0]}
-  else pool.push({w,hits:h,six:rend,crit,att:n,to:B})}
+  else pool.push({w,hits:h,pin,six:rend,crit,att:n,to:B})}
  /* Defensa: cada impacto, una tirada de Defensa (+AP). Rending: los 6 ganan AP(+4). Shred: cada 1 hace 1 herida más. */
  out.extra=[];
  for(const p of pool){const w=p.w,T=p.to||B;if(p.hits<=0)continue;
-  const cT=T===B?c:ctxOf(A,T,o),cv=!melee&&!wHas(w,"Blast")&&!wHas(w,"Anti-Cover")&&inCover(A,T)?1:0,dm=defMod(T)+cv+fxSum(T,"def",cT,Uu)+ruleDef(T,cT),regT=ruleRegen(T),ownT=T.kind==="h";
+  const cT=T===B?c:ctxOf(A,T,o),tm=eqm(T),cv0=!melee&&!wHas(w,"Blast")&&!wHas(w,"Anti-Cover")&&!wHas(w,"Demoler")&&(inCover(A,T)||(T.kind==="h"&&liveHeroes().some(g=>{const o=actor(g.id);return o&&o.id!==T.id&&eqm(o).cover&&gap(o,T)<=3.01})))?1:0,cv=cv0&&!(eqm(A).noCover&&await eqOffer(A.g,"nc",eqm(A).noCover,`${A.name}: ignorar la cobertura`,`${T.name} está a cubierto. ¿Ignorarlo en este disparo?`,"Ignorar"))?1:0,eqd=eqDefExtra(T,melee),dm=defMod(T)+eqd+cv+fxSum(T,"def",cT,Uu)+ruleDef(T,cT)-(wHas(w,"Demoler")&&has(T,"Shielded")?1:0),noReg=wHas(w,"Purgar")||wHas(w,"Antirregeneración"),regT=noReg?0:ruleRegen(T),ownT=T.kind==="h";
   const dstr=wHas(w,"Destructive")&&keepsHalf(T)?1:0;   /* Destructivo: AP(+1) contra unidades que conservan más de la mitad de su tamaño */
-  const apB=dstr+fxSum(A,"ap",cT,Uu)+ruleAp(A,T,cT)+(melee&&o.upf>=1&&o.upf<=3?1:0)+(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n)?1:0),red=Math.max(fxSum(T,"apRed",cT,Uu),ruleApRed(T));
+  const apB=dstr+fxSum(A,"ap",cT,Uu)+ruleAp(A,T,cT)+(melee&&o.upf>=1&&o.upf<=3?1:0)+(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n)?1:0)+wpnAp(A,T,w,melee,o),red=Math.max(fxSum(T,"apRed",cT,Uu),ruleApRed(T),tm.apRed||0);
   const thr=melee&&o.charge&&wHas(w,"Thrust")?1:0,rr6=isBane(w)||has(A,"Mischievous")||has(A,"Bestial")||has(A,"Raider")||(wHas(w,"Smash")&&w.rng>0&&gap(A,T)>w.rng/2);
   /* Parry(X): al recibir impactos en cuerpo a cuerpo, X dados por miniatura (hasta tantos como impactos); cada 6+ anula uno. */
-  let hitsN=p.hits;const par=melee?ruleN(T.rules,"Parry"):0;
-  if(par>0){const pd=Math.min(hitsN,par*Math.max(1,T.models()));let ig=0;for(let j=0;j<pd;j++)if(d6()>=6)ig++;if(ig){hitsN-=ig;say(`${T.name}: Parada, ${ig} ${ig>1?"impactos anulados":"impacto anulado"} (6+ en sus dados de Parada).`)}}
+  let hitsN=p.hits;const par=melee&&!wHas(w,"Quebrar")?ruleN(T.rules,"Parry"):0;
+  if(par>0){const pd=Math.min(hitsN,par*Math.max(1,T.models()));let ig=0;for(let j=0;j<pd;j++)if(d6()>=6)ig++;if(ig){hitsN-=ig;say(`${T.name}: Parada, ${ig} ${ig>1?"impactos anulados":"impacto anulado"} (6+ en sus dados de Parada).`);
+   if(tm.riposte){let q=0;for(let j=0;j<ig;j++)if(d6()>=5)q++;if(q){out.selfW+=q;say(`${T.name}: Represalia, ${A.name} sufre ${q} herida${q>1?"s":""}.`)}}}}
+  if(tm.block&&hitsN>0&&T.kind==="h"&&await eqOffer(T.g,"block",1,`${T.name}: Bloqueo total`,`Llegan ${hitsN} impactos de ${A.name}. ¿Anularlos todos?`,"Anular")){say(`${T.name}: Bloqueo total, anula los ${hitsN} impactos.`);hitsN=0}
+  if(melee&&T.kind==="h"&&hitsN>0){if(tm.scare)T.g.scR=G.round;if(tm.spikes&&d6()>=5){out.selfW+=1;say(`${T.name}: Espinas, ${A.name} sufre 1 herida.`)}}
   if(hitsN<=0){if(T===B)out.hits+=0;continue}
+  const gd=await eqGuard(T,(tm.def||0)+eqd,hitsN);if(gd)say(`${T.name} está protegido: +${gd} a la Defensa.`);
   /* Los primeros cr dados son los de los impactos críticos: solo los salva un 6. */
-  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm>=T.d));
+  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)+(k<(p.pin||0)?2:0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm+gd>=T.d));
   const groups=cr?[{label:`${cr>1?"Críticos":"Crítico"}: solo se salva con 6`,n:cr},{label:"Impactos normales",n:hitsN-cr}].filter(g=>g.n>0):null;
   const apShow=Math.max(0,w.ap+apB+thr-red);
   /* Causas de cada modificador, para la bandeja y la escena de duelo. */
-  const dwh=[],aph=[],dB=defMod(T);if(dB)dwh.push(`Defensa(X), estado o evento ${sg(dB)}`);if(cv)dwh.push("cobertura +1");dwh.push(...fxWhy(T,"def",cT));ruleDefL(T,cT).forEach(x=>dwh.push(`${x[0]} ${sg(x[1])}`));
+  const dwh=[],aph=[],dB=defMod(T);if(dB)dwh.push(`Defensa(X), estado o evento ${sg(dB)}`);if(cv)dwh.push("cobertura +1");if(eqd)dwh.push(`equipo ${sg(eqd)}`);dwh.push(...fxWhy(T,"def",cT));ruleDefL(T,cT).forEach(x=>dwh.push(`${x[0]} ${sg(x[1])}`));
   aph.push(...fxWhy(A,"ap",cT));ruleApL(A,T,cT).forEach(x=>aph.push(`${x[0]} AP ${sg(x[1])}`));if(melee&&o.upf>=1&&o.upf<=3)aph.push("Luchador impredecible AP +1");
-  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
+  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");{const x=wpnAp(A,T,w,melee,o);if(x)aph.push(`Regla del arma AP +${x}`)}if(p.pin)aph.push(`Pinchar AP +2 en ${p.pin}`);if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
   fxList(T,"apRed",cT).forEach(e=>aph.push(`${e.id||"efecto"} AP −${e.v}`));if(ruleApRed(T))aph.push("Escudo vivo / Piel de guardián AP −1");
   const rrw=[];if(wHas(w,"Bane"))rrw.push("Perdición");if(has(A,"Mischievous")||has(A,"Bestial")||has(A,"Raider"))rrw.push("regla del atacante");if(wHas(w,"Smash")&&w.rng>0&&gap(A,T)>w.rng/2)rrw.push("Aplastar");
   const whyTxt=[dwh.length?`A la defensa: ${dwh.join(", ")}`:"",aph.length?`AP: ${aph.join(", ")}`:"",rrw.length?`repite los 6 de defensa (${rrw.join(", ")})`:""].filter(Boolean).join(" · ");
   const v=await rollDice({n:hitsN,own:ownT,ph:"def",by:T.id,groups,title:`${T.name} se defiende de ${A.name}`,
    sub:`${A.name} ${T===B?"ataca":"le alcanza con la explosión de"} ${w.n}: ${hitsN} impactos (un dado por impacto) · Defensa ${T.d}+${apShow?`, AP(${apShow})`:""}${dm?(dm>0?", +":", ")+dm+" a la defensa":""}${cv?" (cobertura)":""}${cr?` · ${cr} ${cr>1?"críticos":"crítico"}: solo con 6`:""}${p.six?` · ${p.six} con Desgarrador (AP +4)`:""}${whyTxt?` · Modificadores: ${whyTxt}`:""}`,
-   need:cr===hitsN?"solo el 6 se salva":`${Math.max(2,Math.min(6,T.d+apOf(cr)-dm))}+ se salva${cr?" · críticos, solo el 6":""}`,ok:blkOf});
+   need:cr===hitsN?"solo el 6 se salva":`${Math.max(2,Math.min(6,T.d+apOf(cr)-dm-gd))}+ se salva${cr?" · críticos, solo el 6":""}`,ok:blkOf});
   let wds=0,ign=0,srN=0,xsh=0;const srT=has(T,"Spell Resistance"),ig=fxList(T,"ignore",cT)[0],far=cT.far&&(has(A,"Destroyer")||has(A,"Warbound"));
-  for(let k=0;k<hitsN;k++){let r=v[k];if(r===6&&(isBane(w)||(rr6&&k>=cr)))r=d6();else if(wHas(w,"Reap")&&(T.sh()||isFat(T))&&r>=4&&blkOf(r,k))r=d6();const blk=blkOf(r,k);if(T===B&&out.blocks.length<40)out.blocks.push({r,ok:!blk});
+  let rr1=0,refl=0,use1=false;
+  if(tm.reroll1&&T.kind==="h"&&v.includes(1)&&(tm.reroll1>1||T.g.rr1!==G.round))use1=await eqAsk(`${T.name}: repetir los 1`,tm.reroll1>1?"Has sacado algún 1 al bloquear. ¿Repetirlos?":"Has sacado un 1 al bloquear. ¿Repetirlo? (una vez por ronda)","Repetir");
+  for(let k=0;k<hitsN;k++){let r=v[k];if(!melee&&tm.reflect&&r===6)refl++;if(r===1&&use1&&(tm.reroll1>1||!rr1)){r=d6();rr1=1;T.g.rr1=G.round}if(r===6&&(isBane(w)||(rr6&&k>=cr)))r=d6();else if(wHas(w,"Reap")&&(T.sh()||isFat(T))&&r>=4&&blkOf(r,k))r=d6();const blk=blkOf(r,k);if(T===B&&out.blocks.length<40)out.blocks.push({r,ok:!blk});
    if(!blk){if(ig&&d6()>=ig.v){ign++;continue}
-    let wd=1+((wHas(w,"Shred")||far)&&r===1?1:0);if(wd>1)xsh++;if(regT&&!(k<p.six)&&!isBane(w)&&!wHas(w,"Unstoppable")&&!wHas(w,"Rending")){let s=0;for(let j=0;j<wd;j++)if(d6()>=regT)s++;wd-=s;if(s)say(`${T.name}: Regeneración evita ${s} herida${s>1?"s":""}.`)}
+    let wd=1+((wHas(w,"Shred")||far)&&r===1?1:0);if(wd>1)xsh++;const rg=regT&&!(k<p.six)&&!isBane(w)&&!wHas(w,"Unstoppable")&&!wHas(w,"Rending")?regT:7,thW=Math.min(rg,tm.ward||7);   /* Resguardo y Regeneración no se suman: se tira la mejor */
+    if(thW<7){let s=0;for(let j=0;j<wd;j++)if(d6()>=thW)s++;wd-=s;if(s)say(`${T.name}: ${thW===rg?"Regeneración":"Resguardo"} evita ${s} herida${s>1?"s":""}.`)}
     const dl=wN(w,"Deadly");if(dl&&wd>0){const w0=wd;wd=Math.min(wd*dl,Math.max(1,T.tou));if(wd>w0)say(`Letal(${dl}): la herida pasa a ser ${wd}.`)}
     if(srT&&wd>0){let q=0;for(let j=0;j<wd;j++)if(d6()>=6)q++;if(q){srN+=q;wd-=q}}   /* Spell Resistance: herida que no es de hechizo, se ignora con 6+ */
     wds+=wd}}
+  if(refl){say(`${T.name}: Reflejar, ${refl} impacto${refl>1?"s":""} de vuelta a ${A.name}.`);await autoHits("el reflejo del escudo",A,refl,0)}
   if(xsh)say(`${wHas(w,"Shred")?"Triturar":"Destructor"}: +${xsh} herida${xsh>1?"s":""} extra por los 1 naturales en las defensas de ${T.name}.`);
   if(srN)say(`${T.name}: Resistencia a hechizos, ${srN} ${srN>1?"heridas ignoradas":"herida ignorada"} (6+)`);
   if(ign)say(`${T.name}: ${ign} ${ign>1?"impactos ignorados":"impacto ignorado"} (${(ig&&ig.id)||"habilidad"})`);
   /* Habilidades: herida adicional si hace al menos una (y la que el defensor recibe de más). */
   if(wds>0){const nm=[...new Set([...fxList(A,"xwound",cT),...fxList(T,"xwoundTaken",cT)].map(e=>e.id).filter(Boolean))].join(", "),xw=fxSum(A,"xwound",cT,Uu),xt=fxSum(T,"xwoundTaken",cT,Uu);if(xw||xt){wds+=xw+xt;say(`${nm||"Habilidad"}: +${xw+xt} herida${xw+xt>1?"s":""} adicional${xw+xt>1?"es":""} (causa al menos una herida).`)}}
+  if(wds>0&&wHas(w,"Lacerar")){wds+=1;say(`Lacerar (${w.n}): 1 herida más.`)}
+  if(wds>0&&wHas(w,"Fractura")&&!fxOf(T).some(e=>e.id==="Fractura")){fxAdd(T,{k:"def",v:-1,id:"Fractura"});say(`Fractura: ${T.name} tiene −1 a la Defensa hasta el final de la ronda.`)}
+  if(wds>0&&wHas(w,"Purgar"))T.g.purged=G.round;
   if(T===B){out.wounds+=wds;out.hits+=hitsN}
   else{out.extra.push({to:T,hits:hitsN,wounds:wds});out.lines.push(`${T.name} (explosión): ${hitsN} impactos → ${wds} heridas`)}}
  /* Reprimenda devota: quien ataca al protegido sufre D3 impactos. */
@@ -765,7 +862,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
 function expDmg(A,B,ws,melee,charge){let e=0;ws.forEach(w=>{const n=nAtk(A,w);let Q=wHas(w,"Reliable")?2:A.q,m=hitMod(A,melee);if(!melee&&(night()||dawn()))m-=1;
  const ph=Math.min(5,Math.max(1,7-Q+m))/6,pw=1-Math.min(5,Math.max(1,7-(B.d+w.ap+(!melee&&!wHas(w,"Blast")&&inCover(A,B)?1:0))))/6;e+=n*((ph-1/6)*pw+(1/6)*(5/6))});
  if(charge)e+=ruleN(A.rules,"Impact")*5/6*(1-Math.min(5,Math.max(1,7-B.d))/6);return e}
-function wound(B,n){if(n<=0)return;if(B.kind==="h"){B.h.hp=Math.max(0,B.h.hp-n);hfClamp(B.h);if(hfKo(B.h)){log(`${B.name} cae inconsciente.`,"bad")}}
+function wound(B,n){if(n<=0)return;if(B.kind==="h"){B.h.hp=Math.max(0,B.h.hp-n);hfClamp(B.h);eqSurvive(B);if(hfKo(B.h)){log(`${B.name} cae inconsciente.`,"bad")}}
  else{B.g.hp=Math.max(0,B.g.hp-n);if(B.g.hp<=0)log(`${B.name}: unidad destruida.`,"ok")}
  if(U.duel)duHit(B,n)}
 /* Moral: al final de la activación en que recibió heridas. Fear(X) del rival suma. Reglas de la casa (decisiones de Nacho,
@@ -952,11 +1049,14 @@ async function doSec(gh,a){const h=a.h,m=statMod(h,"vol"),pass=x=>x===6||(x!==1&
 
 /* ---------------------------------------------------------------- activación de los héroes */
 /* Al activarse, primero los estados (Core Rules: Afligido Fue, Debilitado Des, Enfermo Vol; Aturdido = se queda quieto). */
-function heroStart(gh){const a=actor(gh.id),h=a.h;gh.act=1;gh.stc=true;gh.seen=liveUnits().filter(u=>los(u,a)).map(u=>u.id);const out=[];
- if(h.st.includes("af")){const t=statTest(h,"fue","Afligido · Fuerza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="af");else{wound(a,1);out.push("1 herida")}}
- if(h.st.includes("de")){const t=statTest(h,"des","Debilitado · Destreza");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="de")}
- if(h.st.includes("en")){const t=statTest(h,"vol","Enfermo · Voluntad");out.push(t.txt);if(t.ok)h.st=h.st.filter(s=>s!=="en")}
+function heroStart(gh){const a=actor(gh.id),h=a.h,fails=[],miss=(t,st)=>{if(!t.ok)fails.push({...t,st})};gh.act=1;gh.stc=true;gh.seen=liveUnits().filter(u=>los(u,a)).map(u=>u.id);const out=[];
+ if(h.st.includes("af")){const t=statTest(h,"fue","Afligido · Fuerza");out.push(t.txt);miss(t,"af");if(t.ok)h.st=h.st.filter(s=>s!=="af");else{wound(a,1);out.push("1 herida")}}
+ if(h.st.includes("de")){const t=statTest(h,"des","Debilitado · Destreza");out.push(t.txt);miss(t,"de");if(t.ok)h.st=h.st.filter(s=>s!=="de")}
+ if(h.st.includes("en")){const t=statTest(h,"vol","Enfermo · Voluntad");out.push(t.txt);miss(t,"en");if(t.ok)h.st=h.st.filter(s=>s!=="en")}
  gh.stNow=h.st.slice();   /* Norma de Nacho (2026-12-01): cada estado dura UNA activación; los que tiene ahora se van al terminar esta. Los que reciba durante ella (ya activado) se quedan hasta la siguiente. */
+ {const m=EQ.mods(h);if(m.heal&&h.hp>0&&h.hp<h.hpMax&&d6()>=m.heal){h.hp++;out.push("recupera 1 herida (colgante)")}
+  if(m.pwRoll&&h.pw<h.pwMax&&d6()>=m.pwRoll){h.pw++;out.push("recupera 1 de poder (colgante)")}}
+ {const m=EQ.mods(h);if(m.reveal||((m.reDie||m.attrOnce)&&fails.length))setTimeout(async()=>{if(fails.length&&(m.reDie||m.attrOnce))await eqStatRetry(gh,fails);await eqPeek(gh)},60)}
  if(out.length)log(`${h.name} se activa · ${out.join(" · ")}.`,"hr");else log(`${h.name} se activa.`,"hr");hfSync();checkOver()}
 /* Al terminar la activación de un héroe, se le van los estados con los que empezó (solo duran una activación). */
 function stEnd(gh){const h=heroOf(gh),L=(gh.stNow||[]).filter(s=>h.st.includes(s));gh.stNow=null;if(!L.length)return;h.st=h.st.filter(s=>!L.includes(s));log(`${h.name} deja de estar ${L.map(s=>ST_N[s]).join(", ")}: el estado duraba solo esta activación.`,"hr");hfSync()}
@@ -974,19 +1074,28 @@ const secFoes=()=>liveUnits().filter(u=>Math.max(0,Math.hypot(u.x-WELL[0],u.y-WE
    El contenido se tira al abrirse y se recoge al llegar un héroe a 1″ o menos. */
 const chestGap=(a,t)=>Math.max(0,Math.hypot(a.x-t.x,a.y-t.y)-a.r)/BIN;
 const chestTarget=a=>{if(!a||a.ko())return null;let b=null,bg=1e9;(G.chests||[]).forEach(t=>{if(t.st!=="closed")return;const g=chestGap(a,t);if(g<=6.01&&g<bg){bg=g;b=t}});return b};
+/* Abrir con equipo: repetir el contenido (decide el jugador) y esquivar trampas. */
+async function openChestEq(gh,a,t){const q=EQ.mods(a.h);t.c=t.c||rollChest();
+ if(q.chestRe&&await eqOffer(gh,"cr",q.chestRe,`${a.h.name}: repetir el cofre`,`El cofre guarda «${t.c.title}». ¿Repetir la tirada?`,"Repetir")){t.c=rollChest();log(`${a.name} repite la tirada del cofre.`,"hr")}
+ if(q.trap&&t.c.a<=2&&await eqAsk(`${a.h.name}: esquivar la trampa`,`Sale «${t.c.title}». Tira un dado: con ${7-q.trap}+ la evitas.`,"Intentarlo")){const r=d6(),ok=r>=7-q.trap;log(`${a.name} intenta esquivar la trampa: ${r} → ${ok?"la evita":"no lo consigue"}.`,"hr");toast(ok?`Trampa esquivada (${r})`:`No la esquivas (${r})`);
+  if(ok){t.st="taken";return}}
+ openChest(gh,a,t)}
 function openChest(gh,a,t){t.st="open";t.c=t.c||rollChest();log(`${a.name} abre el cofre: ${t.c.title}.${chestGap(a,t)<=1.01?"":" Hay que llegar a 1″ para recogerlo."}`,"ok");collectChests(a)}
 function collectChests(a){(G.chests||[]).forEach(t=>{if(t.st==="open"&&chestGap(a,t)<=1.01){t.st="taken";applyChest(a,t.c)}})}
 function applyChest(a,c){const h=a.h,D=G.d;let txt=c.text;
  if(c.a===3||c.a===4||c.a===5){addItem(h,keyOf(c));txt+=" Va al inventario."}
- else if(c.a===6){addX(h,5*D,0);h.gold=(+h.gold||0)+5*D;txt+=` Pasa a su ficha: ${5*D} de oro.`}
+ else if(c.a===6){const g=Math.ceil(5*D*(1+(EQ.mods(h).gold||0)/100));addX(h,5*D,0);h.gold=(+h.gold||0)+g;txt+=` Pasa a su ficha: ${g} de oro.`}
  
  else{txt+=" (Efecto a mano.)"}
  log(`${a.name} recoge el cofre: ${c.title}. ${txt}`,"ok");hfSync()}
-async function doChest(gh,a,t){const h=a.h,m=statMod(h,"vol"),pass=x=>x===6||(x!==1&&x+m>=h.vol);
+async function doChest(gh,a,t){const h=a.h,q=EQ.mods(h),m=statMod(h,"vol")+(q.chest||0),pass=x=>x===6||(x!==1&&x+m>=h.vol);
  G.act={k:"chest",st:"fight"};U.sel=a.id;paint();
- const[r]=await rollDice({n:1,own:true,title:`${h.name} intenta abrir el cofre`,sub:`Acción de habilidad · tirada de Voluntad ${h.vol}+${m?(m>0?", +":", ")+m:""}`,need:`${Math.max(2,Math.min(6,h.vol-m))}+ pasa`,ok:pass});
+ let[r]=await rollDice({n:1,own:true,by:a.id,title:`${h.name} intenta abrir el cofre`,sub:`Acción de habilidad · tirada de Voluntad ${h.vol}+${m?(m>0?", +":", ")+m:""}`,need:`${Math.max(2,Math.min(6,h.vol-m))}+ pasa`,ok:pass});
  endDice();U.busy=false;
- if(pass(r))openChest(gh,a,t);
+ let ok=pass(r);
+ if(!ok&&r!==1&&q.chestBig&&r+m+1>=h.vol&&await eqOffer(gh,"cb",1,`${h.name}: Anillo del trébol de hierro`,`Has sacado ${r}. Con +2 en lugar de +1 abres el cofre.`,"Usar el +2"))ok=true;
+ if(!ok&&q.attrOnce&&(h.eq.atributos||[])[0]==="vol"&&r!==1&&r+m+1>=h.vol&&await eqOffer(gh,"attr",1,`${h.name}: Anillo de la disciplina`,`Has sacado ${r}. Con +1 a la Voluntad abres el cofre.`,"Sumar +1"))ok=true;
+ if(ok)await openChestEq(gh,a,t);
  else{log(`${h.name} falla la tirada de Voluntad (${r}${m?(m>0?"+":"")+m:""}) y no abre el cofre.`,"hr");
   if(h.pw>=2&&await new Promise(res=>{U.wilAsk={name:h.name,pw:h.pw,res};paint()})){h.pw-=2;hfSync();log(`${h.name} gasta 2 de poder: la tirada cuenta como superada.`,"hr");openChest(gh,a,t)}}
  finishAction(gh,"chest");save();paint()}
@@ -1064,7 +1173,7 @@ function useItem(gh,a,it,t,c){const h=a.h;h.inv=(h.inv||[]).filter(x=>x.id!==it.
  else if(it.k==="elx_conq"){fxAdd(a,{k:"stat",v:1});txt="+1 a Fuerza, Destreza y Voluntad hasta el final de la ronda."}
  else if(it.k==="elx_poder"){const v=d3()+3;h.pw=Math.min(h.pwMax,h.pw+v);txt=`recupera ${v} de poder.`}
  else if(it.k==="poc_cura"){th.st=[];txt=`${th.name} se queda sin estados.`}
- else if(it.k==="poc_salud"){th.hp=Math.min(th.hpMax,(th.hp||0)+3);txt=`${th.name} recupera 3 heridas.`}
+ else if(it.k==="poc_salud"){const q=EQ.mods(th).noPotion?0:3+(EQ.mods(h).potHeal||0);th.hp=Math.min(th.hpMax,(th.hp||0)+q);txt=q?`${th.name} recupera ${q} heridas.`:`${th.name} no puede curarse con pociones.`}
  else if(it.k==="mana1"||it.k==="mana2"){const n=it.k==="mana1"?1:2,had=tokOf(gh),g=Math.max(0,Math.min(n,6-had));gh.tok=had+g;txt=`obtiene ${g} ficha${g===1?"":"s"} de hechizo${g<n?" (no puede tener más de 6)":""}.`}
  else if(it.k==="poc_tele"){const q=CC[(c||1)-1],d=Math.hypot(300-q[0],300-q[1]),p=[q[0]+(300-q[0])/d*3*BIN,q[1]+(300-q[1])/d*3*BIN],f=freeSpot(p,a.r,a.id);gh.x=f[0];gh.y=f[1];txt=`se coloca cerca de la esquina ${c}.`}
  log(`${h.name} usa ${ITEMS[it.k].n}: ${txt}`,"hr");hfSync();if(ITEMS[it.k].use==="throw"||ITEMS[it.k].act)finishAction(gh,"item");else{U.invSub=null;save();paint()}}
@@ -1173,7 +1282,7 @@ function spellSpec(sp){const t=sp.fx,m=t.match(/a (\d+)"/),num=w=>/dos/.test(w)?
  else if(/^Elige una? (unidad|miniatura) aliada/.test(t))kind="ally";
  const im=t.match(/sufre (\d+) impactos?/),ap=t.match(/PA\((\d+)\)/);
  return{R:m?+m[1]:null,vis:/línea de visión/.test(t),kind,n,hits:im?+im[1]:0,ap:ap?+ap[1]:0,destr:/con Destructivo/.test(t)}}
-function spellTargets(a,sp){const S=spellSpec(sp);let L=[];
+function spellTargets(a,sp){const S=spellSpec(sp);if(S.R)S.R+=eqm(a).spellRange||0;let L=[];
  if(S.kind==="enemy"||S.kind==="enemies")L=liveUnits().filter(u=>(!S.R||gap(a,u)<=S.R)&&(!S.vis||los(a,u)));
  else if(S.kind==="ally"||S.kind==="allies")L=G.heroes.map(g=>actor(g.id)).filter(t=>t&&!t.ko()&&(!S.R||t.id===a.id||gap(a,t)<=S.R));
  return{S,L}}
@@ -1203,8 +1312,12 @@ function castHTML(){const C=U.cast;if(!C)return"";const gh=G.heroes[C.gi];if(!gh
   <div class="tv-row"><button type="button" class="tv-btn" data-tv="cs_go" ${need&&!C.tg.length?"disabled":""}>Tirar el dado (${Math.max(2,4-C.exT-C.exP)}+ surte efecto)</button><button type="button" class="tv-ghostb" data-tv="cs_back">Volver</button></div>`}
  return`<div class="tv-invv" data-tv="cs_x"></div><section class="tv-inv tv-cast" role="dialog" aria-label="Lanzar hechizos de ${esc(h.name)}"><button type="button" class="tv-ix" data-tv="cs_x" aria-label="Cerrar">×</button><p class="tv-lab">Lanzar hechizos · ${esc(sl.key)}</p><h3 class="tv-invt">${esc(h.name)}</h3><p class="tv-invg">Fichas de hechizo <b>${tok}</b>/6 · Poder <b>${h.pw}</b> · Antes de atacar, una vez por activación y gasta una acción</p><p class="tv-note">Las fichas se recuperan al empezar cada ronda (+${casterX(a)} por ser Lanzador(${casterX(a)}), máximo 6). Algunas habilidades y las pociones de maná dan más.</p><div class="tv-invl">${body}</div><div class="tv-row"><button type="button" class="tv-ghostb" data-tv="cs_end">Terminar de lanzar</button></div></section>`}
 /* Tirada del hechizo elegido: se pagan las fichas y el poder, se tira un dado (la tira el jugador) y con 4+ (con las bonificaciones) surte efecto. */
-async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroes[C.gi],a=actor(gh.id),h=a.h,sl=spellList(h),sp=sl.list[C.sp],S=spellSpec(sp),ampl=(a.wsAll||[]).some(w=>wHas(w,"Spell Amplifier"))?1:0,mod=C.exT+C.exP+ampl;
+async function eqCast(gh,h){const m=EQ.mods(h);let v=m.cast||0;
+ for(const[f,k,max]of[["castPlus","cp",1],["castOnce","co",1],["castThrice","ct",3]])if(m[f]&&await eqOffer(gh,k,max,`${h.name}: anillo de hechicería`,`¿Sumar +${m[f]} a este lanzamiento?`,`Sumar +${m[f]}`))v+=m[f];
+ return v}
+async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroes[C.gi],a=actor(gh.id),h=a.h,sl=spellList(h),sp=sl.list[C.sp],S=spellSpec(sp),ampl=(a.wsAll||[]).some(w=>wHas(w,"Spell Amplifier"))?1:0;let mod=C.exT+C.exP+ampl;
  if(S.kind!=="manual"&&!C.tg.length){toast("Elige un objetivo.");return}
+ mod+=await eqCast(gh,h);
  const tg=C.tg.slice(),tA=tg.map(i=>actor(i)).filter(Boolean);
  await scrollBoard();await duOpen("spell",a,tA[0]||null,{spell:sp,more:Math.max(0,tA.length-1)});
  const rp=rollDice({n:1,own:true,ph:"cast",by:a.id,title:`${h.name} lanza ${sp.es}`,sub:`Cuesta ${sp.cost} ficha${sp.cost>1?"s":""}${C.exT?`, +${C.exT} ficha${C.exT>1?"s":""} extra`:""}${C.exP?`, +${C.exP} de poder extra`:""}${ampl?", +1 Canal de poder":""}. Con 4+ surte efecto.`,need:`${Math.max(2,4-mod)}+ surte efecto`,ok:x=>x===6||(x!==1&&x+mod>=4)});
@@ -1231,7 +1344,7 @@ function chestHTML(){const t=(G.chests||[]).find(x=>x.id===U.chest);if(!t)return
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="chclose"></div><section class="tv-hmod tv-chmod" role="dialog" aria-modal="true" aria-label="Cofre"><button type="button" class="tv-ix" data-tv="chclose" aria-label="Cerrar">×</button><p class="tv-lab">Cofre</p>${c?`<b class="tv-in">${esc(c.title)}</b><p class="tv-rtext">${esc(c.text)}</p>`:`<b class="tv-in">Cofre cerrado</b><p class="tv-sub">Un héroe a 6″ o menos puede intentar abrirlo con una tirada de Voluntad. A 1″ o menos se abre sin tirada.</p>`}${t.st==="taken"?`<p class="tv-sub">Ya recogido.</p>`:t.st==="open"?`<p class="tv-sub">Abierto: un héroe tiene que llegar a 1″ para recoger lo que hay dentro.</p>`:""}</section></div>`}
 /* Recompensas al escapar (misma tabla que la misión 1): principal 2×D, secundario D, Heraldo 2×D+1, máximo 5×D; oro 5×D (+5 con el Heraldo). */
 function missionRewards(){const D=G.d,xp=Math.min(5*D,(G.prim?2*D:0)+(G.sec?D:0)+(G.bossDown?2*D+1:0)),gold=5*D+(G.bossDown?5:0);G.rew=[];
- G.heroes.forEach(gh=>{const a=actor(gh.id);if(!a||a.ko())return;const h=heroOf(gh);if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+gold;h.hp=h.hpMax;h.pw=h.pwMax;G.rew.push({name:h.name,xp,gold})});
+ G.heroes.forEach(gh=>{const a=actor(gh.id);if(!a||a.ko())return;const h=heroOf(gh);if(typeof TAB!=="undefined")TAB.xp(h);const q=EQ.mods(h),hx=Math.ceil(xp*(1+(q.xp||0)/100)),hg=Math.ceil(gold*(1+(q.gold||0)/100));h.xpx=(+h.xpx||0)+hx;h.gold=(+h.gold||0)+hg;h.hp=h.hpMax;h.pw=h.pwMax;G.rew.push({name:h.name,xp:hx,gold:hg})});
  G.rewXP=xp;G.rewGold=gold;hfSync()}
 function overModal(){const o=G.over,T=G.tracks||[],won=o==="won",escaped=won&&!G.noXP;
  const ttl=won?"Misión finalizada":o==="quit"?"Os habéis rendido":"Derrota";
@@ -1262,7 +1375,8 @@ const canExtra=gh=>{const h=heroOf(gh);return!!h&&!gh.ex&&h.pw>=3};
 /* Acciones que aún puede gastar ahora (con la acción extra, si puede pagarla). */
 const freeA=gh=>Math.max(0,leftA(gh));
 const atkTargets=a=>liveUnits().filter(u=>gap(a,u)<=CONTACT+.01);
-function moveLim(a,k){const A=G.act;if(A&&A.st==="move"&&A.lim!=null)return A.lim;const s=speed(a);return k==="adv"?s[0]:k==="rush"||k==="chg"?s[1]:0}
+function moveLim(a,k){const A=G.act;if(A&&A.st==="move"&&A.lim!=null)return A.lim;const s=speed(a);if(k==="rush"&&eqm(a).crush)return 0;   /* Peso aplastante: no puede Correr */
+ return k==="adv"?s[0]:k==="rush"||k==="chg"?s[1]:0}
 /* Camino del héroe hasta p sin pasarse; no puede acabar a menos de 1″ de un enemigo (solo cargando). */
 function heroReach(a,p,lim){let r=tReach([a.x,a.y],p,lim,a);if(!r)return null;const en=liveUnits();
  const bad=q=>en.some(e=>Math.hypot(e.x-q[0],e.y-q[1])<a.r+e.r+BIN);
@@ -1299,7 +1413,7 @@ function aiPlan(a){const hs=aiTargets(a);if(!hs.length)return{k:"idle",why:liveH
  let shoot=null;if(rw.length){const now=hs.filter(h=>canShoot(a,h,true)).sort((x,y)=>gap(a,x)-gap(a,y));
   if(now.length)shoot={k:"hold",t:now[0],to:[a.x,a.y],pts:[[a.x,a.y]]};
   else{const r=tReach([a.x,a.y],[cl.x,cl.y],s[0],a);if(r){const stop=stopShort(a,r,cl);const g={...a,x:stop.end[0],y:stop.end[1]};const t=hs.filter(h=>canShoot(g,h,false)).sort((x,y)=>gap(g,x)-gap(g,y));if(t.length)shoot={k:"adv",t:t[0],to:stop.end,pts:stop.pts,g}}}}
- const cp=!frozen&&(mw.length||ruleN(a.rules,"Impact"))?chargePath(a,cl):null,charge=cp&&cp.ok?{k:"chg",t:cl,to:cp.end,pts:cp.pts}:null;
+ const cp=!frozen&&!eqFar(a,cl)&&(mw.length||ruleN(a.rules,"Impact"))?chargePath(a,cl):null,charge=cp&&cp.ok?{k:"chg",t:cl,to:cp.end,pts:cp.pts}:null;
  /* Daño esperado con UNA arma (la mejor), igual que cuando ataca de verdad. */
  const best=(X,T,ws,mel,chg)=>ws.length?Math.max(...ws.map(w=>expDmg(X,T,[w],mel,chg))):(chg?expDmg(X,T,[],mel,chg):0);
  const eS=shoot?best(shoot.g||a,shoot.t,shootWs(shoot.g||a,shoot.t,shoot.k==="hold"),false,false):0,eC=charge?best(a,cl,mw,true,true):0;
@@ -1323,7 +1437,7 @@ const DICE_ACTS=new Set(["droll","dman","dauto","dapply","dnext"]);
 const dieFace=(v,sm)=>sm?String(v):dots(v);
 function rollDice(o){return new Promise(res0=>{const n=Math.max(0,o.n|0);
  /* Dentro de una escena de duelo, cada tirada resuelta queda en su registro (duStep). */
- const res=v=>{duStep(o,D,v);res0(v)};
+ const res=v=>{D.res=()=>{};eqReroll(o,v).then(v=>{duStep(o,D,v);res0(v)})};
  const D={n,small:n>8,groups:o.groups||null,title:o.title,sub:o.sub||"",need:(o.need||"").replace(/^(\d)\+/,(m,d)=>`${d}+ (saca ${d} o más)`),ok:o.ok||(()=>true),own:!!o.own,vals:null,st:o.own?"ask":"roll",man:false,mv:Array(n).fill(0),res};
  /* En el duelo, la bandeja espera a que acaben las flechas o el orbe del paso anterior. */
  const go=()=>{U.dice=D;U.busy=true;if(U.duel)duRolling(o.by);if(D.own)paintDice();else startRoll(D)};const w=U.duel?(U.duel.fxUntil||0)-Date.now():0;if(w>0){U.busy=true;setTimeout(go,w)}else go()})}
@@ -1624,7 +1738,7 @@ function assignAuras(ids){ids.forEach(id=>{const u=G.units.find(x=>x.id===id);if
   m.forEach(t=>{const r=t.replace(/ Aura$/i,"");G.units.filter(x=>x.id!==u.id&&x.hp>0).sort((p,q)=>Math.hypot(p.x-u.x,p.y-u.y)-Math.hypot(q.x-u.x,q.y-u.y)).slice(0,2)
    .forEach(v=>{v.gr=v.gr||[];if(!v.gr.some(g=>g.r===r&&g.from===u.id))v.gr.push({r,from:u.id})});log(`${u.nm}: Aura de ${r}: la unidad y las 2 más cercanas la reciben mientras ${u.nm} siga en pie.`,"ai")})})}
 /* Ethereal: una vez por activación, antes de atacar, se coloca hasta 6″ más cerca; ese turno mueve −6″ al avanzar y −6″ al correr o cargar. */
-async function etherealJump(a){if(!has(a,"Ethereal")||a.sh()||fxHas(a,"nomove")||a.g.eth===G.round)return false;
+async function etherealJump(a){if(!has(a,"Ethereal")||a.g.purged===G.round||a.sh()||fxHas(a,"nomove")||a.g.eth===G.round)return false;
  const hs=aiTargets(a);if(!hs.length)return false;const cl=hs.reduce((b,h)=>gap(a,h)<gap(a,b)?h:b,hs[0]),gp=gap(a,cl),mv=Math.min(6,gp-1.3);if(mv<1)return false;
  const d=Math.hypot(cl.x-a.x,cl.y-a.y)||1,p=freeSpot(tOut([a.x+(cl.x-a.x)/d*mv*BIN,a.y+(cl.y-a.y)/d*mv*BIN]),a.r,a.id),m=Math.hypot(p[0]-a.x,p[1]-a.y)/BIN;if(m<1)return false;
  const fx=a.x,fy=a.y,el=tokEl(a.id);
@@ -2245,7 +2359,7 @@ function actPanel(){const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,A=G.act;
  const xHTML=`<button type="button" class="tv-act extra${xOn?" on":""}" data-tv="xtick" data-k="extra" ${xDis?"disabled":""} title="Gasta 3 de poder y hace una acción más."><span class="tv-at">${SVGI(ICO.extra)}<i>3 poder</i></span><b>Acción extra</b>${xOn?"<em>Marcada: 3 de poder al elegirla</em>":xDis?"<em>Tras sus 2 acciones y con 3 de poder</em>":"<small>Una acción más</small>"}</button>`;return`${advS?`<div class="tv-box tv-advs"><b>Ha avanzado: puede disparar</b><p>El disparo va incluido en Avanzar y no gasta otra acción.${Lf>0?" También puede elegir otra acción, pero entonces pierde este disparo.":""}</p><button type="button" class="tv-btn" data-tv="advshot">Disparar tras avanzar</button></div>`:""}${h.st.includes("ac")?`<div class="tv-box"><b>Afectado</b><p>−1 a todas sus tiradas. Puede gastar D3 de poder para quitárselo.</p><button type="button" class="tv-btn sm" data-tv="unimp" ${h.pw<1?"disabled":""}>Gastar D3 de poder</button></div>`:""}
   ${Lf<=0?`<p class="tv-note">No hay acciones disponibles${canExtra(gh)?": solo puede seguir con una acción extra (3 de poder).":"."}</p>`:""}<div class="tv-agroups">${(()=>{const T={};ACTS.filter(x=>(x[0]!=="cast"||casterX(a)>0)&&(x[0]!=="sec"||(G.prim&&!G.sec))&&(x[0]!=="chest"||(G.chests||[]).some(c=>c.st==="closed"))).forEach(([k,l,d,mv])=>{const lim=mv?moveLim(a,k):0,near=atkTargets(a).length,noRw=k==="shoot"&&!a.ws.some(isRanged),noT=k==="shoot"&&!noRw&&!liveUnits().some(u=>canShoot(a,u,true)),dis=noRw||noT||(k!=="rest"&&ACOST[k]>Lf)||(k==="chg"&&(near>0||!chargeTargets(a).length))||(k==="atk"&&!near)||(k==="obj"&&!trkNear(a).length)||((k==="adv"||k==="rush")&&trabado(a))||(k==="chest"&&!chestTarget(a))||(k==="sec"&&(!secNear(a)||secFoes().length))||(k==="rev"&&(!reviveTarget(a).length||h.pw<3))||(k==="scu"&&!atkTargets(a).length)||(k==="cast"&&!!castWhy(gh,a))||(k==="rest"&&(done.length>0||h.pw>=h.pwMax));
    const ems=`${k==="chg"&&dis?`<em>${near?"Ya está en contacto: usa Atacar":"Ningún enemigo al alcance (a más de "+CT+")"}</em>`:""}${k==="atk"&&dis&&!near?`<em>Ningún enemigo a ${CT} o menos</em>`:""}${noRw?`<em>Sin armas a distancia</em>`:""}${noT?`<em>Ningún enemigo a tiro y a la vista</em>`:""}${k==="obj"&&dis&&ACOST.obj<=Lf?`<em>${(G.tracks||[]).every(t=>t.on)?"Los dos rastros ya están recuperados":`Ningún rastro a ${CT} o menos`}</em>`:""}${k==="sec"&&dis&&ACOST.sec<=Lf?`<em>${!secNear(a)?"Hay que estar a 3″ o menos del pozo":"Hay enemigos a menos de 5″ del pozo"}</em>`:""}${k==="chest"?chestHint(a,dis):""}${k==="cast"?castHint(gh,a):""}${k==="scu"&&dis?"<em>Solo si un enemigo está trabado con él (a 1″ o menos)</em>":""}${k==="rev"&&dis?`<em>${reviveTarget(a).length?"Necesita 3 de poder":"Ningún héroe inconsciente a 3″ o menos"}</em>`:""}${(k==="adv"||k==="rush")&&dis&&trabado(a)?`<em>Trabado: un enemigo está en contacto. Escabúllete o ataca.</em>`:""}${k!=="rest"&&ACOST[k]>Lf?`<em>Necesita ${ACOST[k]} acciones</em>`:""}`,sub=dis&&ems?ems:`<small>${actShort(k,lim,gh)}</small>`;T[k]=`<button type="button" class="tv-act ${k}" data-tv="act" data-k="${k}" ${dis?"disabled":""} title="${esc(d)}"><span class="tv-at">${SVGI(ICO[k])}<i>${ACOST[k]} acc.</i></span><b>${l}</b>${sub}</button>`});T.extra=xHTML;return ACAT.map(([n,ks])=>{const h=ks.map(k=>T[k]||"").join("");return h?`<div class="tv-agrp"><p class="tv-agl">${n}</p><div class="tv-agrid">${h}</div></div>`:""}).join("")})()}</div>
-  ${skillBar(gh,a)}
+  ${skillBar(gh,a)}${eqBar(gh,a)}
   <div class="tv-afoot"><button type="button" class="tv-btn alt tv-pick" data-tv="unpick" ${done.length||G.act?"disabled":""} title="${done.length||G.act?"Ya ha empezado su activación: termínala antes de elegir a otro":"Vuelve a la tira para activar a otro héroe antes que a este"}">Elegir otro héroe</button><button type="button" class="tv-btn endact" data-tv="endact">${advS&&Lf<=0?"No disparar y terminar":done.length?"Terminar activación":"No hacer nada"}</button></div>`}
  const k=A.k,lab=(ACTS.find(x=>x[0]===k)||[0,"Habilidad"])[1];
  if(A.st==="fight")return`<div class="tv-box"><b>${lab} · en curso</b><p>Se resuelve el combate: sigue los dados en la bandeja.</p></div>`;
@@ -2507,7 +2621,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"reset2":G=G0();U.info="";break;
  case"dif":if(+ds.d>=DIF_LOCK)break;G.d=+ds.d;break;
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
- case"deploy":{const hs=selHeroes();hs.forEach(h=>{h.hp=h.hpMax;h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});hfSync();
+ case"deploy":{const hs=selHeroes();hs.forEach(h=>{EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});eqDeploy();hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
   G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
   G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
@@ -2567,9 +2681,10 @@ function act(k,b){const ds=b&&b.dataset||{};
   const keep=G.act;G.act=null;paint();animPath(a.id,r.pts).then(async()=>{gh.x=r.end[0];gh.y=r.end[1];useMv(gh);collectChests(a);await danRoll(gh.id,r.pts);if(actor(gh.id).ko()){U.busy=false;G.act=null;endAct(gh);save();paint();return}U.busy=false;if(keep.free){fin(gh,keep)}else{G.act=null;if(k2==="adv")gh.advShot=canShootAny(actor(gh.id));finishAction(gh,k2)}save();paint()});return}
  case"noshoot":{const gh=G.heroes[G.cur];fin(gh,G.act);break}
  case"nochain":{const gh=G.heroes[G.cur];if(G.act&&G.act.free)fin(gh,G.act);break}
+ case"eqtele":{const gh=G.heroes[G.cur];if(!gh||G.act)return;const a=actor(gh.id),m=eqm(a);if(!m.teleD||!eqUse(gh,"tele",m.teleN))return;G.act={k:"sk",st:"tele",lim:m.teleD,free:true,eq:true};U.dest=null;log(`${a.name} usa su colgante: puede colocarse a ${m.teleD}″ o menos.`,"hr");break}
  case"teleok":{const gh=G.heroes[G.cur],a=actor(gh.id),A=G.act;if(!A||A.st!=="tele"||!U.dest)return;let dx=U.dest[0]-a.x,dy=U.dest[1]-a.y;const Lx=Math.hypot(dx,dy),R2=A.lim*BIN;if(Lx>R2){dx*=R2/Lx;dy*=R2/Lx}
-  const pp=freeSpot(tOut([a.x+dx,a.y+dy]),a.r,a.id);gh.x=pp[0];gh.y=pp[1];log(`${a.name} se coloca ${inch(Math.hypot(pp[0]-a.x,pp[1]-a.y)/BIN)} más allá.`,"hr");U.dest=null;finishAction(gh,"sk");break}
- case"teleno":{const gh=G.heroes[G.cur];U.dest=null;finishAction(gh,"sk");break}
+  const pp=freeSpot(tOut([a.x+dx,a.y+dy]),a.r,a.id);gh.x=pp[0];gh.y=pp[1];log(`${a.name} se coloca ${inch(Math.hypot(pp[0]-a.x,pp[1]-a.y)/BIN)} más allá.`,"hr");U.dest=null;if(A.eq){G.act=null;break}finishAction(gh,"sk");break}
+ case"teleno":{const gh=G.heroes[G.cur];U.dest=null;if(G.act&&G.act.eq){gh.eqU.tele--;G.act=null;break}finishAction(gh,"sk");break}
  case"rsel":{const R=U.rinfo;if(!R)break;const SX=SKX[ruleInfo(R.l).n],n=SX&&(SX.foe||SX.ally)?(SX.foe||SX.ally).n:1;R.sel=R.sel||[];
   if(R.sel.includes(ds.id))R.sel=R.sel.filter(t=>t!==ds.id);else{R.sel.push(ds.id);if(R.sel.length>n)R.sel.shift()}break}
  case"rx":{if(U.rinfo)U.rinfo.x=+ds.v;break}
@@ -2656,7 +2771,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  default:return}
  save();paint()}
 /* Tras una acción: puede hacer otra gastando 3 de poder (una sola), o terminar. */
-function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free)gh.done=(gh.done||[]).concat(k);G.act=null;U.dest=null;const h=heroOf(gh);
+function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free){gh.done=(gh.done||[]).concat(k);gh.lk=k}G.act=null;U.dest=null;const h=heroOf(gh);
  if(!free&&!rest&&!G.over&&G.phase==="heroes"&&(k==="shoot"||k==="atk"||k==="chg")){const a2=actor(gh.id);if(a2&&!a2.ko()&&h&&!hfKo(h)&&has(a2,"Harassing")&&gh.hrR!==G.round){gh.hrR=G.round;G.act={k:"adv",st:"move",free:true,lim:3,wi:0};log(`${h.name} puede moverse hasta 3″ más (Acoso).`,"hr");save();paint();return}}
  /* Descansar: no se puede hacer nada más (ni antes ni después). Si ya no quedan acciones, termina salvo que pueda pagar la extra
     o que le quede el disparo de Avanzar (solo si tiene arma a distancia y algún enemigo a tiro y a la vista). */

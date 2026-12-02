@@ -459,6 +459,72 @@
           "notes": ""
         }
       ]
+    },
+    {
+      "id": "r-precios",
+      "title": "Precios (no definitivos)",
+      "goal": "",
+      "done_when": "",
+      "items": [
+        {
+          "id": "r-precio-armas",
+          "tag": "",
+          "done": false,
+          "notes": "",
+          "text": "Precios de las armas: provisionales. Probarlos en partida para ver si son demasiado caros o demasiado baratos antes de darlos por buenos (docs/armas-por-tier.md)."
+        },
+        {
+          "id": "r-precio-escudos",
+          "tag": "",
+          "done": false,
+          "notes": "",
+          "text": "Precios de los escudos: provisionales. Probarlos en partida para ver si son demasiado caros o demasiado baratos antes de darlos por buenos (docs/escudos-por-tier.md)."
+        },
+        {
+          "id": "r-precio-armaduras",
+          "tag": "",
+          "done": false,
+          "notes": "",
+          "text": "Precios de las armaduras: provisionales. Probarlos en partida para ver si son demasiado caros o demasiado baratos antes de darlos por buenos (docs/armaduras-por-tier.md)."
+        },
+        {
+          "id": "r-precio-accesorios",
+          "tag": "",
+          "done": false,
+          "notes": "",
+          "text": "Precios de los anillos y colgantes: provisionales. Probarlos en partida para ver si son demasiado caros o demasiado baratos antes de darlos por buenos (docs/accesorios-por-tier.md)."
+        }
+      ]
+    },
+    {
+      "id": "r-dados",
+      "title": "Dados (a decidir jugando)",
+      "goal": "",
+      "done_when": "",
+      "items": [
+        {
+          "id": "r-dado-d8",
+          "tag": "Duda",
+          "done": false,
+          "notes": "",
+          "text": "Pasar las tiradas a un dado de 8 caras (D8) si el D6 deja poco margen para tantas armas, armaduras, escudos y accesorios. De momento se sigue con D6; decidirlo después de jugar partidas."
+        }
+      ]
+    },
+    {
+      "id": "r-tienda",
+      "title": "Al implementar la tienda",
+      "goal": "",
+      "done_when": "",
+      "items": [
+        {
+          "id": "r-descuentos",
+          "tag": "",
+          "done": false,
+          "notes": "",
+          "text": "Recordar a Nacho: programar los descuentos del Anillo del regateo (5 %) y del Anillo del Libro Mayor (10 %), que se dejaron apuntados hasta que la tienda permita comprar."
+        }
+      ]
     }
   ]
 }

@@ -159,6 +159,23 @@ function statsFor(t,c){
 
 /* ---------- explicaciones de reglas (resumen propio; descripciones consultadas en el creador de héroes) ---------- */
 const RG={
+/* reglas de la casa para armas del catálogo (aprobadas el 2026-12-02) */
+"Pinchar":["Pinchar","Cada 6 natural al impactar da PA(+2) a ese impacto."],
+"Quebrar":["Quebrar","El objetivo no puede usar Parada contra esta arma."],
+"Lacerar":["Lacerar","Si el ataque causa al menos una herida, causa 1 más."],
+"Fragmentar":["Fragmentar","Contra unidades de 3 o más miniaturas, cada 6 natural al impactar causa 1 impacto extra."],
+"Purgar":["Purgar","Ignora la Regeneración del objetivo; si lo hiere, no puede usar Etéreo en esta ronda."],
+"Azote":["Azote","+1 ataque contra unidades con 3 o más miniaturas en pie."],
+"Desintegrar":["Desintegrar","PA(+2) contra objetivos con Defensa 3+ o mejor."],
+"Aniquilar":["Aniquilar","PA(+2) contra objetivos con Vida 9 o más."],
+"Fractura":["Fractura","Si causa herida, el objetivo tiene −1 a la Defensa hasta el final de la ronda. No se acumula."],
+"Demoler":["Demoler","Ignora la cobertura y la regla Escudado."],
+"Antirregeneración":["Antirregeneración","El objetivo no puede usar Regeneración."],
+"Perforar":["Perforar","PA(+1) a la mitad del alcance o menos; en cuerpo a cuerpo, al cargar."],
+"Diezmar":["Diezmar","+1 a impactar contra objetivos a la mitad de sus miniaturas o de su Vida, o menos."],
+"Peligroso":["Peligroso","Si sacas algún 1 al impactar, sufres 1 herida (máximo 1 por ataque)."],
+"Impreciso":["Impreciso","−1 a impactar."],
+"Engorroso":["Engorroso","−1 a impactar cuando carga."],
 /* armas */
 "AP":["AP","La víctima resta {x} a sus tiradas de Defensa al bloquear los impactos de esta arma."],
 "Imparable":["Unstoppable","Ignora la Regeneración y todos los modificadores negativos, salvo los de las reglas del propio portador."],

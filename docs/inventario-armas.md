@@ -1,5 +1,7 @@
 # Inventario de armas de los héroes
 
+> **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
+
 Generado el 2026-12-01 a partir de `docs/heroes-campana.md` (tienda por facción de los héroes base). **Todos los nombres se cambiaron el mismo día** por otros parecidos; «Nombre anterior» da el original. Los perfiles son los originales de los libros (la clasificación por tier, con los perfiles ajustados, está en `docs/armas-por-tier.md`). «6"» al principio del perfil = arma a distancia con ese alcance; sin alcance = cuerpo a cuerpo.
 
 - **Armas distintas: 474** (227 cuerpo a cuerpo y 247 a distancia; se eliminaron las que quedaron con nombre repetido al acortarlos, ver `docs/armas-eliminadas.md`). Los 9 cambios de regla de unidad y la «Máscara de medusa» doble se corrigieron.

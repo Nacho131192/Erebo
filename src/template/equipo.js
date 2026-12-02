@@ -1,0 +1,109 @@
+/* EQUIPO DEL HÉROE (2026-12-02). Reglas de ranuras; todavía no hay pantalla para equipar.
+   El héroe lo guarda en h.eq = {armadura:"", armas:[], escudo:"", anillos:[], colgante:""} (nombres del catálogo).
+   - 1 armadura, según la clase (h.prof).
+   - 2 manos: arma de una mano + escudo, dos armas de una mano, o un arma de dos manos. Las «sin manos» no ocupan.
+   - 2 anillos y 1 colgante.
+   - Nivel del héroe (h.nivel) mínimo por tier: 1→1, 2→5, 3→10, 4→15, 5→17. Las Voces, según su propio tier.
+   - Defensa de armadura + escudo: máximo +5; al llegar, «Peso aplastante».
+   API: EQ.check(h,eq) · EQ.equip(h,eq) (valida y guarda) · EQ.of(h) · EQ.weapons(h) (armas para el tablero)
+        EQ.mods(h) (efectos de combate que lee tablero.js) · EQ.sync(h) (Vida y Poder extra, sin sumarlos dos veces).
+   El catálogo (equipo-data.json) sale de los documentos con: py tools/equipo.py */
+const EQ=(()=>{
+  const NIVEL={1:1,2:5,3:10,4:15,5:17};   /* tier → nivel mínimo del héroe (tier 0 = armas iniciales) */
+  const D=%%EQ_DATA%%;
+  const own=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
+  const arma=n=>own(D.armas,n)||own(D.iniciales,n);
+  /* Solo cuenta la Defensa sin condición («Defensa(1) contra disparos» no suma al total). */
+  const defOf=it=>{if(!it)return 0;const m=it.p.match(/Defensa\((\d+)\)(?!\s*(?:contra|en))/);return m?+m[1]:0};
+
+  function check(h,eq){
+    eq=eq||{};const cl=h&&h.prof,errors=[];
+    const out={armadura:"",armas:[],escudo:"",anillos:[],colgante:"",
+      atributos:(eq.atributos||[]).filter(k=>["fue","des","vol"].includes(k)).slice(0,3)};
+    const permite=it=>!it.c||it.c.includes(cl);
+    const nivel=+(h&&h.nivel)||1,alcanza=(it,n)=>{const min=NIVEL[it.t]||1;if(nivel>=min)return true;errors.push(`${n} pide nivel ${min} (el héroe es de nivel ${nivel})`);return false};
+    const toma=(cat,n,que)=>{const it=cat(n);
+      if(!it){errors.push(`${que} desconocido: ${n}`);return null}
+      if(!permite(it)){errors.push(`${cl||"Esta clase"} no puede llevar ${n}`);return null}
+      return alcanza(it,n)?it:null};
+    if(eq.armadura&&toma(n=>own(D.armaduras,n),eq.armadura,"Armadura"))out.armadura=eq.armadura;
+    let manos=0;
+    (eq.armas||[]).forEach(n=>{const it=toma(arma,n,"Arma");if(!it)return;
+      if(manos+it.m>2){errors.push(`No quedan manos para ${n}`);return}
+      manos+=it.m;out.armas.push(n)});
+    if(eq.escudo&&toma(n=>own(D.escudos,n),eq.escudo,"Escudo")){
+      if(manos+1>2)errors.push(`No queda mano para ${eq.escudo}`);else{manos++;out.escudo=eq.escudo}}
+    const joya=(n,tipo)=>{const it=own(D.accesorios,n);if(!it||it.j!==tipo){errors.push(`${tipo} desconocido: ${n}`);return false}return alcanza(it,n)};
+    (eq.anillos||[]).forEach(n=>{if(!joya(n,"Anillo"))return;
+      if(out.anillos.length>=2)errors.push(`Solo se pueden llevar 2 anillos (${n} fuera)`);else out.anillos.push(n)});
+    if(Array.isArray(eq.colgante))errors.push("Solo se puede llevar 1 colgante");
+    else if(eq.colgante&&joya(eq.colgante,"Colgante"))out.colgante=eq.colgante;
+    const total=defOf(own(D.armaduras,out.armadura))+defOf(own(D.escudos,out.escudo));
+    return{ok:!errors.length,errors,eq:out,manos,def:Math.min(total,5),pesoAplastante:total>=5};
+  }
+  const equip=(h,eq)=>{const r=check(h,eq);h.eq=r.eq;sync(h);return r};
+  const of=h=>check(h,h&&h.eq);
+  /* Armas equipadas con su perfil, en el formato del tablero (PA → Penetración). Vacío = seguir con las del héroe. */
+  const weapons=h=>{if(!h||!h.eq)return[];const out=[],add=(n,p)=>out.push({n,k:p.replace(/\bPA\(/g,"Penetración(")});
+    of(h).eq.armas.forEach(n=>{const it=arma(n);add(n,it.p);if(it.g)add(it.g,"A1")});return out};
+
+  /* ---------- efectos de combate ---------- */
+  /* Anillos y colgantes que el tablero aplica. Los que no están aquí (cofres, oro, experiencia…) aún no tienen efecto. */
+  const ACC={
+    "Anillo de la herradura":{chest:1},"Anillo del trébol de hierro":{chest:1,chestBig:1},"Anillo de la Fortuna Ciega":{chest:2,chestRe:1},
+    "Anillo de la segunda llave":{chestRe:1},"Anillo del cerrajero":{chest:1,chestRe:1},
+    "Anillo del avaro":{gold:10},"Anillo del cronista":{xp:10},"Anillo del Libro Mayor":{gold:25},
+    "Anillo del dado torcido":{reDie:1},"Anillo del Destino Roto":{reDie:3},"Anillo del ojo atento":{reveal:1},
+    "Anillo del pie cauto":{trap:2},"Colgante de la Lengua Muda":{trap:1,untFar:1},
+    "Colgante de la ausencia":{untFar:1},"Colgante de la niebla":{untLast:1},
+    "Anillo del eco":{spellRange:3},"Anillo del pozo":{tok:1},"Anillo de las Tres Lunas":{tok:2},
+    "Anillo de la disciplina":{attrOnce:1},"Anillo del Primer Héroe":{attrTwo:1},
+    "Colgante del parpadeo":{teleD:4,teleN:1},"Colgante del umbral":{teleD:6,teleN:2},
+    "Colgante de la víbora":{immEn:1},"Colgante de la salamandra":{immAf:1},
+    "Colgante del valor":{vol:1},"Colgante del estandarte":{aura:3},"Colgante del capitán":{aura:6},
+    "Colgante del buhonero":{freeItem:1},"Colgante del alquimista":{freeItem:2},
+    "Anillo del carnero":{impact:1},"Anillo del toro":{impact:1,impactFirst:1},"Anillo del Ariete Viejo":{impact:3},
+    "Anillo del halcón joven":{shotRange:3},"Anillo del halcón":{shotRange:4},"Anillo del Horizonte":{shotRange:9},
+    "Anillo del colmillo":{sixes:1},"Anillo del depredador":{sixes:2},
+    "Anillo de la rabia":{rage:1,rageAt:1/2},"Anillo de la última sangre":{rage:1,rageAt:2/3},
+    "Anillo del pulso firme":{hitStill:1},"Anillo del francotirador":{hitFar:1},
+    "Anillo del rastro claro":{noCover:2},"Anillo sin velos":{noCover:4},
+    "Anillo del aprendiz":{castOnce:1},"Anillo del erudito":{castThrice:1},"Anillo del archimago":{cast:1,castPlus:1},
+    "Colgante de la pluma":{move:1},"Colgante del viento":{move:2},"Colgante del Vendaval":{move:3,strider:1},"Colgante de la deuda":{move:3,vol:-1},
+    "Colgante del cabrero":{strider:1},"Colgante del danzante":{harass:1},
+    "Colgante del roble":{hp:1},"Colgante del buey":{hp:2},"Corazón del Gigante":{hp:4},
+    "Colgante del musgo":{heal:5},"Colgante del trol":{heal:4},"Colgante de la Vigilia":{heal:5,aura:6},
+    "Colgante de la chispa":{rise:3},"Lágrima del Fénix":{rise:"half"},
+    "Colgante del guardián":{reroll1:1},"Colgante del bastión":{reroll1:2},
+    "Colgante de sal":{spellWard:6},"Colgante de obsidiana":{spellWard:5},"Ojo del Silencio":{spellWard:3},
+    "Colgante de la brasa":{pw:1},"Colgante del manantial":{pwRoll:4},"Núcleo del Olvido":{pw:3,pwRoll:1},
+    "Colgante del herborista":{potHeal:1},"Colgante del curandero":{potHeal:2},
+    "Colgante de la mirada":{scare:1},"Colgante del espanto":{scare:2},
+    "Colgante hambriento":{meleeAtk:1,noPotion:1},"Colgante del Pacto":{hitAll:1,startWounds:2}};
+  const ROLL=["ward","spellWard","heal","pwRoll"];   /* tiradas «X+»: gana la más baja */
+  const MAXI=["heavy","rageAt","rise","aura","guard"];              /* no se suman: gana el mayor */
+  const best=(a,b,k)=>a==null?b:ROLL.includes(k)?Math.min(a,b):a>b?a:b;
+  function join(m,o){for(const k in o)m[k]=m[k]==null||ROLL.includes(k)||MAXI.includes(k)?best(m[k],o[k],k):m[k]+o[k];return m}
+  const SIMPLE={"Pesado":["heavy",1],"Muy pesado":["heavy",2],"Atrincherado":["defHold",1],"Represalia":["riposte",1],"Reflejar":["reflect",1],
+    "Velo":["veil",1],"Cobertura viva":["cover",1],"Bloqueo total":["block",1],"Regeneración":["regen",1],"Abrigo":["warm",1],"Espinas":["spikes",1],
+    "Último aliento":["last",1],"Pie veloz":["runner",1],"Escurridizo":["runner",1],"Escudado":["shielded",1],"Fortificado":["apRed",1],"Esquiva":["evade",1],"Firme":["vol",1],"Proteger":["guard",1]};
+  const NUM={"Parada":"parry","Afianzado":"brace","Impacto":"impact","Desviar":"apRed","Resistencia a hechizos":"spellWard","Resguardo":"ward"};
+  function itemMods(p){const o={};p.split(/,\s*/).forEach(t=>{let m;
+    if((m=t.match(/^Defensa\((\d+)\)(.*)$/)))join(o,{[/disparos/.test(m[2])?"defShot":/cuerpo/.test(m[2])?"defMelee":"def"]:+m[1]});
+    else if((m=t.match(/^(.+?)\((\d+)\+?\)$/))&&NUM[m[1]])join(o,{[NUM[m[1]]]:+m[2]});
+    else if(SIMPLE[t])join(o,{[SIMPLE[t][0]]:SIMPLE[t][1]})});return o}
+  function mods(h){
+    if(!h||!h.eq)return{};const r=of(h),e=r.eq,m={};
+    [own(D.armaduras,e.armadura),own(D.escudos,e.escudo)].forEach(it=>{if(it)join(m,itemMods(it.p))});
+    /* Dos accesorios con el mismo número de efecto no se suman: cuenta el mejor. */
+    const same={};e.anillos.concat(e.colgante||[]).forEach(n=>{const x=own(ACC,n);if(!x)return;const k=own(D.accesorios,n).e||n,b=same[k]=same[k]||{};
+      for(const f in x)b[f]=best(b[f],x[f],f)});
+    Object.values(same).forEach(x=>join(m,x));
+    if(m.def)m.def=Math.min(5,m.def);
+    if(r.pesoAplastante)m.crush=1;
+    return m}
+  function sync(h){const m=mods(h),old=h.eqBonus||{hp:0,pw:0},now={hp:m.hp||0,pw:m.pw||0};
+    for(const[k,max]of[["hp","hpMax"],["pw","pwMax"]]){const d=now[k]-old[k];if(d){h[max]=(+h[max]||0)+d;h[k]=Math.max(0,Math.min(h[max],(+h[k]||0)+d))}}
+    h.eqBonus=now}
+  return{data:D,check,equip,of,weapons,mods,sync,hands:n=>{const a=arma(n);return a?a.m:null}};
+})();
