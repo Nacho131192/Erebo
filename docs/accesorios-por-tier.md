@@ -150,7 +150,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Voz | Tipo | Nombre | Descripción | Efecto | Precio |
 |---|---|---|---|---|---:|
 | Custodios (Voz del Muro) | Colgante | Colgante de la Vigilia | La campanilla de los Custodios: no deja dormir al miedo. | Aliados a 6″: +1 a la Voluntad; él recupera 1 herida con 5+ al activarse | 260 g |
-| Mercado | Anillo | Anillo del Libro Mayor | Sello del Mercado; cada moneda queda apuntada a tu favor. | +25 % de oro encontrado y 10 % de descuento | 240 g |
+| Mercado | Anillo | Anillo del gran regateador | Un sello gastado de quien jamás ha pagado el primer precio que le piden. | +25 % de oro encontrado y 10 % de descuento | 240 g |
 | Filo | Colgante | Colgante de la Lengua Muda | Plata ennegrecida con forma de labios sellados; el Filo se lo da a quien sabe callar. | No puede ser objetivo a más de 12″ y +1 contra trampas | 250 g |
 
 ## Pendiente

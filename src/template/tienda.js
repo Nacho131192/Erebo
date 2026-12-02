@@ -61,16 +61,20 @@ const COIN='<svg class="tdCoin" viewBox="0 0 24 24" aria-hidden="true"><circle c
 const VACIO='<svg class="tdVac" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50h44M14 50V22M50 50V22M10 22h44M14 36h36"/><path d="M22 22v-6M42 22v-6" opacity=".6"/></svg>';
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const lista=()=>ITEMS[SEC[sec].k].filter(o=>!fil||o.tipo===SEC[sec].f[fil]);
+/* Quién compra: el héroe elegido (comprador) o, si solo hay uno, ese. Sus anillos de descuento se aplican aquí. */
+let comprador=null;
+const buyer=()=>comprador||(typeof HS!=="undefined"&&HS.length===1?HS[0]:null);
+function precio(o){const p=EQ.precio(buyer(),o.precio);if(!p)return esc(o.precio);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
 function filas(){const s=SEC[sec],L=lista();
  if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
- return L.map((o,i)=>`<button class="tdFila" type="button" data-td="item" data-i="${i}" aria-selected="${i===sel}"><span class="tdMed">${o.img?`<img src="${esc(o.img)}" alt="">`:ico(s.k)}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}</i></span><span class="tdPr">${esc(o.precio)} o</span></button>`).join("")}
+ return L.map((o,i)=>`<button class="tdFila" type="button" data-td="item" data-i="${i}" aria-selected="${i===sel}"><span class="tdMed">${o.img?`<img src="${esc(o.img)}" alt="">`:ico(s.k)}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}</i></span><span class="tdPr">${precio(o)} o</span></button>`).join("")}
 function ficha(){const s=SEC[sec],o=lista()[sel];
  if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
  return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo||s.c)}</div>
  <div class="tdIlus">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.n)}">`:`<span>${ico(s.k)}</span>`}</div>
  <dl class="tdSt">${s.st.map(([k,n])=>`<div><dt>${n}</dt><dd>${esc((o.s||{})[k]??"—")}</dd></div>`).join("")}</dl>
  ${o.d?`<p class="tdDesc">${esc(o.d)}</p>`:""}
- <div class="tdCompra"><span class="tdPrecio">${COIN}${esc(o.precio)} oro</span><button class="tdLacre" type="button" disabled title="Las compras llegarán más adelante"><span>C</span>Comprar</button></div>`}
+ <div class="tdCompra"><span class="tdPrecio">${COIN}${precio(o)} oro</span><button class="tdLacre" type="button" disabled title="Las compras llegarán más adelante"><span>C</span>Comprar</button></div>`}
 function cat(){const s=SEC[sec],C=q(".tdCat");
  C.innerHTML=`<button class="tdX" type="button" data-td="cerrar" aria-label="Volver al mostrador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="tdDup">
@@ -101,7 +105,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  q(".tdImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-return{build,fit,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
+return{build,fit,comprador(h){comprador=h},leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
  show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tienda")habla(fr)},450)},
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();

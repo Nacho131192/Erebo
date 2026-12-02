@@ -29,19 +29,25 @@ Campaña para el escenario Érebo, entregada como web de una sola página (mapa 
 - `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc` y botonera `.tv-navpad`.
 - `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
 
-## Consumibles (2026-12-02) — sin subir
+## Pacto de fuerza y descuentos (2026-12-02) — subido
+Pacto de fuerza automático (PA+2 al siguiente hechizo con impactos). Anillo del Libro Mayor → gran regateador. Descuentos en `EQ.precio` y `tienda.js`; falta elegir comprador y cobrar.
+
+## Héroes (2026-12-02) — subido
+Borrados Wakiisen y Legolas (y cualquier guardado, migración `psn-heroes-seed` 5). Único héroe de serie: Morwen, bruja de Pueblos de Alba con Pacto de fuerza (`HF_SEED` en final-tpl).
+
+## Consumibles (2026-12-02) — subido
 Sin tier ni nivel. 32 en el tablero (agilidad eliminado); límite de un elixir, una poción y una bomba por turno; silencio 3 rondas. Efectos igualados a las fichas (31 consumibles; fuera agilidad y perspicacia). Corregido un fallo desde a5e9f91: `fight()` usaba `c.far` sin definir y rompia el final de cada combate. Consumibles renombrados según elección de Nacho (22 cambian). Auditoría completa del catálogo y prueba de combate/turno enemigo hechas; subido a GitHub el 2026-12-02. Siguiente: pantalla de equipo y tienda (al final, recordar descuentos). Detalle y adaptaciones en `docs/inventario-equipo.md`.
 
-## Descripciones de objetos (2026-12-02) — sin subir
+## Descripciones de objetos (2026-12-02) — subido
 Escritas para las 465 armas, las 64 iniciales del creador (`docs/armas-iniciales-creador.md`) y los 75 accesorios; textos en `docs/descripciones/`. Nacho aún no las ha revisado. Pantalla de equipo y tienda: aplazadas al final (decisión de Nacho). Aprobadas; añadidos consumibles y apoyos. `EQ.ficha(nombre)` da los datos de cada ficha.
 
-## Accesorios y reglas de arma (2026-12-02, tarde) — sin subir
+## Accesorios y reglas de arma (2026-12-02, tarde) — subido
 16 reglas de arma de la casa y accesorios A–K y moral programados; lo opcional lo elige el jugador (`eqAsk`). Pendiente: descuentos al hacer la tienda (recordárselo), descripciones, pantalla de equipar. Hecho después: no ser objetivo, Firme → Voluntad, Proteger → interponerse (+2 Def a un aliado a 3″), niveles por tier 1/5/10/15/17 (Voces según su tier) y tier de los 3 escudos originales. Detalle en `docs/equipo-heroes.md`.
 
-## Equipo aplicado en combate (2026-12-02) — sin subir
+## Equipo aplicado en combate (2026-12-02) — subido
 `EQ.mods`/`EQ.sync` + ganchos en `tablero.js`; detalle y lo que falta en `docs/equipo-heroes.md`. 45 armas mágicas/arneses apartadas a `assets/borradores/armas-aparcadas.md` (quedan 465); no hay armas «sin manos». Probado solo con script en el navegador; Nacho probará en partida.
 
-## Ranuras de equipo en el motor (2026-12-02) — sin subir
+## Ranuras de equipo en el motor (2026-12-02) — subido
 `docs/equipo-heroes.md`. Nuevos: `src/template/equipo.js` (`EQ`), `tools/equipo.py` (genera `equipo-data.json` y `docs/armas-por-manos.md`); tocados `build.py`, `final-tpl.html`, `tablero.js` (`hWeapons` usa `EQ.weapons`). Probado en el navegador (validación); no probado un ataque en partida con arma equipada. Falta pantalla de equipar y aplicar efectos de Defensa/accesorios.
 
 ## Precios NO definitivos (2026-12-02, regla de Nacho)
@@ -109,5 +115,5 @@ Vista `#tab` (`taberna.js`/`taberna.css`, imágenes en `src/img/taberna/`). Elec
 ## Hub en la web (2026-11-30)
 Hecho: `#hub` es la primera pantalla tras la carga (`hub.js`/`hub.css`, lámina `src/img/hub/pie-del-muro.jpg`). Puerta → campañas, Taberna → fichas de héroe, resto «próximamente». Héroes fuera de la misión; mesa de juego oculta (NO borrar). «Heridas» → «Vida» también en las fichas de héroe. Pendiente: pantallas de Herrería, Mercado, Tienda, Muro, Filo, Brecha y Posada; al publicar el artefacto, subir `img/hub/pie-del-muro.jpg`.
 
-## Taberna: héroes pintados en la lámina (2026-11-30, noche) — sin subir
+## Taberna: héroes pintados en la lámina (2026-11-30, noche) — subido
 Cinco dibujos nuevos de asiento fijo (ogro en el banco, elfo en el banco del fondo, saurio en el poste del fondo, elfo oscuro «Hilda» y orco en la barra; saurio y orco rehechos en la segunda pasada, y la lámina retocada: chimenea y sin gente sentada en el mostrador), integrados en la lámina. `taberna.js`/`taberna.css` cambiados y regenerado. Detalle en `docs/notas/web-diseno.md` §11. Pendiente: que Nacho lo vea y dé el visto bueno; commit y push cuando lo pida; al publicar el artefacto, subir los cinco `img/taberna/*.png` nuevos y `img/taberna/sala.jpg`.

@@ -52,7 +52,7 @@ Cofres, repetir cofre, oro, experiencia, repetir dado, ojo atento, trampas, alca
 
 - Pantalla para equipar (y elegir los atributos); llamar a `hfSave()` al equipar. La ficha de la Taberna no muestra el equipo.
 - No ser objetivo (niebla, ausencia, Lengua Muda): aprobado y programado. La niebla cuenta como «igual de cerca» hasta 1″ más lejos.
-- **Descuentos** (regateo, Libro Mayor): hasta que la tienda permita comprar. **Recordárselo a Nacho al implementarla.**
+- Descuentos (regateo 5 %, gran regateador 10 %, no se suman): programados en `EQ.precio` y en la tienda; se verán cuando haya objetos y compra. **Recordárselo a Nacho al implementarla.**
 - Los héroes antiguos tienen armas con nombres que no están en el catálogo.
 
 ## Auditoría del 2026-12-02

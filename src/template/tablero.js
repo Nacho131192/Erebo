@@ -42,7 +42,7 @@ const SPREAD=[[0,0],[30,10],[-26,22],[8,-30],[-24,-24],[30,-22],[-32,-4],[20,30]
 /* ---------------------------------------------------------------- estado */
 const G0=()=>({v:1,phase:"setup",d:1,hsel:null,ptsOv:0,round:0,al:1,nref:0,needEv:true,hc:0,hcRoll:0,
  units:[],heroes:[],ev:null,mod:null,log:[],seq:1,cur:-1,act:null,last:null,over:"",aiDone:[],endInfo:null,tracks:[],prim:false,diary:""});
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return Object.assign(G0(),j)}catch(e){}return G0()}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1&&!((j.heroes||[]).length&&j.heroes.every(g=>!HS.some(h=>h.name===g.n))))return Object.assign(G0(),j)}catch(e){}return G0()}   /* una partida cuyos héroes ya no existen no se recupera */
 let G=load();
 /* Autoguardado (2026-12-01, petición de Nacho): al acabar la misión (victoria, derrota o fin) se guardan los héroes (XP, oro, objetos, heridas) y se suelta la copia
    de seguridad de antes de empezar (G.snap). Mientras la misión sigue en curso, esa copia sirve para volver atrás si el jugador la abandona. */
@@ -951,7 +951,7 @@ function rollEvent(a,b){const n=a*10+b,e=(DATA.ev||[]).find(x=>x[0]===String(n))
  else if(x.pw&&tgt){const v=d3(),h=tgt.h;if(x.pw<0){const lost=Math.min(h.pw,v),ex=v-lost;h.pw-=lost;if(ex)wound(tgt,ex);eff=`${who} pierde ${v} de poder${ex?` (no le llegaba: ${ex} heridas por agotamiento)`:""}.`}else{h.pw=Math.min(h.pwMax,h.pw+v);eff=`${who} recupera ${v} de poder.`}}
  else if(x.m){G.mod={n,h:x.all?-1:hi,...x.m,t:e[1]};eff=String(e[2]).replace(/ hasta el siguiente evento/g," durante esta ronda").replace(/^Un héroe al azar/,who)}
  else if(x.en){const us=liveUnits();if(us.length){const u=us[Math.floor(Math.random()*us.length)];u.g.sh=true;eff=`${u.name} queda Aturdida.`}else eff="No hay enemigos en la mesa: no pasa nada."}
- else if(x.gold&&tgt){addX(tgt.h,x.gold,0);tgt.h.gold=(+tgt.h.gold||0)+x.gold;eff=`${who} recibe ${x.gold} de oro.`}
+ else if(x.gold&&tgt){const g=Math.ceil(x.gold*(1+(EQ.mods(tgt.h).gold||0)/100));addX(tgt.h,x.gold,0);tgt.h.gold=(+tgt.h.gold||0)+g;eff=`${who} recibe ${x.gold} de oro.`}
  else if(x.pot&&tgt){tgt.h.pot=(+tgt.h.pot||0)+1;eff=`${who} recibe una Poción de salud.`}
  else if(x.inv&&tgt){addItem(tgt.h,x.inv);eff=`${who} recibe: ${ITEMS[x.inv].n}.`}
  else if(!x.ter&&!x.tok)eff=n===66&&tgt?(G.xpEv=true,xpEvent(tgt)):"Todavía no se aplica solo en el prototipo: resuélvelo a mano.";
@@ -1386,6 +1386,8 @@ async function eqCast(gh,h){const m=EQ.mods(h);let v=m.cast||0;
 async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroes[C.gi],a=actor(gh.id),h=a.h,sl=spellList(h),sp=sl.list[C.sp],S=spellSpec(sp),ampl=(a.wsAll||[]).some(w=>wHas(w,"Spell Amplifier"))?1:0;let mod=C.exT+C.exP+ampl;
  if(S.kind!=="manual"&&!C.tg.length){toast("Elige un objetivo.");return}
  mod+=await eqCast(gh,h);
+ /* Pacto de fuerza: PA(+2) al próximo hechizo lanzado; se gasta salga o no. */
+ const sap=fxSum(a,"spellap");if(sap)gh.fx=gh.fx.filter(e=>e.k!=="spellap");
  const tg=C.tg.slice(),tA=tg.map(i=>actor(i)).filter(Boolean);
  await scrollBoard();await duOpen("spell",a,tA[0]||null,{spell:sp,more:Math.max(0,tA.length-1)});
  const rp=rollDice({n:1,own:true,ph:"cast",by:a.id,title:`${h.name} lanza ${sp.es}`,sub:`Cuesta ${sp.cost} ficha${sp.cost>1?"s":""}${C.exT?`, +${C.exT} ficha${C.exT>1?"s":""} extra`:""}${C.exP?`, +${C.exP} de poder extra`:""}${ampl?", +1 Canal de poder":""}. Con 4+ surte efecto.`,need:`${Math.max(2,4-mod)}+ surte efecto`,ok:x=>x===6||(x!==1&&x+mod>=4)});
@@ -1398,13 +1400,14 @@ async function castGo(){const C=U.cast;if(!C||C.sp==null)return;const gh=G.heroe
  /* Lanzar cuesta una acción (además de las fichas) y la ventana se cierra para ver el efecto (2026-11-24). */
  gh.done=(gh.done||[]).concat("cast");gh.cast=G.round;U.cast=null;U.busy=true;paint();
  await duCast(ok);U.busy=false;
- if(ok)await applySpell(a,sp,S,tg);
+ if(ok)await applySpell(a,sp,S,tg,sap);
+ if(sap&&!(ok&&S.hits&&S.kind==="enemy"))log(ok?`${sp.es} no causa impactos que el tablero resuelva: el PA(+${sap}) de Pacto de fuerza se aplica a mano si le corresponde.`:"El PA(+2) de Pacto de fuerza se pierde con el hechizo fallido.","hr");
  await duEnd(duSpellInfo(ok,sp.fx,S.kind==="manual"||!S.hits));
  /* La defensa del objetivo (autoHits) también tira dados y deja U.busy activo: sin esto la ventana del hechizo ignora la X y «Terminar de lanzar». */
  endDice();U.busy=false;C.sp=null;C.tg=[];C.exT=0;C.exP=0;hfSync();checkOver();save();paint()}
 /* Efecto: los hechizos de impactos se resuelven con la Defensa del objetivo (Resistencia a hechizos incluida); el resto se anota. */
-async function applySpell(a,sp,S,tg){
- if(S.hits&&S.kind==="enemy"){const T=actor(tg[0]);if(T&&!T.ko()){const dx=S.destr&&keepsHalf(T)?1:0;if(dx)log(`${sp.es}: Destructivo, AP(+1) porque ${T.name} conserva más de la mitad de su tamaño.`,"sho");await autoHits(`${a.name} · ${sp.es}`,T,S.hits,S.ap+dx,{spell:true,reap:/Cosecha/i.test(sp.fx)})}return}
+async function applySpell(a,sp,S,tg,sap){
+ if(S.hits&&S.kind==="enemy"){const T=actor(tg[0]);if(T&&!T.ko()){const dx=(S.destr&&keepsHalf(T)?1:0)+(sap||0);if(sap)log(`${sp.es}: Pacto de fuerza, PA(+${sap}).`,"sho");if(S.destr&&keepsHalf(T))log(`${sp.es}: Destructivo, AP(+1) porque ${T.name} conserva más de la mitad de su tamaño.`,"sho");await autoHits(`${a.name} · ${sp.es}`,T,S.hits,S.ap+dx,{spell:true,reap:/Cosecha/i.test(sp.fx)})}return}
  const names=tg.map(i=>(actor(i)||{name:i}).name).join(", ");
  log(`Efecto a mano de ${sp.es}${names?` sobre ${names}`:""}: ${sp.fx}`,"hr")}
 function chestsSVG(){return(G.noise||[]).map(m=>`<g class="tv-noise" transform="translate(${m.x} ${m.y})" aria-label="Marcador de ruido"><circle r="11" fill="rgba(255,196,90,.3)" stroke="#ffd27a" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" fill="#fff3d6">♪</text></g>`).join("")+(G.decoy?`<g class="tv-decoy" transform="translate(${G.decoy.x} ${G.decoy.y})" aria-label="Figura fantasma"><circle r="11" fill="rgba(180,200,255,.35)" stroke="#cfe0ff" stroke-width="2" stroke-dasharray="4 3"/><text y="5" text-anchor="middle" font-size="14" fill="#eaf1ff">?</text></g>`:"")+(G.chests||[]).map(t=>`<g class="tv-chest ${t.st}" data-chest="${t.id}" transform="translate(${t.x} ${t.y})" role="button" aria-label="Cofre"><circle r="15" class="tv-chbg"/>${t.st==="open"?'<circle r="18" class="tv-chglow"/>':""}${t.st==="open"?'<g class="tv-openb" transform="translate(11 -11)"><circle r="6"/><text y="3.6">!</text></g>':""}${t.rev?'<g class="tv-revb" transform="translate(-11 -11)"><circle r="5.5"/><path d="M-3.2 0Q0-3.4 3.2 0Q0 3.4-3.2 0Z"/><circle r="1.3"/></g>':""}<rect x="-9" y="-6" width="18" height="12" rx="2" class="tv-chbox"/><path d="M-9 -1H9" class="tv-chl"/>${t.st==="closed"?'<rect x="-2.5" y="-1.5" width="5" height="5" rx="1" class="tv-chlock"/>':""}</g>`).join("")}
@@ -2112,7 +2115,7 @@ const SKX={
 "Canción del descanso":{ally:{n:2,r:9},ops:[O.pw(1)]},
 "Canción protectora":{ally:{n:1,r:9},ops:[O.fx("def",2,"all",{once:1})]},
 /* Brujo */
-"Pacto de fuerza":{cost:{wd:1},later:HS_},
+"Pacto de fuerza":{cost:{wd:1},buff:[E("spellap",2)]},
 "Respiro diabólico":{buff:[E("onKill",0,"all",{once:1,ops:[O.pw("D3+1")]})]},
 "Protección oscura":{cost:{wd:1},buff:[E("def",2)]},
 "Sacrificio oscuro":{cost:{wd:1},foe:{n:1,r:6},ops:[O.wound(1)]},

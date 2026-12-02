@@ -522,7 +522,7 @@
           "tag": "",
           "done": false,
           "notes": "",
-          "text": "Recordar a Nacho: programar los descuentos del Anillo del regateo (5 %) y del Anillo del Libro Mayor (10 %), que se dejaron apuntados hasta que la tienda permita comprar."
+          "text": "Al cargar la tienda: los descuentos (Anillo del regateo 5 %, Anillo del gran regateador 10 %) ya están programados (EQ.precio). Falta elegir el héroe que compra (TIENDA.comprador) y cobrar el precio rebajado."
         }
       ]
     }

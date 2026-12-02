@@ -52,7 +52,8 @@ const EQ=(()=>{
   const ACC={
     "Anillo de la herradura":{chest:1},"Anillo del trébol de hierro":{chest:1,chestBig:1},"Anillo de la Fortuna Ciega":{chest:2,chestRe:1},
     "Anillo de la segunda llave":{chestRe:1},"Anillo del cerrajero":{chest:1,chestRe:1},
-    "Anillo del avaro":{gold:10},"Anillo del cronista":{xp:10},"Anillo del Libro Mayor":{gold:25},
+    "Anillo del avaro":{gold:10},"Anillo del cronista":{xp:10},"Anillo del gran regateador":{gold:25,disc:10},
+    "Anillo del regateo":{disc:5},
     "Anillo del dado torcido":{reDie:1},"Anillo del Destino Roto":{reDie:3},"Anillo del ojo atento":{reveal:1},
     "Anillo del pie cauto":{trap:2},"Colgante de la Lengua Muda":{trap:1,untFar:1},
     "Colgante de la ausencia":{untFar:1},"Colgante de la niebla":{untLast:1},
@@ -81,7 +82,7 @@ const EQ=(()=>{
     "Colgante de la mirada":{scare:1},"Colgante del espanto":{scare:2},
     "Colgante hambriento":{meleeAtk:1,noPotion:1},"Colgante del Pacto":{hitAll:1,startWounds:2}};
   const ROLL=["ward","spellWard","heal","pwRoll"];   /* tiradas «X+»: gana la más baja */
-  const MAXI=["heavy","rageAt","rise","aura","guard"];              /* no se suman: gana el mayor */
+  const MAXI=["heavy","rageAt","rise","aura","guard","disc"];   /* los dos descuentos no se suman */              /* no se suman: gana el mayor */
   const best=(a,b,k)=>a==null?b:ROLL.includes(k)?Math.min(a,b):a>b?a:b;
   function join(m,o){for(const k in o)m[k]=m[k]==null||ROLL.includes(k)||MAXI.includes(k)?best(m[k],o[k],k):m[k]+o[k];return m}
   const SIMPLE={"Pesado":["heavy",1],"Muy pesado":["heavy",2],"Atrincherado":["defHold",1],"Represalia":["riposte",1],"Reflejar":["reflect",1],
@@ -117,5 +118,7 @@ const EQ=(()=>{
       if(it["g$"])f.precio=it["g$"];
       return f}
     return null}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,hands:n=>{const a=arma(n);return a?a.m:null}};
+  /* Precio en la tienda para un héroe: descuento de sus anillos (el mejor), redondeado hacia abajo. */
+  function precio(h,base){const n=parseInt(base,10),d=h?mods(h).disc||0:0;return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();
