@@ -338,8 +338,8 @@ function eqRules(rules,h,gh){if(!h.eq)return rules;const m=EQ.mods(h);let r=rule
  num("Parry",m.parry);num("Brace",m.brace);num("Impact",(m.impact||0)+(m.impactFirst&&!(gh.eqU||{}).imp?m.impactFirst:0));
  flag("Stealth",m.veil);flag("Strider",m.strider);flag("Harassing",m.harass);flag("Shielded",m.shielded);flag("Regeneration",m.regen);flag("Runner",m.runner);
  return r}
-/* Defensa que solo cuenta en ciertos ataques (la general ya va en defMod), respetando el máximo de +5. */
-function eqDefExtra(T,melee){if(T.kind!=="h")return 0;const m=eqm(T),d=m.def||0,x=melee?m.defMelee||0:(m.defShot||0)+(m.defHold&&["hold","shoot"].includes(T.g.lk)?m.defHold:0);return Math.min(5,d+x)-d}
+/* Defensa que solo cuenta en ciertos ataques (la general ya va en defMod), respetando el máximo (+5, o +6 con armadura de tier 5). */
+function eqDefExtra(T,melee){if(T.kind!=="h")return 0;const m=eqm(T),d=m.def||0,x=melee?m.defMelee||0:(m.defShot||0)+(m.defHold&&["hold","shoot"].includes(T.g.lk)?m.defHold:0);return Math.min(m.defTope||5,d+x)-d}
 function eqHit(A,B,melee){const a=eqm(A),b=eqm(B);let v=a.hitAll||0;
  if(!melee){if(a.hitFar&&gap(A,B)>12)v+=a.hitFar;if(a.hitStill&&!(A.g.done||[]).some(k=>k==="adv"||k==="rush"||k==="chg"))v+=a.hitStill}
  if(b.evade)v-=b.evade;
@@ -746,8 +746,8 @@ function wpnAp(A,T,w,melee,o){let x=0;
  if(wHas(w,"Aniquilar")&&T.tou>=9)x+=2;
  if(wHas(w,"Perforar")&&(melee?o.charge:gap(A,T)<=w.rng/2))x+=1;
  return x}
-/* Proteger: un aliado cercano puede interponerse (+2 a la Defensa del atacado, sin pasar de +5); lo decide el jugador, una vez por ronda. */
-async function eqGuard(T,have,n){if(T.kind!=="h")return 0;const add=Math.min(2,5-have);if(add<=0)return 0;
+/* Proteger: un aliado cercano puede interponerse (+2 a la Defensa del atacado, sin pasar del máximo: +5, o +6 con armadura de tier 5); lo decide el jugador, una vez por ronda. */
+async function eqGuard(T,have,n){if(T.kind!=="h")return 0;const add=Math.min(2,(eqm(T).defTope||5)-have);if(add<=0)return 0;
  for(const g of G.heroes){const o=g.id!==T.id&&actor(g.id);if(!o||o.ko()||!eqm(o).guard||g.gdR===G.round||gap(o,T)>3.01)continue;
   if(await eqAsk(`${o.name}: Proteger`,`${T.name} va a recibir ${n} impacto${n>1?"s":""}. ¿Interponerte para darle +${add} a la Defensa? (una vez por ronda)`,"Proteger")){g.gdR=G.round;return add}}
  return 0}

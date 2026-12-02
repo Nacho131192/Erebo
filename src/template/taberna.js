@@ -112,7 +112,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;
       (colgante, armadura, mano principal, mano secundaria, 2 anillos); debajo el cinturón y las pociones de salud.
    III la mochila: 20 casillas fijas (h.bag = [{n,q}|null], DE LA CASA), filtros y la ficha del objeto elegido con la comparación.
    Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles que ya usa el tablero ({id,k}, claves de TV.items()).
-   Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5). Sin equipo de catálogo en las
+   Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5, o +6 con armadura de tier 5). Sin equipo de catálogo en las
    manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
 const FW=1320,FH=752,BAGN=20,BELTN=4;
 const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"],["mano1","Mano principal","espada"],["mano2","Mano secundaria","escudo"],["anillo1","Anillo","anillo"],["anillo2","Anillo","anillo"]];
@@ -270,7 +270,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <div class="fhBelt"><div><span class="fhLab r">Cinturón</span><small>${belt.length} de ${BELTN} · entra en la misión</small></div>
    ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="fhCell sm${isS("belt",j)?" sel":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="fhCell sm emp" aria-hidden="true"></span>`}).join("")}
    <div class="fhPot"><img src="${icon("pocion")}" alt=""><span>Pociones de salud</span><b>×${h.pot||0}</b></div></div>
-  <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +5${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
+  <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +${ck.tope}${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
   <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.map(esN).join(", ")):"nada"}</p>
  </section>
  <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · <b>${esc(h.gold)} g</b></span></div>

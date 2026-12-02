@@ -4,7 +4,7 @@
    - 2 manos: arma de una mano + escudo, dos armas de una mano, o un arma de dos manos. Las «sin manos» no ocupan.
    - 2 anillos y 1 colgante.
    - Nivel del héroe (h.nivel) mínimo por tier: 1→1, 2→5, 3→10, 4→15, 5→17. Las Voces, según su propio tier.
-   - Defensa de armadura + escudo: máximo +5; al llegar, «Peso aplastante».
+   - Defensa de armadura + escudo: máximo +5, o +6 con armadura de tier 5 (2026-12-02); al llegar al máximo, «Peso aplastante».
    API: EQ.check(h,eq) · EQ.equip(h,eq) (valida y guarda) · EQ.of(h) · EQ.weapons(h) (armas para el tablero)
         EQ.mods(h) (efectos de combate que lee tablero.js) · EQ.sync(h) (Vida y Poder extra, sin sumarlos dos veces).
    El catálogo (equipo-data.json) sale de los documentos con: py tools/equipo.py */
@@ -39,7 +39,8 @@ const EQ=(()=>{
     if(Array.isArray(eq.colgante))errors.push("Solo se puede llevar 1 colgante");
     else if(eq.colgante&&joya(eq.colgante,"Colgante"))out.colgante=eq.colgante;
     const total=defOf(own(D.armaduras,out.armadura))+defOf(own(D.escudos,out.escudo));
-    return{ok:!errors.length,errors,eq:out,manos,def:Math.min(total,5),pesoAplastante:total>=5};
+    const tope=(own(D.armaduras,out.armadura)||{}).t===5?6:5;
+    return{ok:!errors.length,errors,eq:out,manos,def:Math.min(total,tope),tope,pesoAplastante:total>=tope};
   }
   const equip=(h,eq)=>{const r=check(h,eq);h.eq=r.eq;sync(h);return r};
   const of=h=>check(h,h&&h.eq);
@@ -100,7 +101,7 @@ const EQ=(()=>{
     const same={};e.anillos.concat(e.colgante||[]).forEach(n=>{const x=own(ACC,n);if(!x)return;const k=own(D.accesorios,n).e||n,b=same[k]=same[k]||{};
       for(const f in x)b[f]=best(b[f],x[f],f)});
     Object.values(same).forEach(x=>join(m,x));
-    if(m.def)m.def=Math.min(5,m.def);
+    m.defTope=r.tope;if(m.def)m.def=Math.min(r.tope,m.def);
     if(r.pesoAplastante)m.crush=1;
     return m}
   function sync(h){const m=mods(h),old=h.eqBonus||{hp:0,pw:0},now={hp:m.hp||0,pw:m.pw||0};

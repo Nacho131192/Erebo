@@ -4,6 +4,8 @@
 
 Versión del 2026-12-02. Reglas aprobadas por Nacho; nombres y precios, propuesta de la casa. Mismo sistema que `docs/escudos-por-tier.md`. Las cuatro de la tienda original (ligera, media, pesada y protección mística) conservan nombre y precio y van en el Tier 1. Programado en el motor (`docs/equipo-heroes.md`); sin cargar en la tienda.
 
+> **Reajuste del 2026-12-02:** la Defensa sube +1 en tier 3 y +1 más en tier 5 (tope por tipo: ligera 3, media 4, pesada 5, mística 2); la protección mística mejora su Resguardo (6+, 5+ en T3-4, 4+ en T5). Tope de armadura + escudo: +5, o +6 con armadura de tier 5.
+
 ## Cómo funciona
 
 - **Una armadura por héroe.** Se puede llevar junto con un escudo y las Defensas se suman.
@@ -40,7 +42,7 @@ Versión del 2026-12-02. Reglas aprobadas por Nacho; nombres y precios, propuest
 
 ## Peso aplastante (aprobada)
 
-La Defensa de armadura y escudo se suma hasta un máximo de **+5**. El héroe que llega a +5 (armadura pesada con Escudo de torre, Pavés de guarnición, Bastión del Rey Caído o Escudo de almena) sufre **Peso aplastante**:
+La Defensa de armadura y escudo se suma hasta un máximo de **+5**, o **+6** si la armadura es de **tier 5** (reajuste del 2026-12-02: solo el equipo legendario llega a +6). El héroe que llega a su máximo sufre **Peso aplastante**:
 
 - No puede Correr (sí Avanzar y Cargar).
 - −1 a sus tiradas de Destreza.
@@ -77,25 +79,25 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
-| Ligera | Cuero de bestia | Piel que aún cierra sus propios cortes. | Defensa(1), Desviar(1), Regeneración | 230 g | 300 g | 415 g |
-| Ligera | Jubón de sombras | Sin una sola hebilla que suene. | Defensa(1), Velo, Escurridizo | 205 g | 265 g | 370 g |
-| Media | Cota enana | Anillas pequeñas y sin peso de más. | Defensa(2), Desviar(1) | 330 g | 430 g | 595 g |
-| Media | Peto bruñido | Acero pulido que escupe parte de la magia. | Defensa(2), Pesado, Resistencia a hechizos(5+) | 310 g | 405 g | 560 g |
-| Pesada | Armadura de bastión | Placas curvas donde las puntas resbalan. | Defensa(3), Muy pesado, Desviar(1) | 400 g | 520 g | 720 g |
-| Pesada | Placas del juramento | Quien las viste promete ponerse delante. | Defensa(3), Muy pesado, Proteger | 390 g | 505 g | 700 g |
+| Ligera | Cuero de bestia | Piel que aún cierra sus propios cortes. | Defensa(2), Desviar(1), Regeneración | 230 g | 300 g | 415 g |
+| Ligera | Jubón de sombras | Sin una sola hebilla que suene. | Defensa(2), Velo, Escurridizo | 205 g | 265 g | 370 g |
+| Media | Cota enana | Anillas pequeñas y sin peso de más. | Defensa(3), Desviar(1) | 330 g | 430 g | 595 g |
+| Media | Peto bruñido | Acero pulido que escupe parte de la magia. | Defensa(3), Pesado, Resistencia a hechizos(5+) | 310 g | 405 g | 560 g |
+| Pesada | Armadura de bastión | Placas curvas donde las puntas resbalan. | Defensa(4), Muy pesado, Desviar(1) | 400 g | 520 g | 720 g |
+| Pesada | Placas del juramento | Quien las viste promete ponerse delante. | Defensa(4), Muy pesado, Proteger | 390 g | 505 g | 700 g |
 | Mística | Túnica de runas | Runas de guarda en cada costura. | Resguardo(5+) | 230 g | 300 g | 415 g |
-| Mística | Faja del asceta | Vendas de entrenamiento escritas con oraciones. | Defensa(1), Resguardo(6+), Pie veloz | 240 g | 310 g | 430 g |
+| Mística | Faja del asceta | Vendas de entrenamiento escritas con oraciones. | Defensa(2), Resguardo(5+), Pie veloz | 240 g | 310 g | 430 g |
 
 ## Tier 4 · Maestra (8 armaduras · nivel 15+)
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
-| Ligera | Malla élfica | Ligera como una camisa y dura como una cota. | Defensa(2) | 300 g | 390 g | 540 g |
-| Ligera | Piel del acechador | De una criatura que nadie vio llegar. | Defensa(1), Velo, Regeneración | 310 g | 405 g | 560 g |
-| Media | Coraza de dragante | Escamas grandes curadas al fuego. | Defensa(2), Desviar(1), Abrigo, Firme | 420 g | 545 g | 755 g |
-| Media | Cota de las mareas | Malla verdosa sacada de un naufragio. | Defensa(2), Regeneración | 430 g | 560 g | 775 g |
-| Pesada | Placas rúnicas | Tan bien forjadas que pesan menos. | Defensa(3), Pesado, Resistencia a hechizos(4+) | 490 g | 635 g | 880 g |
-| Pesada | Armadura del coloso | Hecha para alguien más grande que tú. | Defensa(3), Muy pesado, Desviar(1), Espinas | 500 g | 650 g | 900 g |
+| Ligera | Malla élfica | Ligera como una camisa y dura como una cota. | Defensa(3) | 300 g | 390 g | 540 g |
+| Ligera | Piel del acechador | De una criatura que nadie vio llegar. | Defensa(2), Velo, Regeneración | 310 g | 405 g | 560 g |
+| Media | Coraza de dragante | Escamas grandes curadas al fuego. | Defensa(3), Desviar(1), Abrigo, Firme | 420 g | 545 g | 755 g |
+| Media | Cota de las mareas | Malla verdosa sacada de un naufragio. | Defensa(3), Regeneración | 430 g | 560 g | 775 g |
+| Pesada | Placas rúnicas | Tan bien forjadas que pesan menos. | Defensa(4), Pesado, Resistencia a hechizos(4+) | 490 g | 635 g | 880 g |
+| Pesada | Armadura del coloso | Hecha para alguien más grande que tú. | Defensa(4), Muy pesado, Desviar(1), Espinas | 500 g | 650 g | 900 g |
 | Mística | Vestiduras del eclipse | Negras por fuera, doradas por dentro. | Resguardo(5+), Resistencia a hechizos(4+) | 340 g | 440 g | 610 g |
 | Mística | Manto de reflejos | El ojo nunca sabe dónde acaba. | Resguardo(5+), Velo | 320 g | 415 g | 575 g |
 
@@ -103,14 +105,14 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
-| Ligera | Piel del Primer Lobo | Quien la viste vuelve a oler el bosque. | Defensa(2), Regeneración, Pie veloz | 400 g | 520 g | 720 g |
-| Ligera | Capa de Nadie | No hay registro de quién la cosió. | Defensa(1), Velo, Desviar(2), Último aliento | 390 g | 505 g | 700 g |
-| Media | Cota del Rey Errante | Anillas de una corona fundida. | Defensa(2), Desviar(1), Firme, Último aliento | 540 g | 700 g | 970 g |
-| Media | Escamas de Sierpe Roja | Aún están tibias. | Defensa(2), Desviar(2), Abrigo, Espinas | 530 g | 690 g | 955 g |
-| Pesada | Armadura del Último Muro | La que no dio un paso atrás. | Defensa(3), Muy pesado, Proteger, Último aliento | 620 g | 805 g | 1115 g |
-| Pesada | Placas del Sol Caído | Guardan luz de antes del Olvido. | Defensa(3), Pesado, Resistencia a hechizos(3+) | 640 g | 830 g | 1150 g |
+| Ligera | Piel del Primer Lobo | Quien la viste vuelve a oler el bosque. | Defensa(3), Regeneración, Pie veloz | 400 g | 520 g | 720 g |
+| Ligera | Capa de Nadie | No hay registro de quién la cosió. | Defensa(3), Velo, Desviar(2), Último aliento | 390 g | 505 g | 700 g |
+| Media | Cota del Rey Errante | Anillas de una corona fundida. | Defensa(4), Desviar(1), Firme, Último aliento | 540 g | 700 g | 970 g |
+| Media | Escamas de Sierpe Roja | Aún están tibias. | Defensa(4), Desviar(2), Abrigo, Espinas | 530 g | 690 g | 955 g |
+| Pesada | Armadura del Último Muro | La que no dio un paso atrás. | Defensa(5), Muy pesado, Proteger, Último aliento | 620 g | 805 g | 1115 g |
+| Pesada | Placas del Sol Caído | Guardan luz de antes del Olvido. | Defensa(5), Pesado, Resistencia a hechizos(3+) | 640 g | 830 g | 1150 g |
 | Mística | Túnica de Mil Estrellas | Cada punto bordado es una guarda. | Resguardo(4+), Resistencia a hechizos(3+) | 480 g | 625 g | 865 g |
-| Mística | Sudario del Maestro Vacío | El maestro dejó la ropa y siguió andando. | Defensa(1), Resguardo(5+), Último aliento | 460 g | 600 g | 830 g |
+| Mística | Sudario del Maestro Vacío | El maestro dejó la ropa y siguió andando. | Defensa(2), Resguardo(4+), Último aliento | 460 g | 600 g | 830 g |
 
 ## Armaduras de las tres Voces (3)
 
@@ -118,9 +120,9 @@ De nivel Maestra (15+); se ofrecen al héroe que cumpla misiones para esa Voz.
 
 | Voz | Armadura | Descripción | Tipo | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---|---:|---:|---:|
-| Custodios (Voz del Muro) | Arnés de la Piedra Quieta | Lleva engastada una esquirla del Muro. | Pesada | Defensa(3), Muy pesado, Firme, Proteger | 450 g | 585 g | 810 g |
-| Mercado | Peto de los Siete Sellos | Cada sello es un contrato cumplido. | Media | Defensa(2), Desviar(1), Resistencia a hechizos(4+) | 410 g | 535 g | 740 g |
-| Filo | Cuero sin Nombre | Negro mate; no lleva marca de taller. | Ligera | Defensa(1), Velo, Último aliento | 330 g | 430 g | 595 g |
+| Custodios (Voz del Muro) | Arnés de la Piedra Quieta | Lleva engastada una esquirla del Muro. | Pesada | Defensa(4), Muy pesado, Firme, Proteger | 450 g | 585 g | 810 g |
+| Mercado | Peto de los Siete Sellos | Cada sello es un contrato cumplido. | Media | Defensa(3), Desviar(1), Resistencia a hechizos(4+) | 410 g | 535 g | 740 g |
+| Filo | Cuero sin Nombre | Negro mate; no lleva marca de taller. | Ligera | Defensa(2), Velo, Último aliento | 330 g | 430 g | 595 g |
 
 ## Pendiente
 

@@ -10,7 +10,7 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rd = lambda p: (ROOT / p).read_text(encoding="utf-8")
 
-EXCEPCIONES = {}  # "Nombre actual del arma": 0, 1 o 2
+EXCEPCIONES = {"Zarpas ponzoñosas": 1, "Cepa ahogadora consumada": 1}  # "Nombre actual del arma": 0, 1 o 2. Estas dos, fijadas en el reajuste del 2026-12-02 (con el perfil nuevo pasarían a dos manos)
 
 # Se mira el «nombre anterior» (descriptivo) y, si no hay, el nombre actual.
 # Armas naturales (garras, colmillos…): dos manos si tiran 4 dados o más, o tienen PA(2) o más; si no, una.
@@ -52,7 +52,7 @@ for sec, d in tablas("docs/armas-por-tier.md"):
     if "Arma" in d and "Perfil" in d:
         a = armas[d["Arma"]] = {"t": tier(sec, d), "m": manos(d["Arma"], d.get("Nombre anterior", ""), d["Perfil"]), "p": d["Perfil"]}
         if d.get("Clase"): a["c"] = [d["Clase"]]
-assert len(armas) == 465, len(armas)
+assert len(armas) == 176, len(armas)   # 465 hasta el reajuste del 2026-12-02
 
 LIGEROS = ["Bárbaro", "Clérigo", "Druida", "Explorador", "Guerrero", "Paladín"]
 def clases(t):
