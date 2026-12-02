@@ -1,0 +1,96 @@
+Arbalesta de cuadrillos-dalla|Dispara virotes con cuchilla que siegan en vuelo.
+Arbalesta de espíritus|Cada virote parte con un susurro que no es del viento.
+Arbalesta de tiro|Ballesta de repetición con cargador de caja.
+Arbalesta flamígeros|Los virotes se encienden al salir de la nuez.
+Arbalesta puntera veloz|Engranajes finos y mira de cristal.
+Arco breve|Arco corto de la guardia montada de un reino olvidado.
+Arco breve triple|Tres flechas en la cuerda y una sola suelta.
+Arco breve veloz|Pequeño, nervioso y siempre cargado.
+Arco condenado veloz|Sus flechas llegan antes que el arrepentimiento.
+Arco de balines|Arco de pelotas de plomo que rompe más que clava.
+Arco de osamenta|Palas de hueso que crujen al tensarse.
+Arco del resquemor|Se tensa mejor cuando su dueño está enfadado.
+Arco extenso veloz|Arco largo que no hace esperar a la siguiente flecha.
+Arco ponzoñoso veloz|Carcaj con cuenco de veneno incorporado.
+Arcos|Dos arcos de mano para disparar a dos sitios a la vez.
+Arcos cuerno|Pareja de arcos de asta, rápidos como dos víboras.
+Arcos de mano|Par de arcos menudos sujetos a las muñecas.
+Arcos de tiro|Dos ballestillas de repetición que vacían el aire de calma.
+Azagayas emponzoñadas|Jabalinas untadas con savia que duerme los miembros.
+Azote de espíritus|Cabeza de mangual con un gemido atrapado dentro.
+Azote turíbulo|Incensario con cadena: humo sagrado y hierro caliente.
+Bisarma consumada|Hoja de asta salida del mejor yunque del valle.
+Bisarma del desfiladero|Pensada para que uno solo cierre un paso estrecho.
+Cayado consumado|Bastón de poder llevado a la perfección por su último dueño.
+Cayado endemoniado|Algo dentro de la madera corrige tus conjuros.
+Cayado lúgubre consumado|Sombra tallada con la forma de un bastón.
+Cepa|Raíz que estrangula con la paciencia de los árboles.
+Cimitarra lóbrego|Alfanje oscuro que corta sin lanzar destellos.
+Clavos|Puñado de púas largas para clavar a distancia.
+Cuadrillos lóbregos contundentes|Virotes negros de cabeza gruesa.
+Cuchilla ceremonial|Hoja de ritual que ha visto más altares que batallas.
+Cuchilla condenada consumada|Filo maldito pulido hasta parecer un espejo.
+Cuchilla del desafío|Hoja de duelistas: quien la saca ya no puede retirarse.
+Cuchilla-pica consumada|Hoja-lanza de equilibrio impecable.
+Dalla doble|Dos filos curvos, uno en cada extremo del asta.
+Dalla doble consumada|Quien sabe girarla parece rodeado de lunas.
+Disco condenado contundente|Aro de hierro afilado, grueso como una rueda pequeña.
+Enorme arco breve|Arco de caza corto pero de brutal tensión.
+Enorme arco consagrado|Bendecido por un sacerdote que sabía lo que venía.
+Enorme azote|Mangual de dos manos con bola de púas.
+Enorme cayado|Bastón alto como una puerta.
+Enorme pieza|Arma grande, de las que piden las dos manos y toda la espalda.
+Enorme porra brillante|Maza estelar que ilumina el golpe un instante antes de darlo.
+Escopetilla ponzoñosa|Carabina corta con perdigones envenenados.
+Escupelava veloz|Escupe goterones de roca ardiente sin tregua.
+Escupemagma extenso veloz|Cañón de boca refractaria para incendiar desde lejos.
+Fundíbulo contundente|Honda ancha que lanza puñados de piedra gruesa.
+Fundíbulo extensa contundente|Honda de brazo largo: piedras que llegan con rabia.
+Fusil de pabilo|Rifle de mecha con cargas preparadas en bandolera.
+Fusil repetidor|Cañones giratorios movidos a manivela.
+Láminas|Hojas del rencor que su maestro no quiso volver a templar.
+Manopla endemoniado|Guantelete con nudillos que muerden.
+Martillo|Maza de carnicero llevada a su forma más temible.
+Martillo bólido consumado|El golpe deja un cráter del tamaño de una cazuela.
+Martillo candente|Siempre al rojo; la funda es de piedra.
+Martillo grabado consumado|Cada runa añade el peso de un antepasado.
+Mortero escupemetralla|Boca corta que cubre de hierro todo lo que tiene delante.
+Partesana consumada|Alabarda de capitán, limpia y bien contrapesada.
+Pica consumada|La lanza que no necesita adornos para ser temida.
+Pica gélida|La punta humea de frío incluso al sol.
+Pica para acosar|Larga y con tope: hecha para frenar monstruos.
+Pieza de cuchilla|Hoja ancha y pesada que corta de arriba abajo.
+Pieza fraguada|Forjada entre llamas por un herrero que no durmió.
+Pieza ponzoñosa|Su filo tiene canales por donde corre el veneno.
+Piezas arrojadizas dobles|Dos juegos de hierros volantes, uno por mano.
+Pistola colosal|Más cañón que pistola; el retroceso es parte del arma.
+Pistolas clavadoras dobles|Dos remachadoras: la pared más cercana nunca vuelve a ser la misma.
+Pistolas de pólvora|Pareja de un tiro para quien no quiere recargar en medio.
+Pistolas perversas dobles|Gemelas de mal carácter con culatas de hueso.
+Pistolas repetidor dobles|Dos tambores girando y una lluvia de plomo.
+Pistolas siderales dobles|Dos destellos fríos que se cruzan en el aire.
+Porra de cuarzo|Cristal oscuro engastado en un mango corto.
+Porra de osamenta|Un fémur que nadie ha querido reclamar.
+Porra perpetua consumada|Maza que ha pasado por doce manos sin perder una esquirla.
+Segadera guadañadora consumada|Hoz grande de maestro segador.
+Segur|Hacha forjada para arder y seguir ardiendo.
+Segur del leopardo|Cabeza grabada con una fiera moteada que parece moverse.
+Segur-partesana consumada|Hacha de asta de la guardia de honor.
+Segures arrojadizas dobles|Cuatro hachas volantes para abrir la conversación.
+Tizona|Espada manchada de una fiebre que no remite.
+Tizona condenada consumada|Condenada y perfecta, lo cual es peor.
+Tizona consumada|Hoja encadenada que su dueño maneja como un látigo.
+Tizona contagiada|Verde en la base; nadie quiere saber por qué.
+Tizona de sangre|Se oscurece con cada combate y nunca vuelve a aclararse.
+Tizona impecable consumada|La espada que todos los aprendices dibujan.
+Tizona santa|Bendita desde el pomo hasta la punta.
+Tolete ponzoñoso|Garrote con clavos untados en podredumbre.
+Turíbulo de lid|Incensario de guerra que deja un rastro de humo amargo.
+Varilla de erudito|Varita de estudio, recta y sin adornos.
+Varilla lúgubre consumada|Varita sombría que apaga las velas cercanas.
+Zarabatana de abanico|Suelta varios dardos con un solo soplo.
+Zarabatana de esquirlas|Dispara astillas que se pierden bajo la piel.
+Zarabatana ponzoñosa veloz|Dardos envenenados uno tras otro.
+Zarpas de vara|Dedos de rama dura que arañan y retienen.
+Zarpas letales|Garras criadas para matar, no para trepar.
+Zarpas ponzoñosas|Uñas negras de las que gotea veneno.

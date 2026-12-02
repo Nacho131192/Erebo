@@ -1,0 +1,98 @@
+Arbalesta|Ballesta de puño reforzada, pesada para su tamaño.
+Arbalesta asesina|Cargada con virotes gruesos para presas que no caen a la primera.
+Arbalesta condenada veloz|Se recarga sola con un chasquido que nadie ordenó.
+Arbalesta cuerno veloz|Palas de asta que devuelven la cuerda en un suspiro.
+Arbalesta de antebrazo|Atada al brazo para apuntar como quien señala.
+Arbalesta de cuadrillos|Ballesta de repetición alimentada con virotes matadores.
+Arbalesta lóbrega veloz|Negra y rápida, dispara antes de que se la vea.
+Arbalesta veloz|Manivela engrasada y dedos rápidos.
+Arcabuz perverso veloz|Boca ancha, humor negro y poca paciencia.
+Arco|Arco de mano que se tensa casi sin pensar.
+Arco de espinas|Cada flecha lleva púas de zarza endurecida.
+Arco del dominio|Arco de la guardia de un reino que ya no figura en los mapas.
+Arco hechizado veloz|La cuerda canta y la flecha ya está en camino.
+Arco veloz|Palas flexibles para quien prefiere tres flechas a una.
+Bisarma|Hoja larga en lo alto de un asta: la preferida de las puertas.
+Cadena endemoniada|Eslabones que se retuercen buscando tobillos.
+Cargas contundentes|Metralla gruesa en vasijas de hierro.
+Cayado|Bastón de quien aprendió a atrapar almas errantes.
+Cayado de boticario|Cuelgan de él frascos que tintinean al conjurar.
+Cayado de conjuros|Hilos de plata lo recorren como un tapiz a medio tejer.
+Cayado de contienda|Reforzado con hierro para lanzar hechizos y partir cabezas.
+Cayado de curandero|Plumas, huesecillos y hierbas secas atados en lo alto.
+Cayado de embelesador|Su remate gira y cuesta dejar de mirarlo.
+Cayado de embrujador|Torcido y nudoso, tallado una noche sin luna.
+Cayado de erudito|El bastón sobrio de quien ha leído demasiado.
+Cayado de escupemaleficios|Termina en una boca abierta de la que salen maldiciones.
+Cayado de espíritus|Un farolillo apagado cuelga del extremo; a veces parpadea.
+Cayado de forjador|Mango de martillo alargado y grabado con runas de forja.
+Cayado de guardabosques|Madera viva que aún conserva dos hojas verdes.
+Cayado de mesnada|Estandarte y bastón de quien manda sobre los que ya cayeron.
+Cayado de necromante|Un cráneo pequeño vigila desde la punta.
+Cayado de oficiante|Báculo ceremonial gastado de bendiciones y entierros.
+Cayado de plañidera|Cuando se agita parece que alguien llora cerca.
+Cayado de potencia|Cargado de fuerza bruta; golpea como un ariete.
+Cayado de rastreador|Delgado y silencioso, para brujos que prefieren no ser vistos.
+Cayado de taumaturga|Elegante, con una piedra que cambia de color con el ánimo.
+Cayado del conocimiento|Forrado de páginas arrancadas de libros prohibidos.
+Cayado del esencia|Su cristal recoge lo que flota en el aire antes de un hechizo.
+Cayado del monte|Rama de un árbol muy viejo que aún escucha.
+Cayado perverso|Deja marcas de quemadura donde se apoya.
+Cazahombres|Horquilla de púas para sujetar a quien intenta huir.
+Clavo|Aguijón largo de madera, endurecido al fuego por un maestro.
+Clavo de vara|Espina de rama afilada, humilde y traicionera.
+Colosales azagayas|Jabalinas del grosor de un brazo.
+Cuchilla condenada|Su filo no se limpia, por más que se frote.
+Cuchilla-pica|Media espada, media lanza, entera en problemas.
+Enorme dalla|Guadaña alta como un hombre, hecha para segar filas.
+Enorme dalla consumada|Gran guadaña de filo perfecto que canta al cortar el aire.
+Escupelava extenso veloz|Arroja roca fundida a buena distancia y sin descanso.
+Estilete|Hoja estrecha que encuentra cualquier rendija.
+Estiletes|Un manojo de hojas finas para lanzar en abanico.
+Flagelo|Látigo de combate trenzado en cuero crudo.
+Flagelo contundente|Látigo con nudos de plomo que parte hueso.
+Flagelo extenso contundente|Largo y lastrado: castiga desde muy lejos.
+Fusil|Rifle de cazador paciente, de cañón largo y culata gastada.
+Fusil de pólvora|Rifle ligero que escupe plomo con prisa.
+Fusil de racha|Varios tiros seguidos antes de que se disipe el humo.
+Fusil perverso veloz|Gatillo nervioso y grabados que es mejor no leer.
+Fusil sideral veloz|Dispara destellos fríos en rápida sucesión.
+Láminas del resquemor|Hojas afiladas con rencor viejo.
+Malla|Red de lucha erizada de anzuelos.
+Malla de montaraz|Red de trampero, remendada mil veces y aún mortal.
+Martillo bólido|Cuando cae suena como una piedra del cielo.
+Martillo de destripador|Gran maza de matarife, sin pretensiones de nobleza.
+Martillo frenético|Pesado hasta que empieza la pelea; después, no pesa nada.
+Martillo grabado|Runas de peso y firmeza en cada cara.
+Palomas-petardo ingenios|Autómatas con alas de hojalata y vientre de pólvora.
+Partesana|Alabarda de guardia, útil contra jinetes y curiosos.
+Pica de montura|Lanza de caballería que convierte el galope en sentencia.
+Pica endemoniada|La punta humea y busca costillas por su cuenta.
+Pica endemoniada consumada|Lanza infernal que nunca ha fallado dos veces seguidas.
+Picas|Haz de lanzas ligeras para arrojar en carrera.
+Pieza con espinas|Arma erizada que hiere hasta cuando falla.
+Pieza de vaho|Herramienta de presión que silba antes de golpear.
+Pieza del puerto|Arma de estibador, probada en muchas tabernas del muelle.
+Pieza en ascuas|Forjada en llamas y aún con olor a fragua.
+Pieza mística|Su filo tiembla cuando hay magia cerca.
+Pieza penetrante|Punta estrecha pensada para atravesar placas.
+Pistola|De mecha corta y disparo repetido.
+Pistola clavadora veloz|Remachadora de astillero convertida en arma.
+Pistola salvaje veloz|Tosca, ruidosa y sorprendentemente rápida.
+Pistola sideral veloz|Ligera como una pluma, rápida como un parpadeo.
+Porra perpetua|Maza que no se mella ni envejece.
+Puñales|Los cuchillos de siempre, afilados la noche anterior.
+Segadera de zarpa|Hoz curva como la uña de una fiera.
+Segadera guadañadora|Hoz grande que barre de un solo giro.
+Segur de ascuas|Hacha cuyo filo arde como rescoldo.
+Segur-partesana|Hacha y alabarda en un mismo asta.
+Segures|Un par de hachas para lanzar antes de cargar.
+Tizona condenada|Espada que su anterior dueño intentó tirar tres veces.
+Tizona de cadenas|La hoja va unida al puño por una cadena que la deja volar.
+Tizona endemoniada|Metal rojo que se calienta con la ira ajena.
+Tizona guadañadora|Mandoble curvo para abrirse paso entre muchos.
+Tizona impecable|Sin una mella, sin una mancha, sin una duda.
+Tizona sideral|Hoja pálida con motas que parecen estrellas.
+Tizona sideral consumada|La obra de un herrero que miró demasiado tiempo al cielo.
+Tridente sideral consumado|Tres rayos de metal celeste en perfecto equilibrio.
+Varilla de tormento|Varita que provoca sueños de los que cuesta despertar.

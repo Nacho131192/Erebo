@@ -96,7 +96,30 @@ for n, regla, g in re.findall(r'\br:\["([^"]+)","([^"]+)"\],g:"([^"]+)"', src) +
     inicial(n, '18", A3, ' + regla, g)
 inicial("Báculo del cenagal", "A3, Canal de poder")
 
-data = {"armas": armas, "iniciales": iniciales, "escudos": escudos, "armaduras": armaduras, "accesorios": acc}
+# Descripción y precio de cada objeto (para su ficha) y los consumibles.
+def filas(path):
+    for sec, d in tablas(path):
+        n = next((d[k] for k in ("Arma", "Escudo", "Armadura", "Nombre", "Consumible") if d.get(k)), None)
+        if n: yield sec, n, d
+for path, cat in (("docs/armas-por-tier.md", armas), ("docs/escudos-por-tier.md", escudos), ("docs/armaduras-por-tier.md", armaduras),
+                  ("docs/accesorios-por-tier.md", acc), ("docs/armas-iniciales-creador.md", iniciales)):
+    for sec, n, d in filas(path):
+        it = cat.get(n)
+        if not it: continue
+        if d.get("Descripción"): it.setdefault("d", d["Descripción"])
+        precio = d.get("Vida 9") or d.get("Precio")
+        if precio and precio != "—": it.setdefault("g$", precio)
+apoyos = {n: {"d": d["Descripción"], "p": d["Perfil"]} for sec, n, d in filas("docs/armas-iniciales-creador.md") if sec.startswith("Armas de apoyo")}
+consumibles = {}
+for sec, n, d in filas("docs/inventario-equipo.md"):
+    if d.get("Consumible"):
+        consumibles[n] = {"d": d["Descripción"], "p": d["Efecto"], "tipo": {"Elixires":"Elixir","Bombas":"Bomba","Pociones":"Poción"}[sec.split(" (")[0]], "g$": d["Precio"]}
+assert len(consumibles) == 31 and len(apoyos) == 19, (len(consumibles), len(apoyos))
+for cat in (armas, escudos, armaduras, acc, iniciales):
+    sin = [n for n, v in cat.items() if not v.get("d")]
+    assert not sin, sin[:8]
+
+data = {"consumibles": consumibles, "apoyos": apoyos, "armas": armas, "iniciales": iniciales, "escudos": escudos, "armaduras": armaduras, "accesorios": acc}
 (ROOT / "src/template/equipo-data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 L = ["# Armas separadas por manos", "", "Generado con `py tools/equipo.py` (no editar a mano).", "",

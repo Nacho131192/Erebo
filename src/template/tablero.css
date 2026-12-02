@@ -1269,3 +1269,5 @@ body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
 .tv-eqask span{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .tv-eqask button{padding:9px 18px;border-radius:7px;border:1px solid #d9b86c;cursor:pointer;font:inherit;background:transparent;color:#efe6d2}
 .tv-eqask button[data-y="1"]{background:#d9b86c;color:#1b1730;font-weight:700}
+
+.tv-eqask button.pri{background:#d9b86c;color:#1b1730;font-weight:700}

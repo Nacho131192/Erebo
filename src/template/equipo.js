@@ -105,5 +105,17 @@ const EQ=(()=>{
   function sync(h){const m=mods(h),old=h.eqBonus||{hp:0,pw:0},now={hp:m.hp||0,pw:m.pw||0};
     for(const[k,max]of[["hp","hpMax"],["pw","pwMax"]]){const d=now[k]-old[k];if(d){h[max]=(+h[max]||0)+d;h[k]=Math.max(0,Math.min(h[max],(+h[k]||0)+d))}}
     h.eqBonus=now}
-  return{data:D,check,equip,of,weapons,mods,sync,hands:n=>{const a=arma(n);return a?a.m:null}};
+  /* Ficha de un objeto para cualquier pantalla. Orden fijo (norma de Nacho): nombre, descripción y después el efecto.
+     Los precios son provisionales; los consumibles no tienen tier ni piden nivel. */
+  function ficha(n){
+    for(const[cat,tipo]of[["armas","Arma"],["iniciales","Arma inicial"],["apoyos","Arma de apoyo"],["escudos","Escudo"],["armaduras","Armadura"],["accesorios","Accesorio"],["consumibles","Consumible"]]){
+      const it=own(D[cat],n);if(!it)continue;const f={nombre:n,descripcion:it.d,efecto:it.p,tipo:it.j||it.tipo||tipo};
+      if(cat==="consumibles")f.uso="Un solo uso: se gasta al usarlo";
+      if(cat==="armaduras")f.tipo="Armadura "+it.tipo.toLowerCase();
+      if(it.m)f.manos=it.m;if(it.g)f.apoyo=it.g;if(it.c)f.clases=it.c;
+      if(it.t!=null){f.tier=it.t;if(NIVEL[it.t])f.nivel=NIVEL[it.t]}
+      if(it["g$"])f.precio=it["g$"];
+      return f}
+    return null}
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

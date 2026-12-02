@@ -162,9 +162,9 @@ Usa las tablas de **cofres, peligros y objetos de la Misión 1** (`docs/mision-1
 | 54 | Espíritu de apoyo | Un héroe al azar tiene +1 a las tiradas de Fuerza hasta el siguiente evento. |
 | 55 | Vientos encantados | Un héroe al azar tiene +1 a impactar al disparar hasta el siguiente evento. |
 | 56 | Espíritu guardián | Un héroe al azar tiene +1 a las tiradas de Defensa hasta el siguiente evento. |
-| 61 | Bolsa de elixires | Un héroe al azar recibe un Elixir de poder. |
+| 61 | Bolsa de elixires | Un héroe al azar recibe un Elixir del temple. |
 | 62 | Visión profética | Revela el contenido de D3 fichas de búsqueda al azar que aún no se hayan revelado. |
-| 63 | Bolsa de bombas | Un héroe al azar recibe una Bomba aturdidora. |
+| 63 | Bolsa de bombas | Un héroe al azar recibe una Vasija del zumbido. |
 | 64 | Montón de oro | Un héroe al azar recibe 15 de oro. |
 | 65 | Caja de pociones | Un héroe al azar recibe una Poción de salud. |
 | 66 | Claridad súbita | Un héroe al azar recibe D3 de XP. |

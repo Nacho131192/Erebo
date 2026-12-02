@@ -1,0 +1,121 @@
+2x Martillo endemoniado|Pareja de martillos que laten al unísono, como si compartieran un mismo corazón.
+Aplastón|El peso entero de una bestia cayendo sobre lo que tenía debajo.
+Arbalesta del estruendo|Su disparo retumba como un trueno encerrado en un barranco.
+Arrojar peñascos|Rocas del tamaño de un barril, lanzadas por brazos que no deberían existir.
+Bisarma de víboras|La hoja larga rezuma un veneno que se enrosca por el asta.
+Bisarma guadañadora|Enorme y curva, abre un pasillo entre los que se atreven a acercarse.
+Cepa ahogadora|Una raíz viva que busca gargantas y no suelta lo que encuentra.
+Dalla|Guadaña de campo manchada de algo que ningún labrador sembraría.
+Envite|El golpe más viejo del mundo: puño, hombro o lo que haya a mano.
+Envite II|Dos golpes seguidos, sin pensar y sin pedir permiso.
+Falces guadañadoras dobles|Dos hoces gemelas que siegan en direcciones opuestas.
+Lira diabólica|Cuerdas de tripa que, al sonar, hacen daño en los huesos.
+Láminas de rastreador|Hojas finas y calladas de quien sigue un rastro sin ser seguido.
+Martillo candente consumado|La cabeza sigue al rojo años después de salir de la fragua.
+Martillo sideral consumado|Forjado con metal caído del cielo, frío al tacto y brillante de noche.
+Navajas de antebrazo|Cuchillas sujetas a los brazos, listas antes de que nadie las vea.
+Nudillos de vaho|Puños de hierro que silban vapor con cada golpe.
+Pica|Asta larga y punta de hierro: la distancia es la mejor armadura.
+Pieza de mano|Arma de mano de buen taller, equilibrada y fiable.
+Piezas|Dos armas de mano para quien no sabe tener una mano quieta.
+Piezas de mano|Par de armas gastadas por el mismo dueño durante muchos inviernos.
+Vara hilandera|Rama que aún crece, tejiendo hilos verdes al moverse.
+Varilla de rastreador|Varita delgada y oscura que señala lo que otros no ven.
+Zarpas aceradas|Garras duras como cuchillos de desollar.
+Zarpas de ascuas|Cada arañazo deja la carne humeando.
+Zarpas de terror|Su sola sombra hace que el pulso del enemigo tropiece.
+Arbalesta de nudillo|Ballestilla que cabe en el puño y se dispara con el pulgar.
+Arco bólido|Sus flechas dejan un trazo de chispas, como una estrella que cae.
+Arco cuerno|Arco corto de cuerno pulido, pequeño y rabioso.
+Arco de cacería|Arco grande de montero, hecho para derribar piezas pesadas.
+Arco de mano|Arco menudo de una sola mano, para emergencias de callejón.
+Arco del estruendo|La cuerda chasquea tan fuerte que asusta a los caballos.
+Arco extenso tomacabezas|Arco largo de tiradores que apuntan siempre por encima del cuello.
+Arco lóbrego|Madera ennegrecida que no devuelve ni un reflejo.
+Arco puntero|Pequeño arco con mira de bronce, orgullo de su artesano.
+Arco verdugo contundente|Dispara saetas gruesas que no se limitan a clavarse.
+Azagayas|Lanzas cortas de arrojar, en haz de tres a la espalda.
+Azagayas con espinas|Entran con facilidad; sacarlas es otra historia.
+Azagayas contundentes|De punta ancha y asta pesada, derriban antes que perforan.
+Cargas|Botes llenos de clavos y una mecha demasiado corta.
+Cargas abrasadoras|Vasijas de aceite que arden donde se rompen.
+Cargas abrasadoras contundentes|Vasijas grandes cuyo fuego tarda mucho en apagarse.
+Cargas asesinas|Preparadas para lo grande: una sola basta si acierta.
+Cargas de ascuas|Brasas selladas en barro que estallan al primer golpe.
+Cargas de fundíbulo|Bombas redondas, hechas para volar desde una honda.
+Cargas de perdigonada|Reparten plomo menudo en todas direcciones.
+Cargas de topetazo|Estallan con el empujón de un carnero invisible.
+Cargas hechizadas|Selladas con cera y signos que se apagan al explotar.
+Cargas ponzoñosas|Al romperse sueltan una niebla verde que muerde los pulmones.
+Cargas ígneas|Rellenas de piedra de volcán, todavía tibia.
+Cayado de taumaturgo|Bastón de hechicero, pulido por años de manos nerviosas.
+Cayado grabado|Runas talladas de arriba abajo que se iluminan al invocar.
+Cayado lóbrego|Madera sombría que parece beber la luz de alrededor.
+Caño de flechines|Tubo corto que escupe dardos con un solo soplo.
+Centellas arrojadizas|Estrellas de hierro que giran con un zumbido agudo.
+Centellas esquirla arrojadizas|Estrellas de lasca que se astillan dentro de la herida.
+Cepa flagelo|Raíz larga que restalla como un látigo.
+Clavos arrojadizos|Puntas largas de hierro, baratas y certeras.
+Cuadrillos condenados|Virotes marcados con un nombre que ya nadie recuerda.
+Cuadrillos lóbregos|Virotes negros que no se ven hasta que ya han llegado.
+Cuadrillos mortales|Virotes de punta estrecha, hechos para un solo trabajo.
+Detonantes|Pólvora apretada en cartuchos de lona.
+Detonantes de mecanismos|Cargas con ruedecillas que cuentan hasta el estallido.
+Disparagarfios|Lanza un arpón encadenado que no suelta a su presa.
+Efímera púa|Criatura alada de aguijón largo que vive un solo día.
+Efímera virulenta|Enjambrillo venenoso que se lanza contra quien señales.
+Enorme bisarma guadañadora|Hoja de asta que necesita un campo entero para girar.
+Enorme martillo|Cabeza de hierro que apenas puede levantar un hombre solo.
+Enorme martillo consumado|Gran martillo equilibrado por un maestro herrero.
+Enorme martillo frenético|Quien lo empuña no sabe cuándo parar.
+Enorme tizona guadañadora|Espadón que siega como si la guerra fuera cosecha.
+Espolones arrojadizos|Picos de gallo de pelea convertidos en proyectiles.
+Estiletes arrojadizas|Hojas finas que vuelan sin ruido.
+Flagelo de lid|Látigo de combate con remate de plomo.
+Flagelo de lucha|Látigo grueso que arrebata armas y arranca piel.
+Flechines arrojadizos|Dardos ligeros que se llevan a puñados.
+Fundíbulo|Honda sencilla de cuero: una piedra y buen brazo.
+Fundíbulo de abanico|Suelta un puñado de guijarros en vez de uno.
+Fundíbulo de rastreador|Honda silenciosa de quien caza al acecho.
+Fusil de ojeador|Cañón largo para quien mira durante horas y dispara una vez.
+Fusil sobrecargado|Lleva más pólvora de la que su armero aconsejaría.
+Garfios de cacería|Arpones dentados de pescadores de cosas grandes.
+Garfios derribatitanes|Hechos para clavarse en lo que no cabe por una puerta.
+Lanzaesquirlas|Tubo que arroja granadas de metralla en arco.
+Lanzapetardos|Cohetes sujetos a un cañón de cartón y esperanza.
+Malla con espinas|Red erizada: cuanto más se forcejea, más hiere.
+Martillo endemoniado|Su mango se calienta cuando huele pelea.
+Martillo endemoniado consumado|Martillo infernal que susurra dónde golpear.
+Martillo sideral|Metal de estrella que pesa menos de lo que debería.
+Petardas santas|Granadas bendecidas que estallan en luz blanca.
+Picas arrojadizas|Lanzas ligeras para soltar antes del choque.
+Picas de troglodita|Troncos aguzados que solo un trol llamaría lanza.
+Pieza|Arma de mano corriente, de las que hay en cualquier casa.
+Pieza alquímica|Su filo está impregnado de un reactivo que nunca se seca.
+Pieza de lumbre|Escupe una llama de mal color.
+Pieza diabólica|Arma de fuego que parece disparar sola cuando tiene ganas.
+Pieza implacable|Pesada y roma: rompe lo que no puede cortar.
+Piezas arrojadizas|Surtido de hierros equilibrados para lanzar.
+Pistola clavadora|Dispara clavos de carpintero a velocidad de pesadilla.
+Pistola de ascuas|Lanza una lengua de fuego a pocos pasos.
+Pistola de lumbre|Pistola de chispa que prende lo que toca.
+Pistola de pabilo|Mecha lenta, disparo seguro si no llueve.
+Pistola de pólvora|La clásica de un tiro: humo, estruendo y plomo.
+Pistola de racha|Suelta una ristra de cohetillos de una vez.
+Pistola perversa|Su cañón está tallado como una boca que sonríe.
+Pistola ponzoñosa|Balas ahuecadas rellenas de veneno.
+Pistola sideral|Dispara un fogonazo azulado sin olor a pólvora.
+Puñales arrojadizos|Cuchillos cortos, uno en cada bota y dos al cinto.
+Puñales emponzoñados|La hoja brilla de un verde que no es óxido.
+Segures arrojadizas|Hachas pequeñas que giran hasta encontrar madera o hueso.
+Segures de colada|Hachas recién salidas del molde, aún al rojo.
+Segures de lava|Hachas de piedra fundida que queman al clavarse.
+Sogas de lumbre|Boleadoras en llamas que enredan y prenden.
+Teas de ascuas|Antorchas que se lanzan encendidas y no se apagan fácil.
+Tirador de bocamanga|Resorte oculto en la manga: un dardo y una sorpresa.
+Tisanas ponzoñosas|Frascos de brebaje que nadie querría beber.
+Tridente sideral|Tres puntas de metal celeste que vibran al apuntar.
+Tridentes de tempestad|Huelen a lluvia y chisporrotean en la mano.
+Triunfador de tres|Tridente corto de arena, ganador de apuestas.
+Varilla lóbrega|Varita de madera negra, fría incluso en verano.
+Zarpas letales contundentes|Garras gruesas que desgarran y quiebran a la vez.

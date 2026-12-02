@@ -1,5 +1,7 @@
 # Inventario de armas de los héroes
 
+> **Documento histórico** (inventario de origen). La lista vigente es `docs/armas-por-tier.md` (465 armas).
+
 > **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
 
 Generado el 2026-12-01 a partir de `docs/heroes-campana.md` (tienda por facción de los héroes base). **Todos los nombres se cambiaron el mismo día** por otros parecidos; «Nombre anterior» da el original. Los perfiles son los originales de los libros (la clasificación por tier, con los perfiles ajustados, está en `docs/armas-por-tier.md`). «6"» al principio del perfil = arma a distancia con ese alcance; sin alcance = cuerpo a cuerpo.

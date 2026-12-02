@@ -349,10 +349,11 @@ function eqSurvive(B){if(B.h.hp>0)return;const m=EQ.mods(B.h);
  if(m.last&&eqUse(B.g,"last",1)){B.h.hp=1;log(`${B.name}: Último aliento, se queda con 1 de Vida.`,"ok")}
  else if(m.rise&&eqUse(B.g,"rise",1)){B.h.hp=m.rise==="half"?Math.ceil(B.h.hpMax/2):Math.min(B.h.hpMax,m.rise);log(`${B.name} vuelve a levantarse con ${B.h.hp} de Vida (colgante).`,"ok")}}
 /* Ventanita para los usos que decide el jugador. Devuelve una promesa: true = usarlo. */
-function eqAsk(title,text,yes){return new Promise(res=>{const d=document.createElement("div");d.className="tv-eqask";
- d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(title)}"><b>${esc(title)}</b><p>${esc(text)}</p><span><button type="button" class="tv-btn" data-y="1">${esc(yes||"Usarlo")}</button><button type="button" class="tv-ghostb" data-y="0">No usar</button></span></div>`;
- d.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");e.stopPropagation();if(!b)return;d.remove();res(b.dataset.y==="1")});
+function eqPick(title,text,opts){return new Promise(res=>{const d=document.createElement("div");d.className="tv-eqask";
+ d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(title)}"><b>${esc(title)}</b><p>${esc(text)}</p><span>${opts.map(([v,l],n)=>`<button type="button" data-y="${v}"${n===0?" class=\"pri\"":""}>${esc(l)}</button>`).join("")}</span></div>`;
+ d.addEventListener("click",e=>{const b=e.target.closest("button[data-y]");e.stopPropagation();if(!b)return;d.remove();res(b.dataset.y)});
  document.body.appendChild(d);d.querySelector("button").focus()})}
+function eqAsk(title,text,yes){return eqPick(title,text,[["1",yes||"Usarlo"],["0","No usar"]]).then(v=>v==="1")}
 const eqLeft=(gh,k,max)=>Math.max(0,(max||0)-((gh.eqU||{})[k]||0));
 /* Pregunta y, si acepta, gasta un uso. */
 async function eqOffer(gh,k,max,title,text,yes){const n=eqLeft(gh,k,max);if(!n)return false;
@@ -380,7 +381,7 @@ function eqBar(gh,a){const m=eqm(a),n=m.teleD?eqLeft(gh,"tele",m.teleN):0;
 /* Al desplegar: fichas de hechizo extra y objeto gratis. */
 function eqDeploy(){G.heroes.forEach(gh=>{const h=heroOf(gh);if(!h)return;const m=EQ.mods(h);if(m.tok)gh.tok=Math.min(6,m.tok);
  h.inv=(h.inv||[]).filter(i=>!i.eqFree);
- if(m.freeItem){const ks=Object.keys(ITEMS).filter(k=>/^(elx|bmb)_/.test(k)),k=ks[Math.floor(Math.random()*ks.length)];addItem(h,k);h.inv[h.inv.length-1].eqFree=1;log(`${h.name} recibe gratis: ${ITEMS[k].n} (colgante).`,"ok")}})}
+ if(m.freeItem){const ks=Object.keys(ITEMS).filter(k=>/^(elx|bmb)_/.test(k)&&(m.freeItem>1||parseInt((EQ.ficha(ITEMS[k].n)||{}).precio)<=10)),k=ks[Math.floor(Math.random()*ks.length)];addItem(h,k);h.inv[h.inv.length-1].eqFree=1;log(`${h.name} recibe gratis: ${ITEMS[k].n} (colgante).`,"ok")}})}
 function actor(id){
  if(id[0]==="h"){const gh=G.heroes.find(x=>x.id===id);if(!gh)return null;const h=heroOf(gh);if(!h)return null;
   {const m=EQ.mods(h);if(m.immEn||m.immAf)h.st=h.st.filter(s=>!(s==="en"&&m.immEn)&&!(s==="af"&&m.immAf))}
@@ -911,7 +912,7 @@ async function fight(A,B,kind,fo){G.offerIgnore=null;camFrame([[A.x,A.y],[B.x,B.
   /* si nadie cae, el que carga se separa 1″ */
   if(ch&&!A.ko()&&!B.ko()){const dx=A.x-B.x,dy=A.y-B.y,l=Math.hypot(dx,dy)||1,p=tOut([A.x+dx/l*BIN,A.y+dy/l*BIN]);A.g.x=p[0];A.g.y=p[1]}}
  const fA=ruleN(A.rules,"Fear"),fB=ruleN(B.rules,"Fear");
- const mB=await morale(B,tB,melee?fA:0,c.far);if(mB)L.morale.push(mB);
+ const mB=await morale(B,tB,melee?fA:0,ctxOf(A,B,{melee,charge:ch,cd:fo&&fo.cd}).far);if(mB)L.morale.push(mB);
  for(const e of hitX){const X=actor(e.to.id);if(X){const mX=await morale(X,e.wounds,0);if(mX)L.morale.push(mX)}}
  if(melee){const mA=await morale(A,tA,fB);if(mA)L.morale.push(mA)}
  /* Efectos de habilidades que se disparan después de atacar (se evalúan con la distancia y el tipo de este ataque). */
@@ -968,7 +969,7 @@ function heroesDone(){return G.heroes.every(gh=>{const a=actor(gh.id);return!a||
 /* Fin de ronda: un dado de alerta (se tira en el centro, o lo metes tú). De 1 a 5, la alerta sube 1; con un 6, sube 2.
    A 6 entran refuerzos y vuelve a 1 (regla de la casa: cuenta de 1 a 6). */
 /* Sin enemigos en la mesa al acabar la ronda (oficial: +2): no se tira el dado; sale un cartel y la alerta sube 2. */
-async function endRound(){G.mod=null;{const g=(G.ter||[]).filter(z=>z.until<=G.round);if(g.length){G.ter=G.ter.filter(z=>z.until>G.round);log(`Se desvanece el terreno de la Ruptura (${g.length} zona${g.length>1?"s":""}).`,"rd")}}G.units.forEach(u=>{u.act=false;u.fx=(u.fx||[]).filter(e=>e.until!=="round")});G.heroes.forEach(h=>{h.fx=(h.fx||[]).filter(e=>e.until!=="round")});G.phase="end";const none=!G.units.some(u=>u.hp>0);G.endInfo={r:G.round,add:0,pending:!none,none};paint();
+async function endRound(){G.mod=null;{const g=(G.ter||[]).filter(z=>z.until<=G.round);if(g.length){G.ter=G.ter.filter(z=>z.until>G.round);log(`Se desvanece el terreno de la Ruptura (${g.length} zona${g.length>1?"s":""}).`,"rd")}}G.units.forEach(u=>{u.act=false;u.fx=(u.fx||[]).filter(e=>e.until!=="round"&&!(e.end&&G.round>=e.end))});G.heroes.forEach(h=>{h.fx=(h.fx||[]).filter(e=>e.until!=="round")});G.phase="end";const none=!G.units.some(u=>u.hp>0);G.endInfo={r:G.round,add:0,pending:!none,none};paint();
  const v=none?0:await alertRoll();
  U.busy=false;
  const prevAl=G.al,add=none||v===6?2:1;let al=G.al+add,rf=false;
@@ -1092,6 +1093,7 @@ async function doChest(gh,a,t){const h=a.h,q=EQ.mods(h),m=statMod(h,"vol")+(q.ch
  G.act={k:"chest",st:"fight"};U.sel=a.id;paint();
  let[r]=await rollDice({n:1,own:true,by:a.id,title:`${h.name} intenta abrir el cofre`,sub:`Acción de habilidad · tirada de Voluntad ${h.vol}+${m?(m>0?", +":", ")+m:""}`,need:`${Math.max(2,Math.min(6,h.vol-m))}+ pasa`,ok:pass});
  endDice();U.busy=false;
+ statUsed(h);   /* era una tirada de atributo: gasta los bonos de «la próxima tirada» */
  let ok=pass(r);
  if(!ok&&r!==1&&q.chestBig&&r+m+1>=h.vol&&await eqOffer(gh,"cb",1,`${h.name}: Anillo del trébol de hierro`,`Has sacado ${r}. Con +2 en lugar de +1 abres el cofre.`,"Usar el +2"))ok=true;
  if(!ok&&q.attrOnce&&(h.eq.atributos||[])[0]==="vol"&&r!==1&&r+m+1>=h.vol&&await eqOffer(gh,"attr",1,`${h.name}: Anillo de la disciplina`,`Has sacado ${r}. Con +1 a la Voluntad abres el cofre.`,"Sumar +1"))ok=true;
@@ -1104,17 +1106,39 @@ async function doChest(gh,a,t){const h=a.h,q=EQ.mods(h),m=statMod(h,"vol")+(q.ch
    y 62 (revela D3 sin revelar) las añaden o las descubren. Un cofre revelado lleva un icono en la esquina y se ve su contenido
    al pulsarlo. Los objetos van al inventario del héroe (h.inv) en cuanto se obtienen. */
 const CHEST_MAX=8;
-const ITEMS={elx_hero:{n:"Elixir heroico",use:"self",eff:"+1 a impactar hasta el final de la ronda."},
- elx_conq:{n:"Elixir de conquista",use:"self",eff:"+1 a Fuerza, Destreza y Voluntad hasta el final de la ronda."},
- elx_poder:{n:"Elixir de poder",use:"self",eff:"Restaura D3+3 de poder."},
- bmb_ruido:{n:"Bomba de ruido",use:"throw",eff:"Se lanza a 12″ o menos. Los enemigos a 3″ del punto ignoran a los héroes en su siguiente activación y corren hacia él."},
- bmb_grasa:{n:"Bomba de grasa",use:"throw",eff:"Se lanza a 12″ o menos. Un círculo de 3″ es terreno difícil hasta el final de la siguiente ronda."},
- bmb_atur:{n:"Bomba aturdidora",use:"throw",eff:"Se lanza a 12″ o menos. Una unidad enemiga a 3″ del punto queda Aturdida (si no tiene Tough 9+)."},
- poc_cura:{n:"Poción de curación",use:"ally",eff:"Un héroe a 1″ se quita todos sus estados."},
- poc_tele:{n:"Poción de teletransporte",use:"corner",eff:"El héroe se coloca a 6″ o menos de la esquina que elija."},
- poc_salud:{n:"Poción de salud",use:"ally",eff:"Un héroe a 1″ restaura 3 heridas."},
- mana1:{n:"Poción de maná",use:"self",act:true,eff:"Obtiene 1 ficha de hechizo (máximo 6). Se usa con una acción de habilidad (el creador de héroes)."},
- mana2:{n:"Gran poción de maná",use:"self",act:true,eff:"Obtiene 2 fichas de hechizo (máximo 6). Se usa con una acción de habilidad (el creador de héroes)."}};
+const ITEMS={elx_hero:{n:"Trago del campeón",use:"self",eff:"+1 a impactar hasta el final de la ronda."},
+ elx_conq:{n:"Vino del vencedor",use:"self",eff:"La próxima vez que destruya una unidad antes del final de la ronda, puede moverse hasta 6″."},
+ elx_poder:{n:"Elixir del temple",use:"self",eff:"+2 en su próxima tirada de atributo."},
+ bmb_ruido:{n:"Sonajero de guerra",use:"throw",eff:"Se lanza a 12″ o menos. Los enemigos a 3″ del punto ignoran a los héroes en su siguiente activación y corren hacia él."},
+ bmb_grasa:{n:"Charco traidor",use:"throw",eff:"Se lanza a 12″ o menos. Un círculo de 3″ es terreno difícil hasta el final de la siguiente ronda."},
+ bmb_atur:{n:"Vasija del zumbido",use:"throw",eff:"Se lanza a 12″ o menos. Una unidad enemiga a 3″ del punto queda Aturdida (si no tiene Tough 9+)."},
+ poc_cura:{n:"Poción curativa",use:"ally",r:3,eff:"Él u otro héroe a 3″ se quita todos sus estados."},
+ poc_tele:{n:"Poción del umbral",use:"self",eff:"Se coloca en cualquier punto a 6″ o menos."},
+ poc_salud:{n:"Poción de salud",use:"ally",r:3,eff:"Él u otro héroe a 3″ recupera 3 heridas."},
+ mana1:{n:"Poción de maná",use:"self",eff:"Obtiene 1 ficha de hechizo (máximo 6)."},
+ mana2:{n:"Gran poción de maná",use:"self",eff:"Obtiene 2 fichas de hechizo (máximo 6)."},
+ elx_vel:{n:"Elixir de la liebre",use:"self",eff:"+2″ al Avanzar y +4″ al Correr o Cargar hasta el final de la ronda."},
+ elx_piel:{n:"Savia de roca",use:"self",eff:"+1 a la Defensa hasta el final de la ronda."},
+ elx_tiro:{n:"Elixir del halcón",use:"self",eff:"+6″ de alcance hasta el final de la ronda."},
+ elx_ener:{n:"Café de centinela",use:"self",eff:"No se fatiga hasta el final de la ronda."},
+ elx_gpiel:{n:"Elixir de granito",use:"self",eff:"+2 a la Defensa hasta el final de la ronda."},
+ elx_gvel:{n:"Elixir del vendaval",use:"self",eff:"+4″ al Avanzar y +8″ al Correr o Cargar hasta el final de la ronda."},
+ bmb_trueno:{n:"Puño de trueno",use:"unit",r:6,eff:"Un enemigo a 6″ o menos es empujado 6″ en dirección contraria."},
+ bmb_veneno:{n:"Vasija de bilis",use:"unit",r:9,eff:"Marca un enemigo a 9″ o menos. Al activarse tira un dado: con 4+ sufre 1 herida; si no, se quita la marca."},
+ bmb_ciega:{n:"Sol de bolsillo",use:"unit",r:9,eff:"Un enemigo a 9″ o menos tiene −1 a impactar hasta el final de la ronda."},
+ bmb_polv:{n:"Bomba de pólvora",use:"unit",r:9,eff:"Un enemigo a 9″ o menos: con 4+ sufre 1 impacto con Explosión(3) y PA(1)."},
+ bmb_humo:{n:"Bomba de humo",use:"throw",r:12,eff:"Se lanza a 12″ o menos. Un círculo de 3″ es terreno de cobertura durante 3 rondas."},
+ bmb_fant:{n:"Bomba fantasma",use:"throw",r:6,eff:"Deja una figura a 6″ o menos. Los enemigos que la tengan más cerca que a un héroe van a por ella; desaparece a las 3 rondas o cuando uno llega a su lado."},
+ bmb_tela:{n:"Madeja pegajosa",use:"unit",r:9,eff:"Un enemigo a 9″ o menos tiene −2″ al Avanzar y −4″ al Correr o Cargar hasta el final de la ronda."},
+ bmb_fuego:{n:"Vasija de brea",use:"throw",r:12,eff:"Se lanza a 12″ o menos. Un círculo de 3″ es terreno peligroso durante 3 rondas."},
+ bmb_sil:{n:"Bomba de silencio",use:"unit",r:9,eff:"Un enemigo a 9″ o menos tiene −2 al lanzar hechizos durante 3 rondas."},
+ bmb_ferom:{n:"Cebo de manada",use:"unit",r:9,eff:"Marca un enemigo a 9″ o menos: los demás enemigos van hacia él en su siguiente activación en vez de atacar."},
+ poc_desc:{n:"Miel de medianoche",use:"ally",r:3,eff:"Un héroe a 3″ o menos (o él mismo) recupera 3 de poder."},
+ poc_revi:{n:"Aliento de vuelta",use:"revive",r:3,eff:"Reanima a un héroe inconsciente a 3″ o menos, que recupera 6 heridas."},
+ poc_gdesc:{n:"Néctar del largo reposo",use:"ally",r:3,eff:"Un héroe a 3″ o menos (o él mismo) recupera 6 de poder."},
+ poc_gsalud:{n:"Gran poción de salud",use:"ally",r:3,eff:"Un héroe a 3″ o menos (o él mismo) recupera 6 heridas."}};
+/* Las bombas (lanzadas o dirigidas a un enemigo) gastan una acción. */
+const isBomb=I=>I.use==="throw"||I.use==="unit";
 /* Clave del objeto según la tabla del cofre (rollChest: a = tipo, b = dado de la subtabla). */
 function keyOf(c){const b=c.b||1;
  if(c.a===3)return b<=3?"elx_hero":b<=5?"elx_conq":"elx_poder";
@@ -1156,38 +1180,82 @@ function chestPopHTML(){const t=(G.chests||[]).find(x=>x.id===U.chestPop);if(!t)
 /* Inventario: solo en la activación del héroe, con una acción libre. */
 const invOk=(gh,i)=>G.phase==="heroes"&&G.cur===i&&!G.act&&!actor(gh.id).ko();
 /* Pociones y elixires: sin acción, una vez por tipo, por héroe y por ronda. Las bombas gastan una acción. */
-const itemUsed=(gh,it)=>((gh.iu||{})[it.k]===G.round);
-const itemOk=(gh,i,it)=>invOk(gh,i)&&(ITEMS[it.k].use==="throw"||ITEMS[it.k].act?freeA(gh)>=1:!itemUsed(gh,it));
+/* Por turno, cada héroe usa como mucho un elixir, una poción y una bomba (norma de Nacho, 2026-12-02). */
+const itemKind=k=>/^elx/.test(k)?"elx":/^bmb/.test(k)?"bmb":"poc";
+const itemUsed=(gh,it)=>((gh.iu||{})[itemKind(it.k)]===G.round);
+const itemMark=(gh,k)=>{gh.iu={...(gh.iu||{}),[itemKind(k)]:G.round}};
+const itemOk=(gh,i,it)=>invOk(gh,i)&&!itemUsed(gh,it)&&(!(isBomb(ITEMS[it.k])||ITEMS[it.k].act)||freeA(gh)>=1);
 function invHTML(){const gh=G.heroes[G.cur];if(!gh)return"";const a=actor(gh.id),h=a.h,inv=h.inv||[],ok=invOk(gh,G.cur),S=U.invSub;
  const rows=inv.length?inv.map(it=>{const I=ITEMS[it.k]||{n:it.k,eff:"",use:"self"},open=S&&S.id===it.id;
-   const btn=`<button type="button" class="tv-btn sm" data-tv="invuse" data-id="${it.id}" ${itemOk(gh,G.cur,it)?"":"disabled"}>${I.use==="throw"?"Lanzar":itemUsed(gh,it)?"Usada esta ronda":open?"Cerrar":"Usar"}</button>`;
+   const btn=`<button type="button" class="tv-btn sm" data-tv="invuse" data-id="${it.id}" ${itemOk(gh,G.cur,it)?"":"disabled"}>${itemUsed(gh,it)?{elx:"Ya usó un elixir",bmb:"Ya usó una bomba",poc:"Ya usó una poción"}[itemKind(it.k)]:I.use==="throw"?"Lanzar":open?"Cerrar":"Usar"}</button>`;
    let sub="";
-   if(open&&I.use==="ally"){const T=G.heroes.map(g=>actor(g.id)).filter(t=>t&&!t.ko()&&(t.id===a.id||gap(a,t)<=1.01));
-    sub=`<div class="tv-invsub">${T.map(t=>`<button type="button" class="tv-btn sm" data-tv="invtgt" data-id="${it.id}" data-h="${t.id}">${esc(t.name)}${t.id===a.id?" (él mismo)":""}</button>`).join("")||"<small>Ningún héroe a 1″ o menos</small>"}</div>`}
+   if(open&&I.use==="ally"){const R=I.r||1,T=G.heroes.map(g=>actor(g.id)).filter(t=>t&&!t.ko()&&(t.id===a.id||gap(a,t)<=R+.01));
+    sub=`<div class="tv-invsub">${T.map(t=>`<button type="button" class="tv-btn sm" data-tv="invtgt" data-id="${it.id}" data-h="${t.id}">${esc(t.name)}${t.id===a.id?" (él mismo)":""}</button>`).join("")||"<small>Ningún héroe a ${R}″ o menos</small>"}</div>`}
+   const pick=(L,vacio)=>`<div class="tv-invsub">${L.map(x=>`<button type="button" class="tv-btn sm" data-tv="invtgt" data-id="${it.id}" data-h="${x.id}">${esc(x.name)}</button>`).join("")||`<small>${vacio}</small>`}</div>`;
+   if(open&&I.use==="unit")sub=pick(liveUnits().filter(u=>gap(a,u)<=I.r+.01),`Ningún enemigo a ${I.r}″ o menos`);
+   if(open&&I.use==="revive")sub=pick(G.heroes.map(g=>actor(g.id)).filter(t=>t&&t.ko()&&gap(a,t)<=I.r+.01),`Ningún héroe inconsciente a ${I.r}″ o menos`);
    if(open&&I.use==="corner"){sub=`<div class="tv-invsub">${[1,2,3,4].map(c=>`<button type="button" class="tv-btn sm" data-tv="invcorner" data-id="${it.id}" data-c="${c}">Esquina ${c}</button>`).join("")}</div>`}
-   return`<div class="tv-invr"><div><b>${esc(I.n)}</b><small>${esc(I.eff)}</small></div>${btn}${sub}</div>`}).join(""):`<p class="tv-note">No lleva ningún objeto.</p>`;
- return`<div class="tv-invv" data-tv="invclose"></div><section class="tv-inv" role="dialog" aria-label="Inventario de ${esc(h.name)}"><button type="button" class="tv-ix" data-tv="invclose" aria-label="Cerrar">×</button><p class="tv-lab">Inventario</p><h3 class="tv-invt">${esc(h.name)}</h3><p class="tv-invg">Oro: <b>${+h.gold||0}</b></p>${ok?"":`<p class="tv-note">Solo puede usar objetos en su activación. Las bombas gastan una acción; cada poción y elixir, una vez por ronda.</p>`}<div class="tv-invl">${rows}</div></section>`}
+   /* ficha: nombre, descripción y después el efecto */
+   const fi=EQ.ficha(I.n);
+   return`<div class="tv-invr"><div><b>${esc(I.n)}</b>${fi?`<small><i>${esc(fi.descripcion)}</i></small>`:""}<small>${esc(fi?fi.efecto:I.eff)}</small></div>${btn}${sub}</div>`}).join(""):`<p class="tv-note">No lleva ningún objeto.</p>`;
+ return`<div class="tv-invv" data-tv="invclose"></div><section class="tv-inv" role="dialog" aria-label="Inventario de ${esc(h.name)}"><button type="button" class="tv-ix" data-tv="invclose" aria-label="Cerrar">×</button><p class="tv-lab">Inventario</p><h3 class="tv-invt">${esc(h.name)}</h3><p class="tv-invg">Oro: <b>${+h.gold||0}</b></p>${ok?"":`<p class="tv-note">Solo puede usar objetos en su activación. Por turno: un elixir, una poción y una bomba como máximo; las bombas gastan una acción.</p>`}<div class="tv-invl">${rows}</div></section>`}
 /* Usa un objeto sobre t (él mismo si es suyo); c, la esquina de la poción de teletransporte. Gasta una acción. */
-function useItem(gh,a,it,t,c){const h=a.h;h.inv=(h.inv||[]).filter(x=>x.id!==it.id);if(ITEMS[it.k].use!=="throw"&&!ITEMS[it.k].act)gh.iu={...(gh.iu||{}),[it.k]:G.round};const th=t.h;let txt="";
+async function useItem(gh,a,it,t,c){const h=a.h,I=ITEMS[it.k];h.inv=(h.inv||[]).filter(x=>x.id!==it.id);itemMark(gh,it.k);const th=t.h;let txt="";const fx=e=>fxAdd(a,e),heal=n=>EQ.mods(th).noPotion?0:n+(EQ.mods(h).potHeal||0);
  if(it.k==="elx_hero"){fxAdd(a,{k:"hit",v:1});txt="+1 a impactar hasta el final de la ronda."}
- else if(it.k==="elx_conq"){fxAdd(a,{k:"stat",v:1});txt="+1 a Fuerza, Destreza y Voluntad hasta el final de la ronda."}
- else if(it.k==="elx_poder"){const v=d3()+3;h.pw=Math.min(h.pwMax,h.pw+v);txt=`recupera ${v} de poder.`}
+ else if(it.k==="elx_conq"){fxAdd(a,{k:"conq",n:liveUnits().length});txt="si destruye una unidad antes del final de la ronda, podrá moverse hasta 6″."}
+ else if(it.k==="elx_poder"){fxAdd(a,{k:"stat",v:2});txt="+2 en su próxima tirada de atributo."}
+ else if(it.k==="elx_vel"||it.k==="elx_gvel"){const n=it.k==="elx_vel"?2:4;fx({k:"mv",adv:n,rush:n*2});txt=`+${n}″ al Avanzar y +${n*2}″ al Correr o Cargar hasta el final de la ronda.`}
+ else if(it.k==="elx_piel"||it.k==="elx_gpiel"){const n=it.k==="elx_piel"?1:2;fx({k:"def",v:n});txt=`+${n} a la Defensa hasta el final de la ronda.`}
+ else if(it.k==="elx_tiro"){fx({k:"range",v:6});txt="+6″ de alcance hasta el final de la ronda."}
+ else if(it.k==="elx_ener"){fx({k:"nofat"});txt="no se fatiga hasta el final de la ronda."}
+ else if(it.k==="poc_desc"||it.k==="poc_gdesc"){const q=EQ.mods(th).noPotion?0:it.k==="poc_desc"?3:6;th.pw=Math.min(th.pwMax,th.pw+q);txt=q?`${th.name} recupera ${q} de poder.`:`${th.name} no puede recuperarse con pociones.`}
+ else if(it.k==="poc_gsalud"){const q=heal(6);th.hp=Math.min(th.hpMax,th.hp+q);txt=q?`${th.name} recupera ${q} heridas.`:`${th.name} no puede curarse con pociones.`}
+ else if(it.k==="poc_revi"){th.hp=Math.min(th.hpMax,6);txt=`${th.name} vuelve en sí con ${th.hp} de Vida.`}
+ else if(it.k==="bmb_trueno"){shove(t,a,6,false);txt=`${t.name} sale empujado.`}
+ else if(it.k==="bmb_veneno"){t.g.poison=true;txt=`${t.name} queda envenenado.`}
+ else if(it.k==="bmb_ciega"){fxAdd(t,{k:"hit",v:-1});txt=`${t.name} tiene −1 a impactar hasta el final de la ronda.`}
+ else if(it.k==="bmb_tela"){fxAdd(t,{k:"mv",adv:-2,rush:-4});txt=`${t.name} queda enredado en la telaraña.`}
+ else if(it.k==="bmb_sil"){fxAdd(t,{k:"cast",v:-2,until:"rounds",end:G.round+2});txt=`${t.name} tiene −2 al lanzar hechizos durante 3 rondas.`}
+ else if(it.k==="bmb_ferom"){G.pher={id:t.id,round:G.round};txt=`los demás enemigos tratan a ${t.name} como a un héroe hasta el final de la ronda.`}
+ else if(it.k==="bmb_polv"){const d=d6();if(d>=4){txt=`el dado sale ${d}: estalla sobre ${t.name}.`;await autoHits("la bomba de pólvora",t,Math.min(3,t.models()),1)}else txt=`el dado sale ${d}: no estalla.`}
  else if(it.k==="poc_cura"){th.st=[];txt=`${th.name} se queda sin estados.`}
  else if(it.k==="poc_salud"){const q=EQ.mods(th).noPotion?0:3+(EQ.mods(h).potHeal||0);th.hp=Math.min(th.hpMax,(th.hp||0)+q);txt=q?`${th.name} recupera ${q} heridas.`:`${th.name} no puede curarse con pociones.`}
  else if(it.k==="mana1"||it.k==="mana2"){const n=it.k==="mana1"?1:2,had=tokOf(gh),g=Math.max(0,Math.min(n,6-had));gh.tok=had+g;txt=`obtiene ${g} ficha${g===1?"":"s"} de hechizo${g<n?" (no puede tener más de 6)":""}.`}
- else if(it.k==="poc_tele"){const q=CC[(c||1)-1],d=Math.hypot(300-q[0],300-q[1]),p=[q[0]+(300-q[0])/d*3*BIN,q[1]+(300-q[1])/d*3*BIN],f=freeSpot(p,a.r,a.id);gh.x=f[0];gh.y=f[1];txt=`se coloca cerca de la esquina ${c}.`}
- log(`${h.name} usa ${ITEMS[it.k].n}: ${txt}`,"hr");hfSync();if(ITEMS[it.k].use==="throw"||ITEMS[it.k].act)finishAction(gh,"item");else{U.invSub=null;save();paint()}}
+ else if(it.k==="poc_tele"){U.inv=false;G.act={k:"sk",st:"tele",lim:6,free:true,it:true};U.dest=null;txt="elige en el tablero dónde colocarse, a 6″ o menos."}
+ log(`${h.name} usa ${I.n}: ${txt}`,"hr");hfSync();if(isBomb(I)||I.act){finishAction(gh,"item");save();paint()}else{U.invSub=null;save();paint()}}
 /* Lanza una bomba al punto p (ya dentro de las 12″). */
 function throwAt(a,it,p){const h=a.h;let txt;
  const near=()=>actors().filter(x=>x.kind==="u"&&!x.ko()&&Math.max(0,Math.hypot(x.x-p[0],x.y-p[1])-x.r)/BIN<=3.01);
- if(it.k==="bmb_ruido"){const us=near();us.forEach(u=>{u.g.lure={x:p[0],y:p[1]}});txt=us.length?`${us.length} enemigo${us.length>1?"s":""} a 3″ correrá${us.length>1?"n":""} hacia el punto en su siguiente activación.`:"No cae a 3″ de ningún enemigo."}
- else if(it.k==="bmb_grasa"){G.ter=(G.ter||[]).concat({k:"dif",c:[+p[0].toFixed(1),+p[1].toFixed(1)],R:3,until:G.round+1,pts:circlePts(p,3),src:"bomba"});txt="Un círculo de 3″ es terreno difícil hasta el final de la siguiente ronda."}
+ if(it.k==="bmb_ruido"){G.noise=(G.noise||[]).concat({x:+p[0].toFixed(1),y:+p[1].toFixed(1),until:G.round+2});txt="Los enemigos irán hacia el marcador más cercano durante 3 rondas."}
+ else if(it.k==="bmb_grasa"){G.ter=(G.ter||[]).concat({k:"dif",c:[+p[0].toFixed(1),+p[1].toFixed(1)],R:3,until:G.round+2,pts:circlePts(p,3),src:"bomba"});txt="Un círculo de 3″ es terreno difícil durante 3 rondas."}
  else if(it.k==="bmb_atur"){const us=near().filter(u=>actor(u.id).tou<9);us.forEach(u=>{u.g.sh=true});txt=us.length?`${us.map(u=>u.name).join(", ")} queda Aturdido.`:"No hay ningún enemigo sin Tough 9+ a 3″ del punto."}
+ else if(it.k==="bmb_humo"||it.k==="bmb_fuego"){const k=it.k==="bmb_humo"?"cov":"dan";G.ter=(G.ter||[]).concat({k,c:[+p[0].toFixed(1),+p[1].toFixed(1)],R:3,until:G.round+2,pts:circlePts(p,3),src:"bomba"});txt=`Un círculo de 3″ es terreno ${k==="cov"?"de cobertura":"peligroso"} durante 3 rondas.`}
+ else if(it.k==="bmb_fant"){G.decoy={x:+p[0].toFixed(1),y:+p[1].toFixed(1),until:G.round+2};txt="Aparece una figura que atrae a los enemigos."}
  log(`${h.name} lanza ${ITEMS[it.k].n}: ${txt}`,"hr")}
-/* Enemigo atraído por una bomba de ruido: en su siguiente activación corre hacia el punto, sin atacar. */
-function lurePlan(a){const L=a.g.lure;if(!L)return null;a.g.lure=null;const A=actor(a.id);const r=A&&tReach([A.x,A.y],[L.x,L.y],12);if(!r)return null;
- const t=liveHeroes().sort((p,q)=>Math.hypot(p.x-A.x,p.y-A.y)-Math.hypot(q.x-A.x,q.y-A.y))[0]||null;
- return{k:"rush",pts:r.pts,to:r.end,t,why:"Atraído por la bomba de ruido: corre hacia el punto."}}
+/* ---- señuelos (bombas de ruido, fantasma y feromonas). Devuelve true si el enemigo ya ha gastado su activación en ellos. ---- */
+const aiMove=async(a,pts,to)=>{if(pathLen(pts)/BIN>.05){await animPath(a.id,pts,Math.min(2200,700+pathLen(pts)*3.6));a.g.x=to[0];a.g.y=to[1];unstack(a.g);paint();await danRoll(a.id,pts)}};
+async function aiMarks(a){
+ G.noise=(G.noise||[]).filter(m=>G.round<=m.until);if(G.decoy&&G.round>G.decoy.until)G.decoy=null;
+ if(a.sh()||a.ko())return false;
+ const dist=m=>Math.hypot(m.x-a.x,m.y-a.y),near=m=>Math.hypot(m.x-a.g.x,m.y-a.g.y)<=a.r+BIN+1;
+ const toward=m=>tReach([a.x,a.y],[m.x,m.y],speed(a)[1],a);
+ if(G.noise.length){const m=G.noise.slice().sort((x,y)=>dist(x)-dist(y))[0],r=toward(m);log(`${a.name} va hacia el ruido.`,"ai");
+  if(r)await aiMove(a,r.pts,r.end);
+  if(near(m)){G.noise=G.noise.filter(x=>x!==m);log(`El marcador de ruido se apaga: ${a.name} está encima.`,"ai")}return true}
+ const hs=aiTargets(a),hd=hs.length?Math.min(...hs.map(h=>gap(a,h))):1e9;
+ const D=G.decoy;if(D){const dg=Math.max(0,dist(D)-a.r)/BIN;
+  if(dg<hd){if(a.ws.some(w=>isRanged(w)&&dg<=w.rng)){G.decoy=null;log(`${a.name} dispara contra la figura fantasma, que se desvanece.`,"ai");return true}
+   const r=toward(D);log(`${a.name} va a por la figura fantasma.`,"ai");if(r)await aiMove(a,r.pts,r.end);
+   if(near(D)){G.decoy=null;log(`${a.name} alcanza la figura fantasma, que se desvanece.`,"ai")}return true}}
+ const P=G.pher;if(P&&P.round===G.round&&P.id!==a.id){const B=actor(P.id);if(B&&!B.ko()&&gap(a,B)<=hd){
+  const hit=async(kind,o)=>{const A=actor(a.id),T=actor(P.id);if(!A||A.ko()||!T||T.ko())return;await fight(A,T,kind,o);endDice();paint()};
+  log(`${a.name} trata a ${B.name} como a un héroe (feromonas).`,"ai");
+  if(a.ws.some(isMelee)&&gap(a,B)<=CONTACT+.01)await hit("melee",{charge:false});
+  else if(canShoot(a,B,true))await hit("shoot",{hold:true});
+  else{const c=a.ws.some(isMelee)?chargePath(a,B):null;
+   if(c&&c.ok){await aiMove(a,c.pts,c.end);await hit("melee",{charge:true,cd:pathLen(c.pts)/BIN})}else{const r=toward(B);if(r)await aiMove(a,r.pts,r.end)}}
+  return true}}
+ return false}
 const clampR=(p,a,R)=>{const dx=p[0]-a.x,dy=p[1]-a.y,L=Math.hypot(dx,dy);return L<=R?p:[a.x+dx/L*R,a.y+dy/L*R]};
 /* Escabullirse (Simple Skill de las Core Rules; regla de la casa de Nacho): con un enemigo trabado (a 1″ o menos) se hace
    una tirada de Destreza. Si la pasa, el héroe puede moverse hasta D3″; el movimiento sigue la regla de 1″ (acabar a más de
@@ -1339,7 +1407,7 @@ async function applySpell(a,sp,S,tg){
  if(S.hits&&S.kind==="enemy"){const T=actor(tg[0]);if(T&&!T.ko()){const dx=S.destr&&keepsHalf(T)?1:0;if(dx)log(`${sp.es}: Destructivo, AP(+1) porque ${T.name} conserva más de la mitad de su tamaño.`,"sho");await autoHits(`${a.name} · ${sp.es}`,T,S.hits,S.ap+dx,{spell:true,reap:/Cosecha/i.test(sp.fx)})}return}
  const names=tg.map(i=>(actor(i)||{name:i}).name).join(", ");
  log(`Efecto a mano de ${sp.es}${names?` sobre ${names}`:""}: ${sp.fx}`,"hr")}
-function chestsSVG(){return(G.chests||[]).map(t=>`<g class="tv-chest ${t.st}" data-chest="${t.id}" transform="translate(${t.x} ${t.y})" role="button" aria-label="Cofre"><circle r="15" class="tv-chbg"/>${t.st==="open"?'<circle r="18" class="tv-chglow"/>':""}${t.st==="open"?'<g class="tv-openb" transform="translate(11 -11)"><circle r="6"/><text y="3.6">!</text></g>':""}${t.rev?'<g class="tv-revb" transform="translate(-11 -11)"><circle r="5.5"/><path d="M-3.2 0Q0-3.4 3.2 0Q0 3.4-3.2 0Z"/><circle r="1.3"/></g>':""}<rect x="-9" y="-6" width="18" height="12" rx="2" class="tv-chbox"/><path d="M-9 -1H9" class="tv-chl"/>${t.st==="closed"?'<rect x="-2.5" y="-1.5" width="5" height="5" rx="1" class="tv-chlock"/>':""}</g>`).join("")}
+function chestsSVG(){return(G.noise||[]).map(m=>`<g class="tv-noise" transform="translate(${m.x} ${m.y})" aria-label="Marcador de ruido"><circle r="11" fill="rgba(255,196,90,.3)" stroke="#ffd27a" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" fill="#fff3d6">♪</text></g>`).join("")+(G.decoy?`<g class="tv-decoy" transform="translate(${G.decoy.x} ${G.decoy.y})" aria-label="Figura fantasma"><circle r="11" fill="rgba(180,200,255,.35)" stroke="#cfe0ff" stroke-width="2" stroke-dasharray="4 3"/><text y="5" text-anchor="middle" font-size="14" fill="#eaf1ff">?</text></g>`:"")+(G.chests||[]).map(t=>`<g class="tv-chest ${t.st}" data-chest="${t.id}" transform="translate(${t.x} ${t.y})" role="button" aria-label="Cofre"><circle r="15" class="tv-chbg"/>${t.st==="open"?'<circle r="18" class="tv-chglow"/>':""}${t.st==="open"?'<g class="tv-openb" transform="translate(11 -11)"><circle r="6"/><text y="3.6">!</text></g>':""}${t.rev?'<g class="tv-revb" transform="translate(-11 -11)"><circle r="5.5"/><path d="M-3.2 0Q0-3.4 3.2 0Q0 3.4-3.2 0Z"/><circle r="1.3"/></g>':""}<rect x="-9" y="-6" width="18" height="12" rx="2" class="tv-chbox"/><path d="M-9 -1H9" class="tv-chl"/>${t.st==="closed"?'<rect x="-2.5" y="-1.5" width="5" height="5" rx="1" class="tv-chlock"/>':""}</g>`).join("")}
 function chestHTML(){const t=(G.chests||[]).find(x=>x.id===U.chest);if(!t)return"";const c=t.c;
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="chclose"></div><section class="tv-hmod tv-chmod" role="dialog" aria-modal="true" aria-label="Cofre"><button type="button" class="tv-ix" data-tv="chclose" aria-label="Cerrar">×</button><p class="tv-lab">Cofre</p>${c?`<b class="tv-in">${esc(c.title)}</b><p class="tv-rtext">${esc(c.text)}</p>`:`<b class="tv-in">Cofre cerrado</b><p class="tv-sub">Un héroe a 6″ o menos puede intentar abrirlo con una tirada de Voluntad. A 1″ o menos se abre sin tirada.</p>`}${t.st==="taken"?`<p class="tv-sub">Ya recogido.</p>`:t.st==="open"?`<p class="tv-sub">Abierto: un héroe tiene que llegar a 1″ para recoger lo que hay dentro.</p>`:""}</section></div>`}
 /* Recompensas al escapar (misma tabla que la misión 1): principal 2×D, secundario D, Heraldo 2×D+1, máximo 5×D; oro 5×D (+5 con el Heraldo). */
@@ -1807,9 +1875,12 @@ async function aiCaster(a){const X=ruleN(a.rules,"Caster");if(!X||a.ko()||a.sh()
 async function runAI(){if(U.busy)return;U.busy=true;G.phase="ai";G.aiDone=[];G.aiTot=liveUnits().length;paint();
  const W=ms=>sleep(REDUCE?0:ms);
  await W(1000);
- for(;;){if(G.over)break;const n=nextAI();if(!n)break;let a=n.u;a.g.act=true;U.sel=a.id;await sporeCheck(a);await danRoll(a.id,null);if(a.ko()){G.aiDone.push(a.id);save();paint();continue}
+ for(;;){if(G.over)break;const n=nextAI();if(!n)break;let a=n.u;a.g.act=true;U.sel=a.id;await sporeCheck(a);await danRoll(a.id,null);
+  if(!a.ko()&&a.g.poison){const d=d6();if(d>=4){wound(a,1);log(`${a.name} sufre 1 herida por el veneno (${d}).`,"ok")}else{a.g.poison=false;log(`${a.name} se libra del veneno (${d}).`,"ai")}a=actor(a.id)}
+  if(a.ko()){G.aiDone.push(a.id);save();paint();continue}
   await aiCaster(a);if(G.over)break;
-  let pl=lurePlan(a)||aiPlan(a);if(pl.k==="rush"&&await etherealJump(a)){a=actor(a.id);pl=lurePlan(a)||aiPlan(a)}
+  if(!a.ko()&&await aiMarks(actor(a.id))){G.aiDone.push(a.id);save();paint();await W(900);continue}
+  let pl=aiPlan(a);if(pl.k==="rush"&&await etherealJump(a)){a=actor(a.id);pl=aiPlan(a)}
   G.aiCur={id:a.id,k:pl.k,why:pl.why,t:pl.t?pl.t.name:""};paint();
   if(!["rush","idle","rally"].includes(pl.k))await camFrame(aiPts(a,pl),700);   /* zoom solo en combates (disparo o cuerpo a cuerpo), no al moverse */
   await W(1800);
@@ -1934,7 +2005,7 @@ function overlay(){let s="";const gh=G.cur>=0?G.heroes[G.cur]:null,a=gh?actor(gh
     s+=`<polyline points="${r.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" class="tv-path"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="${a.r}" class="tv-ghost"/><g transform="translate(${((e[0]+b[0])/2).toFixed(1)} ${((e[1]+b[1])/2).toFixed(1)})"><rect x="-30" y="-11" width="60" height="22" rx="11" class="tv-pill"/><text class="tv-pt" y="4">${inch(d)}${r.cut?" · máx.":""}</text></g>`}}}
   if(st==="tele"){const R2=G.act.lim*BIN;s+=`<circle cx="${a.x}" cy="${a.y}" r="${R2}" class="tv-rr"/>`;
    if(U.dest){let dx=U.dest[0]-a.x,dy=U.dest[1]-a.y;const Lx=Math.hypot(dx,dy);if(Lx>R2){dx*=R2/Lx;dy*=R2/Lx}s+=`<line x1="${a.x}" y1="${a.y}" x2="${(a.x+dx).toFixed(1)}" y2="${(a.y+dy).toFixed(1)}" class="tv-path"/><circle cx="${(a.x+dx).toFixed(1)}" cy="${(a.y+dy).toFixed(1)}" r="${a.r}" class="tv-ghost"/>`}}
-  if(st==="throw"){const R2=12*BIN;s+=`<circle cx="${a.x}" cy="${a.y}" r="${R2}" class="tv-rr"/>`;if(U.dest){const px=U.dest[0],py=U.dest[1];s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${3*BIN}" class="tv-blast"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.5" class="tv-ghost"/>`}}
+  if(st==="throw"){const R2=(G.act.lim||12)*BIN;s+=`<circle cx="${a.x}" cy="${a.y}" r="${R2}" class="tv-rr"/>`;if(U.dest){const px=U.dest[0],py=U.dest[1];s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${3*BIN}" class="tv-blast"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.5" class="tv-ghost"/>`}}
   if(st==="chg")chargeTargets(a).forEach(({u,c})=>{s+=`<polyline points="${c.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" class="tv-cpath"/><circle cx="${u.x}" cy="${u.y}" r="${u.r+9}" class="tv-tg chg" data-tv="tgt" data-id="${u.id}"/>`});
   if(st==="atk")atkTargets(a).forEach(u=>{s+=`<circle cx="${u.x}" cy="${u.y}" r="${u.r+9}" class="tv-tg chg" data-tv="tgt" data-id="${u.id}"/>`});
   if(st==="shoot"){const w0=rwOf(a,G.act),mx=w0?w0.rng+rngMod(a):0;if(mx>0)s+=`<circle cx="${a.x}" cy="${a.y}" r="${(Math.min(mx,night()?12:99)*BIN+a.r).toFixed(1)}" class="tv-rng"/>`;
@@ -2364,7 +2435,7 @@ function actPanel(){const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,A=G.act;
  const k=A.k,lab=(ACTS.find(x=>x[0]===k)||[0,"Habilidad"])[1];
  if(A.st==="fight")return`<div class="tv-box"><b>${lab} · en curso</b><p>Se resuelve el combate: sigue los dados en la bandeja.</p></div>`;
  if(A.st==="atk"){const t=atkTargets(a);return`<div class="tv-box"><b>Atacar · cuerpo a cuerpo</b><p>${t.length?"Toca el enemigo al que golpea (marcado en rojo). No carga: sin bonos de carga.":"No hay ningún enemigo a "+CT+" o menos."}</p>${wpnPick(a,A)}<div class="tv-tlist">${t.map(u=>`<button type="button" class="tv-tgt" data-tv="tgt" data-id="${u.id}"><b>${esc(u.name)}</b><small>a ${inch(gap(a,u))}</small><span class="tv-ii" role="button" tabindex="0" title="Ver la ficha" data-tv="uinfo" data-id="${u.id}">ⓘ</span></button>`).join("")}</div><div class="tv-row">${cxl(A)}</div></div>`}
- if(A.st==="throw"){return`<div class="tv-box"><b>${esc(h.name)} lanza un objeto · hasta 12″</b><p>Toca en el tablero el punto donde cae. El círculo marca los 3″ de efecto.</p><div class="tv-row"><button type="button" class="tv-btn" data-tv="throwok" ${U.dest?"":"disabled"}>Lanzar aquí</button><button type="button" class="tv-ghostb" data-tv="thrno">Cancelar</button></div></div>`}
+ if(A.st==="throw"){return`<div class="tv-box"><b>${esc(h.name)} lanza un objeto · hasta ${inch(A.lim||12)}</b><p>Toca en el tablero el punto donde cae. El círculo marca los 3″ de efecto.</p><div class="tv-row"><button type="button" class="tv-btn" data-tv="throwok" ${U.dest?"":"disabled"}>Lanzar aquí</button><button type="button" class="tv-ghostb" data-tv="thrno">Cancelar</button></div></div>`}
  if(A.st==="tele"){return`<div class="tv-box"><b>${esc(h.name)} se coloca · hasta ${inch(A.lim)}</b><p>Toca en el tablero el punto al que se coloca, dentro del círculo.</p><div class="tv-row"><button type="button" class="tv-btn" data-tv="teleok" ${U.dest?"":"disabled"}>Colocarse aquí</button><button type="button" class="tv-ghostb" data-tv="teleno">No moverse</button></div></div>`}
  if(A.st==="move"){const lim=moveLim(a,k);return`<div class="tv-box"><b>${lab} · hasta ${inch(lim)}</b><p>Toca o arrastra en el tablero hasta dónde mueve. El camino rodea casas, muros y árboles.</p>
   <div class="tv-row"><button type="button" class="tv-btn" data-tv="mvok" ${U.dest?"":"disabled"}>${k==="adv"?"Mover y seguir":"Mover aquí"}</button>${k==="adv"&&!A.free?`<button type="button" class="tv-ghostb" data-tv="mvskip">No moverse</button>`:""}${cxl(A)}</div></div>`}
@@ -2586,7 +2657,7 @@ function bindBoard(){const svg=$("#tvMap");if(!svg)return;
   if(PAN&&PAN.id===e.pointerId){const dx=e.clientX-PAN.x,dy=e.clientY-PAN.y;if(!PAN.moved&&Math.hypot(dx,dy)>4)PAN.moved=true;
    if(PAN.moved){const v=vbox(),sc=(svg.getScreenCTM().a)||1;setZoom(v.s,PAN.cx-dx/sc,PAN.cy-dy/sc)}}});
  svg.addEventListener("pointerdown",e=>{if(U.ruler){const p=svgPt(e);if(!p)return;const R=U.ruler;if(!R.a||R.b){R.a=p;R.b=null;R.h=null}else{R.b=p;R.h=null}paintOv();e.preventDefault();return}if(U.busy)return;const tok=e.target.closest("[data-tok]"),id=tok&&tok.dataset.tok,p=svgPt(e);if(!p)return;
-  if(G.phase==="heroes"&&G.act&&G.act.st==="throw"){const tg=G.heroes[G.cur],ta=tg&&actor(tg.id);if(ta){U.dest=clampR(p,ta,12*BIN);paintOv()}e.preventDefault();return}
+  if(G.phase==="heroes"&&G.act&&G.act.st==="throw"){const tg=G.heroes[G.cur],ta=tg&&actor(tg.id);if(ta){U.dest=clampR(p,ta,(G.act.lim||12)*BIN);paintOv()}e.preventDefault();return}
   const gh=G.cur>=0?G.heroes[G.cur]:null,moving=G.phase==="heroes"&&G.act&&(G.act.st==="move"||G.act.st==="tele");
   if(G.phase==="deploy"&&id){U.drag={id,moved:false,dep:true};svg.setPointerCapture(e.pointerId);e.preventDefault();return}
   if(moving&&(!id||id===gh.id)){U.drag={id:gh.id,moved:false};U.dest=p;paintOv();svg.setPointerCapture(e.pointerId);e.preventDefault()}});
@@ -2621,7 +2692,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"reset2":G=G0();U.info="";break;
  case"dif":if(+ds.d>=DIF_LOCK)break;G.d=+ds.d;break;
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
- case"deploy":{const hs=selHeroes();hs.forEach(h=>{EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});eqDeploy();hfSync();
+ case"deploy":{const hs=selHeroes();hs.forEach(h=>{EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});G.decoy=null;G.noise=[];G.pher=null;eqDeploy();hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
   G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
   G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
@@ -2683,8 +2754,8 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"nochain":{const gh=G.heroes[G.cur];if(G.act&&G.act.free)fin(gh,G.act);break}
  case"eqtele":{const gh=G.heroes[G.cur];if(!gh||G.act)return;const a=actor(gh.id),m=eqm(a);if(!m.teleD||!eqUse(gh,"tele",m.teleN))return;G.act={k:"sk",st:"tele",lim:m.teleD,free:true,eq:true};U.dest=null;log(`${a.name} usa su colgante: puede colocarse a ${m.teleD}″ o menos.`,"hr");break}
  case"teleok":{const gh=G.heroes[G.cur],a=actor(gh.id),A=G.act;if(!A||A.st!=="tele"||!U.dest)return;let dx=U.dest[0]-a.x,dy=U.dest[1]-a.y;const Lx=Math.hypot(dx,dy),R2=A.lim*BIN;if(Lx>R2){dx*=R2/Lx;dy*=R2/Lx}
-  const pp=freeSpot(tOut([a.x+dx,a.y+dy]),a.r,a.id);gh.x=pp[0];gh.y=pp[1];log(`${a.name} se coloca ${inch(Math.hypot(pp[0]-a.x,pp[1]-a.y)/BIN)} más allá.`,"hr");U.dest=null;if(A.eq){G.act=null;break}finishAction(gh,"sk");break}
- case"teleno":{const gh=G.heroes[G.cur];U.dest=null;if(G.act&&G.act.eq){gh.eqU.tele--;G.act=null;break}finishAction(gh,"sk");break}
+  const pp=freeSpot(tOut([a.x+dx,a.y+dy]),a.r,a.id);gh.x=pp[0];gh.y=pp[1];log(`${a.name} se coloca ${inch(Math.hypot(pp[0]-a.x,pp[1]-a.y)/BIN)} más allá.`,"hr");U.dest=null;if(A.eq||A.it){G.act=null;break}finishAction(gh,"sk");break}
+ case"teleno":{const gh=G.heroes[G.cur];U.dest=null;if(G.act&&G.act.it){G.act=null;break}if(G.act&&G.act.eq){gh.eqU.tele--;G.act=null;break}finishAction(gh,"sk");break}
  case"rsel":{const R=U.rinfo;if(!R)break;const SX=SKX[ruleInfo(R.l).n],n=SX&&(SX.foe||SX.ally)?(SX.foe||SX.ally).n:1;R.sel=R.sel||[];
   if(R.sel.includes(ds.id))R.sel=R.sel.filter(t=>t!==ds.id);else{R.sel.push(ds.id);if(R.sel.length>n)R.sel.shift()}break}
  case"rx":{if(U.rinfo)U.rinfo.x=+ds.v;break}
@@ -2730,12 +2801,15 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"inv":U.inv=!U.inv;U.invSub=null;break;
  case"invclose":U.inv=false;U.invSub=null;break;
  case"invuse":{const i=G.cur,gh=G.heroes[i];if(!gh)break;const a=actor(gh.id),it=(a.h.inv||[]).find(x=>x.id===ds.id);if(!it||!invOk(gh,i)||itemUsed(gh,it))break;const I=ITEMS[it.k];if(I.act&&freeA(gh)<1){toast("Usar una poción de maná gasta una acción de habilidad.");break}
-  if(I.use==="throw"){if(freeA(gh)<1){toast("Lanzar una bomba gasta una acción.");break}U.inv=false;U.invSub=null;G.act={k:"item",st:"throw",item:it.id,lim:12,wi:0,paid:false};U.dest=null;break}
+  if(I.use==="throw"){if(freeA(gh)<1){toast("Lanzar una bomba gasta una acción.");break}U.inv=false;U.invSub=null;G.act={k:"item",st:"throw",item:it.id,lim:I.r||12,wi:0,paid:false};U.dest=null;break}
   if(I.use==="self"){U.invSub=null;useItem(gh,a,it,a);break}
   U.invSub=U.invSub&&U.invSub.id===it.id?null:{id:it.id};break}
- case"invtgt":{const i=G.cur,gh=G.heroes[i];if(!gh||!invOk(gh,i))break;const a=actor(gh.id),it=(a.h.inv||[]).find(x=>x.id===ds.id),t=actor(ds.h);if(!it||itemUsed(gh,it)||!t||t.ko()||(t.id!==a.id&&gap(a,t)>1.01))break;U.inv=false;U.invSub=null;useItem(gh,a,it,t);break}
+ case"invtgt":{const i=G.cur,gh=G.heroes[i];if(!gh||!invOk(gh,i))break;const a=actor(gh.id),it=(a.h.inv||[]).find(x=>x.id===ds.id);if(!it||!itemOk(gh,i,it))break;const I=ITEMS[it.k],R=(I.r||1)+.01;
+  const t=actor(ds.h);if(!t)break;
+  if(I.use==="ally"&&(t.ko()||(t.id!==a.id&&gap(a,t)>R)))break;if(I.use==="unit"&&(t.kind!=="u"||t.ko()||gap(a,t)>R))break;if(I.use==="revive"&&(!t.ko()||gap(a,t)>R))break;
+  U.inv=false;U.invSub=null;useItem(gh,a,it,t);break}
  case"invcorner":{const i=G.cur,gh=G.heroes[i];if(!gh||!invOk(gh,i))break;const a=actor(gh.id),it=(a.h.inv||[]).find(x=>x.id===ds.id);if(!it||itemUsed(gh,it))break;U.inv=false;U.invSub=null;useItem(gh,a,it,a,+ds.c);break}
- case"throwok":{const gh=G.heroes[G.cur],a=gh&&actor(gh.id),A=G.act;if(!a||!A||A.st!=="throw"||!U.dest)break;const it=(a.h.inv||[]).find(x=>x.id===A.item);if(!it){G.act=null;U.dest=null;break}throwAt(a,it,clampR(U.dest,a,12*BIN));a.h.inv=a.h.inv.filter(x=>x.id!==it.id);U.dest=null;finishAction(gh,"item");save();paint();break}
+ case"throwok":{const gh=G.heroes[G.cur],a=gh&&actor(gh.id),A=G.act;if(!a||!A||A.st!=="throw"||!U.dest)break;const it=(a.h.inv||[]).find(x=>x.id===A.item);if(!it||itemUsed(gh,it)){G.act=null;U.dest=null;break}throwAt(a,it,clampR(U.dest,a,(A.lim||12)*BIN));a.h.inv=a.h.inv.filter(x=>x.id!==it.id);itemMark(gh,it.k);U.dest=null;finishAction(gh,"item");save();paint();break}
  case"thrno":G.act=null;U.dest=null;break;
  case"restart":{const d=G.d,hs=G.hsel;G=G0();G.d=d;G.hsel=hs;U.ask=null;U.wave=null;U.prim=null;U.dice=null;U.evfx=null;U.busy=false;U.chest=null;U.ban=null;U.wilAsk=null;act("deploy");return}
  case"skill":{const R=U.rinfo;if(R&&R.l===ds.n&&R.o===ds.o)U.rinfo=null;else U.rinfo={l:ds.n,o:ds.o,sel:[]};break}
@@ -2771,7 +2845,12 @@ function act(k,b){const ds=b&&b.dataset||{};
  default:return}
  save();paint()}
 /* Tras una acción: puede hacer otra gastando 3 de poder (una sola), o terminar. */
-function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free){gh.done=(gh.done||[]).concat(k);gh.lk=k}G.act=null;U.dest=null;const h=heroOf(gh);
+/* Vino del vencedor: si en su acción cae una unidad enemiga, puede moverse hasta 6″ (una vez). */
+function eqConquest(gh){const c=(gh.fx||[]).find(e=>e.k==="conq");if(!c||G.over||G.phase!=="heroes")return false;
+ const n=liveUnits().length,a=actor(gh.id);if(n>=c.n){c.n=n;return false}
+ gh.fx=gh.fx.filter(e=>e!==c);if(!a||a.ko())return false;
+ G.act={k:"adv",st:"move",free:true,lim:6,wi:0};U.dest=null;log(`${a.name} puede moverse hasta 6″ (Vino del vencedor).`,"hr");save();paint();return true}
+function finishAction(gh,k,rest,free){if(G.phase==="heroes"){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y}}if(free||k!=="adv")gh.advShot=false;if(!free){gh.done=(gh.done||[]).concat(k);gh.lk=k}if(eqConquest(gh))return;G.act=null;U.dest=null;const h=heroOf(gh);
  if(!free&&!rest&&!G.over&&G.phase==="heroes"&&(k==="shoot"||k==="atk"||k==="chg")){const a2=actor(gh.id);if(a2&&!a2.ko()&&h&&!hfKo(h)&&has(a2,"Harassing")&&gh.hrR!==G.round){gh.hrR=G.round;G.act={k:"adv",st:"move",free:true,lim:3,wi:0};log(`${h.name} puede moverse hasta 3″ más (Acoso).`,"hr");save();paint();return}}
  /* Descansar: no se puede hacer nada más (ni antes ni después). Si ya no quedan acciones, termina salvo que pueda pagar la extra
     o que le quede el disparo de Avanzar (solo si tiene arma a distancia y algún enemigo a tiro y a la vista). */

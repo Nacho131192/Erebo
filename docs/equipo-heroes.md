@@ -25,6 +25,10 @@ Pedido por Nacho el 2026-12-02. **Regla de la casa.** Ya está en el motor (`src
 - **Nivel mínimo:** Tier 1 → 1, Tier 2 → 5, Tier 3 → 10, Tier 4 → 15, Tier 5 → 17. Lo de las Voces pide el nivel de su propio tier (sus escudos, armaduras y accesorios son Maestra: 15). Las armas iniciales no piden nivel.
 - **Firme:** +1 a la Voluntad. **Proteger:** una vez por ronda, cuando un Héroe aliado a 3″ o menos recibe impactos, puedes interponerte: ese aliado suma +2 a la Defensa contra ellos (máximo +5). Solo contra ataques con armas.
 
+## Ficha de cada objeto (norma de Nacho, 2026-12-02)
+
+En cualquier pantalla (equipo, tienda, inventario…): **nombre, descripción y después el efecto**. Además: tipo, tier, nivel mínimo, manos, arma de apoyo, clases y precio (provisional). `EQ.ficha(nombre)` devuelve esos datos; los consumibles no tienen tier ni piden nivel y son de un solo uso.
+
 ## Cómo lo usa el motor
 
 - El héroe guarda `h.eq = {armadura, armas:[], escudo, anillos:[], colgante}` con los nombres del catálogo.
@@ -54,5 +58,5 @@ Cofres, repetir cofre, oro, experiencia, repetir dado, ojo atento, trampas, alca
 ## Auditoría del 2026-12-02
 
 - Las 16 reglas de arma sin texto se definieron como regla de la casa (aprobadas por Nacho) y ya están programadas; textos en `creador.js` (`RG`).
-- Sin descripción: las 435 armas de tienda y las 26 iniciales, los 72 anillos y colgantes que no son de Voz (solo tienen efecto) y los 3 escudos originales sin tier (largo, grande, pintado).
+- Todos los objetos tienen descripción (textos en `docs/descripciones/`).
 - Corregido: Anticobertura, Amplificador de hechizos y Segar no se reconocían; la Parada y el Afianzado de las armas no protegían.

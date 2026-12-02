@@ -1,0 +1,72 @@
+Anillo de la herradura|Un clavo de herradura doblado alrededor del dedo.
+Anillo del avaro|Aprieta un poco más cada vez que pierdes una moneda.
+Anillo del ojo atento|Un ojo diminuto grabado que parece parpadear.
+Anillo del regateo|Cobre gastado de tanto frotarlo ante un mercader.
+Anillo del carnero|Dos cuernos enroscados que piden embestir.
+Anillo del halcón joven|Una pluma de metal para quien aún está aprendiendo a mirar lejos.
+Anillo del aprendiz|El primer anillo que entrega un maestro, con sus iniciales.
+Anillo de la disciplina|Liso y pesado; recuerda cada hora de entrenamiento.
+Colgante de la pluma|Una pluma blanca que nunca se moja.
+Colgante del roble|Una bellota engastada en cuero.
+Colgante del guardián|Un escudo en miniatura que se calienta ante el peligro.
+Colgante de la víbora|Un colmillo hueco con el antídoto dentro.
+Colgante del valor|Una medalla sin nombre, ganada por alguien.
+Colgante de la brasa|Un ascua que no se consume en su jaula de hierro.
+Colgante del herborista|Bolsita de hierbas secas que huele a casa.
+Colgante del buhonero|Una llave de carromato que siempre trae algo de regalo.
+Anillo de la segunda llave|Dos llaves cruzadas: si una no abre, está la otra.
+Anillo del pie cauto|Hace cosquillas justo antes de pisar donde no se debe.
+Anillo del cronista|Con él cuesta olvidar lo aprendido.
+Anillo del colmillo|Un diente de lobo engastado, siempre hacia fuera.
+Anillo de la rabia|Piedra roja que se oscurece con cada herida.
+Anillo del pulso firme|Quien lo lleva deja de temblar.
+Anillo del rastro claro|Aparta de la vista las ramas y las excusas.
+Anillo del eco|Repite tu voz un poco más allá de donde llega.
+Colgante del cabrero|Un cencerro mudo de quien anda por riscos sin mirar.
+Colgante del parpadeo|Un cristal que a veces no está donde lo dejaste.
+Colgante del musgo|Musgo vivo prensado en resina.
+Colgante de sal|Un nudo de sal gruesa contra lo que susurra.
+Colgante de la salamandra|Una salamandra de bronce, tibia al tacto.
+Colgante del estandarte|Un jirón de una bandera que no cayó.
+Colgante hambriento|Tiene una boca pequeña que no se sacia.
+Anillo del trébol de hierro|Cuatro hojas forjadas por un herrero supersticioso.
+Anillo del dado torcido|Un dado diminuto con una esquina limada.
+Anillo del toro|Aro grueso que pide tomar carrerilla.
+Anillo del halcón|Ojo de ámbar que acerca lo lejano.
+Anillo del erudito|Lleva grabada una fórmula que nadie termina de leer.
+Anillo del pozo|Piedra negra y honda que guarda algo de magia.
+Colgante del viento|Un silbato sin sonido que empuja por la espalda.
+Colgante del danzante|Cascabel que solo suena cuando ya te has movido.
+Colgante del buey|Un yugo diminuto de hierro viejo.
+Colgante de obsidiana|Lasca negra que se traga los hechizos.
+Colgante del manantial|Una gota de agua clara que nunca se evapora.
+Colgante del curandero|Un mortero en miniatura con restos de ungüento.
+Colgante de la mirada|Un ojo de vidrio que sostiene la mirada a cualquiera.
+Colgante de la deuda|Una moneda partida: la otra mitad la tiene quien te espera.
+Anillo del cerrajero|Una ganzúa enrollada con mucho oficio.
+Anillo del depredador|Garra curva que se cierra al oler sangre.
+Anillo de la última sangre|Despierta cuando te queda poco que perder.
+Anillo del francotirador|Una cruz fina grabada para contar la distancia.
+Anillo sin velos|Aro de cristal que ignora muros pequeños y cortinas.
+Anillo del archimago|Tres piedras que se encienden por turnos.
+Colgante del umbral|Un marco de puerta diminuto: cruza y estás en otro sitio.
+Colgante del trol|Un trozo de piel verde que sigue creciendo.
+Colgante de la chispa|Una chispa atrapada esperando a que haga falta.
+Colgante del bastión|Una torre de hierro que no se mueve ni al agitarla.
+Colgante del capitán|El silbato de un capitán al que siempre obedecían.
+Colgante del alquimista|Frasco sellado que cada mañana aparece lleno.
+Colgante del espanto|Una máscara pequeña que da más miedo cuanto más se mira.
+Anillo de la Fortuna Ciega|Una venda de oro sobre una piedra que lo ve todo.
+Anillo del Destino Roto|Está partido y unido con plata; lo escrito puede cambiarse.
+Anillo del Ariete Viejo|Fundido con el hierro de un ariete que derribó tres puertas.
+Anillo del Horizonte|Al mirarlo, lo lejano parece al alcance de la mano.
+Anillo de las Tres Lunas|Tres medias lunas que crecen cada noche.
+Anillo del Primer Héroe|Nadie recuerda su nombre, pero el anillo recuerda lo que sabía.
+Colgante del Vendaval|Quien lo lleva camina como si el viento le debiera un favor.
+Corazón del Gigante|Una piedra roja que late muy despacio.
+Lágrima del Fénix|Una gota dorada que quema justo antes de salvarte.
+Ojo del Silencio|Donde mira, las palabras de poder se apagan.
+Núcleo del Olvido|Un trozo de la nada que recuerda por ti cómo seguir.
+Colgante del Pacto|Da lo prometido y se cobra un poco cada día.
+Colgante de la Vigilia|La campanilla de los Custodios: no deja dormir al miedo.
+Anillo del Libro Mayor|Sello del Mercado; cada moneda queda apuntada a tu favor.

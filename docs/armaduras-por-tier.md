@@ -2,7 +2,7 @@
 
 > **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
 
-Versión del 2026-12-02. Reglas aprobadas por Nacho; nombres y precios, propuesta de la casa. Mismo sistema que `docs/escudos-por-tier.md`. Las cuatro de la tienda original (ligera, media, pesada y protección mística) conservan nombre y precio y van en el Tier 1. **Nada está programado** en el tablero ni cargado en la tienda.
+Versión del 2026-12-02. Reglas aprobadas por Nacho; nombres y precios, propuesta de la casa. Mismo sistema que `docs/escudos-por-tier.md`. Las cuatro de la tienda original (ligera, media, pesada y protección mística) conservan nombre y precio y van en el Tier 1. Programado en el motor (`docs/equipo-heroes.md`); sin cargar en la tienda.
 
 ## Cómo funciona
 
@@ -49,81 +49,82 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 
 ## Tier 1 · Corriente (8 armaduras · nivel 1+)
 
-| Tipo | Armadura | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Ligera | Armadura ligera | Defensa(1) | 85 g | 110 g | 155 g | La original de la tienda: cuero endurecido. |
-| Ligera | Gambesón acolchado | Defensa(1) contra disparos, Abrigo | 70 g | 90 g | 125 g | Capas de lino y lana cosidas muy apretadas. |
-| Media | Armadura media | Defensa(2), Pesado | 215 g | 280 g | 410 g | La original de la tienda: cota y peto. |
-| Media | Cota de anillas | Defensa(1), Afianzado(1) | 150 g | 195 g | 270 g | Malla larga que frena el primer golpe de una carga. |
-| Pesada | Armadura pesada | Defensa(3), Muy pesado | 260 g | 340 g | 500 g | La original de la tienda: placas completas. |
-| Pesada | Coraza de forja | Defensa(2), Pesado, Firme | 240 g | 310 g | 430 g | Peto grueso de herrero de pueblo. |
-| Mística | Protección mística | Resguardo(6+) | 110 g | 145 g | 205 g | La original de la tienda: un amuleto cosido al forro. |
-| Mística | Túnica bordada | Resistencia a hechizos(5+) | 100 g | 130 g | 180 g | Hilo de plata en el dobladillo. |
+| Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Ligera | Armadura ligera | La original de la tienda: cuero endurecido. | Defensa(1) | 85 g | 110 g | 155 g |
+| Ligera | Gambesón acolchado | Capas de lino y lana cosidas muy apretadas. | Defensa(1) contra disparos, Abrigo | 70 g | 90 g | 125 g |
+| Media | Armadura media | La original de la tienda: cota y peto. | Defensa(2), Pesado | 215 g | 280 g | 410 g |
+| Media | Cota de anillas | Malla larga que frena el primer golpe de una carga. | Defensa(1), Afianzado(1) | 150 g | 195 g | 270 g |
+| Pesada | Armadura pesada | La original de la tienda: placas completas. | Defensa(3), Muy pesado | 260 g | 340 g | 500 g |
+| Pesada | Coraza de forja | Peto grueso de herrero de pueblo. | Defensa(2), Pesado, Firme | 240 g | 310 g | 430 g |
+| Mística | Protección mística | La original de la tienda: un amuleto cosido al forro. | Resguardo(6+) | 110 g | 145 g | 205 g |
+| Mística | Túnica bordada | Hilo de plata en el dobladillo. | Resistencia a hechizos(5+) | 100 g | 130 g | 180 g |
 
 ## Tier 2 · Curtida (8 armaduras · nivel 5+)
 
-| Tipo | Armadura | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Ligera | Cuero tachonado | Defensa(1), Desviar(1) | 135 g | 175 g | 245 g | Tachones de hierro sobre cuero doble. |
-| Ligera | Capa de rastreador | Defensa(1), Velo | 145 g | 190 g | 260 g | Teñida del color del monte. |
-| Media | Brigantina | Defensa(2), Pesado, Firme | 260 g | 340 g | 470 g | Láminas remachadas bajo la tela. |
-| Media | Cota de escamas | Defensa(2), Pesado, Abrigo | 255 g | 330 g | 460 g | Escamas de bronce solapadas. |
-| Pesada | Placas de guarnición | Defensa(3), Muy pesado, Afianzado(1) | 310 g | 405 g | 560 g | Las de los sargentos del Muro. |
-| Pesada | Arnés claveteado | Defensa(2), Pesado, Espinas | 295 g | 385 g | 530 g | Púas en hombros y brazales. |
-| Mística | Manto de ceniza | Resguardo(6+), Velo | 165 g | 215 g | 295 g | Se confunde con el humo. |
-| Mística | Hábito de vigilia | Resguardo(6+), Firme | 155 g | 200 g | 280 g | El de quien pasa las noches en vela. |
+| Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Ligera | Cuero tachonado | Tachones de hierro sobre cuero doble. | Defensa(1), Desviar(1) | 135 g | 175 g | 245 g |
+| Ligera | Capa de rastreador | Teñida del color del monte. | Defensa(1), Velo | 145 g | 190 g | 260 g |
+| Media | Brigantina | Láminas remachadas bajo la tela. | Defensa(2), Pesado, Firme | 260 g | 340 g | 470 g |
+| Media | Cota de escamas | Escamas de bronce solapadas. | Defensa(2), Pesado, Abrigo | 255 g | 330 g | 460 g |
+| Pesada | Placas de guarnición | Las de los sargentos del Muro. | Defensa(3), Muy pesado, Afianzado(1) | 310 g | 405 g | 560 g |
+| Pesada | Arnés claveteado | Púas en hombros y brazales. | Defensa(2), Pesado, Espinas | 295 g | 385 g | 530 g |
+| Mística | Manto de ceniza | Se confunde con el humo. | Resguardo(6+), Velo | 165 g | 215 g | 295 g |
+| Mística | Hábito de vigilia | El de quien pasa las noches en vela. | Resguardo(6+), Firme | 155 g | 200 g | 280 g |
 
 ## Tier 3 · Selecta (8 armaduras · nivel 10+)
 
-| Tipo | Armadura | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Ligera | Cuero de bestia | Defensa(1), Desviar(1), Regeneración | 230 g | 300 g | 415 g | Piel que aún cierra sus propios cortes. |
-| Ligera | Jubón de sombras | Defensa(1), Velo, Escurridizo | 205 g | 265 g | 370 g | Sin una sola hebilla que suene. |
-| Media | Cota enana | Defensa(2), Desviar(1) | 330 g | 430 g | 595 g | Anillas pequeñas y sin peso de más. |
-| Media | Peto bruñido | Defensa(2), Pesado, Resistencia a hechizos(5+) | 310 g | 405 g | 560 g | Acero pulido que escupe parte de la magia. |
-| Pesada | Armadura de bastión | Defensa(3), Muy pesado, Desviar(1) | 400 g | 520 g | 720 g | Placas curvas donde las puntas resbalan. |
-| Pesada | Placas del juramento | Defensa(3), Muy pesado, Proteger | 390 g | 505 g | 700 g | Quien las viste promete ponerse delante. |
-| Mística | Túnica de runas | Resguardo(5+) | 230 g | 300 g | 415 g | Runas de guarda en cada costura. |
-| Mística | Faja del asceta | Defensa(1), Resguardo(6+), Pie veloz | 240 g | 310 g | 430 g | Vendas de entrenamiento escritas con oraciones. |
+| Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Ligera | Cuero de bestia | Piel que aún cierra sus propios cortes. | Defensa(1), Desviar(1), Regeneración | 230 g | 300 g | 415 g |
+| Ligera | Jubón de sombras | Sin una sola hebilla que suene. | Defensa(1), Velo, Escurridizo | 205 g | 265 g | 370 g |
+| Media | Cota enana | Anillas pequeñas y sin peso de más. | Defensa(2), Desviar(1) | 330 g | 430 g | 595 g |
+| Media | Peto bruñido | Acero pulido que escupe parte de la magia. | Defensa(2), Pesado, Resistencia a hechizos(5+) | 310 g | 405 g | 560 g |
+| Pesada | Armadura de bastión | Placas curvas donde las puntas resbalan. | Defensa(3), Muy pesado, Desviar(1) | 400 g | 520 g | 720 g |
+| Pesada | Placas del juramento | Quien las viste promete ponerse delante. | Defensa(3), Muy pesado, Proteger | 390 g | 505 g | 700 g |
+| Mística | Túnica de runas | Runas de guarda en cada costura. | Resguardo(5+) | 230 g | 300 g | 415 g |
+| Mística | Faja del asceta | Vendas de entrenamiento escritas con oraciones. | Defensa(1), Resguardo(6+), Pie veloz | 240 g | 310 g | 430 g |
 
 ## Tier 4 · Maestra (8 armaduras · nivel 15+)
 
-| Tipo | Armadura | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Ligera | Malla élfica | Defensa(2) | 300 g | 390 g | 540 g | Ligera como una camisa y dura como una cota. |
-| Ligera | Piel del acechador | Defensa(1), Velo, Regeneración | 310 g | 405 g | 560 g | De una criatura que nadie vio llegar. |
-| Media | Coraza de dragante | Defensa(2), Desviar(1), Abrigo, Firme | 420 g | 545 g | 755 g | Escamas grandes curadas al fuego. |
-| Media | Cota de las mareas | Defensa(2), Regeneración | 430 g | 560 g | 775 g | Malla verdosa sacada de un naufragio. |
-| Pesada | Placas rúnicas | Defensa(3), Pesado, Resistencia a hechizos(4+) | 490 g | 635 g | 880 g | Tan bien forjadas que pesan menos. |
-| Pesada | Armadura del coloso | Defensa(3), Muy pesado, Desviar(1), Espinas | 500 g | 650 g | 900 g | Hecha para alguien más grande que tú. |
-| Mística | Vestiduras del eclipse | Resguardo(5+), Resistencia a hechizos(4+) | 340 g | 440 g | 610 g | Negras por fuera, doradas por dentro. |
-| Mística | Manto de reflejos | Resguardo(5+), Velo | 320 g | 415 g | 575 g | El ojo nunca sabe dónde acaba. |
+| Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Ligera | Malla élfica | Ligera como una camisa y dura como una cota. | Defensa(2) | 300 g | 390 g | 540 g |
+| Ligera | Piel del acechador | De una criatura que nadie vio llegar. | Defensa(1), Velo, Regeneración | 310 g | 405 g | 560 g |
+| Media | Coraza de dragante | Escamas grandes curadas al fuego. | Defensa(2), Desviar(1), Abrigo, Firme | 420 g | 545 g | 755 g |
+| Media | Cota de las mareas | Malla verdosa sacada de un naufragio. | Defensa(2), Regeneración | 430 g | 560 g | 775 g |
+| Pesada | Placas rúnicas | Tan bien forjadas que pesan menos. | Defensa(3), Pesado, Resistencia a hechizos(4+) | 490 g | 635 g | 880 g |
+| Pesada | Armadura del coloso | Hecha para alguien más grande que tú. | Defensa(3), Muy pesado, Desviar(1), Espinas | 500 g | 650 g | 900 g |
+| Mística | Vestiduras del eclipse | Negras por fuera, doradas por dentro. | Resguardo(5+), Resistencia a hechizos(4+) | 340 g | 440 g | 610 g |
+| Mística | Manto de reflejos | El ojo nunca sabe dónde acaba. | Resguardo(5+), Velo | 320 g | 415 g | 575 g |
 
 ## Tier 5 · Legendaria (8 armaduras · nivel 17+)
 
-| Tipo | Armadura | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Ligera | Piel del Primer Lobo | Defensa(2), Regeneración, Pie veloz | 400 g | 520 g | 720 g | Quien la viste vuelve a oler el bosque. |
-| Ligera | Capa de Nadie | Defensa(1), Velo, Desviar(2), Último aliento | 390 g | 505 g | 700 g | No hay registro de quién la cosió. |
-| Media | Cota del Rey Errante | Defensa(2), Desviar(1), Firme, Último aliento | 540 g | 700 g | 970 g | Anillas de una corona fundida. |
-| Media | Escamas de Sierpe Roja | Defensa(2), Desviar(2), Abrigo, Espinas | 530 g | 690 g | 955 g | Aún están tibias. |
-| Pesada | Armadura del Último Muro | Defensa(3), Muy pesado, Proteger, Último aliento | 620 g | 805 g | 1115 g | La que no dio un paso atrás. |
-| Pesada | Placas del Sol Caído | Defensa(3), Pesado, Resistencia a hechizos(3+) | 640 g | 830 g | 1150 g | Guardan luz de antes del Olvido. |
-| Mística | Túnica de Mil Estrellas | Resguardo(4+), Resistencia a hechizos(3+) | 480 g | 625 g | 865 g | Cada punto bordado es una guarda. |
-| Mística | Sudario del Maestro Vacío | Defensa(1), Resguardo(5+), Último aliento | 460 g | 600 g | 830 g | El maestro dejó la ropa y siguió andando. |
+| Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Ligera | Piel del Primer Lobo | Quien la viste vuelve a oler el bosque. | Defensa(2), Regeneración, Pie veloz | 400 g | 520 g | 720 g |
+| Ligera | Capa de Nadie | No hay registro de quién la cosió. | Defensa(1), Velo, Desviar(2), Último aliento | 390 g | 505 g | 700 g |
+| Media | Cota del Rey Errante | Anillas de una corona fundida. | Defensa(2), Desviar(1), Firme, Último aliento | 540 g | 700 g | 970 g |
+| Media | Escamas de Sierpe Roja | Aún están tibias. | Defensa(2), Desviar(2), Abrigo, Espinas | 530 g | 690 g | 955 g |
+| Pesada | Armadura del Último Muro | La que no dio un paso atrás. | Defensa(3), Muy pesado, Proteger, Último aliento | 620 g | 805 g | 1115 g |
+| Pesada | Placas del Sol Caído | Guardan luz de antes del Olvido. | Defensa(3), Pesado, Resistencia a hechizos(3+) | 640 g | 830 g | 1150 g |
+| Mística | Túnica de Mil Estrellas | Cada punto bordado es una guarda. | Resguardo(4+), Resistencia a hechizos(3+) | 480 g | 625 g | 865 g |
+| Mística | Sudario del Maestro Vacío | El maestro dejó la ropa y siguió andando. | Defensa(1), Resguardo(5+), Último aliento | 460 g | 600 g | 830 g |
 
 ## Armaduras de las tres Voces (3)
 
 De nivel Maestra (15+); se ofrecen al héroe que cumpla misiones para esa Voz.
 
-| Voz | Armadura | Tipo | Perfil | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---|---:|---:|---:|---|
-| Custodios (Voz del Muro) | Arnés de la Piedra Quieta | Pesada | Defensa(3), Muy pesado, Firme, Proteger | 450 g | 585 g | 810 g | Lleva engastada una esquirla del Muro. |
-| Mercado | Peto de los Siete Sellos | Media | Defensa(2), Desviar(1), Resistencia a hechizos(4+) | 410 g | 535 g | 740 g | Cada sello es un contrato cumplido. |
-| Filo | Cuero sin Nombre | Ligera | Defensa(1), Velo, Último aliento | 330 g | 430 g | 595 g | Negro mate; no lleva marca de taller. |
+| Voz | Armadura | Descripción | Tipo | Perfil | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---|---:|---:|---:|
+| Custodios (Voz del Muro) | Arnés de la Piedra Quieta | Lleva engastada una esquirla del Muro. | Pesada | Defensa(3), Muy pesado, Firme, Proteger | 450 g | 585 g | 810 g |
+| Mercado | Peto de los Siete Sellos | Cada sello es un contrato cumplido. | Media | Defensa(2), Desviar(1), Resistencia a hechizos(4+) | 410 g | 535 g | 740 g |
+| Filo | Cuero sin Nombre | Negro mate; no lleva marca de taller. | Ligera | Defensa(1), Velo, Último aliento | 330 g | 430 g | 595 g |
 
 ## Pendiente
 
-- Visto bueno de Nacho a nombres y precios.
+- Precios por validar en partida.
+- Cargarlas en la tienda y dibujarlas.
 - Monje, Hechicero y Mago no tienen armadura de Voz (decidido así).
-- Cargarlas en la tienda, programar las reglas y dibujarlas.
+- Efectos en el motor: ya programados (`docs/equipo-heroes.md`).

@@ -2,7 +2,7 @@
 
 > **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
 
-Versión del 2026-12-02. Propuesta de la casa, siguiendo el mismo sistema que `docs/armas-por-tier.md`. Parte de los escudos que ya había en las tiendas originales (ver «Escudos originales», al final). **Nada de esto está programado** en el tablero ni cargado en la tienda (`ITEMS.arm` sigue vacío en `src/template/tienda.js`).
+Versión del 2026-12-02. Propuesta de la casa, siguiendo el mismo sistema que `docs/armas-por-tier.md`. Parte de los escudos que ya había en las tiendas originales (ver «Escudos originales», al final). Programado en el motor (`docs/equipo-heroes.md`); sin cargar en la tienda.
 
 ## Cómo funciona
 
@@ -55,61 +55,61 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 
 ## Tier 1 · Corriente (5 escudos · nivel 1+)
 
-| Escudo | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Escudo común | Defensa(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 85 g | 110 g | 155 g | El escudo de siempre: tablas de pino con canto de hierro. Es el «Escudo» de la tienda original. |
-| Rodela de cuero | Defensa(1) en cuerpo a cuerpo | Las de escudo + Bardo, Pícaro, Brujo | 55 g | 70 g | 100 g | Rodela pequeña de cuero cocido; no para flechas, pero sí cuchilladas. |
-| Broquel de puño | Parada(1) | Las de escudo + Bardo, Pícaro, Brujo | 40 g | 50 g | 70 g | Broquel de hierro del tamaño de un plato, para desviar golpes. |
-| Pavés de leñador | Defensa(1), Atrincherado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 95 g | 125 g | 170 g | Tablón ancho con patas para clavarlo en el suelo. |
-| Escudo grande | Fortificado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 70 g | 90 g | 125 g | Plancha ancha y gruesa que quita fuerza a los golpes que atraviesan armadura. |
+| Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Escudo común | El escudo de siempre: tablas de pino con canto de hierro. Es el «Escudo» de la tienda original. | Defensa(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 85 g | 110 g | 155 g |
+| Rodela de cuero | Rodela pequeña de cuero cocido; no para flechas, pero sí cuchilladas. | Defensa(1) en cuerpo a cuerpo | Las de escudo + Bardo, Pícaro, Brujo | 55 g | 70 g | 100 g |
+| Broquel de puño | Broquel de hierro del tamaño de un plato, para desviar golpes. | Parada(1) | Las de escudo + Bardo, Pícaro, Brujo | 40 g | 50 g | 70 g |
+| Pavés de leñador | Tablón ancho con patas para clavarlo en el suelo. | Defensa(1), Atrincherado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 95 g | 125 g | 170 g |
+| Escudo grande | Plancha ancha y gruesa que quita fuerza a los golpes que atraviesan armadura. | Fortificado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 70 g | 90 g | 125 g |
 
 ## Tier 2 · Curtida (5 escudos · nivel 5+)
 
-| Escudo | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Escudo claveteado | Defensa(1), Impacto(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 115 g | 150 g | 205 g | Clavos de herrar por todo el frente; se usa tanto para golpear como para parar. |
-| Escudo de lágrima | Defensa(1), Afianzado(1) | Clérigo, Explorador, Guerrero, Paladín | 115 g | 150 g | 205 g | Escudo largo en forma de lágrima que se apoya en el suelo ante la carga. |
-| Rodela de púas | Defensa(1) en cuerpo a cuerpo, Parada(2) | Las de escudo + Bardo, Pícaro, Brujo | 110 g | 145 g | 200 g | Rodela con una púa central: lo que no para, lo pincha. |
-| Escudo de corteza | Defensa(1), Resistencia a hechizos(6+) | Bárbaro, Clérigo, Druida, Explorador | 120 g | 155 g | 215 g | Corteza de árbol viejo que se traga parte de la magia que la toca. |
-| Escudo largo | Escudado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 110 g | 145 g | 200 g | Pavés alto que cubre del hombro a la rodilla. |
+| Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Escudo claveteado | Clavos de herrar por todo el frente; se usa tanto para golpear como para parar. | Defensa(1), Impacto(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 115 g | 150 g | 205 g |
+| Escudo de lágrima | Escudo largo en forma de lágrima que se apoya en el suelo ante la carga. | Defensa(1), Afianzado(1) | Clérigo, Explorador, Guerrero, Paladín | 115 g | 150 g | 205 g |
+| Rodela de púas | Rodela con una púa central: lo que no para, lo pincha. | Defensa(1) en cuerpo a cuerpo, Parada(2) | Las de escudo + Bardo, Pícaro, Brujo | 110 g | 145 g | 200 g |
+| Escudo de corteza | Corteza de árbol viejo que se traga parte de la magia que la toca. | Defensa(1), Resistencia a hechizos(6+) | Bárbaro, Clérigo, Druida, Explorador | 120 g | 155 g | 215 g |
+| Escudo largo | Pavés alto que cubre del hombro a la rodilla. | Escudado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 110 g | 145 g | 200 g |
 
 ## Tier 3 · Selecta (5 escudos · nivel 10+)
 
-| Escudo | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Escudo de torre | Defensa(2), Pesado | Guerrero, Paladín | 190 g | 245 g | 340 g | Muro portátil de roble y hierro; casi tapa al que lo lleva. |
-| Escudo del centinela | Defensa(1), Proteger | Clérigo, Guerrero, Paladín | 175 g | 230 g | 315 g | Escudo de quien se pone delante de los demás. |
-| Égida bruñida | Defensa(1), Desviar(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 200 g | 260 g | 360 g | Acero pulido en curva: las puntas resbalan en vez de entrar. |
-| Broquel de duelista | Defensa(1) en cuerpo a cuerpo, Parada(3), Represalia | Las de escudo + Bardo, Pícaro, Brujo | 180 g | 235 g | 325 g | Broquel de esgrima con el borde afilado. |
-| Escudo pintado | Esquiva | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 180 g | 235 g | 325 g | Pintado con una cara espantosa que hace dudar a quien apunta. |
+| Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Escudo de torre | Muro portátil de roble y hierro; casi tapa al que lo lleva. | Defensa(2), Pesado | Guerrero, Paladín | 190 g | 245 g | 340 g |
+| Escudo del centinela | Escudo de quien se pone delante de los demás. | Defensa(1), Proteger | Clérigo, Guerrero, Paladín | 175 g | 230 g | 315 g |
+| Égida bruñida | Acero pulido en curva: las puntas resbalan en vez de entrar. | Defensa(1), Desviar(1) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 200 g | 260 g | 360 g |
+| Broquel de duelista | Broquel de esgrima con el borde afilado. | Defensa(1) en cuerpo a cuerpo, Parada(3), Represalia | Las de escudo + Bardo, Pícaro, Brujo | 180 g | 235 g | 325 g |
+| Escudo pintado | Pintado con una cara espantosa que hace dudar a quien apunta. | Esquiva | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 180 g | 235 g | 325 g |
 
 ## Tier 4 · Maestra (4 escudos · nivel 15+)
 
-| Escudo | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Escudo de runas | Defensa(1), Resistencia a hechizos(4+) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 250 g | 325 g | 450 g | Runas de guarda grabadas por dentro; brillan cuando se lanza un hechizo cerca. |
-| Pavés de guarnición | Defensa(2), Atrincherado, Afianzado(1), Pesado | Explorador, Guerrero, Paladín | 270 g | 350 g | 485 g | Pavés de asedio con tronera para mirar por encima. |
-| Escudo espejo | Defensa(1), Desviar(1), Reflejar | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 280 g | 365 g | 505 g | Plata batida que devuelve la luz… y a veces la flecha. |
-| Escudo ariete | Defensa(1), Impacto(3), Afianzado(1) | Bárbaro, Guerrero, Paladín | 260 g | 340 g | 470 g | Frente de bronce en forma de cabeza de carnero. |
+| Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Escudo de runas | Runas de guarda grabadas por dentro; brillan cuando se lanza un hechizo cerca. | Defensa(1), Resistencia a hechizos(4+) | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 250 g | 325 g | 450 g |
+| Pavés de guarnición | Pavés de asedio con tronera para mirar por encima. | Defensa(2), Atrincherado, Afianzado(1), Pesado | Explorador, Guerrero, Paladín | 270 g | 350 g | 485 g |
+| Escudo espejo | Plata batida que devuelve la luz… y a veces la flecha. | Defensa(1), Desviar(1), Reflejar | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 280 g | 365 g | 505 g |
+| Escudo ariete | Frente de bronce en forma de cabeza de carnero. | Defensa(1), Impacto(3), Afianzado(1) | Bárbaro, Guerrero, Paladín | 260 g | 340 g | 470 g |
 
 ## Tier 5 · Legendaria (4 escudos · nivel 17+)
 
-| Escudo | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---:|---:|---:|---|
-| Bastión del Rey Caído | Defensa(2), Proteger, Bloqueo total | Guerrero, Paladín | 360 g | 470 g | 650 g | El escudo con que un rey sin nombre aguantó la primera noche del Olvido. |
-| Égida del Ojo Ciego | Defensa(1), Desviar(2), Resistencia a hechizos(3+) | Clérigo, Druida | 340 g | 440 g | 610 g | Un ojo cerrado pintado en el centro; la magia no encuentra a quien la lleva. |
-| Rodela de Tormenta Roja | Defensa(1), Impacto(3), Parada(3), Represalia | Bárbaro, Bardo, Pícaro, Brujo | 330 g | 430 g | 595 g | Rodela de un capitán corsario, roja de tantas abordadas. |
-| Escudo de Rama Primera | Defensa(1), Atrincherado, Resistencia a hechizos(4+), Cobertura viva | Druida, Explorador | 350 g | 455 g | 630 g | Tallado de la primera rama del bosque más viejo; aún echa hojas. |
+| Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---:|---:|---:|
+| Bastión del Rey Caído | El escudo con que un rey sin nombre aguantó la primera noche del Olvido. | Defensa(2), Proteger, Bloqueo total | Guerrero, Paladín | 360 g | 470 g | 650 g |
+| Égida del Ojo Ciego | Un ojo cerrado pintado en el centro; la magia no encuentra a quien la lleva. | Defensa(1), Desviar(2), Resistencia a hechizos(3+) | Clérigo, Druida | 340 g | 440 g | 610 g |
+| Rodela de Tormenta Roja | Rodela de un capitán corsario, roja de tantas abordadas. | Defensa(1), Impacto(3), Parada(3), Represalia | Bárbaro, Bardo, Pícaro, Brujo | 330 g | 430 g | 595 g |
+| Escudo de Rama Primera | Tallado de la primera rama del bosque más viejo; aún echa hojas. | Defensa(1), Atrincherado, Resistencia a hechizos(4+), Cobertura viva | Druida, Explorador | 350 g | 455 g | 630 g |
 
 ## Escudos de las tres Voces (3)
 
 Uno por Voz, de nivel Maestra (15+). Como las armas de las Voces: se ofrecen al héroe que cumpla misiones para esa Voz (el sistema de reputación aún no existe).
 
-| Voz | Escudo | Tier | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 | Descripción |
-|---|---|---|---|---|---:|---:|---:|---|
-| Custodios (Voz del Muro) | Escudo de almena | 4 · Maestra | Defensa(2), Afianzado(1), Proteger, Pesado | Guerrero, Paladín, Clérigo, Explorador | 290 g | 375 g | 520 g | Losa de piedra del propio Muro con asas de hierro; la entregan a quien ha hecho guardia por los demás. |
-| Mercado | Rodela de cambista | 4 · Maestra | Defensa(1), Desviar(1), Reflejar | Las de escudo + Bardo, Pícaro, Brujo | 270 g | 350 g | 485 g | Rodela de latón con monedas de muchos reinos remachadas; los guardias de caravana la llevan como pago y como aviso. |
-| Filo | Broquel de la Mano Negra | 4 · Maestra | Defensa(1) en cuerpo a cuerpo, Parada(2), Velo | Las de escudo + Bardo, Pícaro, Brujo | 265 g | 345 g | 475 g | Broquel ennegrecido con hollín que no refleja la luz; el Filo se lo da a quien ya sabe guardar un secreto. |
+| Voz | Escudo | Descripción | Tier | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
+|---|---|---|---|---|---|---:|---:|---:|
+| Custodios (Voz del Muro) | Escudo de almena | Losa de piedra del propio Muro con asas de hierro; la entregan a quien ha hecho guardia por los demás. | 4 · Maestra | Defensa(2), Afianzado(1), Proteger, Pesado | Guerrero, Paladín, Clérigo, Explorador | 290 g | 375 g | 520 g |
+| Mercado | Rodela de cambista | Rodela de latón con monedas de muchos reinos remachadas; los guardias de caravana la llevan como pago y como aviso. | 4 · Maestra | Defensa(1), Desviar(1), Reflejar | Las de escudo + Bardo, Pícaro, Brujo | 270 g | 350 g | 485 g |
+| Filo | Broquel de la Mano Negra | Broquel ennegrecido con hollín que no refleja la luz; el Filo se lo da a quien ya sabe guardar un secreto. | 4 · Maestra | Defensa(1) en cuerpo a cuerpo, Parada(2), Velo | Las de escudo + Bardo, Pícaro, Brujo | 265 g | 345 g | 475 g |
 
 ## Escudos originales (4), con nombre nuevo
 
@@ -126,6 +126,6 @@ Los cuatro cuentan ya en un tier: común y grande en el 1, largo en el 2 y pinta
 
 ## Pendiente
 
-- Visto bueno de Nacho a nombres, reglas nuevas y precios.
-- Cargarlos en la tienda (`ITEMS.arm`, tipo «Escudo») y programar las reglas nuevas en `tablero.js`.
-- Dibujos de los escudos (tinta y acuarela) para el catálogo de la tienda.
+- Precios por validar en partida.
+- Cargarlos en la tienda y dibujarlos.
+- Efectos en el motor: ya programados (`docs/equipo-heroes.md`).

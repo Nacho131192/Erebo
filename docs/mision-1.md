@@ -79,9 +79,9 @@ El cofre desaparece. Si el héroe está a 1", sufre un estado.
 
 | 1d6 | Objeto | Efecto (de la casa) |
 |---|---|---|
-| 1-3 | Elixir heroico | El héroe tiene +1 a impactar hasta el final de la ronda. |
-| 4-5 | Elixir de conquista | El héroe tiene +1 a Fuerza, Destreza y Voluntad hasta el final de la ronda. |
-| 6 | Elixir de poder | El héroe restaura D3+3 de poder. |
+| 1-3 | Trago del campeón | El héroe tiene +1 a impactar hasta el final de la ronda. |
+| 4-5 | Vino del vencedor | La próxima vez que el héroe destruya una unidad enemiga antes del final de la ronda, puede moverse hasta 6". |
+| 6 | Elixir del temple | El héroe obtiene +2 en su próxima tirada de atributo. |
 
 **4. Bolsa de bombas (1d6)**
 
@@ -89,17 +89,17 @@ Se lanza como acción a 12" o menos.
 
 | 1d6 | Objeto | Efecto (de la casa) |
 |---|---|---|
-| 1-3 | Bomba de ruido | Las unidades enemigas a 3" del punto ignoran a los héroes en su siguiente activación y corren hacia él. |
-| 4-5 | Bomba de grasa | Un círculo de 3" cuenta como terreno difícil hasta el final de la siguiente ronda. |
-| 6 | Bomba aturdidora | Una unidad enemiga a 3" del punto queda Aturdida (si no tiene resistencia 9+). |
+| 1-3 | Sonajero de guerra | Coloca un marcador de ruido a 12". Los enemigos van hacia el marcador más cercano; dura 3 rondas o hasta que uno llegue a 1". |
+| 4-5 | Charco traidor | Un círculo de 3" cuenta como terreno difícil durante 3 rondas. |
+| 6 | Vasija del zumbido | Las unidades enemigas a 3" del punto con Vida menor de 9 quedan Aturdidas. |
 
 **5. Caja de pociones (1d6)**
 
 | 1d6 | Objeto | Efecto (de la casa) |
 |---|---|---|
-| 1-3 | Poción de curación | Un héroe a 1" se quita todos sus estados. |
-| 4-5 | Poción de teletransporte | El héroe se coloca a 6" o menos de la esquina que elija. |
-| 6 | Poción de salud | Un héroe a 1" restaura 3 heridas. |
+| 1-3 | Poción curativa | El héroe u otro a 3" se quita todos sus estados. |
+| 4-5 | Poción del umbral | El héroe puede colocarse en cualquier punto a 6" o menos. |
+| 6 | Poción de salud | El héroe u otro a 3" recupera 3 heridas. |
 
 **6. Tesoro maldito**
 
@@ -158,9 +158,9 @@ Los héroes obtienen 5 × D de oro (D es el nivel de dificultad) y surge un Borr
 | 54 | Espíritu de apoyo | Un héroe al azar tiene +1 a las tiradas de Fuerza hasta el siguiente evento. |
 | 55 | Vientos encantados | Un héroe al azar tiene +1 a impactar al disparar hasta el siguiente evento. |
 | 56 | Espíritu guardián | Un héroe al azar tiene +1 a las tiradas de Defensa hasta el siguiente evento. |
-| 61 | Bolsa de elixires | Un héroe al azar recibe un Elixir de poder. |
+| 61 | Bolsa de elixires | Un héroe al azar recibe un Elixir del temple. |
 | 62 | Visión profética | Revela el contenido de D3 fichas de búsqueda al azar que aún no se hayan revelado. |
-| 63 | Bolsa de bombas | Un héroe al azar recibe una Bomba aturdidora. |
+| 63 | Bolsa de bombas | Un héroe al azar recibe una Vasija del zumbido. |
 | 64 | Montón de oro | Un héroe al azar recibe 15 de oro. |
 | 65 | Caja de pociones | Un héroe al azar recibe una Poción de salud. |
 | 66 | Claridad súbita | Un héroe al azar recibe D3 de XP. |

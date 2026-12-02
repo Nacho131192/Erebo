@@ -1,0 +1,31 @@
+Trago del campeón|Sabe a hierro y a canción de taberna; después de beberlo la mano ya no tiembla.
+Elixir de la liebre|Burbujea dentro del frasco como si quisiera escapar.
+Savia de roca|Espeso y gris; deja la lengua con sabor a pizarra.
+Elixir del halcón|Una gota en cada ojo y lo lejano se vuelve nítido.
+Vino del vencedor|Rojo oscuro, el brindis de quien aún no ha terminado.
+Café de centinela|Amargo como café quemado; el cansancio tendrá que esperar.
+Elixir del temple|Late dentro del vidrio con una luz dorada.
+Elixir de granito|Tan denso que hay que masticarlo; la piel cruje al moverse.
+Elixir del vendaval|El frasco tiembla en la mano antes de destaparlo.
+Sonajero de guerra|Una lata llena de cascabeles, pólvora y mala intención.
+Puño de trueno|Un solo estampido que empuja como una mano abierta.
+Charco traidor|Sebo de cocina y aceite viejo en una vejiga de cerdo.
+Vasija de bilis|Vasija sellada con cera verde; no conviene agitarla.
+Sol de bolsillo|Polvo blanco que arde con un destello que duele.
+Bomba de pólvora|La bomba de siempre: barro, mecha y a correr.
+Bomba de humo|Hojas húmedas y azufre; en un instante no se ve nada.
+Bomba fantasma|Al romperse deja en pie una figura que parece alguien.
+Vasija del zumbido|Zumba en los oídos mucho después de estallar.
+Madeja pegajosa|Hilos pegajosos prensados en una cáscara de barro.
+Vasija de brea|Aceite y resina que siguen ardiendo sobre la piedra.
+Bomba de silencio|Donde estalla, las palabras salen sin sonido.
+Cebo de manada|Un olor dulzón que vuelve irresistible a quien alcanza.
+Poción curativa|Infusión amarga que limpia la fiebre y el mal de ojo.
+Poción del umbral|El frasco parece vacío hasta que lo inclinas.
+Miel de medianoche|Tibia y con miel, como una noche entera de sueño.
+Poción de maná|Azul profundo con motas que giran solas.
+Poción de salud|Roja, espesa y bendita para quien aún respira.
+Aliento de vuelta|Una sola gota en los labios y los ojos vuelven a abrirse.
+Gran poción de maná|Dos mareas de azul que nunca llegan a mezclarse.
+Néctar del largo reposo|La siesta de todo un invierno en un solo trago.
+Gran poción de salud|Guardada para el peor momento del peor día.

@@ -29,6 +29,12 @@ Campaña para el escenario Érebo, entregada como web de una sola página (mapa 
 - `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc` y botonera `.tv-navpad`.
 - `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
 
+## Consumibles (2026-12-02) — sin subir
+Sin tier ni nivel. 32 en el tablero (agilidad eliminado); límite de un elixir, una poción y una bomba por turno; silencio 3 rondas. Efectos igualados a las fichas (31 consumibles; fuera agilidad y perspicacia). Corregido un fallo desde a5e9f91: `fight()` usaba `c.far` sin definir y rompia el final de cada combate. Consumibles renombrados según elección de Nacho (22 cambian). Auditoría completa del catálogo y prueba de combate/turno enemigo hechas; subido a GitHub el 2026-12-02. Siguiente: pantalla de equipo y tienda (al final, recordar descuentos). Detalle y adaptaciones en `docs/inventario-equipo.md`.
+
+## Descripciones de objetos (2026-12-02) — sin subir
+Escritas para las 465 armas, las 64 iniciales del creador (`docs/armas-iniciales-creador.md`) y los 75 accesorios; textos en `docs/descripciones/`. Nacho aún no las ha revisado. Pantalla de equipo y tienda: aplazadas al final (decisión de Nacho). Aprobadas; añadidos consumibles y apoyos. `EQ.ficha(nombre)` da los datos de cada ficha.
+
 ## Accesorios y reglas de arma (2026-12-02, tarde) — sin subir
 16 reglas de arma de la casa y accesorios A–K y moral programados; lo opcional lo elige el jugador (`eqAsk`). Pendiente: descuentos al hacer la tienda (recordárselo), descripciones, pantalla de equipar. Hecho después: no ser objetivo, Firme → Voluntad, Proteger → interponerse (+2 Def a un aliado a 3″), niveles por tier 1/5/10/15/17 (Voces según su tier) y tier de los 3 escudos originales. Detalle en `docs/equipo-heroes.md`.
 

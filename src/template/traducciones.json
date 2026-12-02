@@ -1569,132 +1569,132 @@
    "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe supera automáticamente todas las tiradas de salto hasta el final de la ronda."
   },
   "heroic elixir": {
-   "n": "Elixir heroico",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe supera automáticamente todos los chequeos de moral hasta el final de la ronda."
+   "n": "Trago del campeón",
+   "d": "El Héroe obtiene +1 para impactar hasta el final de la ronda."
   },
   "speed elixir": {
-   "n": "Elixir de velocidad",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +2\" al Avanzar y +4\" al Correr/Cargar hasta el final de la ronda."
+   "n": "Elixir de la liebre",
+   "d": "El Héroe obtiene +2\" al Avanzar y +4\" al Correr/Cargar hasta el final de la ronda."
   },
   "stoneskin elixir": {
-   "n": "Elixir de piel pétrea",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."
+   "n": "Savia de roca",
+   "d": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."
   },
   "trueshot elixir": {
-   "n": "Elixir de tiro certero",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +6\" de alcance hasta el final de la ronda."
+   "n": "Elixir del halcón",
+   "d": "El Héroe obtiene +6\" de alcance hasta el final de la ronda."
   },
   "conquest elixir": {
-   "n": "Elixir de conquista",
-   "d": "Se usa con una acción de Habilidad y luego se retira. La próxima vez que el Héroe destruya una unidad enemiga antes del final de la ronda, puede moverse hasta 6\"."
+   "n": "Vino del vencedor",
+   "d": "La próxima vez que el Héroe destruya una unidad enemiga antes del final de la ronda, puede moverse hasta 6\"."
   },
   "energy elixir": {
-   "n": "Elixir de energía",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe no se fatiga hasta el final de la ronda."
+   "n": "Café de centinela",
+   "d": "El Héroe no se fatiga hasta el final de la ronda."
   },
   "power elixir": {
-   "n": "Elixir de poder",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +2 en su próxima tirada de atributo."
+   "n": "Elixir del temple",
+   "d": "El Héroe obtiene +2 en su próxima tirada de atributo."
   },
   "great stoneskin elixir": {
-   "n": "Gran elixir de piel pétrea",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +2 en las tiradas de Def hasta el final de la ronda."
+   "n": "Elixir de granito",
+   "d": "El Héroe obtiene +2 en las tiradas de Def hasta el final de la ronda."
   },
   "great speed elixir": {
-   "n": "Gran elixir de velocidad",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene +4\" al Avanzar y +8\" al Correr/Cargar hasta el final de la ronda."
+   "n": "Elixir del vendaval",
+   "d": "El Héroe obtiene +4\" al Avanzar y +8\" al Correr/Cargar hasta el final de la ronda."
   },
   "noise bomb": {
-   "n": "Bomba de ruido",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de ruido a 12\" o menos. Los enemigos tratan el marcador más cercano como el objetivo de la IA. Retira el marcador al final de 3 rondas, o cuando un enemigo se mueva a 1\" o menos de él."
+   "n": "Sonajero de guerra",
+   "d": "Coloca un marcador de ruido a 12\" o menos. Los enemigos tratan el marcador más cercano como el objetivo de la IA. Retira el marcador al final de 3 rondas, o cuando un enemigo se mueva a 1\" o menos de él."
   },
   "thunder bomb": {
-   "n": "Bomba atronadora",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 6\" o menos, que es empujada inmediatamente 6\" directamente en dirección contraria."
+   "n": "Puño de trueno",
+   "d": "Elige una unidad enemiga a 6\" o menos, que es empujada inmediatamente 6\" directamente en dirección contraria."
   },
   "grease bomb": {
-   "n": "Bomba de grasa",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de grasa a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno difícil. Retira el marcador al final de 3 rondas."
+   "n": "Charco traidor",
+   "d": "Coloca un marcador de grasa a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno difícil. Retira el marcador al final de 3 rondas."
   },
   "poison bomb": {
-   "n": "Bomba venenosa",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de veneno sobre una unidad enemiga a 9\" o menos. Cuando se active, tira un dado. Con 4+ sufre 1 herida; si no, se retira el marcador."
+   "n": "Vasija de bilis",
+   "d": "Coloca un marcador de veneno sobre una unidad enemiga a 9\" o menos. Cuando se active, tira un dado. Con 4+ sufre 1 herida; si no, se retira el marcador."
   },
   "blinding bomb": {
-   "n": "Bomba cegadora",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 9\" o menos, que obtiene -1 para impactar hasta el final de la ronda."
+   "n": "Sol de bolsillo",
+   "d": "Elige una unidad enemiga a 9\" o menos, que obtiene -1 para impactar hasta el final de la ronda."
   },
   "gunpowder bomb": {
    "n": "Bomba de pólvora",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 9\" o menos y tira un dado. Con 4+ sufre 1 impacto con Explosión(3) y PA(1)."
+   "d": "Elige una unidad enemiga a 9\" o menos y tira un dado. Con 4+ sufre 1 impacto con Explosión(3) y PA(1)."
   },
   "smoke bomb": {
    "n": "Bomba de humo",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de humo a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno de cobertura. Retira el marcador al final de 3 rondas."
+   "d": "Coloca un marcador de humo a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno de cobertura. Retira el marcador al final de 3 rondas."
   },
   "phantasm bomb": {
    "n": "Bomba fantasma",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de fantasma a 6\" o menos. Los enemigos tratan el marcador como un Héroe. Retira el marcador al final de 3 rondas, o cuando un enemigo lo ataque o se mueva a 1\" o menos de él."
+   "d": "Coloca un marcador de fantasma a 6\" o menos. Los enemigos tratan el marcador como un Héroe. Retira el marcador al final de 3 rondas, o cuando un enemigo lo ataque o se mueva a 1\" o menos de él."
   },
   "stunning bomb": {
-   "n": "Bomba aturdidora",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 6\" o menos, que debe hacer un chequeo de moral. Si lo falla, queda Acobardada."
+   "n": "Vasija del zumbido",
+   "d": "Se lanza a 12\" o menos. Las unidades enemigas a 3\" o menos del punto con Vida menor de 9 quedan Aturdidas."
   },
   "web bomb": {
-   "n": "Bomba de telaraña",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 9\" o menos, que obtiene -2\" al Avanzar y -4\" al Correr/Cargar hasta el final de la ronda."
+   "n": "Madeja pegajosa",
+   "d": "Elige una unidad enemiga a 9\" o menos, que obtiene -2\" al Avanzar y -4\" al Correr/Cargar hasta el final de la ronda."
   },
   "fire bomb": {
-   "n": "Bomba incendiaria",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de fuego a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno peligroso. Retira el marcador al final de 3 rondas."
+   "n": "Vasija de brea",
+   "d": "Coloca un marcador de fuego a 12\" o menos. La zona a 3\" o menos de él cuenta como Terreno peligroso. Retira el marcador al final de 3 rondas."
   },
   "silence bomb": {
    "n": "Bomba de silencio",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Coloca un marcador de silencio sobre una unidad enemiga a 9\" o menos. Esa unidad obtiene -2 en las tiradas de lanzamiento de hechizos hasta el final de la ronda. Retira el marcador al final de 3 rondas."
+   "d": "Coloca un marcador de silencio sobre una unidad enemiga a 9\" o menos. Esa unidad obtiene -2 en las tiradas de lanzamiento de hechizos durante 3 rondas."
   },
   "pheromone bomb": {
-   "n": "Bomba de feromonas",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Elige una unidad enemiga a 9\" o menos, que los demás enemigos tratan como un Héroe hasta el final de la ronda."
+   "n": "Cebo de manada",
+   "d": "Elige una unidad enemiga a 9\" o menos, que los demás enemigos tratan como un Héroe hasta el final de la ronda."
   },
   "curing potion": {
    "n": "Poción curativa",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe pierde todos sus estados. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
+   "d": "El Héroe pierde todos sus estados. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
   },
   "insight potion": {
    "n": "Poción de perspicacia",
    "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 12\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."
   },
   "teleport potion": {
-   "n": "Poción de teletransporte",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe puede colocarse en cualquier punto a 6\" o menos."
+   "n": "Poción del umbral",
+   "d": "El Héroe puede colocarse en cualquier punto a 6\" o menos."
   },
   "resting potion": {
-   "n": "Poción de descanso",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe recupera 3 de Poder. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
+   "n": "Miel de medianoche",
+   "d": "El Héroe recupera 3 de Poder. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
   },
   "mana potion": {
    "n": "Poción de maná",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene una ficha de hechizo."
+   "d": "El Héroe obtiene una ficha de hechizo (máximo 6)."
   },
   "health potion": {
    "n": "Poción de salud",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe recupera 3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
+   "d": "El Héroe recupera 3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
   },
   "reviving potion": {
-   "n": "Poción de reanimación",
-   "d": "Se usa con una acción de Habilidad y luego se retira. Reanima a un Héroe inconsciente a 3\" o menos, que recupera 6 heridas."
+   "n": "Aliento de vuelta",
+   "d": "Reanima a un Héroe inconsciente a 3\" o menos, que recupera 6 heridas."
   },
   "great mana potion": {
    "n": "Gran poción de maná",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe obtiene dos fichas de hechizo."
+   "d": "El Héroe obtiene dos fichas de hechizo (máximo 6)."
   },
   "great resting potion": {
-   "n": "Gran poción de descanso",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe recupera 6 de Poder. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
+   "n": "Néctar del largo reposo",
+   "d": "El Héroe recupera 6 de Poder. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
   },
   "great health potion": {
    "n": "Gran poción de salud",
-   "d": "Se usa con una acción de Habilidad y luego se retira. El Héroe recupera 6 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
+   "d": "El Héroe recupera 6 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."
   }
  },
  "armas": {

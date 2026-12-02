@@ -1,0 +1,120 @@
+Arbalesta contundente|Ballesta de brazo con virotes como estacas.
+Arbalesta de salva|Suelta una andanada entera de un solo tirón.
+Arbalesta del cruce|La ballesta de los que guardan las encrucijadas.
+Arcabuz sideral veloz|Boca de metal celeste que escupe luz sin descanso.
+Arcabuz veloz|Trabuco de recámara rápida, obra de un armero obsesivo.
+Arco consagrado|Gran arco de templo; sus flechas buscan lo impío.
+Arcos dobles|Dos arcos de maestro en manos que no tiemblan.
+Arcos punteros|Pareja de arcos con miras alineadas al cabello.
+Azote|Mangual de almas que arrastra un coro al girar.
+Azote turíbulo consumado|Incensario de maestro: su humo hace retroceder a la noche.
+Bisarma de sangre|La hoja bebe antes de volver al hombro.
+Bisarma de vigilante|Asta de los que cuentan quién entra y quién no sale.
+Cayado de ceniza|Quemado por fuera, vivo por dentro.
+Cayado de erudito-rana|Remata en una rana de jade que croa antes de los grandes hechizos.
+Cayado de purificador|Plata y ceniza para expulsar lo que no debe estar.
+Cayado mastodonte|Un tronco joven con amuletos del tamaño de puños.
+Cayado salvaje|Cubierto de trofeos, dientes y pintura de guerra.
+Cayado troglodita|Hueso y musgo; huele peor de lo que golpea.
+Cepa ahogadora consumada|Raíz antigua que ha cerrado muchas gargantas.
+Cimitarra|Alfanje de sombra con curva de media luna.
+Cimitarra lóbrego consumado|Corta en silencio absoluto.
+Cuchilla|Hoja maldita en su forma más pura.
+Cuchilla ceremonial consumada|Filo ritual que solo se desenvaina para terminar algo.
+Cuchilla consumada|Hoja de campeón de duelos, marcada con muescas.
+Cuchilla de destripador|Gran cuchillo de matadero con mango de dos manos.
+Cuchilla gélida|Hiela la sangre antes de derramarla.
+Cuernos acerados|Colmillos largos capaces de atravesar una coraza.
+Dalla consumada|Guadaña de filo negro y asta pulida.
+Disco condenado|Aro cortante que a veces vuelve solo.
+Enorme azote consumado|Mangual colosal que abre brechas en los muros de escudos.
+Enorme pieza consumada|Arma grande de maestro, temible y exacta.
+Enorme pieza contundente|Un bloque de hierro con mango.
+Enorme porra|Maza de hueso tomada de algo muy grande.
+Enorme segur|Hacha de matarife llevada al campo de batalla.
+Escupemagma veloz|Cañón incandescente que no da tiempo a refugiarse.
+Espadón calcificado|Mandoble cubierto de una costra de hueso.
+Espadón consagrado|Gran espada bendecida en vigilia.
+Estiletes ponzoñosas dobles|Dos dagas envenenadas que trabajan en pareja.
+Flagelo extenso|Látigo larguísimo que alcanza donde nadie espera.
+Flagelos de lid|Dos látigos que tejen una jaula alrededor.
+Fundíbulo extensa|Honda de pastor gigante.
+Fusil veloz|Rifle de mecha afinado para no detenerse.
+Garfios|Arpones de gran cazador, con cabo trenzado.
+Garrocha sideral|Pica de luz fría y asta ligera.
+Garrocha sideral consumada|La lanza de las guardias celestes.
+Manopla endemoniado consumado|Guantelete que aprieta incluso cuando duermes.
+Martillo consumado|Gran martillo de maestro, de golpe limpio y definitivo.
+Martillo titán|Cabeza tan grande que cae más que golpea.
+Mortero de municiones|Escupe postas gruesas como nueces.
+Mortero morterete|Lanza bombas en un arco alto y ruidoso.
+Partesana del invierno|Alabarda de guardias que hacen turno bajo la nieve.
+Partesana del molino|Gira como aspas con viento fuerte.
+Pica de montaraz|Lanza de trampero con travesaño de hueso.
+Pica de montero|Lanza ancha para jabalíes y cosas peores.
+Pica del alba|Se alza al amanecer y carga con el primer rayo.
+Pica del cruce|Lanza de justa curtida en caminos disputados.
+Pica del páramo|Sencilla, larga y recta, como los senderos del llano.
+Pica engendros|Hecha para lo que no tiene nombre.
+Pica gélida consumada|Escarcha perpetua en una punta perfecta.
+Pieza consumada|Arma de mano que un maestro firmó.
+Pieza contundente|Hoja pesada que aplasta tanto como corta.
+Pieza del cruce|Arma de salteador convertida en arma de guardián.
+Pieza del risco|Forjada en llamas en una herrería de montaña.
+Pieza fraguada consumada|Templada siete veces en el mismo fuego.
+Piezas dobles|Dos armas gemelas, sin que se sepa cuál es la principal.
+Pistolas|Par de pistolas de mecha en fundas cruzadas.
+Pistolas clavadoras|Dos remachadoras de maestro.
+Pistolas de lumbre|Dos bocas de fuego que dibujan una cruz de llamas.
+Pistolas de pabilo|Mechas largas ardiendo a ambos lados del rostro.
+Pistolas dobles|Dos hierros toscos que disparan como cuatro.
+Pistolas siderales|Gemelas de brillo azulado.
+Pistolete salvaje|Un solo disparo, pero qué disparo.
+Porra|Maza de hueso pulida por generaciones.
+Porra brillante|Su cabeza guarda un resplandor de estrella.
+Porra consumada|Rama endurecida hasta parecer hierro.
+Porra de vara|Nudo de árbol con empuñadura de cuero.
+Porra del hado|Cae donde tenía que caer.
+Porra lóbrego|Cristal negro que absorbe el color.
+Segur astral|Hacha de cielo nocturno.
+Segur consumada|Hacha del león, rugido incluido.
+Segur de destripador|Filo ancho como una puerta de establo.
+Segur de vigilante|Hacha de ronda, firme y sin florituras.
+Segur-partesana del alba|Relumbra la primera cuando sale el sol.
+Segur-partesana del cruce|La que separa a quien pasa de quien se queda.
+Segures de vigilante|Dos hachas de guardia para dos amenazas.
+Tizona candente|Espada que deja surcos de ceniza.
+Tizona contagiada consumada|La fiebre hecha acero.
+Tizona de tempestad|Chisporrotea antes de cada golpe.
+Tizona gélida consumada|Donde corta, la herida se escarcha.
+Tizona santa consumada|Espada de santos que no volvieron.
+Tolete ponzoñoso consumado|Garrote podrido que nadie se atreve a tocar.
+Ur-mayor gumía|Falcata enorme de filo hacia dentro.
+Ur-mayor gumía consumado|La gran gumía de un jefe que nunca la soltó.
+Zarpas|Ramas convertidas en garras viejas y terribles.
+Zarpas aceradas consumadas|Garras afiladas durante una vida entera.
+Zarpas ponzoñosas consumadas|El veneno ya forma parte de la uña.
+Hacha del Furor Mudo|Quien la empuña deja de gritar; solo golpea.
+Mandoble del Gran Desgarro|Abrió una vez una puerta que era de piedra.
+Laúd de Mil Voces|Cada acorde suena como una multitud que acusa.
+Estoque del Último Verso|La estocada con la que se cierran las canciones.
+Cetro de Huesos Cantores|Falanges ensartadas que entonan el pacto.
+Hoz del Pacto Roto|Cobra lo que alguien prometió y no pagó.
+Estandarte-báculo del Alba|Tela blanca que ondea aun sin viento.
+Maza de Luz Primera|Guarda el primer rayo de un amanecer muy antiguo.
+Arco de Raíz Viva|Brota y florece donde su dueño descansa.
+Cayado del Bosque Antiguo|Todos los árboles que lo vieron nacer ya han caído.
+Arco del Cazador Eterno|Dicen que su primer dueño sigue siguiendo el mismo rastro.
+Ballesta de Cresta Alta|Tallada para disparar desde las cumbres al fondo del valle.
+Lanza del Muro Férreo|Nadie que cargara contra ella lo hizo dos veces.
+Hoja de Cien Batallas|Cien muescas y un filo que sigue entero.
+Báculo de Cinco Llamas|Cinco fuegos que discuten entre sí hasta que mandas.
+Vara de Tormenta Viva|La tormenta encerrada quiere salir y tú decides por dónde.
+Bastón del Arcano Eterno|Contiene un hechizo que lleva siglos sin terminar de lanzarse.
+Cetro de Palabra Final|Lo que se dice con él no admite respuesta.
+Bastón de Piedra Vacía|Piedra hueca que pesa solo cuando golpea.
+Puño de Diez Inviernos|Diez años golpeando el mismo poste bajo la nieve.
+Martillo del Sol Poniente|Brilla más cuanto más oscurece.
+Espada Jurada de Plata|Se melló una vez: el día en que su dueño mintió.
+Ballesta de Sombra Larga|Su virote llega antes de que se mueva la sombra.
+Navaja de Medianoche|Solo corta limpio cuando todos duermen.

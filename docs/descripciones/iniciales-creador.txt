@@ -1,0 +1,64 @@
+Colmillo de toro|Punta curva sacada del toro más bravo de la manada.
+Martillo del estrago|Primer martillo de quien nació para la contienda.
+Lanza de la aurora|Asta clara con una punta que atrapa el primer sol.
+Lanza de sombra|Madera ahumada que casi no se ve de noche.
+Pico de guerra|Herramienta de mina reconvertida para abrir corazas.
+Martillo de lava|Cabeza de roca volcánica que aún guarda calor.
+Alabarda de centinela|El arma de las guardias que nunca se acaban.
+Lanza de ala|Moharra con aletas que recuerdan a un dragón.
+Chuzo de viaje|Sirve de bastón en el camino y de lanza en la emboscada.
+Lanza de guardia|La que se entrega con el primer sueldo.
+Pilum del águila|Jabalina pesada de las legiones, usada como pica.
+Lanza celestial|Ligera como si no quisiera tocar el suelo.
+Chuzo de hierro|Todo metal, sin adornos ni piedad.
+Lanza de guerra|La lanza honrada de quien empieza.
+Garrote nudoso|Una rama gruesa y la voluntad de usarla.
+Daga de cloaca|Hoja sucia de quien se mueve por debajo de la ciudad.
+Maza de junco|Cañas trenzadas alrededor de una piedra del pantano.
+Hacha de brasas|Filo templado en un fuego que no se apaga.
+Estoque del deseo|Fino y seductor hasta que pincha.
+Hoja de la podre|Oxidada a propósito; las heridas no cierran bien.
+Cayado mudable|Nunca tiene exactamente la misma forma dos días.
+Espada del alba|Hoja recta, bruñida cada mañana.
+Arpón de bajamar|Lo que queda en la arena cuando se retira el mar, afilado.
+Alfanje de la noche|Curvo y oscuro, hecho para el golpe silencioso.
+Lanza de fresno|Fresno joven y punta de hoja de sauce.
+Hacha de barba|Filo largo hacia abajo para enganchar escudos.
+Sable de cubierta|Corto y curvo, para pelear entre jarcias.
+Hacha de ceniza|Gris de hollín y siempre afilada.
+Hoja gemela|Hermana de otra que nadie ha encontrado.
+Espada del guardián|Pesada, sobria y pensada para parar.
+Cimitarra real|Distinción de la corte, con filo de verdad.
+Hoja de contrato|Se alquila con su dueño.
+Maza de plata|El recuerdo de una paga muy buena.
+Pico de excavación|Abre tumbas, muros y cabezas.
+Navaja de contrato|Pequeña, discreta y con precio por adelantado.
+Gladio de la legión|Espada corta para la formación cerrada.
+Espada de resorte|Un mecanismo la hace saltar de la vaina.
+Espada del coro|Silba una nota limpia al cortar.
+Mandoble de la orden|Se recibe de rodillas y se levanta con las dos manos.
+Hacha del clan|Lleva grabadas las marcas de los abuelos.
+Cuchillo mellado|Ha visto mejores días, pero aún pincha.
+Arma de mano|Lo que cualquiera tendría junto a la puerta.
+Honda de chatarra|Cuero remendado que lanza tuercas y clavos.
+Cerbatana de ranas|Dardos mojados en piel de rana del cenagal.
+Ballesta de súplicas|Cada virote lleva atado un ruego que no se atendió.
+Honda de pústulas|Arroja algo que es mejor no mirar de cerca.
+Esfera de mutación|Un orbe que cambia a lo que toca.
+Ballesta de coral|Coral endurecido y cuerda de tendón marino.
+Ballesta de la viuda|Negra, ligera y paciente.
+Arco de savia|Todavía rezuma resina al tensarlo.
+Arcabuz de góndola|Se apoya en la borda de la nave del aire.
+Ballesta de obsidiana|Virotes de vidrio volcánico, afilados como navajas.
+Ballesta de la mortaja|Envuelta en tela gris para que no brille.
+Arco de colmillo|Palas rematadas en dientes de bestia.
+Arcabuz de explorador|Corto y resistente, hecho para ruinas estrechas.
+Ballestilla de manga|Se esconde bajo el puño de la camisa.
+Mosquete de cohorte|Arma de filas: todos disparan a la vez.
+Rifle de relojería|Un muelle da cuerda a cada disparo.
+Arco de rayo|La flecha sale con un chasquido de luz.
+Ballesta de torneo|Pulida para lucirse; igual de mortal en el barro.
+Arco de cuerno|Asta del clan, dura de tensar y fiel.
+Honda de trapo|Un jirón anudado y mucha mala idea.
+Arco corto|El primer arco de cualquier cazador.
+Báculo del cenagal|Palo del pantano cubierto de limo y amuletos.
