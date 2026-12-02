@@ -2,6 +2,9 @@
 
 Última actualización: 2026-12-02
 
+## Armas de los Borrados revisadas (2-12-2026) — HECHO, sin subir
+Los perfiles de los Borrados (`BORR_TXT` en `tablero.js`) no cambiaron desde el 23-11 y no dependen del catálogo de equipo. Solo cambiaba el nombre en pantalla de 6 reglas por el renombrado del 1-12 (`creador.js`, RG). Nacho eligió los nombres nuevos: `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md/.json` y `reglas-ghostly.json` ya dicen Tajo certero, Desgarro, Ruina, Penetración, Embestida y Guardia. «Arma de mano» y «Golpe» de los Borrados se quedan con su nombre (distinto perfil que las del catálogo). `docs/ejercito-borrados.html/.pdf` siguen con los nombres antiguos.
+
 ## Rediseño del tablero IMPLEMENTADO (2-12-2026) — subido
 Mesa de campaña a tinta y acuarela en `tablero.js`/`tablero.css` (bloque «MESA DE CAMPAÑA» al final del CSS). Detalle en `docs/notas/tablero-virtual.md` («Mesa de campaña implementada»). Probado a 1440×810 con 1 y 4 héroes (despliegue, evento, turno, activar, Avanzar con su alcance) y a 800×1200 en vertical; sin errores de consola.
 Pendiente: ver en un móvil real; los dados de la bandeja y la escena de duelo conservan su estilo anterior.
