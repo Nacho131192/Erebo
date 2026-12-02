@@ -145,3 +145,5 @@ Hecho: `#hub` es la primera pantalla tras la carga (`hub.js`/`hub.css`, lámina 
 
 ## Taberna: héroes pintados en la lámina (2026-11-30, noche) — subido
 Cinco dibujos nuevos de asiento fijo (ogro en el banco, elfo en el banco del fondo, saurio en el poste del fondo, elfo oscuro «Hilda» y orco en la barra; saurio y orco rehechos en la segunda pasada, y la lámina retocada: chimenea y sin gente sentada en el mostrador), integrados en la lámina. `taberna.js`/`taberna.css` cambiados y regenerado. Detalle en `docs/notas/web-diseno.md` §11. Pendiente: que Nacho lo vea y dé el visto bueno; commit y push cuando lo pida; al publicar el artefacto, subir los cinco `img/taberna/*.png` nuevos y `img/taberna/sala.jpg`.
+
+- 2026-12-02: Tablero, armas de los enemigos ya no salen tachadas («gastada»): la tabla comparaba armas por identidad de objeto (ws y wsAll venían de dos llamadas a weaponsOf); ahora compara por nombre. tablero.js + build.
