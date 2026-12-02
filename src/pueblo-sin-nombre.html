@@ -7513,6 +7513,7 @@ const grantTxt=u=>(u.gr||[]).filter(g=>{const o=G.units.find(x=>x.id===g.from);r
 /* Limitado: un arma con esta regla solo se usa una vez por partida (por héroe o unidad). Las gastadas no están en ws; wsAll las conserva para mostrarlas. */
 const limW=(ws,g)=>ws.filter(w=>!(wHas(w,"Limited")&&(g.lim||[]).includes(w.n)));
 /* ---- equipo (equipo.js): efectos en combate. gh.eqU guarda los usos gastados en la misión. ---- */
+const EQG=EQ;   /* equipo.js; heroModal tapa el nombre EQ con su propia lista */
 function eqm(a){return a&&a.kind==="h"?EQ.mods(a.h):{}}
 function eqUse(gh,k,max){gh.eqU=gh.eqU||{};if((gh.eqU[k]||0)>=max)return false;gh.eqU[k]=(gh.eqU[k]||0)+1;return true}
 /* Parada y Afianzado de las armas protegen a quien las lleva (cuenta la mejor), tenga o no equipo. */
@@ -9698,18 +9699,21 @@ function evFxHTML(){const F=U.evfx;if(!F||G.over)return"";
 function heroModal(){const gh=G.heroes.find(x=>x.id===U.hinfo),h=gh&&heroOf(gh);if(!h)return"";
  const sk=h.sk||[],isW=s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k),
   W=hWeapons(h),EQ=sk.filter(s=>s.g==="equipo"&&!isW(s)),
+  /* Lo equipado en la ficha de la Taberna (equipo.js): armadura, escudo, anillos y colgante, con su efecto. */
+  EQP=(()=>{const e=EQG.of(h).eq;return[e.armadura,e.escudo,...e.anillos,e.colgante].filter(Boolean).map(n=>{const f=EQG.ficha(n)||{};return{n:`${n} · ${f.tipo||""}`,d:f.efecto||""}})})(),
+  EQD=EQG.of(h).def,
   RU=sk.filter(s=>s.g==="regla"),HB=sk.filter(s=>s.g==="hab"),
   li=(arr,f)=>arr.length?arr.map(f).join(""):`<li class="tv-none">Ninguno</li>`,
   st=h.st.length?h.st.map(s=>ST_N[s]).join(", "):"Ninguno";
  return`<div class="tv-hveil"><div class="tv-hscrim" data-tv="hiclose"></div><section class="tv-hmod" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(h.name)}">
   <header class="tv-hmh"><span class="tv-hpic">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div><p class="tv-lab">${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</p><b class="tv-in">${esc(h.name)}</b><small class="tv-sub">${esc(h.raza||"")}</small></div><button type="button" class="tv-ix" data-tv="hiclose" aria-label="Cerrar">×</button></header>
-  <div class="tv-qd"><span><small>Calidad</small>${h.cal}+</span><span><small>Defensa</small>${h.def}+</span><span><small>Fuerza</small>${h.fue}+</span><span><small>Destreza</small>${h.des}+</span><span><small>Voluntad</small>${h.vol}+</span></div>
+  <div class="tv-qd"><span><small>Calidad</small>${h.cal}+</span><span><small>Defensa</small>${h.def}+${EQD?` <em class="tv-sub">(+${EQD} equipo)</em>`:""}</span><span><small>Fuerza</small>${h.fue}+</span><span><small>Destreza</small>${h.des}+</span><span><small>Voluntad</small>${h.vol}+</span></div>
   <div class="tv-qd"><span><small>Vida</small>${h.hp}/${h.hpMax}</span><span><small>Poder</small>${h.pw}/${h.pwMax}</span><span><small>Pociones</small>${h.pot||0}</span><span><small>Oro</small>${h.gold||0}</span></div>
   <p class="tv-sub"><b>Estados:</b> ${st}</p>
   <p class="tv-lab">Armas</p>${W.length?`<table class="tv-wt"><tr><th>Arma</th><th>RNG</th><th>ATK</th><th>AP</th><th>SPE</th></tr>${W.map(w=>`<tr><td>${esc(w.n)}</td><td>${w.rng?w.rng+"″":"—"}</td><td>A${w.a*w.x}</td><td>${w.ap||"—"}</td><td>${w.sp.length?w.sp.map(x=>`${chip(x,"","sm")}`).join(" "):"—"}</td></tr>`).join("")}</table>`:`<p class="tv-sub">Sin armas.</p>`}
   <p class="tv-lab">Reglas · toca una para ver qué hace</p>${chipsOf(RU.map(s=>s.n),gh.id)}
   <p class="tv-lab">Habilidades · toca una para ver qué hace</p>${chipsOf(HB.map(s=>s.n),gh.id)}
-  <p class="tv-lab">Equipo</p><ul class="tv-hl">${li(EQ,s=>`<li><b>${esc(s.n)}</b>${s.d?`<span>${esc(s.d)}</span>`:""}</li>`)}</ul>
+  <p class="tv-lab">Equipo</p><ul class="tv-hl">${li(EQP.concat(EQ.map(s=>({n:s.n,d:s.d}))),s=>`<li><b>${esc(s.n)}</b>${s.d?`<span>${esc(s.d)}</span>`:""}</li>`)}</ul>
  </section></div>`}
 function setupPanel(){const hs=HS,sel=selHeroes(),b=budget();
  return`<div class="tv-setup"><div class="tv-shead"><p class="tv-lab">Nueva partida de prueba</p><h3 class="tv-stit"><span class="tv-cap">C</span>onfiguración de la partida</h3><p class="tv-sub">Una partida aparte de la de la mesa: no toca su ronda, su alerta ni sus oleadas. Las heridas, el poder y los estados sí se guardan en las fichas de los héroes. Cuando termines de prepararla, se despliega el tablero.</p></div>

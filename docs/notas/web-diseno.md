@@ -97,6 +97,7 @@ Sustituye a la tablilla. Maqueta B elegida por Nacho (canvas https://claude.ai/a
 - Columna III: mochila de 20 casillas con filtros (Todo, Armas, Armaduras, Joyas, Consumibles) y la ficha del objeto (nombre, descripción, efecto, requisitos, comparación de Defensa y Ataques, botón Equipar / Quitar / Al cinturón / A la mochila). Equipar valida con `EQ.check` (clase, nivel por tier, manos) y lo que se quita vuelve a la mochila.
 - Datos: `h.bag` (20 × `{n,q}` o null) y el cinturón es `h.inv` (lo que ya usa el tablero; máximo 4 al pasarlo desde la ficha). `TV.items()` expone los consumibles del tablero para traducir nombre → clave.
 - Iconos a tinta en `src/img/equipo/*.svg` (`py -I tools/iconos-equipo.py src/img/equipo`); al publicar el artefacto principal hay que subirlos.
+- Enlace con el tablero (comprobado en una partida, 2026-12-02): armas equipadas (`EQ.weapons`), Defensa y reglas del equipo (`EQ.mods` en `defMod`/`eqRules`), Vida/Poder extra (`EQ.sync` al desplegar), alcance de anillos y consumibles del cinturón (`h.inv`). La ficha del héroe dentro del tablero (`heroModal`) lista ahora armadura, escudo y joyas y la Defensa «(+N equipo)».
 - Pendiente: que la tienda meta lo comprado en la mochila del héroe que compra; dibujar el equipo sobre la silueta (más adelante).
 
 ## 12. Creador de héroes como manuscrito (2026-12-01)
