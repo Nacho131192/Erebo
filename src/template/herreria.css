@@ -1,0 +1,146 @@
+/* ---------- La Herrería de Varek's Hold (herreria.js) ---------- */
+#herreria{position:fixed;inset:0;overflow:hidden;background:#06070c;--tinta:#2b1d12;--sepia:#6e4a2c;--lacre:#8a2230;--oro:#d9b86c}
+#herreria[hidden]{display:none}
+#herreria .hrBg{position:absolute;inset:-40px;background:url(img/herreria/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#herreria .hrStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#herreria .hrImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .6s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#herreria.foco .hrImg{filter:brightness(.78) saturate(.92)}
+#herreria .hrVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: el herrero y el horno se iluminan (la propia lámina recortada y aclarada) */
+#herreria .hrZ{position:absolute;inset:0;width:1792px;height:768px}
+#herreria .hrZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#herreria .hrZ g.on image{opacity:1}
+#herreria .hrHit{fill:transparent;cursor:pointer;outline:none}
+#herreria .hrLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#herreria .hrLab.on{opacity:1;transform:translate(-50%,0)}
+#herreria .hrLab svg{display:block;width:38px;height:38px;margin:0 auto 4px;fill:none;stroke:#ffe3a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #000)}
+#herreria .hrLab b{display:block;font:700 34px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#herreria .hrLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#herreria .hrLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+/* el fuego late y suelta chispas */
+#herreria .hrFuego{position:absolute;width:300px;height:240px;margin:-120px 0 0 -150px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,170,70,.34),rgba(255,120,40,.12) 55%,transparent);animation:hrFl 2.7s ease-in-out infinite}
+@keyframes hrFl{0%,100%{opacity:.55;transform:scale(1)}30%{opacity:1;transform:scale(1.07)}55%{opacity:.7;transform:scale(.97)}80%{opacity:.95;transform:scale(1.04)}}
+#herreria .hrChispa{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd98a;box-shadow:0 0 6px 2px rgba(255,170,60,.8);pointer-events:none;opacity:0;animation:hrCh var(--d,4s) linear var(--r,0s) infinite}
+@keyframes hrCh{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x,30px),-230px) scale(.3)}}
+/* volver */
+#herreria .hrBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#herreria .hrBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#herreria .hrBack:hover,#herreria .hrBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela del herrero (como la de la Tienda) */
+#herreria .hrBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(980px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#herreria .hrBoc.on{opacity:1;transform:translate(-50%,0)}
+#herreria.foco .hrBoc,#herreria.cat .hrBoc,#herreria.cat .hrBack{opacity:0;pointer-events:none}
+#herreria .hrBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#herreria .hrBocQ{display:block;min-height:1.4em;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#herreria .hrBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:hrLat 1.2s ease-in-out infinite}
+@keyframes hrLat{50%{transform:translateY(3px)}}
+#herreria .hrToast{position:absolute;z-index:40;left:50%;top:calc(22px + env(safe-area-inset-top,0px));margin:0;max-width:min(760px,calc(100% - 40px));transform:translate(-50%,-10px);opacity:0;pointer-events:none;padding:10px 22px;border-radius:999px;background:rgba(14,10,7,.94);border:1px solid rgba(217,184,108,.6);font:17px/1.3 "IM Fell English",Georgia,serif;color:#f1e6cc;text-align:center;transition:opacity .3s,transform .3s}
+#herreria .hrToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- el pergamino de la forja (manuscrito B: un solo pliego apaisado, lienzo fijo de 1260×750 escalado) ---------- */
+#herreria .hrCat{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 40%,rgba(5,6,10,.55) 30%,rgba(5,6,10,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#herreria .hrCat[hidden]{display:none}
+#herreria .hrX{all:unset;position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,14,9,.85);box-shadow:inset 0 0 0 1px var(--oro)}
+#herreria .hrX svg{width:18px;height:18px;stroke:var(--oro);stroke-width:2;fill:none;stroke-linecap:round}
+#herreria .hrX:hover,#herreria .hrX:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.4)}
+#herreria .hrMs{position:absolute;left:50%;top:50%;width:1260px;height:750px;color:var(--tinta)}
+#herreria .hrMs.abre .hrPap{animation:hrAbre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes hrAbre{from{opacity:0;transform:translateY(14px) scale(.985)}}
+#herreria .hrPap{position:absolute;inset:0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+/* el papel del contrato, tumbado */
+#herreria .hrFx{position:absolute;left:50%;top:50%;width:750px;height:1260px;transform:translate(-50%,-50%) rotate(90deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat}
+#herreria .hrFx::after{content:"";position:absolute;inset:0;background:rgba(239,225,196,.5);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%}
+#herreria .hrIn{position:absolute;inset:5.5% 6% 6%;display:grid;grid-template-columns:330px 1fr 1.25fr;grid-template-rows:auto minmax(0,1fr) auto;gap:10px 30px}
+#herreria .hrIn.solo{display:flex;flex-direction:column}
+#herreria .hrCab,#herreria .hrPie{grid-column:1/-1}
+#herreria .hrFeria{padding:4px 0;border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:var(--lacre);text-align:center}
+#herreria h3{margin:6px 0 0;text-align:center;font:700 34px/1.05 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--tinta)}
+#herreria h4{margin:0;text-align:center;font:700 23px/1.12 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--tinta);text-wrap:balance}
+#herreria .hrLema{text-align:center;font:24px/1 "Pinyon Script","IM Fell English",cursive;color:var(--lacre)}
+#herreria .hrOrla{height:12px;flex:0 0 auto;background:center/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%236e4a2c' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%238a2230'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%236e4a2c'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%236e4a2c'/%3E%3C/svg%3E")}
+#herreria .hrCol{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#herreria .hrCol.a{border-right:1px dashed rgba(110,74,44,.45);padding-right:22px}
+#herreria .hrCol.b{justify-content:center;gap:12px}
+#herreria .hrMs button:focus-visible,#herreria .hrMs select:focus-visible{outline:2px solid var(--lacre);outline-offset:2px}
+#herreria .hrFil{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#herreria .hrFil button{all:unset;cursor:pointer;padding:1px 10px;border:1px solid rgba(110,74,44,.45);border-radius:20px;font:italic 15px/1.4 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#herreria .hrFil button[aria-pressed="true"]{background:rgba(110,74,44,.15);color:var(--tinta);border-color:rgba(110,74,44,.8)}
+#herreria .hrFilas{flex:1 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent}
+#herreria .hrGrp{display:flex;align-items:center;gap:10px;margin:7px 0 2px;font:600 13px/1 "Cinzel",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lacre)}
+#herreria .hrGrp::after{content:"";flex:1;height:1px;background:rgba(110,74,44,.45)}
+#herreria .hrRej{display:grid;grid-template-columns:repeat(4,66px);gap:12px;justify-content:center;padding:6px 2px 8px}
+#herreria .hrCas{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:66px;height:66px;border-radius:8px;border:1.5px solid rgba(43,29,18,.45);background:rgba(110,74,44,.07);position:relative;transition:background-color .2s}
+#herreria .hrCas:hover{background:rgba(138,34,48,.1)}
+#herreria .hrCas[aria-selected="true"]{border-color:var(--lacre);box-shadow:0 0 0 2px rgba(138,34,48,.25),inset 0 0 12px rgba(138,34,48,.18)}
+#herreria .hrCas img{width:42px;height:42px}
+#herreria .hrCas.vac{cursor:default;border-style:dashed;opacity:.45}
+#herreria .hrCas.listo{border-color:#b8862c;box-shadow:0 0 0 2px rgba(217,160,60,.45),0 0 14px rgba(255,160,60,.5)}
+#herreria .hrMt{position:absolute;right:-6px;bottom:-6px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;background:#efe1c4;border:1.5px solid var(--lacre);font:700 11px/1 "Cinzel",Georgia,serif;color:var(--lacre)}
+/* el yunque: la pieza y su escalera de tiers */
+#herreria .hrYq{display:flex;flex-direction:column;align-items:center;gap:7px}
+#herreria .hrGran{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(43,29,18,.6);outline:1px solid rgba(43,29,18,.3);outline-offset:5px;background:radial-gradient(closest-side,rgba(255,150,60,.22),rgba(110,74,44,.1) 70%,transparent)}
+#herreria .hrGran img{width:72px;height:72px}
+#herreria .hrGran.golpe{animation:hrGp .9s ease-out}
+@keyframes hrGp{0%,100%{transform:none}12%,42%,72%{transform:translateY(5px) scale(.97);box-shadow:0 0 0 0 rgba(255,160,60,.9),0 0 40px 14px rgba(255,150,50,.75)}27%,57%,87%{transform:none;box-shadow:0 0 30px 4px rgba(255,150,50,.2)}}
+#herreria .hrTipo{text-align:center;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--sepia)}
+#herreria .hrMk{display:flex;gap:4px;align-items:center;justify-content:center;min-height:18px}
+#herreria .hrPip{width:9px;height:9px;transform:rotate(45deg);border:1.2px solid var(--sepia)}
+#herreria .hrPip.on{background:var(--lacre);border-color:var(--lacre)}
+#herreria .hrRn{width:16px;height:18px;border-radius:40% 40% 46% 46%;border:1.2px solid var(--sepia);display:grid;place-items:center;font:700 9px/1 "Cinzel",serif;color:#efe1c4;margin-left:3px}
+#herreria .hrRn.on{background:#31406b;border-color:#1d2747}
+#herreria .hrBusy{font:700 11px "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lacre);border:1.5px solid var(--lacre);border-radius:3px;padding:2px 6px;transform:rotate(-4deg)}
+#herreria .hrEsc{display:flex;align-items:center;margin:2px 0}
+#herreria .hrPd{width:34px;height:38px;display:grid;place-items:center;border-radius:42% 42% 48% 48%;border:1.5px solid rgba(43,29,18,.5);font:700 13px "Cinzel",Georgia,serif;color:var(--sepia);background:rgba(110,74,44,.08)}
+#herreria .hrPd.ya{background:var(--tinta);color:#efe1c4;border-color:var(--tinta)}
+#herreria .hrPd.sig{border-color:var(--lacre);color:var(--lacre);box-shadow:0 0 0 3px rgba(138,34,48,.18);animation:hrLat 1.2s ease-in-out infinite}
+#herreria .hrEsc i{width:22px;height:2px;background:rgba(43,29,18,.4)}
+#herreria .hrEsc i.ya{background:var(--tinta)}
+#herreria .hrExpl{margin:0;text-align:center;font:italic 15.5px/1.38 "IM Fell English",Georgia,serif;color:var(--tinta)}
+/* el encargo: servicios, antes y después, coste y sello */
+#herreria .hrSrv{display:flex;justify-content:center;gap:4px;border-bottom:1.5px solid rgba(43,29,18,.5);padding:0 4px}
+#herreria .hrSrv button{all:unset;cursor:pointer;padding:5px 12px 6px;white-space:nowrap;border:1.5px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;font:600 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sepia);margin-bottom:-1.5px}
+#herreria .hrSrv button[aria-selected="true"]{color:var(--lacre);border-color:rgba(43,29,18,.5);background:#f1e4c8}
+#herreria .hrSrv button:disabled{opacity:.4;cursor:default}
+#herreria .hrEnc{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}
+#herreria .hrEncS{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent}
+#herreria .hrEncS>*{flex:0 0 auto}
+#herreria .hrCasa{align-self:center;font:11px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--sepia);border:1px solid rgba(110,74,44,.5);border-radius:20px;padding:3px 9px}
+#herreria .hrCmp{width:100%;border-collapse:collapse;border-top:1.5px solid rgba(43,29,18,.6);border-bottom:1.5px solid rgba(43,29,18,.6)}
+#herreria .hrCmp th,#herreria .hrCmp td{padding:4px 6px;text-align:center;border-top:1px dashed rgba(110,74,44,.4);vertical-align:middle}
+#herreria .hrCmp thead th{border-top:0;font:700 12px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sepia)}
+#herreria .hrCmp tbody th{text-align:left;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--sepia);white-space:nowrap}
+#herreria .hrCmp td{font:700 16px/1.2 "Cinzel",Georgia,serif;color:var(--tinta)}
+#herreria .hrCmp td.tx{font:15px/1.25 "IM Fell English",Georgia,serif}
+#herreria .hrCmp td.up{color:var(--lacre)}
+#herreria .hrCmp td.up:not(.tx)::after{content:" ▲";font-size:10px}
+#herreria .hrCmp td.fl{width:18px;color:var(--sepia);font-size:14px;padding:0}
+#herreria .hrRunas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#herreria .hrRuna{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid rgba(110,74,44,.5);border-radius:6px;font:15px/1.2 "IM Fell English",Georgia,serif}
+#herreria .hrRuna[aria-pressed="true"]{border-color:#1d2747;background:rgba(49,64,107,.12);box-shadow:inset 0 0 0 1px #1d2747}
+#herreria .hrRuna .hrRn{flex:0 0 auto;width:20px;height:23px;font-size:11px;margin:0}
+#herreria .hrNota{margin:0;text-align:center;font:14px/1.3 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#herreria .hrNota b{color:var(--tinta);font-weight:400;font-family:"IM Fell English SC",Georgia,serif}
+#herreria .hrNota.no{color:var(--lacre);font-style:italic}
+#herreria .hrRes{align-self:center;padding:5px 12px;border:2px solid var(--lacre);border-radius:4px;color:var(--lacre);font:700 14px "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
+#herreria .hrCoste{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:58px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35)}
+#herreria .hrCl{display:flex;flex-direction:column;gap:3px}
+#herreria .hrCl small{font:12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--sepia)}
+#herreria .hrBolsa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#herreria .hrBolsa.c{justify-content:center}
+#herreria .hrMat{display:inline-flex;align-items:center;gap:4px;font:700 15px "Cinzel",Georgia,serif;color:var(--tinta);font-variant-numeric:tabular-nums}
+#herreria .hrMat svg{width:20px;height:20px}
+#herreria .hrMat.no{color:var(--lacre)}
+#herreria .hrMat small{font:13px "IM Fell English SC",Georgia,serif;color:var(--sepia)}
+#herreria .hrSello{all:unset;display:flex;align-items:center;gap:9px;font:700 15px "Cinzel",Georgia,serif;letter-spacing:.1em;color:var(--lacre);cursor:pointer;text-transform:uppercase}
+#herreria .hrSello span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#c2414f,#8a2230 55%,#5a1420);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.35)}
+#herreria .hrSello span svg{width:26px;height:26px;fill:none;stroke:#f3d6b0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#herreria .hrSello:disabled{cursor:not-allowed;opacity:.45}
+#herreria .hrSello:not(:disabled):hover span{filter:brightness(1.15)}
+#herreria .hrNada{margin:auto;text-align:center;display:grid;gap:8px;max-width:34ch;color:var(--sepia);font:italic 17px/1.4 "IM Fell English",Georgia,serif}
+#herreria .hrNada b{font:600 19px/1.3 "Cinzel",Georgia,serif;font-style:normal;color:var(--tinta)}
+#herreria .hrPie{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:7px;border-top:1px solid rgba(110,74,44,.35);font:15px/1.2 "IM Fell English SC",Georgia,serif;color:var(--sepia)}
+#herreria .hrNiv{margin-right:auto}
+#herreria .hrPara select{font:inherit;color:var(--tinta);background:rgba(255,248,230,.7);border:1px solid rgba(110,74,44,.5);border-radius:4px;padding:2px 6px;margin-left:4px}
+@media (prefers-reduced-motion:reduce){#herreria .hrFuego,#herreria .hrChispa,#herreria .hrBoc::after,#herreria .hrPd.sig,#herreria .hrMs.abre .hrPap,#herreria .hrGran.golpe{animation:none}#herreria .hrImg,#herreria .hrLab,#herreria .hrBoc,#herreria .hrZ image{transition:none}}
+/* con el pergamino abierto, el botón del tablero no lo tapa */
+body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}

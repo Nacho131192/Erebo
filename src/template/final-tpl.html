@@ -1004,11 +1004,13 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 %%HUB_CSS%%
 %%TAB_CSS%%
 %%TIENDA_CSS%%
+%%HERR_CSS%%
 </style>
 
 <div class="view hub" id="hub"></div>
 <div class="view tabv" id="tab" hidden></div>
 <div class="view tiendav" id="tienda" hidden></div>
+<div class="view herrv" id="herreria" hidden></div>
 <div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
@@ -1400,7 +1402,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
 let VIEW="hub",misY=0,swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",camp:"#camp",home:"#home",m1:"#mis"};
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -1442,9 +1444,10 @@ function NAV(t){
  if(VIEW==="m1"){closeMesa();misY=window.scrollY}
  if(VIEW==="tab")TAB.leave();
  if(VIEW==="tienda")TIENDA.leave();
+ if(VIEW==="herreria")HERR.leave();
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -2094,6 +2097,7 @@ function fabRing(){
 %%HUB_JS%%
 %%TAB_JS%%
 %%TIENDA_JS%%
+%%HERR_JS%%
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */
 (function(){const b=document.getElementById("rotFs");if(!b)return;const de=document.documentElement;
  if(!(de.requestFullscreen&&screen.orientation&&screen.orientation.lock))return;b.hidden=false;

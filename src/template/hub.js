@@ -21,13 +21,13 @@ const L=[
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95]},
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130]},
- {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70]},
+ {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
 const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
- filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",herreria:"La forja aún está fría. La Herrería llegará más adelante.",
+ filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
  heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -55,7 +55,8 @@ function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.class
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
  if(z.go==="tab"){NAV("tab");return}
- if(z.go==="tienda"){NAV("tienda");return}   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
+ if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});

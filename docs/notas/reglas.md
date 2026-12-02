@@ -48,3 +48,12 @@ Si el D6 da poco rango para tantas armas y armaduras, cabe pasar las tiradas a D
 - Cada héroe tiene una mochila de **20 casillas** (un objeto por casilla; los consumibles iguales se apilan).
 - **Cinturón de 4 huecos**: solo los consumibles del cinturón entran en la misión (en el tablero son `h.inv`). Las pociones de salud siguen aparte, con su contador.
 - Vida y Poder se restablecen al máximo al acabar cada misión; la ficha enseña siempre el máximo.
+
+## Herrería: mejoras de equipo (2026-12-02) — DE LA CASA, cifras provisionales
+Nada de esto es de OPR. Código: `herreria.js` (costes) y `equipo.js` (`EQ.hecha`, efectos). Pendiente de que Nacho valide las cifras.
+- **Encargo**: se paga al momento, la pieza se queda en el yunque (si estaba equipada, el héroe va sin ella) y está lista al terminar la próxima misión (ganar, perder o abandonar con 4 rondas). Se recoge en la Herrería y vuelve a la mochila.
+- **Reforjar** (sube un tier): armas, la diferencia de la escalera de su tipo (`docs/propuesta-equipo.md`); armaduras, Desviar +1 al llegar a II y IV y Defensa +1 a III y V; escudos, Afianzado +1 a II y III y Defensa +1 a IV y V; anillos y colgantes pasan a la pieza siguiente de su misma familia de efecto. Las armas iniciales (sin tier) no se reforjan. La pieza pide el nivel de su tier nuevo (1/5/10/15/17). Coste por tier de destino II/III/IV/V: armas 25/30/40/140, armaduras y escudos 50/70/100/150, accesorios 30/55/70/180 de oro; más lingotes = tier, ascuas = tier − 1 y esquirlas = tier − 3 (desde IV).
+- **Temple** (3 grados, se conserva al reforjar): arma +1 Ataque, +1 Penetración, +1 Ataque; armadura y escudo +1 Vida, +2 Vida, +1 Defensa. Accesorios no. Oro: 30 %, 50 % y 80 % del precio de la pieza (mínimo 10); lingotes = grado y 1 ascua desde el grado 2.
+- **Runas**: una regla más. 1 hueco por pieza, 2 desde el tier IV; accesorios no. Armas: Preciso, Estocada, Desgarrador, Pinchar. Armaduras: Velo, Abrigo, Desviar(1), Escurridizo. Escudos: Represalia, Reflejar, Afianzado(1), Atrincherado. Coste: 40 de oro, 1 ascua y 1 esquirla.
+- **Fundir** (solo piezas de la mochila): devuelve el 25 % del precio en oro, lingotes = tier (mínimo 1) y 1 ascua desde el tier II.
+- **Materiales** (por héroe): lingotes de hierro, ascuas vivas y esquirlas del Muro. Al escapar de una misión cada héroe gana dificultad + 1 lingotes, dificultad ÷ 2 (hacia arriba) ascuas, y 1 esquirla desde la dificultad 3 más 1 si cayó el jefe.

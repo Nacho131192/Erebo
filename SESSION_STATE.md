@@ -2,6 +2,10 @@
 
 Última actualización: 2026-12-02
 
+## Herrería (2-12-2026) — HECHA y subida
+Vista `#herreria` (`herreria.js`/`herreria.css`, lámina `src/img/herreria/sala.jpg`), desde «La Herrería» del hub. Elección de Nacho: lámina II, Grumnir Mediojo, pergamino único (B), los cuatro servicios, oro y materiales, trabajo por encargo. Las piezas mejoradas son entradas nuevas del catálogo con el nombre «Base [II · temple 1 · Runa]» (`EQ.hecha` en `equipo.js`). Detalle en `docs/notas/web-diseno.md` §15 y reglas en `docs/notas/reglas.md`.
+Probado en el navegador (1440×810): hub → herrería, cartela, horno, reforjar/templar/runas/fundir, encargo, `HERR.tick()`, recoger, recarga de página; sin errores de consola. **Sin probar**: terminar una misión jugada (materiales en el resumen y encargos listos) y combatir con un arma forjada. Pendiente: que Nacho valide cifras; al publicar el artefacto principal, subir `img/herreria/sala.jpg`.
+
 ## Héroes en Supabase (2-12-2026) — HECHO, sin subir
 Tabla `heroes` creada en Supabase con RLS (probado: cada jugador solo ve lo suyo, sin sesión no se lee ni escribe, máximo 5). `nube.js` + botón «Entrar» en la Taberna (correo con enlace mágico). Probado en local: la librería carga con su integridad y el formulario se ve bien; falta la prueba real de entrar con el enlace en GitHub Pages. Pendiente de Nacho: Site URL y Redirect URL en el panel de Supabase. Detalle: `docs/notas/web-diseno.md` §14.
 

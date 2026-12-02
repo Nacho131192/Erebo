@@ -123,7 +123,7 @@ const LTABS=[["regla","Reglas"],["hab","Habilidades"]];
 let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
-function cat(n){const D=EQ.data;let it;
+function cat(n){const D=EQ.data;let it;if(EQ.ver)EQ.ver(n);
  if((it=ownK(D.armas,n)||ownK(D.iniciales,n)))return{c:"arma",it};
  if((it=ownK(D.escudos,n)))return{c:"escudo",it};
  if((it=ownK(D.armaduras,n)))return{c:"armadura",it};

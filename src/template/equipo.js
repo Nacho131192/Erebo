@@ -11,7 +11,55 @@
 const EQ=(()=>{
   const NIVEL={1:1,2:5,3:10,4:15,5:17};   /* tier → nivel mínimo del héroe (tier 0 = armas iniciales) */
   const D=%%EQ_DATA%%;
-  const own=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
+  const tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  /* Una pieza forjada («Base [II · temple 2 · Preciso]») entra en el catálogo la primera vez que se pregunta por ella. */
+  const own=(o,k)=>{if(typeof k!=="string")return null;if(!tiene(o,k)&&k.endsWith("]"))ver(k);return tiene(o,k)?o[k]:null};
+  D.reglas["Vida extra"]="+{x} a la Vida máxima del héroe (temple de la Herrería).";
+  /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
+     Una pieza mejorada es una entrada nueva del catálogo cuyo NOMBRE lo dice todo: «Base [tier · temple n · runas]».
+     Así el héroe la guarda como cualquier otra (h.eq / h.bag, por nombre) y el resto de la web no cambia.
+     - Reforjar: sube un tier. Armas: la diferencia de la escalera de su tipo (docs/propuesta-equipo.md).
+       Armaduras: Desviar +1 al llegar a II y IV, Defensa +1 a III y V. Escudos: Afianzado +1 a II y III, Defensa +1 a IV y V.
+       Anillos y colgantes: pasan a la pieza siguiente de su misma familia de efecto (EQ.sube); no se templan ni llevan runas.
+       Las armas iniciales (sin tier) no se reforjan.
+     - Temple (3 grados): arma +1 Ataque, +1 Penetración, +1 Ataque; armadura y escudo +1 Vida, +2 Vida, +1 Defensa.
+     - Runas: una regla más; 1 hueco, 2 desde el tier IV. */
+  const ROMA=["","I","II","III","IV","V"];
+  const ESC={m1:[[3,0],[3,0],[4,1],[5,1],[6,2],[7,3]],m2:[[5,1],[5,1],[6,2],[7,2],[8,3],[9,4]],r1:[[2,0],[2,0],[3,1],[4,1],[5,2],[6,3]],r2:[[4,1],[4,1],[5,2],[6,2],[7,3],[8,4]]};
+  const FORJ=["armas","iniciales","armaduras","escudos"];
+  const catDe=n=>typeof n==="string"?["armas","iniciales","armaduras","escudos","accesorios"].find(c=>tiene(D[c],n))||null:null;
+  const sube1=(toks,nom,k)=>{const re=new RegExp("^"+nom+"\\((\\d+)\\)$"),i=toks.findIndex(t=>re.test(t));
+    if(i>=0)toks[i]=`${nom}(${+toks[i].match(re)[1]+k})`;else if(nom==="Defensa")toks.unshift(`Defensa(${k})`);else toks.push(`${nom}(${k})`)};
+  function hecha(base,t,temple,runas){
+    const cat=catDe(base);if(!FORJ.includes(cat))return base;const it=D[cat][base];if(it.fj)return base;
+    const t0=it.t||0;t=cat==="iniciales"?0:Math.max(t0,Math.min(5,+t||t0));temple=Math.max(0,Math.min(3,+temple||0));runas=(runas||[]).filter(Boolean);
+    const parts=[];if(t!==t0)parts.push(ROMA[t]);if(temple)parts.push("temple "+temple);if(runas.length)parts.push(runas.join(", "));
+    if(!parts.length)return base;const n=`${base} [${parts.join(" · ")}]`;if(tiene(D[cat],n))return n;
+    const toks=it.p.split(/,\s*/);
+    if(cat==="armas"||cat==="iniciales"){
+      const k=(/^\s*\d+["″]/.test(it.p)?"r":"m")+(/Amplificador de hechizos/.test(it.p)?1:it.m===2?2:1),L=ESC[k];
+      const dA=L[t][0]-L[t0][0]+(temple>=1?1:0)+(temple>=3?1:0),dP=L[t][1]-L[t0][1]+(temple>=2?1:0);
+      const ia=toks.findIndex(x=>/^A\d+$/.test(x));if(ia>=0)toks[ia]="A"+(+toks[ia].slice(1)+dA);
+      const ip=toks.findIndex(x=>/^PA\(\d+\)$/.test(x));
+      if(ip>=0)toks[ip]=`PA(${+toks[ip].match(/\d+/)[0]+dP})`;else if(dP>0)toks.splice(ia+1,0,`PA(${dP})`);
+    }else{
+      for(let k=t0+1;k<=t;k++)sube1(toks,cat==="armaduras"?(k%2?"Defensa":"Desviar"):(k<=3?"Afianzado":"Defensa"),1);
+      if(temple>=3)sube1(toks,"Defensa",1);
+      if(temple)toks.push(`Vida extra(${temple>=2?2:1})`);
+    }
+    runas.forEach(r=>toks.push(r));
+    const e=Object.assign({},it,{p:toks.join(", "),fj:{b:base,t,g:temple,r:runas}});delete e["g$"];if(cat!=="iniciales")e.t=t;
+    D[cat][n]=e;return n}
+  function ver(n){const m=/^(.+) \[([^\]]+)\]$/.exec(n);if(!m)return;const cat=catDe(m[1]);if(!FORJ.includes(cat))return;
+    let t=0,g=0,r=[];m[2].split(" · ").forEach(x=>{const i=ROMA.indexOf(x);if(i>0)t=i;else if(/^temple \d$/.test(x))g=+x.slice(7);else r=x.split(", ")});
+    hecha(m[1],t,g,r)}
+  /* Datos de forja de cualquier pieza: {n, cat, base, t, t0, temple, runas, precio} o null si no es equipo. */
+  function forja(n){if(typeof n!=="string")return null;if(n.endsWith("]"))ver(n);const cat=catDe(n);if(!cat)return null;
+    const it=D[cat][n],fj=it.fj,base=fj?fj.b:n,b=D[cat][base];
+    return{n,cat,base,t:it.t||0,t0:b.t||0,temple:fj?fj.g:0,runas:fj?fj.r.slice():[],precio:parseInt(b["g$"],10)||0}}
+  /* Anillo o colgante siguiente de la misma familia de efecto (o null). */
+  function sube(n){const it=tiene(D.accesorios,n)&&D.accesorios[n];if(!it||it.e==null)return null;let best=null;
+    for(const k in D.accesorios){const x=D.accesorios[k];if(x.e===it.e&&x.j===it.j&&x.t>it.t&&(!best||x.t<D.accesorios[best].t))best=k}return best}
   const arma=n=>own(D.armas,n)||own(D.iniciales,n);
   /* Solo cuenta la Defensa sin condición («Defensa(1) contra disparos» no suma al total). */
   const defOf=it=>{if(!it)return 0;const m=it.p.match(/Defensa\((\d+)\)(?!\s*(?:contra|en))/);return m?+m[1]:0};
@@ -89,7 +137,7 @@ const EQ=(()=>{
   const SIMPLE={"Pesado":["heavy",1],"Muy pesado":["heavy",2],"Atrincherado":["defHold",1],"Represalia":["riposte",1],"Reflejar":["reflect",1],
     "Velo":["veil",1],"Cobertura viva":["cover",1],"Bloqueo total":["block",1],"Regeneración":["regen",1],"Abrigo":["warm",1],"Espinas":["spikes",1],
     "Último aliento":["last",1],"Pie veloz":["runner",1],"Escurridizo":["runner",1],"Escudado":["shielded",1],"Fortificado":["apRed",1],"Esquiva":["evade",1],"Firme":["vol",1],"Proteger":["guard",1]};
-  const NUM={"Parada":"parry","Afianzado":"brace","Impacto":"impact","Desviar":"apRed","Resistencia a hechizos":"spellWard","Resguardo":"ward"};
+  const NUM={"Vida extra":"hp","Parada":"parry","Afianzado":"brace","Impacto":"impact","Desviar":"apRed","Resistencia a hechizos":"spellWard","Resguardo":"ward"};
   function itemMods(p){const o={};p.split(/,\s*/).forEach(t=>{let m;
     if((m=t.match(/^Defensa\((\d+)\)(.*)$/)))join(o,{[/disparos/.test(m[2])?"defShot":/cuerpo/.test(m[2])?"defMelee":"def"]:+m[1]});
     else if((m=t.match(/^(.+?)\((\d+)\+?\)$/))&&NUM[m[1]])join(o,{[NUM[m[1]]]:+m[2]});
@@ -131,5 +179,5 @@ const EQ=(()=>{
       const texto=own(D.reglas,base)||(own(rg,base)||[])[1];if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,hands:n=>{const a=arma(n);return a?a.m:null}};
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();
