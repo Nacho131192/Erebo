@@ -256,3 +256,27 @@
 #tab .tbLvOk:hover:not([disabled]),#tab .tbLvOk:focus-visible{filter:brightness(1.08);box-shadow:0 0 20px rgba(255,207,115,.5)}
 #tab .tbLvOk[disabled]{opacity:.35;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){#tab .tbUp{animation:none}#tab .tbLvM,#tab .tbLvC{transition:none}}
+/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo, arriba a la derecha, mismo papel oscuro que «El Pie del Muro». */
+#tab .tbCta{position:absolute;z-index:6;right:max(28px,env(safe-area-inset-right,0px));top:calc(26px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(340px,calc(100% - 56px))}
+#tab .tbCtaB{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:7px 15px 7px 12px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcbc;transition:box-shadow .3s,color .3s}
+#tab .tbCtaB svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round}
+#tab .tbCtaB:hover,#tab .tbCtaB:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+#tab .tbCtaIn,#tab .tbCtaF,#tab .tbCtaN{margin:0;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(201,166,94,.4),0 10px 30px rgba(0,0,0,.45);color:#e8dcbc}
+#tab .tbCtaIn{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px}
+#tab .tbCtaIn small{display:block;font:400 11px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:#a99a78}
+#tab .tbCtaIn b{display:block;font:600 14px/1.25 "Cormorant Garamond",Georgia,serif;color:#f3dc9a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab .tbCtaDot{width:8px;height:8px;border-radius:50%;background:#86d1ae;box-shadow:0 0 8px rgba(134,209,174,.6);flex:none}
+#tab .tbCtaDot.bad{background:#e0a14a;box-shadow:0 0 8px rgba(224,161,74,.6)}
+#tab .tbCtaIn button,#tab .tbCtaF button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font:400 14px/1 "IM Fell English SC",Georgia,serif;color:#e8dcbc;box-shadow:inset 0 0 0 1px rgba(201,166,94,.45);transition:box-shadow .3s,color .3s}
+#tab .tbCtaIn button:hover,#tab .tbCtaIn button:focus-visible,#tab .tbCtaF button:hover,#tab .tbCtaF button:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
+#tab .tbCtaF{display:flex;flex-direction:column;gap:9px;padding:14px 16px 15px;border-radius:14px;width:320px;max-width:100%}
+#tab .tbCtaF label{font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:#f3dc9a}
+#tab .tbCtaF p{margin:0;font:500 15px/1.35 "Cormorant Garamond",Georgia,serif;color:#cfc2a0}
+#tab .tbCtaF input{box-sizing:border-box;width:100%;padding:9px 11px;border:0;border-radius:8px;background:#ead9b4;color:#2b1d12;font:600 16px/1.2 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 1px 3px rgba(43,29,18,.35)}
+#tab .tbCtaF input:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
+#tab .tbCtaF span{display:flex;gap:8px}
+#tab .tbCtaF button[type=submit]{background:rgba(201,166,94,.16)}
+#tab .tbCtaF button[disabled]{opacity:.6;cursor:wait}
+#tab .tbCtaF .tbCtaN{background:none;box-shadow:none;padding:0}
+#tab .tbCtaN{padding:8px 12px;border-radius:10px;font:500 14.5px/1.35 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;text-align:right}
+@media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}

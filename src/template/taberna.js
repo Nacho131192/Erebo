@@ -86,6 +86,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
+<div class="tbCta"></div>
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
 <div class="tbLvM" aria-hidden="true"><div class="tbScr"></div><div class="tbLvC" role="dialog" aria-modal="true" aria-label="Subida de nivel"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
@@ -358,7 +359,18 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
  E.querySelector(".tbStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));
  if(cur>=0)size()}
-function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();
+/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo (enlace mágico) para guardar los héroes en su cuenta. */
+let ctaOpen=false,ctaNote="",ctaBusy=false;
+function cta(){const C=el()&&el().querySelector(".tbCta");if(!C)return;const N=NUBE,note=ctaNote||N.estado;
+ if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.correo)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
+ else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><label for="tbMail">Tu correo</label><p>Te enviaremos un enlace para entrar. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
+  <input id="tbMail" type="email" required autocomplete="email" placeholder="nombre@correo.com"><span><button type="submit"${ctaBusy?" disabled":""}>${ctaBusy?"Enviando…":"Enviar enlace"}</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
+ else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
+async function ctaSend(f){const v=f.querySelector("input").value.trim();if(!v)return;ctaBusy=true;ctaNote="";cta();
+ const r=await NUBE.entrar(v);ctaBusy=false;ctaNote=r.error||`Enlace enviado a ${v}. Ábrelo desde tu correo para entrar.`;if(r.ok)ctaOpen=false;cta()}
+NUBE.on(()=>{ctaNote="";cta()});
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();cta();
+ E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f)});
  E.addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(!b)return;const a=b.dataset.tb;
   if(a==="open")open(+b.dataset.i);
   else if(a==="go"&&b.dataset.i!=="")open(+b.dataset.i);
@@ -366,6 +378,9 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
+  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbMail");if(i)i.focus()}
+  else if(a==="ctax"){ctaOpen=false;ctaNote="";cta()}
+  else if(a==="ctaout")NUBE.salir();
   else if(a==="lvl")lvOpen(+b.dataset.i);
   else if(/^lv(opt|sk|at|ok|no)$/.test(a))lvAct(b);
   else act(b)});

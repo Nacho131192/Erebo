@@ -2059,9 +2059,10 @@ if(!Array.isArray(HS))HS=hfDefault();
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
 try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
  if(sv<5){HS=hfDefault();localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
-function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}}
+function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
+%%NUBE_JS%%
 const hfKo=h=>h.hp<=0;
 const hfDebuff=(h,a)=>(a==="fue"&&h.st.includes("af"))||(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
 const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();

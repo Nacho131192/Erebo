@@ -2,6 +2,9 @@
 
 Última actualización: 2026-12-02
 
+## Héroes en Supabase (2-12-2026) — HECHO, sin subir
+Tabla `heroes` creada en Supabase con RLS (probado: cada jugador solo ve lo suyo, sin sesión no se lee ni escribe, máximo 5). `nube.js` + botón «Entrar» en la Taberna (correo con enlace mágico). Probado en local: la librería carga con su integridad y el formulario se ve bien; falta la prueba real de entrar con el enlace en GitHub Pages. Pendiente de Nacho: Site URL y Redirect URL en el panel de Supabase. Detalle: `docs/notas/web-diseno.md` §14.
+
 ## Armas de los Borrados revisadas (2-12-2026) — HECHO, sin subir
 Los perfiles de los Borrados (`BORR_TXT` en `tablero.js`) no cambiaron desde el 23-11 y no dependen del catálogo de equipo. Solo cambiaba el nombre en pantalla de 6 reglas por el renombrado del 1-12 (`creador.js`, RG). Nacho eligió los nombres nuevos: `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md/.json` y `reglas-ghostly.json` ya dicen Tajo certero, Desgarro, Ruina, Penetración, Embestida y Guardia. «Arma de mano» y «Golpe» de los Borrados se quedan con su nombre (distinto perfil que las del catálogo). `docs/ejercito-borrados.html/.pdf` siguen con los nombres antiguos.
 

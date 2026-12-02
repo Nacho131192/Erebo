@@ -3663,6 +3663,30 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab .tbLvOk:hover:not([disabled]),#tab .tbLvOk:focus-visible{filter:brightness(1.08);box-shadow:0 0 20px rgba(255,207,115,.5)}
 #tab .tbLvOk[disabled]{opacity:.35;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){#tab .tbUp{animation:none}#tab .tbLvM,#tab .tbLvC{transition:none}}
+/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo, arriba a la derecha, mismo papel oscuro que «El Pie del Muro». */
+#tab .tbCta{position:absolute;z-index:6;right:max(28px,env(safe-area-inset-right,0px));top:calc(26px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(340px,calc(100% - 56px))}
+#tab .tbCtaB{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:7px 15px 7px 12px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcbc;transition:box-shadow .3s,color .3s}
+#tab .tbCtaB svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round}
+#tab .tbCtaB:hover,#tab .tbCtaB:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+#tab .tbCtaIn,#tab .tbCtaF,#tab .tbCtaN{margin:0;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(201,166,94,.4),0 10px 30px rgba(0,0,0,.45);color:#e8dcbc}
+#tab .tbCtaIn{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px}
+#tab .tbCtaIn small{display:block;font:400 11px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:#a99a78}
+#tab .tbCtaIn b{display:block;font:600 14px/1.25 "Cormorant Garamond",Georgia,serif;color:#f3dc9a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab .tbCtaDot{width:8px;height:8px;border-radius:50%;background:#86d1ae;box-shadow:0 0 8px rgba(134,209,174,.6);flex:none}
+#tab .tbCtaDot.bad{background:#e0a14a;box-shadow:0 0 8px rgba(224,161,74,.6)}
+#tab .tbCtaIn button,#tab .tbCtaF button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font:400 14px/1 "IM Fell English SC",Georgia,serif;color:#e8dcbc;box-shadow:inset 0 0 0 1px rgba(201,166,94,.45);transition:box-shadow .3s,color .3s}
+#tab .tbCtaIn button:hover,#tab .tbCtaIn button:focus-visible,#tab .tbCtaF button:hover,#tab .tbCtaF button:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
+#tab .tbCtaF{display:flex;flex-direction:column;gap:9px;padding:14px 16px 15px;border-radius:14px;width:320px;max-width:100%}
+#tab .tbCtaF label{font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:#f3dc9a}
+#tab .tbCtaF p{margin:0;font:500 15px/1.35 "Cormorant Garamond",Georgia,serif;color:#cfc2a0}
+#tab .tbCtaF input{box-sizing:border-box;width:100%;padding:9px 11px;border:0;border-radius:8px;background:#ead9b4;color:#2b1d12;font:600 16px/1.2 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 1px 3px rgba(43,29,18,.35)}
+#tab .tbCtaF input:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
+#tab .tbCtaF span{display:flex;gap:8px}
+#tab .tbCtaF button[type=submit]{background:rgba(201,166,94,.16)}
+#tab .tbCtaF button[disabled]{opacity:.6;cursor:wait}
+#tab .tbCtaF .tbCtaN{background:none;box-shadow:none;padding:0}
+#tab .tbCtaN{padding:8px 12px;border-radius:10px;font:500 14.5px/1.35 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;text-align:right}
+@media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}
 
 /* ---------- La Tienda de Varek's Hold (tienda.js) ---------- */
 #tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
@@ -6570,9 +6594,65 @@ if(!Array.isArray(HS))HS=hfDefault();
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
 try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
  if(sv<5){HS=hfDefault();localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
-function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}}
+function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
+/* ---------- Héroes en la nube: Supabase (2026-12-02, petición de Nacho) ----------
+   Proyecto «Nacho131192's Project» (lucacqqxvkioobypyjge). Tabla public.heroes: una fila por héroe (orden 0-4 = asiento de la Taberna,
+   datos = la ficha entera de HS: nivel, XP, oro, equipo, mochila…). Cada jugador solo ve y cambia los suyos (RLS). Máximo 5.
+   Entrada con el correo (enlace mágico, flujo implícito para que el enlace funcione aunque se abra en otro navegador).
+   Al entrar: si la cuenta ya tiene héroes, sustituyen a los del navegador; si está vacía, se suben los del navegador.
+   Después, cada hfSave() sube la compañía (con 1,5 s de espera para juntar cambios). Sin entrar, todo sigue solo en el navegador.
+   Las partidas a medias NO se guardan aquí (decisión de Nacho). La librería (supabase-js, MIT) se carga de jsDelivr con versión fija
+   e integridad comprobada; si no carga (sin internet), el juego sigue en local. La clave es la publicable: va a la vista a propósito. */
+const NUBE=(()=>{
+const URL_="https://lucacqqxvkioobypyjge.supabase.co",KEY_="sb_publishable_04HC_5dzlGgmyEqDYSFgvA_rwRa6pZe";
+const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js",SRI="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5";
+let sb=null,user=null,listo=false,ultimo="",tPush=0,subiendo=false,otraVez=false,estado="",fallo=false;
+const subs=[];const avisa=()=>subs.forEach(f=>{try{f()}catch(e){}});
+const msg=t=>{estado=t;avisa()};
+const filas=()=>HS.slice(0,HF_MAX).map((h,i)=>({jugador:user.id,orden:i,datos:h}));
+/* Carga inicial al entrar: la cuenta manda; si está vacía, se sube lo del navegador. */
+async function bajar(){listo=false;msg("Cargando tus héroes…");
+ const{data,error}=await sb.from("heroes").select("orden,datos").order("orden");
+ if(error){fallo=true;msg("No se pudieron cargar tus héroes. Siguen los del navegador.");return}
+ if(data.length){HS.splice(0,HS.length,...data.map(r=>r.datos));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
+  ultimo=JSON.stringify(HS.slice(0,HF_MAX));listo=true;fallo=false;
+  try{if(typeof TAB!=="undefined"){HS.forEach(h=>TAB.iniFix(h));TAB.paint()}}catch(e){}
+  msg(data.length===1?"1 héroe cargado de tu cuenta.":`${data.length} héroes cargados de tu cuenta.`)}
+ else{listo=true;await subir();if(!fallo)msg(HS.length?"Tus héroes ya están guardados en tu cuenta.":"Cuenta lista.")}}
+/* Sube la compañía: upsert por asiento y borra los asientos que han quedado vacíos. */
+async function subir(){if(!sb||!user||!listo)return;const snap=JSON.stringify(HS.slice(0,HF_MAX));if(snap===ultimo)return;
+ if(subiendo){otraVez=true;return}subiendo=true;
+ try{const f=filas();let r=f.length?await sb.from("heroes").upsert(f,{onConflict:"jugador,orden"}):{error:null};
+  if(!r.error)r=await sb.from("heroes").delete().eq("jugador",user.id).gte("orden",f.length);
+  if(r.error)throw r.error;ultimo=snap;if(fallo){fallo=false;msg("Guardado en tu cuenta.")}}
+ catch(e){fallo=true;msg("No se pudo guardar en tu cuenta; se reintentará. Los héroes siguen en el navegador.")}
+ finally{subiendo=false;if(otraVez){otraVez=false;push()}}}
+function push(){if(!user||!listo)return;clearTimeout(tPush);tPush=setTimeout(subir,1500)}
+function ahora(){clearTimeout(tPush);subir()}
+async function sesion(s){const u=s&&s.user||null;if((u&&u.id)===(user&&user.id))return;user=u;ultimo="";listo=false;
+ if(user)await bajar();else msg("");avisa()}
+function init(){if(!window.supabase||sb)return;
+ sb=window.supabase.createClient(URL_,KEY_,{auth:{flowType:"implicit",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>sesion(s),0)});
+ sb.auth.getSession().then(({data,error})=>{
+  if(/access_token=|error_description=/.test(location.hash)){if(/error_description=/.test(location.hash))msg("El enlace ya no vale o ha caducado. Pide otro.");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  sesion(data&&data.session)});
+ avisa()}
+(function cargar(){if(!/^https?:$/.test(location.protocol))return;if(window.supabase){init();return}
+ const s=document.createElement("script");s.src=LIB;s.integrity=SRI;s.crossOrigin="anonymous";s.async=true;s.onload=init;
+ s.onerror=()=>{msg("Sin conexión con el servidor: los héroes se guardan solo en este navegador.");avisa()};document.head.appendChild(s)})();
+addEventListener("visibilitychange",()=>{if(document.hidden)ahora()});
+async function entrar(correo){if(!sb)return{error:"Todavía no hay conexión con el servidor. Prueba en unos segundos."};
+ const destino=location.origin+location.pathname;
+ const{error}=await sb.auth.signInWithOtp({email:correo,options:{emailRedirectTo:destino,shouldCreateUser:true}});
+ if(error)return{error:/rate|limit|seconds/i.test(error.message)?"Has pedido demasiados enlaces seguidos. Espera un poco y vuelve a probar.":"No se pudo enviar el enlace: "+error.message};
+ return{ok:true}}
+async function salir(){if(!sb)return;await ahora();await sb.auth.signOut();user=null;listo=false;msg("Has salido. Los héroes siguen en este navegador.");avisa()}
+return{push,entrar,salir,on:f=>subs.push(f),get correo(){return user&&user.email||""},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
+})();
+
 const hfKo=h=>h.hp<=0;
 const hfDebuff=(h,a)=>(a==="fue"&&h.st.includes("af"))||(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
 const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();
@@ -11169,6 +11249,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
+<div class="tbCta"></div>
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
 <div class="tbLvM" aria-hidden="true"><div class="tbScr"></div><div class="tbLvC" role="dialog" aria-modal="true" aria-label="Subida de nivel"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
@@ -11441,7 +11522,18 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
  E.querySelector(".tbStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));
  if(cur>=0)size()}
-function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();
+/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo (enlace mágico) para guardar los héroes en su cuenta. */
+let ctaOpen=false,ctaNote="",ctaBusy=false;
+function cta(){const C=el()&&el().querySelector(".tbCta");if(!C)return;const N=NUBE,note=ctaNote||N.estado;
+ if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.correo)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
+ else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><label for="tbMail">Tu correo</label><p>Te enviaremos un enlace para entrar. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
+  <input id="tbMail" type="email" required autocomplete="email" placeholder="nombre@correo.com"><span><button type="submit"${ctaBusy?" disabled":""}>${ctaBusy?"Enviando…":"Enviar enlace"}</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
+ else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
+async function ctaSend(f){const v=f.querySelector("input").value.trim();if(!v)return;ctaBusy=true;ctaNote="";cta();
+ const r=await NUBE.entrar(v);ctaBusy=false;ctaNote=r.error||`Enlace enviado a ${v}. Ábrelo desde tu correo para entrar.`;if(r.ok)ctaOpen=false;cta()}
+NUBE.on(()=>{ctaNote="";cta()});
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();cta();
+ E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f)});
  E.addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(!b)return;const a=b.dataset.tb;
   if(a==="open")open(+b.dataset.i);
   else if(a==="go"&&b.dataset.i!=="")open(+b.dataset.i);
@@ -11449,6 +11541,9 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
+  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbMail");if(i)i.focus()}
+  else if(a==="ctax"){ctaOpen=false;ctaNote="";cta()}
+  else if(a==="ctaout")NUBE.salir();
   else if(a==="lvl")lvOpen(+b.dataset.i);
   else if(/^lv(opt|sk|at|ok|no)$/.test(a))lvAct(b);
   else act(b)});
