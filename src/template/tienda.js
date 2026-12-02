@@ -15,7 +15,7 @@ const ICO={
  arma:'<path d="M14.5 3H20v5.5L9 19.5 4.5 15z"/><path d="M7 13l4 4M3 21l3-3M5 16.5l2.5 2.5"/>',
  amu:'<path d="M5 3c1 5 4 8 7 8s6-3 7-8"/><path d="M12 11l4 5-4 5-4-5z"/><circle cx="12" cy="16" r="1.2"/>'};
 const SEC=[
- {k:"arm",n:"Armaduras y escudos",c:"Armaduras",t:"Cotas, petos y escudos",vac:"Aún no hay armaduras ni escudos",poly:"15,160 425,160 425,555 230,575 230,725 15,725",lab:[220,112],
+ {k:"arm",n:"Armaduras y escudos",c:"Armaduras",t:"Cotas, petos y escudos",vac:"Aún no hay armaduras ni escudos",poly:"15,160 425,160 425,555 230,575 230,725 15,725",lab:[300,112],
   st:[["def","Defensa"],["peso","Peso"],["clases","Clases"]],f:["Todas","Armaduras","Escudos","Protección mística"],pista:"su defensa y quién puede llevarla"},
  {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,18],
   st:[["alc","Alcance"],["atq","Ataques"],["reglas","Reglas"]],f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},

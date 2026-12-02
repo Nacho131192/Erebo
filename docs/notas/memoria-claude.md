@@ -39,3 +39,7 @@ Copia de la memoria automática de Claude (que vive fuera de la carpeta y está 
 ## 7. Nunca subir bocetos a GitHub (2026-11-30)
 - **Regla:** ningún boceto, prueba ni borrador (de imágenes o de nada) va a GitHub, aunque Nacho diga «sube todo». `assets/pruebas/` y `assets/borradores/` están en `.gitignore`.
 - Por qué: se subieron 70 bocetos del hub por error y Nacho pidió quitarlos (commit fcc2a03).
+
+
+## No subir a GitHub sin permiso (2026-12-02)
+Ni commit ni push hasta que Nacho lo diga expresamente; cada «súbelo» vale solo para esa vez.
