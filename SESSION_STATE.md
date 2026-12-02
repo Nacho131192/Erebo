@@ -2,6 +2,10 @@
 
 Última actualización: 2026-12-01
 
+## Cierre de la sesión del 2-12-2026 (equipo) — subido
+Hecho: catálogo completo de equipo y consumibles aplicado en el tablero; héroe único Morwen. Hoja de ruta: 8-0 y 8-3 marcados.
+Pendiente: pantalla de equipo (Taberna) y cargar la tienda con compra (elegir quién compra, descuentos ya en `EQ.precio`; recordárselo a Nacho); reliquias; dibujos de objetos; validar precios y D8 jugando; las 45 armas apartadas solo en local.
+
 ## Cómo retomar desde otro proyecto o ruta
 Todo el contexto vive dentro de `Erebo/` (no depende de la memoria automática de Claude, que está ligada a la ruta). Orden de lectura: `CLAUDE.md` → este archivo → solo las notas de `docs/notas/` que toque la tarea. Las reglas permanentes de Nacho están copiadas en `docs/notas/memoria-claude.md`. Si la sesión no se abre con `Erebo/` como directorio de trabajo, pedir a Claude que lea `Erebo/CLAUDE.md` primero.
 

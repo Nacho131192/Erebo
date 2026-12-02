@@ -1,7 +1,7 @@
 {
   "file": "hoja-de-ruta.pdf",
   "title": "Hoja de ruta completa · Érebo — El Pueblo Sin Nombre",
-  "subtitle": "De la web actual a un juego publicado en Steam · estado revisado el 1-12-2026",
+  "subtitle": "De la web actual a un juego publicado en Steam · estado revisado el 2-12-2026",
   "live": "Documento vivo: marca la casilla de cada punto cuando esté hecho. Esfuerzo: S = días · M = 1-3 semanas · L = 1-2 meses · XL = varios meses.",
   "legend": "[Oficial] = regla de OPR.   [Casa] = regla de la casa.   [Bloqueante] = hay que decidirlo antes de seguir. Respeta las reglas permanentes de CLAUDE.md: español, tinta y acuarela, solo herramientas gratuitas/open source (preguntar antes de instalar), «Neth» nunca visible hasta la misión 6.",
   "check_label": "Hecho",
@@ -334,7 +334,7 @@
         {
           "id": "n8-0",
           "tag": "",
-          "done": false,
+          "done": true,
           "text": "Catálogo completo: armas cuerpo a cuerpo y a distancia, reglas (Blast, Indirect, Rending, Reliable, Relentless, Unstoppable…), todas verificadas. L"
         },
         {
@@ -352,7 +352,7 @@
         {
           "id": "n8-3",
           "tag": "",
-          "done": false,
+          "done": true,
           "text": "Objetos consumibles: poción, elixires, bombas, usables en cualquier turno y en la pelea de jefe. M"
         },
         {
@@ -368,7 +368,7 @@
           "text": "Munición o recarga (si se decide). S"
         }
       ],
-      "notes": "Parcial: armas con Blast, Indirect, Unstoppable, Rending, Reliable, Relentless y Stealth ya aplicadas; pociones, elixires y bombas funcionan (una acción las bombas), pero sin armaduras ni anillos y sin probar el uso durante la pelea de jefe."
+      "notes": "Revisado el 2-12-2026. Catálogo: 465 armas (más 64 iniciales), 26 escudos, 43 armaduras, 75 anillos y colgantes y 31 consumibles, con descripción, efecto, tier, nivel y precio (no definitivo). Efectos aplicados en combate y probados con pruebas automáticas, no en partida. 8-1 sin marcar: no hay reliquias diseñadas y los descuentos esperan a la compra. Falta la pantalla de equipo y cargar la tienda (se dejaron para lo último). 8-0 y 8-3 marcados sin haberse probado en partida ni en la pelea de jefe."
     },
     {
       "id": "s9",
