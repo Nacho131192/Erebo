@@ -43,3 +43,5 @@ Copia de la memoria automática de Claude (que vive fuera de la carpeta y está 
 
 ## No subir a GitHub sin permiso (2026-12-02)
 Ni commit ni push hasta que Nacho lo diga expresamente; cada «súbelo» vale solo para esa vez.
+
+- **Solo PC (2026-12-02):** por ahora se trabaja solo la versión de escritorio. No comprobar ni ajustar nada en móvil salvo que Nacho lo pida expresamente.

@@ -991,9 +991,12 @@ function spawnBasics(){const pts=Math.min(...TVA().map(a=>a.pts)),cands=TVA().ma
   const p=freeSpot([CC[c][0]+Math.abs(o[0])*s*.8+6*s,CC[c][1]+Math.abs(o[1])*t*.8+6*t],u.m0>1?14:11,u.id);u.x=p[0];u.y=p[1];u.fresh=G.round+1;u.cor=c+1;G.units.push(u);WV.push(u.id)});
  assignAuras(WV);log(`Sin enemigos en la mesa: aparecen ${ids.length} básicos de ${TVA()[ids[0]].name} en el cuadrante ${WV.length?G.units.find(u=>u.id===WV[0]).cor:""}.`,"al");return ids.length}
 function nextRound(){G.round++;G.endInfo=null;G.last=null;G.aiDone=[];log(`Ronda ${G.round} · ${tod()}.`,"rd");G.needEv=true;G.phase="event";G.ev=null;ambushEnter()}
+/* La Tienda renueva su surtido al ganar, perder o abandonar una misión; abandonar solo cuenta con 4 rondas completas
+   (G.round es la ronda en curso: 5 o más). G.shopDone evita renovarla dos veces por la misma partida. */
+function shopTick(quit){if(G.shopDone||(quit&&G.round<5))return;G.shopDone=1;try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}}
 function checkOver(){if(G.phase==="setup"||G.phase==="deploy"||G.over)return;
  if(G.boss&&!G.bossDown&&!G.units.some(u=>u.boss&&u.hp>0)){G.bossDown=true;log("El Heraldo del Umbral desaparece de la mesa.","ok")}
- if(G.heroes.length&&!liveHeroes().length){G.over="lost";log("Todos los héroes están inconscientes a la vez: derrota. Hay que repetir el capítulo.","bad")}}
+ if(G.heroes.length&&!liveHeroes().length){G.over="lost";shopTick();log("Todos los héroes están inconscientes a la vez: derrota. Hay que repetir el capítulo.","bad")}}
 function hfSync(){try{hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
 
 /* Un «pling» corto de dos notas, sintetizado (sin archivos). Si el navegador no deja sonar, no pasa nada. */
@@ -2682,7 +2685,7 @@ const inGame=()=>G.phase!=="setup"&&!G.over;
 function leave(){if(!U.open)return;if(inGame()){U.ask={t:"¿Abandonar la partida?",p:"Si sales ahora, el progreso de esta misión se perderá y tendrás que empezarla de nuevo. Los héroes volverán a como estaban antes de empezar.",yes:"Sí, abandonar",no:"Seguir jugando",fn:"abandon"};paint();return}close()}
 /* Devuelve a los héroes (heridas, poder, XP, oro, objetos) a como estaban al empezar la misión. */
 function restoreSnap(){if(!G.snap)return;try{const s=JSON.parse(G.snap);if(Array.isArray(s)){HS.splice(0,HS.length,...s);hfSync()}}catch(e){}G.snap=null}
-function abandon(){restoreSnap();const d=G.d,hs=G.hsel;G=G0();G.d=d;G.hsel=hs;U.ask=null;U.wave=null;U.prim=null;U.dice=null;U.evfx=null;U.busy=false;U.chest=null;U.ban=null;U.wilAsk=null;U.info="";U.sel="";U.dest=null;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}close();toast("Partida abandonada: el progreso de esa misión se ha perdido.")}
+function abandon(){if(!G.over&&G.phase!=="setup"&&G.phase!=="deploy")shopTick(true);restoreSnap();const d=G.d,hs=G.hsel;G=G0();G.d=d;G.hsel=hs;U.ask=null;U.wave=null;U.prim=null;U.dice=null;U.evfx=null;U.busy=false;U.chest=null;U.ban=null;U.wilAsk=null;U.info="";U.sel="";U.dest=null;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}close();toast("Partida abandonada: el progreso de esa misión se ha perdido.")}
 function close(){if(!U.open)return;document.querySelectorAll("body > .tv-wbub").forEach(n=>n.remove());U.open=false;ROOT.classList.remove("on");FAB.setAttribute("aria-expanded","false");document.body.classList.remove("tvopen");if(typeof menuOrient==="function"&&!document.querySelector("#panel.open"))menuOrient();try{if(parent!==window)parent.postMessage({psnTv:false},"*")}catch(e){}setTimeout(()=>{if(!U.open){ROOT.hidden=true;MAIN.innerHTML=""}},380);FAB.focus({preventScroll:true})}
 
 /* ---------------------------------------------------------------- tablero: toques y arrastre */
@@ -2870,8 +2873,8 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"askno":U.ask=null;break;
  case"askyes":{const f=U.ask&&U.ask.fn;U.ask=null;
   if(f==="boss"){G.bossArmed=true;log("Pelea de jefe: el Heraldo del Umbral y su oleada de doble valor llegarán al final de esta ronda.","al")}
-  else if(f==="finish"){G.over="won";G.noXP=!heroesInEsc();if(!G.noXP)missionRewards();log(G.noXP?"Misión finalizada sin escapar: los héroes se van sin experiencia ni oro.":"Los héroes escapan del pueblo con la experiencia y el botín.",G.noXP?"bad":"ok")}
-  else if(f==="surrender"){restoreSnap();G.over="quit";log("Los héroes se rinden: la misión se da por perdida y el progreso de esta partida se pierde.","bad")}
+  else if(f==="finish"){G.over="won";shopTick();G.noXP=!heroesInEsc();if(!G.noXP)missionRewards();log(G.noXP?"Misión finalizada sin escapar: los héroes se van sin experiencia ni oro.":"Los héroes escapan del pueblo con la experiencia y el botín.",G.noXP?"bad":"ok")}
+  else if(f==="surrender"){restoreSnap();G.over="quit";shopTick(true);log("Los héroes se rinden: la misión se da por perdida y el progreso de esta partida se pierde.","bad")}
   else if(f==="abandon"){abandon();return}
   break}
  case"hdtog":{const id=(G.heroes[+ds.i]||{}).id;if(id)U.hcol[id]=!U.hcol[id];break}
