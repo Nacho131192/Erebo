@@ -51,133 +51,161 @@
 #tab .tbDots i.on{background:radial-gradient(circle at 40% 35%,#f8e6b0,#c9a65e)}
 #tab .tbToast{position:absolute;z-index:9;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 18px));max-width:min(560px,86vw);margin:0;padding:12px 20px;border-radius:12px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:rgba(10,13,24,.92);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45),0 10px 30px rgba(0,0,0,.5);font:italic 500 18px/1.35 "Cormorant Garamond",Georgia,serif;color:#efe4c8;text-align:center;transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
 #tab .tbToast.on{opacity:1;transform:translate(-50%,0)}
-/* ---------- tablilla del héroe (única ficha; maqueta B, ancha a tres columnas, 2026-11-30) ----------
-   Retrato | datos (vida, poder, características, bolsa, oro, estados) | reglas, habilidades y equipo con su explicación.
-   Pensada para verse entera en 1366×768 o más sin desplazarse; por debajo de 1100 px pasa a una columna con desplazamiento. */
+/* ---------- Ficha del héroe: «tríptico de armería» (2026-12-02, maqueta B elegida por Nacho) ----------
+   Papel en tinta y acuarela. Escenario fijo 1320×752 (.fhSt) que taberna.js (size) escala al hueco; la tarjeta toma el tamaño ya escalado.
+   Columnas: .fhA héroe · .fhB equipado · .fhC mochila. Marcos de tier: t0 inicial, t1 sepia, t2 verdete, t3 índigo, t4 múrice, t5 oro. */
 #tab .tbModal{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;opacity:0;transition:opacity .35s}
 #tab .tbModal.on{opacity:1;pointer-events:auto}
 #tab .tbScr{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(6,7,12,.55),rgba(6,7,12,.82))}
-#tab .tbCard{position:relative;width:min(1260px,100%);max-height:100%;display:grid;grid-template-columns:230px minmax(0,1fr);border-radius:18px;overflow:hidden;color:#efe4c8;
- background:radial-gradient(70% 60% at 100% 0%,rgba(201,166,94,.07),rgba(201,166,94,0) 70%),linear-gradient(160deg,#131b35,#0a0f1e 58%,#0b0d18);
- box-shadow:inset 0 0 0 1px rgba(201,166,94,.6),inset 0 0 0 6px rgba(10,15,30,.92),inset 0 0 0 7px rgba(201,166,94,.22),0 34px 90px rgba(0,0,0,.72);transform:translateY(16px) scale(.98);transition:transform .5s cubic-bezier(.22,1,.36,1)}
-#tab .tbModal.on .tbCard{transform:none}
-/* esquinas grabadas */
-#tab .tbCard::before,#tab .tbCard::after{content:"";position:absolute;z-index:2;width:26px;height:26px;pointer-events:none;border-color:rgba(243,220,154,.7);border-style:solid}
-#tab .tbCard::before{right:12px;top:12px;border-width:1.5px 1.5px 0 0;border-radius:0 8px 0 0}
-#tab .tbCard::after{right:12px;bottom:12px;border-width:0 1.5px 1.5px 0;border-radius:0 0 8px 0}
-/* retrato */
-#tab .tbPor{position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 82%,rgba(255,190,110,.28),rgba(255,190,110,0) 70%),linear-gradient(#1b2546,#0b1020);box-shadow:inset -1px 0 0 rgba(201,166,94,.3)}
-#tab .tbPor::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(rgba(11,16,32,0),rgba(11,16,32,.55));pointer-events:none}
-#tab .tbPor img{position:absolute;inset:84px 14px 18px;width:calc(100% - 28px);height:calc(100% - 102px);max-width:none;object-fit:contain;object-position:50% 100%;filter:brightness(.9) sepia(.12) drop-shadow(0 0 2px #ffd890) drop-shadow(0 0 18px rgba(255,200,110,.35))}
-#tab .tbLv{position:absolute;left:50%;top:20px;z-index:1;width:60px;height:60px;margin-left:-30px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 50% 38%,#1a2442,#0b1020 70%);box-shadow:inset 0 0 0 2px #c9a65e,inset 0 0 0 5px #0b1020,inset 0 0 0 6px rgba(201,166,94,.4),0 0 0 3px rgba(6,7,12,.55),0 0 22px rgba(255,207,115,.2)}
-#tab .tbLv small{font:600 9px/1 Cinzel,Georgia,serif;letter-spacing:.18em;color:#cbbf9f}
-#tab .tbLv b{font:700 24px/1 Cinzel,Georgia,serif;color:#f3dc9a}
-#tab .tbKo{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(90,16,24,.88);box-shadow:inset 0 0 0 1px #e3283c;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#ffd5da;white-space:nowrap}
 /* Con la ficha abierta se esconde el botón flotante del tablero (taparía la ✕ en pantallas bajas). */
 #tab.sel~#tvFab{visibility:hidden}
-/* cuerpo: cabecera, dos columnas y pie */
-#tab .tbBd{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"head head" "a b" "foot foot";column-gap:30px;align-content:start;padding:22px 34px 16px 30px;overflow:auto;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);scrollbar-width:thin;scrollbar-color:#5b4a2a transparent}
-#tab .tbX{all:unset;position:absolute;z-index:3;right:20px;top:20px;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#cbbf9f;transition:background .25s,transform .3s,color .25s}
-#tab .tbX svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
-#tab .tbX:hover,#tab .tbX:focus-visible{color:#f3dc9a;background:rgba(201,166,94,.15);transform:rotate(90deg)}
-#tab .tbHead{grid-area:head;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 44px 14px 0;margin-bottom:16px;
- background:linear-gradient(90deg,rgba(201,166,94,.55),rgba(201,166,94,.12) 70%,rgba(201,166,94,0)) left bottom/100% 1px no-repeat}
-#tab .tbName{min-width:0}
-#tab .tbCard h2{margin:0;font:600 34px/1.02 Cinzel,Georgia,serif;letter-spacing:.04em;color:#f3dc9a;text-wrap:balance;text-shadow:0 0 24px rgba(255,207,115,.15)}
-#tab .tbSub{margin:6px 0 0;font:italic 400 19px/1.2 "IM Fell English",Georgia,serif;color:#cbbf9f}
-#tab .tbLab{font:400 12.5px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:#a99a78}
-#tab .tbXp{flex:0 0 min(280px,40%);display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 10px}
-#tab .tbXp b{font:600 15px/1 Cinzel,Georgia,serif;color:#e8dcbc;font-variant-numeric:tabular-nums}
-#tab .tbXp .tbW{grid-column:1/-1}
-#tab .tbXp .tbW i{background:linear-gradient(90deg,#8a6a2e,#f3dc9a)}
-#tab .tbW{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
-#tab .tbW i{display:block;height:100%;border-radius:4px;transition:width .4s}
-/* columna A: datos */
-#tab .tbColA{grid-area:a;min-width:0;display:flex;flex-direction:column;gap:12px}
-#tab .tbTrk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#tab .tbTk{position:relative;padding:13px 16px 14px;border-radius:12px;background:linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(201,166,94,.26)}
-#tab .tbTk b{display:block;margin:7px 0 10px;font:600 30px/1 Cinzel,Georgia,serif;color:#f6ecd2;font-variant-numeric:tabular-nums}
-#tab .tbTk b small{font-size:15px;color:#a99a78}
-#tab .tbTk.v .tbW i{background:linear-gradient(90deg,#b8465c,#e58aa0)}
-#tab .tbTk.p .tbW i{background:linear-gradient(90deg,#5664b8,#9aa8f0)}
-#tab .tbStp{display:inline-flex;gap:5px}
-#tab .tbTk .tbStp{position:absolute;right:12px;top:11px}
-#tab .tbStp button{all:unset;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#e9cf8a;box-shadow:inset 0 0 0 1px rgba(201,166,94,.4);transition:background .2s,box-shadow .2s,color .2s}
-#tab .tbStp button:hover,#tab .tbStp button:focus-visible{color:#fff3cf;background:rgba(201,166,94,.2);box-shadow:inset 0 0 0 1px #f3dc9a}
-#tab .tbStp svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
-#tab .tbAtt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-#tab .tbAtt div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 2px 10px;border-radius:12px;background:radial-gradient(80% 70% at 50% 30%,rgba(201,166,94,.08),rgba(201,166,94,0)),rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(201,166,94,.22)}
-#tab .tbAtt b{font:600 23px/1 Cinzel,Georgia,serif;color:#f3dc9a}
-#tab .tbAtt span{font:400 11.5px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:#a99a78}
-#tab .tbAtt .dn{box-shadow:inset 0 0 0 1px rgba(229,138,160,.5)}
-#tab .tbAtt .dn b{color:#ec8aa0}
-#tab .tbTwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,auto);gap:12px;align-items:stretch}
-#tab .tbBox{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(201,166,94,.22)}
-#tab .tbBox>svg{flex:none;width:24px;height:24px;margin-top:1px;stroke:#c9a65e;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#tab .tbBagIn{flex:1;min-width:0}
-#tab .tbBagIn ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
-#tab .tbBagIn li{display:flex;align-items:center;gap:8px;min-height:26px;font:500 16.5px/1.25 "Cormorant Garamond",Georgia,serif;color:#efe4c8}
-#tab .tbBagIn li>span{flex:1;min-width:0}
-#tab .tbBagIn li em{font-style:italic;color:#a99a78;white-space:nowrap;font-variant-numeric:tabular-nums}
-#tab .tbBagIn li.pot{margin-top:3px;padding-top:7px;border-top:1px solid rgba(201,166,94,.14)}
-#tab .tbBagIn li.pot>span{white-space:nowrap}
-#tab .tbGold{flex-direction:column;justify-content:space-between;padding:12px 16px}
-#tab .tbGold>div{display:flex;flex-direction:column;gap:8px}
-#tab .tbGold>svg{display:none}
-#tab .tbGold b{font:600 30px/1 Cinzel,Georgia,serif;color:#f3dc9a;font-variant-numeric:tabular-nums}
-#tab .tbGold .tbLab::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;vertical-align:-1px;background:radial-gradient(circle at 40% 35%,#f8e6b0,#c9a65e 70%,#8a6a2e)}
-#tab .tbGold .tbStp{align-self:flex-start;margin-top:8px}
-#tab .tbChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#tab .tbChip{all:unset;position:relative;cursor:default;padding:5px 12px;border-radius:999px;font:500 14.5px/1.2 "Cormorant Garamond",Georgia,serif;color:#cbbf9f;box-shadow:inset 0 0 0 1px rgba(201,166,94,.3);transition:background .2s,color .2s,box-shadow .2s}
-#tab .tbChip:hover,#tab .tbChip:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a}
-#tab .tbChip.on{color:#ffe1e6;background:rgba(184,70,92,.35);box-shadow:inset 0 0 0 1px #e58aa0}
-#tab .tbTip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:4;width:min(270px,60vw);padding:10px 12px;border-radius:10px;background:#0b0f1e;box-shadow:inset 0 0 0 1px rgba(201,166,94,.45),0 10px 24px rgba(0,0,0,.6);font:500 14.5px/1.38 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;white-space:normal}
-#tab .tbChip:hover .tbTip,#tab .tbChip:focus-visible .tbTip{display:block}
-/* columna B: reglas, habilidades y equipo */
-#tab .tbColB{grid-area:b;min-width:0;display:flex;flex-direction:column;padding-left:30px;box-shadow:inset 1px 0 0 rgba(201,166,94,.18)}
-#tab .tbTabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(201,166,94,.22)}
-#tab .tbTabs button{all:unset;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:8px 8px;border-radius:999px;font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:#a99a78;transition:background .2s,color .2s}
-#tab .tbTabs button small{min-width:18px;padding:2px 5px;border-radius:999px;font:600 11px/1.2 Cinzel,Georgia,serif;letter-spacing:0;text-align:center;color:#cbbf9f;background:rgba(201,166,94,.14)}
-#tab .tbTabs button:hover,#tab .tbTabs button:focus-visible{color:#f3dc9a}
-#tab .tbTabs button.on{color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e);box-shadow:0 0 14px rgba(255,207,115,.2)}
-#tab .tbTabs button.on small{color:#1a1208;background:rgba(26,18,8,.14)}
-#tab .tbList{margin-top:8px}
-#tab .tbIt{padding:9px 4px 10px;border-bottom:1px solid rgba(201,166,94,.13)}
-#tab .tbIt:last-child{border-bottom:0}
-#tab .tbIt>b{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font:600 16.5px/1.2 Cinzel,Georgia,serif;letter-spacing:.02em;color:#f3dc9a}
-#tab .tbIt>b::before{content:"";flex:none;width:6px;height:6px;align-self:center;transform:rotate(45deg);background:#c9a65e;box-shadow:0 0 6px rgba(255,207,115,.5)}
-#tab .tbIt .kw{font:italic 500 13.5px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:#a99a78}
-#tab .tbIt p{margin:4px 0 0 14px;font:500 16px/1.38 "Cormorant Garamond",Georgia,serif;color:#e8dcbc}
-#tab .tbIt p.nd{font-style:italic;color:#8f8670}
-#tab .tbEmpty{margin:14px 4px;font:italic 500 16px/1.3 "Cormorant Garamond",Georgia,serif;color:#a99a78}
-#tab .hf-wp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 0 14px}
-#tab .hf-wp>span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border-radius:8px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(201,166,94,.18);min-width:0}
-#tab .hf-wp small{font:400 10px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:#a99a78}
-#tab .hf-wp b{font:600 14px/1.2 Cinzel,Georgia,serif;color:#f6ecd2;text-align:center;overflow-wrap:anywhere}
-#tab .hf-wp b.no{color:#5d5747}
-/* pie */
-#tab .tbFoot{grid-area:foot;display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;
- background:linear-gradient(90deg,rgba(201,166,94,0),rgba(201,166,94,.3) 30%,rgba(201,166,94,.3) 70%,rgba(201,166,94,0)) left top/100% 1px no-repeat}
-#tab .tbNav{display:flex;gap:6px}
-#tab .tbNav button{all:unset;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#cbbf9f;box-shadow:inset 0 0 0 1px rgba(201,166,94,.25);transition:background .2s,color .2s}
-#tab .tbNav svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#tab .tbNav button:hover:not(:disabled),#tab .tbNav button:focus-visible{color:#f3dc9a;background:rgba(201,166,94,.15)}
-#tab .tbNav button:disabled{opacity:.3;cursor:default}
-#tab .tbDel{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 16px;border-radius:999px;font:500 15px/1 "Cormorant Garamond",Georgia,serif;color:#d99aa6;box-shadow:inset 0 0 0 1px rgba(229,138,160,.32);transition:background .2s,box-shadow .2s,color .2s}
-#tab .tbDel svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#tab .tbDel:hover,#tab .tbDel:focus-visible{color:#ffd5da;box-shadow:inset 0 0 0 1px #e58aa0}
-#tab .tbDel.arm{color:#fff;background:#8a2a35;box-shadow:inset 0 0 0 1px #e3283c,0 0 16px rgba(227,40,60,.35)}
-/* Tamaño fijo: taberna.js (size) pone la altura de la tablilla más larga; el cuerpo la llena y el pie queda abajo. */
-#tab .tbCard{grid-template-rows:minmax(0,1fr)}
-#tab .tbBd{grid-template-rows:auto 1fr auto;max-height:none}
-/* Pantallas medianas: una sola columna de datos (con desplazamiento dentro de la tablilla). */
-@media (max-width:1100px){#tab .tbCard{width:min(860px,100%)}#tab .tbBd{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "a" "b" "foot";grid-template-rows:auto auto 1fr auto}#tab .tbColB{padding-left:0;box-shadow:none;margin-top:18px}}
-@media (prefers-reduced-motion:reduce){#tab .tbFire{animation:none}#tab .tbFig,#tab .tbModal,#tab .tbCard,#tab .tbToast,#tab .tbMed{transition:none}}
-/* Móvil apaisado y pantallas bajas: cabecera compacta y ficha con retrato más estrecho. */
+#tab .tbCard.fh{position:relative;flex:none;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #3a2413,0 0 0 7px #1c1108,0 34px 90px rgba(0,0,0,.72);transform:translateY(16px) scale(.98);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#tab .tbModal.on .tbCard.fh{transform:none}
+#tab .fhSt{--fi:#2a1d10;--fi2:#4b3a24;--fi3:#6a563b;--fr:rgba(90,62,28,.36);--frub:#8e2a1a;--fgold:#8a6a2a;--fverd:#3f5f2e;
+ position:absolute;left:0;top:0;width:1320px;height:752px;transform-origin:0 0;color:var(--fi);font:400 15px/1.3 "IM Fell English",Georgia,serif;
+ background:linear-gradient(rgba(240,226,196,.5),rgba(236,220,185,.5)),url(img/ficha/papel-contrato.png) center/cover,#ecdcb9;box-shadow:inset 0 0 90px rgba(120,80,30,.35)}
+#tab .fhSt button{font:inherit;color:inherit}
+#tab .fhVr{position:absolute;top:44px;bottom:30px;width:5px;border-left:1px solid var(--frub);border-right:1px solid var(--frub);opacity:.5}
+#tab .fhLab{font:400 13px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--fi3)}
+#tab .fhLab.r{color:var(--frub)}
+#tab .fhH{margin:0;font:600 17px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--frub)}
+#tab .fhH.c{text-align:center}
+#tab .fhNone{margin:14px 4px;font-style:italic;color:var(--fi3);text-align:center}
+#tab .fhSt .tbX{all:unset;position:absolute;z-index:3;right:10px;top:8px;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fi2);transition:background .25s,transform .3s}
+#tab .fhSt .tbX svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round}
+#tab .fhSt .tbX:hover,#tab .fhSt .tbX:focus-visible{background:rgba(142,42,26,.12);color:var(--frub);transform:rotate(90deg)}
+/* marcos de ranura y casilla */
+#tab .fhS,#tab .fhCell{all:unset;box-sizing:border-box;position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border:1.5px solid var(--fi2);border-radius:7px;cursor:pointer;
+ background:rgba(255,249,232,.55);box-shadow:inset 0 0 0 3px rgba(255,250,236,.6),inset 0 0 14px rgba(90,62,28,.18);transition:transform .15s,box-shadow .15s,opacity .2s}
+#tab .fhS img,#tab .fhCell img{width:48px;height:48px;pointer-events:none}
+#tab .fhS:hover,#tab .fhCell:hover{transform:translateY(-1px)}
+#tab .fhS:focus-visible,#tab .fhCell:focus-visible{outline:2px solid var(--frub);outline-offset:2px}
+#tab .fhS.emp,#tab .fhCell.emp{border-style:dashed;border-color:rgba(75,58,36,.4)}
+#tab .fhS.emp img{opacity:.16}
+#tab .fhCell.emp{cursor:default;background:rgba(255,249,232,.22)}
+#tab .fhS.blk{border-style:dashed;background:repeating-linear-gradient(135deg,rgba(75,58,36,.1) 0 4px,transparent 4px 9px),rgba(255,249,232,.4)}
+#tab .fhS.blk img{opacity:.35}
+#tab .fhS i{position:absolute;right:3px;bottom:1px;font:600 11px/1 Cinzel,Georgia,serif;font-style:normal;color:var(--fi2)}
+#tab .fhCell b{position:absolute;right:4px;bottom:2px;font:700 14px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
+#tab .fhCell.lock img{opacity:.45;filter:grayscale(1)}
+#tab .fhCell.lock::after{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(142,42,26,.14) 0 3px,transparent 3px 8px)}
+#tab .fhCell.dim{opacity:.22}
+#tab .fhCell.sm{width:52px;height:52px}#tab .fhCell.sm img{width:38px;height:38px}
+#tab .fhCell.over{border-color:var(--frub)}
+#tab .fhS.sel,#tab .fhCell.sel{box-shadow:0 0 0 3px #f6ead0,0 0 0 5px #b5432c,0 6px 14px rgba(0,0,0,.22)}
+#tab .t0{border-color:#7a6448}#tab .t1{border-color:#3a2d1e;border-width:2px}#tab .t2{border-color:#4d6b3a;border-width:2px}#tab .t3{border-color:#3f5b7a;border-width:2px}#tab .t4{border-color:#6b3f6e;border-width:2px}#tab .t5{border-color:#9a7530;border-width:2px}
+/* columna I: el héroe */
+#tab .fhA{position:absolute;left:30px;top:24px;bottom:16px;width:300px;display:flex;flex-direction:column}
+#tab .fhHd{display:flex;gap:14px;align-items:center}
+#tab .fhPor{position:relative;flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid var(--fi);box-shadow:0 0 0 4px rgba(236,220,185,.9),0 0 0 5.5px var(--fi2);background:#2a2016}
+#tab .fhPor img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;filter:sepia(.2)}
+#tab .fhKo{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 10px/1.4 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#fff;background:rgba(142,42,26,.85)}
+#tab .fhHd h2{margin:2px 0 0;font:600 32px/1 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--fi);overflow-wrap:anywhere}
+#tab .fhHd p{margin:4px 0 0;font-style:italic;font-size:16px;color:var(--fi2)}
+#tab .fhXp{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px;margin-top:14px}
+#tab .fhXp b{font:700 17px/1 "Cormorant Garamond",Georgia,serif}
+#tab .fhW{grid-column:1/-1;height:8px;border:1px solid var(--fi2);border-radius:5px;background:rgba(255,250,235,.5);overflow:hidden}
+#tab .fhW i{display:block;height:100%;background:linear-gradient(90deg,#9a7530,#c9a45a)}
+#tab .fhSt .tbUp{all:unset;box-sizing:border-box;margin-top:8px;padding:7px 12px;border-radius:6px;cursor:pointer;text-align:center;font:600 13px/1.2 Cinzel,Georgia,serif;letter-spacing:.05em;color:#f8ecd2;background:var(--frub);box-shadow:0 0 14px rgba(142,42,26,.35);animation:tbPulse 2.4s ease-in-out infinite}
+#tab .fhSt .tbUp:hover,#tab .fhSt .tbUp:focus-visible{background:#a3321f}
+#tab .fhA .fhH{margin-top:14px;margin-bottom:2px}
+#tab .fhLed{display:flex;align-items:baseline;gap:6px;padding:1px 0;font-size:16.5px}
+#tab .fhLed i{flex:1;border-bottom:1.5px dotted rgba(75,58,36,.5);transform:translateY(-4px)}
+#tab .fhLed b{font:700 21px/1.15 "Cormorant Garamond",Georgia,serif}
+#tab .fhLed em{font:700 14px/1 "Cormorant Garamond",Georgia,serif;font-style:normal;color:var(--frub)}
+#tab .fhLed.dn b,#tab .fhLed.dn span{color:var(--frub)}
+#tab .fhSep{height:1px;background:var(--fr);margin:3px 0}
+#tab .fhNote{margin:3px 0 0;font-size:12.5px;font-style:italic;color:var(--fi3)}
+#tab .fhChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#tab .fhChip{position:relative;cursor:default;padding:1px 8px;border:1px solid rgba(75,58,36,.4);border-radius:12px;font-size:13px;color:var(--fi3)}
+#tab .fhChip.on{background:var(--frub);border-color:var(--frub);color:#f8ecd2}
+#tab .fhChip:focus-visible{outline:2px solid var(--frub);outline-offset:1px}
+#tab .fhTip{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:5;width:260px;padding:9px 11px;border-radius:6px;background:#f6ecd6;border:1px solid var(--fi2);box-shadow:0 8px 20px rgba(40,25,10,.35);font-size:14px;line-height:1.35;color:var(--fi);white-space:normal}
+#tab .fhChip:hover .fhTip,#tab .fhChip:focus-visible .fhTip{display:block}
+#tab .fhTabs{display:flex;gap:14px;margin-top:10px;border-bottom:1px solid var(--fr)}
+#tab .fhTabs button{all:unset;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;font:400 14.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:var(--fi3)}
+#tab .fhTabs button small{margin-left:4px;font:600 11px/1 Cinzel,Georgia,serif;color:var(--fi3)}
+#tab .fhTabs button.on{color:var(--frub);border-bottom-color:var(--frub)}
+#tab .fhTabs button:focus-visible{outline:2px solid var(--frub);outline-offset:2px}
+#tab .fhList{flex:1;min-height:0;overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#8a6a3a transparent}
+#tab .fhIt{padding:6px 0;border-bottom:1px solid var(--fr)}
+#tab .fhIt:last-child{border-bottom:0}
+#tab .fhIt>b{font:400 15.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.03em}
+#tab .fhIt>b span{font:italic 13px/1 "IM Fell English",Georgia,serif;color:var(--fi3)}
+#tab .fhIt p{margin:2px 0 0;font-size:14px;line-height:1.32;color:var(--fi2)}
+#tab .fhIt p.nd{font-style:italic;color:var(--fi3)}
+#tab .fhSt .hf-wp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0 0}
+#tab .fhSt .hf-wp>span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:1px solid var(--fr);border-radius:5px;min-width:0;background:rgba(255,250,236,.4)}
+#tab .fhSt .hf-wp small{font:400 10px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--fi3)}
+#tab .fhSt .hf-wp b{font:600 12.5px/1.2 Cinzel,Georgia,serif;color:var(--fi);text-align:center;overflow-wrap:anywhere}
+#tab .fhSt .hf-wp b.no{color:#a8977a}
+#tab .fhFoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--fr)}
+#tab .fhSt .tbNav{display:flex;gap:6px}
+#tab .fhSt .tbNav button{all:unset;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fi2);box-shadow:inset 0 0 0 1px rgba(75,58,36,.45)}
+#tab .fhSt .tbNav svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tab .fhSt .tbNav button:hover:not(:disabled),#tab .fhSt .tbNav button:focus-visible{color:var(--frub);background:rgba(142,42,26,.1)}
+#tab .fhSt .tbNav button:disabled{opacity:.3;cursor:default}
+#tab .fhSt .tbDel{all:unset;display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:14.5px;color:var(--frub);box-shadow:inset 0 0 0 1px rgba(142,42,26,.4)}
+#tab .fhSt .tbDel svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tab .fhSt .tbDel:hover,#tab .fhSt .tbDel:focus-visible{background:rgba(142,42,26,.1)}
+#tab .fhSt .tbDel.arm{color:#f8ecd2;background:var(--frub)}
+/* columna II: lo equipado */
+#tab .fhB{position:absolute;left:372px;top:24px;bottom:16px;width:494px}
+#tab .fhSil{position:absolute;left:0;top:40px;width:213px;height:440px;pointer-events:none}
+#tab .fhKeys{position:absolute;left:226px;top:36px;width:268px}
+#tab .fhK{display:flex;gap:10px;align-items:center;height:74px}
+#tab .fhK>div{min-width:0;flex:1;display:flex;flex-direction:column}
+#tab .fhK span{font:400 13.5px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--frub)}
+#tab .fhK b{font:600 15px/1.25 Cinzel,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .fhK em{font-size:13px;color:var(--fi2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .fhBelt{position:absolute;left:0;right:0;top:500px;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--fr)}
+#tab .fhBelt>div:first-child{width:104px;display:flex;flex-direction:column}
+#tab .fhBelt small{font-size:12.5px;font-style:italic;color:var(--fi3);line-height:1.15}
+#tab .fhPot{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13.5px;color:var(--fi2)}
+#tab .fhPot img{width:28px;height:28px}
+#tab .fhPot b{font:700 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
+#tab .fhSum{position:absolute;left:0;right:0;top:588px;display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--fr);border-bottom:1px solid var(--fr);font-size:14px;color:var(--fi3)}
+#tab .fhSum b{font:700 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
+#tab .fhSum em{color:var(--frub);font-style:normal;font-family:"IM Fell English SC",Georgia,serif}
+#tab .fhRules{position:absolute;left:0;right:0;top:630px;margin:0;font-size:14px;font-style:italic;color:var(--fi2)}
+/* columna III: mochila y objeto */
+#tab .fhC{position:absolute;left:904px;top:24px;bottom:16px;width:386px;display:flex;flex-direction:column}
+#tab .fhCh{display:flex;justify-content:space-between;align-items:baseline;padding-right:36px}
+#tab .fhCh span{font:500 15px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi3)}
+#tab .fhCh span b{font-size:19px;color:var(--fgold)}
+#tab .fhF{display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
+#tab .fhF button{all:unset;cursor:pointer;padding:4px 9px;border:1px solid transparent;border-radius:14px;font:400 14px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;color:var(--fi3)}
+#tab .fhF button.on{border-color:var(--frub);color:var(--frub)}
+#tab .fhF button:focus-visible{outline:2px solid var(--frub)}
+#tab .fhGrid{display:grid;grid-template-columns:repeat(5,64px);gap:10px 13px;margin-top:10px}
+#tab .fhD{flex:1;min-height:0;margin-top:14px;padding:12px 14px;border:1px solid var(--fr);border-radius:6px;background:rgba(255,250,236,.5);box-shadow:0 2px 0 rgba(90,62,28,.15);display:flex;flex-direction:column;overflow:auto}
+#tab .fhDh{display:flex;gap:12px;align-items:center}
+#tab .fhDh .fhS{width:54px;height:54px;cursor:default}#tab .fhDh .fhS img{width:42px;height:42px}
+#tab .fhDh b{display:block;font:600 18px/1.1 Cinzel,Georgia,serif}
+#tab .fhDh small{font:400 13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--fi3)}
+#tab .fhDd{margin:7px 0 4px;font-style:italic;font-size:14px;line-height:1.28;color:var(--fi2)}
+#tab .fhDe{margin:0;padding:5px 0;border-top:1px solid var(--fr);border-bottom:1px solid var(--fr);font-size:14.5px;line-height:1.28}
+#tab .fhDw{margin-top:8px}#tab .fhDw>b{font:400 15px/1 "IM Fell English SC",Georgia,serif}
+#tab .fhReq{margin:5px 0 0;font-size:13px;color:var(--fi3)}
+#tab .fhReq.bad{color:var(--frub)}
+#tab .fhCmp{margin-top:6px}
+#tab .fhCmp p{margin:1px 0 3px;font-size:13px;font-style:italic;color:var(--fi3)}
+#tab .fhCg{display:grid;grid-template-columns:1fr auto auto auto;column-gap:10px;font-size:14px;align-items:baseline}
+#tab .fhCg b{font:700 16px/1.2 "Cormorant Garamond",Georgia,serif}
+#tab .fhCg em{font-style:normal;color:var(--fi3)}#tab .fhCg em.up{color:var(--fverd);font-weight:700}#tab .fhCg em.dn{color:var(--frub);font-weight:700}
+#tab .fhDf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+#tab .fhDf .fhReq{margin:0}
+#tab .fhBtn{all:unset;flex:none;cursor:pointer;padding:8px 16px;border-radius:5px;border:1.5px solid var(--frub);background:var(--frub);color:#f8ecd2;font:400 15px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
+#tab .fhBtn:hover:not(:disabled),#tab .fhBtn:focus-visible{background:#a3321f}
+#tab .fhBtn:focus-visible{outline:2px solid var(--fi);outline-offset:2px}
+#tab .fhBtn:disabled{cursor:not-allowed;background:transparent;color:var(--fi3);border-color:rgba(75,58,36,.4)}
+@media (prefers-reduced-motion:reduce){#tab .tbFire{animation:none}#tab .tbFig,#tab .tbModal,#tab .tbCard,#tab .tbToast,#tab .tbMed,#tab .fhS,#tab .fhCell{transition:none}#tab .fhSt .tbUp{animation:none}}
+/* Móvil apaisado y pantallas bajas: cabecera compacta (la ficha se escala sola). */
 @media (orientation:landscape) and (max-height:500px){#tab .tbBrand{padding:calc(10px + env(safe-area-inset-top,0px)) 110px 40px max(20px,env(safe-area-inset-left,0px))}#tab .tbBrand h1{font-size:21px}#tab .tbBrand p{font-size:11px}
  #tab .tbBack{top:calc(58px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));font-size:14px}#tab .tbParty{right:max(18px,env(safe-area-inset-right,0px));bottom:12px;padding:7px 12px}
- #tab .tbModal{padding:10px}#tab .tbCard{grid-template-columns:170px minmax(0,1fr)}#tab .tbBd{padding:18px 22px 14px 20px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}#tab .tbHead{flex-wrap:wrap;gap:10px}#tab .tbXp{flex-basis:100%}#tab .tbCard h2{font-size:24px}#tab .tbTk b{font-size:22px}#tab .tbPor img{inset:76px 10px 12px;height:calc(100% - 88px)}}
-@media (max-width:600px){#tab .tbCard{grid-template-columns:minmax(0,1fr)}#tab .tbPor{display:none}}
+ #tab .tbModal{padding:6px}}
+/* Etiqueta pequeña (la usa la ventana de subida de nivel). */
+#tab .tbLab{font:400 12.5px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:#a99a78}
 
 /* ---------- Subida de nivel (2026-12-01) ---------- */
 #tab .tbUp{all:unset;box-sizing:border-box;grid-column:1/-1;margin-top:6px;padding:8px 14px;border-radius:10px;cursor:pointer;text-align:center;font:600 13px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e);box-shadow:0 0 18px rgba(255,207,115,.45);animation:tbPulse 2.4s ease-in-out infinite}

@@ -2886,5 +2886,5 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!U.open)return;if(t
  if(U.dice)return;
  if(U.info){U.info="";paint();return}if(G.act&&!G.act.mv&&!U.busy){act("cancel");return}leave()},true);
 FAB.innerHTML=`<span class="tvf-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4.5" y="4.5" width="23" height="23" rx="2.5"/><path d="M16 4.5v23M4.5 16h23"/><circle cx="10.5" cy="10.5" r="2.6" class="h"/><path d="M21.5 18.6l2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z" class="e"/></svg></span><span class="tvf-tx"><b>Tablero</b><small>Prototipo</small></span>`;
-return{open,close,isOpen:()=>U.open,skills:()=>SKD.skills};
+return{open,close,isOpen:()=>U.open,skills:()=>SKD.skills,items:()=>ITEMS};
 })();

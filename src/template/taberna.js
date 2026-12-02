@@ -3,8 +3,8 @@
    junto a la página, igual que los héroes img/taberna/<dibujo>.png). Maqueta elegida por Nacho: lámina IV, ficha B (tablilla
    central), asiento libre 2 (silueta de tinta), luz atenuada; dibujos de los héroes: ver «Asientos FIJOS» abajo
    (docs/notas/web-diseno.md §11). Cinco asientos = máximo de la compañía (HF_MAX). Los héroes son los de HS (psn-heroes-v1).
-   La tablilla es la ÚNICA ficha del héroe (la antigua, medallones + hoja lateral, se quitó el 2026-11-30 y está en
-   assets/borradores/ficha-antigua/). Lleva todos los datos; sin importar ni editar (decisión de Nacho), con «Eliminar héroe».
+   La ficha del héroe es el «tríptico de armería» (2026-12-02; antes, la tablilla de 2026-11-30, en el historial de git): todos los
+   datos del héroe, lo equipado, el cinturón y la mochila; sin importar ni editar (decisión de Nacho), con «Eliminar héroe».
    Asientos FIJOS (petición de Nacho, 2026-11-30): cada sitio tiene su propio dibujo, pintado dentro de la lámina (recorte de la
    sala + flux.2-klein-4b, luego solo la figura con su sombra, al doble de resolución): 1 ogro en el banco de primer plano,
    2 elfo en el banco de la mesita del fondo, 3 saurio apoyado en el poste del fondo (tapa al parroquiano que se apoya ahí), 4 elfo oscuro (Hilda) y 5 orco en los
@@ -17,7 +17,6 @@ const W0=1792,H0=768,VIS=[60,1732];
 const SEATS=[["banco-ogro",547,374,219,307,230,[612,378]],["banco-elfo",725.5,355,120,189,160,[800,350]],["columna-saurio",1016,296,117,209.5,180,[1072,290]],
  ["barra-elfo-oscuro",1241.5,356,177.5,252,200,[1296,350]],["barra-orco",1435.5,442,189.5,254,200,[1536,432]]];
 const FIRE=[[330,520,170]];
-const TABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo"]];
 let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="regla",delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
@@ -87,7 +86,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
-<div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
+<div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
 <div class="tbLvM" aria-hidden="true"><div class="tbScr"></div><div class="tbLvC" role="dialog" aria-modal="true" aria-label="Subida de nivel"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
@@ -104,67 +103,200 @@ function seats(){const L=heroes(),E=el(),n=L.length;
  E.querySelector(".tbPc").textContent=`${n} / ${HF_MAX}`;
  E.querySelector(".tbDots").innerHTML=SEATS.map((s,i)=>`<i class="${L[i]?"on":""}"></i>`).join("")}
 
-/* Bolsa: lo que lleva dentro (armas, objetos y consumibles de la ficha; las pociones de salud aparte, con su contador). */
-function bolsa(h){return(h.sk||[]).filter(s=>s.g==="equipo").map(s=>{const m=String(s.n).match(/^(\d+)\s*×\s*(.+)$/);return{n:m?m[2]:s.n,q:m?+m[1]:1,c:s.k==="Consumible"}})}
-/* Reglas, habilidades y equipo con su explicación, igual que en la ficha antigua (y el perfil de cada arma). */
-function lista(h){const L=(h.sk||[]).filter(s=>s.g===tabK);
- if(!L.length)return`<p class="tbEmpty">Nada anotado todavía.</p>`;
+/* ---------- Ficha del héroe: «tríptico de armería» (2026-12-02, maqueta B elegida por Nacho) ----------
+   Sustituye a la tablilla. Escenario fijo FW×FH en papel, escalado a la ventana (size). Tres columnas:
+   I  el héroe: retrato, nivel, XP (y subir de nivel), atributos con Vida y Poder MÁXIMOS (se restablecen al acabar cada misión),
+      estados, y reglas / habilidades / equipo inicial con su explicación; pie con héroe anterior/siguiente y «Eliminar héroe».
+   II lo equipado: silueta de tinta (sin dibujar el equipo encima: Nacho lo aparca) y la lista de las 6 ranuras de equipo.js
+      (colgante, armadura, mano principal, mano secundaria, 2 anillos); debajo el cinturón y las pociones de salud.
+   III la mochila: 20 casillas fijas (h.bag = [{n,q}|null], DE LA CASA), filtros y la ficha del objeto elegido con la comparación.
+   Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles que ya usa el tablero ({id,k}, claves de TV.items()).
+   Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5). Sin equipo de catálogo en las
+   manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
+const FW=1320,FH=752,BAGN=20,BELTN=4;
+const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"],["mano1","Mano principal","espada"],["mano2","Mano secundaria","escudo"],["anillo1","Anillo","anillo"],["anillo2","Anillo","anillo"]];
+const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
+const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
+const ROM=["","I","II","III","IV","V"];
+const LTABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo inicial"]];
+let fsel=null,filt="todo";
+const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
+/* Categoría de un objeto del catálogo (equipo-data.json). */
+function cat(n){const D=EQ.data;let it;
+ if((it=ownK(D.armas,n)||ownK(D.iniciales,n)))return{c:"arma",it};
+ if((it=ownK(D.escudos,n)))return{c:"escudo",it};
+ if((it=ownK(D.armaduras,n)))return{c:"armadura",it};
+ if((it=ownK(D.accesorios,n)))return{c:it.j==="Anillo"?"anillo":"colgante",it};
+ if((it=ownK(D.consumibles,n)))return{c:"cons",it};return null}
+/* Icono a tinta (img/equipo/*.svg) según el tipo de objeto. */
+function ico(n){const x=cat(n);if(!x)return"pocion";const{c,it}=x,s=String(n).toLowerCase(),p=it.p||"";
+ if(c==="anillo"||c==="colgante")return c;
+ if(c==="escudo")return/pav[eé]s|grande|torre/.test(s)?"paves":"escudo";
+ if(c==="armadura")return it.tipo==="Pesada"?"coraza":it.tipo==="Mística"?"tunica":"brigantina";
+ if(c==="cons")return it.tipo==="Bomba"?"bomba":it.tipo==="Elixir"?"elixir":/poder|man[aá]/i.test(p)?"miel":"pocion";
+ if(/Amplificador de hechizos/.test(p)||/cayado|bast[oó]n|b[aá]culo/.test(s))return"cayado";
+ if(/^\s*\d+["″]/.test(p))return"arco";
+ if(/hacha|segur/.test(s))return"hacha";if(/martillo|maza|porra|mangual|garrote|aplast/.test(s))return"martillo";
+ if(/lanza|pica|bisarma|alabarda|guja|asta|tridente|horquilla/.test(s))return"asta";if(/daga|cuchill|pu[ñn]al|clavo|estilete/.test(s))return"daga";
+ if(/hoz|segadera|guada/.test(s))return"hoz";return"espada"}
+const icon=k=>`img/equipo/${k}.svg`;
+const tierOf=n=>{const x=cat(n);return x&&x.it.t?x.it.t:0};
+/* Mochila y cinturón. */
+function bagOf(h){if(!Array.isArray(h.bag))h.bag=[];h.bag.length=Math.max(h.bag.length,BAGN);for(let i=0;i<h.bag.length;i++)if(!h.bag[i]||!h.bag[i].n)h.bag[i]=null;return h.bag}
+const freeOf=h=>bagOf(h).filter(c=>!c).length;
+function putBag(h,n){const b=bagOf(h),x=cat(n);if(x&&x.c==="cons"){const j=b.findIndex(c=>c&&c.n===n);if(j>=0){b[j].q=(b[j].q||1)+1;return j}}
+ const j=b.findIndex(c=>!c);if(j<0)return-1;b[j]={n,q:1};return j}
+const ITEMS_=()=>typeof TV!=="undefined"&&TV.items?TV.items():{};
+const itemKey=n=>{const I=ITEMS_();return Object.keys(I).find(k=>I[k].n===n)||""};
+const itemName=k=>{const I=ITEMS_()[k];return I?I.n:k};
+const beltOf=h=>Array.isArray(h.inv)?h.inv:(h.inv=[]);
+/* Equipo: copia editable de h.eq ya validado. */
+function eqOf(h){const e=EQ.of(h).eq;return{armadura:e.armadura,armas:e.armas.slice(),escudo:e.escudo,anillos:e.anillos.slice(),colgante:e.colgante,atributos:(e.atributos||[]).slice()}}
+const hands=n=>{const m=EQ.hands(n);return m==null?1:m};
+const baseW=h=>(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k));
+function slotOf(h,E,s){
+ if(s==="armadura")return{n:E.armadura};if(s==="colgante")return{n:E.colgante};
+ if(s==="anillo1")return{n:E.anillos[0]||""};if(s==="anillo2")return{n:E.anillos[1]||""};
+ if(s==="mano1"){if(E.armas[0])return{n:E.armas[0]};const b=baseW(h);return b.length?{n:b.map(w=>w.n).join(" y "),init:b}:{n:""}}
+ if(E.escudo)return{n:E.escudo};if(E.armas[1])return{n:E.armas[1]};const two=E.armas.find(a=>hands(a)===2);return two?{n:"",blk:two}:{n:""}}
+/* Qué pasa al equipar n: equipo nuevo y lo que vuelve a la mochila. */
+function withItem(E,n){const x=cat(n),N={...E,armas:E.armas.slice(),anillos:E.anillos.slice()},out=[];
+ const used=()=>N.armas.reduce((a,w)=>a+hands(w),0)+(N.escudo?1:0);
+ if(x.c==="armadura"){if(N.armadura)out.push(N.armadura);N.armadura=n}
+ else if(x.c==="colgante"){if(N.colgante)out.push(N.colgante);N.colgante=n}
+ else if(x.c==="anillo"){if(N.anillos.length>=2)out.push(N.anillos.shift());N.anillos.push(n)}
+ else if(x.c==="escudo"){if(N.escudo)out.push(N.escudo);N.escudo="";while(N.armas.length&&used()+1>2)out.push(N.armas.pop());N.escudo=n}
+ else if(x.c==="arma"){const m=hands(n);
+  if(m===2){out.push(...N.armas);if(N.escudo)out.push(N.escudo);N.armas=[n];N.escudo=""}
+  else{if(N.armas.some(w=>hands(w)===2))out.push(...N.armas.splice(0));if(m&&used()+m>2)out.push(N.armas.shift());N.armas.unshift(n)}}
+ return{N,out}}
+function without(E,s){const N={...E,armas:E.armas.slice(),anillos:E.anillos.slice()};let n="";
+ if(s==="armadura"){n=N.armadura;N.armadura=""}else if(s==="colgante"){n=N.colgante;N.colgante=""}
+ else if(s==="anillo1"||s==="anillo2")n=N.anillos.splice(s==="anillo1"?0:1,1)[0]||"";
+ else if(s==="mano1")n=N.armas.shift()||"";
+ else if(N.escudo){n=N.escudo;N.escudo=""}else n=N.armas.splice(1,1)[0]||"";
+ return{N,n}}
+const atkOf=(h,E)=>E.armas.length?E.armas.reduce((a,w)=>{const x=cat(w),m=x&&x.it.p.match(/\bA(\d+)/);return a+(m?+m[1]:0)},0):baseW(h).reduce((a,s)=>{const m=String(s.k).match(/\bA(\d+)/);return a+(m?+m[1]:0)},0);
+const cmpRow=(l,a,b)=>{const d=b-a;return`<span>${l}</span><b>${a}</b><b>${b}</b><em class="${d>0?"up":d<0?"dn":""}">${d>0?"▲ +"+d:d<0?"▼ "+d:"="}</em>`};
+/* Nombre del objeto elegido. */
+function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fsel.i];return c?c.n:""}
+ if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];return it?itemName(it.k):""}return slotOf(h,E,fsel.s).n}
+
+/* Ficha del objeto elegido (columna III). */
+function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="fhNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
+ if(!n)return`<p class="fhNone">Elige un objeto de la mochila, del cinturón o de lo equipado para verlo y compararlo.</p>`;
+ const src=fsel.src,sl=src==="eq"?slotOf(h,E,fsel.s):null;
+ if(sl&&sl.init)return`<div class="fhDh"><span class="fhS t0"><img src="${icon(ico(sl.init[0].n))}" alt=""></span><div><b>${esc(sl.n)}</b><small>Arma inicial</small></div></div>
+  ${sl.init.map(w=>`<div class="fhDw"><b>${esc(w.n)}</b>${hfWeapon(w.k)}</div>`).join("")}
+  <p class="fhDd">El arma con la que se alistó. Se usa mientras no lleve otra arma en las manos.</p>
+  <div class="fhDf"><span class="fhReq">Se cambia al equipar otra arma</span><button type="button" class="fhBtn" disabled>Arma inicial</button></div>`;
+ const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:(ITEMS_()[(beltOf(h)[fsel.i]||{}).k]||{}).eff||"",tipo:"Consumible"},x=cat(n);
+ let btn="",dis=false,why="",cmp="";
+ if(src==="eq"){btn="Quitar";if(freeOf(h)<1){dis=true;why="La mochila está llena"}}
+ else if(src==="belt"){btn="A la mochila";if(freeOf(h)<1&&!bagOf(h).some(c=>c&&c.n===n)){dis=true;why="La mochila está llena"}}
+ else if(x&&x.c==="cons"){btn="Al cinturón";if(beltOf(h).length>=BELTN){dis=true;why="El cinturón está lleno (4 de 4)"}else if(!itemKey(n)){dis=true;why="Aún no se puede usar en el tablero"}}
+ else if(x){const r=withItem(E,n),ck=EQ.check(h,r.N);btn="Equipar";
+  if(!ck.ok){dis=true;why=ck.errors[0]}else if(r.out.length>freeOf(h)+1){dis=true;why="No cabe en la mochila lo que se quita"}
+  const d0=EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");
+  cmp=`<div class="fhCmp"><span class="fhLab">Comparado con lo que lleva</span><p>${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a una ranura libre"}</p>
+   <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataques",a0,a1):""}</div></div>`}
+ else{btn="—";dis=true}
+ const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
+ const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.clases?f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
+ return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
+ ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}<p class="fhDe">${esc(f.efecto)}</p>
+ ${req?`<p class="fhReq${need?" bad":""}">${esc(req)}</p>`:""}${cmp}
+ <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
+
+/* Reglas, habilidades y equipo inicial con su explicación (y el perfil de cada arma). */
+function lista(h,k){const L=(h.sk||[]).filter(s=>s.g===k);
+ if(!L.length)return`<p class="fhNone">Nada anotado todavía.</p>`;
  return L.map(s=>{const w=s.g==="equipo"&&s.k&&s.k!=="Consumible",t=hfExplain(s),nm=s.g==="regla"?esN(s.n):s.n;
-  return`<div class="tbIt"><b>${esc(nm)}${s.k&&!w?`<span class="kw">${esc(s.k)}</span>`:""}</b>${w?hfWeapon(s.k):""}${t?`<p>${esc(t)}</p>`:s.g==="equipo"?"":`<p class="nd">Sin explicación todavía.</p>`}</div>`}).join("")}
+  return`<div class="fhIt"><b>${esc(nm)}${s.k&&!w?` <span>${esc(s.k)}</span>`:""}</b>${w?hfWeapon(s.k):""}${t?`<p>${esc(t)}</p>`:s.g==="equipo"?"":`<p class="nd">Sin explicación todavía.</p>`}</div>`}).join("")}
 
-/* Ficha del héroe (maqueta B, «tablilla central»): todos los datos del héroe. */
-function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),B=bolsa(h);
- const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h);
- return`<div class="tbPor"><span class="tbLv"><small>NIV</small><b>${esc(h.nivel)}</b></span><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="tbKo">Inconsciente</span>`:""}</div>
- <div class="tbBd"><button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
- <header class="tbHead"><div class="tbName"><h2>${esc(h.name)}</h2><p class="tbSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div>
- <div class="tbXp"><span class="tbLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · nivel máximo"}</b><div class="tbW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div>${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} Elegir mejora</button>`:""}</div></header>
- <div class="tbColA">
- <div class="tbTrk"><div class="tbTk v"><span class="tbLab">Vida</span><b>${h.hp}<small> / ${h.hpMax}</small></b><div class="tbW"><i style="width:${pct(h.hp,h.hpMax)}%"></i></div></div>
- <div class="tbTk p"><span class="tbLab">Poder</span><b>${h.pw}<small> / ${h.pwMax}</small></b><div class="tbW"><i style="width:${pct(h.pw,h.pwMax)}%"></i></div></div></div>
- <div class="tbAtt">${HF_STAT.map(([c,nm])=>`<div class="${hfDebuff(h,c)?"dn":""}"><b>${esc(h[c])}+</b><span>${nm}</span></div>`).join("")}</div>
- <div class="tbTwo"><div class="tbBox tbBag">${IC.bag}<div class="tbBagIn"><span class="tbLab">Bolsa</span><ul>${B.map(x=>`<li><span>${esc(x.n)}</span>${x.q>1?`<em>×${x.q}</em>`:""}</li>`).join("")}
-   <li class="pot"><span>Poción de salud</span><em>×${h.pot}</em></li></ul></div></div>
-  <div class="tbBox tbGold">${IC.coin}<div><span class="tbLab">Oro</span><b>${esc(h.gold)}</b></div></div></div>
- <div class="tbStates"><span class="tbLab">Estados</span><div class="tbChips">${HF_ST.map(([c,n])=>`<span class="tbChip${h.st.includes(c)?" on":""}" tabindex="0" aria-describedby="tbst-${c}">${n}<span class="tbTip" role="tooltip" id="tbst-${c}">${HF_STX[c]}</span></span>`).join("")}</div></div>
- </div>
- <div class="tbColB"><div class="tbTabs" role="tablist">${TABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
- <div class="tbList" role="tabpanel">${lista(h)}</div></div>
- <div class="tbFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
-  <button class="tbDel${delArm?" arm":""}" type="button" data-tb="del">${IC.del}${delArm?`Pulsa otra vez para eliminar a ${esc(h.name)}`:"Eliminar héroe"}</button></div></div>`}
+function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0};
+ const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h),bag=bagOf(h),belt=beltOf(h),F=FCAT[filt]||null;
+ const isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
+ const rules=[];[E.armadura,E.escudo].forEach(n=>{const x=n&&cat(n);if(x)x.it.p.split(/,\s*/).forEach(t=>{if(!/^Defensa/.test(t)&&!rules.includes(t))rules.push(t)})});
+ const usedH=E.armas.reduce((a,w)=>a+hands(w),0)+(E.escudo?1:0)||(baseW(h).length?1:0);
+ const led=(nm,v,cls,extra)=>`<div class="fhLed${cls?" "+cls:""}"><span>${nm}</span><i></i>${extra?`<em>${extra}</em>`:""}<b>${v}</b></div>`;
+ return`<div class="fhSt"><div class="fhVr" style="left:356px"></div><div class="fhVr" style="left:880px"></div>
+ <button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
+ <section class="fhA">
+  <header class="fhHd"><div class="fhPor"><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
+   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
+  <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
+  ${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} · Elegir mejora</button>`:""}
+  <h3 class="fhH">Atributos</h3>
+  ${led("Vida",h.hpMax,"",bon.hp?`+${bon.hp} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
+  <div class="fhSep"></div>
+  ${HF_STAT.map(([c,nm])=>led(nm,esc(h[c])+"+",hfDebuff(h,c)?"dn":"",c==="def"&&ck.def?`+${ck.def} equipo`:"")).join("")}
+  <p class="fhNote">Vida y Poder vuelven al máximo al acabar cada misión.</p>
+  <div class="fhChips">${HF_ST.map(([c,n])=>`<span class="fhChip${h.st.includes(c)?" on":""}" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>
+  <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
+  <div class="fhList" role="tabpanel">${lista(h,tabK)}</div>
+  <footer class="fhFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
+   <button class="tbDel${delArm?" arm":""}" type="button" data-tb="del">${IC.del}${delArm?`Pulsa otra vez para eliminar a ${esc(h.name)}`:"Eliminar héroe"}</button></footer>
+ </section>
+ <section class="fhB"><h3 class="fhH c">Equipado</h3>
+  <img class="fhSil" src="img/equipo/silueta.svg" alt="">
+  <div class="fhKeys">${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0;
+   const im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph,cls=o.n?`t${t}`:o.blk?"blk":"emp";
+   const ef=o.init?o.init.map(w=>w.k).join(" · "):o.n?(cat(o.n)||{it:{p:""}}).it.p:o.blk?"La ocupa el arma de dos manos":"Vacía";
+   return`<div class="fhK"><button type="button" class="fhS ${cls}${isS("eq",s)?" sel":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-label="${lab}: ${esc(o.n||"vacía")}"><img src="${icon(im)}" alt="">${t?`<i>${ROM[t]}</i>`:""}</button>
+    <div><span>${lab}</span><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":"—"))}</b><em>${esc(ef)}</em></div></div>`}).join("")}</div>
+  <div class="fhBelt"><div><span class="fhLab r">Cinturón</span><small>${belt.length} de ${BELTN} · entra en la misión</small></div>
+   ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="fhCell sm${isS("belt",j)?" sel":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="fhCell sm emp" aria-hidden="true"></span>`}).join("")}
+   <div class="fhPot"><img src="${icon("pocion")}" alt=""><span>Pociones de salud</span><b>×${h.pot||0}</b></div></div>
+  <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +5${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
+  <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.map(esN).join(", ")):"nada"}</p>
+ </section>
+ <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · <b>${esc(h.gold)} g</b></span></div>
+  <div class="fhF">${FILT.map(([c,n])=>`<button type="button" class="${filt===c?"on":""}" data-tb="fflt" data-k="${c}">${n}</button>`).join("")}</div>
+  <div class="fhGrid">${bag.slice(0,BAGN).map((c,j)=>{if(!c)return`<span class="fhCell emp" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
+   return`<button type="button" class="fhCell t${t}${lk?" lock":""}${F&&!(x&&F.includes(x.c))?" dim":""}${isS("bag",j)?" sel":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
+  <div class="fhD">${detail(h,E)}</div>
+ </section></div>`}
 
-/* Repinta la tablilla sin perder el desplazamiento ni el foco del botón pulsado. */
-function repaint(){const E=el(),bd=E.querySelector(".tbCard .tbBd"),y=bd?bd.scrollTop:0,a=document.activeElement,key=a&&a.dataset&&a.dataset.tb?`[data-tb="${a.dataset.tb}"]${a.dataset.k?`[data-k="${a.dataset.k}"]`:""}${a.dataset.d?`[data-d="${a.dataset.d}"]`:""}`:"";
- E.querySelector(".tbCard").innerHTML=card(cur);const nb=E.querySelector(".tbCard .tbBd");if(nb)nb.scrollTop=y;
- if(key){const f=E.querySelector(".tbCard "+key);if(f)f.focus({preventScroll:true})}}
-/* Tamaño fijo (petición de Nacho, 2026-11-30): todas las tablillas miden lo mismo, la altura de la más larga
-   (todos los héroes × las tres pestañas), medida en una copia invisible del mismo ancho. Si no cabe en la pantalla,
-   se queda en el alto disponible y el contenido se desplaza dentro. */
-function size(){const E=el();if(!E||!heroes().length)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal");
- const w=C.offsetWidth;if(!w)return;const m=document.createElement("div");m.className="tbCard";m.setAttribute("aria-hidden","true");
- m.style.cssText=`position:absolute;left:-99999px;top:0;visibility:hidden;width:${w}px;height:auto;max-height:none;transform:none;transition:none`;
- M.appendChild(m);const keep=[tabK,delArm];let H=0;
- heroes().forEach((h,i)=>TABS.forEach(([k])=>{tabK=k;delArm=false;m.innerHTML=card(i);const b=m.querySelector(".tbBd");b.style.maxHeight="none";H=Math.max(H,m.offsetHeight)}));
- [tabK,delArm]=keep;m.remove();
- const cs=getComputedStyle(M),avail=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- C.style.height=Math.ceil(Math.min(H,avail))+"px"}
-function open(i){if(!heroes()[i])return;if(i!==cur){tabK="regla";delArm=false}cur=i;const E=el(),M=E.querySelector(".tbModal");
- size();E.querySelector(".tbCard").innerHTML=card(i);E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
+/* Repinta la ficha sin perder el foco del botón pulsado. */
+function repaint(){const E=el(),a=document.activeElement,ds=a&&a.dataset||{},key=ds.tb?`[data-tb="${ds.tb}"]${ds.k?`[data-k="${ds.k}"]`:""}${ds.src?`[data-src="${ds.src}"]`:""}`:"";
+ const C=E.querySelector(".tbCard"),ls=C.querySelector(".fhList"),y=ls?ls.scrollTop:0;C.innerHTML=card(cur);const nl=C.querySelector(".fhList");if(nl)nl.scrollTop=y;size();
+ if(key){const f=C.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+/* Escenario fijo escalado al hueco de la ventana. */
+function size(){const E=el();if(!E||cur<0)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal"),S=C.querySelector(".fhSt");if(!S)return;
+ const cs=getComputedStyle(M),w=M.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),hh=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ const s=Math.max(.3,Math.min(w/FW,hh/FH,1.25));S.style.transform=`scale(${s.toFixed(4)})`;C.style.width=Math.floor(FW*s)+"px";C.style.height=Math.floor(FH*s)+"px"}
+function open(i){if(!heroes()[i])return;if(i!==cur){tabK="regla";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
+ E.querySelector(".tbCard").innerHTML=card(i);size();E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  M.classList.add("on");M.setAttribute("aria-hidden","false");
  requestAnimationFrame(()=>{const b=E.querySelector(".tbCard .tbX");if(b)b.focus({preventScroll:true})})}
 function close(){if(cur<0)return;const E=el(),M=E.querySelector(".tbModal"),was=cur;cur=-1;delArm=false;
  M.classList.remove("on");M.setAttribute("aria-hidden","true");E.classList.remove("sel");E.querySelectorAll(".tbSeat.on").forEach(s=>s.classList.remove("on"));
  const f=E.querySelector(`.tbFig[data-i="${was}"]`)||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}
 function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
-function paint(){if(!built)return;seats();if(cur>=0){if(heroes()[cur]){size();repaint()}else close()}}
-/* Cambios en el héroe: se guardan y se repintan asiento y tablilla. */
+function paint(){if(!built)return;seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
+/* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;
  if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
- else if(a==="del"){if(!delArm){delArm=true;repaint();return}
+ if(a==="fflt"){filt=b.dataset.k;repaint();return}
+ if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
+ if(a==="fdo"){doIt(h);return}
+ if(a==="del"){if(!delArm){delArm=true;repaint();return}
   const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;const E=el();cur=-1;E.querySelector(".tbModal").classList.remove("on");E.querySelector(".tbModal").setAttribute("aria-hidden","true");E.classList.remove("sel");seats();toast(`${nm} ha dejado la compañía.`);
-  const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true});return}
- else return;
- delArm=false;hfSave();seats();repaint()}
+  const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}}
+/* El botón de la ficha del objeto: equipar, quitar, al cinturón o a la mochila. */
+function doIt(h){if(!fsel)return;const E=eqOf(h);let msg="";
+ if(fsel.src==="eq"){const sl=slotOf(h,E,fsel.s);if(sl.init||!sl.n)return;if(freeOf(h)<1){toast("La mochila está llena.");return}
+  const r=without(E,fsel.s);EQ.equip(h,r.N);fsel={src:"bag",i:putBag(h,r.n)};msg=`${r.n} vuelve a la mochila.`}
+ else if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];if(!it)return;const n=itemName(it.k),j=putBag(h,n);if(j<0){toast("La mochila está llena.");return}
+  h.inv=beltOf(h).filter(x=>x!==it);fsel={src:"bag",i:j};msg=`${n} vuelve a la mochila.`}
+ else{const c=bagOf(h)[fsel.i],x=c&&cat(c.n);if(!x)return;
+  if(x.c==="cons"){const k=itemKey(c.n);if(!k||beltOf(h).length>=BELTN)return;h.inv=beltOf(h).concat({id:Math.random().toString(36).slice(2,8),k});
+   if(c.q>1)c.q--;else bagOf(h)[fsel.i]=null;fsel={src:"belt",i:h.inv.length-1};msg=`${c.n} va al cinturón.`}
+  else{const r=withItem(E,c.n),ck=EQ.check(h,r.N);if(!ck.ok){toast(ck.errors[0]);return}if(r.out.length>freeOf(h)+1){toast("No cabe en la mochila lo que se quita.");return}
+   bagOf(h)[fsel.i]=null;EQ.equip(h,r.N);r.out.forEach(o=>putBag(h,o));const E2=eqOf(h),sl=SLOTS.find(([s])=>slotOf(h,E2,s).n===c.n);fsel=sl?{src:"eq",s:sl[0]}:null;
+   msg=`${h.name} lleva ahora ${c.n}${r.out.length?"; "+r.out.join(" y ")+" vuelve"+(r.out.length>1?"n":"")+" a la mochila":""}.`}}
+ hfSave();seats();repaint();toast(msg)}
 function leave(){lvClose();close()}
 /* ---------- Ventana de subida de nivel ---------- */
 let LV=null;

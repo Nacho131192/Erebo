@@ -43,3 +43,8 @@ Todo el contenido de la misión (texto literal) está en `docs/mision-1.md`. Es 
 ## Posible cambio a D8 (2026-12-02, de la casa, SIN decidir)
 
 Si el D6 da poco rango para tantas armas y armaduras, cabe pasar las tiradas a D8. No se aplica: Nacho lo decidirá tras jugar partidas.
+
+## Mochila y cinturón (2026-12-02) — DE LA CASA
+- Cada héroe tiene una mochila de **20 casillas** (un objeto por casilla; los consumibles iguales se apilan).
+- **Cinturón de 4 huecos**: solo los consumibles del cinturón entran en la misión (en el tablero son `h.inv`). Las pociones de salud siguen aparte, con su contador.
+- Vida y Poder se restablecen al máximo al acabar cada misión; la ficha enseña siempre el máximo.
