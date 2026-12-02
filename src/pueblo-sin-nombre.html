@@ -3029,6 +3029,49 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
 .tv-win.mesa .tv-dock .tv-acts{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;grid-template-columns:none}
 .tv-win.mesa .tv-dock .tv-lab:not(:first-child){display:inline-block}
 
+/* --- marcas sobre la lámina pintada: tinta, ocre y lacre en lugar del oro y violeta de noche --- */
+.tv-win.mesa .tv-reg .ra0{fill:rgba(205,128,24,.42)}
+.tv-win.mesa .tv-reg .ra1{fill:rgba(110,40,120,.3)}
+.tv-win.mesa .tv-rr{stroke:rgba(60,35,15,.75);stroke-width:1.4}
+.tv-win.mesa .tv-path{stroke:#7a3a0c;stroke-width:2.6}
+.tv-win.mesa .tv-ghost{fill:rgba(205,128,24,.3);stroke:#7a3a0c}
+.tv-win.mesa .tv-pill{fill:rgba(243,232,205,.96);stroke:#5a4128}.tv-win.mesa .tv-pt{fill:#2a1d10;font-family:"Cinzel",serif}
+.tv-win.mesa .tv-cpath{stroke:rgba(139,29,34,.85)}
+.tv-win.mesa .tv-tg{fill:rgba(160,30,34,.18);stroke:#8b1d22;stroke-width:2.2}.tv-win.mesa .tv-tg.sho{fill:rgba(205,128,24,.18);stroke:#7a3a0c}
+.tv-win.mesa .tv-rng{stroke:rgba(60,35,15,.6);stroke-width:1.2}
+.tv-win.mesa .tv-los{stroke:rgba(60,35,15,.55)}
+.tv-win.mesa .tv-aicur{stroke:#8b1d22}
+.tv-win.mesa .tv-rln{stroke:#7a3a0c}
+.tv-win.mesa .tv-secr{fill:rgba(205,128,24,.08);stroke:#7a3a0c}
+.tv-win.mesa .tv-trk.near .tv-trkr{stroke:#b05a10}
+.tv-win.mesa .tv-trkn{fill:#3b2a18;paint-order:stroke;stroke:rgba(243,232,205,.9);stroke-width:3px}
+.tv-win.mesa .tv-dz .shade{fill:rgba(40,25,10,.35)}.tv-win.mesa .tv-dz .lit{fill:rgba(255,240,200,.18)}.tv-win.mesa .tv-dz .ring{stroke:#7a3a0c}
+.tv-win.mesa .tv-dzl rect{fill:rgba(243,232,205,.96);stroke:#5a4128}.tv-win.mesa .tv-dzl text{fill:#2a1d10;font-family:"Cinzel",serif}
+.tv-win.mesa .tv-escz .z{fill:rgba(79,106,42,.2);stroke:#4f6a2a}.tv-win.mesa .tv-escz .t{fill:#2f4415;stroke:rgba(243,232,205,.9)}
+
+/* --- fichas y ventanas grandes (héroe, enemigo, oleadas, final, reglas, inventario, hechizos) como pliegos de papel --- */
+.tv-win.mesa .tv-hmod,.tv-win.mesa .tv-rmod,.tv-win.mesa .tv-inv{color:#2a1d10;border:0;border-radius:3px;
+ --ink:#2a1d10;--mu:#6b5234;--mu2:#93795a;--gold:#8b1d22;--gold2:#6e1418;--line:rgba(70,45,20,.22);--line2:rgba(70,45,20,.36);--card:rgba(255,248,230,.45);--card2:rgba(255,248,230,.5);--blue:#3a5a9e;--en:#a3282a;--en2:#b4382e;--ok:#4f6a2a;--vio:#5b3f88;
+ background:#ecdfc1 var(--tvpapel) center/cover;box-shadow:0 24px 50px rgba(0,0,0,.6),inset 0 0 44px rgba(120,78,30,.42),inset 0 0 4px rgba(90,55,20,.5);scrollbar-color:#a8875a transparent}
+.tv-win.mesa .tv-hmod h2,.tv-win.mesa .tv-hmod h3,.tv-win.mesa .tv-rmod h2,.tv-win.mesa .tv-rmod h3,.tv-win.mesa .tv-inv h3,.tv-win.mesa .tv-hmod b,.tv-win.mesa .tv-rmod b,.tv-win.mesa .tv-inv b{color:#2a1d10}
+.tv-win.mesa .tv-hmod p,.tv-win.mesa .tv-hmod li,.tv-win.mesa .tv-hmod td,.tv-win.mesa .tv-hmod th,.tv-win.mesa .tv-hmod small,.tv-win.mesa .tv-hmod span,.tv-win.mesa .tv-rmod p,.tv-win.mesa .tv-rmod span,.tv-win.mesa .tv-inv p,.tv-win.mesa .tv-inv span,.tv-win.mesa .tv-inv small{color:inherit}
+.tv-win.mesa .tv-hmod .tv-lab,.tv-win.mesa .tv-rmod .tv-lab,.tv-win.mesa .tv-inv .tv-lab{color:#8b1d22;font-family:"Cinzel",serif}
+.tv-win.mesa .tv-hmod .tv-wave .tv-in,.tv-win.mesa .tv-wave .tv-in{color:#8b1d22}
+.tv-win.mesa .tv-hmod .tv-ix,.tv-win.mesa .tv-rmod .tv-ix{color:#2a1d10;border-color:rgba(70,45,20,.36);background:transparent}
+.tv-win.mesa .tv-hscrim,.tv-win.mesa .tv-rscrim{background:rgba(25,15,6,.55)}
+
+.tv-win.mesa .tv-evn small{display:block;margin-bottom:3px}
+.tv-win.mesa .tv-evn b{display:block}
+.tv-win.mesa .tv-wtop{background:linear-gradient(rgba(236,223,193,.97) 70%,rgba(236,223,193,0))}
+
+.tv-win.mesa .tv-mvf{background:linear-gradient(transparent,rgba(40,25,10,.55));}
+.tv-win.mesa .tv-mvf .tv-btn{border-radius:3px}
+.tv-win.mesa .tv-mvf .tv-ghostb{background:#efe2c3 var(--tvpapel) center/300%;color:#2a1d10!important;border-color:rgba(70,45,20,.4)}
+@media (max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:501px){
+ .tv-win.mesa .tv-head{gap:4px 10px}
+ .tv-win.mesa .tv-hcard,.tv-win.mesa .tv-evw,.tv-win.mesa .tv-crn{width:auto}
+}
+
 
 /* Configuración: selector de dificultad en 5 niveles (el 5 bloqueado) */
 .dtiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
@@ -8133,7 +8176,7 @@ function tRegion(o,sp,lim){const key=o.map(v=>v.toFixed(1))+"|"+sp+"|"+lim;if(TR
     band=d<=sp[0]*BIN?0:d<=R?1:-1;
    for(let k=0;k<2;k++){if(band===k){if(run[k]===null)run[k]=x}else flush(k,x)}}}
  const keys=Object.keys(TREG);if(keys.length>30)delete TREG[keys[0]];
- return TREG[key]=`<g filter="url(#tvsoft)"><path d="${rows[1].join("")}" fill="rgba(110,80,220,.32)"/><path d="${rows[0].join("")}" fill="rgba(255,236,170,.26)"/></g>`}
+ return TREG[key]=`<g filter="url(#tvsoft)"><path class="ra1" d="${rows[1].join("")}" fill="rgba(110,80,220,.32)"/><path class="ra0" d="${rows[0].join("")}" fill="rgba(255,236,170,.26)"/></g>`}
 
 /* ---------------------------------------------------------------- registro */
 function log(t,k){G.log.unshift({r:G.round,t,k:k||""});G.log=G.log.slice(0,120)}
@@ -10109,7 +10152,7 @@ function rasgar(){ROOT.querySelectorAll(".tv-win.mesa .pp").forEach((el,i)=>{con
  const key=w+"x"+h;if(el.dataset.rk===key)return;el.dataset.rk=key;let sd=17+i*31;const rnd=()=>(sd=(sd*16807)%2147483647,(sd-1)/2147483646);
  const A=el.dataset.doc==="aviso"?5:2.6,P=[],lado=(x0,y0,x1,y1,nx,ny,top)=>{const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/9));for(let k=0;k<n;k++){const t=k/n,j=rnd()*(top?2*A:A);P.push(`${(x0+(x1-x0)*t+nx*j).toFixed(1)}px ${(y0+(y1-y0)*t+ny*j).toFixed(1)}px`)}};
  lado(0,0,w,0,0,1,1);lado(w,0,w,h,-1,0);lado(w,h,0,h,0,-1);lado(0,h,0,0,1,0);el.style.setProperty("--clip",`polygon(${P.join(",")})`)})}
-addEventListener("resize",()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},120)});
+const rasgarLuego=()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},90)};addEventListener("resize",rasgarLuego);try{new ResizeObserver(rasgarLuego).observe(document.documentElement)}catch(e){}
 function sideMain(){let main="";
  if(G.over)main="";
  else if(G.phase==="setup")main=setupPanel();

@@ -618,7 +618,7 @@ function tRegion(o,sp,lim){const key=o.map(v=>v.toFixed(1))+"|"+sp+"|"+lim;if(TR
     band=d<=sp[0]*BIN?0:d<=R?1:-1;
    for(let k=0;k<2;k++){if(band===k){if(run[k]===null)run[k]=x}else flush(k,x)}}}
  const keys=Object.keys(TREG);if(keys.length>30)delete TREG[keys[0]];
- return TREG[key]=`<g filter="url(#tvsoft)"><path d="${rows[1].join("")}" fill="rgba(110,80,220,.32)"/><path d="${rows[0].join("")}" fill="rgba(255,236,170,.26)"/></g>`}
+ return TREG[key]=`<g filter="url(#tvsoft)"><path class="ra1" d="${rows[1].join("")}" fill="rgba(110,80,220,.32)"/><path class="ra0" d="${rows[0].join("")}" fill="rgba(255,236,170,.26)"/></g>`}
 
 /* ---------------------------------------------------------------- registro */
 function log(t,k){G.log.unshift({r:G.round,t,k:k||""});G.log=G.log.slice(0,120)}
@@ -2594,7 +2594,7 @@ function rasgar(){ROOT.querySelectorAll(".tv-win.mesa .pp").forEach((el,i)=>{con
  const key=w+"x"+h;if(el.dataset.rk===key)return;el.dataset.rk=key;let sd=17+i*31;const rnd=()=>(sd=(sd*16807)%2147483647,(sd-1)/2147483646);
  const A=el.dataset.doc==="aviso"?5:2.6,P=[],lado=(x0,y0,x1,y1,nx,ny,top)=>{const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/9));for(let k=0;k<n;k++){const t=k/n,j=rnd()*(top?2*A:A);P.push(`${(x0+(x1-x0)*t+nx*j).toFixed(1)}px ${(y0+(y1-y0)*t+ny*j).toFixed(1)}px`)}};
  lado(0,0,w,0,0,1,1);lado(w,0,w,h,-1,0);lado(w,h,0,h,0,-1);lado(0,h,0,0,1,0);el.style.setProperty("--clip",`polygon(${P.join(",")})`)})}
-addEventListener("resize",()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},120)});
+const rasgarLuego=()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},90)};addEventListener("resize",rasgarLuego);try{new ResizeObserver(rasgarLuego).observe(document.documentElement)}catch(e){}
 function sideMain(){let main="";
  if(G.over)main="";
  else if(G.phase==="setup")main=setupPanel();

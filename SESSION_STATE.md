@@ -2,9 +2,9 @@
 
 Última actualización: 2026-12-02
 
-## Rediseño del tablero IMPLEMENTADO a medias (2-12-2026) — commit local, SIN subir
-Hecho en `tablero.js`/`tablero.css` (bloque «MESA DE CAMPAÑA» al final del CSS): mesa de campaña con papeles rasgados (`rasgar()`), fondo mapamundi `src/img/tablero/mundo.jpg`, lámina `src/img/tablero/mapa.jpg` (s37; TOBS comprobados, coinciden), fichas en silueta (`silo`, `SILO`), cabecera con rúbrica y vela (`head`, `vela`), `partyHTML`, `heroPanel`, `dockHTML`; ventanas cartel/evento/confirmación como carta lacrada. Probado a 1440×810: despliegue, evento, turno de los héroes, Avanzar; sin errores de consola.
-Falta: probar móvil vertical (CSS escrito, sin probar), ventanas que siguen en azul (ficha de enemigo, oleadas, inventario, ficha del héroe, final), resaltado del alcance al mover sobre la lámina, varios héroes en la compañía; después subir a GitHub.
+## Rediseño del tablero IMPLEMENTADO (2-12-2026) — subido
+Mesa de campaña a tinta y acuarela en `tablero.js`/`tablero.css` (bloque «MESA DE CAMPAÑA» al final del CSS). Detalle en `docs/notas/tablero-virtual.md` («Mesa de campaña implementada»). Probado a 1440×810 con 1 y 4 héroes (despliegue, evento, turno, activar, Avanzar con su alcance) y a 800×1200 en vertical; sin errores de consola.
+Pendiente: ver en un móvil real; los dados de la bandeja y la escena de duelo conservan su estilo anterior.
 
 ## Rediseño del tablero virtual (2-12-2026) — EN MAQUETA, esperando a Nacho
 Maqueta https://claude.ai/artifact/6BCvxJV2zDZRZKgTjh3GmF (fuente `assets/borradores/maqueta-tablero/`, no se sube). Nueve decisiones A/B/C; detalle en `docs/notas/tablero-virtual.md` («Rediseño completo»). Nacho ya eligió (B·A·C·C·C·A·C·A·B) y pidió hojas sueltas en vez de libro y el mapa pintado: hecho en la maqueta (versión 2) con 12 láminas (`tools/tablero-mapa-laminas.py`). Después cambió de opinión: **mesa de campaña (A) con todo en papeles**, naipes, camafeos, rúbrica, vela, notas al margen, carta lacrada, siluetas y lámina «De día» s37; héroe activo arriba a la derecha y objetivos abajo a la izquierda; «No hacer nada» discreto. Hecho en la maqueta (versión 3); en la versión 4, fondo de mesa de madera y cabecera de papel (sin azul); versión 5, mesa más clara y papeles a 5 px; versión 6, prueba de fondo de mapamundi (dos opciones), pendiente de que elija. Siguiente: confirmar naipes (B) y su visto bueno; recalcar `TOBS` sobre la lámina s37 e implementar en `tablero.js`/`tablero.css`.
