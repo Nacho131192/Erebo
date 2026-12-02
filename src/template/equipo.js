@@ -120,5 +120,15 @@ const EQ=(()=>{
     return null}
   /* Precio en la tienda para un héroe: descuento de sus anillos (el mejor), redondeado hacia abajo. */
   function precio(h,base){const n=parseInt(base,10),d=h?mods(h).disc||0:0;return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,hands:n=>{const a=arma(n);return a?a.m:null}};
+  /* Explicación de cada regla que lleva un objeto: [{regla, texto}]. Las de armas salen del glosario del creador (HC.rg). */
+  function reglas(n){const f=ficha(n);if(!f||D.consumibles[n])return[];
+    const rg=typeof HC!=="undefined"&&HC.rg||{};
+    const toks=own(D.accesorios,n)?f.efecto.match(/\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?: [a-záéíóú]+)*\(\d+\+?\)/g)||[]:f.efecto.split(/,\s*/);
+    const out=[];
+    toks.forEach(t=>{t=t.trim();if(!t||/^\d+["″]$/.test(t)||/^A\d+$/.test(t))return;
+      const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||"";
+      const texto=own(D.reglas,base)||(own(rg,base)||[])[1];if(!texto||out.some(o=>o.regla===t))return;
+      out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
+    return out}
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

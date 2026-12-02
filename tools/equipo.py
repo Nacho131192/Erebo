@@ -119,7 +119,23 @@ for cat in (armas, escudos, armaduras, acc, iniciales):
     sin = [n for n, v in cat.items() if not v.get("d")]
     assert not sin, sin[:8]
 
-data = {"consumibles": consumibles, "apoyos": apoyos, "armas": armas, "iniciales": iniciales, "escudos": escudos, "armaduras": armaduras, "accesorios": acc}
+# Explicación de las reglas de armaduras y escudos (tablas «Regla | Efecto») y las que no están en esas tablas ni en el creador.
+reglas = {
+    "Escudado": "+1 a la Defensa, salvo contra hechizos.",
+    "Fortificado": "Los impactos que recibe cuentan con PA(−1), mínimo PA(0).",
+    "Esquiva": "−1 a impactar a quien le ataque.",
+    "PA": "La víctima resta X a sus tiradas de Defensa contra los impactos de esta arma.",
+    "Anticobertura": "Ignora la Defensa extra por estar a cubierto.",
+    "Amplificador de hechizos": "+1 a las tiradas para lanzar hechizos.",
+    "Segar": "Contra enemigos Aturdidos o fatigados, repiten las defensas con éxito de 4, 5 o 6.",
+    "Oleada": "Cada 6 natural al impactar causa 1 impacto extra.",
+}
+for path in ("docs/armaduras-por-tier.md", "docs/escudos-por-tier.md"):
+    for sec, d in tablas(path):
+        if "Regla" in d and "Efecto" in d:
+            reglas.setdefault(re.sub(r"\(.*\)", "", d["Regla"]).strip(), d["Efecto"].replace("*", ""))
+
+data = {"reglas": reglas, "consumibles": consumibles, "apoyos": apoyos, "armas": armas, "iniciales": iniciales, "escudos": escudos, "armaduras": armaduras, "accesorios": acc}
 (ROOT / "src/template/equipo-data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 L = ["# Armas separadas por manos", "", "Generado con `py tools/equipo.py` (no editar a mano).", "",

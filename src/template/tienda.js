@@ -5,8 +5,8 @@
    bocadillo C (cartela abajo con su nombre), catálogo B (pliego de feria a la izquierda + hoja clavada a la derecha), con ilustración.
    Tres secciones: armaduras y escudos (izquierda), armas (centro), amuletos y accesorios (derecha). Posiciones en px de la lámina;
    si cambia la lámina hay que medirlas otra vez. La capa de Brunna está al doble de resolución (tools/taberna-capa.ps1 -K 2).
-   SIN OBJETOS todavía (decisión de Nacho): ITEMS está vacío. Cada objeto será {n, tipo, img?, s:{clave:valor}, precio, d} y su
-   sección decide qué datos enseña la ficha (STATS). Comprar aún no hace nada. */
+   El catálogo sale de EQ.data (2026-12-02): todo lo que tiene precio. Fuera las armas de Tier 0, las iniciales y las de apoyo
+   (no se compran). Ficha: nombre, descripción, efecto y después los datos. Comprar aún no hace nada. */
 const TIENDA=(()=>{
 const W0=1792,H0=768,VIS=[40,1752];
 const VEND={n:"Brunna Yunquefirme",img:"img/tienda/brunna.png",x:358,y:307.5,w:306.5,h:286.5};
@@ -16,13 +16,25 @@ const ICO={
  amu:'<path d="M5 3c1 5 4 8 7 8s6-3 7-8"/><path d="M12 11l4 5-4 5-4-5z"/><circle cx="12" cy="16" r="1.2"/>'};
 const SEC=[
  {k:"arm",n:"Armaduras y escudos",c:"Armaduras",t:"Cotas, petos y escudos",vac:"Aún no hay armaduras ni escudos",poly:"15,160 425,160 425,555 230,575 230,725 15,725",lab:[300,112],
-  st:[["def","Defensa"],["peso","Peso"],["clases","Clases"]],f:["Todas","Armaduras","Escudos","Protección mística"],pista:"su defensa y quién puede llevarla"},
+  f:["Todas","Armaduras","Escudos"],pista:"su defensa y quién puede llevarla"},
  {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,18],
-  st:[["alc","Alcance"],["atq","Ataques"],["reglas","Reglas"]],f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},
+  f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},
  {k:"amu",n:"Amuletos y accesorios",c:"Amuletos",t:"Talismanes, anillos y reliquias",vac:"Aún no hay amuletos ni accesorios",poly:"1340,140 1780,140 1780,725 1340,725",lab:[1565,96],
-  st:[["efecto","Efecto"],["lugar","Lugar"],["cargas","Cargas"]],f:["Todos","Amuletos","Anillos","Reliquias"],pista:"su efecto"}];
-/* Catálogo vacío a propósito: los objetos se añadirán aquí. */
-const ITEMS={arm:[],arma:[],amu:[]};
+  f:["Todos","Anillos","Colgantes","Pociones","Elixires","Bombas"],pista:"su efecto"}];
+/* Objetos a la venta por sección, ordenados por tier, precio y nombre. f = índice del filtro de la sección. */
+const ROM=["","I","II","III","IV","V"];
+let ITEMS=null;
+function catalogo(){
+ if(ITEMS)return ITEMS;const D=EQ.data,C={arm:[],arma:[],amu:[]};
+ const add=(k,cat,tipo,f)=>{for(const n in D[cat]){const it=D[cat][n];if(it["g$"])C[k].push({n,t:it.t||0,g:parseInt(it["g$"],10),tipo:tipo(it),f:f(it)})}};
+ const lejos=it=>/^\s*\d+["″]/.test(it.p);
+ add("arm","armaduras",it=>"Armadura "+it.tipo.toLowerCase(),()=>1);
+ add("arm","escudos",()=>"Escudo",()=>2);
+ add("arma","armas",it=>(it.m===2?"Dos manos":"Una mano")+(lejos(it)?" · a distancia":""),it=>lejos(it)?2:1);
+ add("amu","accesorios",it=>it.j,it=>it.j==="Anillo"?1:2);
+ add("amu","consumibles",it=>it.tipo,it=>({"Poción":3,"Elixir":4,"Bomba":5})[it.tipo]);
+ for(const k in C)C[k].sort((a,b)=>a.t-b.t||a.g-b.g||a.n.localeCompare(b.n,"es"));
+ return ITEMS=C}
 const FRASES=["¿Qué andas buscando, viajero? Aquí hay <em>de todo</em>: acero, cota y algún amuleto que otro.",
  "Pasa, pasa. Si se corta, se para o se lleva al cuello, <em>lo tengo</em>.",
  "Mira sin prisa. Armas en el centro, armaduras a un lado y <em>baratijas con poder</em> al otro.",
@@ -60,20 +72,33 @@ function habla(n){const b=q(".tdBoc"),t=q(".tdBocQ"),h=FRASES[n%FRASES.length];c
 const COIN='<svg class="tdCoin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
 const VACIO='<svg class="tdVac" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50h44M14 50V22M50 50V22M10 22h44M14 36h36"/><path d="M22 22v-6M42 22v-6" opacity=".6"/></svg>';
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const lista=()=>ITEMS[SEC[sec].k].filter(o=>!fil||o.tipo===SEC[sec].f[fil]);
+const lista=()=>catalogo()[SEC[sec].k].filter(o=>!fil||o.f===fil);
+const dibujo=n=>`<img class="tdDib" src="img/equipo/${TAB.ico(n)}.svg" alt="" loading="lazy">`;
 /* Quién compra: el héroe elegido (comprador) o, si solo hay uno, ese. Sus anillos de descuento se aplican aquí. */
 let comprador=null;
 const buyer=()=>comprador||(typeof HS!=="undefined"&&HS.length===1?HS[0]:null);
-function precio(o){const p=EQ.precio(buyer(),o.precio);if(!p)return esc(o.precio);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
+function precio(o){const p=EQ.precio(buyer(),o.g);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
 function filas(){const s=SEC[sec],L=lista();
  if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
- return L.map((o,i)=>`<button class="tdFila" type="button" data-td="item" data-i="${i}" aria-selected="${i===sel}"><span class="tdMed">${o.img?`<img src="${esc(o.img)}" alt="">`:ico(s.k)}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}</i></span><span class="tdPr">${precio(o)} o</span></button>`).join("")}
+ return L.map((o,i)=>`<button class="tdFila" type="button" data-td="item" data-i="${i}" aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · Tier ${ROM[o.t]}`:""}</i></span><span class="tdPr">${precio(o)} oro</span></button>`).join("")}
+/* Tabla del arma: RNG, ATK, AP y SPE, con su nombre en español debajo. */
+function tabla(k){let r="",a="",p="";const spe=[];
+ for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
+ return`<table class="tdWt"><thead><tr>${[["RNG","Alcance"],["ATK","Ataques"],["AP","Penetr."],["SPE","Reglas"]].map(([c,t])=>`<th scope="col">${c}<small>${t}</small></th>`).join("")}</tr></thead><tbody><tr>${[r||"C/C",a,p,spe.join(", ")].map(v=>`<td>${v?esc(v):"—"}</td>`).join("")}</tr></tbody></table>`}
 function ficha(){const s=SEC[sec],o=lista()[sel];
  if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
- return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo||s.c)}</div>
- <div class="tdIlus">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.n)}">`:`<span>${ico(s.k)}</span>`}</div>
- <dl class="tdSt">${s.st.map(([k,n])=>`<div><dt>${n}</dt><dd>${esc((o.s||{})[k]??"—")}</dd></div>`).join("")}</dl>
- ${o.d?`<p class="tdDesc">${esc(o.d)}</p>`:""}
+ const f=EQ.ficha(o.n),R=EQ.reglas(o.n),datos=[];
+ if(f.tier)datos.push(["Tier",ROM[f.tier]]);if(f.nivel)datos.push(["Nivel",f.nivel]);if(f.manos)datos.push(["Manos",f.manos]);
+ return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo)}</div>
+ <div class="tdCuerpo" tabindex="0">
+ <div class="tdIlus">${dibujo(o.n)}</div>
+ <p class="tdDesc">${esc(f.descripcion)}</p>
+ ${sec===1?tabla(f.efecto):`<p class="tdEf">${esc(f.efecto)}</p>`}
+ ${f.apoyo?`<p class="tdNota">Incluye arma de apoyo: ${esc(f.apoyo)}</p>`:""}${f.uso?`<p class="tdNota">${esc(f.uso)}</p>`:""}
+ ${datos.length?`<dl class="tdSt">${datos.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`:""}
+ ${f.clases?`<p class="tdNota">Pueden llevarlo: ${esc(f.clases.join(", "))}</p>`:""}
+ ${R.length?`<dl class="tdRg">${R.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(r.texto)}</dd>`).join("")}</dl>`:""}
+ </div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${precio(o)} oro</span><button class="tdLacre" type="button" disabled title="Las compras llegarán más adelante"><span>C</span>Comprar</button></div>`}
 function cat(){const s=SEC[sec],C=q(".tdCat");
  C.innerHTML=`<button class="tdX" type="button" data-td="cerrar" aria-label="Volver al mostrador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

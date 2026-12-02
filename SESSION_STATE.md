@@ -2,8 +2,13 @@
 
 Última actualización: 2026-12-02
 
+## Catálogo de la tienda conectado (2-12-2026) — HECHO y subido
+`tienda.js` lee `EQ.data`: 69 armaduras y escudos, 439 armas, 106 accesorios y consumibles (todo lo que tiene precio; fuera Tier 0, iniciales y apoyo). Orden: tier, precio, nombre. Ficha: nombre, descripción, efecto, datos y reglas; icono de `img/equipo/` (`TAB.ico`). En las armas, tabla RNG/ATK/AP/SPE con su nombre en español. Probado en el navegador (escritorio y 844×390).
+Pendiente: Nacho decide si se muestran todos o se selecciona; compra (elegir quién compra `TIENDA.comprador`, cobrar el precio rebajado, meter en la mochila).
+
 ## Ficha del héroe nueva (2-12-2026) — HECHA y subida
-Tríptico de armería en la Taberna (`taberna.js`/`taberna.css`, iconos `src/img/equipo/`): héroe | equipado (silueta + 6 ranuras en columna) | mochila de 20 con filtros y ficha del objeto. Cinturón de 4 = `h.inv`. Detalle en `docs/notas/web-diseno.md` §11.b y reglas de la casa en `docs/notas/reglas.md`. Probado en el navegador (1440×810 y 844×390): equipar, quitar, armas a dos manos, clase y nivel no permitidos, tercer anillo, cinturón ida y vuelta; sin errores de consola. Armas iniciales como objetos equipables (a la mochila al quitarlas, sin valor) y botón «Eliminar» en cada objeto; comprobado en una partida que arma, Defensa, Vida extra, alcance y cinturón llegan al tablero (sin subir aún). Aparcado: dibujar el equipo sobre la silueta (armaduras de cuerpo entero en `assets/borradores/ficha-equipo/`). Pendiente: la tienda debe meter lo comprado en la mochila; al publicar el artefacto principal, subir `img/equipo/*`.
+Retoques posteriores: fuera la pestaña Equipo inicial, atributos con el equipo ya aplicado, estados solo si los sufre.
+Tríptico de armería en la Taberna (`taberna.js`/`taberna.css`, iconos `src/img/equipo/`): héroe | equipado (silueta + 6 ranuras en columna) | mochila de 20 con filtros y ficha del objeto. Cinturón de 4 = `h.inv`. Detalle en `docs/notas/web-diseno.md` §11.b y reglas de la casa en `docs/notas/reglas.md`. Probado en el navegador (1440×810 y 844×390): equipar, quitar, armas a dos manos, clase y nivel no permitidos, tercer anillo, cinturón ida y vuelta; sin errores de consola. Armas iniciales como objetos equipables (a la mochila al quitarlas, sin valor) y botón «Eliminar» en cada objeto; comprobado en una partida que arma, Defensa, Vida extra, alcance y cinturón llegan al tablero. Aparcado: dibujar el equipo sobre la silueta (armaduras de cuerpo entero en `assets/borradores/ficha-equipo/`). Pendiente: la tienda debe meter lo comprado en la mochila; al publicar el artefacto principal, subir `img/equipo/*`.
 
 ## Cierre de la sesión del 2-12-2026 (equipo) — subido
 Hecho: catálogo completo de equipo y consumibles aplicado en el tablero; héroe único Morwen. Hoja de ruta: 8-0 y 8-3 marcados.

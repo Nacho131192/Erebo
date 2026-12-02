@@ -118,7 +118,7 @@ const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"]
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
 const ROM=["","I","II","III","IV","V"];
-const LTABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo inicial"]];
+const LTABS=[["regla","Reglas"],["hab","Habilidades"]];
 let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
@@ -196,11 +196,13 @@ function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fs
  if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];return it?itemName(it.k):""}return slotOf(h,E,fsel.s).n}
 
 /* Ficha del objeto elegido (columna III). */
+/* Qué hace cada regla o aptitud del objeto. */
+const rgHTML=n=>{const L=EQ.reglas(n);return L.length?`<dl class="fhRg">${L.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(r.texto)}</dd>`).join("")}</dl>`:""};
 function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="fhNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
  if(!n)return`<p class="fhNone">Elige un objeto de la mochila, del cinturón o de lo equipado para verlo y compararlo.</p>`;
  const src=fsel.src,sl=src==="eq"?slotOf(h,E,fsel.s):null;
  if(sl&&sl.init)return`<div class="fhDh"><span class="fhS t0"><img src="${icon(ico(sl.init[0].n))}" alt=""></span><div><b>${esc(sl.n)}</b><small>Arma inicial</small></div></div>
-  ${sl.init.map(w=>`<div class="fhDw"><b>${esc(w.n)}</b>${hfWeapon(w.k)}</div>`).join("")}
+  ${sl.init.map(w=>`<div class="fhDw"><b>${esc(w.n)}</b>${hfWeapon(w.k)}${rgHTML(iniName(w.n))}</div>`).join("")}
   <p class="fhDd">El arma con la que se alistó. Se usa mientras no lleve otra arma en las manos.</p>
   <div class="fhDf"><span class="fhReq">Se cambia al equipar otra arma</span><button type="button" class="fhBtn" disabled>Arma inicial</button></div>`;
  const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:(ITEMS_()[(beltOf(h)[fsel.i]||{}).k]||{}).eff||"",tipo:"Consumible"},x=cat(n);
@@ -217,7 +219,7 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases?f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
  return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
- ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}<p class="fhDe">${esc(f.efecto)}</p>
+ ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}<p class="fhDe">${esc(f.efecto)}</p>${rgHTML(n)}
  ${req?`<p class="fhReq${need?" bad":""}">${esc(req)}</p>`:""}${cmp}
  <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhDelI${delIt?" arm":""}" data-tb="fdel">${delIt?"¿Seguro? Pulsa otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Eliminar uno":"Eliminar"}</button><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
 
@@ -227,7 +229,12 @@ function lista(h,k){const L=(h.sk||[]).filter(s=>s.g===k);
  return L.map(s=>{const w=s.g==="equipo"&&s.k&&s.k!=="Consumible",t=hfExplain(s),nm=s.g==="regla"?esN(s.n):s.n;
   return`<div class="fhIt"><b>${esc(nm)}${s.k&&!w?` <span>${esc(s.k)}</span>`:""}</b>${w?hfWeapon(s.k):""}${t?`<p>${esc(t)}</p>`:s.g==="equipo"?"":`<p class="nd">Sin explicación todavía.</p>`}</div>`}).join("")}
 
-function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0};
+/* Lo que el equipo puesto suma (+) o resta (−) a cada atributo; en la ficha el número «X+» sale ya cambiado. */
+function eqAttr(h){const m=EQ.mods(h),out={cal:0,def:m.def||0,fue:0,des:0,vol:m.vol||0};
+ if(m.crush)out.des-=1;
+ if(m.attrTwo)((h.eq||{}).atributos||[]).slice(m.attrOnce?1:0).forEach(k=>{out[k]+=1});
+ return out}
+function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0},mod=eqAttr(h);
  const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h),bag=bagOf(h),belt=beltOf(h),F=FCAT[filt]||null;
  const isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
  const rules=[];[E.armadura,E.escudo].forEach(n=>{const x=n&&cat(n);if(x)x.it.p.split(/,\s*/).forEach(t=>{if(!/^Defensa/.test(t)&&!rules.includes(t))rules.push(t)})});
@@ -243,9 +250,10 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <h3 class="fhH">Atributos</h3>
   ${led("Vida",h.hpMax,"",bon.hp?`+${bon.hp} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
   <div class="fhSep"></div>
-  ${HF_STAT.map(([c,nm])=>led(nm,esc(h[c])+"+",hfDebuff(h,c)?"dn":"",c==="def"&&ck.def?`+${ck.def} equipo`:"")).join("")}
+  ${HF_STAT.map(([c,nm])=>{const d=mod[c]||0,base=+h[c],v=d?Math.max(2,Math.min(6,base-d)):base;
+   return led(nm,v+"+",hfDebuff(h,c)||v>base?"dn":v<base?"up":"",d?`${d>0?"+":"−"}${Math.abs(d)} equipo (base ${base}+)`:"")}).join("")}
   <p class="fhNote">Vida y Poder vuelven al máximo al acabar cada misión.</p>
-  <div class="fhChips">${HF_ST.map(([c,n])=>`<span class="fhChip${h.st.includes(c)?" on":""}" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>
+  ${h.st.length?`<div class="fhChips">${HF_ST.filter(([c])=>h.st.includes(c)).map(([c,n])=>`<span class="fhChip on" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>`:""}
   <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
   <div class="fhList" role="tabpanel">${lista(h,tabK)}</div>
   <footer class="fhFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
@@ -366,5 +374,5 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{iniFix,build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+return{ico,iniFix,build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
