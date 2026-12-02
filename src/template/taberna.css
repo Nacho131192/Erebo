@@ -195,6 +195,12 @@
 #tab .fhCg em{font-style:normal;color:var(--fi3)}#tab .fhCg em.up{color:var(--fverd);font-weight:700}#tab .fhCg em.dn{color:var(--frub);font-weight:700}
 #tab .fhDf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
 #tab .fhDf .fhReq{margin:0}
+#tab .fhDf{flex-wrap:wrap}
+#tab .fhDf .fhReq{flex:1 1 100%}
+#tab .fhDf .fhReq:empty{display:none}
+#tab .fhDelI{all:unset;cursor:pointer;margin-left:auto;padding:7px 10px;border-radius:5px;font:400 14px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--frub);box-shadow:inset 0 0 0 1px rgba(142,42,26,.35)}
+#tab .fhDelI:hover,#tab .fhDelI:focus-visible{background:rgba(142,42,26,.1)}
+#tab .fhDelI.arm{color:#f8ecd2;background:var(--frub)}
 #tab .fhBtn{all:unset;flex:none;cursor:pointer;padding:8px 16px;border-radius:5px;border:1.5px solid var(--frub);background:var(--frub);color:#f8ecd2;font:400 15px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
 #tab .fhBtn:hover:not(:disabled),#tab .fhBtn:focus-visible{background:#a3321f}
 #tab .fhBtn:focus-visible{outline:2px solid var(--fi);outline-offset:2px}

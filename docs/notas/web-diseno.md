@@ -98,6 +98,8 @@ Sustituye a la tablilla. Maqueta B elegida por Nacho (canvas https://claude.ai/a
 - Datos: `h.bag` (20 × `{n,q}` o null) y el cinturón es `h.inv` (lo que ya usa el tablero; máximo 4 al pasarlo desde la ficha). `TV.items()` expone los consumibles del tablero para traducir nombre → clave.
 - Iconos a tinta en `src/img/equipo/*.svg` (`py -I tools/iconos-equipo.py src/img/equipo`); al publicar el artefacto principal hay que subirlos.
 - Enlace con el tablero (comprobado en una partida, 2026-12-02): armas equipadas (`EQ.weapons`), Defensa y reglas del equipo (`EQ.mods` en `defMod`/`eqRules`), Vida/Poder extra (`EQ.sync` al desplegar), alcance de anillos y consumibles del cinturón (`h.inv`). La ficha del héroe dentro del tablero (`heroModal`) lista ahora armadura, escudo y joyas y la Defensa «(+N equipo)».
+- Armas iniciales (2026-12-02): pasan una sola vez al equipo (`iniFix`, marca `h.ini`) como objetos del catálogo «iniciales»; ocupan sus manos, al quitarlas van a la mochila «sin valor» y el arma de apoyo va con su arma. Con `h.ini`, el tablero usa solo lo equipado (sin armas, no ataca: la ficha avisa «se queda sin armas»). Si alguna inicial no está en el catálogo, el héroe sigue como antes.
+- Botón «Eliminar» en la ficha de cualquier objeto (mochila, cinturón o equipado); pide pulsar dos veces y de una pila tira solo uno.
 - Pendiente: que la tienda meta lo comprado en la mochila del héroe que compra; dibujar el equipo sobre la silueta (más adelante).
 
 ## 12. Creador de héroes como manuscrito (2026-12-01)

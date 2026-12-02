@@ -119,8 +119,8 @@ const hRules=h=>(h.sk||[]).filter(s=>s.g==="regla").map(s=>canonRule(s.n)).join(
 /* Reglas de arma que un héroe lleva como mejora suelta (p. ej. «Destructivo» en la lista de habilidades): se añaden a todas sus armas (2026-11-30). */
 const WPN_PERK=["Destructive","Precise","Anti-Cover","Smash"];
 const hWeapons=h=>{const ex=(h.sk||[]).filter(s=>s.g!=="equipo"&&s.g!=="regla"&&WPN_PERK.includes(canonRule(s.n))).map(s=>canonRule(s.n));
- const eq=EQ.weapons(h); /* armas equipadas (equipo.js); sin equipo, las de la ficha */
- return(eq.length?eq:(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k))).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
+ const eq=EQ.weapons(h); /* armas equipadas (equipo.js); con las iniciales ya pasadas al equipo (h.ini), solo esas; si no, las de la ficha */
+ return(eq.length||h.ini?eq:(h.sk||[]).filter(s=>s.g==="equipo"&&s.k&&s.k!=="Consumible"&&/A\d/.test(s.k))).map(s=>{const w=weapon(s.n,s.k);w.sp=w.sp.map(canonRule);ex.forEach(r=>{if(!w.sp.some(x=>x.toLowerCase()===r.toLowerCase()))w.sp.push(r)});return w})};
 /* Heraldo del Umbral (jefe, regla de la casa): Calidad 3+, Defensa 3+, Villain, Fear(3), Stealth, Caster(3), Tough según dificultad y nº de héroes
    (misma tabla que la mesa). Sus hechizos (Olvido, Borrado, Silencio) todavía no se aplican solos en el tablero. */
 const HVIDA=[[4,8,12,16],[5,10,15,20],[6,12,18,24],[7,14,21,28],[10,20,30,40]];
@@ -2699,7 +2699,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"reset2":G=G0();U.info="";break;
  case"dif":if(+ds.d>=DIF_LOCK)break;G.d=+ds.d;break;
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
- case"deploy":{const hs=selHeroes();hs.forEach(h=>{EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});G.decoy=null;G.noise=[];G.pher=null;eqDeploy();hfSync();
+ case"deploy":{const hs=selHeroes();hs.forEach(h=>{if(typeof TAB!=="undefined"&&TAB.iniFix)TAB.iniFix(h);EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});G.decoy=null;G.noise=[];G.pher=null;eqDeploy();hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
   G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
   G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */

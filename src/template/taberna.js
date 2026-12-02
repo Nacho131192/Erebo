@@ -119,7 +119,7 @@ const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
 const ROM=["","I","II","III","IV","V"];
 const LTABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo inicial"]];
-let fsel=null,filt="todo";
+let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
 function cat(n){const D=EQ.data;let it;
@@ -159,6 +159,17 @@ function slotOf(h,E,s){
  if(s==="anillo1")return{n:E.anillos[0]||""};if(s==="anillo2")return{n:E.anillos[1]||""};
  if(s==="mano1"){if(E.armas[0])return{n:E.armas[0]};const b=baseW(h);return b.length?{n:b.map(w=>w.n).join(" y "),init:b}:{n:""}}
  if(E.escudo)return{n:E.escudo};if(E.armas[1])return{n:E.armas[1]};const two=E.armas.find(a=>hands(a)===2);return two?{n:"",blk:two}:{n:""}}
+/* Armas iniciales (2026-12-02, petición de Nacho): las del alistamiento son objetos del catálogo (equipo-data.json, «iniciales»).
+   Se equipan en las manos si caben y, al quitarlas, van a la mochila (sin valor). Se hace una vez por héroe (h.ini=1); si alguna
+   no está en el catálogo, el héroe sigue como antes (el tablero usa las armas de la ficha). Las armas de apoyo vienen con su arma. */
+const iniName=n=>String(n||"").replace(/^\d+\s*[×x]\s*/,"").trim();
+function iniFix(h){if(!h||h.ini||typeof EQ==="undefined")return false;const D=EQ.data,main=baseW(h).map(s=>iniName(s.n)).filter(n=>!ownK(D.apoyos,n));
+ if(main.some(n=>!ownK(D.iniciales,n)&&!ownK(D.armas,n)))return false;
+ const E=eqOf(h);let used=E.armas.reduce((a,w)=>a+hands(w),0)+(E.escudo?1:0);
+ main.forEach(n=>{const m=hands(n);if(used+m<=2){E.armas.push(n);used+=m}else putBag(h,n)});
+ EQ.equip(h,E);h.ini=1;return true}
+function iniFixAll(){let ch=false;HS.forEach(h=>{if(iniFix(h))ch=true});if(ch)hfSave()}
+const isIni=n=>!!ownK(EQ.data.iniciales,n);
 /* Qué pasa al equipar n: equipo nuevo y lo que vuelve a la mochila. */
 function withItem(E,n){const x=cat(n),N={...E,armas:E.armas.slice(),anillos:E.anillos.slice()},out=[];
  const used=()=>N.armas.reduce((a,w)=>a+hands(w),0)+(N.escudo?1:0);
@@ -176,7 +187,9 @@ function without(E,s){const N={...E,armas:E.armas.slice(),anillos:E.anillos.slic
  else if(s==="mano1")n=N.armas.shift()||"";
  else if(N.escudo){n=N.escudo;N.escudo=""}else n=N.armas.splice(1,1)[0]||"";
  return{N,n}}
-const atkOf=(h,E)=>E.armas.length?E.armas.reduce((a,w)=>{const x=cat(w),m=x&&x.it.p.match(/\bA(\d+)/);return a+(m?+m[1]:0)},0):baseW(h).reduce((a,s)=>{const m=String(s.k).match(/\bA(\d+)/);return a+(m?+m[1]:0)},0);
+/* Ataques de lo que lleva en las manos (con el arma de apoyo de las armas a distancia). Con las iniciales ya en el equipo (h.ini), sin armas = 0. */
+const aOfP=p=>{const m=String(p||"").match(/\bA(\d+)/);return m?+m[1]:0};
+const atkOf=(h,E)=>E.armas.length||h.ini?E.armas.reduce((a,w)=>{const x=cat(w);if(!x)return a;const g=x.it.g&&ownK(EQ.data.apoyos,x.it.g);return a+aOfP(x.it.p)+(g?aOfP(g.p):0)},0):baseW(h).reduce((a,s)=>a+aOfP(s.k),0);
 const cmpRow=(l,a,b)=>{const d=b-a;return`<span>${l}</span><b>${a}</b><b>${b}</b><em class="${d>0?"up":d<0?"dn":""}">${d>0?"▲ +"+d:d<0?"▼ "+d:"="}</em>`};
 /* Nombre del objeto elegido. */
 function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fsel.i];return c?c.n:""}
@@ -202,11 +215,11 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
    <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataques",a0,a1):""}</div></div>`}
  else{btn="—";dis=true}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
- const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.clases?f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
- return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
+ const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases?f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
+ return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
  ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}<p class="fhDe">${esc(f.efecto)}</p>
  ${req?`<p class="fhReq${need?" bad":""}">${esc(req)}</p>`:""}${cmp}
- <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
+ <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhDelI${delIt?" arm":""}" data-tb="fdel">${delIt?"¿Seguro? Pulsa otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Eliminar uno":"Eliminar"}</button><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
 
 /* Reglas, habilidades y equipo inicial con su explicación (y el perfil de cada arma). */
 function lista(h,k){const L=(h.sk||[]).filter(s=>s.g===k);
@@ -266,7 +279,7 @@ function repaint(){const E=el(),a=document.activeElement,ds=a&&a.dataset||{},key
 function size(){const E=el();if(!E||cur<0)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal"),S=C.querySelector(".fhSt");if(!S)return;
  const cs=getComputedStyle(M),w=M.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),hh=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const s=Math.max(.3,Math.min(w/FW,hh/FH,1.25));S.style.transform=`scale(${s.toFixed(4)})`;C.style.width=Math.floor(FW*s)+"px";C.style.height=Math.floor(FH*s)+"px"}
-function open(i){if(!heroes()[i])return;if(i!==cur){tabK="regla";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
+function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){tabK="regla";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
  E.querySelector(".tbCard").innerHTML=card(i);size();E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  M.classList.add("on");M.setAttribute("aria-hidden","false");
  requestAnimationFrame(()=>{const b=E.querySelector(".tbCard .tbX");if(b)b.focus({preventScroll:true})})}
@@ -274,20 +287,27 @@ function close(){if(cur<0)return;const E=el(),M=E.querySelector(".tbModal"),was=
  M.classList.remove("on");M.setAttribute("aria-hidden","true");E.classList.remove("sel");E.querySelectorAll(".tbSeat.on").forEach(s=>s.classList.remove("on"));
  const f=E.querySelector(`.tbFig[data-i="${was}"]`)||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}
 function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
-function paint(){if(!built)return;seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
+function paint(){if(!built)return;iniFixAll();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
-function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;
+function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
  if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
  if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
  if(a==="fdo"){doIt(h);return}
+ if(a==="fdel"){if(!delIt){delIt=true;repaint();return}delIt=false;delItem(h);return}
  if(a==="del"){if(!delArm){delArm=true;repaint();return}
   const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;const E=el();cur=-1;E.querySelector(".tbModal").classList.remove("on");E.querySelector(".tbModal").setAttribute("aria-hidden","true");E.classList.remove("sel");seats();toast(`${nm} ha dejado la compañía.`);
   const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}}
+/* «Eliminar» de la ficha del objeto (2026-12-02): tira el objeto (de una pila, solo uno). Pide pulsar dos veces. */
+function delItem(h){if(!fsel)return;let n="";
+ if(fsel.src==="eq"){const r=without(eqOf(h),fsel.s);if(!r.n)return;n=r.n;EQ.equip(h,r.N);fsel=null}
+ else if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];if(!it)return;n=itemName(it.k);h.inv=beltOf(h).filter(x=>x!==it);fsel=null}
+ else{const b=bagOf(h),c=b[fsel.i];if(!c)return;n=c.n;if(c.q>1)c.q--;else{b[fsel.i]=null;fsel=null}}
+ hfSave();seats();repaint();toast(`Se ha tirado ${n}.`)}
 /* El botón de la ficha del objeto: equipar, quitar, al cinturón o a la mochila. */
 function doIt(h){if(!fsel)return;const E=eqOf(h);let msg="";
  if(fsel.src==="eq"){const sl=slotOf(h,E,fsel.s);if(sl.init||!sl.n)return;if(freeOf(h)<1){toast("La mochila está llena.");return}
-  const r=without(E,fsel.s);EQ.equip(h,r.N);fsel={src:"bag",i:putBag(h,r.n)};msg=`${r.n} vuelve a la mochila.`}
+  const r=without(E,fsel.s);EQ.equip(h,r.N);fsel={src:"bag",i:putBag(h,r.n)};msg=`${r.n} vuelve a la mochila.${h.ini&&!r.N.armas.length?` ${h.name} se queda sin armas.`:""}`}
  else if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];if(!it)return;const n=itemName(it.k),j=putBag(h,n);if(j<0){toast("La mochila está llena.");return}
   h.inv=beltOf(h).filter(x=>x!==it);fsel={src:"bag",i:j};msg=`${n} vuelve a la mochila.`}
  else{const c=bagOf(h)[fsel.i],x=c&&cat(c.n);if(!x)return;
@@ -345,6 +365,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}});hfSave()}catch(e){}
-return{build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
+return{iniFix,build,fit,paint,leave,levelUps,pend,xp:xpOf,lvOf:h=>lvOf(xpOf(h)),isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
