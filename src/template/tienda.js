@@ -34,9 +34,9 @@ const ico=(k,c)=>`<svg class="${c||"tdIc"}" viewBox="0 0 24 24" aria-hidden="tru
 function html(){
  return`<div class="tdBg" aria-hidden="true"></div>
 <div class="tdStage"><img class="tdImg" src="img/tienda/sala.jpg" width="${W0}" height="${H0}" alt="">
-<svg class="tdZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="tdLit"><feComponentTransfer><feFuncR type="linear" slope="1.45"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.1"/></feComponentTransfer></filter>
-${SEC.map((s,i)=>`<clipPath id="tdCp${i}"><polygon points="${s.poly}"/></clipPath>`).join("")}</defs>
-${SEC.map((s,i)=>`<g data-z="${i}"><image href="img/tienda/sala.jpg" width="${W0}" height="${H0}" clip-path="url(#tdCp${i})" filter="url(#tdLit)"/><polygon class="tdHit" points="${s.poly}" data-td="sec" data-i="${i}" tabindex="0" role="button" aria-label="Abrir el catálogo de ${s.n}"/></g>`).join("")}</svg>
+<svg class="tdZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="tdLit"><feComponentTransfer><feFuncR type="linear" slope="1.2"/><feFuncG type="linear" slope="1.15"/><feFuncB type="linear" slope="1.04"/></feComponentTransfer></filter><filter id="tdSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30"/></filter>
+${SEC.map((s,i)=>`<mask id="tdCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><polygon points="${s.poly}" fill="#fff" filter="url(#tdSoft)"/></mask>`).join("")}</defs>
+${SEC.map((s,i)=>`<g data-z="${i}"><image href="img/tienda/sala.jpg" width="${W0}" height="${H0}" mask="url(#tdCp${i})" filter="url(#tdLit)"/><polygon class="tdHit" points="${s.poly}" data-td="sec" data-i="${i}" tabindex="0" role="button" aria-label="Abrir el catálogo de ${s.n}"/></g>`).join("")}</svg>
 <button class="tdVend" type="button" data-td="habla" aria-label="Hablar con ${VEND.n}" style="left:${VEND.x}px;top:${VEND.y}px;width:${VEND.w}px;height:${VEND.h}px"><img src="${VEND.img}" alt=""></button>
 ${SEC.map((s,i)=>`<div class="tdLab" data-l="${i}" style="left:${s.lab[0]}px;top:${s.lab[1]}px" aria-hidden="true">${ico(s.k)}<b>${s.n}</b><i>${s.t}</i></div>`).join("")}</div>
 <div class="tdVig" aria-hidden="true"></div>

@@ -3284,12 +3284,12 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tienda[hidden]{display:none}
 #tienda .tdBg{position:absolute;inset:-40px;background:url(img/tienda/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
 #tienda .tdStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
-#tienda .tdImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .5s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
-#tienda.foco .tdImg{filter:brightness(.62) saturate(.85)}
+#tienda .tdImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .6s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#tienda.foco .tdImg{filter:brightness(.8) saturate(.92)}
 #tienda .tdVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
 /* secciones: la zona se ilumina (la propia lámina recortada y aclarada) y el resto se apaga */
 #tienda .tdZ{position:absolute;inset:0;width:1792px;height:768px}
-#tienda .tdZ image{opacity:0;transition:opacity .35s;pointer-events:none}
+#tienda .tdZ image{opacity:0;transition:opacity .5s;pointer-events:none}
 #tienda .tdZ g.on image{opacity:1}
 #tienda .tdHit{fill:transparent;cursor:pointer;outline:none}
 #tienda .tdLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
@@ -3302,7 +3302,7 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tienda .tdVend{all:unset;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
 #tienda .tdVend img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
 #tienda .tdVend:hover,#tienda .tdVend:focus-visible{filter:brightness(1.06) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.4))}
-#tienda.foco .tdVend{filter:brightness(.62)}
+#tienda.foco .tdVend{filter:brightness(.8)}
 /* volver */
 #tienda .tdBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
 #tienda .tdBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -10568,9 +10568,9 @@ const ico=(k,c)=>`<svg class="${c||"tdIc"}" viewBox="0 0 24 24" aria-hidden="tru
 function html(){
  return`<div class="tdBg" aria-hidden="true"></div>
 <div class="tdStage"><img class="tdImg" src="img/tienda/sala.jpg" width="${W0}" height="${H0}" alt="">
-<svg class="tdZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="tdLit"><feComponentTransfer><feFuncR type="linear" slope="1.45"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.1"/></feComponentTransfer></filter>
-${SEC.map((s,i)=>`<clipPath id="tdCp${i}"><polygon points="${s.poly}"/></clipPath>`).join("")}</defs>
-${SEC.map((s,i)=>`<g data-z="${i}"><image href="img/tienda/sala.jpg" width="${W0}" height="${H0}" clip-path="url(#tdCp${i})" filter="url(#tdLit)"/><polygon class="tdHit" points="${s.poly}" data-td="sec" data-i="${i}" tabindex="0" role="button" aria-label="Abrir el catálogo de ${s.n}"/></g>`).join("")}</svg>
+<svg class="tdZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="tdLit"><feComponentTransfer><feFuncR type="linear" slope="1.2"/><feFuncG type="linear" slope="1.15"/><feFuncB type="linear" slope="1.04"/></feComponentTransfer></filter><filter id="tdSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30"/></filter>
+${SEC.map((s,i)=>`<mask id="tdCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><polygon points="${s.poly}" fill="#fff" filter="url(#tdSoft)"/></mask>`).join("")}</defs>
+${SEC.map((s,i)=>`<g data-z="${i}"><image href="img/tienda/sala.jpg" width="${W0}" height="${H0}" mask="url(#tdCp${i})" filter="url(#tdLit)"/><polygon class="tdHit" points="${s.poly}" data-td="sec" data-i="${i}" tabindex="0" role="button" aria-label="Abrir el catálogo de ${s.n}"/></g>`).join("")}</svg>
 <button class="tdVend" type="button" data-td="habla" aria-label="Hablar con ${VEND.n}" style="left:${VEND.x}px;top:${VEND.y}px;width:${VEND.w}px;height:${VEND.h}px"><img src="${VEND.img}" alt=""></button>
 ${SEC.map((s,i)=>`<div class="tdLab" data-l="${i}" style="left:${s.lab[0]}px;top:${s.lab[1]}px" aria-hidden="true">${ico(s.k)}<b>${s.n}</b><i>${s.t}</i></div>`).join("")}</div>
 <div class="tdVig" aria-hidden="true"></div>
