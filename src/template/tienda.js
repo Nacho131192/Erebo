@@ -17,7 +17,7 @@ const ICO={
 const SEC=[
  {k:"arm",n:"Armaduras y escudos",c:"Armaduras",t:"Cotas, petos y escudos",vac:"Aún no hay armaduras ni escudos",poly:"15,160 425,160 425,555 230,575 230,725 15,725",lab:[220,112],
   st:[["def","Defensa"],["peso","Peso"],["clases","Clases"]],f:["Todas","Armaduras","Escudos","Protección mística"],pista:"su defensa y quién puede llevarla"},
- {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,62],
+ {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,18],
   st:[["alc","Alcance"],["atq","Ataques"],["reglas","Reglas"]],f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},
  {k:"amu",n:"Amuletos y accesorios",c:"Amuletos",t:"Talismanes, anillos y reliquias",vac:"Aún no hay amuletos ni accesorios",poly:"1340,140 1780,140 1780,725 1340,725",lab:[1565,96],
   st:[["efecto","Efecto"],["lugar","Lugar"],["cargas","Cargas"]],f:["Todos","Amuletos","Anillos","Reliquias"],pista:"su efecto"}];
