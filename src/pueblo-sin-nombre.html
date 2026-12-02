@@ -2708,22 +2708,6 @@ body.tvopen .tvfab{opacity:0;pointer-events:none}
  .tv-body.shc .tv-shero{display:none}
 }
 
-/* Botonera de navegación dentro del tablero (2026-11-30, petición de Nacho): mover la vista, hacer zoom y ajustar.
-   Va en la esquina inferior derecha del tablero para no estorbar. */
-.tv-navpad{position:absolute;left:10px;bottom:10px;z-index:30;display:grid;grid-template-columns:repeat(3,34px);grid-auto-rows:34px;gap:4px;padding:6px;border-radius:14px;border:1px solid var(--line);background:rgba(9,13,26,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 12px 28px rgba(0,0,0,.55)}
-.tv-navb{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line2);border-radius:10px;background:radial-gradient(circle at 50% 25%,#1d2a4d,#0c1226 80%);color:var(--gold2);font:700 16px/1 Inter,sans-serif;cursor:pointer;line-height:1}
-.tv-navb:hover{border-color:var(--gold);color:var(--gold2)}
-.tv-navb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tv-navb[data-tv="zout"]{grid-area:1/1}
-.tv-navb[data-tv="navu"]{grid-area:1/2}
-.tv-navb[data-tv="zin"]{grid-area:1/3}
-.tv-navb[data-tv="navl"]{grid-area:2/1}
-.tv-navb[data-tv="zreset"]{grid-area:2/2}
-.tv-navb[data-tv="navr"]{grid-area:2/3}
-.tv-navb[data-tv="navd"]{grid-area:3/2}
-
-/* La botonera de navegación no se pinta encima de la escena de duelo (2026-11-30). */
-body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
 .tv-wt tr.spent{opacity:.45;text-decoration:line-through}
 .tv-lvup{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(243,220,154,.1);box-shadow:inset 0 0 0 1px rgba(243,220,154,.45);color:#f3dc9a;font-size:14px;line-height:1.35}
 .tv-lvup b{font-weight:700}
@@ -2738,6 +2722,312 @@ body:has(#tvDuel:not([hidden])) .tv-navpad{display:none}
 .tv-eqask button[data-y="1"]{background:#d9b86c;color:#1b1730;font-weight:700}
 
 .tv-eqask button.pri{background:#d9b86c;color:#1b1730;font-weight:700}
+
+/* =====================================================================================================================
+   MESA DE CAMPAÑA (rediseño del 2026-12-02, maqueta elegida por Nacho: assets/borradores/maqueta-tablero/)
+   Cada panel es un papel suelto (lista, carta, aviso, hoja, nota clavada, pliego) sobre un mapamundi inventado y tenue.
+   Tinta sepia, lacre y oro viejo; vida en rojo y poder en azul, como en el resto del juego. Va al final para mandar.
+   ===================================================================================================================== */
+.tv-win.mesa{--pt:#2a1d10;--pt2:#6b5234;--pt3:#93795a;--plac:#8b1d22;--prub:#9e2a22;--prule:rgba(70,45,20,.3);--pchip:rgba(90,60,30,.08);
+ background:#4a3522;overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif}
+.tv-win.mesa::before{content:"";position:absolute;inset:-2%;z-index:0;pointer-events:none;background:url(img/tablero/mundo.jpg) center/cover no-repeat;filter:sepia(.45) saturate(.75) brightness(.62) contrast(.85)}
+.tv-win.mesa::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(90% 85% at 50% 48%,rgba(60,38,18,.18) 40%,rgba(40,24,10,.5) 100%)}
+.tv-win.mesa>.tv-head,.tv-win.mesa>.tv-body{position:relative;z-index:1}
+
+/* --- papel: fondo rasgado en ::before (rasgar() da el contorno), sombra con drop-shadow, tinta por dentro --- */
+.tv-win.mesa .pp{position:relative;isolation:isolate;color:var(--pt);
+ --ink:#2a1d10;--mu:#6b5234;--mu2:#93795a;--gold:#8b1d22;--gold2:#6e1418;--line:rgba(70,45,20,.22);--line2:rgba(70,45,20,.36);--card:rgba(255,248,230,.45);--card2:rgba(255,248,230,.5);--blue:#3a5a9e;--en:#a3282a;--en2:#b4382e;--ok:#4f6a2a;--vio:#5b3f88;
+ filter:drop-shadow(0 8px 11px rgba(0,0,0,.48)) drop-shadow(0 1px 1px rgba(0,0,0,.38));background:none;border:0;border-radius:0;box-shadow:none}
+.tv-win.mesa .pp::before{content:"";position:absolute;inset:0;z-index:-1;background:#e8d9b4 var(--tvpapel) var(--bp,center)/cover no-repeat;clip-path:var(--clip,none);
+ box-shadow:inset 0 0 34px rgba(120,78,30,.42),inset 0 0 4px rgba(90,55,20,.5)}
+.tv-win.mesa [data-doc=lista]{transform:rotate(-.4deg);--bp:20% 30%}
+.tv-win.mesa [data-doc=lista]::after{content:"";position:absolute;left:14px;right:14px;top:40px;bottom:14px;z-index:-1;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(70,45,20,.1) 31px 32px);pointer-events:none}
+.tv-win.mesa [data-doc=carta]{transform:rotate(.35deg);--bp:70% 60%}
+.tv-win.mesa [data-doc=nota]{transform:rotate(-.9deg);--bp:40% 80%}
+.tv-win.mesa [data-doc=aviso]{transform:rotate(.6deg);--bp:85% 20%}
+.tv-win.mesa [data-doc=aviso]::after{content:"";position:absolute;right:14px;top:34px;width:56px;height:56px;z-index:-1;border:2px solid rgba(139,29,34,.3);border-radius:50%;transform:rotate(-14deg);box-shadow:inset 0 0 0 4px rgba(139,29,34,.1);pointer-events:none}
+.tv-win.mesa [data-doc=hoja]{transform:rotate(-.3deg);--bp:30% 70%}
+.tv-win.mesa [data-doc=hoja]::after{content:"";position:absolute;left:28px;top:12px;bottom:12px;width:1px;z-index:-1;background:rgba(158,42,34,.38);pointer-events:none}
+.tv-win.mesa [data-doc=pliego]{transform:rotate(.1deg)}
+.tv-win.mesa [data-doc=cabecera]{transform:rotate(-.12deg)}
+.tv-win.mesa .tv-clavo{position:absolute;top:7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle at 35% 30%,#e9dcc0,#8a7a5c 45%,#3a2f20 100%);box-shadow:0 2px 3px rgba(0,0,0,.55)}
+.tv-win.mesa .tv-clavo.i{left:16px;margin:0}.tv-win.mesa .tv-clavo.d{left:auto;right:16px;margin:0}
+.tv-win.mesa .tv-lacre{position:absolute;left:22px;bottom:-9px;width:38px;height:40px;z-index:3;pointer-events:none;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;transform:rotate(-12deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+
+/* --- tipografía y piezas comunes sobre papel --- */
+.tv-win.mesa .pp .tv-lab{font-family:"Cinzel",serif;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--plac);margin:0 0 6px}
+.tv-win.mesa .pp p,.tv-win.mesa .pp li,.tv-win.mesa .pp small,.tv-win.mesa .pp em{color:inherit}
+.tv-win.mesa .pp b{color:var(--pt)}
+.tv-win.mesa .tv-btn{border-radius:3px;background:linear-gradient(180deg,#7e2226,#5e171b);color:#f6e6cb!important;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.06em;box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(242,220,158,.28);padding:9px 16px}
+.tv-win.mesa .tv-btn:hover:not(:disabled){background:linear-gradient(180deg,#8f282c,#6b1a1f)}
+.tv-win.mesa .tv-btn.alt{background:transparent;color:var(--pt)!important;box-shadow:inset 0 0 0 1px var(--prule)}
+.tv-win.mesa .tv-btn.alt:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--plac);color:var(--plac)!important}
+.tv-win.mesa .tv-btn:disabled{opacity:.45}
+.tv-win.mesa .tv-ghostb{border-radius:3px;border:1px solid var(--prule);color:var(--pt2)!important;font-family:"Cinzel",serif;font-size:11.5px;letter-spacing:.05em}
+.tv-win.mesa .tv-ghostb:hover{border-color:var(--plac);color:var(--plac)!important}
+.tv-win.mesa .pp .tv-box{border-radius:3px;border:1px solid var(--prule);background:rgba(255,248,230,.35);color:var(--pt)}
+.tv-win.mesa .pp .tv-box.warn{border-color:rgba(139,29,34,.45);background:rgba(139,29,34,.06)}
+.tv-win.mesa .pp .tv-fold{color:var(--pt2);border-color:var(--prule);background:transparent}
+
+/* --- cabecera: tira de papel con la rúbrica del cronista y la vela --- */
+.tv-win.mesa .tv-head{margin:8px 10px 0;padding:6px 16px 6px 12px;min-height:58px;background:none;border:0;grid-template-columns:auto auto 1fr auto auto;gap:6px 18px;align-items:center}
+.tv-win.mesa .tv-head .tv-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--prule);background:transparent;color:var(--pt)}
+.tv-win.mesa .tv-head .tv-x svg{stroke:currentColor}
+.tv-win.mesa .tv-head .tv-x:hover{border-color:var(--plac);color:var(--plac)}
+.tv-win.mesa .tv-tt small{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.28em;color:var(--plac)}
+.tv-win.mesa .tv-tt b{font-family:"Cinzel Decorative","Cinzel",serif;font-size:22px;color:var(--pt);letter-spacing:.02em}
+.tv-win.mesa .tv-rub{margin:0;justify-self:center;font-family:"IM Fell English",Georgia,serif;font-size:20px;color:var(--pt);white-space:nowrap;display:flex;align-items:baseline;gap:9px}
+.tv-win.mesa .tv-rub .cap{font-family:"Cinzel Decorative","Cinzel",serif;font-size:30px;color:var(--prub);line-height:.8;margin-right:-8px}
+.tv-win.mesa .tv-rub i{font-style:normal;color:var(--pt2);font-size:17px}
+.tv-win.mesa .tv-rub s{color:var(--pt3);text-decoration-thickness:1.5px;text-decoration-color:var(--prub);font-size:17px}
+.tv-win.mesa .tv-rub em{position:relative;z-index:0;font-style:italic;color:var(--pt);padding:0 6px}
+.tv-win.mesa .tv-rub em::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:16px;z-index:-1;background:url(img/ui/trazo.png) center/100% 100% no-repeat;opacity:.5;transform:rotate(-1.5deg)}
+.tv-win.mesa .tv-rub .dot{color:var(--prub)}
+.tv-win.mesa .tv-stat{gap:18px;align-items:center}
+.tv-win.mesa .tv-stat>span{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.tv-win.mesa .tv-stat small{font-family:"Cinzel",serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--pt2)}
+.tv-win.mesa .tv-stat b{font-family:"Cinzel",serif;font-size:18px;font-weight:700;color:var(--pt);display:flex;align-items:center;gap:5px}
+.tv-win.mesa .tv-stat b em{font-style:normal;font-size:12px;color:var(--pt2)}
+.tv-win.mesa .tv-stat .tv-tod b{font-family:"IM Fell English",serif;font-weight:400;font-size:17px}
+.tv-win.mesa .tv-stat .tv-tod svg{width:17px;height:17px;stroke:currentColor;fill:none}
+.tv-win.mesa .tv-stat .tv-al{flex-direction:row;gap:6px}
+.tv-win.mesa .tv-stat .tv-al>span{display:flex;flex-direction:column;align-items:center}
+.tv-win.mesa .tv-rk.ok b{color:#4f6a2a}
+.tv-vela{width:24px;height:44px;overflow:visible}
+.tv-vela .cu{fill:#efe3c2;stroke:#5a4128;stroke-width:.8}.tv-vela .pl{fill:#7a5a36}.tv-vela .ha{fill:rgba(255,200,110,.25)}
+.tv-vela .ma{stroke:#93795a;stroke-width:1}.tv-vela .ma.g{stroke:#9e2a22;stroke-width:1.6}
+.tv-vela .fl{fill:#f4b14a;transform-origin:13px 0;animation:tvllama 1.6s ease-in-out infinite}
+@keyframes tvllama{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.08) skewX(-4deg)}60%{transform:scale(1.05,.95) skewX(3deg)}}
+.tv-win.mesa .tv-pmb{border-radius:3px;border:1px solid var(--prule);background:transparent;color:var(--pt);font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.08em}
+.tv-win.mesa .tv-pmb svg{stroke:currentColor}
+.tv-win.mesa .tv-pmb:hover{border-color:var(--plac);color:var(--plac)}
+.tv-win.mesa .tv-pmenu{background:#efe2c3 var(--tvpapel) center/300%;border:1px solid var(--prule);border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.tv-win.mesa .tv-pmenu button{color:var(--pt);font-family:"IM Fell English",serif;font-size:15px}
+.tv-win.mesa .tv-pmenu button.arm{color:var(--plac)}
+
+/* --- disposición: compañía | mapa | carta, evento y crónica; abajo objetivos | pliego --- */
+@media (min-width:901px),(orientation:landscape) and (max-height:500px){
+ .tv-win.mesa .tv-body.mesa-b{display:grid;grid-template-columns:clamp(210px,17vw,250px) minmax(0,1fr) clamp(250px,21vw,300px);grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"party map side" "obj dock dock";gap:5px;padding:5px 10px 10px;overflow:hidden}
+ .tv-win.mesa .tv-party{grid-area:party;min-height:0;overflow:auto;scrollbar-width:thin}
+ .tv-win.mesa .tv-boardw{grid-area:map;min-height:0}
+ .tv-win.mesa .tv-sr{grid-area:side;min-height:0;display:flex;flex-direction:column;gap:5px}
+ .tv-win.mesa .tv-objw{grid-area:obj;min-height:0;max-height:min(34vh,260px);overflow:auto;scrollbar-width:thin}
+ .tv-win.mesa .tv-dock{grid-area:dock;min-height:0;max-height:min(40vh,300px);overflow:auto;scrollbar-width:thin}
+}
+.tv-win.mesa .tv-side,.tv-win.mesa .tv-shtab{display:none}
+.tv-win.mesa .vacia{visibility:hidden}
+
+/* --- la compañía (lista) --- */
+.tv-win.mesa .tv-party{padding:14px 12px 12px}
+.tv-pjs{display:flex;flex-direction:column;gap:6px}
+.tv-pj{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 6px;padding:4px 2px;border-radius:3px}
+.tv-pj.cur{background:rgba(217,184,108,.2);box-shadow:inset 0 0 0 1px rgba(156,118,51,.45)}
+.tv-pjb{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:2px;text-align:left;color:var(--pt);cursor:pointer;border-radius:3px}
+.tv-pjb:hover{background:var(--pchip)}
+.tv-cam{position:relative;flex:none;width:50px;height:62px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#efe2c0,#bfa16c 85%);box-shadow:0 0 0 2.5px #7a5a36,0 0 0 4px #c9a865,0 3px 8px rgba(0,0,0,.4)}
+.tv-cam img{position:absolute;left:50%;top:8%;height:150%;width:auto;max-width:none;transform:translateX(-50%);filter:sepia(.5) contrast(1.05)}
+.tv-pj.cur .tv-cam{box-shadow:0 0 0 2.5px #7a5a36,0 0 0 4px #f2dc9e,0 0 14px rgba(242,220,158,.8)}
+.tv-pjt{display:flex;flex-direction:column;min-width:0}
+.tv-pjt b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:25px;line-height:.95;color:var(--pt)}
+.tv-pjt small{font-family:"IM Fell English",serif;font-style:italic;font-size:13px;color:var(--pt2)}
+.tv-pjn{font-size:13.5px;font-weight:600;color:var(--pt2)}
+.tv-pjn em{font-style:normal;color:var(--pt)}
+.tv-rhp{display:flex;gap:4px;margin-top:4px}
+.tv-rhp i{width:8px;height:8px;transform:rotate(45deg);border:1.3px solid var(--plac)}
+.tv-rhp i.f{background:var(--plac)}
+.tv-pjst{grid-column:1;justify-self:start;margin-left:62px;font-family:"Cinzel",serif;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#3b5a18;background:rgba(110,138,70,.16);border:1px solid rgba(110,138,70,.4);border-radius:2px;padding:1px 5px}
+.tv-pj.done .tv-pjb,.tv-pj.ko .tv-pjb{opacity:.5;filter:saturate(.3)}
+.tv-ya{position:absolute;left:58px;top:24px;transform:rotate(-12deg);font-family:"IM Fell English SC",serif;font-size:15px;color:#c0392f;border:2px solid #c0392f;padding:0 6px;border-radius:3px;pointer-events:none;background:rgba(255,248,230,.3)}
+.tv-pjact{grid-column:1/-1;justify-self:end;margin-top:-2px;padding:3px 12px;border-radius:3px;border:1px solid rgba(139,29,34,.5);background:rgba(139,29,34,.08);font-family:"Cinzel",serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--plac);cursor:pointer}
+.tv-pjact:hover{background:var(--plac);color:#f6e6cb}
+
+/* --- carta del héroe activo --- */
+.tv-win.mesa .tv-hcard{padding:13px 14px 16px;flex:none}
+.tv-carta{display:flex;gap:11px;align-items:flex-start}
+.tv-cam.big{width:60px;height:74px}
+.tv-cti{flex:1;min-width:0}
+.tv-cn2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding-right:62px}
+.tv-cn2 b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:30px;line-height:.95;color:var(--pt)}
+.tv-cn2 small{font-family:"IM Fell English",serif;font-style:italic;font-size:13.5px;color:var(--pt2)}
+.tv-chip2{font-family:"Cinzel",serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3b5a18;background:rgba(110,138,70,.16);border:1px solid rgba(110,138,70,.4);border-radius:2px;padding:1px 6px}
+.tv-bars2{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;margin-top:6px}
+.tv-bars2>span:not(.tv-brush){font-family:"Cinzel",serif;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pt2)}
+.tv-bars2>em{font-family:"Cinzel",serif;font-size:12.5px;font-style:normal;font-weight:700;color:var(--pt)}
+.tv-brush{position:relative;height:12px;-webkit-mask:url(img/ui/trazo.png) left center/100% 100% no-repeat;mask:url(img/ui/trazo.png) left center/100% 100% no-repeat;background:rgba(90,60,30,.18)}
+.tv-brush i{position:absolute;left:0;top:0;bottom:0;transition:width .4s}
+.tv-brush.v i{background:linear-gradient(90deg,#6e1a15,#b4382e 60%,#d55a45)}
+.tv-brush.p i{background:linear-gradient(90deg,#1f3a73,#4f74bd 60%,#7fa0e0)}
+.tv-crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}
+.tv-win.mesa .tv-crow .tv-accl,.tv-win.mesa .tv-crow .tv-tokl{font-family:"Cinzel",serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pt2)}
+.tv-win.mesa .tv-crow .tv-tokl b{color:var(--poder,#3a5a9e)}
+.tv-win.mesa .tv-acc i.f{background:radial-gradient(circle at 35% 35%,#d0544a,#8b1d22);border-color:#8b1d22}
+.tv-win.mesa .tv-acc i{border-color:#8b1d22}
+.tv-cbt{position:absolute;top:11px;right:12px;display:flex;gap:5px}
+.tv-ib{width:30px;height:30px;display:grid;place-items:center;border-radius:3px;border:1px solid var(--prule);background:transparent;color:var(--pt);cursor:pointer}
+.tv-ib svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.tv-ib:hover{border-color:var(--plac);color:var(--plac)}
+.tv-hnone p:not(.tv-lab){margin:0;font-family:"IM Fell English",serif;font-size:15px;line-height:1.3;color:var(--pt2)}
+
+/* --- aviso del evento y hoja de la crónica --- */
+.tv-win.mesa .tv-evw{padding:12px 14px 13px;flex:none}
+.tv-win.mesa .tv-evw .tv-evn{background:none;border:0;padding:0;margin:0;box-shadow:none}
+.tv-win.mesa .tv-evn small{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--plac)}
+.tv-win.mesa .tv-evn b{font-family:"Cinzel Decorative","Cinzel",serif;font-size:18px;color:var(--pt)}
+.tv-win.mesa .tv-evn p{font-family:"IM Fell English",serif;font-size:14.5px;line-height:1.25;color:var(--pt)}
+.tv-win.mesa .tv-evn .tv-evr{color:var(--pt2)}
+.tv-win.mesa .tv-crn{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:12px 12px 10px 36px}
+.tv-win.mesa .tv-crn .tv-slogw{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tv-win.mesa .tv-crn .tv-log{flex:1;min-height:0;display:flex;flex-direction:column;background:none;border:0;padding:0;margin:0}
+.tv-win.mesa .tv-log header b{font-family:"Cinzel",serif;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--plac)}
+.tv-win.mesa .tv-log header small{color:var(--pt2)}
+.tv-win.mesa .tv-log ol{flex:1;min-height:0;overflow:auto;max-height:none;scrollbar-width:thin;padding:0;margin:6px 0 0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.tv-win.mesa .tv-log li{position:relative;font-family:"IM Fell English",serif;font-style:italic;font-size:14px;line-height:1.22;color:var(--pt);padding:0;border:0;background:none}
+.tv-win.mesa .tv-log li::before{content:"☞";position:absolute;left:-24px;top:-1px;font-style:normal;font-size:15px;color:var(--prub)}
+.tv-win.mesa .tv-log li small{display:inline-block;font-family:"Cinzel",serif;font-style:normal;font-size:8.5px;font-weight:700;color:var(--prub);border:1px solid currentColor;border-radius:50%;min-width:19px;height:19px;line-height:17px;text-align:center;margin-right:5px;vertical-align:1px;padding:0 2px;background:none}
+.tv-win.mesa .tv-log .tv-lk{color:var(--prub);font-style:normal;background:none;border:0;padding:0;text-decoration:underline dotted;font:inherit}
+.tv-win.mesa .tv-crn .tv-cs{background:rgba(255,248,230,.35);border:1px solid var(--prule);border-radius:3px;color:var(--pt)}
+
+/* --- nota clavada de objetivos --- */
+.tv-win.mesa .tv-objw{padding:16px 14px 10px}
+.tv-win.mesa .tv-objw .tv-obw{background:none;border:0;padding:0;margin:0;box-shadow:none}
+.tv-win.mesa .tv-objh{font-family:"IM Fell English",serif;font-size:14.5px;color:var(--pt);margin:6px 0 2px}
+.tv-win.mesa .tv-objh em{font-style:normal;font-family:"Cinzel",serif;font-weight:700;color:var(--pt)}
+.tv-win.mesa .tv-objl li{color:var(--pt)}
+.tv-win.mesa .tv-objl li i{border-color:var(--prule);color:#4f6a2a}
+.tv-win.mesa .tv-objl li.on i{background:rgba(110,138,70,.2);border-color:#4f6a2a}
+.tv-win.mesa .tv-objsum b{color:var(--pt)}.tv-win.mesa .tv-objsum b.ok{color:#4f6a2a}.tv-win.mesa .tv-objsum b.mu{color:var(--pt3)}
+.tv-win.mesa .tv-objsum small,.tv-win.mesa .tv-objn,.tv-win.mesa .tv-objl small{color:var(--pt2)}
+.tv-win.mesa .tv-objb{color:var(--pt)}
+
+/* --- pliego de acciones: naipes de tinta --- */
+.tv-win.mesa .tv-dock{padding:16px 18px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+.tv-win.mesa .tv-dock>*{grid-column:1}
+.tv-win.mesa .tv-dock>.tv-clavo{grid-column:auto}
+.tv-win.mesa .tv-dock .tv-afoot{grid-column:2;grid-row:1/span 8;align-self:center;position:static;display:flex;flex-direction:column;gap:8px;width:184px;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid var(--prule);background:none}
+.tv-win.mesa .tv-dock .tv-afoot .tv-btn{width:100%;min-height:36px;padding:7px 12px;font-size:11.5px}
+.tv-win.mesa .tv-dock .tv-afoot .tv-btn.endact{position:relative;padding-left:34px}
+.tv-win.mesa .tv-dock .tv-afoot .tv-btn.endact::before{content:"";position:absolute;left:5px;top:50%;width:26px;height:26px;transform:translateY(-50%) rotate(-8deg);background:url(img/ficha/sello-lacre.png) center 38%/118% no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tv-win.mesa .tv-agroups{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0}
+.tv-win.mesa .tv-agrp{margin:0}
+.tv-win.mesa .tv-agl{display:flex;align-items:center;gap:7px;margin:0 0 5px;font-family:"Cinzel",serif;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--pt2)}
+.tv-win.mesa .tv-agl::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--plac)}
+.tv-win.mesa .tv-agrid{display:flex;gap:6px;grid-template-columns:none}
+.tv-win.mesa .tv-act{position:relative;width:64px;height:90px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 3px 6px;border:0;border-radius:5px;text-align:center;
+ background:#efe2c4 var(--tvpapel) center/500%;color:#2a1d10;box-shadow:0 4px 9px rgba(0,0,0,.35),inset 0 0 0 1px rgba(90,60,30,.5),inset 0 0 0 3px #efe2c4,inset 0 0 0 4px var(--gc,#7a5a36);transition:transform .18s,box-shadow .18s}
+.tv-win.mesa .tv-act .tv-at{display:grid;place-items:center;color:var(--gc,#7a5a36)}
+.tv-win.mesa .tv-act .tv-at svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tv-win.mesa .tv-act .tv-at i{position:absolute;top:4px;left:6px;font-family:"Cinzel",serif;font-style:normal;font-size:9px;font-weight:700;color:var(--gc,#7a5a36);letter-spacing:0}
+.tv-win.mesa .tv-act b{font-family:"Cinzel",serif;font-size:8.8px;font-weight:700;letter-spacing:0;line-height:1.05;color:#2a1d10}
+.tv-win.mesa .tv-act small,.tv-win.mesa .tv-act em{display:none}
+.tv-win.mesa .tv-act:hover:not(:disabled){transform:translateY(-4px) rotate(-1.5deg)}
+.tv-win.mesa .tv-act:hover small,.tv-win.mesa .tv-act:hover em,.tv-win.mesa .tv-act:focus-visible small,.tv-win.mesa .tv-act:focus-visible em{display:block;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) rotate(-1deg);width:170px;padding:7px 9px;z-index:30;
+ background:#efe2c3 var(--tvpapel) center/300%;color:#2a1d10;font-family:"IM Fell English",serif;font-style:normal;font-size:13px;line-height:1.25;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.5);border-radius:2px;pointer-events:none}
+.tv-win.mesa .tv-act:disabled{filter:grayscale(1) brightness(.9);opacity:.5;cursor:not-allowed}
+.tv-win.mesa .tv-act.on,.tv-win.mesa .tv-act.open{transform:translateY(-5px);box-shadow:0 0 0 2px #f2dc9e,0 0 16px rgba(242,220,158,.6),0 6px 12px rgba(0,0,0,.4),inset 0 0 0 1px rgba(90,60,30,.5),inset 0 0 0 3px #efe2c4,inset 0 0 0 4px var(--gc,#7a5a36)}
+.tv-win.mesa .tv-act.adv,.tv-win.mesa .tv-act.rush,.tv-win.mesa .tv-act.scu{--gc:#9c6420}
+.tv-win.mesa .tv-act.atk,.tv-win.mesa .tv-act.shoot,.tv-win.mesa .tv-act.chg{--gc:#a3282a}
+.tv-win.mesa .tv-act.obj,.tv-win.mesa .tv-act.chest,.tv-win.mesa .tv-act.rev,.tv-win.mesa .tv-act.sec{--gc:#5f7a3a}
+.tv-win.mesa .tv-act.cast,.tv-win.mesa .tv-act.rest,.tv-win.mesa .tv-act.hold,.tv-win.mesa .tv-act.extra{--gc:#3b5596}
+.tv-win.mesa .tv-act.obj:not(:disabled){animation:none}
+.tv-win.mesa .tv-act.skill{width:auto;height:30px;flex-direction:row;padding:0 10px;border-radius:15px;box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 0 0 1px rgba(90,60,30,.4);--gc:#3b5596}
+.tv-win.mesa .tv-act.skill b{font-family:"IM Fell English",serif;font-size:14px;font-weight:400}
+.tv-win.mesa .tv-dock .tv-lab{margin:10px 0 5px}
+.tv-win.mesa .tv-dock .tv-acts{display:flex;flex-wrap:wrap;gap:6px}
+.tv-win.mesa .tv-dock .tv-note{color:var(--pt2);font-family:"IM Fell English",serif}
+.tv-win.mesa .tv-dock .tv-tgt{border-radius:3px;border:1px solid var(--prule);background:rgba(255,248,230,.45);color:var(--pt)}
+.tv-win.mesa .tv-dock .tv-tgt:hover{border-color:var(--plac)}
+.tv-win.mesa .tv-dock .tv-tgt small{color:var(--pt2)}
+.tv-win.mesa .tv-dwait{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tv-win.mesa .tv-dwait p:not(.tv-lab){margin:0;font-family:"IM Fell English",serif;font-size:16px;color:var(--pt)}
+.tv-win.mesa .tv-dock .tv-ev,.tv-win.mesa .tv-dock .tv-ai,.tv-win.mesa .tv-dock .tv-end,.tv-win.mesa .tv-dock .tv-setup,.tv-win.mesa .tv-dock .tv-dmenu{background:none;border:0;box-shadow:none;padding:0;margin:0;color:var(--pt)}
+.tv-win.mesa .tv-dock .tv-ev h3,.tv-win.mesa .tv-dock .tv-end h3,.tv-win.mesa .tv-dock .tv-setup h3{font-family:"Cinzel Decorative","Cinzel",serif;color:var(--pt)}
+.tv-win.mesa .tv-dock .tv-sub,.tv-win.mesa .tv-dock .tv-dhint{color:var(--pt2)}
+
+/* --- mapa: lámina pintada sobre papel, herramientas en pergamino, fichas en silueta --- */
+.tv-win.mesa .tv-boardw{position:relative;display:flex;flex-direction:column}
+.tv-win.mesa .tv-board{flex:1;min-height:0}
+.tv-win.mesa .tv-map{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.tv-win.mesa .tv-frame{fill:#e8d9b4;stroke:#7a5a36;stroke-width:1.6}
+.tv-win.mesa .tv-qline{stroke:rgba(60,40,20,.35)}
+.tv-win.mesa .tv-cn circle{fill:rgba(239,226,195,.92);stroke:#3b2a18}.tv-win.mesa .tv-cn text{font-family:"Cinzel",serif;fill:#3b2a18}
+.tv-win.mesa .tv-cn.on circle{fill:#d9b86c;stroke:#5e3d10}.tv-win.mesa .tv-cn.on text{fill:#2a1d10}
+.tv-win.mesa .tv-night{fill:#1a2240;opacity:.28;mix-blend-mode:multiply}
+.tv-win.mesa .tv-dawn{fill:#5a3a50;opacity:.16;mix-blend-mode:multiply}
+.tv-win.mesa .tv-tbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:auto;padding:4px 6px;gap:6px;border-radius:4px;z-index:5;background:#efe2c3 var(--tvpapel) center/300%;border:1px solid rgba(90,60,30,.4);box-shadow:0 4px 10px rgba(40,25,10,.35);color:#2a1d10}
+.tv-win.mesa .tv-tbar *{color:#2a1d10}
+.tv-win.mesa .tv-tbar .tv-legb,.tv-win.mesa .tv-tbar .tv-tb{background:transparent;border:0;border-radius:3px;font-family:"Cinzel",serif;font-size:11.5px;font-weight:600;letter-spacing:.06em}
+.tv-win.mesa .tv-tbar .tv-tb:hover,.tv-win.mesa .tv-tbar .tv-legb:hover,.tv-win.mesa .tv-tbar .tv-tb.on{background:rgba(139,29,34,.1)}
+.tv-win.mesa .tv-tbar svg{stroke:#2a1d10}
+.tv-win.mesa .tv-tsep{background:rgba(60,40,20,.3)}
+.tv-win.mesa .tv-legp{background:#efe2c3 var(--tvpapel) center/300%;border:1px solid rgba(90,60,30,.4);color:#2a1d10;border-radius:3px}
+.tv-tok.silo .tv-silo{pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.45))}
+.tv-tok.silo .tv-hitz{fill:transparent;stroke:none}
+.tv-peana.h{fill:rgba(217,184,108,.6);stroke:#9c7633;stroke-width:1}
+.tv-peana.e{fill:rgba(160,30,34,.55);stroke:#6e151a;stroke-width:1}
+.tv-unit.boss .tv-peana.e{fill:rgba(90,20,60,.6);stroke:#3a0a2a}
+.tv-tbar2 .bk{fill:rgba(40,25,10,.35)}.tv-tbar2.h .fi{fill:#b4382e}.tv-tbar2.e .fi{fill:#d55a45}.tv-tbar2.ko .fi{fill:#6b6157}
+.tv-tok.silo .tv-tn{font:700 8.6px "Cinzel",serif;fill:#2a1d10;stroke:rgba(243,232,205,.95);stroke-width:3px;letter-spacing:.03em}
+.tv-tok.silo .tv-tn.e{fill:#8b1d22}
+.tv-tok.silo.done{opacity:.55}
+.tv-tok.silo.ko .tv-silo{filter:grayscale(1) opacity(.7)}
+.tv-hero.silo.cur .tv-halo{stroke:#f2dc9e;stroke-width:2;animation:tvlatido 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tvlatido{0%,100%{opacity:.95}50%{opacity:.4}}
+
+/* --- ventanas y avisos como carta lacrada --- */
+.tv-win.mesa .tv-banc,.tv-win.mesa .tv-evfxc,.tv-win.mesa .tv-confc,.tv-win.mesa .tv-primc{border:0;border-radius:0;color:#2a1d10;padding:44px 52px 74px;
+ background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 20px 34px rgba(0,0,0,.6));position:relative}
+.tv-win.mesa .tv-banc::after,.tv-win.mesa .tv-evfxc::after,.tv-win.mesa .tv-confc::after,.tv-win.mesa .tv-primc::after{content:"";position:absolute;left:50%;bottom:4px;width:64px;height:66px;transform:translateX(-50%) rotate(-6deg);background:url(img/ficha/sello-lacre.png) center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));pointer-events:none}
+.tv-win.mesa .tv-banc .tv-lab,.tv-win.mesa .tv-evfxc .tv-lab,.tv-win.mesa .tv-confc .tv-lab,.tv-win.mesa .tv-primc .tv-lab{color:#8b1d22;font-family:"Cinzel",serif}
+.tv-win.mesa .tv-banc h3,.tv-win.mesa .tv-evfxc h3,.tv-win.mesa .tv-primc h3{font-family:"Cinzel Decorative","Cinzel",serif;color:#2a1d10}
+.tv-win.mesa .tv-banc p,.tv-win.mesa .tv-evfxc p,.tv-win.mesa .tv-confc p,.tv-win.mesa .tv-primc p{font-family:"IM Fell English",serif;font-size:17px;color:#2a1d10}
+.tv-win.mesa .tv-banc small,.tv-win.mesa .tv-evfxc small,.tv-win.mesa .tv-evfxc b,.tv-win.mesa .tv-confc b,.tv-win.mesa .tv-primc b{color:#2a1d10}
+.tv-win.mesa .tv-banc small,.tv-win.mesa .tv-evfxc>small{font-family:"Cinzel",serif;letter-spacing:.25em;color:#6b5234}
+.tv-win.mesa .tv-confc .tv-ghostb,.tv-win.mesa .tv-evfxc .tv-ghostb{color:#6b5234!important}
+
+/* --- pantallas estrechas en vertical: todo en una columna, el mapa primero --- */
+@media (max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:501px){
+ .tv-win.mesa .tv-body.mesa-b{display:flex;flex-direction:column;gap:6px;padding:6px 8px 40px;overflow-y:auto}
+ .tv-win.mesa .tv-boardw{order:1;flex:none;height:min(92vw,560px)}
+ .tv-win.mesa .tv-dock{order:2;display:block}
+ .tv-win.mesa .tv-dock .tv-afoot{width:auto;border-left:0;padding:10px 0 0;flex-direction:row}
+ .tv-win.mesa .tv-sr{order:3;display:flex;flex-direction:column;gap:6px}
+ .tv-win.mesa .tv-party{order:4}
+ .tv-win.mesa .tv-objw{order:5}
+ .tv-win.mesa .tv-objw.vacia,.tv-win.mesa .tv-dock.vacia{display:none}
+ .tv-win.mesa .tv-crn .tv-log ol{max-height:300px}
+ .tv-win.mesa .tv-head{grid-template-columns:auto 1fr auto}
+ .tv-win.mesa .tv-rub{grid-column:1/-1;order:5;justify-self:start;font-size:16px;white-space:normal;flex-wrap:wrap}
+ .tv-win.mesa .tv-stat{grid-column:1/-1;order:4;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.tv-vela .fl,.tv-hero.silo.cur .tv-halo{animation:none}}
+
+/* --- ajustes tras probarlo en una partida (2026-12-02) --- */
+.tv-win.mesa .tv-tools{background:transparent;border:0;box-shadow:none;padding:0}
+.tv-win.mesa .tv-zl{color:#2a1d10;font-family:"Cinzel",serif}
+.tv-win.mesa .pp .tv-tokl,.tv-win.mesa .pp .tv-accl,.tv-win.mesa .pp .tv-acc{background:none;border:0;box-shadow:none;padding:0;color:var(--pt2)}
+.tv-win.mesa .pp .tv-tokl b{color:#3a5a9e}
+.tv-win.mesa .tv-objsum{gap:6px}
+.tv-win.mesa .tv-objsum span{background:rgba(255,248,230,.4);border:1px solid var(--prule);border-radius:3px}
+.tv-win.mesa .pp .tv-fxr span,.tv-win.mesa .pp .tv-fxr button{background:rgba(255,248,230,.45);border-color:var(--prule);color:var(--pt)}
+.tv-win.mesa .tv-act{width:60px;height:86px}
+.tv-win.mesa .tv-agrid{gap:5px}
+.tv-win.mesa .tv-agroups{gap:6px 14px;flex-wrap:nowrap}
+.tv-win.mesa .tv-dock .tv-acts{align-items:center;gap:6px}
+.tv-win.mesa .tv-dock .tv-acts .tv-act.skill{height:28px;width:auto}
+.tv-win.mesa .tv-dock .tv-lab{margin:8px 0 4px}
+@media (min-width:901px),(orientation:landscape) and (max-height:500px){
+ .tv-win.mesa .tv-dock{max-height:min(38vh,262px)}
+ .tv-win.mesa .tv-crn{min-height:150px}
+ .tv-win.mesa .tv-hcard,.tv-win.mesa .tv-evw{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
+}
+.tv-win.mesa .tv-evn .tv-evx{display:none}
+.tv-win.mesa .tv-evn .tv-evr{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0}
+.tv-win.mesa .tv-evn{display:block}
+.tv-win.mesa .tv-evnd{float:right;margin:-2px 0 0 8px}
+
+.tv-win.mesa .tv-dock .tv-acts{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;grid-template-columns:none}
+.tv-win.mesa .tv-dock .tv-lab:not(:first-child){display:inline-block}
 
 
 /* Configuración: selector de dificultad en 5 niveles (el 5 bloqueado) */
@@ -8523,8 +8813,7 @@ function camFrame(pts,ms){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(q=>{x0=M
 function fitBoardTarget(){const ar=boardAR(),s=Math.max(ZMIN,Math.min(ZMAX,Math.min(1,ar,1/ar)));return{s,x:300,y:300}}
 function fitBoard(){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y};applyView()}
 const camReset=()=>camTween(fitBoardTarget(),700);
-/* Vista inicial: tablero completo (dinámico según la pantalla). fitView se queda para encuadrar a los héroes en el despliegue. */
-function fitView(){const hs=liveHeroes();if(!hs.length){fitBoard();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;hs.forEach(h=>{x0=Math.min(x0,h.x);x1=Math.max(x1,h.x);y0=Math.min(y0,h.y);y1=Math.max(y1,h.y)});const pad=95,side=Math.min(612,Math.max(300,x1-x0+2*pad,y1-y0+2*pad)),s=Math.max(ZMIN,Math.min(ZMAX,612/side));U.zm={s,x:(x0+x1)/2,y:(y0+y1)/2};applyView()}
+/* Vista inicial (al abrir y al desplegar): tablero completo, el menor zoom que lo enseña entero. U.zm=null y paint() lo encaja ya con el hueco real (2026-12-02). */
 const aiPts=(a,pl)=>{const q=[[a.x,a.y]];if(pl.to)q.push(pl.to);if(pl.t)q.push([pl.t.x,pl.t.y]);return q};
 const trabado=a=>atkTargets(a).some(u=>!u.sh());
 /* Sube la vista hasta el tablero (en móvil el mapa va arriba y el menú debajo). Animación propia (2026-11-25): el scroll «smooth» nativo se cancelaba
@@ -8540,8 +8829,6 @@ function scrollBoard(){return new Promise(res=>{const sc0=document.querySelector
 document.addEventListener("touchstart",()=>{SCRQ++},{passive:true,capture:true});
 document.addEventListener("wheel",()=>{SCRQ++},{passive:true,capture:true});
 function setZoom(s,cx,cy){s=Math.max(ZMIN,Math.min(ZMAX,s));const v=vbox();U.zm={s,x:cx!=null?cx:v.cx,y:cy!=null?cy:v.cy};applyView()}
-/* Mueve la vista con la botonera: un cuarto de la zona visible por pulsación. */
-function navPan(dx,dy){if(U.camLock)return;const v=vbox(),st=v.w/4;setZoom(v.s,v.cx+dx*st,v.cy+dy*st)}
 /* El zoom se hace donde pones los dedos o el cursor (2026-11-23, petición de Nacho): el punto del tablero bajo ellos se queda quieto.
    boardAt da ese punto (en unidades del tablero) y zoomHold fija el zoom s manteniéndolo bajo la posición de pantalla (cx, cy). */
 /* (2026-11-29): boardAt y zoomHold usan la matriz real del SVG, correcto con preserveAspectRatio="slice". */
@@ -9188,15 +9475,18 @@ function fxDmg(B,n){const f=fxLayer();if(!f)return;const el=document.createEleme
 /* ---------------------------------------------------------------- dibujo del tablero */
 const ini=s=>String(s).replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>w&&!/^(de|del|la|las|el|los|en|con|y)$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");
 function ring(r,fr,col,w){const C=2*Math.PI*r;return`<circle r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="${w}"/><circle r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${(C*Math.max(0,Math.min(1,fr))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)" stroke-linecap="round"/>`}
-function heroTok(a,k){const h=a.h,gh=a.g,ko=a.ko(),fr=h.hpMax?h.hp/h.hpMax:0,cid="tvc"+k;
- const pic=h.img?`<clipPath id="${cid}"><circle r="${a.r-2}"/></clipPath><image href="${esc(h.img)}" x="${-a.r}" y="${-a.r}" width="${a.r*2}" height="${a.r*2}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMid slice"/>`:`<circle r="${a.r-2}" fill="#2a2347"/><text class="tv-ti" y="3.6">${esc(ini(h.name))}</text>`;
- const cls=["tv-tok","tv-hero",ko?"ko":"",G.phase==="heroes"&&gh.act===2&&!ko?"done":"",G.cur===G.heroes.indexOf(gh)?"cur":"",U.sel===a.id?"sel":"",h.st.includes("at")?"shk":"",G.phase==="heroes"&&gh.act===0&&!ko&&!U.dice?"nudge":""].join(" ");
- return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${a.r+7}"/><circle r="${a.r+1.5}" fill="#0b0f1e"/>${pic}${ring(a.r+1.8,fr,ko?"#5d5a6e":"#f0d79a",2.4)}${ko?`<path class="tv-kx" d="M-6 -6L6 6M6 -6L-6 6"/>`:""}<text class="tv-tn" y="${a.r+12}">${esc(h.name.split(" ")[0])}</text></g>`}
+/* Fichas como siluetas a tinta (rediseño del 2026-12-02, maqueta elegida por Nacho): la sombra del héroe según su clase, de pie sobre su peana. */
+const SILO={maga:"img/ficha/heroe-maga.png",arq:"img/ficha/heroe-arquero.png",pic:"img/ficha/heroe-picaro.png",gue:"img/ficha/heroe-guerrero.png",bor:"img/ficha/jefe-heraldo.png"};
+function silo(h){const p=String((h&&h.prof)||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();return /brujo|mago|hechicer|druida|clerigo|bardo/.test(p)?SILO.maga:/explorador|arquer/.test(p)?SILO.arq:/picaro|monje/.test(p)?SILO.pic:SILO.gue}
+function tokBar(r,fr,cls){const w=r*2+2;return`<g class="tv-tbar2 ${cls}" transform="translate(${-w/2} ${r*.62+3})"><rect width="${w}" height="3.2" rx="1.6" class="bk"/><rect width="${(w*Math.max(0,Math.min(1,fr))).toFixed(1)}" height="3.2" rx="1.6" class="fi"/></g>`}
+function heroTok(a,k){const h=a.h,gh=a.g,ko=a.ko(),fr=h.hpMax?h.hp/h.hpMax:0,r=a.r,H=r*4.2,W=H*.68;
+ const cls=["tv-tok","tv-hero","silo",ko?"ko":"",G.phase==="heroes"&&gh.act===2&&!ko?"done":"",G.cur===G.heroes.indexOf(gh)?"cur":"",U.sel===a.id?"sel":"",h.st.includes("at")?"shk":"",G.phase==="heroes"&&gh.act===0&&!ko&&!U.dice?"nudge":""].join(" ");
+ return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><ellipse class="tv-peana h" rx="${r+2}" ry="${((r+2)*.46).toFixed(1)}" cy="${(r*.3).toFixed(1)}"/><image class="tv-silo" href="${silo(h)}" x="${(-W/2).toFixed(1)}" y="${(r*.3-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"${ko?` transform="rotate(-78 0 ${(r*.3).toFixed(1)})"`:""}/><circle class="tv-hitz" r="${r+3}" cy="${(-r*.8).toFixed(1)}"/>${tokBar(r,fr,ko?"ko":"h")}${ko?`<path class="tv-kx" d="M-6 -6L6 6M6 -6L-6 6"/>`:""}<text class="tv-tn" y="${r+15}">${esc(h.name.split(" ")[0])}</text></g>`}
 /* El círculo de «recién llegada» solo dura hasta que la unidad juega su primera ronda: se apaga al actuar en el turno de la IA y no vuelve en el fin de ronda. */
 function unitTok(a){const u=a.g,fr=u.hp/(u.m0*u.t),m=a.models(),fresh=u.fresh===G.round&&(G.phase==="event"||G.phase==="heroes"||(G.phase==="ai"&&!u.act));
- const cls=["tv-tok","tv-unit",u.boss?"boss":"",G.phase==="ai"&&(G.aiDone||[]).includes(u.id)?"done":"",U.sel===a.id?"sel":"",u.sh?"shk":"",u.pick&&G.phase==="deploy"?"pick":""].join(" ");
- const r=a.r,hex=Array.from({length:6},(_,i)=>{const t=Math.PI/3*i+Math.PI/6;return(Math.cos(t)*r).toFixed(1)+","+(Math.sin(t)*r).toFixed(1)}).join(" ");
- return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><polygon class="tv-hex" points="${hex}"/>${ring(r+2.6,fr,"#ff8a9a",2.2)}<text class="tv-ti e" y="3.6">${esc(ini(a.name))}</text>${u.m0>1?`<g transform="translate(${r-1} ${-r+1})"><circle r="6.6" class="tv-chip"/><text class="tv-chn" y="2.6">${m}</text></g>`:""}${u.sh?`<g transform="translate(${-r+1} ${-r+1})"><circle r="6.2" class="tv-shc"/><text class="tv-chn" y="2.6">!</text></g>`:""}</g>`}
+ const cls=["tv-tok","tv-unit","silo",u.boss?"boss":"",fresh?"fresh":"",G.phase==="ai"&&(G.aiDone||[]).includes(u.id)?"done":"",U.sel===a.id?"sel":"",u.sh?"shk":"",u.pick&&G.phase==="deploy"?"pick":""].join(" ");
+ const r=a.r,H=r*(u.boss?4.6:3.9),W=H*.63;
+ return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><ellipse class="tv-peana e" rx="${r+2}" ry="${((r+2)*.46).toFixed(1)}" cy="${(r*.3).toFixed(1)}"/><image class="tv-silo" href="${SILO.bor}" x="${(-W/2).toFixed(1)}" y="${(r*.3-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"/><circle class="tv-hitz" r="${r+3}" cy="${(-r*.7).toFixed(1)}"/>${tokBar(r,fr,"e")}<text class="tv-tn e" y="${r+15}">${esc(ini(a.name))}</text>${u.m0>1?`<g transform="translate(${r+2} ${-r*2.6})"><circle r="6.6" class="tv-chip"/><text class="tv-chn" y="2.6">${m}</text></g>`:""}${u.sh?`<g transform="translate(${-r-2} ${-r*2.6})"><circle r="6.2" class="tv-shc"/><text class="tv-chn" y="2.6">!</text></g>`:""}</g>`}
 function boardSVG(){const A=actors();
   const q=CC.map((c,k)=>`<g class="tv-cn${G.hc===k+1?" on":""}" transform="translate(${c[0]<300?20:580} ${c[1]<300?20:580})"><circle r="11"/><text y="4">${k+1}</text></g>`).join("");
  const obs=U.obs?TOBS.map(o=>[bPolys(o,TCL),bPolys(o,0)].map((L,j)=>L.map(P=>`<polygon class="tv-ob ${o.k==="casa"?"los":""}${j?"":" cl"}" points="${P.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}"/>`).join("")).join("")).join(""):"";
@@ -9208,9 +9498,9 @@ function boardSVG(){const A=actors();
  let dz="";if(G.phase==="deploy"&&G.hc){const c=CC[G.hc-1],R=10*BIN,sc=G.heroes.some(g=>{const x=actor(g.id);return x&&has(x,"Scout")}),sx=c[0]<300?1:-1,sy=c[1]<300?1:-1,lx=c[0]+sx*R*.62;
   dz=`<g class="tv-dz" clip-path="url(#tvclip)"><path class="shade" fill-rule="evenodd" d="M0 0H600V600H0Z M${c[0]-R} ${c[1]}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z"/><circle class="lit" cx="${c[0]}" cy="${c[1]}" r="${R}"/>${sc?`<circle cx="${c[0]}" cy="${c[1]}" r="${19*BIN}" class="sc"/>`:""}<circle class="ring" cx="${c[0]}" cy="${c[1]}" r="${R}"/></g><g class="tv-dzl" transform="translate(${lx.toFixed(1)} ${(c[1]+sy*(R+20)).toFixed(1)})"><rect x="-92" y="-13" width="184" height="26" rx="13"/><text y="4.5">Zona de despliegue · héroes</text></g>`}
  return`<svg class="tv-map" id="tvMap" viewBox="${vbStr()}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tablero de 48 pulgadas"><defs><filter id="tvsoft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tvbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1f2b4f"/><stop offset="1" stop-color="#0c1226"/></radialGradient><clipPath id="tvclip"><rect width="600" height="600"/></clipPath><linearGradient id="tvbfl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ec6a2c"/><stop offset="1" stop-color="#ffe27a" stop-opacity=".2"/></linearGradient><radialGradient id="tvbgl"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
- <rect x="-6" y="-6" width="612" height="612" rx="8" class="tv-frame"/>
- <rect width="600" height="600" fill="url(#tvbg)"/>${fog}
- <path d="M300 0V600M0 300H600" class="tv-qline"/>${town}${terSVG()}${dz}${banZones()}${tracksSVG()}${secRing()}${escZone()}${chestsSVG()}${q}${obs}
+ <rect x="-6" y="-6" width="612" height="612" rx="2" class="tv-frame"/>
+ <image href="img/tablero/mapa.jpg" width="600" height="600" preserveAspectRatio="none"/>${fog}
+ <path d="M300 0V600M0 300H600" class="tv-qline"/>${terSVG()}${dz}${banZones()}${tracksSVG()}${secRing()}${escZone()}${chestsSVG()}${q}${obs}
  <rect class="tv-hit" width="600" height="600" data-tv="pt"/>
  <g id="tvOv">${overlay()}</g><g id="tvTrail"></g>
  <g id="tvToks">${A.filter(a=>a.kind==="u").map(unitTok).join("")}${A.filter(a=>a.kind==="h").map((a,k)=>heroTok(a,k)).join("")}</g>
@@ -9260,12 +9550,16 @@ const ICO={moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',sun:'<circl
  obj:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',chest:'<path d="M4 10h16v9H4zM4 10l2-5h12l2 5M10 13h4"/>',sec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
  rev:'<path d="M12 5v14M5 12h14"/>',cast:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',rest:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
  hold:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',extra:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
+const ROM=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"][n]||String(n);
+/* Vela de alerta (rediseño 2026-12-02): se consume con cada punto; las marcas rojas son la alerta ganada. */
+function vela(v){const m=6,Hh=34,h=Hh*(1-Math.min(v,m)/m)+6,ly=36-h;
+ return`<svg class="tv-vela" viewBox="0 -14 26 50" aria-hidden="true"><ellipse class="ha" cx="13" cy="${ly-4}" rx="11" ry="13"/><path class="pl" d="M2 36h22l-2 4H4z"/><rect class="cu" x="7" y="${ly}" width="12" height="${h}" rx="1.5"/>${Array.from({length:m},(_,i)=>`<line class="ma${i<v?" g":""}" x1="21.5" x2="24.5" y1="${30-i*(Hh/m)}" y2="${30-i*(Hh/m)}"/>`).join("")}<path class="fl" d="M13 ${ly-15}c3 4 4 7 0 11-4-4-3-7 0-11z"/><line x1="13" x2="13" y1="${ly-4}" y2="${ly}" stroke="#2a1d10" stroke-width="1"/></svg>`}
 function head(){const live=G.phase!=="setup"&&G.phase!=="deploy",ci=PH.findIndex(p=>p[0]===G.phase),T=G.tracks||[];
- const steps=live?`<ol class="tv-steps">${PH.map(([k,l],i)=>{const cur=G.phase===k,past=ci>i,skip=k==="event"&&G.phase!=="event"&&!(G.ev&&G.ev.r===G.round);return`<li class="${cur?"cur":""}${past?" past":""}${skip&&!cur?" skip":""}">${past&&!skip?SVGI(ICO.check):""}${k==="event"?"Evento":l}</li>`}).join("")}</ol>`:"";
+ const steps=live?`<p class="tv-rub"><span class="cap">R</span><i>onda ${ROM(G.round)}</i>${PH.map(([k,l],i)=>{const cur=G.phase===k,past=ci>i,skip=k==="event"&&G.phase!=="event"&&!(G.ev&&G.ev.r===G.round),t=k==="event"?"Evento":l;return`<span class="dot">·</span>${cur?`<em>${t}</em>`:past&&!skip?`<s>${t}</s>`:`<i>${t}</i>`}`}).join("")}</p>`:"";
  const menu=U.pmenu?`<div class="tv-pmenu" role="menu"><button type="button" role="menuitem" class="${U.sure?"arm":""}" data-tv="reset">${U.sure?"¿Seguro? Pulsa otra vez":"Nueva partida"}</button></div>`:"";
- return`<header class="tv-head"><button type="button" class="tv-x" data-tv="close" aria-label="Cerrar el tablero virtual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ return`<header class="tv-head pp" data-doc="cabecera"><button type="button" class="tv-x" data-tv="close" aria-label="Cerrar el tablero virtual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="tv-tt"><small>Érebo · Misión I</small><b>El pueblo vacío</b></div>${steps||"<span></span>"}
- ${live?`<div class="tv-stat"><span><small>Ronda</small><b>${G.round}</b></span><span class="tv-tod ${tod()}"><small>Luz</small><b>${SVGI(tod()==="Noche"?ICO.moon:ICO.sun)}${tod()}</b></span><span><small>Alerta ${G.al}/6</small>${pips()}</span><span class="tv-rk${G.prim?" ok":""}"><small>Rastros</small><b>${T.filter(t=>t.on).length}<em>/${T.length||2}</em></b></span></div>`:"<span></span>"}
+ ${live?`<div class="tv-stat"><span><small>Ronda</small><b>${ROM(G.round)}</b></span><span class="tv-tod ${tod()}"><small>Luz</small><b>${SVGI(tod()==="Noche"?ICO.moon:ICO.sun)}${tod()}</b></span><span class="tv-al" title="Alerta ${G.al} de 6">${vela(G.al)}<span><small>Alerta</small><b>${G.al}<em>/6</em></b></span></span><span class="tv-rk${G.prim?" ok":""}"><small>Rastros</small><b>${T.filter(t=>t.on).length}<em>/${T.length||2}</em></b></span></div>`:"<span></span>"}
  <div class="tv-hact">${live||G.phase==="deploy"?`<div class="tv-pm"><button type="button" class="tv-pmb" data-tv="pmenu" aria-expanded="${!!U.pmenu}" aria-haspopup="menu">Partida${SVGI(ICO.chev)}</button>${menu}</div>`:""}</div></header>`}
 /* Los héroes con acciones por hacer van arriba; los que ya han actuado (o están inconscientes), abajo. */
 const heroSpent=gh=>{const a=actor(gh.id);return gh.act===2||(a&&a.ko())?1:0};
@@ -9788,6 +10082,34 @@ function activeCard(){const gh=G.heroes[G.cur],a=gh&&actor(gh.id);if(!a)return""
  return`<article class="tv-ahc"><div class="tv-ahh"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div class="tv-ahn"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}${h.st.length?` · <em>${h.st.map(s=>ST_N[s]).join(", ")}</em>`:""}</small></div><button type="button" class="tv-ghostb sm tv-ficha" data-tv="heroinfo" data-i="${G.cur}">${SVGI(ICO.doc)}Ficha</button></div>
  <div class="tv-ahb"><span class="tv-bar hp"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i><em>Vida ${h.hp}/${h.hpMax}</em></span><span class="tv-bar pw"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i><em>Poder ${h.pw}/${h.pwMax}</em></span></div>
  <div class="tv-ahr">${actPips(gh)}${casterX(a)?`<span class="tv-tokl">Fichas de hechizo <b>${tokOf(gh)} de 6</b></span>`:""}${!G.act?`<button type="button" class="tv-btn sm tv-invbtn" data-tv="inv">${SVGI(ICO.bag)}Inventario</button>`:""}</div>${fxRow(gh)}</article>`}
+/* ---------------------------------------------------------------- mesa de campaña (rediseño 2026-12-02, maqueta elegida por Nacho)
+   Cada panel es un papel suelto sobre un mapamundi: la compañía (lista) a la izquierda, el mapa en el centro, la carta del héroe
+   activo, el evento y la crónica a la derecha, los objetivos (nota clavada) abajo a la izquierda y las acciones en un pliego abajo. */
+function partyHTML(){const live=G.phase==="heroes"&&!G.over;
+ return`<p class="tv-lab">La compañía</p><div class="tv-pjs">${G.heroes.map((gh,i)=>{const a=actor(gh.id);if(!a)return"";const h=a.h,ko=a.ko(),done=live&&gh.act===2&&!ko,cur=live&&G.cur===i,canAct=live&&!U.busy&&!ko&&gh.act!==2&&G.cur<0;
+  const tot=2+(gh.ex?1:0),left=gh.act===2||ko?0:Math.max(0,tot-Math.min(tot,usedA(gh)));
+  return`<div class="tv-pj${cur?" cur":""}${done?" done":""}${ko?" ko":""}"><button type="button" class="tv-pjb" data-tv="heroinfo" data-i="${i}" title="Ver la ficha de ${esc(h.name)}"><span class="tv-cam"><img src="${silo(h)}" alt=""></span><span class="tv-pjt"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</small><span class="tv-pjn">Vida <em>${h.hp}</em>/${h.hpMax}${h.pwMax?` · Poder <em>${h.pw}</em>/${h.pwMax}`:""}</span>${live&&!ko?`<span class="tv-rhp" aria-label="${left} de ${tot} acciones">${Array.from({length:tot},(_,k)=>`<i class="${k<left?"f":""}"></i>`).join("")}</span>`:""}</span></button>${h.st.length?`<span class="tv-pjst">${h.st.map(s=>ST_N[s]).join(", ")}</span>`:""}${done?`<span class="tv-ya">Ya actuó</span>`:ko?`<span class="tv-ya">Inconsciente</span>`:""}${canAct?`<button type="button" class="tv-pjact" data-tv="hero" data-i="${i}">Activar</button>`:""}</div>`}).join("")}</div>`}
+function heroPanel(){if(G.phase!=="heroes"||G.over)return"";
+ if(G.cur<0)return`<div class="tv-hnone"><p class="tv-lab">Héroe activo</p><p>Todavía ninguno. Elige en la compañía quién actúa: los héroes actúan en el orden que queráis.</p></div>`;
+ const gh=G.heroes[G.cur],a=gh&&actor(gh.id);if(!a)return"";const h=a.h,tok=casterX(a)?tokOf(gh):-1;
+ return`<article class="tv-carta"><span class="tv-cam big"><img src="${silo(h)}" alt=""></span><div class="tv-cti"><div class="tv-cn2"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</small>${h.st.length?`<span class="tv-chip2">${h.st.map(s=>ST_N[s]).join(", ")}</span>`:""}</div>
+ <div class="tv-bars2"><span>Vida</span><span class="tv-brush v"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i></span><em>${h.hp}/${h.hpMax}</em><span>Poder</span><span class="tv-brush p"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i></span><em>${h.pw}/${h.pwMax}</em></div>
+ <div class="tv-crow">${actPips(gh)}${tok>=0?`<span class="tv-tokl">Fichas de hechizo <b>${tok} de 6</b></span>`:""}</div>${fxRow(gh)}</div>
+ <div class="tv-cbt"><button type="button" class="tv-ib" data-tv="heroinfo" data-i="${G.cur}" title="Ficha del héroe" aria-label="Ficha del héroe">${SVGI(ICO.doc)}</button>${!G.act?`<button type="button" class="tv-ib" data-tv="inv" title="Inventario" aria-label="Inventario">${SVGI(ICO.bag)}</button>`:""}</div></article>`}
+function dockHTML(){if(G.over)return"";
+ if(G.phase==="deploy")return deployPanel()+deployMenu();
+ if(G.phase==="event")return evCard();
+ if(G.phase==="heroes")return G.cur>=0?actPanel():`<div class="tv-dwait"><div><p class="tv-lab">Turno de los héroes</p><p>${heroesDone()?"Todos los héroes han actuado.":"Elige un héroe en «La compañía» y pulsa «Activar»."}</p></div><button type="button" class="tv-btn ${heroesDone()?"":"alt"}" data-tv="toai">${heroesDone()?"Turno de los Borrados":"Terminar el turno de los héroes"}</button></div>`;
+ if(G.phase==="ai")return aiPanel();
+ if(G.phase==="end")return endPanel();
+ return""}
+/* Bordes rasgados de cada papel, a la medida de su tamaño real (no se deforman en los papeles alargados). */
+let RSG=0;
+function rasgar(){ROOT.querySelectorAll(".tv-win.mesa .pp").forEach((el,i)=>{const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const key=w+"x"+h;if(el.dataset.rk===key)return;el.dataset.rk=key;let sd=17+i*31;const rnd=()=>(sd=(sd*16807)%2147483647,(sd-1)/2147483646);
+ const A=el.dataset.doc==="aviso"?5:2.6,P=[],lado=(x0,y0,x1,y1,nx,ny,top)=>{const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/9));for(let k=0;k<n;k++){const t=k/n,j=rnd()*(top?2*A:A);P.push(`${(x0+(x1-x0)*t+nx*j).toFixed(1)}px ${(y0+(y1-y0)*t+ny*j).toFixed(1)}px`)}};
+ lado(0,0,w,0,0,1,1);lado(w,0,w,h,-1,0);lado(w,h,0,h,0,-1);lado(0,h,0,0,1,0);el.style.setProperty("--clip",`polygon(${P.join(",")})`)})}
+addEventListener("resize",()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},120)});
 function sideMain(){let main="";
  if(G.over)main="";
  else if(G.phase==="setup")main=setupPanel();
@@ -9819,7 +10141,7 @@ function objWin(){if(G.phase==="setup"||G.phase==="deploy")return"";
 function askHTML(){const a=U.ask;if(!a)return"";
  return`<div class="tv-conf" role="alertdialog" aria-modal="true" aria-label="${esc(a.t)}"><div class="tv-confc"><b>${esc(a.t)}</b><p>${esc(a.p)}</p><div class="tv-row"><button type="button" class="tv-btn" data-tv="askyes">${esc(a.yes)}</button><button type="button" class="tv-ghostb" data-tv="askno">${esc(a.no)}</button></div></div></div>`}
 function sideLog(){
- const col=U.logCol,logH=`<section class="tv-log${col?" col":""}"><header><b>Registro de actividad</b><span class="tv-lhr">${G.log.length?`<small>${G.log.length}</small>`:""}<button type="button" class="tv-fold" data-tv="logtog" aria-expanded="${col?"false":"true"}" title="${col?"Desplegar el registro":"Recoger el registro"}" aria-label="${col?"Desplegar el registro":"Recoger el registro"}">${FOLD(!col)}</button></span></header>${col?"":G.log.length?`<ol>${G.log.map(l=>`<li class="${l.k}"><small>R${l.r}</small>${linkNames(esc(l.t))}</li>`).join("")}</ol>`:`<p class="tv-empty">Aquí irá contándose todo lo que ocurra en la partida.</p>`}</section>`;
+ const col=U.logCol,logH=`<section class="tv-log${col?" col":""}"><header><b>Crónica</b><span class="tv-lhr">${G.log.length?`<small>${G.log.length}</small>`:""}<button type="button" class="tv-fold" data-tv="logtog" aria-expanded="${col?"false":"true"}" title="${col?"Desplegar el registro":"Recoger el registro"}" aria-label="${col?"Desplegar el registro":"Recoger el registro"}">${FOLD(!col)}</button></span></header>${col?"":G.log.length?`<ol>${G.log.map(l=>`<li class="${l.k}"><small>R${l.r}</small>${linkNames(esc(l.t))}</li>`).join("")}</ol>`:`<p class="tv-empty">Aquí irá contándose todo lo que ocurra en la partida.</p>`}</section>`;
  return`<div class="tv-slogw">${combatCard()}${logH}</div>`}
 /* Barra bajo el mapa (2026-11-24): leyenda en un desplegable y herramientas (regla, obstáculos, zoom). */
 function legend(){const L=!!U.legOpen;
@@ -9842,8 +10164,6 @@ function placeBub(){document.querySelectorAll("body > .tv-wbub").forEach(n=>n.re
  b.style.left=x+"px";b.style.top=y+"px"}
 /* Pestaña para plegar/desplegar la columna de objetivos, evento y registro (2026-11-30, petición de Nacho). */
 function shTab(){const o=!!U.shOpen;return`<button type="button" class="tv-shtab" data-tv="shcol" aria-expanded="${o}" aria-label="${o?"Plegar la columna de objetivos":"Desplegar la columna de objetivos"}" title="${o?"Plegar la columna":"Desplegar la columna"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${o?"M10 4L6 8l4 4":"M6 4l4 4-4 4"}"/></svg></button>`}
-/* Botonera de navegación dentro del tablero (2026-11-30, petición de Nacho): mover la vista, hacer zoom y ajustar. */
-function boardPad(){return`<div class="tv-navpad" role="group" aria-label="Mover y hacer zoom en el tablero"><button type="button" class="tv-navb" data-tv="zout" aria-label="Alejar" title="Alejar">−</button><button type="button" class="tv-navb" data-tv="navu" aria-label="Mover arriba" title="Mover arriba">↑</button><button type="button" class="tv-navb" data-tv="zin" aria-label="Acercar" title="Acercar">+</button><button type="button" class="tv-navb" data-tv="navl" aria-label="Mover a la izquierda" title="Mover a la izquierda">←</button><button type="button" class="tv-navb" data-tv="zreset" aria-label="Ver todo el tablero" title="Ver todo el tablero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></button><button type="button" class="tv-navb" data-tv="navr" aria-label="Mover a la derecha" title="Mover a la derecha">→</button><button type="button" class="tv-navb" data-tv="navd" aria-label="Mover abajo" title="Mover abajo">↓</button></div>`}
 function paint(){if(!U.open)return;
  /* Si el enemigo cuya ficha está abierta cae o huye, la ficha se cierra con él. */
  if(U.info){const ia=actor(U.info);if(!ia||(ia.kind==="u"&&ia.ko()))U.info=""}
@@ -9851,20 +10171,26 @@ function paint(){if(!U.open)return;
  const extra=`<div id="tvDice" class="tv-dwrap">${U.duel?"":diceHTML()}</div>${U.confirm?confirmHTML():""}${U.wilAsk?wilHTML():""}${U.prim?primHTML():""}${U.info&&actor(U.info)?unitInfo(U.info):""}${U.rinfo?ruleModal():""}${G.over?overModal():""}${U.inv?invHTML():""}${U.cast&&!U.dice&&!U.duel?castHTML():""}${U.ask?askHTML():""}${evFxHTML()}${heroModal()}${U.wave?waveHTML():""}${banHTML()}`;
  /* Antes de empezar (configuración): pantalla grande, sin tablero. El mapa sale al desplegar la mesa. */
  if(G.phase==="setup"&&!G.over){MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win tv-setupwin" role="dialog" aria-modal="true" aria-label="Configuración de la partida">${head()}<div class="tv-setupw" style="background-image:url(${IMG_SETUP_BG})"><div class="tv-setupveil"></div><div class="tv-setupc"><div class="tv-setuppaper"><img src="${window.PAPEL_T||IMG_SETUP_PAPER}" alt="" aria-hidden="true"><div class="tv-setupbody">${setupPanel()}</div></div></div></div>${extra}</section>`;return}
- MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body${U.shOpen?"":" shc"}">${shTab()}<div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}${boardPad()}</div>${legend()}${G.phase==="deploy"&&!G.over?deployMenu():""}</div><aside class="tv-side tv-shero" aria-label="Objetivos, evento y registro de actividad">${heroDash()}</aside><aside class="tv-side tv-sact" aria-label="Acciones">${sideMain()}</aside></div>${mvFloat()}${extra}</section>`;
- restoreScroll(KS);placeBub();bindBoard()}
+ const HP=heroPanel(),EV=evnBox(),OB=objWin(),DK=dockHTML();
+ MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win mesa" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body mesa-b ph-${G.phase}">
+ <aside class="tv-party pp" data-doc="lista" aria-label="La compañía">${partyHTML()}</aside>
+ <div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}</div>${legend()}</div>
+ <aside class="tv-sr" aria-label="Héroe activo, evento y crónica">${HP?`<section class="tv-hcard pp" data-doc="carta"><i class="tv-lacre" aria-hidden="true"></i>${HP}</section>`:""}${EV?`<section class="tv-evw pp" data-doc="aviso">${EV}</section>`:""}<section class="tv-crn pp" data-doc="hoja">${sideLog()}</section></aside>
+ ${OB?`<section class="tv-objw pp" data-doc="nota"><i class="tv-clavo" aria-hidden="true"></i>${OB}</section>`:`<span class="tv-objw vacia"></span>`}
+ <section class="tv-dock pp${DK?"":" vacia"}" data-doc="pliego" aria-label="Acciones"><i class="tv-clavo i" aria-hidden="true"></i><i class="tv-clavo d" aria-hidden="true"></i>${DK}</section>
+ </div>${mvFloat()}${extra}</section>`;
+ restoreScroll(KS);placeBub();bindBoard();rasgar();if(!U.zm)fitBoard()}
 /* Botones flotantes de mover/cancelar (solo móvil): salen únicamente mientras se elige el destino de un movimiento, para no bajar al menú. */
 function mvFloat(){const A=G.act;if(G.phase!=="heroes"||G.over||U.busy||G.cur<0||!A||A.st!=="move"||A.mv)return"";
  return`<div class="tv-mvf"><button type="button" class="tv-btn" data-tv="mvok" ${U.dest?"":"disabled"}>${A.k==="adv"?"Mover y seguir":"Mover aquí"}</button><button type="button" class="tv-ghostb" data-tv="${A.free?"nochain":"cancel"}">Cancelar</button></div>`}
 function paintOv(){const o=$("#tvOv");if(o)o.innerHTML=overlay();ROOT.querySelectorAll("[data-tv=mvok]").forEach(s=>{s.disabled=!U.dest})}
-function open(){if(U.open)return;U.open=true;
+function open(){if(U.open)return;U.open=true;U.zm=null;
  /* si se cerró la página con el evento de la ronda sin tirar, los dados vuelven a salir en el centro */
  if(G.phase==="event"&&!G.over&&!U.ban&&!U.evfx)U.evfx={st:"ask"};
  /* fichas guardadas que hayan quedado dentro de una casa o del pozo (p. ej. de una partida con otro mapa): al borde */
- G.units.concat(G.heroes).forEach(o=>{const p=tOut([o.x,o.y]);o.x=p[0];o.y=p[1]});ensureTracks();ROOT.hidden=false;FAB.setAttribute("aria-expanded","true");document.body.classList.add("tvopen");if(typeof freeOrient==="function")freeOrient();try{if(parent!==window)parent.postMessage({psnTv:true},"*")}catch(e){}paint();requestAnimationFrame(()=>ROOT.classList.add("on"));setTimeout(()=>{const b=$(".tv-x");if(b)b.focus({preventScroll:true})},60);
+ G.units.concat(G.heroes).forEach(o=>{const p=tOut([o.x,o.y]);o.x=p[0];o.y=p[1]});ensureTracks();ROOT.hidden=false;try{ROOT.style.setProperty("--tvpapel",`url(${IMG_SETUP_PAPER})`)}catch(e){}FAB.setAttribute("aria-expanded","true");document.body.classList.add("tvopen");if(typeof freeOrient==="function")freeOrient();try{if(parent!==window)parent.postMessage({psnTv:true},"*")}catch(e){}paint();requestAnimationFrame(()=>ROOT.classList.add("on"));setTimeout(()=>{const b=$(".tv-x");if(b)b.focus({preventScroll:true})},60);
  /* si se cerró la página en pleno turno de la IA, se retoma donde iba */
  if(G.phase==="ai"&&!U.busy&&!G.over)setTimeout(runAI,500);
- if(!U.zm&&G.phase!=="setup"&&G.phase!=="deploy")fitBoard();
  if(G.phase==="heroes"&&!G.over&&heroesDone())setTimeout(autoAI,700)}
 /* Salir del tablero con la misión en curso = abandonar la partida: se avisa de que el progreso se pierde y hay que empezarla de nuevo. */
 const inGame=()=>G.phase!=="setup"&&!G.over;
@@ -9926,7 +10252,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
  case"deploy":{const hs=selHeroes();hs.forEach(h=>{if(typeof TAB!=="undefined"&&TAB.iniFix)TAB.iniFix(h);EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});G.decoy=null;G.noise=[];G.pher=null;eqDeploy();hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
-  G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
+  G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);U.zm=null;
   G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
   G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc} (Sureste). Los centinelas salen al empezar la partida.`,"rd");break}
  /* (2026-11-29): esquina fija — el selector de esquina del despliegue ya no existe. */
@@ -10009,7 +10335,6 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"noconf":break;
  case"zin":if(!U.camLock)setZoom(vbox().s*1.4);break;
  case"zout":if(!U.camLock)setZoom(vbox().s/1.4);break;
- case"zreset":if(!U.camLock)fitBoard();break;
  case"chpop":U.chestPop=null;break;
  case"chestinfo":U.chestPop=U.chestPop===ds.id?null:ds.id;break;
  case"chclose":U.chest=null;break;
@@ -10054,10 +10379,6 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"pmenu":U.pmenu=!U.pmenu;break;
  case"legtog":U.legOpen=!U.legOpen;break;
  case"shcol":U.shOpen=!U.shOpen;break;
- case"navu":navPan(0,-1);return;
- case"navd":navPan(0,1);return;
- case"navl":navPan(-1,0);return;
- case"navr":navPan(1,0);return;
  case"bossask":if(G.prim&&G.sec&&!G.boss&&!G.bossArmed)U.ask={t:"¿Luchar contra el jefe?",p:"Es opcional. Al final de esta ronda llegará el Heraldo del Umbral con una oleada de doble valor por las esquinas, y ya no entrarán más refuerzos por alerta.",yes:"Sí, luchar",no:"Todavía no",fn:"boss"};break;
  case"finask":if(G.prim){const inside=heroesInEsc();U.ask=inside?{t:"¿Escapar del pueblo?",p:"Los héroes están en la zona de escape: la misión se cierra y se van con la experiencia y el botín.",yes:"Sí, escapar",no:"Volver",fn:"finish"}:{t:"¿Finalizar sin escapar?",p:"Los héroes no están en la zona de escape. La misión queda finalizada, pero se van sin experiencia ni oro.",yes:"Finalizar igualmente",no:"Volver",fn:"finish"}}break;
  case"surask":U.ask={t:"¿Rendirse?",p:"La misión se da por perdida: los héroes se retiran y hay que repetir el capítulo.",yes:"Sí, rendirse",no:"Seguir luchando",fn:"surrender"};break;

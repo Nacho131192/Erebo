@@ -2,6 +2,16 @@
 
 Última actualización: 2026-12-02
 
+## Rediseño del tablero IMPLEMENTADO a medias (2-12-2026) — commit local, SIN subir
+Hecho en `tablero.js`/`tablero.css` (bloque «MESA DE CAMPAÑA» al final del CSS): mesa de campaña con papeles rasgados (`rasgar()`), fondo mapamundi `src/img/tablero/mundo.jpg`, lámina `src/img/tablero/mapa.jpg` (s37; TOBS comprobados, coinciden), fichas en silueta (`silo`, `SILO`), cabecera con rúbrica y vela (`head`, `vela`), `partyHTML`, `heroPanel`, `dockHTML`; ventanas cartel/evento/confirmación como carta lacrada. Probado a 1440×810: despliegue, evento, turno de los héroes, Avanzar; sin errores de consola.
+Falta: probar móvil vertical (CSS escrito, sin probar), ventanas que siguen en azul (ficha de enemigo, oleadas, inventario, ficha del héroe, final), resaltado del alcance al mover sobre la lámina, varios héroes en la compañía; después subir a GitHub.
+
+## Rediseño del tablero virtual (2-12-2026) — EN MAQUETA, esperando a Nacho
+Maqueta https://claude.ai/artifact/6BCvxJV2zDZRZKgTjh3GmF (fuente `assets/borradores/maqueta-tablero/`, no se sube). Nueve decisiones A/B/C; detalle en `docs/notas/tablero-virtual.md` («Rediseño completo»). Nacho ya eligió (B·A·C·C·C·A·C·A·B) y pidió hojas sueltas en vez de libro y el mapa pintado: hecho en la maqueta (versión 2) con 12 láminas (`tools/tablero-mapa-laminas.py`). Después cambió de opinión: **mesa de campaña (A) con todo en papeles**, naipes, camafeos, rúbrica, vela, notas al margen, carta lacrada, siluetas y lámina «De día» s37; héroe activo arriba a la derecha y objetivos abajo a la izquierda; «No hacer nada» discreto. Hecho en la maqueta (versión 3); en la versión 4, fondo de mesa de madera y cabecera de papel (sin azul); versión 5, mesa más clara y papeles a 5 px; versión 6, prueba de fondo de mapamundi (dos opciones), pendiente de que elija. Siguiente: confirmar naipes (B) y su visto bueno; recalcar `TOBS` sobre la lámina s37 e implementar en `tablero.js`/`tablero.css`.
+
+## Zoom del tablero (2-12-2026) — HECHO, sin subir
+Fuera la botonera de flechas del mapa; quedan − y + bajo el tablero. Al abrir y al desplegar la mesa se ve el tablero completo (antes el despliegue ampliaba la esquina de los héroes). Probado a 1440×820.
+
 ## Catálogo de la tienda conectado (2-12-2026) — HECHO y subido
 `tienda.js` lee `EQ.data`: 69 armaduras y escudos, 439 armas, 106 accesorios y consumibles (todo lo que tiene precio; fuera Tier 0, iniciales y apoyo). Orden: tier, precio, nombre. Ficha: nombre, descripción, efecto, datos y reglas; icono de `img/equipo/` (`TAB.ico`). En las armas, tabla RNG/ATK/AP/SPE con su nombre en español. Probado en el navegador (escritorio y 844×390).
 Pendiente: Nacho decide si se muestran todos o se selecciona; compra (elegir quién compra `TIENDA.comprador`, cobrar el precio rebajado, meter en la mochila).
@@ -37,8 +47,8 @@ Campaña para el escenario Érebo, entregada como web de una sola página (mapa 
 
 ## Archivos modificados
 - `src/template/final-tpl.html`: optimizaciones del selector de misiones (`HOME`) para táctil y bucles de animación con `requestAnimationFrame` que ya no corren para siempre.
-- `src/template/tablero.js`: zoom dinámico (la vista encaja todo el tablero según la proporción del hueco, puede bajar del 100 %), arrastre del mapa con el ratón/un dedo, columna izquierda plegable con pestaña (por defecto plegada) y botonera de navegación dentro del tablero (flechas + zoom + ajustar).
-- `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc` y botonera `.tv-navpad`.
+- `src/template/tablero.js`: zoom dinámico (la vista encaja todo el tablero según la proporción del hueco, puede bajar del 100 %), arrastre del mapa con el ratón/un dedo, columna izquierda plegable con pestaña (por defecto plegada).
+- `src/template/tablero.css`: pestaña `.tv-shtab`, estado plegado `.tv-body.shc`.
 - `src/pueblo-sin-nombre.html`: regenerado con `py src/template/build.py`.
 
 ## Pacto de fuerza y descuentos (2026-12-02) — subido

@@ -1298,8 +1298,7 @@ function camFrame(pts,ms){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(q=>{x0=M
 function fitBoardTarget(){const ar=boardAR(),s=Math.max(ZMIN,Math.min(ZMAX,Math.min(1,ar,1/ar)));return{s,x:300,y:300}}
 function fitBoard(){const t=fitBoardTarget();U.zm={s:t.s,x:t.x,y:t.y};applyView()}
 const camReset=()=>camTween(fitBoardTarget(),700);
-/* Vista inicial: tablero completo (dinámico según la pantalla). fitView se queda para encuadrar a los héroes en el despliegue. */
-function fitView(){const hs=liveHeroes();if(!hs.length){fitBoard();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;hs.forEach(h=>{x0=Math.min(x0,h.x);x1=Math.max(x1,h.x);y0=Math.min(y0,h.y);y1=Math.max(y1,h.y)});const pad=95,side=Math.min(612,Math.max(300,x1-x0+2*pad,y1-y0+2*pad)),s=Math.max(ZMIN,Math.min(ZMAX,612/side));U.zm={s,x:(x0+x1)/2,y:(y0+y1)/2};applyView()}
+/* Vista inicial (al abrir y al desplegar): tablero completo, el menor zoom que lo enseña entero. U.zm=null y paint() lo encaja ya con el hueco real (2026-12-02). */
 const aiPts=(a,pl)=>{const q=[[a.x,a.y]];if(pl.to)q.push(pl.to);if(pl.t)q.push([pl.t.x,pl.t.y]);return q};
 const trabado=a=>atkTargets(a).some(u=>!u.sh());
 /* Sube la vista hasta el tablero (en móvil el mapa va arriba y el menú debajo). Animación propia (2026-11-25): el scroll «smooth» nativo se cancelaba
@@ -1315,8 +1314,6 @@ function scrollBoard(){return new Promise(res=>{const sc0=document.querySelector
 document.addEventListener("touchstart",()=>{SCRQ++},{passive:true,capture:true});
 document.addEventListener("wheel",()=>{SCRQ++},{passive:true,capture:true});
 function setZoom(s,cx,cy){s=Math.max(ZMIN,Math.min(ZMAX,s));const v=vbox();U.zm={s,x:cx!=null?cx:v.cx,y:cy!=null?cy:v.cy};applyView()}
-/* Mueve la vista con la botonera: un cuarto de la zona visible por pulsación. */
-function navPan(dx,dy){if(U.camLock)return;const v=vbox(),st=v.w/4;setZoom(v.s,v.cx+dx*st,v.cy+dy*st)}
 /* El zoom se hace donde pones los dedos o el cursor (2026-11-23, petición de Nacho): el punto del tablero bajo ellos se queda quieto.
    boardAt da ese punto (en unidades del tablero) y zoomHold fija el zoom s manteniéndolo bajo la posición de pantalla (cx, cy). */
 /* (2026-11-29): boardAt y zoomHold usan la matriz real del SVG, correcto con preserveAspectRatio="slice". */
@@ -1963,15 +1960,18 @@ function fxDmg(B,n){const f=fxLayer();if(!f)return;const el=document.createEleme
 /* ---------------------------------------------------------------- dibujo del tablero */
 const ini=s=>String(s).replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>w&&!/^(de|del|la|las|el|los|en|con|y)$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");
 function ring(r,fr,col,w){const C=2*Math.PI*r;return`<circle r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="${w}"/><circle r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${(C*Math.max(0,Math.min(1,fr))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)" stroke-linecap="round"/>`}
-function heroTok(a,k){const h=a.h,gh=a.g,ko=a.ko(),fr=h.hpMax?h.hp/h.hpMax:0,cid="tvc"+k;
- const pic=h.img?`<clipPath id="${cid}"><circle r="${a.r-2}"/></clipPath><image href="${esc(h.img)}" x="${-a.r}" y="${-a.r}" width="${a.r*2}" height="${a.r*2}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMid slice"/>`:`<circle r="${a.r-2}" fill="#2a2347"/><text class="tv-ti" y="3.6">${esc(ini(h.name))}</text>`;
- const cls=["tv-tok","tv-hero",ko?"ko":"",G.phase==="heroes"&&gh.act===2&&!ko?"done":"",G.cur===G.heroes.indexOf(gh)?"cur":"",U.sel===a.id?"sel":"",h.st.includes("at")?"shk":"",G.phase==="heroes"&&gh.act===0&&!ko&&!U.dice?"nudge":""].join(" ");
- return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${a.r+7}"/><circle r="${a.r+1.5}" fill="#0b0f1e"/>${pic}${ring(a.r+1.8,fr,ko?"#5d5a6e":"#f0d79a",2.4)}${ko?`<path class="tv-kx" d="M-6 -6L6 6M6 -6L-6 6"/>`:""}<text class="tv-tn" y="${a.r+12}">${esc(h.name.split(" ")[0])}</text></g>`}
+/* Fichas como siluetas a tinta (rediseño del 2026-12-02, maqueta elegida por Nacho): la sombra del héroe según su clase, de pie sobre su peana. */
+const SILO={maga:"img/ficha/heroe-maga.png",arq:"img/ficha/heroe-arquero.png",pic:"img/ficha/heroe-picaro.png",gue:"img/ficha/heroe-guerrero.png",bor:"img/ficha/jefe-heraldo.png"};
+function silo(h){const p=String((h&&h.prof)||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();return /brujo|mago|hechicer|druida|clerigo|bardo/.test(p)?SILO.maga:/explorador|arquer/.test(p)?SILO.arq:/picaro|monje/.test(p)?SILO.pic:SILO.gue}
+function tokBar(r,fr,cls){const w=r*2+2;return`<g class="tv-tbar2 ${cls}" transform="translate(${-w/2} ${r*.62+3})"><rect width="${w}" height="3.2" rx="1.6" class="bk"/><rect width="${(w*Math.max(0,Math.min(1,fr))).toFixed(1)}" height="3.2" rx="1.6" class="fi"/></g>`}
+function heroTok(a,k){const h=a.h,gh=a.g,ko=a.ko(),fr=h.hpMax?h.hp/h.hpMax:0,r=a.r,H=r*4.2,W=H*.68;
+ const cls=["tv-tok","tv-hero","silo",ko?"ko":"",G.phase==="heroes"&&gh.act===2&&!ko?"done":"",G.cur===G.heroes.indexOf(gh)?"cur":"",U.sel===a.id?"sel":"",h.st.includes("at")?"shk":"",G.phase==="heroes"&&gh.act===0&&!ko&&!U.dice?"nudge":""].join(" ");
+ return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><ellipse class="tv-peana h" rx="${r+2}" ry="${((r+2)*.46).toFixed(1)}" cy="${(r*.3).toFixed(1)}"/><image class="tv-silo" href="${silo(h)}" x="${(-W/2).toFixed(1)}" y="${(r*.3-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"${ko?` transform="rotate(-78 0 ${(r*.3).toFixed(1)})"`:""}/><circle class="tv-hitz" r="${r+3}" cy="${(-r*.8).toFixed(1)}"/>${tokBar(r,fr,ko?"ko":"h")}${ko?`<path class="tv-kx" d="M-6 -6L6 6M6 -6L-6 6"/>`:""}<text class="tv-tn" y="${r+15}">${esc(h.name.split(" ")[0])}</text></g>`}
 /* El círculo de «recién llegada» solo dura hasta que la unidad juega su primera ronda: se apaga al actuar en el turno de la IA y no vuelve en el fin de ronda. */
 function unitTok(a){const u=a.g,fr=u.hp/(u.m0*u.t),m=a.models(),fresh=u.fresh===G.round&&(G.phase==="event"||G.phase==="heroes"||(G.phase==="ai"&&!u.act));
- const cls=["tv-tok","tv-unit",u.boss?"boss":"",G.phase==="ai"&&(G.aiDone||[]).includes(u.id)?"done":"",U.sel===a.id?"sel":"",u.sh?"shk":"",u.pick&&G.phase==="deploy"?"pick":""].join(" ");
- const r=a.r,hex=Array.from({length:6},(_,i)=>{const t=Math.PI/3*i+Math.PI/6;return(Math.cos(t)*r).toFixed(1)+","+(Math.sin(t)*r).toFixed(1)}).join(" ");
- return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><polygon class="tv-hex" points="${hex}"/>${ring(r+2.6,fr,"#ff8a9a",2.2)}<text class="tv-ti e" y="3.6">${esc(ini(a.name))}</text>${u.m0>1?`<g transform="translate(${r-1} ${-r+1})"><circle r="6.6" class="tv-chip"/><text class="tv-chn" y="2.6">${m}</text></g>`:""}${u.sh?`<g transform="translate(${-r+1} ${-r+1})"><circle r="6.2" class="tv-shc"/><text class="tv-chn" y="2.6">!</text></g>`:""}</g>`}
+ const cls=["tv-tok","tv-unit","silo",u.boss?"boss":"",fresh?"fresh":"",G.phase==="ai"&&(G.aiDone||[]).includes(u.id)?"done":"",U.sel===a.id?"sel":"",u.sh?"shk":"",u.pick&&G.phase==="deploy"?"pick":""].join(" ");
+ const r=a.r,H=r*(u.boss?4.6:3.9),W=H*.63;
+ return`<g class="${cls}" data-tok="${a.id}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle class="tv-halo" r="${r+7}"/><ellipse class="tv-peana e" rx="${r+2}" ry="${((r+2)*.46).toFixed(1)}" cy="${(r*.3).toFixed(1)}"/><image class="tv-silo" href="${SILO.bor}" x="${(-W/2).toFixed(1)}" y="${(r*.3-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"/><circle class="tv-hitz" r="${r+3}" cy="${(-r*.7).toFixed(1)}"/>${tokBar(r,fr,"e")}<text class="tv-tn e" y="${r+15}">${esc(ini(a.name))}</text>${u.m0>1?`<g transform="translate(${r+2} ${-r*2.6})"><circle r="6.6" class="tv-chip"/><text class="tv-chn" y="2.6">${m}</text></g>`:""}${u.sh?`<g transform="translate(${-r-2} ${-r*2.6})"><circle r="6.2" class="tv-shc"/><text class="tv-chn" y="2.6">!</text></g>`:""}</g>`}
 function boardSVG(){const A=actors();
   const q=CC.map((c,k)=>`<g class="tv-cn${G.hc===k+1?" on":""}" transform="translate(${c[0]<300?20:580} ${c[1]<300?20:580})"><circle r="11"/><text y="4">${k+1}</text></g>`).join("");
  const obs=U.obs?TOBS.map(o=>[bPolys(o,TCL),bPolys(o,0)].map((L,j)=>L.map(P=>`<polygon class="tv-ob ${o.k==="casa"?"los":""}${j?"":" cl"}" points="${P.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}"/>`).join("")).join("")).join(""):"";
@@ -1983,9 +1983,9 @@ function boardSVG(){const A=actors();
  let dz="";if(G.phase==="deploy"&&G.hc){const c=CC[G.hc-1],R=10*BIN,sc=G.heroes.some(g=>{const x=actor(g.id);return x&&has(x,"Scout")}),sx=c[0]<300?1:-1,sy=c[1]<300?1:-1,lx=c[0]+sx*R*.62;
   dz=`<g class="tv-dz" clip-path="url(#tvclip)"><path class="shade" fill-rule="evenodd" d="M0 0H600V600H0Z M${c[0]-R} ${c[1]}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z"/><circle class="lit" cx="${c[0]}" cy="${c[1]}" r="${R}"/>${sc?`<circle cx="${c[0]}" cy="${c[1]}" r="${19*BIN}" class="sc"/>`:""}<circle class="ring" cx="${c[0]}" cy="${c[1]}" r="${R}"/></g><g class="tv-dzl" transform="translate(${lx.toFixed(1)} ${(c[1]+sy*(R+20)).toFixed(1)})"><rect x="-92" y="-13" width="184" height="26" rx="13"/><text y="4.5">Zona de despliegue · héroes</text></g>`}
  return`<svg class="tv-map" id="tvMap" viewBox="${vbStr()}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tablero de 48 pulgadas"><defs><filter id="tvsoft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="tvbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1f2b4f"/><stop offset="1" stop-color="#0c1226"/></radialGradient><clipPath id="tvclip"><rect width="600" height="600"/></clipPath><linearGradient id="tvbfl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ec6a2c"/><stop offset="1" stop-color="#ffe27a" stop-opacity=".2"/></linearGradient><radialGradient id="tvbgl"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
- <rect x="-6" y="-6" width="612" height="612" rx="8" class="tv-frame"/>
- <rect width="600" height="600" fill="url(#tvbg)"/>${fog}
- <path d="M300 0V600M0 300H600" class="tv-qline"/>${town}${terSVG()}${dz}${banZones()}${tracksSVG()}${secRing()}${escZone()}${chestsSVG()}${q}${obs}
+ <rect x="-6" y="-6" width="612" height="612" rx="2" class="tv-frame"/>
+ <image href="img/tablero/mapa.jpg" width="600" height="600" preserveAspectRatio="none"/>${fog}
+ <path d="M300 0V600M0 300H600" class="tv-qline"/>${terSVG()}${dz}${banZones()}${tracksSVG()}${secRing()}${escZone()}${chestsSVG()}${q}${obs}
  <rect class="tv-hit" width="600" height="600" data-tv="pt"/>
  <g id="tvOv">${overlay()}</g><g id="tvTrail"></g>
  <g id="tvToks">${A.filter(a=>a.kind==="u").map(unitTok).join("")}${A.filter(a=>a.kind==="h").map((a,k)=>heroTok(a,k)).join("")}</g>
@@ -2035,12 +2035,16 @@ const ICO={moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',sun:'<circl
  obj:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',chest:'<path d="M4 10h16v9H4zM4 10l2-5h12l2 5M10 13h4"/>',sec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
  rev:'<path d="M12 5v14M5 12h14"/>',cast:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',rest:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
  hold:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',extra:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
+const ROM=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"][n]||String(n);
+/* Vela de alerta (rediseño 2026-12-02): se consume con cada punto; las marcas rojas son la alerta ganada. */
+function vela(v){const m=6,Hh=34,h=Hh*(1-Math.min(v,m)/m)+6,ly=36-h;
+ return`<svg class="tv-vela" viewBox="0 -14 26 50" aria-hidden="true"><ellipse class="ha" cx="13" cy="${ly-4}" rx="11" ry="13"/><path class="pl" d="M2 36h22l-2 4H4z"/><rect class="cu" x="7" y="${ly}" width="12" height="${h}" rx="1.5"/>${Array.from({length:m},(_,i)=>`<line class="ma${i<v?" g":""}" x1="21.5" x2="24.5" y1="${30-i*(Hh/m)}" y2="${30-i*(Hh/m)}"/>`).join("")}<path class="fl" d="M13 ${ly-15}c3 4 4 7 0 11-4-4-3-7 0-11z"/><line x1="13" x2="13" y1="${ly-4}" y2="${ly}" stroke="#2a1d10" stroke-width="1"/></svg>`}
 function head(){const live=G.phase!=="setup"&&G.phase!=="deploy",ci=PH.findIndex(p=>p[0]===G.phase),T=G.tracks||[];
- const steps=live?`<ol class="tv-steps">${PH.map(([k,l],i)=>{const cur=G.phase===k,past=ci>i,skip=k==="event"&&G.phase!=="event"&&!(G.ev&&G.ev.r===G.round);return`<li class="${cur?"cur":""}${past?" past":""}${skip&&!cur?" skip":""}">${past&&!skip?SVGI(ICO.check):""}${k==="event"?"Evento":l}</li>`}).join("")}</ol>`:"";
+ const steps=live?`<p class="tv-rub"><span class="cap">R</span><i>onda ${ROM(G.round)}</i>${PH.map(([k,l],i)=>{const cur=G.phase===k,past=ci>i,skip=k==="event"&&G.phase!=="event"&&!(G.ev&&G.ev.r===G.round),t=k==="event"?"Evento":l;return`<span class="dot">·</span>${cur?`<em>${t}</em>`:past&&!skip?`<s>${t}</s>`:`<i>${t}</i>`}`}).join("")}</p>`:"";
  const menu=U.pmenu?`<div class="tv-pmenu" role="menu"><button type="button" role="menuitem" class="${U.sure?"arm":""}" data-tv="reset">${U.sure?"¿Seguro? Pulsa otra vez":"Nueva partida"}</button></div>`:"";
- return`<header class="tv-head"><button type="button" class="tv-x" data-tv="close" aria-label="Cerrar el tablero virtual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ return`<header class="tv-head pp" data-doc="cabecera"><button type="button" class="tv-x" data-tv="close" aria-label="Cerrar el tablero virtual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="tv-tt"><small>Érebo · Misión I</small><b>El pueblo vacío</b></div>${steps||"<span></span>"}
- ${live?`<div class="tv-stat"><span><small>Ronda</small><b>${G.round}</b></span><span class="tv-tod ${tod()}"><small>Luz</small><b>${SVGI(tod()==="Noche"?ICO.moon:ICO.sun)}${tod()}</b></span><span><small>Alerta ${G.al}/6</small>${pips()}</span><span class="tv-rk${G.prim?" ok":""}"><small>Rastros</small><b>${T.filter(t=>t.on).length}<em>/${T.length||2}</em></b></span></div>`:"<span></span>"}
+ ${live?`<div class="tv-stat"><span><small>Ronda</small><b>${ROM(G.round)}</b></span><span class="tv-tod ${tod()}"><small>Luz</small><b>${SVGI(tod()==="Noche"?ICO.moon:ICO.sun)}${tod()}</b></span><span class="tv-al" title="Alerta ${G.al} de 6">${vela(G.al)}<span><small>Alerta</small><b>${G.al}<em>/6</em></b></span></span><span class="tv-rk${G.prim?" ok":""}"><small>Rastros</small><b>${T.filter(t=>t.on).length}<em>/${T.length||2}</em></b></span></div>`:"<span></span>"}
  <div class="tv-hact">${live||G.phase==="deploy"?`<div class="tv-pm"><button type="button" class="tv-pmb" data-tv="pmenu" aria-expanded="${!!U.pmenu}" aria-haspopup="menu">Partida${SVGI(ICO.chev)}</button>${menu}</div>`:""}</div></header>`}
 /* Los héroes con acciones por hacer van arriba; los que ya han actuado (o están inconscientes), abajo. */
 const heroSpent=gh=>{const a=actor(gh.id);return gh.act===2||(a&&a.ko())?1:0};
@@ -2563,6 +2567,34 @@ function activeCard(){const gh=G.heroes[G.cur],a=gh&&actor(gh.id);if(!a)return""
  return`<article class="tv-ahc"><div class="tv-ahh"><span class="tv-hp">${h.img?`<img src="${esc(h.img)}" alt="">`:`<i>${esc(ini(h.name))}</i>`}</span><div class="tv-ahn"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}${h.st.length?` · <em>${h.st.map(s=>ST_N[s]).join(", ")}</em>`:""}</small></div><button type="button" class="tv-ghostb sm tv-ficha" data-tv="heroinfo" data-i="${G.cur}">${SVGI(ICO.doc)}Ficha</button></div>
  <div class="tv-ahb"><span class="tv-bar hp"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i><em>Vida ${h.hp}/${h.hpMax}</em></span><span class="tv-bar pw"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i><em>Poder ${h.pw}/${h.pwMax}</em></span></div>
  <div class="tv-ahr">${actPips(gh)}${casterX(a)?`<span class="tv-tokl">Fichas de hechizo <b>${tokOf(gh)} de 6</b></span>`:""}${!G.act?`<button type="button" class="tv-btn sm tv-invbtn" data-tv="inv">${SVGI(ICO.bag)}Inventario</button>`:""}</div>${fxRow(gh)}</article>`}
+/* ---------------------------------------------------------------- mesa de campaña (rediseño 2026-12-02, maqueta elegida por Nacho)
+   Cada panel es un papel suelto sobre un mapamundi: la compañía (lista) a la izquierda, el mapa en el centro, la carta del héroe
+   activo, el evento y la crónica a la derecha, los objetivos (nota clavada) abajo a la izquierda y las acciones en un pliego abajo. */
+function partyHTML(){const live=G.phase==="heroes"&&!G.over;
+ return`<p class="tv-lab">La compañía</p><div class="tv-pjs">${G.heroes.map((gh,i)=>{const a=actor(gh.id);if(!a)return"";const h=a.h,ko=a.ko(),done=live&&gh.act===2&&!ko,cur=live&&G.cur===i,canAct=live&&!U.busy&&!ko&&gh.act!==2&&G.cur<0;
+  const tot=2+(gh.ex?1:0),left=gh.act===2||ko?0:Math.max(0,tot-Math.min(tot,usedA(gh)));
+  return`<div class="tv-pj${cur?" cur":""}${done?" done":""}${ko?" ko":""}"><button type="button" class="tv-pjb" data-tv="heroinfo" data-i="${i}" title="Ver la ficha de ${esc(h.name)}"><span class="tv-cam"><img src="${silo(h)}" alt=""></span><span class="tv-pjt"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</small><span class="tv-pjn">Vida <em>${h.hp}</em>/${h.hpMax}${h.pwMax?` · Poder <em>${h.pw}</em>/${h.pwMax}`:""}</span>${live&&!ko?`<span class="tv-rhp" aria-label="${left} de ${tot} acciones">${Array.from({length:tot},(_,k)=>`<i class="${k<left?"f":""}"></i>`).join("")}</span>`:""}</span></button>${h.st.length?`<span class="tv-pjst">${h.st.map(s=>ST_N[s]).join(", ")}</span>`:""}${done?`<span class="tv-ya">Ya actuó</span>`:ko?`<span class="tv-ya">Inconsciente</span>`:""}${canAct?`<button type="button" class="tv-pjact" data-tv="hero" data-i="${i}">Activar</button>`:""}</div>`}).join("")}</div>`}
+function heroPanel(){if(G.phase!=="heroes"||G.over)return"";
+ if(G.cur<0)return`<div class="tv-hnone"><p class="tv-lab">Héroe activo</p><p>Todavía ninguno. Elige en la compañía quién actúa: los héroes actúan en el orden que queráis.</p></div>`;
+ const gh=G.heroes[G.cur],a=gh&&actor(gh.id);if(!a)return"";const h=a.h,tok=casterX(a)?tokOf(gh):-1;
+ return`<article class="tv-carta"><span class="tv-cam big"><img src="${silo(h)}" alt=""></span><div class="tv-cti"><div class="tv-cn2"><b>${esc(h.name)}</b><small>${esc(h.prof||"Héroe")} · Nivel ${h.nivel||1}</small>${h.st.length?`<span class="tv-chip2">${h.st.map(s=>ST_N[s]).join(", ")}</span>`:""}</div>
+ <div class="tv-bars2"><span>Vida</span><span class="tv-brush v"><i style="width:${(h.hpMax?h.hp/h.hpMax*100:0).toFixed(0)}%"></i></span><em>${h.hp}/${h.hpMax}</em><span>Poder</span><span class="tv-brush p"><i style="width:${(h.pwMax?h.pw/h.pwMax*100:0).toFixed(0)}%"></i></span><em>${h.pw}/${h.pwMax}</em></div>
+ <div class="tv-crow">${actPips(gh)}${tok>=0?`<span class="tv-tokl">Fichas de hechizo <b>${tok} de 6</b></span>`:""}</div>${fxRow(gh)}</div>
+ <div class="tv-cbt"><button type="button" class="tv-ib" data-tv="heroinfo" data-i="${G.cur}" title="Ficha del héroe" aria-label="Ficha del héroe">${SVGI(ICO.doc)}</button>${!G.act?`<button type="button" class="tv-ib" data-tv="inv" title="Inventario" aria-label="Inventario">${SVGI(ICO.bag)}</button>`:""}</div></article>`}
+function dockHTML(){if(G.over)return"";
+ if(G.phase==="deploy")return deployPanel()+deployMenu();
+ if(G.phase==="event")return evCard();
+ if(G.phase==="heroes")return G.cur>=0?actPanel():`<div class="tv-dwait"><div><p class="tv-lab">Turno de los héroes</p><p>${heroesDone()?"Todos los héroes han actuado.":"Elige un héroe en «La compañía» y pulsa «Activar»."}</p></div><button type="button" class="tv-btn ${heroesDone()?"":"alt"}" data-tv="toai">${heroesDone()?"Turno de los Borrados":"Terminar el turno de los héroes"}</button></div>`;
+ if(G.phase==="ai")return aiPanel();
+ if(G.phase==="end")return endPanel();
+ return""}
+/* Bordes rasgados de cada papel, a la medida de su tamaño real (no se deforman en los papeles alargados). */
+let RSG=0;
+function rasgar(){ROOT.querySelectorAll(".tv-win.mesa .pp").forEach((el,i)=>{const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const key=w+"x"+h;if(el.dataset.rk===key)return;el.dataset.rk=key;let sd=17+i*31;const rnd=()=>(sd=(sd*16807)%2147483647,(sd-1)/2147483646);
+ const A=el.dataset.doc==="aviso"?5:2.6,P=[],lado=(x0,y0,x1,y1,nx,ny,top)=>{const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/9));for(let k=0;k<n;k++){const t=k/n,j=rnd()*(top?2*A:A);P.push(`${(x0+(x1-x0)*t+nx*j).toFixed(1)}px ${(y0+(y1-y0)*t+ny*j).toFixed(1)}px`)}};
+ lado(0,0,w,0,0,1,1);lado(w,0,w,h,-1,0);lado(w,h,0,h,0,-1);lado(0,h,0,0,1,0);el.style.setProperty("--clip",`polygon(${P.join(",")})`)})}
+addEventListener("resize",()=>{clearTimeout(RSG);RSG=setTimeout(()=>{if(U.open)rasgar()},120)});
 function sideMain(){let main="";
  if(G.over)main="";
  else if(G.phase==="setup")main=setupPanel();
@@ -2594,7 +2626,7 @@ function objWin(){if(G.phase==="setup"||G.phase==="deploy")return"";
 function askHTML(){const a=U.ask;if(!a)return"";
  return`<div class="tv-conf" role="alertdialog" aria-modal="true" aria-label="${esc(a.t)}"><div class="tv-confc"><b>${esc(a.t)}</b><p>${esc(a.p)}</p><div class="tv-row"><button type="button" class="tv-btn" data-tv="askyes">${esc(a.yes)}</button><button type="button" class="tv-ghostb" data-tv="askno">${esc(a.no)}</button></div></div></div>`}
 function sideLog(){
- const col=U.logCol,logH=`<section class="tv-log${col?" col":""}"><header><b>Registro de actividad</b><span class="tv-lhr">${G.log.length?`<small>${G.log.length}</small>`:""}<button type="button" class="tv-fold" data-tv="logtog" aria-expanded="${col?"false":"true"}" title="${col?"Desplegar el registro":"Recoger el registro"}" aria-label="${col?"Desplegar el registro":"Recoger el registro"}">${FOLD(!col)}</button></span></header>${col?"":G.log.length?`<ol>${G.log.map(l=>`<li class="${l.k}"><small>R${l.r}</small>${linkNames(esc(l.t))}</li>`).join("")}</ol>`:`<p class="tv-empty">Aquí irá contándose todo lo que ocurra en la partida.</p>`}</section>`;
+ const col=U.logCol,logH=`<section class="tv-log${col?" col":""}"><header><b>Crónica</b><span class="tv-lhr">${G.log.length?`<small>${G.log.length}</small>`:""}<button type="button" class="tv-fold" data-tv="logtog" aria-expanded="${col?"false":"true"}" title="${col?"Desplegar el registro":"Recoger el registro"}" aria-label="${col?"Desplegar el registro":"Recoger el registro"}">${FOLD(!col)}</button></span></header>${col?"":G.log.length?`<ol>${G.log.map(l=>`<li class="${l.k}"><small>R${l.r}</small>${linkNames(esc(l.t))}</li>`).join("")}</ol>`:`<p class="tv-empty">Aquí irá contándose todo lo que ocurra en la partida.</p>`}</section>`;
  return`<div class="tv-slogw">${combatCard()}${logH}</div>`}
 /* Barra bajo el mapa (2026-11-24): leyenda en un desplegable y herramientas (regla, obstáculos, zoom). */
 function legend(){const L=!!U.legOpen;
@@ -2617,8 +2649,6 @@ function placeBub(){document.querySelectorAll("body > .tv-wbub").forEach(n=>n.re
  b.style.left=x+"px";b.style.top=y+"px"}
 /* Pestaña para plegar/desplegar la columna de objetivos, evento y registro (2026-11-30, petición de Nacho). */
 function shTab(){const o=!!U.shOpen;return`<button type="button" class="tv-shtab" data-tv="shcol" aria-expanded="${o}" aria-label="${o?"Plegar la columna de objetivos":"Desplegar la columna de objetivos"}" title="${o?"Plegar la columna":"Desplegar la columna"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${o?"M10 4L6 8l4 4":"M6 4l4 4-4 4"}"/></svg></button>`}
-/* Botonera de navegación dentro del tablero (2026-11-30, petición de Nacho): mover la vista, hacer zoom y ajustar. */
-function boardPad(){return`<div class="tv-navpad" role="group" aria-label="Mover y hacer zoom en el tablero"><button type="button" class="tv-navb" data-tv="zout" aria-label="Alejar" title="Alejar">−</button><button type="button" class="tv-navb" data-tv="navu" aria-label="Mover arriba" title="Mover arriba">↑</button><button type="button" class="tv-navb" data-tv="zin" aria-label="Acercar" title="Acercar">+</button><button type="button" class="tv-navb" data-tv="navl" aria-label="Mover a la izquierda" title="Mover a la izquierda">←</button><button type="button" class="tv-navb" data-tv="zreset" aria-label="Ver todo el tablero" title="Ver todo el tablero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></button><button type="button" class="tv-navb" data-tv="navr" aria-label="Mover a la derecha" title="Mover a la derecha">→</button><button type="button" class="tv-navb" data-tv="navd" aria-label="Mover abajo" title="Mover abajo">↓</button></div>`}
 function paint(){if(!U.open)return;
  /* Si el enemigo cuya ficha está abierta cae o huye, la ficha se cierra con él. */
  if(U.info){const ia=actor(U.info);if(!ia||(ia.kind==="u"&&ia.ko()))U.info=""}
@@ -2626,20 +2656,26 @@ function paint(){if(!U.open)return;
  const extra=`<div id="tvDice" class="tv-dwrap">${U.duel?"":diceHTML()}</div>${U.confirm?confirmHTML():""}${U.wilAsk?wilHTML():""}${U.prim?primHTML():""}${U.info&&actor(U.info)?unitInfo(U.info):""}${U.rinfo?ruleModal():""}${G.over?overModal():""}${U.inv?invHTML():""}${U.cast&&!U.dice&&!U.duel?castHTML():""}${U.ask?askHTML():""}${evFxHTML()}${heroModal()}${U.wave?waveHTML():""}${banHTML()}`;
  /* Antes de empezar (configuración): pantalla grande, sin tablero. El mapa sale al desplegar la mesa. */
  if(G.phase==="setup"&&!G.over){MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win tv-setupwin" role="dialog" aria-modal="true" aria-label="Configuración de la partida">${head()}<div class="tv-setupw" style="background-image:url(${IMG_SETUP_BG})"><div class="tv-setupveil"></div><div class="tv-setupc"><div class="tv-setuppaper"><img src="${window.PAPEL_T||IMG_SETUP_PAPER}" alt="" aria-hidden="true"><div class="tv-setupbody">${setupPanel()}</div></div></div></div>${extra}</section>`;return}
- MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body${U.shOpen?"":" shc"}">${shTab()}<div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}${boardPad()}</div>${legend()}${G.phase==="deploy"&&!G.over?deployMenu():""}</div><aside class="tv-side tv-shero" aria-label="Objetivos, evento y registro de actividad">${heroDash()}</aside><aside class="tv-side tv-sact" aria-label="Acciones">${sideMain()}</aside></div>${mvFloat()}${extra}</section>`;
- restoreScroll(KS);placeBub();bindBoard()}
+ const HP=heroPanel(),EV=evnBox(),OB=objWin(),DK=dockHTML();
+ MAIN.innerHTML=`<div class="tv-veil" data-tv="close"></div><section class="tv-win mesa" role="dialog" aria-modal="true" aria-label="Tablero virtual">${head()}<div class="tv-body mesa-b ph-${G.phase}">
+ <aside class="tv-party pp" data-doc="lista" aria-label="La compañía">${partyHTML()}</aside>
+ <div class="tv-boardw${G.phase==="deploy"&&!G.over?" dep":""}"><div class="tv-board">${boardSVG()}${chestPopHTML()}</div>${legend()}</div>
+ <aside class="tv-sr" aria-label="Héroe activo, evento y crónica">${HP?`<section class="tv-hcard pp" data-doc="carta"><i class="tv-lacre" aria-hidden="true"></i>${HP}</section>`:""}${EV?`<section class="tv-evw pp" data-doc="aviso">${EV}</section>`:""}<section class="tv-crn pp" data-doc="hoja">${sideLog()}</section></aside>
+ ${OB?`<section class="tv-objw pp" data-doc="nota"><i class="tv-clavo" aria-hidden="true"></i>${OB}</section>`:`<span class="tv-objw vacia"></span>`}
+ <section class="tv-dock pp${DK?"":" vacia"}" data-doc="pliego" aria-label="Acciones"><i class="tv-clavo i" aria-hidden="true"></i><i class="tv-clavo d" aria-hidden="true"></i>${DK}</section>
+ </div>${mvFloat()}${extra}</section>`;
+ restoreScroll(KS);placeBub();bindBoard();rasgar();if(!U.zm)fitBoard()}
 /* Botones flotantes de mover/cancelar (solo móvil): salen únicamente mientras se elige el destino de un movimiento, para no bajar al menú. */
 function mvFloat(){const A=G.act;if(G.phase!=="heroes"||G.over||U.busy||G.cur<0||!A||A.st!=="move"||A.mv)return"";
  return`<div class="tv-mvf"><button type="button" class="tv-btn" data-tv="mvok" ${U.dest?"":"disabled"}>${A.k==="adv"?"Mover y seguir":"Mover aquí"}</button><button type="button" class="tv-ghostb" data-tv="${A.free?"nochain":"cancel"}">Cancelar</button></div>`}
 function paintOv(){const o=$("#tvOv");if(o)o.innerHTML=overlay();ROOT.querySelectorAll("[data-tv=mvok]").forEach(s=>{s.disabled=!U.dest})}
-function open(){if(U.open)return;U.open=true;
+function open(){if(U.open)return;U.open=true;U.zm=null;
  /* si se cerró la página con el evento de la ronda sin tirar, los dados vuelven a salir en el centro */
  if(G.phase==="event"&&!G.over&&!U.ban&&!U.evfx)U.evfx={st:"ask"};
  /* fichas guardadas que hayan quedado dentro de una casa o del pozo (p. ej. de una partida con otro mapa): al borde */
- G.units.concat(G.heroes).forEach(o=>{const p=tOut([o.x,o.y]);o.x=p[0];o.y=p[1]});ensureTracks();ROOT.hidden=false;FAB.setAttribute("aria-expanded","true");document.body.classList.add("tvopen");if(typeof freeOrient==="function")freeOrient();try{if(parent!==window)parent.postMessage({psnTv:true},"*")}catch(e){}paint();requestAnimationFrame(()=>ROOT.classList.add("on"));setTimeout(()=>{const b=$(".tv-x");if(b)b.focus({preventScroll:true})},60);
+ G.units.concat(G.heroes).forEach(o=>{const p=tOut([o.x,o.y]);o.x=p[0];o.y=p[1]});ensureTracks();ROOT.hidden=false;try{ROOT.style.setProperty("--tvpapel",`url(${IMG_SETUP_PAPER})`)}catch(e){}FAB.setAttribute("aria-expanded","true");document.body.classList.add("tvopen");if(typeof freeOrient==="function")freeOrient();try{if(parent!==window)parent.postMessage({psnTv:true},"*")}catch(e){}paint();requestAnimationFrame(()=>ROOT.classList.add("on"));setTimeout(()=>{const b=$(".tv-x");if(b)b.focus({preventScroll:true})},60);
  /* si se cerró la página en pleno turno de la IA, se retoma donde iba */
  if(G.phase==="ai"&&!U.busy&&!G.over)setTimeout(runAI,500);
- if(!U.zm&&G.phase!=="setup"&&G.phase!=="deploy")fitBoard();
  if(G.phase==="heroes"&&!G.over&&heroesDone())setTimeout(autoAI,700)}
 /* Salir del tablero con la misión en curso = abandonar la partida: se avisa de que el progreso se pierde y hay que empezarla de nuevo. */
 const inGame=()=>G.phase!=="setup"&&!G.over;
@@ -2701,7 +2737,7 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"hsel":{const n=ds.n;selHeroes();G.hsel=G.hsel.includes(n)?G.hsel.filter(x=>x!==n):G.hsel.concat(n).slice(-4);break}
  case"deploy":{const hs=selHeroes();hs.forEach(h=>{if(typeof TAB!=="undefined"&&TAB.iniFix)TAB.iniFix(h);EQ.sync(h);h.hp=Math.max(1,h.hpMax-(EQ.mods(h).startWounds||0));h.pw=h.pwMax});G.units=[];G.heroes=hs.map((h,k)=>({id:"h"+k,hi:HS.indexOf(h),n:h.name,x:58,y:58,act:0}));G.log=[];G.ev=null;G.mod=null;G.last=null;G.nref=0;G.needEv=true;G.prim=false;G.sec=false;G.secBy="";G.boss=false;G.bossArmed=false;G.bossDown=false;G.escC=null;G.noXP=false;G.xpEv=false;G.diary="";G.tracks=placeTracks();G.chests=[];G.ter=[];G.xtra={};U.chest=null;U.prim=null;hs.forEach(h=>{h.sk=(h.sk||[]).filter(x=>x.n!==DIARY.n);syncMana(h)});G.decoy=null;G.noise=[];G.pher=null;eqDeploy();hfSync();
   /* Esquina fija (2026-11-29): los héroes siempre despliegan en la 3 (Sureste). Los enemigos no salen ahí (dq) y los rastros no caen en su cuadrante (placeTracks). */
-  G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);fitView();
+  G.hcRoll=0;G.hc=HERO_CORNER;placeHeroes(HERO_CORNER);U.zm=null;
   G.snap=JSON.stringify(HS);   /* héroes tal como estaban antes de empezar: si abandona la partida, se restauran */
   G.phase="deploy";log(`Despliegue de héroes: esquina ${G.hc} (Sureste). Los centinelas salen al empezar la partida.`,"rd");break}
  /* (2026-11-29): esquina fija — el selector de esquina del despliegue ya no existe. */
@@ -2784,7 +2820,6 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"noconf":break;
  case"zin":if(!U.camLock)setZoom(vbox().s*1.4);break;
  case"zout":if(!U.camLock)setZoom(vbox().s/1.4);break;
- case"zreset":if(!U.camLock)fitBoard();break;
  case"chpop":U.chestPop=null;break;
  case"chestinfo":U.chestPop=U.chestPop===ds.id?null:ds.id;break;
  case"chclose":U.chest=null;break;
@@ -2829,10 +2864,6 @@ function act(k,b){const ds=b&&b.dataset||{};
  case"pmenu":U.pmenu=!U.pmenu;break;
  case"legtog":U.legOpen=!U.legOpen;break;
  case"shcol":U.shOpen=!U.shOpen;break;
- case"navu":navPan(0,-1);return;
- case"navd":navPan(0,1);return;
- case"navl":navPan(-1,0);return;
- case"navr":navPan(1,0);return;
  case"bossask":if(G.prim&&G.sec&&!G.boss&&!G.bossArmed)U.ask={t:"¿Luchar contra el jefe?",p:"Es opcional. Al final de esta ronda llegará el Heraldo del Umbral con una oleada de doble valor por las esquinas, y ya no entrarán más refuerzos por alerta.",yes:"Sí, luchar",no:"Todavía no",fn:"boss"};break;
  case"finask":if(G.prim){const inside=heroesInEsc();U.ask=inside?{t:"¿Escapar del pueblo?",p:"Los héroes están en la zona de escape: la misión se cierra y se van con la experiencia y el botín.",yes:"Sí, escapar",no:"Volver",fn:"finish"}:{t:"¿Finalizar sin escapar?",p:"Los héroes no están en la zona de escape. La misión queda finalizada, pero se van sin experiencia ni oro.",yes:"Finalizar igualmente",no:"Volver",fn:"finish"}}break;
  case"surask":U.ask={t:"¿Rendirse?",p:"La misión se da por perdida: los héroes se retiran y hay que repetir el capítulo.",yes:"Sí, rendirse",no:"Seguir luchando",fn:"surrender"};break;
