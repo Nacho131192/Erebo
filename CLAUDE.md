@@ -44,6 +44,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
 | Hoja de ruta (hasta Steam, fases 0-15; la de Nacho, 2026-12-01) | `docs/seguimiento/hoja-de-ruta.json` → `py tools/seguimiento.py` (PDF con casillas). Original: `docs/hoja-de-ruta-erebo.pdf` |
 | Dudas de reglas | `docs/seguimiento/pendiente-revision.json` → mismo script |
+| Motor nuevo en tiempo real (expediciones, Canvas; fases 0-4 hechas) | **Estado y fases: `docs/motor-tiempo-real-estado.md`** · encargo: `docs/motor-tiempo-real.md` · historial: `docs/notas/motor-tiempo-real.md` |
 
 ## 4. Notas detalladas (leer solo lo que toque)
 
@@ -64,7 +65,7 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 - Seis misiones; solo la 1 («El pueblo vacío») está jugable. Jefe de la campaña: el Umbral; su segundo: el **Heraldo**.
 - Objetivo principal: **dos rastros** (no tres). Secundario: **Contener el Olvido**.
 - Dificultades: Principiante, Intermedio, Experto, Legendario, Abisal (bloqueada).
-- `localStorage`: `psn-m1-v2` (mesa), `psn-tv-v1` (tablero), `psn-heroes-v1`, `psn-army-v1`, `psn-m1-read`, `psn-map-seen2`, `psn-all-open`, `psn-filo-v1` (tablón del Filo).
+- `localStorage`: `psn-m1-v2` (mesa), `psn-tv-v1` (tablero), `psn-heroes-v1`, `psn-army-v1`, `psn-m1-read`, `psn-map-seen2`, `psn-all-open`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real).
 - Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con correo en la Taberna); detalle en `docs/notas/web-diseno.md` §14.
 
 ## 6. Estado de la sesión y contexto

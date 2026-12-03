@@ -1,0 +1,107 @@
+/* ---------- Motor en tiempo real · interfaz sobre el canvas (rt-ui.js) ---------- */
+#exped .exUi{position:absolute;inset:0;pointer-events:none;--tinta:#1d150e;--u:calc(min(88vh,640px)/100)}
+@supports (height:1cqh){#exped .exUi{--u:calc(min(88cqh,640px)/100)}}
+#exped .exUi>*{pointer-events:auto}
+/* rótulo, escrito a tinta sobre el propio papel */
+#exped .rtCab{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px));pointer-events:none;color:var(--tinta)}
+#exped .rtCab b{display:block;font:700 22px/1.1 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+#exped .rtCab i{display:block;margin-top:2px;font:italic 16px/1.2 "IM Fell English",Georgia,serif;opacity:.62}
+/* nota de cómo moverse, a tinta sobre el papel; se desvanece al echar a andar */
+#exped .rtAyuda{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;pointer-events:none;white-space:nowrap;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:var(--tinta);opacity:.8;text-shadow:0 0 10px #ecdfc2,0 0 4px #ecdfc2;transition:opacity .9s}
+#exped .rtAyuda b{font:400 19px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em}
+#exped .rtAyuda.fuera{opacity:0}
+/* pausa: una mancha de tinta, no un botón */
+#exped .rtPausa{all:unset;box-sizing:border-box;position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));width:58px;height:58px;cursor:pointer;transition:transform .2s}
+#exped .rtPausa[hidden]{display:none}
+#exped .rtPausa svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(58,40,20,.3))}
+#exped .rtPausa .rtMan{fill:var(--tinta);opacity:.9}
+#exped .rtPausa .rtRaya{fill:none;stroke:#efe4c8;stroke-width:5;stroke-linecap:round}
+#exped .rtPausa:hover{transform:rotate(-6deg) scale(1.07)}
+#exped .rtPausa:focus-visible{outline:2px dashed var(--tinta);outline-offset:3px;border-radius:50%}
+/* contador de pruebas */
+#exped .rtDev{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));pointer-events:none;font:italic 15px/1 "IM Fell English",Georgia,serif;color:var(--tinta);opacity:.6}
+#exped .rtDev[hidden]{display:none}
+/* hoja de pausa: el pergamino de la Tienda, clavado sobre el campo */
+#exped .rtVelo{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.38),rgba(24,16,8,.66));animation:rtVelo .25s ease-out}
+#exped .rtVelo[hidden]{display:none}
+#exped .rtHoja{position:relative;height:calc(var(--u)*100);aspect-ratio:655/921;filter:drop-shadow(0 18px 26px rgba(20,12,4,.55));animation:rtHoja .35s cubic-bezier(.2,.9,.3,1.1)}
+/* la lámina trae una sombra clara pintada bajo el borde de abajo: se funde para que no asome sobre el velo oscuro */
+#exped .rtHoja img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-mask:linear-gradient(#000 95.8%,transparent 97.8%);mask:linear-gradient(#000 95.8%,transparent 97.8%)}
+#exped .rtHojaIn{position:absolute;inset:19% 13% 17%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.6);text-align:center;color:var(--tinta)}
+#exped .rtHojaIn h2{margin:0;font:700 calc(var(--u)*6.4)/1.05 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase}
+#exped .rtHojaIn h2::after{content:"";display:block;height:calc(var(--u)*1.6);margin:calc(var(--u)*1.4) auto 0;width:74%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7c30-5 52 3 82-1s60-4 112 1' fill='none' stroke='%231d150e' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M92 3l8 5 8-5' fill='none' stroke='%231d150e' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.75}
+#exped .rtPM{margin:0 0 calc(var(--u)*1.5);max-width:86%;font:italic calc(var(--u)*3.5)/1.3 "IM Fell English",Georgia,serif;opacity:.8}
+/* controles: texto a tinta con una pincelada debajo */
+#exped .rtLink{all:unset;box-sizing:border-box;cursor:pointer;padding:calc(var(--u)*.6) calc(var(--u)*1.4) calc(var(--u)*2);font:400 calc(var(--u)*4.1)/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;white-space:nowrap;color:var(--tinta);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%237a1f14'/%3E%3C/svg%3E") center bottom/0% calc(var(--u)*1.5) no-repeat;transition:background-size .25s,color .2s}
+#exped .rtLink:first-of-type{font-size:calc(var(--u)*6);background-size:86% calc(var(--u)*1.5)}
+#exped .rtLink:hover,#exped .rtLink:focus-visible{color:#7a1f14;background-size:100% calc(var(--u)*1.5)}
+#exped .rtHojaIn small{margin-top:calc(var(--u)*1);font:italic calc(var(--u)*2.9)/1.3 "IM Fell English",Georgia,serif;opacity:.62;max-width:92%}
+@keyframes rtVelo{from{opacity:0}}
+@keyframes rtHoja{from{opacity:0;transform:translateY(-18px) rotate(-2deg)}}
+@media (max-height:500px){#exped .rtCab b{font-size:17px}#exped .rtCab i{font-size:13px}#exped .rtPausa{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){#exped .rtAyuda{transition:none}#exped .rtVelo,#exped .rtHoja{animation:none}#exped .rtPausa,#exped .rtLink{transition:none}}
+/* ---------- fase 3: vida, casilla, elección de héroe y hoja final ---------- */
+/* vida del héroe: una barra pintada a tinta bajo el rótulo */
+#exped .rtVida{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:calc(max(14px,env(safe-area-inset-top,0px)) + 56px);pointer-events:none;color:var(--tinta)}
+#exped .rtVida[hidden]{display:none}
+#exped .rtVN{display:block;margin-bottom:3px;font:400 17px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;opacity:.86}
+#exped .rtVida svg{display:block;width:260px;height:21px;overflow:visible}
+#exped .rtVF{fill:rgba(244,234,210,.6)}
+#exped .rtVR{fill:#8a1c12;opacity:.88;transition:width .25s}
+#exped .rtVM{fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round}
+#exped .rtVT{display:block;margin-top:3px;font:italic 14px/1 "IM Fell English",Georgia,serif;opacity:.72}
+#exped .rtVida.poca .rtVR{animation:rtLate .7s ease-in-out infinite}
+@keyframes rtLate{50%{opacity:.45}}
+#exped .rtAyuda{font-size:19px}
+#exped .rtAyuda b{font-size:17px}
+/* casilla de «Ataque automático»: recuadro a pluma con su aspa */
+#exped .rtCas{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:calc(var(--u)*1.4);font:400 calc(var(--u)*3.7)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;color:var(--tinta)}
+#exped .rtCas svg{flex:none;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}
+#exped .rtCaj{fill:rgba(255,250,235,.35);stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round}
+#exped .rtAsp{fill:none;stroke:#7a1f14;stroke-width:2.7;stroke-linecap:round;opacity:0;transition:opacity .15s}
+#exped .rtCas[aria-checked="true"] .rtAsp{opacity:1}
+#exped .rtCas:hover,#exped .rtCas:focus-visible{color:#7a1f14}
+/* elección de héroe */
+#exped .rtVelo[data-modo="elige"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.5),rgba(20,13,6,.82))}
+#exped .rtLista{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);width:100%;max-height:calc(var(--u)*39);overflow:auto}
+#exped .rtHer{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:calc(var(--u)*.8) 0 calc(var(--u)*2);color:var(--tinta);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%237a1f14'/%3E%3C/svg%3E") center bottom/0% calc(var(--u)*1.3) no-repeat;transition:background-size .25s,color .2s}
+#exped .rtHer:hover,#exped .rtHer:focus-visible{color:#7a1f14;background-size:78% calc(var(--u)*1.3)}
+#exped .rtHer b{display:block;font:700 calc(var(--u)*4.7)/1.1 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+#exped .rtHer i{display:block;margin-top:calc(var(--u)*.5);font:italic calc(var(--u)*3)/1.25 "IM Fell English",Georgia,serif;opacity:.82}
+#exped .rtHer small{display:block;margin:calc(var(--u)*.4) auto 0;max-width:none;font:400 calc(var(--u)*2.45)/1.3 "IM Fell English",Georgia,serif;opacity:.68}
+#exped .rtLink.rtMen{font-size:calc(var(--u)*3.5);background-size:0% calc(var(--u)*1.5)}
+#exped .rtLink.rtMen:hover,#exped .rtLink.rtMen:focus-visible{background-size:100% calc(var(--u)*1.5)}
+/* hoja final */
+#exped .rtRes{margin:0;font:400 calc(var(--u)*3.7)/1.55 "IM Fell English",Georgia,serif}
+#exped .rtRes b{font:400 calc(var(--u)*4.3)/1 "IM Fell English SC",Georgia,serif;color:#7a1f14}
+@media (prefers-reduced-motion:reduce){#exped .rtVR,#exped .rtAsp,#exped .rtHer{transition:none}#exped .rtVida.poca .rtVR{animation:none}}
+/* ---------- fase 4: objetivos, avisos y hoja final ---------- */
+/* lista de objetivos: a tinta sobre el papel, bajo el control de pausa */
+#exped .rtObj{position:absolute;right:max(22px,env(safe-area-inset-right,0px));top:calc(max(12px,env(safe-area-inset-top,0px)) + 70px);width:430px;pointer-events:none;text-align:right;color:var(--tinta);text-shadow:0 0 9px #ecdfc2,0 0 3px #ecdfc2}
+#exped .rtObj[hidden]{display:none}
+#exped .rtObj h3{margin:10px 0 3px;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;opacity:.62}
+#exped .rtObj h3:first-child{margin-top:0}
+#exped .rtObj ul{list-style:none;margin:0;padding:0}
+#exped .rtObj li{font:400 18px/1.3 "IM Fell English",Georgia,serif}
+#exped .rtObj li b{font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#8a1c12;margin-left:4px;white-space:nowrap}
+#exped .rtObj li.espera{opacity:.42;font-style:italic}
+#exped .rtObj li.hecho{opacity:.55;text-decoration:line-through;text-decoration-thickness:1.5px}
+/* aviso de objetivo cumplido */
+#exped .rtAviso{position:absolute;left:50%;top:96px;transform:translate(-50%,-8px);margin:0;max-width:60%;pointer-events:none;text-align:center;font:700 23px/1.25 "Cinzel",Georgia,serif;letter-spacing:.06em;color:#7a1f14;text-shadow:0 0 12px #ecdfc2,0 0 5px #ecdfc2,0 0 2px #ecdfc2;opacity:0;transition:opacity .45s,transform .45s}
+#exped .rtAviso.on{opacity:1;transform:translate(-50%,0)}
+/* hoja final: qué se cumplió */
+#exped .rtVelo[data-modo="fin"] .rtHojaIn{inset:17% 12% 13%;gap:calc(var(--u)*1.35)}
+#exped .rtVelo[data-modo="fin"] h2{font-size:calc(var(--u)*5.4)}
+#exped .rtVelo[data-modo="fin"] .rtPM{margin:0;font-size:calc(var(--u)*3.1)}
+#exped .rtFin{width:100%}
+#exped .rtFin h3{margin:calc(var(--u)*1) 0 calc(var(--u)*.5);font:400 calc(var(--u)*2.4)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;opacity:.62}
+#exped .rtFin h3:first-child{margin-top:0}
+#exped .rtFin ul{list-style:none;margin:0;padding:0}
+#exped .rtFin li{font:400 calc(var(--u)*3)/1.3 "IM Fell English",Georgia,serif}
+#exped .rtFin li.hecho::before{content:"";display:inline-block;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);margin-right:calc(var(--u)*.8);vertical-align:-10%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13c3 2 5 5 6 8 3-8 7-13 12-18' fill='none' stroke='%237a1f14' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#exped .rtFin li.no{opacity:.5;font-style:italic}
+#exped .rtVelo[data-modo="fin"] .rtRes{font-size:calc(var(--u)*3.2)}
+#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*3.6)}
+#exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*5)}
+#exped .rtVelo[data-modo="fin"] small{margin-top:0;font-size:calc(var(--u)*2.5)}
+@media (prefers-reduced-motion:reduce){#exped .rtAviso{transition:none}}

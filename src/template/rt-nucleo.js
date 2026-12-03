@@ -1,0 +1,61 @@
+/* MOTOR EN TIEMPO REAL · NÚCLEO (fases 0-3, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
+   Bucle de paso fijo, reloj, pausa y azar con semilla. NO conoce el canvas ni la página:
+   quien arranca el motor le da dos funciones, paso(est,dt,entrada) para la lógica y dibuja(est,alfa) para pintar.
+   - Entrada (fase 1): teclado, WASD y flechas, como un eje {x,y} de -1 a 1. La lógica la recibe en cada paso; no lee teclas por su cuenta.
+     Se usa la posición física de la tecla (e.code), así que vale igual en cualquier distribución de teclado. Táctil y mando: más adelante.
+     Fase 3: la barra espaciadora es «atacar» (entrada.atq, verdadero mientras está pulsada).
+   - RT.termina() deja la partida parada para siempre (el héroe ha caído): ya no se puede reanudar, solo salir.
+   - La lógica avanza PASOS veces por segundo, siempre con el mismo dt (decisión de Nacho: 30).
+   - El dibujo va al ritmo de la pantalla y recibe «alfa» (0-1): cuánto falta para el paso siguiente, para suavizar el movimiento.
+     IMG_MAX pone un tope de imágenes por segundo (0 = sin tope).
+   - En pausa NO queda ningún requestAnimationFrame corriendo.
+   API: RT.arranca(o) · RT.para() · RT.pausa(motivo) · RT.sigue() · RT.pinta() · RT.enPausa() · RT.activo() · RT.est() · RT.ritmo(). */
+const RT=(()=>{
+const PASOS=30,DT=1/PASOS;
+const IMG_MAX=0;        /* tope de imágenes por segundo; 0 = las que dé la pantalla */
+const MAX_SEGUIDOS=5;   /* si la página se atasca, no intenta recuperar más de 5 pasos de golpe */
+let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0,ultImg=0;
+let cP=0,cI=0,cT=0,cMs=0,ritmo={pasos:0,img:0,ms:0};
+/* Azar con semilla (mulberry32): la misma semilla repite la misma partida, para buscar errores. */
+function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ---------- entrada ---------- */
+const TECLA={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
+const teclas=new Set();
+function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space")}}
+addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space")||e.ctrlKey||e.metaKey||e.altKey)return;
+ const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ teclas.add(e.code);e.preventDefault()});
+/* al soltar la barra se anula también su efecto de «pulsar el botón que tenga el foco» */
+addEventListener("keyup",e=>{if(e.code==="Space"&&on&&!parado)e.preventDefault();teclas.delete(e.code)});
+function tic(ahora){
+ if(!on||parado)return;raf=requestAnimationFrame(tic);
+ let d=(ahora-prev)/1000;prev=ahora;if(d>.25)d=.25;if(d<0)d=0;
+ acum+=d;let k=0;const m0=performance.now();
+ while(acum>=DT&&k<MAX_SEGUIDOS){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}
+ cMs+=performance.now()-m0;
+ if(k===MAX_SEGUIDOS)acum=0;
+ if(!on||parado)return;   /* la lógica puede haber pausado o terminado la partida */
+ if(!IMG_MAX||ahora-ultImg>=1000/IMG_MAX-1){ultImg=ahora;cI++;H.dibuja(est,acum/DT)}
+ if(ahora-cT>=1000){ritmo={pasos:Math.round(cP*1000/(ahora-cT)),img:Math.round(cI*1000/(ahora-cT)),ms:cP?cMs/cP:0};cP=cI=0;cMs=0;cT=ahora}
+}
+function anda(){cancelAnimationFrame(raf);prev=cT=performance.now();cP=cI=0;cMs=0;raf=requestAnimationFrame(tic)}
+function pinta(){if(on&&H)H.dibuja(est,parado?1:acum/DT)}
+function arranca(o){
+ para();H={paso:o.paso,dibuja:o.dibuja,alCambiar:o.alCambiar||(()=>{})};
+ const semilla=o.semilla==null?(Date.now()&0xffffffff)>>>0:o.semilla>>>0;
+ /* mods: HUECO para el futuro sistema de mejoras dentro de la partida (apartado 4.6). Hoy siempre vacío: no se programa nada. */
+ est={t:0,n:0,semilla,azar:azarDe(semilla),mods:[]};
+ if(o.inicia)o.inicia(est);
+ on=true;parado=false;motivo="";acum=0;ritmo={pasos:0,img:0,ms:0};
+ if(document.hidden){parado=true;motivo="oculta";H.alCambiar(true,motivo)}else anda();
+ pinta();return est}
+function para(){cancelAnimationFrame(raf);teclas.clear();on=false;parado=false;est=null;H=null}
+function pausa(m){if(!on||parado)return;teclas.clear();parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
+function termina(){if(!on)return;teclas.clear();parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
+function sigue(){if(!on||!parado||motivo==="fin"||document.hidden)return;parado=false;motivo="";acum=0;anda();H.alCambiar(false,"")}
+/* Se pausa sola al ocultar la pestaña o al irse a otra ventana. No se reanuda sola: lo decide el jugador. */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausa("oculta")});
+addEventListener("blur",()=>pausa("foco"));
+addEventListener("pagehide",()=>pausa("oculta"));
+return{PASOS,DT,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+})();

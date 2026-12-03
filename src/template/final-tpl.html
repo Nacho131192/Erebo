@@ -1008,6 +1008,8 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 %%PUERTO_CSS%%
 %%MURO_CSS%%
 %%FILO_CSS%%
+%%EXPED_CSS%%
+%%RT_UI_CSS%%
 </style>
 
 <div class="view hub" id="hub"></div>
@@ -1017,6 +1019,7 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 <div class="view puertov" id="puerto" hidden></div>
 <div class="view murov" id="muro" hidden></div>
 <div class="view filov" id="filo" hidden></div>
+<div class="view expedv" id="exped" hidden></div>
 <div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
@@ -1408,7 +1411,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
 let VIEW="hub",misY=0,swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",camp:"#camp",home:"#home",m1:"#mis"};
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",exped:"#exped",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -1451,10 +1454,10 @@ function NAV(t){
  if(VIEW==="tab")TAB.leave();
  if(VIEW==="tienda")TIENDA.leave();
  if(VIEW==="herreria")HERR.leave();
- if(VIEW==="puerto")PUERTO.leave();if(VIEW==="muro")MURO.leave();if(VIEW==="filo")FILO.leave();
+ if(VIEW==="puerto")PUERTO.leave();if(VIEW==="muro")MURO.leave();if(VIEW==="filo")FILO.leave();if(VIEW==="exped")EXPED.leave();
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();else if(t==="puerto")PUERTO.show();else if(t==="muro")MURO.show();else if(t==="filo")FILO.show();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else if(t==="puerto"){PUERTO.fit();PUERTO.focus()}else if(t==="muro"){MURO.fit();MURO.focus()}else if(t==="filo"){FILO.fit();FILO.focus()}else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();else if(t==="puerto")PUERTO.show();else if(t==="muro")MURO.show();else if(t==="filo")FILO.show();else if(t==="exped")EXPED.show();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else if(t==="puerto"){PUERTO.fit();PUERTO.focus()}else if(t==="muro"){MURO.fit();MURO.focus()}else if(t==="filo"){FILO.fit();FILO.focus()}else if(t==="exped"){EXPED.fit();EXPED.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -2108,6 +2111,15 @@ function fabRing(){
 %%PUERTO_JS%%
 %%MURO_JS%%
 %%FILO_JS%%
+%%RT_NUCLEO_JS%%
+%%RT_REGLAS_JS%%
+%%RT_MUNDO_JS%%
+%%RT_IA_JS%%
+%%RT_COMBATE_JS%%
+%%RT_OBJETIVOS_JS%%
+%%RT_DIBUJO_JS%%
+%%RT_UI_JS%%
+%%EXPED_JS%%
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */
 (function(){const b=document.getElementById("rotFs");if(!b)return;const de=document.documentElement;
  if(!(de.requestFullscreen&&screen.orientation&&screen.orientation.lock))return;b.hidden=false;
@@ -2118,6 +2130,8 @@ function menuOrient(){try{if(document.fullscreenElement&&screen.orientation&&scr
 function buildHome(){HOME.build()}
 function paintHome(){HOME.paint()}
 buildHome();render();HUB.show();
+/* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición (sin pantalla de carga). */
+if(/^#exped/.test(location.hash)){const kl=document.getElementById("kload");if(kl)kl.remove();NAV("exped")}
 /* Pantalla de carga del selector de campañas: una vez al abrir la página. Barra de 0 a 100 % con frases graciosas. */
 (function(){const L=document.getElementById("kload");if(!L)return;
  const bar=L.querySelector(".kl-fill"),pct=L.querySelector(".kl-pct"),ph=L.querySelector(".kl-ph"),pb=L.querySelector(".kl-bar");
