@@ -58,6 +58,48 @@ const RTR={
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
   oleadasTras:.5     /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
  },
+ /* HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho: teclas 1 a 4; van solos al enemigo
+    más cercano; nunca fallan (el límite es la recarga y el Poder); las que en el tablero cuestan una herida, aquí no quitan vida: tardan más en recargarse.
+    Traducción: «hasta el final de la ronda» = HABIL.ronda segundos; «la próxima vez» = dura hasta usarse o HABIL.proxima segundos;
+    +1 a impactar / a la Defensa / de Penetración = un sexto (17 puntos); «una unidad enemiga» = el blanco y los Borrados a HABIL.unidad pulgadas de él. */
+ HABIL:{
+  ranuras:4,       /* huecos de la barra (teclas 1 a 4) */
+  ronda:8,         /* segundos que dura un efecto «hasta el final de la ronda» */
+  proxima:12,      /* segundos que aguanta un efecto «la próxima vez que…» si no se gasta antes */
+  rec:20,          /* recarga de una habilidad de clase */
+  recVida:30,      /* recarga de las que en el tablero cuestan una herida (Nacho: no quitan vida, tardan más) */
+  recHechizo:1.5,  /* tras lanzar un hechizo, segundos hasta poder lanzar otro (el límite de verdad es el Poder) */
+  unidad:3         /* pulgadas alrededor del blanco que cuentan como «su unidad» */
+ },
+ /* PODER: lo gastan los hechizos. Tope = base + Poder de la ficha; se recupera 1 punto cada «cada» segundos por nivel de Lanzador. */
+ PODER:{base:5,cada:8,inicio:1 /* parte del tope con la que se empieza (1 = lleno) */},
+ /* Una habilidad por clase. ef: lo que hace (lo interpreta rt-habilidades.js). vida:1 = en el tablero cuesta una herida (recarga larga).
+    alc: alcance en pulgadas; vista:1 = necesita línea de visión. En txt, {r} = HABIL.ronda y {p} = HABIL.proxima. */
+ HABILIDADES:{
+  "Furia":{clase:"Bárbaro",ico:"filo",tono:"#8a1c12",vida:1,ef:[{k:"mejora",acCuerpo:2}],txt:"Durante {r} s, +33 % de Acierto cuerpo a cuerpo."},
+  "Melodía distractora":{clase:"Bardo",ico:"ojo",tono:"#a0782a",alc:9,ef:[{k:"marca",def:2,dura:"ronda"}],txt:"El Borrado más cercano (9″) y los que tenga a 3″ evitan mucho peor tus ataques durante {r} s (−2 a su Defensa)."},
+  "Pacto de fuerza":{clase:"Brujo",ico:"aro",tono:"#4b3a6e",vida:1,ef:[{k:"proximo",hechAp:2}],txt:"Tu próximo hechizo (en {p} s) gana Penetración +2."},
+  "Palabra sanadora":{clase:"Clérigo",ico:"gota",tono:"#3f6b4a",ef:[{k:"cura",n:1}],txt:"Recuperas 1 herida (10 puntos de vida)."},
+  "Látigo de espinas":{clase:"Druida",ico:"zarza",tono:"#3f6b4a",alc:9,ef:[{k:"impactos",n:1},{k:"atrae",tira:6}],txt:"Un impacto al Borrado más cercano (9″), que además es arrastrado 6″ hacia ti."},
+  "Bestia de caza":{clase:"Explorador",ico:"garra",tono:"#6b4d30",alc:6,ef:[{k:"impactos",n:2}],txt:"Dos impactos al Borrado más cercano (6″)."},
+  "Superioridad en combate":{clase:"Guerrero",ico:"filo",tono:"#a0782a",ef:[{k:"proximo",extra:1}],txt:"Tu próximo ataque que acierte (en {p} s) causa un impacto más."},
+  "Mareas del caos":{clase:"Hechicero",ico:"aro",tono:"#4b3a6e",ef:[{k:"proximo",hechPoder:1}],txt:"Tu próximo hechizo (en {p} s) te devuelve D3+2 de Poder."},
+  "Conjuración":{clase:"Mago",ico:"aro",tono:"#4b3a6e",ef:[{k:"proximo",hechAlc:6}],txt:"Tu próximo hechizo (en {p} s) llega 6″ más lejos."},
+  "Ráfaga de golpes":{clase:"Monje",ico:"filo",tono:"#a0782a",ef:[{k:"proximo",extra:1}],txt:"Tu próximo ataque que acierte (en {p} s) causa un impacto más."},
+  "Protección devota":{clase:"Paladín",ico:"aro",tono:"#a0782a",ef:[{k:"mejora",esq:1}],txt:"Durante {r} s, +17 % de Esquiva."},
+  "Golpe despiadado":{clase:"Pícaro",ico:"filo",tono:"#2a2018",ef:[{k:"mejora",ap:1}],txt:"Durante {r} s, tus armas ganan Penetración +1."}
+ },
+ /* Hechizos por lista (la clave «spk» del héroe). De momento solo la del héroe de serie (Morwen). El resto de listas: por tandas. */
+ HECHIZOS:{
+  "Acechadores de las sombras":[
+   {n:"Acosador de sueños",coste:1,ico:"ojo",tono:"#4b3a6e",alc:18,vista:1,ef:[{k:"marca",li:1,dura:"proxima"}],txt:"Marca al Borrado más cercano (18″, a la vista) y a los que tenga a 3″. Durante {p} s, cada golpe tuyo cuerpo a cuerpo contra ellos gana +17 % de Acierto o Penetración +1."},
+   {n:"Luz espectral",coste:1,ico:"rayo",tono:"#4b3a6e",alc:6,ef:[{k:"impactos",n:1,ap:2,letal:3}],txt:"Un impacto con Penetración 2 al Borrado más cercano (6″); si entra, causa 3 heridas."},
+   {n:"Posesión de combate",coste:2,ico:"aro",tono:"#4b3a6e",ef:[{k:"mejora",vel:1.33}],txt:"Durante {r} s te mueves un tercio más deprisa."},
+   {n:"Enredaderas laberínticas",coste:2,ico:"zarza",tono:"#3f6b4a",alc:18,vista:1,ef:[{k:"impactos",n:4,destructivo:1}],txt:"4 impactos al Borrado más cercano (18″, a la vista) y a los que tenga a 3″. Penetración +1 contra los que conservan más de media vida."},
+   {n:"Destello laberíntico",coste:3,ico:"aro",tono:"#4b3a6e",ef:[{k:"mejora",esq:1}],txt:"Durante {r} s, +17 % de Esquiva."},
+   {n:"Escalofrío de muerte",coste:3,ico:"rayo",tono:"#4b3a6e",alc:18,vista:1,ef:[{k:"impactos",n:9}],txt:"9 impactos al Borrado más cercano (18″, a la vista) y a los que tenga a 3″."}
+  ]
+ },
  /* Si la compañía está vacía, se juega con este (misma forma que un héroe de la Taberna). */
  HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,cal:4,def:4,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
  APARICION:{

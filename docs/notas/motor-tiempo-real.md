@@ -158,3 +158,59 @@ Jugador simulado, seis partidas: Morwen quieta 20-23 s y 1-4 deshechos; huyendo 
 - En móvil (390 px de alto) las figuras quedan pequeñas (el héroe mide unos 27 px). Decidir en la fase 1, con la cámara, si en pantallas bajas se enseña menos mundo.
 - La hoja de pausa funde el borde inferior del pergamino para tapar la sombra clara que trae pintada la lámina.
 - `tools/captura.sh` (Edge sin cabeza) se queda colgado con esta vista, porque el bucle no termina nunca, y bloquea el servidor local: no usarlo con `#exped`.
+
+## 2026-12-03 · Visto bueno de Nacho a las fases 0-4 (desde el portátil)
+- Le gusta cómo funciona todo. **Los objetivos de cada misión se detallarán más adelante**, al trabajar la historia; los de las Ruinas se quedan como prueba.
+- **Las estadísticas de combate no se tocan** hasta que el motor esté completo, salvo que una fase las necesite. No proponer ajustes de equilibrio mientras tanto.
+- Siguiente: fase 5 (habilidades y hechizos); plan enseñado en el chat, a la espera de sus respuestas.
+
+## 2026-12-03 · Fase 5 (habilidades y hechizos) hecha — desde el portátil, sin subir
+**Decisiones de Nacho**
+- Alcance: el sistema completo, **una habilidad por clase** (las 12) y **los hechizos del héroe actual** (Morwen, lista «Acechadores de las sombras»). El resto de listas y habilidades, por tandas más adelante.
+- Teclas **1 a 4** (ya se verá si se cambian). También se pueden pulsar los medallones con el ratón.
+- Los hechizos van **solos al enemigo más cercano** (sin apuntar con el ratón).
+- **Las habilidades de la barra se elegirán en la ficha del héroe de la Taberna**: hay que modificar esa ficha. **PENDIENTE, para más adelante.** Mientras tanto la barra lleva la habilidad de clase y los tres primeros hechizos; en modo de pruebas (`#exped`) la tecla **T** enseña la tanda siguiente.
+- Las habilidades que en el tablero cuestan una herida (Furia, Pacto de fuerza) **no quitan vida: tardan más en recargarse**.
+- **Las tiradas de habilidad no fallan nunca**; el límite es la recarga y el Poder.
+- Equipo, runas, consumibles y estados con duración: fase 6.
+
+**Qué se ha hecho**
+- Nuevo `rt-habilidades.js` (`RTH`): qué lleva el héroe, Poder, recargas y efectos (`impactos`, `atrae`, `marca`, `mejora`, `proximo`, `cura`). Placeholder `%%RT_HABIL_JS%%` en `build.py` y `final-tpl.html`.
+- `rt-reglas.js`: `HABIL`, `PODER`, `HABILIDADES` (12) y `HECHIZOS` (6). **Todas las cifras son nuevas y provisionales.**
+- `rt-nucleo.js`: teclas 1-4 (fila de números y teclado numérico), una pulsación = un uso; `RT.habil(i)`.
+- `rt-combate.js`: aplica las mejoras del héroe (`bAcC`, `bEsq`, `bAp`, `bExtra`) y las marcas de los Borrados (`marca`, `mDef`, `mLi`). **Las cifras de combate que ya había no se han tocado.** `rt-mundo.js`: `h.kVel` multiplica la velocidad.
+- `rt-dibujo.js`: trazo quebrado de tinta de color del héroe al blanco (`rayo`), cerco de aguada (`onda`), cerco que late en el héroe mientras dura una mejora y cerco discontinuo en los Borrados marcados.
+- `rt-ui.js/.css`: Poder como gotas de tinta bajo la vida; barra de medallones de papel abajo (tecla, icono a pluma, nombre, coste en gotas, recarga que lo cubre de tinta con los segundos); nota de papel con lo que hace al pasar el ratón. La nota de ayuda sube para no tapar la barra. En «¿Quién parte?» se dice qué habilidad lleva y cuántos hechizos.
+
+**Traducción a tiempo real (de la casa)**
+- «Hasta el final de la ronda» = 8 s. «La próxima vez que…» = hasta gastarlo o 12 s. +1 a impactar, a la Defensa o de Penetración = un sexto (17 puntos).
+- «Una unidad enemiga» = el blanco y los Borrados a 3″ de él; los impactos se reparten empezando por el blanco. Cada impacto lo puede evitar el Borrado (su «evita», menos un sexto por punto de Penetración).
+- Recargas: habilidad 20 s; las que costaban una herida, 30 s; entre hechizo y hechizo, 1,5 s.
+- **Poder**: tope = 5 + Poder de la ficha (Morwen, 6); se empieza lleno; se recupera 1 punto cada 8 s por nivel de Lanzador. Los hechizos cuestan lo mismo que en el tablero (1, 2 o 3).
+- Lo guardado para «el próximo hechizo» solo se gasta en uno que lo aproveche (la Penetración del Pacto, en uno con impactos).
+- Habilidad del héroe: si alguna de las suyas está traducida, esa; si no, **se le presta la de su clase** hasta que estén todas.
+
+| Clase | Habilidad | En tiempo real |
+|---|---|---|
+| Bárbaro | Furia | 8 s con +33 % de Acierto cuerpo a cuerpo (recarga larga) |
+| Bardo | Melodía distractora | El más cercano (9″) y su unidad evitan peor (−2 Defensa) 8 s |
+| Brujo | Pacto de fuerza | El próximo hechizo gana Penetración +2 (recarga larga) |
+| Clérigo | Palabra sanadora | Recupera 1 herida |
+| Druida | Látigo de espinas | 1 impacto (9″) y arrastra al blanco 6″ |
+| Explorador | Bestia de caza | 2 impactos (6″) |
+| Guerrero | Superioridad en combate | El próximo ataque que acierte causa un impacto más |
+| Hechicero | Mareas del caos | El próximo hechizo devuelve D3+2 de Poder |
+| Mago | Conjuración | El próximo hechizo llega 6″ más lejos |
+| Monje | Ráfaga de golpes | Igual que Superioridad en combate |
+| Paladín | Protección devota | 8 s con +17 % de Esquiva |
+| Pícaro | Golpe despiadado | 8 s con Penetración +1 en sus armas |
+
+Hechizos de Morwen: Acosador de sueños (1; marca, Luchador impredecible cuerpo a cuerpo 12 s), Luz espectral (1; 1 impacto PA 2 Letal 3 a 6″), Posesión de combate (2; un tercio más de velocidad 8 s), Enredaderas laberínticas (2; 4 impactos, Destructivo), Destello laberíntico (3; +17 % de Esquiva 8 s), Escalofrío de muerte (3; 9 impactos).
+
+**Probado** (navegador, 1440×810, pestaña visible, sin errores de consola): las 12 habilidades y los 6 hechizos, uno a uno con un guion (efecto, coste, recarga); teclas 1 y 2 reales; Pacto + hechizo; impacto extra gastado al primer ataque; tecla T; nota al pasar el ratón; hoja de pausa. **Sin probar**: una partida jugada a mano de principio a fin.
+
+**Dudas y pendiente**
+- **«Nacido de las sombras»** (Destello laberíntico) no tiene definición en nuestros documentos: se ha puesto como +17 % de Esquiva. Revisarlo con Nacho.
+- «Luchador impredecible» se ha dejado durante 12 s en vez de «una vez».
+- Fuera de esta fase: dotes de «una vez por partida» (Pacto del brujo…), pasivas de clase, Acobardado y demás estados, el resto de listas de hechizos y las otras habilidades de cada clase.
+- **Elegir las habilidades en la ficha de la Taberna** (pendiente, decisión de Nacho).

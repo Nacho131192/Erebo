@@ -1,6 +1,6 @@
 # Motor en tiempo real de Érebo · estado del trabajo
 
-> **Actualizado: 2026-12-03.** Fases 0 a 4 hechas; fases 5 a 9 sin empezar.
+> **Actualizado: 2026-12-03.** Fases 0 a 5 hechas; fases 6 a 9 sin empezar.
 > Este documento es la **foto de dónde estamos**: qué incluye cada fase, cuáles están hechas, qué hay programado y qué ha decidido Nacho.
 >
 > - El **encargo original** (qué se quiere y por qué): `docs/motor-tiempo-real.md`.
@@ -28,7 +28,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 | **2 · Enemigos** | Borrados que aparecen, persiguen rodeando muros y no se amontonan; 200 a la vez | ✅ Hecha |
 | **3 · Combate** | Elegir héroe, atacar, daño, muerte de enemigos y del héroe | ✅ Hecha (equilibrio provisional) |
 | **4 · Mapa de datos y objetivos** | Misión principal y secundaria, salida, victoria y derrota | ✅ Hecha |
-| **5 · Habilidades y hechizos** | 2-4 habilidades activas con recarga y gasto de Poder; pasivas de clase | ⬜ Sin empezar |
+| **5 · Habilidades y hechizos** | Barra de 4 (teclas 1-4), Poder, recargas; una habilidad por clase y los hechizos de Morwen | ✅ Hecha (resto de listas, por tandas) |
 | **6 · Equipo, runas y estados** | Armaduras, escudos, accesorios, consumibles, runas y estados aplicados al combate | ⬜ Sin empezar |
 | **7 · Jefes** | El Heraldo como jefe, con ataques avisados y fases | ⬜ Sin empezar |
 | **8 · Vuelta al hub** | Recompensas (experiencia, oro, materiales), elegir mapa, entrada desde el Puerto | ⬜ Sin empezar |
@@ -93,13 +93,21 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 - Lista de objetivos en pantalla, avisos al cumplir, flechas en el borde hacia lo que falta.
 - Hojas finales **«Expedición cumplida»** y **«Tu héroe ha caído»**, las dos con lo cumplido de cada misión.
 
+### Fase 5 · Habilidades y hechizos ✅ (cifras provisionales)
+
+- **Barra de cuatro medallones** abajo, con las teclas **1 a 4** (o pulsándolos). Al pasar el ratón, una nota dice qué hace cada uno.
+- **Poder** en gotas de tinta bajo la vida: lo gastan los hechizos y se recupera solo.
+- **Una habilidad por clase** (las doce) y **los seis hechizos de Morwen**. La tabla completa está en `docs/notas/motor-tiempo-real.md`.
+- Los hechizos van **solos al enemigo más cercano**; nada falla: el límite es la recarga y el Poder.
+- Las que en el tablero cuestan una herida no quitan vida: **tardan más en recargarse**.
+- La barra lleva la habilidad de clase y los tres primeros hechizos. **Elegirlas será cosa de la ficha de la Taberna (pendiente).** En pruebas, la tecla **T** enseña la tanda siguiente.
+
 ---
 
 ## 4. Lo que falta, fase a fase
 
-### Fase 5 · Habilidades y hechizos
-Teclas o botones para 2-4 habilidades activas del héroe, con recarga y gasto de Poder; pasivas de clase. Al menos una habilidad por clase.
-**Datos que ya existen:** `heroes-data.json`, `habilidades-base.json`, `hechizos.json`.
+### Pendiente de la fase 5
+Resto de listas de hechizos y de habilidades de cada clase (por tandas); dotes de «una vez por partida» y pasivas de clase; elegir las habilidades en la ficha de la Taberna.
 
 ### Fase 6 · Equipo, runas y estados
 Armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional: decide el jugador) y las 30 runas. Estados con duración en segundos (Aturdido, Debilitado, Enfermo; Afligido y Afectado, por definir). Reglas especiales de armas y unidades (Guardia, Embestida, Impacto, Furioso, Etéreo, Certero…).
@@ -124,7 +132,8 @@ Animaciones, sonido de prueba si Nacho lo quiere, ajuste de cifras y accesibilid
 | `rt-reglas.js` (`RTR`) | **Todas las cifras.** Es lo único que se toca para equilibrar | 1-4 |
 | `rt-mundo.js` (`RTM`) | Estado de la partida, movimiento del héroe, colisiones, empujones entre Borrados | 1-4 |
 | `rt-ia.js` (`RTI`) | Aparición por puntos y oleadas, mapa de rutas, persecución, corro | 2 |
-| `rt-combate.js` (`RTC`) | Ficha del héroe, ataque, proyectiles, golpes de los Borrados, muerte | 3 |
+| `rt-combate.js` (`RTC`) | Ficha del héroe, ataque, proyectiles, golpes de los Borrados, muerte | 3, 5 |
+| `rt-habilidades.js` (`RTH`) | Habilidades y hechizos: qué lleva el héroe, Poder, recargas y efectos | 5 |
 | `rt-objetivos.js` (`RTO`) | Misión del mapa, salida, victoria | 4 |
 | `rt-dibujo.js` (`RTD`) | Todo lo que pinta en el canvas; solo lee el estado | 0-4 |
 | `rt-ui.js` + `rt-ui.css` (`RTU`) | Rótulo, vida, pausa, lista de objetivos, avisos y la hoja (elegir héroe, pausa, final) | 0-4 |
@@ -158,6 +167,12 @@ Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de la
 - **El 60 % de los ataques del héroe tiene que hacer daño**, como punto de partida. Acierto, Esquiva y **velocidad de ataque** subirán con los niveles y el equipo; lo que evitan los enemigos cambiará según su tipo.
 - Respiro de medio segundo tras recibir daño.
 - Al caer: hoja de final y vuelta al hub.
+
+**Habilidades y hechizos**
+- Teclas 1 a 4; hechizos solos al enemigo más cercano; nunca fallan.
+- Las que costaban una herida tardan más en recargarse, sin quitar vida.
+- Se elegirán en la ficha de la Taberna (pendiente).
+- **Las cifras de combate no se revisan hasta que el motor esté completo**, salvo que una fase lo pida. Los objetivos de cada misión se detallarán con la historia.
 
 **Misión**
 - Principal y secundaria; la secundaria es opcional y admite varios objetivos a la vez.

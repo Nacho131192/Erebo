@@ -56,6 +56,9 @@ function heroe(e){
  /* acaba de recibir daño: mancha roja un instante y, mientras dura el respiro, un cerco de tinta roja */
  if(e.dol>0){c.save();c.fillStyle="#8a1c12";c.globalAlpha=Math.min(.45,e.dol*1.6);c.beginPath();c.arc(0,0,30,0,TAU);c.fill();c.restore()}
  if(e.inv>0){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=Math.min(.65,e.inv*1.5);c.lineWidth=2.6;c.setLineDash([7,5]);c.beginPath();c.arc(0,0,28,0,TAU);c.stroke();c.restore()}
+ /* fase 5: mientras dura una mejora, un cerco de aguada del color de la habilidad, que late */
+ if(e.aura){const l=QUIETO?0:Math.sin((e.t||0)*5);c.save();c.strokeStyle=c.fillStyle=e.aura;c.globalAlpha=.1;c.beginPath();c.arc(0,0,33+l*2,0,TAU);c.fill();
+  c.globalAlpha=.6;c.lineWidth=2.4;c.beginPath();c.arc(0,0,33+l*2,0,TAU);c.stroke();c.restore()}
  c.rotate(e.ang||0);
  /* capa */
  const cola=an*7,capa=tiembla([[7,-15],[-9,-20],[-27,-14+cola*.5],[-43,cola],[-28,14+cola*.5],[-9,20],[7,15]],s,1.1);
@@ -197,7 +200,18 @@ function efecto(f){const v=Math.max(0,f.v),p=1-v;
  if(f.tipo==="num"){const gris=f.tono==="gris",tam=f.grande?28:gris?16:21,y=f.y-p*32;
   c.save();c.font=(gris?"italic ":"")+tam+'px "IM Fell English",Georgia,serif';c.textAlign="center";c.globalAlpha=Math.min(1,v*2.4);
   c.lineWidth=3.6;c.lineJoin="round";c.strokeStyle="rgba("+PAPEL+",.92)";c.strokeText(f.txt,f.x,y);
-  c.fillStyle=f.tono==="sangre"?"#8a1c12":gris?"#5b4f3e":TINTA;c.fillText(f.txt,f.x,y);c.restore()}
+  c.fillStyle=f.tono==="sangre"?"#8a1c12":f.tono==="hab"?"#4b3a6e":f.tono==="cura"?"#3f6b4a":gris?"#5b4f3e":TINTA;c.fillText(f.txt,f.x,y);c.restore()}
+ else if(f.tipo==="rayo"){/* fase 5: trazo quebrado de tinta de color, del héroe al blanco, con una mancha donde cae */
+  const dx=f.x-f.x0,dy=f.y-f.y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,n=Math.max(3,Math.round(L/34));
+  c.save();c.strokeStyle=f.tono||TINTA;c.lineCap=c.lineJoin="round";
+  for(let j=0;j<2;j++){c.globalAlpha=v*(j?.9:.3);c.lineWidth=j?1.6+v*2.2:6+v*5;c.beginPath();c.moveTo(f.x0,f.y0);
+   for(let i=1;i<n;i++){const u=i/n,o=ruido(f.sem+i*3.1,K)*10*Math.sin(u*Math.PI);c.lineTo(f.x0+dx*u+nx*o,f.y0+dy*u+ny*o)}c.lineTo(f.x,f.y);c.stroke()}
+  c.fillStyle=f.tono||TINTA;c.globalAlpha=v*.3;c.beginPath();c.arc(f.x,f.y,9+p*20,0,TAU);c.fill();
+  c.globalAlpha=v*.8;for(let i=0;i<6;i++){const a=ruido(f.sem+i,3)*Math.PI,d=8+p*26*(.5+Math.abs(ruido(f.sem+i,4)));c.beginPath();c.arc(f.x+Math.cos(a)*d,f.y+Math.sin(a)*d,1.4+Math.abs(ruido(f.sem+i,5))*2.2,0,TAU);c.fill()}
+  c.restore()}
+ else if(f.tipo==="onda"){/* fase 5: cerco de aguada que se abre y se seca */
+  const r=f.r*(.2+.8*Math.sqrt(p));c.save();c.fillStyle=c.strokeStyle=f.tono||TINTA;c.globalAlpha=v*.14;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.fill();
+  c.globalAlpha=v*.75;c.lineWidth=1.5+v*3.5;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();c.restore()}
  else if(f.tipo==="tajo"){/* pincelada en media luna que cubre el arco del golpe y se desvanece */
   const m=Math.PI/3,r=f.r;c.save();c.translate(f.x,f.y);c.rotate(f.ang);c.fillStyle=TINTA;c.globalAlpha=v*.55;
   c.beginPath();c.arc(0,0,r,-m,m);c.arc(-r*.3,0,r*.93,m*.9,-m*.9,true);c.closePath();c.fill();
@@ -272,7 +286,10 @@ function figura(e,alfa,t){const f=ASPECTO[e.asp];if(!f)return;
   if(e.emb>0){const q=Math.sin(Math.min(1,e.emb/.2)*Math.PI)*8;x+=Math.cos(ang)*q;y+=Math.sin(ang)*q}
   c.save();c.translate(x,y);c.fillStyle="rgba(58,40,20,.17)";c.beginPath();c.ellipse(5*z,8*z,20*z,15*z,0,0,TAU);c.fill();
   c.rotate(ang);c.drawImage(s,-SPR_R*z,-SPR_R*z,SPR_R*2*z,SPR_R*2*z);
-  if(e.gol>0){c.fillStyle="rgba("+PAPEL+",.62)";c.beginPath();c.ellipse(0,0,20*z,16*z,0,0,TAU);c.fill()}c.restore();return}
+  if(e.gol>0){c.fillStyle="rgba("+PAPEL+",.62)";c.beginPath();c.ellipse(0,0,20*z,16*z,0,0,TAU);c.fill()}
+  /* fase 5: marcado por una habilidad */
+  if(e.marca>0){c.strokeStyle="#4b3a6e";c.globalAlpha=Math.min(.85,e.marca);c.lineWidth=2.2;c.setLineDash([6,5]);c.beginPath();c.arc(0,0,24*z,0,TAU);c.stroke();c.setLineDash([])}
+  c.restore();return}
  c.save();c.translate(x,y);if(e.esc)c.scale(e.esc,e.esc);f(e.px!=null?Object.assign({},e,{ang,t}):e);c.restore()}
 function pinta(est,alfa){
  if(!c||!W||!est)return;
@@ -297,7 +314,7 @@ function pinta(est,alfa){
  for(const L of[est.deco,est.borrados,est.heroe?[est.heroe]:null])if(L)for(const e of L)figura(e,alfa,t);
  objetivos(est,t,1);
  if(est.proy)for(const q of est.proy)proyectil(q,alfa);
- for(const f of F)if(f.tipo!=="muerte"&&seVe(f.x,f.y,90))efecto(f);
+ for(const f of F)if(f.tipo!=="muerte"&&seVe(f.x,f.y,f.m||90))efecto(f);
  c.setTransform(1,0,0,1,0,0);c.drawImage(velo,0,0);flechas(est);
 }
 return{ALTO,ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};

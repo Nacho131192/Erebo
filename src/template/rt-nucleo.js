@@ -21,9 +21,12 @@ function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>
 /* ---------- entrada ---------- */
 const TECLA={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
 const teclas=new Set();
-function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space")}}
-addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space")||e.ctrlKey||e.metaKey||e.altKey)return;
+/* fase 5: teclas 1 a 4 (fila de números o teclado numérico) = habilidades. Cada pulsación cuenta una vez: se apuntan en una cola */
+const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3};let cola=[];
+function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space"||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ if(HAB[e.code]!=null){if(!e.repeat)cola.push(HAB[e.code]);e.preventDefault();return}
  teclas.add(e.code);e.preventDefault()});
 /* al soltar la barra se anula también su efecto de «pulsar el botón que tenga el foco» */
 addEventListener("keyup",e=>{if(e.code==="Space"&&on&&!parado)e.preventDefault();teclas.delete(e.code)});
@@ -49,13 +52,15 @@ function arranca(o){
  on=true;parado=false;motivo="";acum=0;ritmo={pasos:0,img:0,ms:0};
  if(document.hidden){parado=true;motivo="oculta";H.alCambiar(true,motivo)}else anda();
  pinta();return est}
-function para(){cancelAnimationFrame(raf);teclas.clear();on=false;parado=false;est=null;H=null}
-function pausa(m){if(!on||parado)return;teclas.clear();parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
+function para(){cancelAnimationFrame(raf);cola=[];teclas.clear();on=false;parado=false;est=null;H=null}
+function pausa(m){if(!on||parado)return;cola=[];teclas.clear();parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
 function termina(){if(!on)return;teclas.clear();parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
 function sigue(){if(!on||!parado||motivo==="fin"||document.hidden)return;parado=false;motivo="";acum=0;anda();H.alCambiar(false,"")}
 /* Se pausa sola al ocultar la pestaña o al irse a otra ventana. No se reanuda sola: lo decide el jugador. */
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pausa("oculta")});
 addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
-return{PASOS,DT,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+/* usar una habilidad desde la interfaz (pulsando su hueco) */
+function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
+return{PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();

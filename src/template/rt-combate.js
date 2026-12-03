@@ -17,6 +17,7 @@
    LOS BORRADOS pegan al tocar al héroe, cada uno a su ritmo. Tras recibir daño, el héroe tiene un respiro en el que nadie puede herirle.
    Cuando el héroe se queda sin vida, est.fin se rellena y la partida termina (la vista enseña la hoja final).
    Reglas especiales de armas y unidades (Guardia, Embestida, Furioso, Certero…): fase 6. Aquí solo lo de arriba.
+   Fase 5: las habilidades (rt-habilidades.js) dejan en el héroe bAcC, bEsq, bAp y bExtra, y en los Borrados marca/mDef/mLi; aquí se aplican.
    API: RTC.ficha(h) · RTC.armasDe(h) · RTC.creaHeroe(ficha,x,y) · RTC.paso(est,dt,entrada). */
 const RTC=(()=>{
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
@@ -25,7 +26,9 @@ const pImp=cal=>lim((7-cal)/6,0,1),pEvi=(def,ap)=>lim((7-def-(ap||0))/6,0,1);
 const pImpH=h=>h.acierto!=null?h.acierto:pImp(h.cal-RTR.COMBATE.punteria);
 /* lo que evita un Borrado de los golpes del héroe */
 const pEviB=(e,ap)=>e.evita!=null?e.evita:pEvi(e.def,ap);
-const pEviH=(h,ap)=>h.esquiva!=null?lim(h.esquiva-(ap||0)/6,0,1):pEvi(h.def,ap);
+const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva-(ap||0)/6:pEvi(h.def,ap))+(h.bEsq||0),0,1);
+/* fase 5: Penetración que añaden las habilidades (h.bAp) y lo que evita de menos un Borrado marcado (e.mDef). Se cuenta en sextos, aparte de «evita» */
+const eviB=(e,ap,mas)=>lim(pEviB(e,ap)-(mas+(e.marca>0?e.mDef||0:0))/6,0,1);
 /* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"]} */
 function arma(n,k){const w={n:String(n).trim(),alc:0,a:1,ap:0,reglas:[]};
  String(k||"").split(/,(?![^(]*\))/).forEach(p=>{p=p.trim();if(!p)return;let m;
@@ -37,6 +40,7 @@ function armasDe(h){let L=[];try{if(typeof EQ!=="undefined"&&h.eq)L=EQ.weapons(h
  if(!L.length)L=[{n:"Golpe",k:"A1"}];return L.map(x=>arma(x.n,x.k))}
 /* lo que el motor necesita de un héroe de la Taberna */
 function ficha(h){const A=armasDe(h);return{nombre:h.name||"Héroe",clase:h.prof||"",raza:h.raza||"",nivel:h.nivel||1,
+ poder:+h.pwMax||0,lanz:+((((h.sk||[]).find(s=>/^Lanzador\(\d+\)/.test(s.n||""))||{}).n||"").match(/\d+/)||[0])[0],spk:h.spk||"",habs:(h.sk||[]).filter(s=>s.g==="hab").map(s=>s.n),
  cal:+h.cal||4,def:+h.def||4,acierto:RTR.COMBATE.aciertoHeroe,esquiva:pEvi(+h.def||4,0),vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:A.find(w=>!w.alc)||null,dist:A.find(w=>w.alc)||null}}
 function creaHeroe(f,x,y){const H=RTR.HEROE,v=f.vida*RTR.COMBATE.herida;
  return{asp:"heroe:prueba",sem:5,x,y,px:x,py:y,r:H.radio,vx:0,vy:0,ang:0,pang:0,fase:0,mov:0,
@@ -64,7 +68,11 @@ function ataca(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w
  if(!w.alc){h.cd=C.ciclo;fx(est,{tipo:"tajo",x:h.x,y:h.y,ang,r:C.cuerpo+16,v:1,dura:.26});
   if(!o.blancos.length)return;const R=new Map();
   for(let i=0;i<w.a;i++){const e=o.blancos[i%o.blancos.length],r=R.get(e)||{imp:0,her:0};R.set(e,r);
-   if(az()<pImpH(h)){r.imp++;if(!(az()<pEviB(e,w.ap)))r.her++}}
+   /* fase 5: mejoras del héroe y marcas del enemigo. Luchador impredecible: a suertes, +1 a impactar o Penetración +1 */
+   let pi=pImpH(h)+(h.bAcC||0),mas=h.bAp||0;if(e.marca>0&&e.mLi){if(az()<.5)mas++;else pi+=1/6}
+   if(az()<pi){r.imp++;if(!(az()<eviB(e,w.ap,mas)))r.her++}}
+  /* «el próximo ataque que acierte causa un impacto más» */
+  if(h.bExtra)for(const[e,r]of R)if(r.imp){r.imp++;if(!(az()<eviB(e,w.ap,h.bAp||0)))r.her++;h.bExtra=0;h.gastaExtra=1;break}
   R.forEach((r,e)=>{const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
    if(r.her)hiere(est,e,r.her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,r.imp?"evitado":"fallo","gris")})}
  else{h.cd=C.cicloDist;const vida=w.alc*C.pulgada*1.12/C.proyVel;
@@ -81,7 +89,10 @@ function proyectiles(est,dt){const P=est.proy,az=est.azar;
    /* distancia del enemigo al tramo recorrido en este paso, para que un proyectil rápido no lo salte */
    const sx=p.x-p.px,sy=p.y-p.py,l2=sx*sx+sy*sy||1,u=lim(((e.x-p.px)*sx+(e.y-p.py)*sy)/l2,0,1),qx=p.px+sx*u-e.x,qy=p.py+sy*u-e.y;
    if(qx*qx+qy*qy>(e.r+4)*(e.r+4))continue;fuera=true;const v=Math.hypot(p.vx,p.vy)||1;
-   if(!(az()<p.pi))texto(est,e.x,e.y-e.r,"fallo","gris");else if(az()<pEviB(e,p.ap))texto(est,e.x,e.y-e.r,"evitado","gris");else hiere(est,e,1,p.vx/v,p.vy/v);break}
+   if(!(az()<p.pi))texto(est,e.x,e.y-e.r,"fallo","gris");
+   else{const h=est.heroe,mas=h.bAp||0;let her=az()<eviB(e,p.ap,mas)?0:1;
+    if(h.bExtra){if(!(az()<eviB(e,p.ap,mas)))her++;h.bExtra=0;h.gastaExtra=1}
+    if(her)hiere(est,e,her,p.vx/v,p.vy/v);else texto(est,e.x,e.y-e.r,"evitado","gris")}break}
   if(fuera)P.splice(i,1)}}
 function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,az=est.azar;
  for(const e of est.borrados){if(e.gol>0)e.gol-=dt;if(e.emb>0)e.emb-=dt;if(e.nace>0||e.muerto)continue;if(e.cd>0)e.cd-=dt;
@@ -99,5 +110,5 @@ function paso(est,dt,ent){const h=est.heroe,C=RTR.COMBATE;
  if(est.borrados.some(e=>e.muerto))est.borrados=est.borrados.filter(e=>!e.muerto);
  for(let i=est.fx.length-1;i>=0;i--){const f=est.fx[i];f.v-=dt/f.dura;if(f.v<=0)est.fx.splice(i,1)}
  if(h.hp<=0){h.hp=0;est.fin={motivo:"caido",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
-return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi};
+return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,tapado};
 })();
