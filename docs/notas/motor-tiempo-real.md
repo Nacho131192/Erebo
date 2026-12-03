@@ -273,7 +273,7 @@ Hechizos de Morwen: Acosador de sueños (1; marca, Luchador impredecible cuerpo 
 **Simulado (Guerrero nivel 30, 10 min por caso):** Colmillo y depredador +7-9 % de bajas; rabia +11 %; espanto, daño recibido 130 → 72 por minuto; colgante del bastión 130 → 111; Vampiro cura hasta 30 puntos cada 8 s (**muy fuerte; es de tier 5, revisar**); trol cura 38 por minuto; Vendaval velocidad ×1,3; Lágrima del Fénix y Destino Roto saltan una y tres veces; Horizonte lleva la ballesta de 18″ a 27″. Partida real con horda: sin errores de consola.
 **Sin probar:** jugado a mano; un arma con runas forjada de verdad en la Herrería (se probó creando la pieza por código).
 
-## 2026-12-03 · Visto bueno a la 6b con cambios, y tanda 6c hecha: FASE 6 COMPLETA (portátil, SIN SUBIR)
+## 2026-12-03 · Visto bueno a la 6b con cambios, y tanda 6c hecha: FASE 6 COMPLETA (portátil, subida en 0b1c33e)
 
 **Cambios de Nacho al dar el visto bueno a la 6b:**
 - **Vampiro:** de 3 a **2 heridas (20 puntos) cada 8 s** (`RTR.EQUIPO.vampiro`). **Pendiente de comprobar jugando.**

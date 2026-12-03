@@ -2,7 +2,7 @@
 
 Última actualización: 2026-12-03
 
-## Motor en tiempo real · FASE 6 COMPLETA (6a, 6b y 6c; 3-12-2026, portátil) — SIN SUBIR; 6a y 6b con visto bueno, 6c esperándolo
+## Motor en tiempo real · FASE 6 COMPLETA (6a, 6b y 6c; 3-12-2026, portátil) — SUBIDA a GitHub (main, 0b1c33e); falta jugarla a mano
 **Fase 6 en tres tandas (decisión de Nacho): 6a hecha · 6b runas y accesorios · 6c estados y consumibles.** Detalle: última entrada de `docs/notas/motor-tiempo-real.md`.
 - **6a:** armaduras, escudos, 36 reglas de armas, reglas de los Borrados (Guardia, Embestida, Impacto, Furioso, Etéreo, Espíritu empíreo), Acierto +0,5 y velocidad de ataque +1 % por nivel. **Nivel máximo 30** en todo el juego (`taberna.js`, `docs/niveles-heroes.md`; niveles 21-30 propuestos por Claude, pendientes de visto bueno).
 - **6b:** las 30 runas y los accesorios aplicados al combate (los de oro, experiencia y cofres, y las runas ⚓, quedan para la fase 8). Etéreo solo en el Acechador. Tiers de equipo: niveles 1, 6, 12, 18, 24 y 29 (tier 6 sin objetos todavía).
