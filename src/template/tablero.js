@@ -998,7 +998,7 @@ function spawnBasics(){const pts=Math.min(...TVA().map(a=>a.pts)),cands=TVA().ma
 function nextRound(){G.round++;G.endInfo=null;G.last=null;G.aiDone=[];log(`Ronda ${G.round} · ${tod()}.`,"rd");G.needEv=true;G.phase="event";G.ev=null;ambushEnter()}
 /* La Tienda renueva su surtido al ganar, perder o abandonar una misión; abandonar solo cuenta con 4 rondas completas
    (G.round es la ronda en curso: 5 o más). G.shopDone evita renovarla dos veces por la misma partida. */
-function shopTick(quit){if(G.shopDone||(quit&&G.round<5))return;G.shopDone=1;try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}   /* Herrería: los encargos quedan listos */
+function shopTick(quit){if(G.shopDone||(quit&&G.round<5))return;G.shopDone=1;try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}   /* Herrería: los encargos quedan listos */
 function checkOver(){if(G.phase==="setup"||G.phase==="deploy"||G.over)return;
  if(G.boss&&!G.bossDown&&!G.units.some(u=>u.boss&&u.hp>0)){G.bossDown=true;log("El Heraldo del Umbral desaparece de la mesa.","ok")}
  if(G.heroes.length&&!liveHeroes().length){G.over="lost";shopTick();log("Todos los héroes están inconscientes a la vez: derrota. Hay que repetir el capítulo.","bad")}}

@@ -20,16 +20,16 @@ const IC={
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir a las campañas",p:[155,380,160,445,60,50],go:"camp"},
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
- {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95]},
- {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130]},
+ {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
+ {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
  {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
-const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
- filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",
+const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",
+
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
  heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -58,6 +58,8 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="muro"){NAV("muro");return}
+ if(z.go==="filo"){NAV("filo");return}
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}

@@ -1,0 +1,128 @@
+/* ---------- El Filo · cuartel y contratos (filo.js) ---------- */
+#filo{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c;--tinta:#2b1d12;--lacre:#7a1f2a;
+ --f-cap:"Cinzel",Georgia,serif;--f-txt:"IM Fell English",Georgia,serif;--f-mano:"Caveat","IM Fell English",cursive}
+#filo[hidden]{display:none}
+#filo .fiBg{position:absolute;inset:-40px;background:url(img/filo/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#filo .fiStage,#filo .fiTs{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#filo .fiImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 70%,transparent 100%)}
+#filo .fiVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: el tablón, la Voz y el soldado se iluminan (la propia lámina recortada y aclarada) */
+#filo .fiZ{position:absolute;inset:0;width:1792px;height:768px}
+#filo .fiZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#filo .fiZ g.on image{opacity:1}
+#filo .fiHit{fill:transparent;cursor:pointer;outline:none}
+#filo .fiHit:focus-visible{stroke:var(--oro);stroke-width:3;stroke-dasharray:10 8}
+#filo .fiLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;padding:8px 22px 10px;border-radius:6px;background:rgba(10,13,24,.84);box-shadow:inset 0 0 0 1px rgba(217,184,108,.55),0 6px 20px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+#filo .fiLab.on{opacity:1;transform:translate(-50%,0)}
+#filo .fiLab b{display:block;font:700 30px/1.05 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;color:#fff4d8}
+#filo .fiLab i{display:block;margin-top:3px;font:italic 21px/1.2 var(--f-txt);color:#f6deb0}
+/* volver */
+#filo .fiBack{all:unset;box-sizing:border-box;position:absolute;z-index:9;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#filo .fiBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#filo .fiBack:hover,#filo .fiBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la Voz, abajo como en el Muro */
+#filo .fiBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(900px,calc(100% - 400px));min-width:min(520px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#filo .fiBoc.on{opacity:1;transform:translate(-50%,0)}
+#filo .fiBocN{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:700 14px/1 var(--f-cap);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#filo .fiBocN small{margin-left:8px;font:italic 15px/1 var(--f-txt);letter-spacing:0;text-transform:none;color:#bfae86}
+#filo .fiBocN .fiSg{width:24px;height:24px}#filo .fiBocN .fiSg svg{stroke:var(--oro)}
+#filo .fiBocQ{display:block;min-height:2.8em;font:22px/1.4 var(--f-txt);color:#efe3c8}
+#filo .fiBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:fiLat 1.2s ease-in-out infinite}
+@keyframes fiLat{50%{transform:translateY(3px)}}
+/* sellos (trazo de tinta) */
+#filo .fiSg{display:inline-block;flex:0 0 auto;width:34px;height:34px}
+#filo .fiSg svg{display:block;width:100%;height:100%;stroke:#6b1c25;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#filo .g-filo{--g:#7a1f2a;--gc:#e79a9a}#filo .g-muro{--g:#33415c;--gc:#a9bde6}#filo .g-mercado{--g:#6b5416;--gc:#e0c670}
+#filo .fiSg[class*="g-"] svg{stroke:var(--g);stroke-width:1.8}
+
+/* ---------- el tablón ampliado ---------- */
+#filo .fiTab{position:absolute;inset:0;z-index:7;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#filo .fiTab.on{opacity:1;visibility:visible}
+#filo .fiTabF{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 50%,rgba(8,9,14,.84),rgba(4,5,8,.96))}
+#filo .fiTabla{position:absolute;left:20px;top:0;width:1232px;height:768px;background:url(img/filo/tablon.jpg) center/100% 100% no-repeat;box-shadow:0 20px 60px #000;transform:translateY(18px) scale(.98);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#filo .fiTab.on .fiTabla{transform:none}
+#filo .fiPie{position:absolute;left:190px;right:180px;bottom:44px;margin:0;text-align:center;font:italic 18px/1.2 var(--f-txt);color:#f3e2bd;text-shadow:0 0 8px #000,0 0 3px #000}
+#filo .fiClavo{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9b3a6,#4a443c 60%,#1c1814);box-shadow:2px 3px 3px rgba(0,0,0,.6)}
+/* aviso clavado: el pergamino de siempre (img/tienda/hoja.png, con su clavo); cada remitente lo tiñe a su manera (--pf) */
+#filo .fiNota{all:unset;box-sizing:border-box;position:absolute;width:204px;height:288px;cursor:pointer;color:var(--tinta);transform:rotate(var(--r,0deg));transform-origin:50% 4%;transition:transform .25s}
+#filo .fiPap{position:absolute;inset:0;background:url(img/tienda/hoja.png) center/100% 100% no-repeat;filter:var(--pf,brightness(1)) drop-shadow(3px 6px 5px rgba(0,0,0,.55));transition:filter .25s}
+#filo .p-pergamino,#filo .p-libro,#filo .p-basto{--pf:sepia(.35) saturate(1.2) brightness(.93)}
+#filo .p-nina,#filo .p-lona{--pf:hue-rotate(-14deg) saturate(.75) brightness(1.04)}
+#filo .p-piel,#filo .p-gris{--pf:grayscale(.55) brightness(.88) contrast(1.05)}
+#filo .p-cartel{--pf:sepia(.6) saturate(1.1) brightness(.86)}
+#filo .fiNota:hover,#filo .fiNota:focus-visible{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-3px) scale(1.05);z-index:3}
+#filo .fiNota:hover .fiPap,#filo .fiNota:focus-visible .fiPap{filter:var(--pf,brightness(1)) drop-shadow(5px 10px 9px rgba(0,0,0,.6))}
+#filo .fiNota:focus-visible .fiPap,#filo .fiNota[aria-pressed=true] .fiPap{filter:var(--pf,brightness(1)) drop-shadow(0 0 3px #ffd98c) drop-shadow(0 0 12px rgba(255,214,140,.85)) drop-shadow(3px 6px 5px rgba(0,0,0,.55))}
+#filo .fiNota[aria-pressed=true]{z-index:2}
+#filo .fiNc{position:absolute;inset:0;display:flex;flex-direction:column;padding:42px 22px 22px 24px}
+#filo .fiNc>.fiSg{position:absolute;right:14px;top:36px;width:30px;height:30px;opacity:.85}
+#filo .p-cartel .fiNc>.fiSg,#filo .p-oficial .fiNc>.fiSg{right:26px;top:38px}
+#filo .fiNt{display:block;padding-right:30px;font:700 19px/1.08 var(--f-cap);letter-spacing:.02em;text-wrap:balance}
+#filo .fiNd{margin-top:4px;font:italic 15.5px/1.15 var(--f-txt);color:#5a3d22}
+#filo .fiCal{margin-top:5px;font-size:15px;letter-spacing:2px;color:#6b1c25}
+#filo .fiGr{align-self:flex-start;margin-top:6px;padding:1px 7px 2px;border:1.5px solid var(--g);border-radius:2px;color:var(--g);font:700 11px/1.2 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+#filo .fiPg{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;padding-top:6px;border-top:1px dashed rgba(43,29,18,.45);font:700 17px/1 var(--f-cap)}
+#filo .fiMt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#filo .fiMt svg{width:19px;height:19px;flex:0 0 auto}
+#filo .l-mano .fiNt{font:700 25px/.95 var(--f-mano);letter-spacing:0}#filo .l-mano .fiNd{font:500 19px/1.05 var(--f-mano)}
+#filo .l-nino .fiNt{font:700 28px/.95 var(--f-mano);letter-spacing:0;transform:rotate(-2deg)}#filo .l-nino .fiNd{font:500 20px/1.05 var(--f-mano)}
+#filo .p-cartel .fiNt{text-align:center;text-transform:uppercase;padding:0;font-size:22px;letter-spacing:.12em}#filo .p-cartel .fiNd{text-align:center}
+#filo .fiLac{position:absolute;right:6px;bottom:-12px;width:54px;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}#filo .fiLac.gris{filter:grayscale(1) brightness(1.15) drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
+#filo .fiSil{align-self:center;flex:0 0 auto;width:64px;height:64px;margin-bottom:5px;border:2px solid var(--tinta);background:rgba(160,130,80,.35);display:grid;place-items:center}
+#filo .fiSil svg{width:52px;height:52px;fill:var(--tinta)}
+/* arrancado: queda en el clavo el trozo de arriba, rasgado a mano (el mismo pergamino, repintado roto: img/filo/jiron1-3.png) */
+#filo .fiNota.tom{height:100px}
+#filo .fiNota.tom .fiPap{inset:auto;left:0;top:0;width:100%;height:288px;filter:var(--pf,brightness(1)) drop-shadow(2px 4px 4px rgba(0,0,0,.55))}
+#filo .fiNota.tom.j1 .fiPap{background-image:url(img/filo/jiron1.png)}#filo .fiNota.tom.j2 .fiPap{background-image:url(img/filo/jiron2.png)}#filo .fiNota.tom.j3 .fiPap{background-image:url(img/filo/jiron3.png)}
+#filo .fiNota.tom .fiNc{visibility:hidden}
+#filo .fiNota.tom:hover,#filo .fiNota.tom:focus-visible{transform:rotate(var(--r,0deg))}
+
+/* columna derecha */
+#filo .fiLado{position:absolute;left:1276px;top:12px;width:500px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+#filo .fiTira{flex:0 0 auto;display:grid;gap:5px;padding:9px 14px 10px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:17px/1.25 var(--f-txt);color:#e8dcc0}
+#filo .fiTira b{margin-right:8px;font:700 14px/1 var(--f-cap);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#filo .fiPip{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--oro);vertical-align:-1px}#filo .fiPip.on{background:#f0b357}
+#filo .fiEsc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#filo .fiEsc>span{display:inline-flex;align-items:center;gap:5px;color:var(--gc)}#filo .fiEsc em{font:700 17px/1 var(--f-cap);font-style:normal;color:#fff4d8}
+#filo .fiEsc .fiSg{width:20px;height:20px}#filo .fiEsc .fiSg svg,#filo .fiGl .fiSg svg{stroke:var(--gc)}
+#filo .fiInfo{flex:1 1 auto;overflow:hidden;padding:18px 22px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:19px/1.35 var(--f-txt);color:#e8dcc0}
+#filo .fiInfo h3{margin:0 0 6px;font:700 22px/1.1 var(--f-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--oro)}
+#filo .fiInfo h4{margin:12px 0 5px;font:700 16px/1.1 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+#filo .fiInfo p{margin:0 0 9px}#filo .fiInfo ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+#filo .fiInfo li{display:flex;gap:9px;align-items:center}#filo .fiInfo li svg{width:24px;height:24px;flex:0 0 auto}#filo .fiInfo li i{color:#bfae86}
+#filo .fiGl span{white-space:nowrap;color:var(--gc)}#filo .fiGl .fiSg{width:20px;height:20px;margin-right:4px;vertical-align:-4px}
+#filo .fiInfo .cur button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:7px 10px;border-left:3px solid #8a2230;background:rgba(138,34,48,.16)}
+#filo .fiInfo .cur button:hover,#filo .fiInfo .cur button:focus-visible{background:rgba(138,34,48,.34)}
+/* hoja de lectura: el papel del contrato (img/ficha/papel-contrato.png), con el mismo tinte del aviso */
+#filo .fiHoja{flex:1 1 auto;position:relative;color:var(--tinta);font:21px/1.28 var(--f-txt);animation:fiSale .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fiSale{from{transform:translateY(14px) rotate(1.5deg);opacity:0}}
+#filo .fiHoja>.fiPap{background-image:url(img/ficha/papel-contrato.png);filter:var(--pf,brightness(1)) drop-shadow(4px 8px 10px rgba(0,0,0,.6))}
+#filo .fiHc{position:absolute;inset:0;display:flex;flex-direction:column;padding:52px 50px 38px 54px}
+#filo .fiHc>.fiSg{position:absolute;right:48px;top:48px;width:50px;height:50px}
+#filo .p-cartel .fiHc>.fiSg,#filo .p-oficial .fiHc>.fiSg,#filo .p-lona .fiHc>.fiSg{right:62px;top:64px}
+#filo .fiHc h3{margin:0;padding-right:58px;font:700 32px/1.05 var(--f-cap);text-wrap:balance}
+#filo .fiHd{margin:6px 0 0;font:italic 19px/1.2 var(--f-txt);color:#5a3d22}
+#filo .fiCarta{margin:12px 0 0;font:italic 20px/1.28 var(--f-txt)}
+#filo .l-mano .fiCarta{font:500 26px/1.08 var(--f-mano)}#filo .l-nino .fiCarta{font:500 28px/1.06 var(--f-mano)}
+#filo .fiHc h5{margin:14px 0 4px;font:700 15px/1 var(--f-cap);letter-spacing:.14em;text-transform:uppercase;color:#6b1c25}
+#filo .fiOb{margin:0}
+#filo .fiEt{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#filo .fiEt span{padding:2px 9px 3px;border:1px solid rgba(43,29,18,.55);border-radius:99px;font:italic 16px/1.2 var(--f-txt)}
+#filo .fiHp{display:flex;flex-wrap:wrap;gap:5px 18px;font:20px/1.2 var(--f-txt)}#filo .fiHp b{font:700 24px/1 var(--f-cap)}#filo .fiHp .fiMt svg{width:27px;height:27px}
+#filo .fiHg{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--g);font:20px/1.2 var(--f-txt)}#filo .fiHg b{font:700 22px/1 var(--f-cap)}#filo .fiHg .fiSg{width:30px;height:30px}
+#filo .fiFin{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:6px}
+#filo .fiFirma{font:36px/1 "Pinyon Script","IM Fell English",cursive;color:#3a2616;transform:rotate(-3deg);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+#filo .l-mano .fiFirma,#filo .l-nino .fiFirma{font:700 30px/1 var(--f-mano)}
+/* aceptar: nada de botón cuadrado. Un sello de lacre sobre el papel y la orden escrita a tinta */
+#filo .fiArr{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:#6b1c25;font:italic 24px/1.05 var(--f-txt)}
+#filo .fiArr img{width:66px;height:auto;flex:0 0 auto;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4));transform:rotate(-8deg);transition:transform .25s}
+#filo .fiArr span{padding-bottom:3px;background:linear-gradient(#6b1c25,#6b1c25) 0 100%/100% 2px no-repeat;border-radius:1px}
+#filo .fiArr:hover img,#filo .fiArr:focus-visible img{transform:rotate(6deg) scale(1.1)}
+#filo .fiArr:hover span,#filo .fiArr:focus-visible span{color:#3d0d14;background-size:100% 3px}
+#filo .fiArr:focus-visible{outline:2px dashed #6b1c25;outline-offset:6px}
+#filo .fiArr.dev{color:#3a2616;font-size:22px}#filo .fiArr.dev span{background-image:linear-gradient(#3a2616,#3a2616)}
+#filo .fiArr.dev svg{width:30px;height:30px;stroke:#3a2616;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg);transition:transform .25s}
+#filo .fiArr.dev:hover svg,#filo .fiArr.dev:focus-visible svg{transform:rotate(0) translateY(3px)}
+#filo .fiArr.no{cursor:default;color:#6f6252;font-size:20px}
+/* móvil en horizontal */
+@media (max-height:500px){#filo .fiBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#filo .fiBocQ{font-size:17px;min-height:2.6em}#filo .fiBack{top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){#filo .fiZ image,#filo .fiLab,#filo .fiBoc,#filo .fiTab,#filo .fiTabla,#filo .fiNota,#filo .fiPap,#filo .fiArr img,#filo .fiArr svg{transition:none}#filo .fiBoc::after,#filo .fiHoja{animation:none}}

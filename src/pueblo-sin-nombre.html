@@ -24,7 +24,7 @@
   +'<plaintext style="display:none">');
 })();
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* Una sola hoja de pergamino con la historia y las reglas, y un panel de juego fijo al lado (barra inferior en móvil). */
 :root{--desk:#120d0b;--paper:#ead9b4;--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--goldd:#8f6a1f;--rule:rgba(90,60,30,.38);
@@ -4026,6 +4026,169 @@ body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}
 @media (max-height:500px){#puerto .puBoc{left:max(16px,env(safe-area-inset-left,0px));width:min(620px,60%);padding:10px 20px 12px}#puerto .puBocQ{font-size:17px;min-height:2.6em}#puerto .puBack{top:calc(16px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){#puerto .puZ image,#puerto .puLab,#puerto .puBoc{transition:none}#puerto .puBoc::after{animation:none}}
 
+/* ---------- El Muro · cuartel de los Custodios (muro.js) ---------- */
+#muro{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c}
+#muro[hidden]{display:none}
+#muro .muBg{position:absolute;inset:-40px;background:url(img/muro/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#muro .muStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#muro .muImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#muro .muVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: la Voz y los dos guardias se iluminan (la propia lámina recortada y aclarada) */
+#muro .muZ{position:absolute;inset:0;width:1792px;height:768px}
+#muro .muZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#muro .muZ g.on image{opacity:1}
+#muro .muHit{fill:transparent;cursor:pointer;outline:none}
+/* rótulo al pasar: sobre una tablilla oscura, porque detrás hay un mapa claro y faroles */
+#muro .muLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;padding:8px 22px 10px;border-radius:6px;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(217,184,108,.55),0 6px 20px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+#muro .muLab.on{opacity:1;transform:translate(-50%,0)}
+#muro .muLab b{display:block;font:700 30px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8}
+#muro .muLab i{display:block;margin-top:3px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0}
+/* volver */
+#muro .muBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#muro .muBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#muro .muBack:hover,#muro .muBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la Voz, centrada abajo como la de la Tienda (tapa el frente del escritorio, que está vacío) */
+#muro .muBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(900px,calc(100% - 400px));min-width:min(520px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#muro .muBoc.on{opacity:1;transform:translate(-50%,0)}
+#muro .muBocN{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#muro .muBocN small{margin-left:8px;font:italic 15px/1 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#bfae86}
+#muro .muSig{flex:0 0 auto;width:24px;height:24px;background:var(--oro);-webkit-mask:url(img/muro/emblema.png) center/contain no-repeat;mask:url(img/muro/emblema.png) center/contain no-repeat}
+#muro .muBocQ{display:block;min-height:2.8em;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#muro .muBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:muLat 1.2s ease-in-out infinite}
+@keyframes muLat{50%{transform:translateY(3px)}}
+/* móvil en horizontal */
+@media (max-height:500px){#muro .muBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#muro .muBocQ{font-size:17px;min-height:2.6em}#muro .muBack{top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){#muro .muZ image,#muro .muLab,#muro .muBoc{transition:none}#muro .muBoc::after{animation:none}}
+
+/* ---------- El Filo · cuartel y contratos (filo.js) ---------- */
+#filo{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c;--tinta:#2b1d12;--lacre:#7a1f2a;
+ --f-cap:"Cinzel",Georgia,serif;--f-txt:"IM Fell English",Georgia,serif;--f-mano:"Caveat","IM Fell English",cursive}
+#filo[hidden]{display:none}
+#filo .fiBg{position:absolute;inset:-40px;background:url(img/filo/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#filo .fiStage,#filo .fiTs{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#filo .fiImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 70%,transparent 100%)}
+#filo .fiVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: el tablón, la Voz y el soldado se iluminan (la propia lámina recortada y aclarada) */
+#filo .fiZ{position:absolute;inset:0;width:1792px;height:768px}
+#filo .fiZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#filo .fiZ g.on image{opacity:1}
+#filo .fiHit{fill:transparent;cursor:pointer;outline:none}
+#filo .fiHit:focus-visible{stroke:var(--oro);stroke-width:3;stroke-dasharray:10 8}
+#filo .fiLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;padding:8px 22px 10px;border-radius:6px;background:rgba(10,13,24,.84);box-shadow:inset 0 0 0 1px rgba(217,184,108,.55),0 6px 20px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+#filo .fiLab.on{opacity:1;transform:translate(-50%,0)}
+#filo .fiLab b{display:block;font:700 30px/1.05 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;color:#fff4d8}
+#filo .fiLab i{display:block;margin-top:3px;font:italic 21px/1.2 var(--f-txt);color:#f6deb0}
+/* volver */
+#filo .fiBack{all:unset;box-sizing:border-box;position:absolute;z-index:9;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#filo .fiBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#filo .fiBack:hover,#filo .fiBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la Voz, abajo como en el Muro */
+#filo .fiBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(900px,calc(100% - 400px));min-width:min(520px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#filo .fiBoc.on{opacity:1;transform:translate(-50%,0)}
+#filo .fiBocN{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:700 14px/1 var(--f-cap);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#filo .fiBocN small{margin-left:8px;font:italic 15px/1 var(--f-txt);letter-spacing:0;text-transform:none;color:#bfae86}
+#filo .fiBocN .fiSg{width:24px;height:24px}#filo .fiBocN .fiSg svg{stroke:var(--oro)}
+#filo .fiBocQ{display:block;min-height:2.8em;font:22px/1.4 var(--f-txt);color:#efe3c8}
+#filo .fiBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:fiLat 1.2s ease-in-out infinite}
+@keyframes fiLat{50%{transform:translateY(3px)}}
+/* sellos (trazo de tinta) */
+#filo .fiSg{display:inline-block;flex:0 0 auto;width:34px;height:34px}
+#filo .fiSg svg{display:block;width:100%;height:100%;stroke:#6b1c25;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#filo .g-filo{--g:#7a1f2a;--gc:#e79a9a}#filo .g-muro{--g:#33415c;--gc:#a9bde6}#filo .g-mercado{--g:#6b5416;--gc:#e0c670}
+#filo .fiSg[class*="g-"] svg{stroke:var(--g);stroke-width:1.8}
+
+/* ---------- el tablón ampliado ---------- */
+#filo .fiTab{position:absolute;inset:0;z-index:7;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#filo .fiTab.on{opacity:1;visibility:visible}
+#filo .fiTabF{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 50%,rgba(8,9,14,.84),rgba(4,5,8,.96))}
+#filo .fiTabla{position:absolute;left:20px;top:0;width:1232px;height:768px;background:url(img/filo/tablon.jpg) center/100% 100% no-repeat;box-shadow:0 20px 60px #000;transform:translateY(18px) scale(.98);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#filo .fiTab.on .fiTabla{transform:none}
+#filo .fiPie{position:absolute;left:190px;right:180px;bottom:44px;margin:0;text-align:center;font:italic 18px/1.2 var(--f-txt);color:#f3e2bd;text-shadow:0 0 8px #000,0 0 3px #000}
+#filo .fiClavo{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9b3a6,#4a443c 60%,#1c1814);box-shadow:2px 3px 3px rgba(0,0,0,.6)}
+/* aviso clavado: el pergamino de siempre (img/tienda/hoja.png, con su clavo); cada remitente lo tiñe a su manera (--pf) */
+#filo .fiNota{all:unset;box-sizing:border-box;position:absolute;width:204px;height:288px;cursor:pointer;color:var(--tinta);transform:rotate(var(--r,0deg));transform-origin:50% 4%;transition:transform .25s}
+#filo .fiPap{position:absolute;inset:0;background:url(img/tienda/hoja.png) center/100% 100% no-repeat;filter:var(--pf,brightness(1)) drop-shadow(3px 6px 5px rgba(0,0,0,.55));transition:filter .25s}
+#filo .p-pergamino,#filo .p-libro,#filo .p-basto{--pf:sepia(.35) saturate(1.2) brightness(.93)}
+#filo .p-nina,#filo .p-lona{--pf:hue-rotate(-14deg) saturate(.75) brightness(1.04)}
+#filo .p-piel,#filo .p-gris{--pf:grayscale(.55) brightness(.88) contrast(1.05)}
+#filo .p-cartel{--pf:sepia(.6) saturate(1.1) brightness(.86)}
+#filo .fiNota:hover,#filo .fiNota:focus-visible{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-3px) scale(1.05);z-index:3}
+#filo .fiNota:hover .fiPap,#filo .fiNota:focus-visible .fiPap{filter:var(--pf,brightness(1)) drop-shadow(5px 10px 9px rgba(0,0,0,.6))}
+#filo .fiNota:focus-visible .fiPap,#filo .fiNota[aria-pressed=true] .fiPap{filter:var(--pf,brightness(1)) drop-shadow(0 0 3px #ffd98c) drop-shadow(0 0 12px rgba(255,214,140,.85)) drop-shadow(3px 6px 5px rgba(0,0,0,.55))}
+#filo .fiNota[aria-pressed=true]{z-index:2}
+#filo .fiNc{position:absolute;inset:0;display:flex;flex-direction:column;padding:42px 22px 22px 24px}
+#filo .fiNc>.fiSg{position:absolute;right:14px;top:36px;width:30px;height:30px;opacity:.85}
+#filo .p-cartel .fiNc>.fiSg,#filo .p-oficial .fiNc>.fiSg{right:26px;top:38px}
+#filo .fiNt{display:block;padding-right:30px;font:700 19px/1.08 var(--f-cap);letter-spacing:.02em;text-wrap:balance}
+#filo .fiNd{margin-top:4px;font:italic 15.5px/1.15 var(--f-txt);color:#5a3d22}
+#filo .fiCal{margin-top:5px;font-size:15px;letter-spacing:2px;color:#6b1c25}
+#filo .fiGr{align-self:flex-start;margin-top:6px;padding:1px 7px 2px;border:1.5px solid var(--g);border-radius:2px;color:var(--g);font:700 11px/1.2 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+#filo .fiPg{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;padding-top:6px;border-top:1px dashed rgba(43,29,18,.45);font:700 17px/1 var(--f-cap)}
+#filo .fiMt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#filo .fiMt svg{width:19px;height:19px;flex:0 0 auto}
+#filo .l-mano .fiNt{font:700 25px/.95 var(--f-mano);letter-spacing:0}#filo .l-mano .fiNd{font:500 19px/1.05 var(--f-mano)}
+#filo .l-nino .fiNt{font:700 28px/.95 var(--f-mano);letter-spacing:0;transform:rotate(-2deg)}#filo .l-nino .fiNd{font:500 20px/1.05 var(--f-mano)}
+#filo .p-cartel .fiNt{text-align:center;text-transform:uppercase;padding:0;font-size:22px;letter-spacing:.12em}#filo .p-cartel .fiNd{text-align:center}
+#filo .fiLac{position:absolute;right:6px;bottom:-12px;width:54px;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}#filo .fiLac.gris{filter:grayscale(1) brightness(1.15) drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
+#filo .fiSil{align-self:center;flex:0 0 auto;width:64px;height:64px;margin-bottom:5px;border:2px solid var(--tinta);background:rgba(160,130,80,.35);display:grid;place-items:center}
+#filo .fiSil svg{width:52px;height:52px;fill:var(--tinta)}
+/* arrancado: queda en el clavo el trozo de arriba, rasgado a mano (el mismo pergamino, repintado roto: img/filo/jiron1-3.png) */
+#filo .fiNota.tom{height:100px}
+#filo .fiNota.tom .fiPap{inset:auto;left:0;top:0;width:100%;height:288px;filter:var(--pf,brightness(1)) drop-shadow(2px 4px 4px rgba(0,0,0,.55))}
+#filo .fiNota.tom.j1 .fiPap{background-image:url(img/filo/jiron1.png)}#filo .fiNota.tom.j2 .fiPap{background-image:url(img/filo/jiron2.png)}#filo .fiNota.tom.j3 .fiPap{background-image:url(img/filo/jiron3.png)}
+#filo .fiNota.tom .fiNc{visibility:hidden}
+#filo .fiNota.tom:hover,#filo .fiNota.tom:focus-visible{transform:rotate(var(--r,0deg))}
+
+/* columna derecha */
+#filo .fiLado{position:absolute;left:1276px;top:12px;width:500px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+#filo .fiTira{flex:0 0 auto;display:grid;gap:5px;padding:9px 14px 10px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:17px/1.25 var(--f-txt);color:#e8dcc0}
+#filo .fiTira b{margin-right:8px;font:700 14px/1 var(--f-cap);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#filo .fiPip{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--oro);vertical-align:-1px}#filo .fiPip.on{background:#f0b357}
+#filo .fiEsc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#filo .fiEsc>span{display:inline-flex;align-items:center;gap:5px;color:var(--gc)}#filo .fiEsc em{font:700 17px/1 var(--f-cap);font-style:normal;color:#fff4d8}
+#filo .fiEsc .fiSg{width:20px;height:20px}#filo .fiEsc .fiSg svg,#filo .fiGl .fiSg svg{stroke:var(--gc)}
+#filo .fiInfo{flex:1 1 auto;overflow:hidden;padding:18px 22px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:19px/1.35 var(--f-txt);color:#e8dcc0}
+#filo .fiInfo h3{margin:0 0 6px;font:700 22px/1.1 var(--f-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--oro)}
+#filo .fiInfo h4{margin:12px 0 5px;font:700 16px/1.1 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+#filo .fiInfo p{margin:0 0 9px}#filo .fiInfo ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+#filo .fiInfo li{display:flex;gap:9px;align-items:center}#filo .fiInfo li svg{width:24px;height:24px;flex:0 0 auto}#filo .fiInfo li i{color:#bfae86}
+#filo .fiGl span{white-space:nowrap;color:var(--gc)}#filo .fiGl .fiSg{width:20px;height:20px;margin-right:4px;vertical-align:-4px}
+#filo .fiInfo .cur button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:7px 10px;border-left:3px solid #8a2230;background:rgba(138,34,48,.16)}
+#filo .fiInfo .cur button:hover,#filo .fiInfo .cur button:focus-visible{background:rgba(138,34,48,.34)}
+/* hoja de lectura: el papel del contrato (img/ficha/papel-contrato.png), con el mismo tinte del aviso */
+#filo .fiHoja{flex:1 1 auto;position:relative;color:var(--tinta);font:21px/1.28 var(--f-txt);animation:fiSale .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fiSale{from{transform:translateY(14px) rotate(1.5deg);opacity:0}}
+#filo .fiHoja>.fiPap{background-image:url(img/ficha/papel-contrato.png);filter:var(--pf,brightness(1)) drop-shadow(4px 8px 10px rgba(0,0,0,.6))}
+#filo .fiHc{position:absolute;inset:0;display:flex;flex-direction:column;padding:52px 50px 38px 54px}
+#filo .fiHc>.fiSg{position:absolute;right:48px;top:48px;width:50px;height:50px}
+#filo .p-cartel .fiHc>.fiSg,#filo .p-oficial .fiHc>.fiSg,#filo .p-lona .fiHc>.fiSg{right:62px;top:64px}
+#filo .fiHc h3{margin:0;padding-right:58px;font:700 32px/1.05 var(--f-cap);text-wrap:balance}
+#filo .fiHd{margin:6px 0 0;font:italic 19px/1.2 var(--f-txt);color:#5a3d22}
+#filo .fiCarta{margin:12px 0 0;font:italic 20px/1.28 var(--f-txt)}
+#filo .l-mano .fiCarta{font:500 26px/1.08 var(--f-mano)}#filo .l-nino .fiCarta{font:500 28px/1.06 var(--f-mano)}
+#filo .fiHc h5{margin:14px 0 4px;font:700 15px/1 var(--f-cap);letter-spacing:.14em;text-transform:uppercase;color:#6b1c25}
+#filo .fiOb{margin:0}
+#filo .fiEt{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#filo .fiEt span{padding:2px 9px 3px;border:1px solid rgba(43,29,18,.55);border-radius:99px;font:italic 16px/1.2 var(--f-txt)}
+#filo .fiHp{display:flex;flex-wrap:wrap;gap:5px 18px;font:20px/1.2 var(--f-txt)}#filo .fiHp b{font:700 24px/1 var(--f-cap)}#filo .fiHp .fiMt svg{width:27px;height:27px}
+#filo .fiHg{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--g);font:20px/1.2 var(--f-txt)}#filo .fiHg b{font:700 22px/1 var(--f-cap)}#filo .fiHg .fiSg{width:30px;height:30px}
+#filo .fiFin{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:6px}
+#filo .fiFirma{font:36px/1 "Pinyon Script","IM Fell English",cursive;color:#3a2616;transform:rotate(-3deg);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+#filo .l-mano .fiFirma,#filo .l-nino .fiFirma{font:700 30px/1 var(--f-mano)}
+/* aceptar: nada de botón cuadrado. Un sello de lacre sobre el papel y la orden escrita a tinta */
+#filo .fiArr{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:#6b1c25;font:italic 24px/1.05 var(--f-txt)}
+#filo .fiArr img{width:66px;height:auto;flex:0 0 auto;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4));transform:rotate(-8deg);transition:transform .25s}
+#filo .fiArr span{padding-bottom:3px;background:linear-gradient(#6b1c25,#6b1c25) 0 100%/100% 2px no-repeat;border-radius:1px}
+#filo .fiArr:hover img,#filo .fiArr:focus-visible img{transform:rotate(6deg) scale(1.1)}
+#filo .fiArr:hover span,#filo .fiArr:focus-visible span{color:#3d0d14;background-size:100% 3px}
+#filo .fiArr:focus-visible{outline:2px dashed #6b1c25;outline-offset:6px}
+#filo .fiArr.dev{color:#3a2616;font-size:22px}#filo .fiArr.dev span{background-image:linear-gradient(#3a2616,#3a2616)}
+#filo .fiArr.dev svg{width:30px;height:30px;stroke:#3a2616;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg);transition:transform .25s}
+#filo .fiArr.dev:hover svg,#filo .fiArr.dev:focus-visible svg{transform:rotate(0) translateY(3px)}
+#filo .fiArr.no{cursor:default;color:#6f6252;font-size:20px}
+/* móvil en horizontal */
+@media (max-height:500px){#filo .fiBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#filo .fiBocQ{font-size:17px;min-height:2.6em}#filo .fiBack{top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){#filo .fiZ image,#filo .fiLab,#filo .fiBoc,#filo .fiTab,#filo .fiTabla,#filo .fiNota,#filo .fiPap,#filo .fiArr img,#filo .fiArr svg{transition:none}#filo .fiBoc::after,#filo .fiHoja{animation:none}}
+
 </style>
 
 <div class="view hub" id="hub"></div>
@@ -4033,6 +4196,8 @@ body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}
 <div class="view tiendav" id="tienda" hidden></div>
 <div class="view herrv" id="herreria" hidden></div>
 <div class="view puertov" id="puerto" hidden></div>
+<div class="view murov" id="muro" hidden></div>
+<div class="view filov" id="filo" hidden></div>
 <div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
@@ -4425,7 +4590,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
 let VIEW="hub",misY=0,swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",camp:"#camp",home:"#home",m1:"#mis"};
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -4468,10 +4633,10 @@ function NAV(t){
  if(VIEW==="tab")TAB.leave();
  if(VIEW==="tienda")TIENDA.leave();
  if(VIEW==="herreria")HERR.leave();
- if(VIEW==="puerto")PUERTO.leave();
+ if(VIEW==="puerto")PUERTO.leave();if(VIEW==="muro")MURO.leave();if(VIEW==="filo")FILO.leave();
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();else if(t==="puerto")PUERTO.show();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else if(t==="puerto"){PUERTO.fit();PUERTO.focus()}else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();else if(t==="puerto")PUERTO.show();else if(t==="muro")MURO.show();else if(t==="filo")FILO.show();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else if(t==="puerto"){PUERTO.fit();PUERTO.focus()}else if(t==="muro"){MURO.fit();MURO.focus()}else if(t==="filo"){FILO.fit();FILO.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -8949,7 +9114,7 @@ function spawnBasics(){const pts=Math.min(...TVA().map(a=>a.pts)),cands=TVA().ma
 function nextRound(){G.round++;G.endInfo=null;G.last=null;G.aiDone=[];log(`Ronda ${G.round} · ${tod()}.`,"rd");G.needEv=true;G.phase="event";G.ev=null;ambushEnter()}
 /* La Tienda renueva su surtido al ganar, perder o abandonar una misión; abandonar solo cuenta con 4 rondas completas
    (G.round es la ronda en curso: 5 o más). G.shopDone evita renovarla dos veces por la misma partida. */
-function shopTick(quit){if(G.shopDone||(quit&&G.round<5))return;G.shopDone=1;try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}   /* Herrería: los encargos quedan listos */
+function shopTick(quit){if(G.shopDone||(quit&&G.round<5))return;G.shopDone=1;try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}   /* Herrería: los encargos quedan listos */
 function checkOver(){if(G.phase==="setup"||G.phase==="deploy"||G.over)return;
  if(G.boss&&!G.bossDown&&!G.units.some(u=>u.boss&&u.hp>0)){G.bossDown=true;log("El Heraldo del Umbral desaparece de la mesa.","ok")}
  if(G.heroes.length&&!liveHeroes().length){G.over="lost";shopTick();log("Todos los héroes están inconscientes a la vez: derrota. Hay que repetir el capítulo.","bad")}}
@@ -11433,16 +11598,16 @@ const IC={
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir a las campañas",p:[155,380,160,445,60,50],go:"camp"},
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
- {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95]},
- {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130]},
+ {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
+ {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
  {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
-const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
- filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",
+const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",
+
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
  heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -11471,6 +11636,8 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="muro"){NAV("muro");return}
+ if(z.go==="filo"){NAV("filo");return}
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
@@ -12336,6 +12503,290 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
 return{build,fit,leave(){if(built){hot(-1);clearInterval(typ);q(".puBoc").classList.remove("on")}},
  show(){build();fr=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="puerto")habla()},450)},
  focus(){const b=q(".puBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* EL MURO · CUARTEL DE LOS CUSTODIOS (2026-12-03). Vista #muro, desde «El Muro» del hub.
+   Elección de Nacho sobre la maqueta (docs/notas/web-diseno.md §17): lámina I, oficial «barbudo» (Orsen Valdrake, Voz del Muro),
+   guardias de armadura negra, emblema «La Cerradura» en escudos y estandartes, tono frío, cartela abajo, los guardias responden.
+   El DIÁLOGO con la Voz todavía NO existe: al pasar por él se ilumina con su nombre y cargo; al pulsarlo, de momento, cambia la frase.
+   Cambio 2026-12-03 (Nacho): los guardias no llevan rótulo al pasar (solo brillo; al pulsarlos siguen contestando) y las frases
+   de la Voz no mencionan hablar ni dialogar (aún no hay diálogo).
+   Cuando se implemente, el punto de entrada es act("habla").
+   Imágenes NO incrustadas: img/muro/sala.jpg (1792×768; oficial, guardias y emblema van pintados dentro; tools/muro-montaje.ps1)
+   y img/muro/emblema.png (silueta para la cartela).
+   API: MURO.build/fit/show/leave/focus. */
+const MURO=(()=>{
+const W0=1792,H0=768,VIS=[130,1662];
+const VOZ="Orsen Valdrake",CARGO="Voz del Muro";
+/* Zonas en px de la lámina: 0 = la Voz, 1 y 2 = los guardias. Si cambia la lámina, hay que medirlas otra vez. */
+const Z=[{k:"habla",n:VOZ,t:CARGO,poly:"752,262 800,236 912,236 962,262 1000,336 990,468 728,468 722,336",lab:[860,128],aria:VOZ+", "+CARGO},
+ {k:"g0",poly:"168,90 205,90 230,190 330,180 372,300 425,335 422,545 380,700 185,722 160,560 162,300",aria:"Custodio de guardia, a la izquierda"},
+ {k:"g1",poly:"1352,70 1392,70 1400,190 1490,172 1560,290 1640,330 1650,560 1575,740 1350,705 1338,420",aria:"Custodio de guardia, a la derecha"}];
+const FRASES=["Habéis cruzado medio barrio y dos puestos de guardia para llegar a esta mesa. Espero que el motivo lo merezca.",
+ "El Muro vigila. Vosotros, de momento, solo estorbáis.",
+ "Todo lo que ocurre a este lado de la Línea Blanca acaba sobre esta mesa. Vosotros también."];
+const GUARDIA=["Alto. Las manos donde pueda verlas.","Con la Voz. Con nosotros no se habla.","…"];
+let built=false,typ=0,fr=0,gf=0;
+const el=()=>document.getElementById("muro"),q=s=>el().querySelector(s);
+function html(){const src="img/muro/sala.jpg";
+ return`<div class="muBg" aria-hidden="true"></div>
+<div class="muStage"><img class="muImg" src="${src}" width="${W0}" height="${H0}" alt="">
+<svg class="muZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="muLit"><feComponentTransfer><feFuncR type="linear" slope="1.22"/><feFuncG type="linear" slope="1.18"/><feFuncB type="linear" slope="1.1"/></feComponentTransfer></filter><filter id="muSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+${Z.map((z,i)=>`<mask id="muCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><polygon points="${z.poly}" fill="#fff" filter="url(#muSoft)"/></mask>`).join("")}</defs>
+${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0}" mask="url(#muCp${i})" filter="url(#muLit)"/><polygon class="muHit" points="${z.poly}" data-mu="${z.k}" data-i="${i}" tabindex="0" role="button" aria-label="${z.aria}"/></g>`).join("")}</svg>
+${Z.map((z,i)=>z.lab&&`<div class="muLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true"><b>${z.n}</b><i>${z.t}</i></div>`).filter(Boolean).join("")}</div>
+<div class="muVig" aria-hidden="true"></div>
+<button class="muBack" type="button" data-mu="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<div class="muBoc" aria-live="polite"><span class="muBocN"><i class="muSig" aria-hidden="true"></i><span class="muBocQuien"></span></span><span class="muBocQ"></span></div>`}
+/* La lámina cubre la pantalla sin recortar la franja VIS (de un guardia al otro). */
+function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
+ q(".muStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}
+function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".muLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+/* Cartela fija (como la de la Herrería y el Puerto): aparece al entrar y no se va. */
+function di(h,n,c){const b=q(".muBoc"),t=q(".muBocQ");clearInterval(typ);b.classList.add("on");
+ q(".muBocQuien").innerHTML=`${n}<small>· ${c}</small>`;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
+ typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
+const habla=()=>di(FRASES[fr++%FRASES.length],VOZ,CARGO);
+function act(k){if(k==="habla")habla();else if(k==="g0"||k==="g1")di(GUARDIA[gf++%GUARDIA.length],"Custodio","de guardia");else if(k==="back")NAV("hub")}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-mu]");if(b)act(b.dataset.mu)});
+ E.addEventListener("pointerover",e=>{const h=e.target.closest(".muHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("focusin",e=>{const h=e.target.closest(".muHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".muHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.mu)}});
+ q(".muImg").addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,leave(){if(built){hot(-1);clearInterval(typ);q(".muBoc").classList.remove("on")}},
+ show(){build();fr=0;gf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="muro")habla()},450)},
+ focus(){const b=q(".muBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* EL FILO · CUARTEL Y CONTRATOS (2026-12-03). Vista #filo, desde «El Filo» del hub.
+   Elección de Nacho sobre la maqueta (docs/notas/web-diseno.md §18): lámina I (sala de la torre), la Voz es el ogro y se llama
+   Dagan Thorne, tono brutal y seco, tablón «en el muro, con farol», avisos cortos + hoja de lectura al lado, el pergamino de la Tienda teñido
+   según quién lo clava (Nacho probó nueve papeles distintos y prefirió volver a este), aceptar = arrancar el aviso (máximo 3), peligro con calaveras, sello del remitente, los avisos rotan al
+   volver de cada misión, cada aviso dice cómo se cumple y el soldado suelta rumores. Sin «favor del remitente».
+   ESCALAFÓN (petición de Nacho): algunos encargos son de un gremio (gr: "filo" | "muro" | "mercado") y dan puntos en su escalafón.
+   En el tablón hay SIEMPRE al menos dos encargos de gremio. Los rangos y lo que cuesta cada uno NO están decididos todavía:
+   aquí solo se guardan y se muestran los puntos.
+   TODAVÍA NO EXISTE: cumplir un encargo (ni dentro de una misión ni como escaramuza). Cuando se haga, usar FILO.cumplir(id).
+   La Voz no ofrece nada aún: al pulsarla cambia la frase (entrada futura: act("voz")).
+   Guardado: localStorage psn-filo-v1 = {tab:[{id,cad}|null ×8], tom:[id…], esc:{filo,muro,mercado}}.
+   Imágenes NO incrustadas: img/filo/sala.jpg (1792×768, tools/filo-montaje.ps1), tablon.jpg, jiron1-3.png (el aviso arrancado), lacre.png;
+   y de otras vistas: img/tienda/hoja.png (aviso) e img/ficha/papel-contrato.png (hoja de lectura).
+   API: FILO.build/fit/show/leave/focus · FILO.tick() (fin de misión: caducan avisos y llegan otros) · FILO.cumplir(id). */
+const FILO=(()=>{
+const W0=1792,H0=768,VIS=[0,1770],KEY="psn-filo-v1",MAXT=3,N=8;
+const VOZ="Dagan Thorne",CARGO="Voz del Filo";
+/* Zonas en px de la lámina YA RECORTADA: 0 = el tablón, 1 = la Voz, 2 = el soldado. */
+const Z=[{k:"tablon",n:"Tablón de encargos",t:"Avisos clavados",poly:"4,28 40,18 506,186 502,502 28,602 4,592",lab:[262,612],aria:"Abrir el tablón de encargos"},
+ {k:"voz",n:VOZ,t:CARGO,poly:"985,168 1048,168 1092,268 1172,332 1202,560 1252,768 868,768 880,560 892,332 950,282",lab:[1022,62],aria:VOZ+", "+CARGO},
+ {k:"sol",poly:"1568,358 1652,368 1702,452 1742,600 1650,768 1470,768 1458,560 1520,452",aria:"Soldado del Filo, fuera de servicio"}];
+const FRASES=["Para vosotros no tengo nada. Todavía. Cuando lo tenga, lo sabréis porque os mandaré llamar.",
+ "Los contratos de verdad se ganan. Mirad el tablón, haced recados y dejad de ocupar mi suelo.",
+ "No me miréis así. El día que el Filo os necesite, no os va a gustar el encargo."];
+const RUMOR=["El aviso del lacre gris nadie de la compañía lo toca. Por algo será.","Si vais a por el gato, llevad guantes. Lo digo por experiencia.",
+ "La Voz no contrata a nadie que no haya arrancado antes un papel de ese tablón.","Los papeles con lacre rojo cuentan para el escalafón. Los demás solo dan de comer."];
+/* ---------- iconos ---------- */
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
+const MI={ling:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l4 9H3z" fill="#9aa3ad" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 8l2 9M17 8l-2 9" stroke="#2b1d12" stroke-width="1" fill="none"/></svg>',
+ ascua:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#e0703a" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+ esq:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2l6 8-3 12-7-9z" fill="#7d93c8" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 2l3 20M7 13l10-3" stroke="#2b1d12" stroke-width="1" fill="none"/></svg>'};
+const MN={ling:["lingote de hierro","lingotes de hierro"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
+/* sello de quien encarga (trazo de tinta); los tres gremios usan el mismo dibujo que su punto del hub */
+const SG={tienda:'<path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 016 0v2"/>',forja:'<path d="M4 8h11v3a4 4 0 01-4 4H9M15 9h5M8 15v3M5 20h9"/>',
+ jarra:'<path d="M6 6h9v13H6zM15 9h3v6h-3M9 9v7M12 9v7"/>',casa:'<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/>',
+ ancla:'<path d="M12 7v13M9 10h6M5 14a7 7 0 0014 0"/><circle cx="12" cy="5" r="2"/>',nada:'<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.500 1.200-1.500 2.500M12 17v.5"/>',
+ llave:'<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18.500 18.500l2-2"/>',campana:'<path d="M6 17h12l-1.500-3V10a4.500 4.500 0 00-9 0v4zM10.500 20a1.500 1.500 0 003 0M12 3v2"/>',
+ hoja:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l8-8"/>',
+ filo:'<path d="M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3"/>',
+ muro:'<path d="M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4"/>',
+ mercado:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'};
+const sg=(k,c)=>`<span class="fiSg${c?" "+c:""}"><svg viewBox="0 0 24 24" aria-hidden="true">${SG[k]}</svg></span>`;
+const GR={filo:"el Filo",muro:"el Muro",mercado:"el Mercado"},GRN={filo:"Filo",muro:"Muro",mercado:"Mercado"};
+const SIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 00-5 5c0 2 1 3.500 2 4.500L8 15c-3 1-5 2.500-5 6h18c0-3.500-2-5-5-6l-1-2.500c1-1 2-2.500 2-4.500a5 5 0 00-5-5z"/></svg>';
+const CLAVO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M12 4v13l-1.500 4M10 8h4"/></svg>';
+/* ---------- encargos ----------
+   pap = tinte del papel (clase p-<pap> de filo.css) · let = letra ("" escribano, "mano", "nino") · gr = gremio que da escalafón (pt puntos)
+   pel = peligro 1-3 · modo "m" se cumple durante una misión / "e" escaramuza propia · cad = misiones que aguanta clavado.
+   Todo provisional (nombres, cifras y textos): lo validará Nacho. */
+const ENC=[
+ {id:"cajon",t:"Un cajón que no llegó",de:"Brunna",rol:"tendera de La Tienda",sg:"tienda",pap:"libro",
+  ob:"Recuperar el cajón de hebillas perdido en el camino de la frontera.",
+  tx:"Tres semanas esperando un cajón de hebillas y correas. El carretero volvió sin carro y sin recordar haber salido. Quien me lo traiga, cobra. Quien lo abra, no.",
+  oro:60,m:{ling:2},pel:1,modo:"m",cad:3},
+ {id:"brasas",t:"Brasas que no se apagan",de:"Grumnir Mediojo",rol:"herrero",sg:"forja",pap:"piel",let:"mano",
+  ob:"Derrotar a 3 Cultistas del Umbral y traer las brasas de sus incensarios.",
+  tx:"Arden con algo que no es carbón y no se enfrían. Las quiero en mi horno antes de que alguien las apague por miedo. Pago en hierro, que es lo que vale.",
+  oro:20,m:{ascua:2,ling:1},pel:2,modo:"m",cad:2},
+ {id:"bodega",t:"Algo araña bajo la bodega",de:"Odo Barrilete",rol:"tabernero",sg:"jarra",pap:"basto",let:"mano",
+  ob:"Limpiar la bodega de la Taberna de lo que haya anidado dentro.",
+  tx:"Empezó por las ratas. Luego dejaron de oírse las ratas. Ahora se oye otra cosa y los barriles amanecen mordidos por dentro. No bajo ni por el vino bueno.",
+  oro:45,m:{ling:1},pel:1,modo:"e",cad:2},
+ {id:"gato",t:"Mi gato Ceniza",de:"Nela",rol:"8 años, calle de los Tintoreros",sg:"casa",pap:"nina",let:"nino",
+  ob:"Encontrar a Ceniza: gris, le falta media oreja. Se fue hacia la Línea Blanca.",
+  tx:"Se llama Ceniza y es bueno aunque muerde. Mi madre dice que no vaya yo porque de allí la gente vuelve rara. Pago todo lo que tengo y mi piedra azul que brilla de noche.",
+  oro:3,m:{esq:1},pel:1,modo:"m",cad:3},
+ {id:"red",t:"La red vino rota",de:"Marga la Salada",rol:"patrona de la «Tres Viudas»",sg:"ancla",pap:"lona",let:"mano",
+  ob:"Averiguar qué destroza las redes en la bocana del puerto y acabar con ello.",
+  tx:"Cuatro redes en una semana, cortadas como con tijera. Lo que sea no come pescado: lo deja. Los del puerto ponemos el dinero entre todos.",
+  oro:80,m:{ling:2,ascua:1},pel:2,modo:"e",cad:3},
+ {id:"sinfirma",t:"Sin firma",de:"Nadie firma",rol:"lacre gris, sin sello",sg:"nada",pap:"gris",anon:1,
+  ob:"Traer del pueblo vacío cualquier objeto con la marca de la patrulla perdida.",
+  tx:"Se paga bien y se paga en mano. No preguntéis de quién era la patrulla. No enseñéis lo que encontréis a nadie de uniforme, sea del color que sea.",
+  oro:150,m:{esq:2},pel:3,modo:"m",cad:2},
+ {id:"huesped",t:"El huésped de la cuarta",de:"Ilse Corvan",rol:"posadera de La Posada",sg:"llave",pap:"pergamino",
+  ob:"Sacar al huésped de la habitación cuatro sin romper la puerta.",
+  tx:"Nueve días sin salir. Paga puntual, por debajo de la puerta, con monedas que ya no circulan. Y yo no recuerdo haberle dado la llave a nadie.",
+  oro:70,m:{ascua:1},pel:2,modo:"e",cad:2},
+ {id:"campana",t:"La campana suena sola",de:"Hermano Aldous",rol:"campanero de la ermita",sg:"campana",pap:"pergamino",
+  ob:"Pasar una noche en la ermita del camino y averiguar quién toca a difuntos.",
+  tx:"Toca cada noche a la misma hora, y cada noche por un nombre que no figura en mi libro. Yo ya no subo. Subid vosotros, que cobráis por ello.",
+  oro:55,m:{ascua:1},pel:2,modo:"e",cad:3},
+ {id:"hongos",t:"Hongos de sombra",de:"Yeva Raíz",rol:"boticaria",sg:"hoja",pap:"libro",let:"mano",
+  ob:"Recoger seis hongos pálidos de los que crecen a la sombra del Muro.",
+  tx:"Solo salen donde el Muro no deja pasar el sol. Cortadlos con cuchillo, no con la mano, y no los oláis. Si alguno os habla, dejadlo donde está.",
+  oro:35,m:{ling:1,ascua:1},pel:1,modo:"m",cad:3},
+ {id:"carga",t:"Carga de noche",de:"Capitán Nerevan Marfondo",rol:"señor del muelle",sg:"ancla",pap:"pergamino",
+  ob:"Vigilar la descarga de la nave abisal hasta el amanecer.",
+  tx:"Seis cajas. Llegan seis, se guardan seis. No se abren, no se huelen y no se cuentan dos veces. Si necesitáis saber qué llevan, no servís para esto.",
+  oro:100,m:{esq:1},pel:2,modo:"e",cad:2},
+ /* --- de gremio: dan escalafón --- */
+ {id:"desertor",t:"Se busca",de:"Sargento Halda Reyes",rol:"guardia de la torre",gr:"filo",pt:2,pap:"cartel",busca:"Tobías Marr · desertor",
+  ob:"Traer vivo al cabo Tobías Marr, desertor.",
+  tx:"Abandonó su puesto con la paga de media compañía. Se le vio camino de la frontera. Vivo cobra doble: la Voz quiere preguntarle a quién le debía tanto.",
+  oro:120,m:{esq:1},pel:2,modo:"e",cad:4},
+ {id:"paga",t:"La paga del fortín",de:"Intendencia del Filo",rol:"torre del cuartel",gr:"filo",pt:1,pap:"oficial",
+  ob:"Escoltar el arcón de la paga hasta el fortín del camino sin perder una moneda.",
+  tx:"Tres pagas atrasadas y una guarnición con poca paciencia. El arcón pesa y el camino ya no es el que era. Se cuenta al salir y se cuenta al llegar.",
+  oro:90,m:{ling:2},pel:2,modo:"e",cad:3},
+ {id:"faroles",t:"Faroles apagados",de:"Intendencia de los Custodios",rol:"cuartel del Muro",gr:"muro",pt:1,pap:"oficial",
+  ob:"Averiguar quién apaga cada noche tres faroles de la Línea Blanca.",
+  tx:"Siempre los mismos tres y siempre a la misma hora. La guardia jura no ver a nadie. La Orden paga por una respuesta y por discreción, en ese orden.",
+  oro:85,m:{ascua:1,ling:1},pel:2,modo:"m",cad:3},
+ {id:"aceite",t:"Aceite para la Línea",de:"Custodio de abastos",rol:"cuartel del Muro",gr:"muro",pt:1,pap:"oficial",
+  ob:"Llevar el carro de aceite hasta el último puesto de la Línea Blanca.",
+  tx:"El carro sale al anochecer. Los dos últimos no llegaron. No se pide que entendáis por qué: se pide que este llegue.",
+  oro:65,m:{ling:2},pel:1,modo:"e",cad:2},
+ {id:"cobro",t:"Cobro pendiente",de:"Escribanía del Mercado",rol:"por orden de la Voz del Mercado",gr:"mercado",pt:1,pap:"oficial",
+  ob:"Cobrar la deuda del cambista Perrin Olmo o traer algo que valga lo mismo.",
+  tx:"Debe cuarenta y dos piezas desde la feria de otoño y ha dejado de abrir la puerta. La casa no olvida una deuda. Tampoco pregunta cómo se cobra.",
+  oro:95,m:{ling:1},pel:1,modo:"e",cad:3},
+ {id:"pesas",t:"Pesas limadas",de:"Lonja de los gremios",rol:"mesa de pesos y medidas",gr:"mercado",pt:2,pap:"oficial",
+  ob:"Descubrir quién lima las pesas de la lonja y traer una como prueba.",
+  tx:"Cada saco pesa un dedo menos de lo que marca. Alguien se está llevando un dedo de todo lo que se vende en Varek's Hold, y eso es mucho dedo.",
+  oro:110,m:{esq:1,ling:1},pel:2,modo:"m",cad:4}];
+const porId=id=>ENC.find(e=>e.id===id);
+/* ---------- guardado ---------- */
+let S=null;
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+function carga(){if(S)return S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+ if(!S||!Array.isArray(S.tab))S={tab:[],tom:[],esc:{}};
+ S.tom=(S.tom||[]).filter(porId);S.tab=S.tab.slice(0,N).map(x=>x&&porId(x.id)?x:null);while(S.tab.length<N)S.tab.push(null);
+ S.esc=S.esc||{};["filo","muro","mercado"].forEach(k=>S.esc[k]=+S.esc[k]||0);
+ rellena();return S}
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Rellena los huecos del tablón. Garantía: al menos dos avisos de gremio SIN arrancar, de gremios distintos si se puede. */
+function rellena(){
+ const enT=()=>S.tab.filter(Boolean).map(x=>x.id),libre=g=>ENC.filter(e=>!enT().includes(e.id)&&!S.tom.includes(e.id)&&(g===undefined||!!e.gr===g));
+ const pon=(i,e)=>{S.tab[i]={id:e.id,cad:e.cad}};
+ S.tab.forEach((x,i)=>{if(!x){const p=libre();if(p.length)pon(i,azar(p))}});
+ const grem=()=>S.tab.map((x,i)=>x&&porId(x.id).gr&&!S.tom.includes(x.id)?i:-1).filter(i=>i>=0);
+ let tope=4;while(grem().length<2&&tope--){
+  const ya=grem().map(i=>porId(S.tab[i].id).gr);let p=libre(true).filter(e=>!ya.includes(e.gr));if(!p.length)p=libre(true);if(!p.length)break;
+  const com=S.tab.map((x,i)=>x&&!porId(x.id).gr&&!S.tom.includes(x.id)?i:-1).filter(i=>i>=0);if(!com.length)break;
+  pon(azar(com),azar(p))}
+ guarda()}
+/* Fin de misión: cada aviso sin arrancar pierde una misión de plazo; los caducados se van y llegan otros. */
+function tick(){carga();S.tab=S.tab.map(x=>{if(!x||S.tom.includes(x.id))return x;x.cad--;return x.cad>0?x:null});rellena();if(built&&abierto)pinta()}
+/* Para cuando existan las misiones secundarias: da el escalafón del gremio y libera el clavo. (El oro y los materiales los dará quien llame.) */
+function cumplir(id){carga();const e=porId(id);if(!e||!S.tom.includes(id))return null;S.tom=S.tom.filter(x=>x!==id);
+ S.tab=S.tab.map(x=>x&&x.id===id?null:x);if(e.gr)S.esc[e.gr]+=e.pt||1;rellena();if(built&&abierto)pinta();return e}
+
+let built=false,typ=0,fr=0,rf=0,abierto=false,sel=null;
+const el=()=>document.getElementById("filo"),q=s=>el().querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function html(){const src="img/filo/sala.jpg";
+ return`<div class="fiBg" aria-hidden="true"></div>
+<div class="fiStage"><img class="fiImg" src="${src}" width="${W0}" height="${H0}" alt="">
+<svg class="fiZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="fiLit"><feComponentTransfer><feFuncR type="linear" slope="1.25"/><feFuncG type="linear" slope="1.2"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter><filter id="fiSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/></filter>
+${Z.map((z,i)=>`<mask id="fiCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><polygon points="${z.poly}" fill="#fff" filter="url(#fiSoft)"/></mask>`).join("")}</defs>
+${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0}" mask="url(#fiCp${i})" filter="url(#fiLit)"/><polygon class="fiHit" points="${z.poly}" data-fi="${z.k}" data-i="${i}" tabindex="0" role="button" aria-label="${z.aria}"/></g>`).join("")}</svg>
+${Z.map((z,i)=>z.lab&&`<div class="fiLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true"><b>${z.n}</b><i>${z.t}</i></div>`).filter(Boolean).join("")}</div>
+<div class="fiVig" aria-hidden="true"></div>
+<div class="fiBoc" aria-live="polite"><span class="fiBocN">${sg("filo")}<span class="fiBocQuien"></span></span><span class="fiBocQ"></span></div>
+<div class="fiTab" role="dialog" aria-label="Tablón de encargos del Filo" aria-hidden="true"><div class="fiTabF" data-fi="cierra"></div>
+ <div class="fiTs"><div class="fiTabla"></div><aside class="fiLado"></aside></div></div>
+<button class="fiBack" type="button" data-fi="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>El Pie del Muro</span></button>`}
+/* La lámina cubre la pantalla sin recortar la franja VIS (del tablón al soldado); el tablón ampliado cabe entero. */
+function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
+ q(".fiStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ const st=Math.min(W/W0,H/H0)*.985;q(".fiTs").style.transform=`translate(${((W-W0*st)/2).toFixed(1)}px,${((H-H0*st)/2).toFixed(1)}px) scale(${st.toFixed(4)})`}
+function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".fiLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+function di(h,n,c){const b=q(".fiBoc"),t=q(".fiBocQ");clearInterval(typ);b.classList.add("on");
+ q(".fiBocQuien").innerHTML=`${n}<small>· ${c}</small>`;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
+ typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
+const habla=()=>di(FRASES[fr++%FRASES.length],VOZ,CARGO);
+/* ---------- tablón ---------- */
+const mt=(k,n)=>`<span class="fiMt" title="${n} ${MN[k][n>1?1:0]}">${MI[k]}${n}</span>`;
+const paga=e=>`<span class="fiMt" title="${e.oro} de oro">${COIN}${e.oro}</span>`+Object.keys(e.m).map(k=>mt(k,e.m[k])).join("");
+const cal=e=>`<span class="fiCal" title="Peligro ${e.pel} de 3" aria-label="Peligro ${e.pel} de 3">${"☠︎".repeat(e.pel)}</span>`;
+const sello=e=>e.gr?sg(e.gr,"g-"+e.gr):sg(e.sg);
+/* ocho clavos: dos pares a cada lado del farol, que cuelga en medio */
+const POS=[[168,96,-2.4],[382,104,1.6],[672,100,-1.2],[884,92,2.2],[172,392,1.5],[386,398,-2],[668,388,1.8],[880,396,-1.4]];
+function pinta(){carga();const T=q(".fiTabla");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
+ T.innerHTML=S.tab.map((x,i)=>{const[px,py,r]=POS[i];if(!x)return`<i class="fiClavo" style="left:${px+92}px;top:${py+6}px" aria-hidden="true"></i>`;
+  const e=porId(x.id),tom=S.tom.includes(e.id);
+  return`<button class="fiNota p-${e.pap}${e.let?" l-"+e.let:""}${tom?" tom j"+(i%3+1):""}" type="button" data-fi="nota" data-id="${e.id}" style="left:${px}px;top:${py}px;--r:${r}deg" aria-pressed="${sel===e.id}" aria-label="${esc(e.t)}, de ${esc(e.de)}${tom?" (arrancado: lo lleváis vosotros)":""}">
+   <span class="fiPap" aria-hidden="true"></span><span class="fiNc">${sello(e)}${e.busca?`<span class="fiSil">${SIL}</span>`:""}<b class="fiNt">${esc(e.t)}</b><span class="fiNd">${esc(e.busca||e.de)}</span>
+   ${e.gr?`<span class="fiGr g-${e.gr}">Escalafón · ${GRN[e.gr]}</span>`:""}${cal(e)}<span class="fiPg">${paga(e)}</span>${e.gr||e.anon?`<img class="fiLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</span></button>`}).join("")
+  +`<p class="fiPie">El tablón se renueva al volver de cada misión.</p>`;
+ lado()}
+function lado(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);
+ let h=`<div class="fiTira"><span><b>Encargos en curso</b>${[0,1,2].map(i=>`<i class="fiPip${i<S.tom.length?" on":""}"></i>`).join("")}</span>
+  <span class="fiEsc"><b>Escalafón</b>${["filo","muro","mercado"].map(k=>`<span class="g-${k}" title="Puntos en el escalafón de ${GR[k]}">${sg(k)}${GRN[k]} <em>${S.esc[k]}</em></span>`).join("")}</span></div>`;
+ if(e){const tom=S.tom.includes(e.id),et=[e.modo==="m"?"Se cumple durante una misión":"Escaramuza propia"];
+  if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
+  const b=tom?`<button class="fiArr dev" type="button" data-fi="dev">${CLAVO}<span>Volver a clavarlo</span></button>`
+   :S.tom.length>=MAXT?`<span class="fiArr no">Ya lleváis tres encargos</span>`
+   :`<button class="fiArr" type="button" data-fi="arr"><img src="img/filo/lacre.png" alt=""><span>Arrancar del clavo</span></button>`;
+  h+=`<div class="fiHoja p-${e.pap}${e.let?" l-"+e.let:""}"><span class="fiPap" aria-hidden="true"></span><div class="fiHc">${sello(e)}<h3>${esc(e.t)}</h3><p class="fiHd">Encarga: ${esc(e.de)}, ${esc(e.rol)}</p>
+   <p class="fiCarta">${esc(e.tx)}</p><h5>Objetivo</h5><p class="fiOb">${esc(e.ob)}</p><div class="fiEt">${et.map(t=>`<span>${t}</span>`).join("")}</div>
+   <h5>Recompensa ${cal(e)}</h5><div class="fiHp"><span class="fiMt">${COIN}<b>${e.oro}</b>&nbsp;de oro</span>${Object.keys(e.m).map(k=>`<span class="fiMt">${MI[k]}<b>${e.m[k]}</b>&nbsp;${MN[k][e.m[k]>1?1:0]}</span>`).join("")}</div>
+   ${e.gr?`<p class="fiHg g-${e.gr}">${sg(e.gr)}<span><b>+${e.pt||1}</b> en el escalafón de ${GR[e.gr]}</span></p>`:""}
+   <div class="fiFin">${b}<span class="fiFirma">${e.anon?"—":esc(e.de)}</span></div></div></div>`}
+ else h+=`<div class="fiInfo"><h3>El tablón del Filo</h3><p>Cualquiera de Varek's Hold puede clavar aquí un encargo. La compañía se queda su parte y el resto es para quien lo cumpla.</p>
+  <p>Pulsa un aviso para leerlo entero. Para aceptarlo, arráncalo del clavo: podéis llevar tres a la vez.</p>
+  <h4>Con qué se paga</h4><ul><li>${COIN}Oro</li><li>${MI.ling}Lingotes de hierro <i>· templar</i></li><li>${MI.ascua}Ascuas vivas <i>· temple alto y runas</i></li><li>${MI.esq}Esquirlas del Muro <i>· runas mayores</i></li></ul>
+  <h4>Encargos de gremio</h4><p class="fiGl">Los papeles con lacre rojo los clava ${["filo","muro","mercado"].map(k=>`<span class="g-${k}">${sg(k)}${GR[k]}</span>`).join(", ").replace(/, ([^,]*)$/," o $1")}. Además de pagar, suben vuestro puesto en su escalafón.</p>
+  ${S.tom.length?`<h4>En curso</h4><ul>${S.tom.map(id=>{const t=porId(id);return`<li class="cur"><button type="button" data-fi="ver" data-id="${id}">${esc(t.t)} <i>· ${esc(t.de)}</i></button></li>`}).join("")}</ul>`:""}</div>`;
+ q(".fiLado").innerHTML=h}
+function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);pinta();const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");q(".fiBack span").textContent="Volver a la sala";fit();focus()}
+function cierra(){if(!abierto)return;abierto=false;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");q(".fiBack span").textContent="El Pie del Muro";const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
+function act(k,b){
+ if(k==="voz")habla();
+ else if(k==="sol")di(RUMOR[rf++%RUMOR.length],"Soldado del Filo","fuera de servicio");
+ else if(k==="tablon")abre();
+ else if(k==="cierra")cierra();
+ else if(k==="back"){if(abierto)cierra();else NAV("hub")}
+ else if(k==="nota"||k==="ver"){const id=b.dataset.id;sel=sel===id&&k==="nota"?null:id;pinta()}
+ else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)){S.tom.push(sel);guarda();pinta()}
+ else if(k==="dev"&&sel){S.tom=S.tom.filter(x=>x!==sel);guarda();pinta()}}
+function focus(){const b=q(".fiBack");if(b)b.focus({preventScroll:true})}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b)act(b.dataset.fi,b)});
+ E.addEventListener("pointerover",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("focusin",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".fiHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.fi,h)}else if(e.key==="Escape"&&abierto){e.stopPropagation();cierra()}});
+ q(".fiImg").addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,focus,tick,cumplir,leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
+ show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();
 
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */

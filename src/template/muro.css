@@ -1,0 +1,33 @@
+/* ---------- El Muro · cuartel de los Custodios (muro.js) ---------- */
+#muro{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c}
+#muro[hidden]{display:none}
+#muro .muBg{position:absolute;inset:-40px;background:url(img/muro/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#muro .muStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#muro .muImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#muro .muVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: la Voz y los dos guardias se iluminan (la propia lámina recortada y aclarada) */
+#muro .muZ{position:absolute;inset:0;width:1792px;height:768px}
+#muro .muZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#muro .muZ g.on image{opacity:1}
+#muro .muHit{fill:transparent;cursor:pointer;outline:none}
+/* rótulo al pasar: sobre una tablilla oscura, porque detrás hay un mapa claro y faroles */
+#muro .muLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;padding:8px 22px 10px;border-radius:6px;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(217,184,108,.55),0 6px 20px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+#muro .muLab.on{opacity:1;transform:translate(-50%,0)}
+#muro .muLab b{display:block;font:700 30px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8}
+#muro .muLab i{display:block;margin-top:3px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0}
+/* volver */
+#muro .muBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#muro .muBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#muro .muBack:hover,#muro .muBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela de la Voz, centrada abajo como la de la Tienda (tapa el frente del escritorio, que está vacío) */
+#muro .muBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(900px,calc(100% - 400px));min-width:min(520px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#muro .muBoc.on{opacity:1;transform:translate(-50%,0)}
+#muro .muBocN{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#muro .muBocN small{margin-left:8px;font:italic 15px/1 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#bfae86}
+#muro .muSig{flex:0 0 auto;width:24px;height:24px;background:var(--oro);-webkit-mask:url(img/muro/emblema.png) center/contain no-repeat;mask:url(img/muro/emblema.png) center/contain no-repeat}
+#muro .muBocQ{display:block;min-height:2.8em;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#muro .muBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:muLat 1.2s ease-in-out infinite}
+@keyframes muLat{50%{transform:translateY(3px)}}
+/* móvil en horizontal */
+@media (max-height:500px){#muro .muBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#muro .muBocQ{font-size:17px;min-height:2.6em}#muro .muBack{top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){#muro .muZ image,#muro .muLab,#muro .muBoc{transition:none}#muro .muBoc::after{animation:none}}
