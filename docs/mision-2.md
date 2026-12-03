@@ -133,14 +133,14 @@ Usa las tablas de **cofres, peligros y objetos de la Misión 1** (`docs/mision-1
 | 2d6 | Evento | Efecto |
 |---|---|---|
 | 11 | Rama que cae | Un héroe al azar queda Aturdido. |
-| 12 | Savia pegajosa | Un héroe al azar queda Afectado. |
+| 12 | Savia pegajosa | Un héroe al azar queda Debilitado. |
 | 13 | Raíz en la memoria | Un héroe al azar tiene -1 a las tiradas de Fuerza hasta el siguiente evento. |
 | 14 | Derrumbe de ramas | Un héroe al azar sufre D3 heridas. |
 | 15 | Zarzas secas | Un héroe al azar queda Debilitado. |
 | 16 | Memoria falsa | Un héroe al azar tiene -1 a las tiradas de Voluntad hasta el siguiente evento. |
 | 21 | Trampa de raíces | Un héroe al azar sufre D3 impactos. |
 | 22 | Susurros sin voz | Un héroe al azar pierde D3 de poder. |
-| 23 | Polen maldito | Un héroe al azar queda Afligido. |
+| 23 | Polen maldito | Un héroe al azar queda Enfermo. |
 | 24 | Enjambre de sombras | Un héroe al azar queda Aturdido. |
 | 25 | Hilos de olvido | Un héroe al azar tiene -1 a las tiradas de Destreza hasta el siguiente evento. |
 | 26 | Moho gris | Un héroe al azar queda Enfermo. |

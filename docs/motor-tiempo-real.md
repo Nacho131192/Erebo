@@ -70,7 +70,7 @@ Referencia vista: el vídeo de *Harmony Strike*, un *survivors-like* con aldea, 
 | Hub de Varek's Hold y navegación | `hub.js`, `NAV()` en `final-tpl.html` | Entrada y vuelta de la expedición |
 | Puerto · Expediciones | `puerto.js` (`act("barco")`) | Puerta de entrada prevista |
 | Héroes del jugador | `psn-heroes-v1`, `taberna.js`, `creador.js`, `nube.js` (Supabase) | Elegir héroe; leer sus estadísticas; guardar XP al volver |
-| Niveles 1-20 y XP | `docs/niveles-heroes.md`, `taberna.js` (`XPT`, `OPS`) | La XP ganada en la expedición se suma igual que en las misiones |
+| Niveles 1-30 y XP | `docs/niveles-heroes.md`, `taberna.js` (`XPT`, `OPS`) | La XP ganada en la expedición se suma igual que en las misiones |
 | Equipo (armas, armaduras, escudos, accesorios, consumibles) | `equipo-data.json`, `equipo.js` (`EQ`) | Se traduce a números de tiempo real |
 | 30 runas de arma | `equipo.js` (`RUNAS`, con modificadores `m:{…}`) | Modificadores en tiempo real; también las runas ⚓ de Expediciones, que hoy no hacen nada |
 | Herrería y Tienda | `herreria.js`, `tienda.js` | Gastar el oro y los materiales que se traigan |
@@ -137,7 +137,7 @@ Aturdido, Afligido, Enfermo, Debilitado y Afectado pasan a **efectos con duraci�
 - **Aturdido:** no actúa durante X s.
 - **Debilitado:** hace menos daño.
 - **Enfermo:** pierde vida poco a poco.
-- **Afligido y Afectado:** por definir con Nacho.
+- **Afligido y Afectado:** **descartados** (Nacho, 2026-12-03: «no los quiero»). No entran en el motor.
 
 Los nombres en pantalla, en español, como siempre.
 
@@ -277,7 +277,7 @@ Todo con Pollinations y modelos baratos (`flux.2-klein-4b`, `flux.1-schnell`, `z
 7. **Consumibles:** ¿cuántos se llevan y cómo se usan (tecla o botón)?
 8. **Encargos del Filo:** ¿se pueden cumplir en expediciones?
 9. **Varios héroes:** ¿se quiere en el futuro llevar más de uno (otro sistema aparte)?
-10. **Afligido y Afectado:** qué hacen en tiempo real.
+10. ~~Afligido y Afectado: qué hacen en tiempo real.~~ Resuelto el 2026-12-03: Nacho los descarta.
 
 ---
 

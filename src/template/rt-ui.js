@@ -34,8 +34,10 @@ const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
 <div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
-<p class="rtAyuda fuera">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Esc</b> para pausar</p>
+<p class="rtAyuda fuera">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</p>
 <div class="rtHab" hidden></div>
+<div class="rtCin" hidden></div>
+<div class="rtEst" role="status"></div>
 <button class="rtPausa" type="button" data-rt="pausa" aria-label="Pausar la partida" hidden>${ICO}</button>
 <div class="rtObj" hidden></div>
 <p class="rtAviso" role="status"></p>
@@ -102,6 +104,13 @@ function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(m.pwMax){const n=Math.floor(m.pw+1e-6),fr=Math.round((m.pw-n)*8)/8,pv=n+"/"+fr;
   if(pv!==podV){podV=pv;const G=P.querySelectorAll("svg");for(let i=0;i<G.length;i++)G[i].style.setProperty("--l",i<n?1:i===n?fr*.6:0);
    P.title="Poder "+n+" de "+m.pwMax}}}
+/* fase 6c: cinturón de consumibles (Q, E, R, F) y estados del héroe. m = RTS.modelo() */
+let cinV="",estV="";
+function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");
+ if(!m){B.hidden=true;S.innerHTML="";cinV=estV="";return}
+ const cl=String(m.ver);if(cl!==cinV){cinV=cl;B.hidden=!m.L.some(Boolean);
+  B.innerHTML=m.L.map((x,i)=>x?`<button class="rtCb${x.nada?" nada":""}" type="button" data-rt="hab" data-i="${10+i}" style="--tono:${esc(x.tono)}" aria-label="${esc(x.n+", tecla "+x.tecla+". "+x.txt)}"><kbd>${x.tecla}</kbd><b>${esc(x.n)}</b><span class="rtHbT"><b>${esc(x.n)}</b><u>Consumible · un solo uso</u>${esc(x.txt)}</span></button>`:`<span class="rtCb vacio" aria-hidden="true"><kbd>${"QERF"[i]}</kbd></span>`).join("")}
+ const ev=m.st.map(s=>s.n+Math.ceil(s.t)).join("|");if(ev!==estV){estV=ev;S.innerHTML=m.st.map(s=>`<span style="--tono:${esc(s.tono)}">${esc(s.n)} <i>${Math.ceil(s.t)} s</i></span>`).join("")}}
 function rotulo(b,i){if(!E)return;q(".rtCab b").textContent=b||"Expedición";q(".rtCab i").textContent=i||""}
 /* nota de cómo moverse: se va sola en cuanto el jugador echa a andar */
 function ayuda(on){if(E)q(".rtAyuda").classList.toggle("fuera",!on)}
@@ -110,5 +119,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{monta,elige,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV=""}};
+return{monta,elige,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,cinto,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV=""}};
 })();

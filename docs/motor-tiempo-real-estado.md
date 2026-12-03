@@ -29,7 +29,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 | **3 · Combate** | Elegir héroe, atacar, daño, muerte de enemigos y del héroe | ✅ Hecha (equilibrio provisional) |
 | **4 · Mapa de datos y objetivos** | Misión principal y secundaria, salida, victoria y derrota | ✅ Hecha |
 | **5 · Habilidades y hechizos** | Barra de 4 (teclas 1-4), Poder, recargas; una habilidad por clase y los hechizos de Morwen | ✅ Hecha (resto de listas, por tandas) |
-| **6 · Equipo, runas y estados** | Armaduras, escudos, accesorios, consumibles, runas y estados aplicados al combate | ⬜ Sin empezar |
+| **6 · Equipo, runas y estados** | Armaduras, escudos, accesorios, consumibles, runas y estados aplicados al combate | ✅ Hecha en tres tandas (6a armaduras, escudos, reglas de armas y Borrados, nivel · 6b runas y accesorios · 6c estados y consumibles). Cifras provisionales; falta jugarla a mano |
 | **7 · Jefes** | El Heraldo como jefe, con ataques avisados y fases | ⬜ Sin empezar |
 | **8 · Vuelta al hub** | Recompensas (experiencia, oro, materiales), elegir mapa, entrada desde el Puerto | ⬜ Sin empezar |
 | **9 · Pulido** | Animaciones, sonido si se quiere, ajuste fino de cifras y accesibilidad | ⬜ Sin empezar |
@@ -110,8 +110,10 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 Resto de listas de hechizos y de habilidades de cada clase (por tandas); dotes de «una vez por partida» y pasivas de clase; elegir las habilidades en la ficha de la Taberna.
 
 ### Fase 6 · Equipo, runas y estados
-Armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional: decide el jugador) y las 30 runas. Estados con duración en segundos (Aturdido, Debilitado, Enfermo; Afligido y Afectado, por definir). Reglas especiales de armas y unidades (Guardia, Embestida, Impacto, Furioso, Etéreo, Certero…).
-**Aquí se decide cómo suben el Acierto, la Esquiva y la velocidad de ataque con niveles y equipo** (ver apartado 6).
+Armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional: decide el jugador) y las 30 runas. Estados con duración en segundos (Aturdido, Debilitado, Enfermo; **Afligido y Afectado, descartados por Nacho**). Reglas especiales de armas y unidades (Guardia, Embestida, Impacto, Furioso, Etéreo, Certero…).
+**Decidido (2026-12-03):** con el nivel suben el Acierto (+0,5 puntos) y la velocidad de ataque (+1 %); la Esquiva, solo con el equipo. Nivel máximo 30.
+**Hecha la tanda 6a** (detalle en `docs/notas/motor-tiempo-real.md`, última entrada, y en la cabecera de `rt-combate.js`).
+**Hecha la tanda 6b** (las 30 runas y los accesorios; Etéreo solo en el Acechador; tiers de equipo en los niveles 1, 6, 12, 18, 24 y 29). **Hecha la tanda 6c:** estados (Aturdido, Debilitado, Enfermo, Acobardado) y consumibles (teclas Q, E, R y F; se gastan de verdad), en `rt-estados.js`, y **archivar habilidades de enemigo que causen estados, sin asignarlas a nadie**.
 
 ### Fase 7 · Jefes
 El Heraldo como jefe, con ataques avisados (un círculo o un cono que se llena antes del golpe) y fases. **«Desaparece», nunca «muere».**
@@ -208,7 +210,7 @@ Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de la
 - Cada Borrado pega cada 1,8 s; de cada ataque entra como mucho **una herida**, que quita **5 puntos**.
 - Oleadas del mapa de prueba: 8 cada 20 s, creciendo de 3 en 3; mitad tras cumplir la principal.
 
-**Lo que no se usa todavía:** las reglas especiales (Certero, Guardia, Embestida, Furioso, Etéreo…), las armaduras, los escudos, los accesorios y las runas. Todo eso es la fase 6.
+**Desde la tanda 6a** cuentan las reglas de las armas, las armaduras, los escudos y las reglas de los Borrados (cifras en `RTR.NIVEL`, `RTR.EQUIPO`, `RTR.REGLAS`). **Lo que no se usa todavía:** las runas y accesorios de oro, experiencia y cofres (fase 8) y la lista de «sin efecto» del apartado 9.
 
 ---
 
@@ -225,3 +227,11 @@ Regenerado sin placeholders pendientes; sintaxis correcta de todos los archivos 
 - **Preguntas del encargo aún abiertas**: dificultades (5), duración y número de objetivos por mapa (6), consumibles (7), encargos del Filo en expediciones (8), varios héroes (9), Afligido y Afectado en tiempo real (10).
 - **Capturas**: `tools/captura.sh` (Edge sin cabeza) se queda colgado con esta vista y bloquea el servidor local. No usarlo con `#exped`.
 - **Servidor local de pruebas** (`pagina-b`, puerto 8776): a veces se queda colgado al recargar la página grande; basta pedir la página otra vez o relanzarlo.
+
+### Sin efecto en el motor: para trabajarlo cuando el motor esté terminado (encargo de Nacho, 2026-12-03)
+- **Reglas de armas y armaduras:** Anticobertura y Demoler (no hay cobertura); Antirregeneración (ningún Borrado se regenera); Velo, Atrincherado, Reflejar, Defensa contra disparos y Resistencia a hechizos (ningún Borrado dispara ni lanza hechizos); Proteger y Cobertura viva (no hay aliados); Abrigo (no hay terreno peligroso para el héroe); Firme (no hay tiradas de Voluntad); «peso aplastante»; el Espíritu empíreo contra cargas cuerpo a cuerpo.
+- **Runas:** Bolsa, Cronista, Saqueador, Memoria, Tesoro y Fortuna (oro, experiencia, cofres) y las cinco ⚓ (Grumete, Navegante, Cartógrafo, Capitán, Almirante): recompensas, fase 8.
+- **Accesorios:** parpadeo y umbral (teletransporte: falta decidir tecla); danzante; cabrero; rastro claro y sin velos; aprendiz, erudito y archimago; pozo, disciplina y Primer Héroe; estandarte, capitán y valor; sal, obsidiana y Ojo del Silencio; salamandra; y todos los de oro, experiencia, cofres, trampas y tienda.
+- **Consumibles:** Café de centinela, Elixir del temple, Bomba de silencio, Aliento de vuelta.
+- **Estados:** Acobardado existe pero nada lo causa todavía. Ningún Borrado causa estados: hay cinco habilidades archivadas en `RTR.ARCHIVO_ENEMIGOS` para asignarlas cuando Nacho lo diga.
+- **A comprobar jugando:** Vampiro (20 puntos cada 8 s); el Etéreo del Acechador; el héroe Aturdido (se arrastra al 35 %).

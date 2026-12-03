@@ -654,7 +654,6 @@ Esta parte de la tienda es **igual en todas las facciones**. El precio depende d
 |---|---|
 | Debilitado (Impaired) | Al activarse, puede gastar D3 de Poder para quitarse el estado. Las miniaturas Debilitadas (Impaired) obtienen -1 en todas las tiradas de atributo. |
 | Enfermo (Diseased) | Al activarse, debe superar un chequeo de Wil para quitarse el estado. Las miniaturas Enfermas (Diseased) sufren tantas heridas como Poder gasten o pierdan. |
-| Afligido (Afflicted) | Al activarse, debe superar un chequeo de Str para quitarse el estado. Si lo falla, la miniatura sufre 1 herida. |
 | Lisiado (Crippled) | Al activarse, debe superar un chequeo de Dex para quitarse el estado. Las miniaturas Lisiadas (Crippled) mueven la mitad de distancia. |
 
 ## Héroes por facción: tienda y hechizos

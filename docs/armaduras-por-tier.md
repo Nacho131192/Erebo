@@ -62,7 +62,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Mística | Protección mística | La original de la tienda: un amuleto cosido al forro. | Resguardo(6+) | 110 g | 145 g | 205 g |
 | Mística | Túnica bordada | Hilo de plata en el dobladillo. | Resistencia a hechizos(5+) | 100 g | 130 g | 180 g |
 
-## Tier 2 · Curtida (8 armaduras · nivel 5+)
+## Tier 2 · Curtida (8 armaduras · nivel 6+)
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -75,7 +75,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Mística | Manto de ceniza | Se confunde con el humo. | Resguardo(6+), Velo | 165 g | 215 g | 295 g |
 | Mística | Hábito de vigilia | El de quien pasa las noches en vela. | Resguardo(6+), Firme | 155 g | 200 g | 280 g |
 
-## Tier 3 · Selecta (8 armaduras · nivel 10+)
+## Tier 3 · Selecta (8 armaduras · nivel 12+)
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -88,7 +88,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Mística | Túnica de runas | Runas de guarda en cada costura. | Resguardo(5+) | 230 g | 300 g | 415 g |
 | Mística | Faja del asceta | Vendas de entrenamiento escritas con oraciones. | Defensa(2), Resguardo(5+), Pie veloz | 240 g | 310 g | 430 g |
 
-## Tier 4 · Maestra (8 armaduras · nivel 15+)
+## Tier 4 · Maestra (8 armaduras · nivel 18+)
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -101,7 +101,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Mística | Vestiduras del eclipse | Negras por fuera, doradas por dentro. | Resguardo(5+), Resistencia a hechizos(4+) | 340 g | 440 g | 610 g |
 | Mística | Manto de reflejos | El ojo nunca sabe dónde acaba. | Resguardo(5+), Velo | 320 g | 415 g | 575 g |
 
-## Tier 5 · Legendaria (8 armaduras · nivel 17+)
+## Tier 5 · Legendaria (8 armaduras · nivel 24+)
 
 | Tipo | Armadura | Descripción | Perfil | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|

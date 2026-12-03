@@ -214,3 +214,94 @@ Hechizos de Morwen: Acosador de sueños (1; marca, Luchador impredecible cuerpo 
 - «Luchador impredecible» se ha dejado durante 12 s en vez de «una vez».
 - Fuera de esta fase: dotes de «una vez por partida» (Pacto del brujo…), pasivas de clase, Acobardado y demás estados, el resto de listas de hechizos y las otras habilidades de cada clase.
 - **Elegir las habilidades en la ficha de la Taberna** (pendiente, decisión de Nacho).
+
+## 2026-12-03 · Fase 6, decisiones de Nacho y tanda 6a hecha (portátil, SIN SUBIR)
+
+**Decisiones de Nacho al ver el plan de la fase 6:**
+- Se hace en **tres tandas** con parada entre ellas: **6a** armaduras, escudos, reglas de armas y de Borrados, y subida con el nivel · **6b** las 30 runas y los accesorios · **6c** estados y consumibles.
+- **Con el nivel suben el Acierto y, un poco, la velocidad de ataque** («poco entre nivel y nivel»). La Esquiva solo sube con el equipo.
+- **Nivel máximo 30** (antes 20), en todo el juego: `taberna.js` (`NMAX`, `XPT`, `OPS`), `docs/niveles-heroes.md`.
+- **Consumibles: teclas Q, E, R y F** (corregido por Nacho el mismo día: la D es «derecha»), y **se gastan de verdad** de la mochila del héroe (tanda 6c).
+- **Afligido y Afectado, descartados** («no los quiero»). El motor solo tendrá Aturdido, Debilitado y Enfermo (más Acobardado, de las habilidades). Pendiente de preguntar si también se quitan del tablero.
+- **Ningún Borrado causa estados de momento.** Encargo: **inventar alguna habilidad de enemigo que los cause y dejarla archivada, sin ponérsela a nadie**, para asignarla cuando Nacho lo diga (se hace en la 6c, con los estados).
+
+**Tanda 6a, hecha y comprobada simulando** (todo de la casa y provisional; cifras en `RTR.NIVEL`, `RTR.EQUIPO`, `RTR.REGLAS`; la tabla completa de traducción está en la cabecera de `rt-combate.js`):
+- **Nivel:** +0,5 puntos de Acierto por nivel (75 % → 89,5 % en el 30) y +1 % de velocidad de ataque por nivel (+29 % en el 30).
+- **Armadura y escudo:** su Defensa se suma a la del héroe para la Esquiva (tope 75 %). Pesado −10 % de velocidad, Muy pesado −20 %, Pie veloz/Escurridizo +10 %. Desviar/Fortificado, Esquiva, Resguardo/Regeneración, Parada, Represalia, Espinas, Afianzado, Impacto, Último aliento y Bloqueo total (salta solo con media vida o menos).
+- **Armas:** 36 reglas traducidas. Dos manos cuerpo a cuerpo: 20 % más lenta, 30 % más alcance, doble empujón. Dobles («2x»): 15 % más rápidas. «Cargar» = primer golpe tras 2 s sin golpear.
+- **Borrados:** Guardia, Embestida, Impacto, Furioso (al cargar: 1,5 s sin tocar al héroe), Espíritu empíreo (disparos desde más de 9″, −17 %) y **Etéreo** (cada 10-16 s, si está a 5-16″, se desvanece y reaparece 6″ más cerca; luego va a media velocidad 1,5 s).
+- **Sin efecto todavía (decidir con Nacho):** Anticobertura y Demoler (no hay cobertura), Segar (necesita Aturdido: 6c), Antirregeneración (nadie se regenera), Velo, Atrincherado, Reflejar, Defensa contra disparos y Resistencia a hechizos (ningún Borrado dispara ni lanza hechizos), Proteger y Cobertura viva (no hay aliados), Abrigo (no hay terreno peligroso), Firme (no hay tiradas de Voluntad), «peso aplastante» (`crush`), y el Espíritu empíreo contra cargas cuerpo a cuerpo.
+- **Interpretaciones de Claude a revisar:** Amplificador de hechizos / Canal de poder = el Poder se recupera un sexto más deprisa (aquí los hechizos no se tiran); Contraataque = el Borrado que carga tarda 0,6 s más en pegar; el Etéreo, que lo tienen los tres Borrados, hace que la horda cierre antes.
+- **Simulado (10 min de combate por caso, sin IA):** Guerrero nivel 1 → 30 con la misma arma: de 1,36 a 1,76 ataques/s y de 41 a 63 bajas/min. Con armadura pesada + Bastión: Esquiva 50 % → 75 %, daño recibido a la mitad, velocidad ×0,8. Dos manos 1,5 ataques/s; doble 2,14. Bloqueo total y Último aliento saltan una vez. Partida real con horda de 200: sin errores de consola, el Etéreo se ve (ondas moradas).
+- **Sin probar:** jugado a mano; la ventana de subir de nivel de la Taberna con cuatro opciones (niveles 22 y 27).
+- **Archivos:** `rt-combate.js` (reescrito), `rt-reglas.js`, `rt-ia.js` (Etéreo, reglas del Borrado), `rt-mundo.js` (`kEq`), `rt-habilidades.js` (`kPod`), `taberna.js`, `tablero.js`, `expedicion.js` (rótulo).
+
+## 2026-12-03 · Visto bueno a la 6a con tres cambios, y tanda 6b hecha (portátil, SIN SUBIR)
+
+**Cambios de Nacho al dar el visto bueno a la 6a:**
+- **Etéreo: «quítaselo a todos menos a uno».** Lo conserva solo el **Acechador de la Ruptura** (elección de Claude: es el que acecha; se cambia en `RTR.BORRADOS.x.rg`).
+- **Consumibles: Q, E, R y F.**
+- **Tiers de equipo a 30 niveles:** tier 5 en el nivel **24** y **tier 6 en el 29** (el tier 6 aún no tiene objetos: «ya lo implementaremos»). Los intermedios los repartió Claude: tier 2 → 6, tier 3 → 12, tier 4 → 18 (antes 5, 10, 15, 17). `NIVEL` en `equipo.js`; encabezados de `docs/*-por-tier.md` y `docs/equipo-heroes.md`. **Pendiente de confirmar por Nacho el reparto de los tiers 2 a 4.**
+
+**Tanda 6b · las 30 runas y los accesorios** (de la casa, provisional; tabla en la cabecera de `rt-combate.js`, cifras en `RTR.EQUIPO`):
+
+| Runa | En la expedición |
+|---|---|
+| Espina, Espina mayor | 6 natural = Penetración +1 / +2 |
+| Ojo | +17 % de Acierto |
+| Horda | un ataque más contra grupos de 3 o más |
+| Herida | si hiere, una herida más |
+| Quebranto | anula la Guardia del Borrado |
+| Purga | si hiere, ese Borrado no usa Etéreo durante una ronda |
+| Tajo, Muro Roto | 6 natural = Penetración +4 (lo de la cobertura del Muro Roto no tiene efecto) |
+| Perdición | el Borrado evita menos |
+| Gigante | Penetración +2 contra Vida 9 o más |
+| Imparable | ignora el Espíritu empíreo |
+| Pulso | disparando tras 0,5 s parado, +17 % |
+| Ariete | Impacto(1) al cargar |
+| Halcón | +3″ de alcance |
+| Colmillo, Depredador | el primer 6 natural (o los dos primeros) de cada ataque da un impacto más |
+| Vampiro | cada herida causada cura una al héroe, 3 como mucho por ronda (8 s) |
+| Destino Roto | 3 veces por partida, repite la Esquiva de una herida que iba a entrar (salta solo) |
+| Bolsa, Cronista, Saqueador, Memoria, Tesoro, Fortuna | **sin efecto**: oro, experiencia y cofres son la fase 8 |
+| Grumete, Navegante, Cartógrafo, Capitán, Almirante (⚓) | **sin efecto**: recompensas de expedición, fase 8 |
+
+**Accesorios que ya cuentan:** carnero, toro (un dado más en la primera carga) y Ariete Viejo; halcón joven, halcón y Horizonte (+3″, +4″, +9″); colmillo y depredador; rabia y última sangre (un ataque más con la vida baja); pulso firme y francotirador (más de 12″); pluma, viento, Vendaval y deuda (+10 % de velocidad por pulgada); roble, buey y Corazón del Gigante (Vida, ya venía); musgo, trol y Vigilia (cada ronda, 1 herida con X+); chispa y Lágrima del Fénix (se levanta una vez); guardián y bastión (repite los 1 al esquivar); brasa, manantial y Núcleo (Poder); mirada y espanto (los Borrados aciertan menos); hambriento (+1 ataque cuerpo a cuerpo); Pacto (+17 % con todo, empieza con 2 heridas); dado torcido y Destino Roto; eco (+3″ de hechizos).
+
+**Accesorios sin efecto en la expedición (decidir con Nacho):** parpadeo y umbral (teletransporte: necesita una tecla); danzante (movimiento libre tras atacar); cabrero (no hay terreno difícil); rastro claro y sin velos (no hay cobertura); aprendiz, erudito y archimago (aquí los hechizos no se tiran); pozo, disciplina y Primer Héroe; estandarte, capitán y valor (aliados y Voluntad); sal, obsidiana y Ojo del Silencio (ningún Borrado lanza hechizos); víbora y salamandra, herborista, curandero y el «no pociones» del hambriento (tanda 6c); y todos los de oro, experiencia, cofres, trampas y tienda (fase 8 o fuera del combate).
+
+**Simulado (Guerrero nivel 30, 10 min por caso):** Colmillo y depredador +7-9 % de bajas; rabia +11 %; espanto, daño recibido 130 → 72 por minuto; colgante del bastión 130 → 111; Vampiro cura hasta 30 puntos cada 8 s (**muy fuerte; es de tier 5, revisar**); trol cura 38 por minuto; Vendaval velocidad ×1,3; Lágrima del Fénix y Destino Roto saltan una y tres veces; Horizonte lleva la ballesta de 18″ a 27″. Partida real con horda: sin errores de consola.
+**Sin probar:** jugado a mano; un arma con runas forjada de verdad en la Herrería (se probó creando la pieza por código).
+
+## 2026-12-03 · Visto bueno a la 6b con cambios, y tanda 6c hecha: FASE 6 COMPLETA (portátil, SIN SUBIR)
+
+**Cambios de Nacho al dar el visto bueno a la 6b:**
+- **Vampiro:** de 3 a **2 heridas (20 puntos) cada 8 s** (`RTR.EQUIPO.vampiro`). **Pendiente de comprobar jugando.**
+- **Afligido y Afectado, eliminados por completo**, también del tablero, la ficha del héroe, los eventos y los textos. Reparto que hizo Claude (a revisar): evento 12 (Suelo de ceniza / Savia pegajosa) → Debilitado; evento 23 (Viento maldito / Polen maldito) → Enfermo; peligro de cofre 1 → Aturdido, 3-4 → Debilitado. Las partidas guardadas se limpian solas. El Colgante de la salamandra («inmune al fuego») se queda sin efecto.
+- **Tiers de habilidades acordes a los de objetos:** Tier 2 desde el nivel 6 y Tier 3 desde el 12 (antes 5 y 9). `taberna.js`.
+- **Todo lo que no tiene efecto se deja anotado para trabajarlo cuando el motor esté terminado** (lista en `docs/motor-tiempo-real-estado.md`, apartado 9).
+
+**Tanda 6c** (de la casa, provisional). Módulo nuevo `rt-estados.js` (`RTS`); cifras en `RTR.ESTADOS`, `RTR.CONSUMIBLES`, `RTR.ARCHIVO_ENEMIGOS`.
+- **Estados con duración**, para el héroe y los Borrados, con rótulo bajo la vida (héroe) y cerco de color (Borrados):
+  - **Aturdido** (2 s): no ataca ni usa habilidades. El Borrado se queda quieto; el héroe se arrastra al 35 % (interpretación de Claude: quieto del todo en medio de una horda era demasiado).
+  - **Debilitado** (6 s): se mueve a la mitad.
+  - **Enfermo**: el héroe pierde 5 puntos cada 3 s durante 9 s; el Borrado envenenado tira cada 2 s (4+ = 1 herida; si no, se le pasa).
+  - **Acobardado** (4 s, solo Borrados): huye y no ataca. Listo para las habilidades que lo usen; hoy nada lo causa.
+  - La regla **Segar** ya funciona (contra Aturdidos, su defensa se repite).
+- **Consumibles: Q, E, R y F** = los cuatro primeros huecos del cinturón del héroe (`h.inv`). **Se gastan de verdad** (se quitan del héroe de la Taberna y se guarda). Cinturón dibujado abajo a la izquierda, con nota al pasar el ratón. Un segundo entre uno y otro. Las bombas van solas al Borrado más cercano; los señuelos y la Poción del umbral, hacia donde mira el héroe. Nunca fallan.
+  - Con efecto (27): los 7 elixires de combate, 12 bombas y 8 pociones. La tabla, con su texto, está en `RTR.CONSUMIBLES`.
+  - **Sin efecto, no se gastan (4):** Café de centinela (no hay fatiga), Elixir del temple (no hay tiradas de atributo), Bomba de silencio (ningún Borrado lanza hechizos), Aliento de vuelta (no hay compañeros).
+  - Interpretaciones de Claude: Poción de maná = 2 de Poder y la grande 4 (en el tablero son fichas de hechizo); Vino del vencedor = acelerón de 2 s al deshacer un Borrado; Bomba de humo = +17 % de Esquiva dentro; el charco de grasa y el de brea solo afectan a los Borrados; la Bomba de pólvora siempre estalla (en el tablero, con 4+).
+- **Habilidades de enemigo archivadas** (inventadas por Claude; **no las tiene ningún Borrado**). Para dársela a uno: `hab:["nombre"]` dentro de su `rg` en `RTR.BORRADOS`.
+
+| Habilidad | Qué hace |
+|---|---|
+| Toque del Olvido | Al herir al héroe, una de cada tres veces lo deja Debilitado 6 s |
+| Mazazo sordo | Si hiere al héroe cargando, lo deja Aturdido 1,5 s |
+| Aliento de moho | Al herir al héroe, una de cada tres veces lo deja Enfermo 9 s |
+| Grito hueco | Cada 12 s, si el héroe está a 4″ o menos, lo deja Aturdido 1 s |
+| Lodo de ceniza | Cada 10 s, si el héroe está a 3″ o menos, lo deja Debilitado 4 s |
+
+- **Comprobado en partida real** (horda de 200, pestaña con el panel oculto, sin errores de consola): la poción se gasta del héroe y se guarda; el Café no se gasta; 19 consumibles usados uno tras otro con su efecto; rótulos de estado; cuatro de las cinco habilidades archivadas causan su estado al asignarlas a mano (el Mazazo sordo no llegó a saltar: en la prueba ningún Borrado cargaba).
+- **Sin probar:** jugado a mano; el cinturón rellenado desde la Taberna (en la prueba se rellenó por código); el tablero después de quitar Afligido y Afectado (solo se comprobó que la página carga sin errores).
+- **Archivos:** nuevo `rt-estados.js`; `rt-reglas.js`, `rt-combate.js`, `rt-ia.js`, `rt-mundo.js`, `rt-habilidades.js`, `rt-nucleo.js` (teclas), `rt-dibujo.js` (cerco), `rt-ui.js/.css` (cinturón y estados), `expedicion.js`, `build.py`, `final-tpl.html`; por Afligido/Afectado: `tablero.js`, `final-tpl.html`, `data.js`, `manuscrito.js`, `docs/mision-1.md`, `docs/mision-2.md`, `docs/heroes-campana.md`, `docs/notas/reglas.md`, `CLAUDE.md`.

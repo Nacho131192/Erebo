@@ -31,7 +31,7 @@ function despejado(g,x0,y0,x1,y1,d){const n=Math.ceil(d/(CASILLA*.5)),sx=(x1-x0)
 /* A cuántos pasos queda el héroe desde cada casilla (Dijkstra con montículo; en diagonal no se cortan esquinas). */
 function rutas(est){const g=est.ia.rj,{cols,fil,bloq,dist,md,mi}=g;dist.fill(LEJOS);
  let n=0;const mete=(d,i)=>{let k=n++;while(k>0){const p=(k-1)>>1;if(md[p]<=d)break;md[k]=md[p];mi[k]=mi[p];k=p}md[k]=d;mi[k]=i};
- const c0=casilla(g,est.heroe.x,est.heroe.y);dist[c0]=0;mete(0,c0);
+ const T=RTS.blancoIA(est),c0=casilla(g,T.x,T.y);   /* 6c: si hay señuelo, las rutas van a él */dist[c0]=0;mete(0,c0);
  while(n>0){const d=md[0],i=mi[0];n--;
   if(n>0){const ld=md[n],li=mi[n];let k=0;for(;;){let h=2*k+1;if(h>=n)break;if(h+1<n&&md[h+1]<md[h])h++;if(md[h]>=ld)break;md[k]=md[h];mi[k]=mi[h];k=h}md[k]=ld;mi[k]=li}
   if(d>dist[i])continue;const x=i%cols,y=(i/cols)|0;
@@ -44,7 +44,9 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
  if(e.length>=RTR.APARICION.tope)return null;
  const b={tipo,asp:B.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(est.heroe.y-y,est.heroe.x-x),r:B.radio,esc:B.esc,peso:B.peso,vel:B.vel*(.92+est.azar()*.16),
   sem:1+(est.ia.cuenta++*17)%9973,nace:RTR.APARICION.dura,brote:1,ux:0,uy:0,tap:0,fren:0,
-  nombre:B.nombre,cal:B.cal,def:B.def,evita:B.evita,a:B.a,ap:B.ap,hp:B.vida*RTR.COMBATE.herida,hpMax:B.vida*RTR.COMBATE.herida,cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0};b.pang=b.ang;e.push(b);return b}
+  nombre:B.nombre,cal:B.cal,def:B.def,evita:B.evita,a:B.a,ap:B.ap,hp:B.vida*RTR.COMBATE.herida,hpMax:B.vida*RTR.COMBATE.herida,cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
+  /* fase 6a: sus reglas (rg), su Vida de tabla, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
+  vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);return b}
 const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.dist[c]<LEJOS};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
 function sitio(est,donde,p){const A=RTR.APARICION,h=est.heroe,m=est.mapa,az=est.azar;
@@ -62,7 +64,7 @@ function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"a
 function inicia(est){const m=est.mapa;
  est.ia={rj:rejilla(m),tRuta:0,cuenta:0,ol:(m.oleadas||[]).map(o=>({o,prox:o.t||0,k:0})),ap:(m.apariciones||[]).map(a=>({a,hecho:false}))};
  rutas(est)}
-function paso(est,dt){const ia=est.ia,I=RTR.IA,h=est.heroe,g=ia.rj;
+function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /* h: a quién persiguen (el héroe o un señuelo, fase 6c) */
  if(--ia.tRuta<=0){ia.tRuta=I.cadaRuta;rutas(est)}
  /* quién aparece ahora */
  for(const x of ia.ap)if(!x.hecho&&est.t>=(x.a.t||0)){x.hecho=true;suelta(est,x.a,x.a.n||1,"punto",x.a)}
@@ -73,11 +75,20 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=est.heroe,g=ia.rj;
  for(const e of est.borrados){e.px=e.x;e.py=e.y;e.pang=e.ang;
   if(e.nace>0){e.nace-=dt;e.brote=Math.max(0,e.nace/RTR.APARICION.dura);continue}
   const hx=h.x-e.x,hy=h.y-e.y,dh=Math.hypot(hx,hy)||1e-6;let ux=hx/dh,uy=hy/dh,v=e.vel;
+  /* fase 6a · Etéreo (de la casa): cada cierto tiempo se desvanece y reaparece unas pulgadas más cerca del héroe; después anda más despacio un momento */
+  if(e.lento>0){e.lento-=dt;v*=RTR.REGLAS.etereoLento}
+  if(e===h)continue;   /* el cebo no se persigue a sí mismo */
+  if(e.rg.etereo&&!RTS.quieto(e)&&(e.et-=dt)<=0){const K=RTR.REGLAS,P=RTR.COMBATE.pulgada;e.et=1;
+   if(!(e.sinEt>0)&&dh>K.etereoMin*P&&dh<K.etereoMax*P){const s=Math.min(K.etereoSalto*P,dh-e.r-h.r-24),tx=e.x+ux*s,ty=e.y+uy*s;
+    if(s>P&&![[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,tx+o[0],ty+o[1]))){
+     RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:e.r+10,tono:"#4b3a6e",m:120,v:1,dura:.45});RTC.fx(est,{tipo:"onda",x:tx,y:ty,r:e.r+16,tono:"#4b3a6e",m:120,v:1,dura:.55});
+     e.x=e.px=tx;e.y=e.py=ty;e.vx=e.vy=0;e.lento=K.etereoDura;e.et=K.etereoCada[0]+est.azar()*(K.etereoCada[1]-K.etereoCada[0]);continue}}}
   if(dh<e.r+h.r+I.contacto)v=0;                                   /* ya le ha alcanzado: se queda a su lado */
   else if(dh>CASILLA*1.6&&!(dh<I.vista&&despejado(g,e.x,e.y,h.x,h.y,dh))){   /* si le ve en línea recta, va derecho; si no, por el mapa de rutas */const ci=casilla(g,e.x,e.y),cx=ci%cols,cy=(ci/cols)|0,mio=bloq[ci];let mej=mio?LEJOS:dist[ci],bj=-1;
    for(let q=0;q<8;q++){const nx=cx+DX[q],ny=cy+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
+  /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;
   /* tiene delante a otro que está parado (lo apunta rt-mundo.js al empujarse): no empuja. Si solo le estorba por un lado, lo rodea
      por el otro; si le estorban por los dos, ya está encajado en el corro y hace cola. */

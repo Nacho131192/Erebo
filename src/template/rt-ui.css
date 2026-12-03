@@ -139,3 +139,18 @@
 #exped .rtHbT b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
 #exped .rtHbT u{display:block;margin:3px 0 6px;text-decoration:none;font:italic 13.5px/1 "IM Fell English",Georgia,serif;color:#4b3a6e}
 @media (prefers-reduced-motion:reduce){#exped .rtHb>svg,#exped .rtPod path,#exped .rtHbT{transition:none}}
+/* fase 6c: cinturón de consumibles (Q, E, R, F), abajo a la izquierda, y estados del héroe bajo la vida */
+#exped .rtCin{position:absolute;left:22px;bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+#exped .rtCin[hidden]{display:none}
+#exped .rtCb{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:9px;min-height:30px;padding:3px 14px 3px 4px;cursor:pointer;color:var(--tinta);background:#efe3c6;border:1.5px solid var(--tinta);border-radius:15px 4px 14px 5px/5px 14px 4px 15px;box-shadow:2px 3px 0 rgba(40,26,10,.22);font:400 15.5px/1.1 "IM Fell English",Georgia,serif;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+#exped .rtCb:hover,#exped .rtCb:focus-visible{transform:translateX(3px)}
+#exped .rtCb kbd{flex:none;width:22px;height:22px;border-radius:50%;background:var(--tono,var(--tinta));color:#efe3c6;font:700 13px/22px "Cinzel",Georgia,serif;text-align:center}
+#exped .rtCb>b{font-weight:400;white-space:nowrap}
+#exped .rtCb.nada{opacity:.6}
+#exped .rtCb.vacio{cursor:default;opacity:.32;background:none;box-shadow:none;border-style:dashed;padding-right:4px}
+#exped .rtCb .rtHbT{left:calc(100% + 14px);bottom:-6px;transform:translate(-6px,0) rotate(-.6deg)}
+#exped .rtCb:hover .rtHbT,#exped .rtCb:focus-visible .rtHbT{opacity:1;transform:translate(0,0) rotate(-.6deg)}
+#exped .rtEst{position:absolute;left:22px;top:162px;display:flex;gap:8px;pointer-events:none}
+#exped .rtEst span{padding:3px 10px 4px;background:var(--tono,var(--tinta));color:#efe3c6;border-radius:12px 3px 11px 4px/4px 11px 3px 12px;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em}
+#exped .rtEst i{font-style:normal;opacity:.8}
+@media (prefers-reduced-motion:reduce){#exped .rtCb{transition:none}}

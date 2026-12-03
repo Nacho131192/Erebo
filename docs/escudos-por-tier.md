@@ -11,7 +11,7 @@ Versión del 2026-12-02. Propuesta de la casa, siguiendo el mismo sistema que `d
 - **Un escudo por héroe.** Se suma a la armadura (Defensa del escudo + Defensa de la armadura).
 - **Clases:** de serie, el escudo lo compran Bárbaro, Clérigo, Druida, Explorador, Guerrero y Paladín (como en la tienda original). Las rodelas y broqueles ligeros también los pueden comprar **Bardo, Pícaro y Brujo**. Monje, Hechicero y Mago no llevan escudo (tienen la protección mística).
 - **Precio según la Vida del héroe**, como el escudo original: la columna base es para Vida 9; Vida 12 = ×1,3 y Vida 18 = ×1,8 (redondeado a 5 g).
-- **Tiers y nivel mínimo** iguales que las armas: 1 Corriente (nivel 1+), 2 Curtida (5+), 3 Selecta (10+), 4 Maestra (15+), 5 Legendaria (17+). Cuatro escudos por tier y uno por cada Voz.
+- **Tiers y nivel mínimo** iguales que las armas: 1 Corriente (nivel 1+), 2 Curtida (6+), 3 Selecta (12+), 4 Maestra (18+), 5 Legendaria (24+). Cuatro escudos por tier y uno por cada Voz.
 
 ## Reglas de escudo
 
@@ -65,7 +65,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Pavés de leñador | Tablón ancho con patas para clavarlo en el suelo. | Defensa(1), Atrincherado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 95 g | 125 g | 170 g |
 | Escudo grande | Plancha ancha y gruesa que quita fuerza a los golpes que atraviesan armadura. | Fortificado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 70 g | 90 g | 125 g |
 
-## Tier 2 · Curtida (5 escudos · nivel 5+)
+## Tier 2 · Curtida (5 escudos · nivel 6+)
 
 | Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -75,7 +75,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Escudo de corteza | Corteza de árbol viejo que se traga parte de la magia que la toca. | Defensa(1), Resistencia a hechizos(6+) | Bárbaro, Clérigo, Druida, Explorador | 120 g | 155 g | 215 g |
 | Escudo largo | Pavés alto que cubre del hombro a la rodilla. | Escudado | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 110 g | 145 g | 200 g |
 
-## Tier 3 · Selecta (5 escudos · nivel 10+)
+## Tier 3 · Selecta (5 escudos · nivel 12+)
 
 | Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -85,7 +85,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Broquel de duelista | Broquel de esgrima con el borde afilado. | Defensa(1) en cuerpo a cuerpo, Parada(3), Represalia | Las de escudo + Bardo, Pícaro, Brujo | 180 g | 235 g | 325 g |
 | Escudo pintado | Pintado con una cara espantosa que hace dudar a quien apunta. | Esquiva | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 180 g | 235 g | 325 g |
 
-## Tier 4 · Maestra (4 escudos · nivel 15+)
+## Tier 4 · Maestra (4 escudos · nivel 18+)
 
 | Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|
@@ -94,7 +94,7 @@ Pesado y Muy pesado no se acumulan entre armadura y escudo: se aplica solo la pe
 | Escudo espejo | Plata batida que devuelve la luz… y a veces la flecha. | Defensa(2), Desviar(1), Reflejar | Bárbaro, Clérigo, Druida, Explorador, Guerrero, Paladín | 280 g | 365 g | 505 g |
 | Escudo ariete | Frente de bronce en forma de cabeza de carnero. | Defensa(2), Impacto(3), Afianzado(1) | Bárbaro, Guerrero, Paladín | 260 g | 340 g | 470 g |
 
-## Tier 5 · Legendaria (4 escudos · nivel 17+)
+## Tier 5 · Legendaria (4 escudos · nivel 24+)
 
 | Escudo | Descripción | Perfil | Clases | Vida 9 | Vida 12 | Vida 18 |
 |---|---|---|---|---:|---:|---:|

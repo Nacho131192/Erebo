@@ -65,7 +65,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  if(d.coste&&h.pw<d.coste){nota(est,"sin Poder");return}
  /* lo guardado para «el próximo hechizo» solo se gasta en uno que lo aproveche: la Penetración, en uno con impactos; el alcance, en uno con alcance */
  const conImp=d.ef.some(o=>o.k==="impactos"),pr=hech?h.buffs.filter(b=>(b.hechAp&&conImp)||(b.hechAlc&&d.alc)||b.hechPoder):[];
- let t=null;if(d.alc){t=blanco(est,(d.alc+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}
+ let t=null;if(d.alc){t=blanco(est,(d.alc+(hech&&h.eq?h.eq.spellRange||0:0)+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}
  /* se paga y empieza la recarga */
  if(d.coste)h.pw-=d.coste;s.cd=d.rec;if(hech)for(const o of h.todas)if(o.d.tipo==="hechizo"&&o.cd<d.rec)o.cd=d.rec;
  const ap=pr.reduce((a,b)=>a+(b.hechAp||0),0);h.golpe=1;est.hab.ver++;
@@ -85,11 +85,11 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
   h.buffs=h.buffs.filter(b=>!pr.includes(b))}}
 function paso(est,dt,ent){const h=est.heroe;if(!h.todas)return;
  for(const s of h.todas)if(s.cd>0)s.cd=Math.max(0,s.cd-dt);
- if(h.lanz>0&&h.pw<h.pwMax)h.pw=Math.min(h.pwMax,h.pw+dt*h.lanz/RTR.PODER.cada);
+ if(h.lanz>0&&h.pw<h.pwMax)h.pw=Math.min(h.pwMax,h.pw+dt*h.lanz*(h.kPod||1)/RTR.PODER.cada);
  if(h.gastaExtra){h.gastaExtra=0;h.buffs=h.buffs.filter(b=>!b.extra)}
  for(const b of h.buffs)b.t-=dt;if(h.buffs.some(b=>b.t<=0))h.buffs=h.buffs.filter(b=>b.t>0);
  for(const e of est.borrados)if(e.marca>0)e.marca-=dt;
- if(ent&&ent.hab>=0)usa(est,ent.hab);
+ if(ent&&ent.hab>=0&&ent.hab<10&&!RTS.tiene(h,"aturdido"))usa(est,ent.hab);   /* 10 a 13 son los consumibles (rt-estados.js) */
  /* lo que leen el combate y el movimiento */
  let ac=0,es=0,ap=0,ex=0,kv=1;for(const b of h.buffs){ac+=b.acCuerpo||0;es+=b.esq||0;ap+=b.ap||0;ex+=b.extra||0;if(b.vel)kv*=b.vel}
  h.bAcC=ac/6;h.bEsq=es/6;h.bAp=ap;h.bExtra=ex;h.kVel=kv;h.aura=h.buffs.length?h.buffs[h.buffs.length-1].tono:null}

@@ -41,7 +41,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Colgante del herborista | Bolsita de hierbas secas que huele a casa. | Sus pociones curan 1 herida más | 30 g | 36 |
 | Colgante del buhonero | Una llave de carromato que siempre trae algo de regalo. | Un elixir o bomba barato (10 g o menos) gratis por misión | 40 g | 37 |
 
-## Tier 2 · Curtida (nivel 5+)
+## Tier 2 · Curtida (nivel 6+)
 
 ### Anillos
 
@@ -69,7 +69,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Colgante de la niebla | Una perla gris siempre empañada; quien lo lleva se confunde con la bruma. | Los enemigos lo atacan en último lugar si hay otro Héroe igual de cerca | 75 g | 38 |
 | Colgante hambriento | Tiene una boca pequeña que no se sacia. | Maldito: +1 ataque cuerpo a cuerpo, pero no puede recuperar heridas con pociones | 65 g | 40 |
 
-## Tier 3 · Selecta (nivel 10+)
+## Tier 3 · Selecta (nivel 12+)
 
 ### Anillos
 
@@ -95,7 +95,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Colgante de la mirada | Un ojo de vidrio que sostiene la mirada a cualquiera. | Quien lo ataca en cuerpo a cuerpo tiene −1 a impactar la primera vez de cada ronda | 170 g | 39 |
 | Colgante de la deuda | Una moneda partida: la otra mitad la tiene quien te espera. | Maldito: +3″ de movimiento, pero −1 a la Voluntad | 120 g | 40 |
 
-## Tier 4 · Maestra (nivel 15+)
+## Tier 4 · Maestra (nivel 18+)
 
 ### Anillos
 
@@ -121,7 +121,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Colgante de la ausencia | Un marco vacío colgado de una cadena; de lejos, nadie recuerda que estabas ahí. | No puede ser objetivo a más de 12″ | 240 g | 38 |
 | Colgante del espanto | Una máscara pequeña que da más miedo cuanto más se mira. | Quien lo ataca en cuerpo a cuerpo tiene −1 a impactar | 260 g | 39 |
 
-## Tier 5 · Legendaria (nivel 17+)
+## Tier 5 · Legendaria (nivel 24+)
 
 ### Anillos
 
@@ -145,7 +145,7 @@ Versión del 2026-12-02, sobre la lista de efectos aprobada por Nacho (fuera los
 | Núcleo del Olvido | Un trozo de la nada que recuerda por ti cómo seguir. | +3 de Poder máximo y recupera 1 de Poder por ronda | 380 g | 34 |
 | Colgante del Pacto | Da lo prometido y se cobra un poco cada día. | Maldito: +1 a impactar con todo, pero empieza cada misión con 2 heridas | 320 g | 40 |
 
-## Accesorios de las tres Voces (nivel 15+)
+## Accesorios de las tres Voces (nivel 18+)
 
 | Voz | Tipo | Nombre | Descripción | Efecto | Precio |
 |---|---|---|---|---|---:|

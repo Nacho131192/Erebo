@@ -22,7 +22,9 @@ function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>
 const TECLA={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
 const teclas=new Set();
 /* fase 5: teclas 1 a 4 (fila de números o teclado numérico) = habilidades. Cada pulsación cuenta una vez: se apuntan en una cola */
-const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3};let cola=[];
+const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3,
+ /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) */
+ KeyQ:10,KeyE:11,KeyR:12,KeyF:13};let cola=[];
 function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space"),hab:cola.length?cola.shift():-1}}
 addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space"||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;

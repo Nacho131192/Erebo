@@ -8,7 +8,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - **Nacho**. Responde **siempre en español**.
 - Construye la ambientación **Érebo** para D&D 5e / OPR y su propia campaña de seis misiones.
 - Quiere resultados **premium y pulidos**, gráficos a mano (SVG/código) y que le **pregunten** antes de construir. Decide sobre **maquetas** con varias alternativas.
-- Nombres de reglas y habilidades: **en español en todo lo que ve el jugador** (desde 2026-11-23; el motor usa internamente la etiqueta inglesa, `esN`). Estados como el reglamento en español de OPR (Aturdido, Afligido, Enfermo, Debilitado, Afectado).
+- Nombres de reglas y habilidades: **en español en todo lo que ve el jugador** (desde 2026-11-23; el motor usa internamente la etiqueta inglesa, `esN`). Estados como el reglamento en español de OPR (Aturdido, Enfermo, Debilitado; Afligido y Afectado se eliminaron el 2026-12-03).
 - Separar y **etiquetar** siempre reglas **oficiales de OPR** y **de la casa**.
 - **El nombre «Neth» nunca aparece en textos visibles** (se dice «la Ruptura del Muro», «Evento de la Ruptura»). Solo en comentarios/lore interno. Se revela en la misión 6.
 - El Heraldo «desaparece / se desvanece», nunca «muere».
@@ -38,7 +38,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Plan de la campaña I | `docs/campana-1.md` |
 | Lore de Varek's Hold | `docs/varek-hold.md` |
 | Las siete Rupturas | `docs/rupturas.md` |
-| Niveles de héroe (XP y mejoras, 1-20) | `docs/niveles-heroes.md` |
+| Niveles de héroe (XP y mejoras, 1-30) | `docs/niveles-heroes.md` |
 | Héroes, clases, hechizos | `docs/heroes-campana-indice.md` (índice) → `docs/heroes-campana.md` |
 | Ejército de los Borrados | `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md` |
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |

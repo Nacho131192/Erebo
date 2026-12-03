@@ -9,7 +9,7 @@
         EQ.mods(h) (efectos de combate que lee tablero.js) · EQ.sync(h) (Vida y Poder extra, sin sumarlos dos veces).
    El catálogo (equipo-data.json) sale de los documentos con: py tools/equipo.py */
 const EQ=(()=>{
-  const NIVEL={1:1,2:5,3:10,4:15,5:17};   /* tier → nivel mínimo del héroe (tier 0 = armas iniciales) */
+  const NIVEL={1:1,2:6,3:12,4:18,5:24,6:29};   /* tier → nivel mínimo del héroe (tier 0 = armas iniciales). Reajustado a 30 niveles el 2026-12-03 (Nacho: tier 5 en el 24, tier 6 —aún sin objetos— en el 29) */
   const D=%%EQ_DATA%%;
   const tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   /* Una pieza forjada («Base [II · temple 2 · Preciso]») entra en el catálogo la primera vez que se pregunta por ella. */

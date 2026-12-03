@@ -92,7 +92,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Varilla lóbrega | Varita de madera negra, fría incluso en verano. | Distancia 12" | 12", A1, Explosión(3) | 12", A1, PA(1), Explosión(3), Preciso | Varita umbría | 15 g |
 | Zarpas letales contundentes | Garras gruesas que desgarran y quiebran a la vez. | Cuerpo a cuerpo | A2, Letal(3) | A1, PA(1), Letal(3), Preciso, Quebrar | Garras asesinas pesadas | 15 g |
 
-## Tier 2 · Curtida (24 armas · nivel 5+ · 25–45 g)
+## Tier 2 · Curtida (24 armas · nivel 6+ · 25–45 g)
 
 | Arma | Descripción | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---|---:|
@@ -121,7 +121,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Segadera de zarpa | Hoz curva como la uña de una fiera. | Cuerpo a cuerpo | A3, PA(1), Fractura, Preciso | A3, Fractura, Preciso | Hoz de garra | 40 g |
 | Tizona guadañadora | Mandoble curvo para abrirse paso entre muchos. | Cuerpo a cuerpo | A5, PA(2), Letal(3), Triturar | A1, PA(3), Letal(3), Triturar | Gran espada segadora maestra | 25 g |
 
-## Tier 3 · Selecta (24 armas · nivel 10+ · 55–80 g)
+## Tier 3 · Selecta (24 armas · nivel 12+ · 55–80 g)
 
 | Arma | Descripción | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---|---:|
@@ -150,7 +150,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Zarabatana de abanico | Suelta varios dardos con un solo soplo. | Distancia 18" | 18", A3, PA(1), Anticobertura, Oleada | 18", A3, Anticobertura, Oleada, Pinchar | Cerbatana de dispersión rápida | 60 g |
 | Zarpas ponzoñosas | Uñas negras de las que gotea veneno. | Cuerpo a cuerpo | A4, PA(1), Perdición, Quebrar | A3, Perdición, Quebrar | Garras tóxicas | 65 g |
 
-## Tier 4 · Maestra (24 armas · nivel 15+ · 90–130 g)
+## Tier 4 · Maestra (24 armas · nivel 18+ · 90–130 g)
 
 | Arma | Descripción | Tipo | Perfil | Perfil original | Nombre anterior | Precio |
 |---|---|---|---|---|---|---:|
@@ -179,7 +179,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Tizona candente | Espada que deja surcos de ceniza. | Cuerpo a cuerpo | A5, PA(2), Perdición, Pinchar, Preciso | A4, Perdición, Pinchar, Preciso | Espada ardiente | 115 g |
 | Zarpas | Ramas convertidas en garras viejas y terribles. | Cuerpo a cuerpo | A8, PA(3), Oleada, Estocada | A3, PA(2), Oleada, Estocada | Garras de rama maestras | 105 g |
 
-## Tier 5 · Legendaria (24 armas · nivel 17+ · 160–240 g)
+## Tier 5 · Legendaria (24 armas · nivel 24+ · 160–240 g)
 
 Dos por clase. Las 24 son de tienda; cada una la puede comprar un héroe de su clase.
 

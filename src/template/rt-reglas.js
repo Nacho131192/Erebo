@@ -20,11 +20,13 @@ const RTR={
     cal, def, vida, a (golpes por ataque), ap (Penetración): de la tabla. vel, radio, esc, peso y asp: de la casa.
     evita: de la casa (Nacho, 2026-12-03). Parte de los aciertos del héroe que ese tipo de Borrado EVITA. Hoy .2 en los tres: con el
     75 % de Acierto del héroe, el 60 % de sus ataques hace daño. Va por tipo de enemigo para poder hacerlos distintos; sin «evita», se usaría su Defensa.
-    Sus reglas especiales (Guardia, Embestida, Impacto, Furioso, Etéreo, Espíritu empíreo) llegan en la fase 6; «Rápido» ya cuenta como velocidad. */
+    rg: sus reglas especiales de la tabla (fase 6a): guardia (Guardia X), embestida, impacto (Impacto X), furioso, etereo, empireo (Espíritu empíreo).
+    ETÉREO (Nacho, 2026-12-03): en la tabla lo tienen los tres, pero aquí SOLO lo usa el Acechador de la Ruptura («quítaselo a todos menos a uno»).
+    Cómo se traducen: RTR.REGLAS y la cabecera de rt-combate.js. «Rápido» ya cuenta como velocidad. */
  BORRADOS:{
-  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba"},  /* el blandito */
-  acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor"},   /* intermedio, corre (Rápido) */
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,def:5,evita:.2,vida:9,a:12,ap:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor"}    /* grandote y fuerte */
+  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
+  acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{embestida:1,impacto:3,etereo:1,empireo:1}},   /* intermedio, corre (Rápido) */
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,def:5,evita:.2,vida:9,a:12,ap:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
  },
  COMBATE:{
   /* AJUSTES DE EQUILIBRIO (Nacho, 2026-12-03, tras probar las cifras de la tabla tal cual). Solo afectan a lo que se indica. */
@@ -52,6 +54,107 @@ const RTR={
   cadEnemigo:1.8, /* segundos entre ataques de cada Borrado (era 1,3 antes del ajuste de equilibrio) */
   toque:8,        /* a esta distancia del héroe un Borrado ya puede pegarle */
   embDura:.2      /* segundos que dura la embestida de un Borrado al pegar */
+ },
+ /* FASE 6a (2026-12-03). Todo DE LA CASA y PROVISIONAL. */
+ /* NIVEL (decisión de Nacho): con cada nivel sube el Acierto y, un poco, la velocidad de ataque. La Esquiva solo sube con el equipo. Nivel máximo: 30. */
+ NIVEL:{
+  max:30,
+  acierto:.005,   /* Acierto que gana por nivel por encima del 1 (medio punto: 75 % en el nivel 1, 89,5 % en el 30) */
+  ataque:.01      /* velocidad de ataque que gana por nivel por encima del 1 (un 1 %: en el nivel 30 ataca un 29 % más deprisa) */
+ },
+ /* EQUIPO: armaduras, escudos y armas del héroe (lo que devuelve EQ.mods y las reglas de cada arma). */
+ EQUIPO:{
+  esquivaTope:.75,   /* la Esquiva que da la Defensa (ficha + armadura + escudo) nunca pasa de aquí */
+  pesado:.1,         /* Pesado: se mueve un 10 % más despacio; Muy pesado, el doble */
+  pieVeloz:.1,       /* Pie veloz / Escurridizo: un 10 % más deprisa */
+  dosManosCiclo:1.2, /* arma cuerpo a cuerpo a dos manos: tarda un 20 % más entre golpes… */
+  dosManosAlc:1.3,   /* …pero llega un 30 % más lejos… */
+  dosManosEmp:2,     /* …y empuja el doble */
+  dobleCiclo:.85,    /* armas dobles («2x …»): un 15 % menos entre golpes */
+  amplificador:1.17, /* Amplificador de hechizos / Canal de poder: el Poder se recupera un sexto más deprisa (aquí los hechizos no se tiran) */
+  /* tanda 6b: runas y accesorios */
+  quieto:.5,         /* Runa del Pulso / Anillo del pulso firme: segundos parado para que el disparo gane un sexto de Acierto */
+  francotirador:12,  /* Anillo del francotirador: a más de estas pulgadas, +un sexto de Acierto al disparar */
+  pulgadaVel:.1,     /* cada +1″ de movimiento de un accesorio = un 10 % más de velocidad (igual que Pesado, al revés) */
+  vampiro:2,         /* Runa del Vampiro: heridas que puede curar como mucho en cada «ronda» (8 s): 20 puntos. Nacho, 2026-12-03: bajado de 3 a 2; COMPROBAR jugando */
+  bloqueoVida:.5     /* Bloqueo total (una vez por partida): salta solo, la primera vez que iban a herirle con esta parte de la vida o menos */
+ },
+ /* REGLAS de carga y de los Borrados. «Cargar» en tiempo real = el primer golpe tras un rato sin pegar (héroe) o sin tocar al héroe (Borrado). */
+ REGLAS:{
+  cargaHeroe:2,      /* segundos sin golpear cuerpo a cuerpo para que el siguiente golpe del héroe cuente como carga (Embestida, Estocada, Impacto, Perforar) */
+  cargaEnemigo:1.5,  /* segundos sin tocar al héroe para que el siguiente ataque de un Borrado cuente como carga (Embestida, Impacto, Furioso) */
+  contra:.6,         /* Contraataque: el Borrado que carga tarda esto de más en pegar; el héroe golpea primero */
+  empireo:9,         /* Espíritu empíreo: a más de estas pulgadas, los disparos del héroe pierden un sexto de Acierto */
+  etereoCada:[10,16],/* Etéreo: cada cuántos segundos (entre uno y otro) puede desvanecerse un Borrado y reaparecer más cerca */
+  etereoSalto:6,     /* pulgadas que avanza de golpe */
+  etereoMin:5,       /* solo lo hace si está entre estas pulgadas del héroe… */
+  etereoMax:16,      /* …y estas */
+  etereoLento:.5,    /* después se mueve a esta parte de su velocidad… */
+  etereoDura:1.5     /* …durante estos segundos */
+ },
+ /* FASE 6c (2026-12-03): ESTADOS con duración y CONSUMIBLES. Todo DE LA CASA y PROVISIONAL. Afligido y Afectado no existen (Nacho). */
+ ESTADOS:{
+  aturdido:2,         /* segundos que dura cada estado si quien lo causa no dice otra cosa */
+  debilitado:6,
+  enfermo:9,
+  acobardado:4,
+  aturdidoVel:.35,    /* el héroe Aturdido no ataca ni usa habilidades y se mueve a esta parte de su velocidad (un Borrado Aturdido se queda quieto) */
+  debilitadoVel:.5,   /* Debilitado: se mueve a la mitad */
+  enfermoCada:3,      /* héroe Enfermo: pierde una herida de Borrado (COMBATE.danoEnemigo) cada estos segundos */
+  veneno:60,          /* Borrado envenenado (Vasija de bilis): como mucho dura esto… */
+  venenoCada:2,       /* …y cada estos segundos tira: 4+ = 1 herida; si no, se le pasa */
+  zona:3,             /* radio, en pulgadas, de las zonas de las bombas (grasa, brea, humo) y de sus efectos en área */
+  grasa:.5,           /* Charco traidor: los Borrados de dentro van a esta parte de su velocidad */
+  madeja:.67,         /* Madeja pegajosa: −2″ de 6″ */
+  breaCada:2,         /* Vasija de brea: cada estos segundos, cada Borrado de dentro tira un dado por herida que le quede (cada 1 es una herida) */
+  vinoVel:1.5,        /* Vino del vencedor: al deshacer un Borrado, corre así de rápido… */
+  vinoDura:2,         /* …durante estos segundos */
+  consRec:1           /* segundos entre un consumible y el siguiente */
+ },
+ /* Los 31 consumibles del catálogo. k: lo que hace (lo interpreta rt-estados.js); «nada» = aquí no tiene efecto y NO se gasta.
+    alc: alcance en pulgadas (va solo al Borrado más cercano); rondas: cuántas «rondas» de RTR.HABIL.ronda segundos dura (1 si no se dice). */
+ CONSUMIBLES:{
+  "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de Acierto durante 8 s."},
+  "Elixir de la liebre":{k:"mejora",vel:1.2,tono:"#3f6b4a",txt:"Un 20 % más rápido durante 8 s."},
+  "Savia de roca":{k:"mejora",esq:1,tono:"#6b4d30",txt:"+17 % de Esquiva durante 8 s."},
+  "Elixir del halcón":{k:"mejora",masAlc:6,tono:"#a0782a",txt:"+6″ de alcance durante 8 s."},
+  "Vino del vencedor":{k:"vino",tono:"#8a1c12",txt:"El próximo Borrado que deshagas en 8 s te da un acelerón de 2 s."},
+  "Café de centinela":{k:"nada",txt:"Aquí no hay fatiga: no tiene efecto en la expedición."},
+  "Elixir del temple":{k:"nada",txt:"Aquí no hay tiradas de atributo: no tiene efecto en la expedición."},
+  "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"+33 % de Esquiva durante 8 s."},
+  "Elixir del vendaval":{k:"mejora",vel:1.4,tono:"#3f6b4a",txt:"Un 40 % más rápido durante 8 s."},
+  "Sonajero de guerra":{k:"senuelo",alc:12,rondas:3,tono:"#a0782a",txt:"Lanza un señuelo 12″ hacia donde miras: los Borrados van a por él hasta 24 s, o hasta que uno lo alcanza."},
+  "Puño de trueno":{k:"empuja",alc:6,empuja:6,tono:"#4b3a6e",txt:"El Borrado más cercano (6″) y los que tenga a 3″ salen despedidos 6″."},
+  "Charco traidor":{k:"zona",zona:"grasa",alc:12,rondas:3,tono:"#6b4d30",txt:"Charco de grasa (3″) bajo el Borrado más cercano (12″): quien lo pisa va a media velocidad. Dura 24 s."},
+  "Vasija de bilis":{k:"veneno",alc:9,tono:"#3f6b4a",txt:"Envenena al Borrado más cercano (9″) y a los que tenga a 3″: cada 2 s, 4+ es una herida; si no, se les pasa."},
+  "Sol de bolsillo":{k:"ciega",alc:9,tono:"#a0782a",txt:"El Borrado más cercano (9″) y los que tenga a 3″ aciertan un 17 % menos durante 8 s."},
+  "Bomba de pólvora":{k:"polvora",alc:9,ap:1,explosion:3,tono:"#8a1c12",txt:"Un impacto con Penetración 1 al Borrado más cercano (9″) y a otros dos a 3″ de él."},
+  "Bomba de humo":{k:"humo",rondas:3,tono:"#6b6b6b",txt:"Nube de humo (3″) a tus pies durante 24 s: dentro tienes +17 % de Esquiva."},
+  "Bomba fantasma":{k:"senuelo",alc:6,rondas:3,tono:"#4b3a6e",txt:"Lanza un fantasma 6″ hacia donde miras: los Borrados van a por él hasta 24 s, o hasta que uno lo alcanza."},
+  "Vasija del zumbido":{k:"aturde",alc:12,vidaMax:9,tono:"#a0782a",txt:"Aturde 2 s al Borrado más cercano (12″) y a los que tenga a 3″, si tienen menos de 9 de Vida."},
+  "Madeja pegajosa":{k:"pega",alc:9,tono:"#6b4d30",txt:"El Borrado más cercano (9″) y los que tenga a 3″ van un tercio más despacio durante 8 s."},
+  "Vasija de brea":{k:"zona",zona:"brea",alc:12,rondas:3,tono:"#8a1c12",txt:"Charco de fuego (3″) bajo el Borrado más cercano (12″): cada 2 s hiere a los que estén dentro. Dura 24 s."},
+  "Bomba de silencio":{k:"nada",txt:"Ningún Borrado lanza hechizos todavía: no tiene efecto en la expedición."},
+  "Cebo de manada":{k:"cebo",alc:9,tono:"#4b3a6e",txt:"Durante 8 s los demás Borrados van a por el más cercano (9″) en vez de a por ti."},
+  "Poción curativa":{k:"limpia",tono:"#3f6b4a",txt:"Pierdes todos tus estados."},
+  "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6″ más allá, hacia donde miras."},
+  "Miel de medianoche":{k:"poder",n:3,txt:"Recuperas 3 de Poder."},
+  "Poción de maná":{k:"poder",n:2,txt:"Recuperas 2 de Poder (en el tablero, una ficha de hechizo)."},
+  "Poción de salud":{k:"cura",n:3,txt:"Recuperas 3 heridas (30 puntos de vida)."},
+  "Aliento de vuelta":{k:"nada",txt:"No hay compañeros que reanimar: no tiene efecto en la expedición."},
+  "Gran poción de maná":{k:"poder",n:4,txt:"Recuperas 4 de Poder (en el tablero, dos fichas de hechizo)."},
+  "Néctar del largo reposo":{k:"poder",n:6,txt:"Recuperas 6 de Poder."},
+  "Gran poción de salud":{k:"cura",n:6,txt:"Recuperas 6 heridas (60 puntos de vida)."}
+ },
+ /* HABILIDADES DE ENEMIGO ARCHIVADAS (encargo de Nacho, 2026-12-03): inventadas por Claude, causan estados al héroe y NO LAS TIENE NADIE.
+    Para dársela a un Borrado: añadir hab:["nombre"] a su rg (arriba, en BORRADOS). al: "herir" (cuando le hace daño), "carga" (cuando le hace daño
+    cargando) o "cerca" (cada «cada» segundos, si el héroe está a «alc» pulgadas). prob: probabilidad; seg: duración (si falta, la de ESTADOS). */
+ ARCHIVO_ENEMIGOS:{
+  "Toque del Olvido":{al:"herir",prob:1/3,estado:"debilitado",txt:"Al herir al héroe, una de cada tres veces lo deja Debilitado 6 s."},
+  "Mazazo sordo":{al:"carga",prob:1,estado:"aturdido",seg:1.5,txt:"Si hiere al héroe cargando, lo deja Aturdido 1,5 s."},
+  "Aliento de moho":{al:"herir",prob:1/3,estado:"enfermo",txt:"Al herir al héroe, una de cada tres veces lo deja Enfermo 9 s."},
+  "Grito hueco":{al:"cerca",cada:12,alc:4,estado:"aturdido",seg:1,txt:"Cada 12 s, si el héroe está a 4″ o menos, lo deja Aturdido 1 s."},
+  "Lodo de ceniza":{al:"cerca",cada:10,alc:3,estado:"debilitado",seg:4,txt:"Cada 10 s, si el héroe está a 3″ o menos, lo deja Debilitado 4 s."}
  },
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */

@@ -1243,7 +1243,7 @@ function posLabel(r){
 }
 function neth(n){const e=DATA.ev.find(x=>x[0]===String(n));return e}
 function evExtra(txt){const x=[];if(/héroe al azar/i.test(txt))x.push("Héroe nº "+R(S.heroes)+" de "+S.heroes);if(/cuadrante al azar/i.test(txt))x.push("Cuadrante "+R(4));if(/D3/.test(txt))x.push("D3 = "+R(3));return x.join(" · ")}
-const PEL=[[1,1,"Afligido","Al activarse debe superar Fuerza para quitárselo; si falla, recibe 1 herida."],[2,2,"Enfermo","Al activarse debe superar Voluntad para quitárselo; recibe tantas heridas como poder gaste."],[3,3,"Afectado","Puede gastar D3 de poder para quitárselo; mientras tanto tiene -1 a todas las tiradas de característica."],[4,4,"Debilitado","Al activarse debe superar Destreza para quitárselo; mientras tanto mueve la mitad."],[5,6,"Ninguno","El aire huele a ceniza, y nada más."]];
+const PEL=[[1,1,"Aturdido","Al activarse se queda quieto y pasa la activación recuperándose."],[2,2,"Enfermo","Al activarse debe superar Voluntad para quitárselo; recibe tantas heridas como poder gaste."],[3,4,"Debilitado","Al activarse debe superar Destreza para quitárselo; mientras tanto mueve la mitad."],[5,6,"Ninguno","El aire huele a ceniza, y nada más."]];
 const ELX=[[1,3,"Trago del campeón","El héroe tiene +1 a impactar hasta el final de la ronda."],[4,5,"Vino del vencedor","La próxima vez que el héroe destruya una unidad enemiga antes del final de la ronda, puede moverse hasta 6\"."],[6,6,"Elixir del temple","El héroe obtiene +2 en su próxima tirada de atributo."]];
 const BMB=[[1,3,"Sonajero de guerra","Coloca un marcador de ruido a 12\". Los enemigos van hacia el marcador más cercano; dura 3 rondas o hasta que uno llegue a 1\"."],[4,5,"Charco traidor","Un círculo de 3\" cuenta como terreno difícil durante 3 rondas."],[6,6,"Vasija del zumbido","Las unidades enemigas a 3\" del punto con Vida menor de 9 quedan Aturdidas."]];
 const POC=[[1,3,"Poción curativa","El héroe u otro a 3\" se quita todos sus estados."],[4,5,"Poción del umbral","El héroe puede colocarse en cualquier punto a 6\" o menos."],[6,6,"Poción de salud","El héroe u otro a 3\" recupera 3 heridas."]];
@@ -1984,9 +1984,9 @@ const TRAD=%%TRAD%%;
 const HF_SEED=[{"name":"Morwen","raza":"Pueblos de Alba","spk":"Acechadores de las sombras","prof":"Brujo","nivel":1,"pts":125,"pb":1,"cal":6,"def":6,"fue":6,"des":6,"vol":4,"hp":9,"hpMax":9,"pw":1,"pwMax":1,"pot":0,"gold":0,"st":[],"img":"","art":"","sk":[{"g":"regla","n":"Matagigantes","k":"","d":"Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."},{"g":"regla","n":"Lanzador(1)","k":"","d":"Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."},{"g":"regla","n":"Pacto del brujo","k":"Dote de clase","d":"Una vez por partida, al activarse, el Héroe sufre 1 herida y después causa 1 herida a una unidad enemiga a 6\" o menos."},{"g":"hab","n":"Pacto de fuerza","k":"Fuerza","d":"El Héroe sufre 1 herida, y el próximo hechizo que lance antes del final de la ronda obtiene PA(+2)."},{"g":"equipo","n":"Ballesta de la mortaja","k":"18\", A3, Certero","d":"Certero: Suma 1 a la tirada para impactar."},{"g":"equipo","n":"Zarpazo silente","k":"A1","d":""}],"c":0}];
 /* Máximo de héroes de la compañía: los cinco asientos de la Taberna (2026-11-30). */
 const HF_MAX=5;
-const HF_ST=[["at","Aturdido"],["af","Afligido"],["en","Enfermo"],["de","Debilitado"],["ac","Afectado"]];
+const HF_ST=[["at","Aturdido"],["en","Enfermo"],["de","Debilitado"]];
 /* Qué hace cada estado (petición de Nacho, 2026-11-20): se muestra al pasar el ratón o al enfocar la pastilla. */
-const HF_STX={at:"Aturdido: al activarse se queda quieto y pasa la activación sin hacer nada para recuperarse. Mientras dura, sus ataques solo impactan con 6.",af:"Afligido: al activarse debe superar una tirada de Fuerza para quitárselo. Si la falla, sufre 1 herida. Su Fuerza va en rojo mientras dura.",en:"Enfermo: al activarse debe superar una tirada de Voluntad para quitárselo. Su Voluntad va en rojo mientras dura.",de:"Debilitado: al activarse debe superar una tirada de Destreza para quitárselo. Mientras dura, mueve solo la mitad.",ac:"Afectado: −1 a todas sus tiradas. Puede gastar D3 de poder para quitárselo."};
+const HF_STX={at:"Aturdido: al activarse se queda quieto y pasa la activación sin hacer nada para recuperarse. Mientras dura, sus ataques solo impactan con 6.",en:"Enfermo: al activarse debe superar una tirada de Voluntad para quitárselo. Su Voluntad va en rojo mientras dura.",de:"Debilitado: al activarse debe superar una tirada de Destreza para quitárselo. Mientras dura, mueve solo la mitad."};
 const HF_STAT=[["cal","Calidad"],["def","Defensa"],["fue","Fuerza"],["des","Destreza"],["vol","Voluntad"]];
 const HF_TABS=[["regla","Reglas"],["hab","Habilidades"],["equipo","Equipo"]];
 /* Explicaciones: resumen propio de reglas comunes de OPR y las de Wakiisen traducidas del texto que dictó Nacho (2026-11-17). */
@@ -2077,7 +2077,7 @@ function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NU
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
 %%NUBE_JS%%
 const hfKo=h=>h.hp<=0;
-const hfDebuff=(h,a)=>(a==="fue"&&h.st.includes("af"))||(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
+const hfDebuff=(h,a)=>(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
 const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();
 const hfExplain=s=>s.d||(s.g!=="equipo"&&HF_GLOS[hfKey(s)])||"";
 /* Perfil de un arma en las cuatro casillas del creador de héroes: RNG (alcance), ATK (dados), AP y SPE (reglas especiales). */
@@ -2117,6 +2117,7 @@ function fabRing(){
 %%RT_IA_JS%%
 %%RT_COMBATE_JS%%
 %%RT_HABIL_JS%%
+%%RT_ESTADOS_JS%%
 %%RT_OBJETIVOS_JS%%
 %%RT_DIBUJO_JS%%
 %%RT_UI_JS%%

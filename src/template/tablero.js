@@ -371,7 +371,7 @@ async function eqStatRetry(gh,fails){const h=heroOf(gh),m=EQ.mods(h),a=actor(gh.
  for(const f of fails){if(!h.st.includes(f.st))continue;let ok=false;
   if(m.attrOnce&&((h.eq.atributos||[])[0]===f.k)&&f.r!==1&&f.r+f.m+1>=h[f.k]&&await eqOffer(gh,"attr",1,`${h.name}: Anillo de la disciplina`,`Has sacado ${f.r} en ${f.label}. Con +1 lo superas.`,"Sumar +1"))ok=true;
   if(!ok&&m.reDie&&await eqOffer(gh,"rd",m.reDie,`${h.name}: repetir un dado`,`Has fallado ${f.label} con un ${f.r}. ¿Repetir el dado?`,"Repetir")){const r=d6();ok=r===6||(r!==1&&r+f.m>=h[f.k]);log(`${h.name} repite el dado de ${f.label}: ${r} → ${ok?"pasa":"falla"}.`,"hr")}
-  if(ok){h.st=h.st.filter(s=>s!==f.st);gh.stNow=(gh.stNow||[]).filter(s=>s!==f.st);if(f.st==="af")h.hp=Math.min(h.hpMax,h.hp+1)}}
+  if(ok){h.st=h.st.filter(s=>s!==f.st);gh.stNow=(gh.stNow||[]).filter(s=>s!==f.st);}}
  hfSync();save();paint()}
 /* Anillo del ojo atento: al activarse, ver qué guarda un cofre cercano. */
 async function eqPeek(gh){const a=actor(gh.id);if(!a||a.ko()||!EQ.mods(a.h).reveal)return;
@@ -387,7 +387,8 @@ function eqDeploy(){G.heroes.forEach(gh=>{const h=heroOf(gh);if(!h)return;const 
  if(m.freeItem){const ks=Object.keys(ITEMS).filter(k=>/^(elx|bmb)_/.test(k)&&(m.freeItem>1||parseInt((EQ.ficha(ITEMS[k].n)||{}).precio)<=10)),k=ks[Math.floor(Math.random()*ks.length)];addItem(h,k);h.inv[h.inv.length-1].eqFree=1;log(`${h.name} recibe gratis: ${ITEMS[k].n} (colgante).`,"ok")}})}
 function actor(id){
  if(id[0]==="h"){const gh=G.heroes.find(x=>x.id===id);if(!gh)return null;const h=heroOf(gh);if(!h)return null;
-  {const m=EQ.mods(h);if(m.immEn||m.immAf)h.st=h.st.filter(s=>!(s==="en"&&m.immEn)&&!(s==="af"&&m.immAf))}
+  /* Afligido y Afectado ya no existen (Nacho, 2026-12-03): se limpian de las partidas guardadas */
+  h.st=h.st.filter(s=>s!=="af"&&s!=="ac");{const m=EQ.mods(h);if(m.immEn)h.st=h.st.filter(s=>s!=="en")}
   const rules=eqRules(wpnRules(hRules(h),hWeapons(h)),h,gh);
   return{id,kind:"h",g:gh,h,name:h.name,q:h.cal,d:h.def,tou:h.hpMax,rules,ws:limW(hWeapons(h),gh),wsAll:hWeapons(h),x:gh.x,y:gh.y,r:11,models:()=>hfKo(h)?0:1,
    sh:()=>h.st.includes("at"),ko:()=>hfKo(h)}}
@@ -678,16 +679,16 @@ function placeHeroes(c){G.hc=c;const s=CC[c-1][0]<300?1:-1,t=CC[c-1][1]<300?1:-1
  G.heroes.forEach((gh,k)=>{const p=tOut([CC[c-1][0]+o[k%4][0]*s,CC[c-1][1]+o[k%4][1]*t]);gh.x=p[0];gh.y=p[1]})}
 
 /* ---------------------------------------------------------------- tiradas */
-/* Tirada de característica de un héroe (Str/Dex/Wil): eventos y Afectado (−1 a todas) cuentan. 6 siempre pasa, 1 siempre falla. */
-function statMod(h,k){let m=0;const ev=G.mod;if(ev&&ev.k==="st"&&ev.s===k&&(ev.h<0||ev.h===HS.indexOf(h)))m+=ev.v;if(h.st.includes("ac"))m-=1;if(k==="des"&&EQ.mods(h).crush)m-=1;{const q=EQ.mods(h);if(k==="vol"){m+=q.vol||0;const me=g=>actor(g.id),t=ghOf(h),a=t&&me(t);
+/* Tirada de característica de un héroe (Str/Dex/Wil): los eventos cuentan. 6 siempre pasa, 1 siempre falla. */
+function statMod(h,k){let m=0;const ev=G.mod;if(ev&&ev.k==="st"&&ev.s===k&&(ev.h<0||ev.h===HS.indexOf(h)))m+=ev.v;if(k==="des"&&EQ.mods(h).crush)m-=1;{const q=EQ.mods(h);if(k==="vol"){m+=q.vol||0;const me=g=>actor(g.id),t=ghOf(h),a=t&&me(t);
  if(a&&G.heroes.some(g=>{const o=g!==t&&me(g);return o&&!o.ko()&&eqm(o).aura&&gap(o,a)<=eqm(o).aura+.01}))m+=1}
  if(q.attrTwo&&(h.eq.atributos||[]).slice(q.attrOnce?1:0).includes(k))m+=1}const g=ghOf(h);if(g)(g.fx||[]).forEach(e=>{if(e.k==="stat")m+=e.v});return m}
 function statTest(h,k,label){const r=d6(),m=statMod(h,k);statUsed(h);
  const ok=r===6||(r!==1&&r+m>=h[k]);return{r,m,ok,k,label,txt:`${label} ${h[k]}+: ${r}${m?(m>0?"+":"")+m:""} → ${ok?"pasa":"falla"}`}}
-const hitMod=(a,melee)=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="hit")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hitm"&&melee)m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hits"&&!melee)m+=ev.v}if(a.kind==="h"&&a.h.st.includes("ac"))m-=1;return m};
-const defMod=b=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="def")m+=ev.v;if(b.kind==="h"&&ev.h===b.g.hi&&ev.k==="defh")m+=ev.v}m+=ruleN(b.rules,"Defense")+(eqm(b).def||0);if(b.kind==="h"&&b.h.st.includes("ac"))m-=1;return m};
+const hitMod=(a,melee)=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="hit")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hitm"&&melee)m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="hits"&&!melee)m+=ev.v}return m};
+const defMod=b=>{let m=0;const ev=G.mod;if(ev){if(ev.k==="def")m+=ev.v;if(b.kind==="h"&&ev.h===b.g.hi&&ev.k==="defh")m+=ev.v}m+=ruleN(b.rules,"Defense")+(eqm(b).def||0);return m};
 const rngMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="rng")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="rngh")m+=ev.v}m+=fxOf(a).filter(e=>e.k==="range").reduce((t,e)=>t+e.v,0)+((has(a,"Highborn")||has(a,"Royal Legion"))?4:0)+(eqm(a).shotRange||0);return m};
-const moraleMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="mor")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="morh")m+=ev.v}if(a.kind==="h"&&a.h.st.includes("ac"))m-=1;return m};
+const moraleMod=a=>{const ev=G.mod;let m=0;if(ev){if(ev.k==="mor")m+=ev.v;if(a.kind==="h"&&ev.h===a.g.hi&&ev.k==="morh")m+=ev.v}return m};
 const inRange=(a,b,w)=>gap(a,b)<=w.rng+rngMod(a)-rngRed(b)+.01;
 /* ¿Puede disparar a b con el arma w? A tiro y a la vista. Indirect: con Mantener puede disparar sin línea de visión
    (las casas no la cortan), pero de noche sigue sin ver más allá de 12″. */
@@ -940,12 +941,12 @@ async function fight(A,B,kind,fo){G.offerIgnore=null;camFrame([[A.x,A.y],[B.x,B.
 /* ---------------------------------------------------------------- eventos de la Ruptura */
 /* Efecto automático de cada evento (las tablas son de la misión; el formato 2d6 es oficial). Lo que aún no existe en el
    prototipo (cuadrantes de terreno, fichas de búsqueda, objetos) queda escrito para resolverlo a mano. */
-const EVX={11:{st:"at"},12:{st:"ac"},15:{st:"de"},23:{st:"af"},24:{st:"at"},26:{st:"en"},14:{wd:1},21:{hit:1},22:{pw:-1},45:{pw:1},
+const EVX={11:{st:"at"},12:{st:"de"},15:{st:"de"},23:{st:"en"},24:{st:"at"},26:{st:"en"},14:{wd:1},21:{hit:1},22:{pw:-1},45:{pw:1},
  13:{m:{k:"st",s:"fue",v:-1}},16:{m:{k:"st",s:"vol",v:-1}},25:{m:{k:"st",s:"des",v:-1}},42:{m:{k:"st",s:"des",v:1}},51:{m:{k:"st",s:"vol",v:1}},54:{m:{k:"st",s:"fue",v:1}},
  32:{m:{k:"def",v:-1},all:1},33:{m:{k:"hit",v:-1},all:1},35:{m:{k:"rng",v:-6},all:1,ter:{k:"cov",n:1,dur:1}},36:{m:{k:"mor",v:-1},all:1},
  41:{m:{k:"morh",v:1}},44:{m:{k:"rngh",v:6}},52:{m:{k:"mov",v:1}},53:{m:{k:"hitm",v:1}},55:{m:{k:"hits",v:1}},56:{m:{k:"defh",v:1}},
  46:{en:1},43:{tok:"place"},62:{tok:"reveal"},31:{ter:{k:"dan",n:2,dur:1},alt:"Aparecen dos zonas de terreno peligroso con forma irregular, en vez de un cuadrante al azar."},34:{ter:{k:"dif",n:2,dur:1},alt:"Aparecen dos zonas de terreno difícil con forma irregular, en vez de un cuadrante al azar."},64:{gold:15},65:{inv:"poc_salud"},61:{inv:"elx_poder"},63:{inv:"bmb_atur"}};
-const ST_N={at:"Aturdido",af:"Afligido",en:"Enfermo",de:"Debilitado",ac:"Afectado"};
+const ST_N={at:"Aturdido",en:"Enfermo",de:"Debilitado"};
 /* El evento 66 (XP) solo puede salir una vez por partida (petición de Nacho, 2026-11-30): si ya salió, se vuelve a tirar. */
 function evPick(){let a,b;do{a=d6();b=d6()}while(G.xpEv&&a*10+b===66);return[a,b]}
 function rollEvent(a,b){const n=a*10+b,e=(DATA.ev||[]).find(x=>x[0]===String(n))||[String(n),"Evento","—"],x=EVX[n]||{},hs=liveHeroes();
@@ -1058,9 +1059,8 @@ async function doSec(gh,a){const h=a.h,m=statMod(h,"vol"),pass=x=>x===6||(x!==1&
  finishAction(gh,"sec");save();paint()}
 
 /* ---------------------------------------------------------------- activación de los héroes */
-/* Al activarse, primero los estados (Core Rules: Afligido Fue, Debilitado Des, Enfermo Vol; Aturdido = se queda quieto). */
+/* Al activarse, primero los estados (Core Rules: Debilitado Des, Enfermo Vol; Aturdido = se queda quieto. Afligido y Afectado, quitados el 2026-12-03). */
 function heroStart(gh){const a=actor(gh.id),h=a.h,fails=[],miss=(t,st)=>{if(!t.ok)fails.push({...t,st})};gh.act=1;gh.stc=true;gh.seen=liveUnits().filter(u=>los(u,a)).map(u=>u.id);const out=[];
- if(h.st.includes("af")){const t=statTest(h,"fue","Afligido · Fuerza");out.push(t.txt);miss(t,"af");if(t.ok)h.st=h.st.filter(s=>s!=="af");else{wound(a,1);out.push("1 herida")}}
  if(h.st.includes("de")){const t=statTest(h,"des","Debilitado · Destreza");out.push(t.txt);miss(t,"de");if(t.ok)h.st=h.st.filter(s=>s!=="de")}
  if(h.st.includes("en")){const t=statTest(h,"vol","Enfermo · Voluntad");out.push(t.txt);miss(t,"en");if(t.ok)h.st=h.st.filter(s=>s!=="en")}
  gh.stNow=h.st.slice();   /* Norma de Nacho (2026-12-01): cada estado dura UNA activación; los que tiene ahora se van al terminar esta. Los que reciba durante ella (ya activado) se quedan hasta la siguiente. */
@@ -1430,7 +1430,7 @@ function overModal(){const o=G.over,T=G.tracks||[],won=o==="won",escaped=won&&!G
  const up=won&&typeof TAB!=="undefined"?G.heroes.map(gh=>heroOf(gh)).filter(h=>h&&TAB.pend(h)):[];
  const xs=G.xtra||{},names=[...new Set([...(G.rew||[]).map(r=>r.name),...Object.keys(xs)])];
  const rew=(escaped||names.length)?`<div class="tv-rew">${names.map(n=>{const m=(G.rew||[]).find(r=>r.name===n)||{xp:0,gold:0},e=xs[n]||{g:0,x:0},mo=escaped&&m.xp!==undefined?m:{xp:0,gold:0};
-  return`<div class="tv-rwrow"><b>${esc(n)}</b><span>Misión: +${escaped?mo.xp:0} XP · +${escaped?mo.gold:0} oro</span>${escaped&&mo.mat?`<span>Para la forja: ${esc(mo.mat)}</span>`:""}<span>De cofres y eventos: +${e.x} XP · +${e.g} oro</span><span class="tot">Total: +${(escaped?mo.xp:0)+e.x} XP · +${(escaped?mo.gold:0)+e.g} oro</span></div>`}).join("")}<small>El oro de cofres y eventos ya está en la ficha de cada héroe.${escaped?" Heridas y poder recuperados al máximo.":""}</small>${up.length?`<p class="tv-lvup">${up.map(h=>`<b>${esc(h.name)}</b> sube a nivel ${Math.min(20,TAB.lvOf(h))}`).join(" · ")}. Elegid la mejora en la Taberna.</p>`:""}</div>`:"";
+  return`<div class="tv-rwrow"><b>${esc(n)}</b><span>Misión: +${escaped?mo.xp:0} XP · +${escaped?mo.gold:0} oro</span>${escaped&&mo.mat?`<span>Para la forja: ${esc(mo.mat)}</span>`:""}<span>De cofres y eventos: +${e.x} XP · +${e.g} oro</span><span class="tot">Total: +${(escaped?mo.xp:0)+e.x} XP · +${(escaped?mo.gold:0)+e.g} oro</span></div>`}).join("")}<small>El oro de cofres y eventos ya está en la ficha de cada héroe.${escaped?" Heridas y poder recuperados al máximo.":""}</small>${up.length?`<p class="tv-lvup">${up.map(h=>`<b>${esc(h.name)}</b> sube a nivel ${Math.min(TAB.nmax,TAB.lvOf(h))}`).join(" · ")}. Elegid la mejora en la Taberna.</p>`:""}</div>`:"";
  if(o==="lost")return`<div class="tv-hveil tv-endov"><div class="tv-hscrim"></div><section class="tv-hmod tv-endm lost" role="dialog" aria-modal="true" aria-label="Todos han caído"><p class="tv-lab">Misión I · El pueblo vacío</p><h3 class="tv-endt">Todos han caído</h3><p class="tv-endp">Los héroes han quedado inconscientes a la vez. La misión se reinicia: volvéis al despliegue con los mismos héroes y el pueblo empieza de nuevo.</p><ul class="tv-endl">${rows}<li><span>Rondas jugadas</span><b>${G.round}</b></li></ul><div class="tv-endb"><button type="button" class="tv-btn" data-tv="restart">Reiniciar la misión</button><button type="button" class="tv-ghostb" data-tv="exitm">Salir al selector de misiones</button></div></section></div>`;
  return`<div class="tv-hveil tv-endov"><div class="tv-hscrim"></div><section class="tv-hmod tv-endm ${won?"won":"lost"}" role="dialog" aria-modal="true" aria-label="${ttl}"><p class="tv-lab">Final de la misión I · El pueblo vacío</p><h3 class="tv-endt">${ttl}</h3><p class="tv-endp">${msg}</p>
   <ul class="tv-endl">${rows}<li><span>Rondas jugadas</span><b>${G.round}</b></li><li><span>Enemigos eliminados</span><b>${G.units.filter(u=>u.hp<=0).length}</b></li></ul>${rew}
@@ -2378,7 +2378,7 @@ async function runOps(src,tgt,ops,ctx){const X=(ctx&&ctx.X)||0,id=(ctx&&ctx.id)|
    else{h.pw=Math.min(h.pwMax,h.pw+n);log(`${tgt.name} recupera ${n} de poder (${id}).`,"ok")}hfSync();break}
   case"tok":{if(tgt.kind!=="h")break;const gh=tgt.g,had=tokOf(gh),n=Math.max(0,Math.min(op.n,6-had));gh.tok=had+n;
    log(`${tgt.name} obtiene ${n} ficha${n===1?"":"s"} de hechizo (${id}).${n<op.n?" No puede tener más de 6.":""}`,"ok");break}
-  case"cure":{if(tgt.kind!=="h")break;const st=tgt.h.st,order=["af","en","de","at","ac"];
+  case"cure":{if(tgt.kind!=="h")break;const st=tgt.h.st,order=["en","de","at"];
    if(op.all)tgt.h.st=[];else{const k=order.find(x=>st.includes(x));if(k)tgt.h.st=st.filter(x=>x!==k)}hfSync();log(`${tgt.name} ${op.all?"pierde todos sus estados":"pierde un estado"} (${id}).`,"ok");break}
   case"fx":{const e={...op.e,id};if(e.hero==="@")e.hero=src.id;if(typeof e.v==="string"&&!/^D/.test(e.v))e.v=rollSpec(e.v,X);fxAdd(tgt,e);log(`${tgt.name}: ${id}.`,"ok");break}
   case"hits":await autoHits(id,tgt,rollSpec(op.n,X),op.ap);break;
@@ -2443,7 +2443,7 @@ function actPanel(){const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,A=G.act;
  if(!A){const done=gh.done||[],Lf=freeA(gh),advS=gh.advShot&&a.ws.some(isRanged);
  /* Acción extra (3 de poder): una acción más, con el mismo formato que las demás. */
  const xOn=!!gh.ex,xDis=!xOn&&!(usedA(gh)===2&&canExtra(gh));
- const xHTML=`<button type="button" class="tv-act extra${xOn?" on":""}" data-tv="xtick" data-k="extra" ${xDis?"disabled":""} title="Gasta 3 de poder y hace una acción más."><span class="tv-at">${SVGI(ICO.extra)}<i>3 poder</i></span><b>Acción extra</b>${xOn?"<em>Marcada: 3 de poder al elegirla</em>":xDis?"<em>Tras sus 2 acciones y con 3 de poder</em>":"<small>Una acción más</small>"}</button>`;return`${advS?`<div class="tv-box tv-advs"><b>Ha avanzado: puede disparar</b><p>El disparo va incluido en Avanzar y no gasta otra acción.${Lf>0?" También puede elegir otra acción, pero entonces pierde este disparo.":""}</p><button type="button" class="tv-btn" data-tv="advshot">Disparar tras avanzar</button></div>`:""}${h.st.includes("ac")?`<div class="tv-box"><b>Afectado</b><p>−1 a todas sus tiradas. Puede gastar D3 de poder para quitárselo.</p><button type="button" class="tv-btn sm" data-tv="unimp" ${h.pw<1?"disabled":""}>Gastar D3 de poder</button></div>`:""}
+ const xHTML=`<button type="button" class="tv-act extra${xOn?" on":""}" data-tv="xtick" data-k="extra" ${xDis?"disabled":""} title="Gasta 3 de poder y hace una acción más."><span class="tv-at">${SVGI(ICO.extra)}<i>3 poder</i></span><b>Acción extra</b>${xOn?"<em>Marcada: 3 de poder al elegirla</em>":xDis?"<em>Tras sus 2 acciones y con 3 de poder</em>":"<small>Una acción más</small>"}</button>`;return`${advS?`<div class="tv-box tv-advs"><b>Ha avanzado: puede disparar</b><p>El disparo va incluido en Avanzar y no gasta otra acción.${Lf>0?" También puede elegir otra acción, pero entonces pierde este disparo.":""}</p><button type="button" class="tv-btn" data-tv="advshot">Disparar tras avanzar</button></div>`:""}
   ${Lf<=0?`<p class="tv-note">No hay acciones disponibles${canExtra(gh)?": solo puede seguir con una acción extra (3 de poder).":"."}</p>`:""}<div class="tv-agroups">${(()=>{const T={};ACTS.filter(x=>(x[0]!=="cast"||casterX(a)>0)&&(x[0]!=="sec"||(G.prim&&!G.sec))&&(x[0]!=="chest"||(G.chests||[]).some(c=>c.st==="closed"))).forEach(([k,l,d,mv])=>{const lim=mv?moveLim(a,k):0,near=atkTargets(a).length,noRw=k==="shoot"&&!a.ws.some(isRanged),noT=k==="shoot"&&!noRw&&!liveUnits().some(u=>canShoot(a,u,true)),dis=noRw||noT||(k!=="rest"&&ACOST[k]>Lf)||(k==="chg"&&(near>0||!chargeTargets(a).length))||(k==="atk"&&!near)||(k==="obj"&&!trkNear(a).length)||((k==="adv"||k==="rush")&&trabado(a))||(k==="chest"&&!chestTarget(a))||(k==="sec"&&(!secNear(a)||secFoes().length))||(k==="rev"&&(!reviveTarget(a).length||h.pw<3))||(k==="scu"&&!atkTargets(a).length)||(k==="cast"&&!!castWhy(gh,a))||(k==="rest"&&(done.length>0||h.pw>=h.pwMax));
    const ems=`${k==="chg"&&dis?`<em>${near?"Ya está en contacto: usa Atacar":"Ningún enemigo al alcance (a más de "+CT+")"}</em>`:""}${k==="atk"&&dis&&!near?`<em>Ningún enemigo a ${CT} o menos</em>`:""}${noRw?`<em>Sin armas a distancia</em>`:""}${noT?`<em>Ningún enemigo a tiro y a la vista</em>`:""}${k==="obj"&&dis&&ACOST.obj<=Lf?`<em>${(G.tracks||[]).every(t=>t.on)?"Los dos rastros ya están recuperados":`Ningún rastro a ${CT} o menos`}</em>`:""}${k==="sec"&&dis&&ACOST.sec<=Lf?`<em>${!secNear(a)?"Hay que estar a 3″ o menos del pozo":"Hay enemigos a menos de 5″ del pozo"}</em>`:""}${k==="chest"?chestHint(a,dis):""}${k==="cast"?castHint(gh,a):""}${k==="scu"&&dis?"<em>Solo si un enemigo está trabado con él (a 1″ o menos)</em>":""}${k==="rev"&&dis?`<em>${reviveTarget(a).length?"Necesita 3 de poder":"Ningún héroe inconsciente a 3″ o menos"}</em>`:""}${(k==="adv"||k==="rush")&&dis&&trabado(a)?`<em>Trabado: un enemigo está en contacto. Escabúllete o ataca.</em>`:""}${k!=="rest"&&ACOST[k]>Lf?`<em>Necesita ${ACOST[k]} acciones</em>`:""}`,sub=dis&&ems?ems:`<small>${actShort(k,lim,gh)}</small>`;T[k]=`<button type="button" class="tv-act ${k}" data-tv="act" data-k="${k}" ${dis?"disabled":""} title="${esc(d)}"><span class="tv-at">${SVGI(ICO[k])}<i>${ACOST[k]} acc.</i></span><b>${l}</b>${sub}</button>`});T.extra=xHTML;return ACAT.map(([n,ks])=>{const h=ks.map(k=>T[k]||"").join("");return h?`<div class="tv-agrp"><p class="tv-agl">${n}</p><div class="tv-agrid">${h}</div></div>`:""}).join("")})()}</div>
   ${skillBar(gh,a)}${eqBar(gh,a)}
@@ -2776,8 +2776,7 @@ function act(k,b){const ds=b&&b.dataset||{};
   gh.act=1;const h=heroOf(gh);h.pw-=3;gh.ex=true;gh.exOpen=true;hfSync();log(`${h.name} gasta 3 de poder para una acción extra.`,"hr");break}
  case"toheroes":toHeroes();break;
  case"hero":{const i=+ds.i,gh=G.heroes[i],a=actor(gh.id);if(G.phase!=="heroes"||!a||a.ko()||gh.act===2||(G.cur>=0&&G.cur!==i))return;if(G.cur===i)break;G.cur=i;G.act=null;U.dest=null;U.sel=gh.id;const first=!gh.stc;gh.act=1;if(first)heroStart(gh);if(actor(gh.id).ko()){endAct(gh)}else if(first&&(G.ter||[]).some(z=>z.k==="dan")){U.busy=true;paint();danRoll(gh.id,null).then(()=>{U.busy=false;save();paint()})}else if(first&&has(actor(gh.id),"Wave-Step")){const v=d3();G.act={k:"adv",st:"move",free:true,lim:v,wi:0};log(`${heroOf(gh).name} puede moverse hasta ${v}″ más al activarse (Cresta veloz).`,"hr")}break}
- case"rally":{const gh=G.heroes[G.cur],h=heroOf(gh);h.st=h.st.filter(s=>s!=="at");log(`${h.name} pasa la activación quieto y deja de estar Aturdido.`,"hr");hfSync();endAct(gh);break}
- case"unimp":{const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,v=d3(),lost=Math.min(h.pw,v);h.pw-=lost;if(v>lost)wound(a,v-lost);h.st=h.st.filter(s=>s!=="ac");log(`${h.name} gasta ${v} de poder y deja de estar Afectado${v>lost?` (agotamiento: ${v-lost} heridas)`:""}.`,"hr");hfSync();checkOver();break}
+ case"rally":{const gh=G.heroes[G.cur],h=heroOf(gh);h.st=h.st.filter(s=>s!=="at");log(`${h.name} pasa la activación quieto y deja de estar Aturdido.`,"hr");hfSync();endAct(gh);break}
  case"act":{const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,kk=ds.k;
   if(kk!=="rest"&&ACOST[kk]>freeA(gh)){toast(usedA(gh)>=2&&canExtra(gh)?"Marca primero la acción extra (3 de poder).":freeA(gh)<=0?"No le quedan acciones en esta activación.":`Esa acción necesita ${ACOST[kk]} acciones.`);return}
   gh.exOpen=false;gh.advShot=false;

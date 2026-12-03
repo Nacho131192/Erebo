@@ -2,6 +2,15 @@
 
 Última actualización: 2026-12-03
 
+## Motor en tiempo real · FASE 6 COMPLETA (6a, 6b y 6c; 3-12-2026, portátil) — SIN SUBIR; 6a y 6b con visto bueno, 6c esperándolo
+**Fase 6 en tres tandas (decisión de Nacho): 6a hecha · 6b runas y accesorios · 6c estados y consumibles.** Detalle: última entrada de `docs/notas/motor-tiempo-real.md`.
+- **6a:** armaduras, escudos, 36 reglas de armas, reglas de los Borrados (Guardia, Embestida, Impacto, Furioso, Etéreo, Espíritu empíreo), Acierto +0,5 y velocidad de ataque +1 % por nivel. **Nivel máximo 30** en todo el juego (`taberna.js`, `docs/niveles-heroes.md`; niveles 21-30 propuestos por Claude, pendientes de visto bueno).
+- **6b:** las 30 runas y los accesorios aplicados al combate (los de oro, experiencia y cofres, y las runas ⚓, quedan para la fase 8). Etéreo solo en el Acechador. Tiers de equipo: niveles 1, 6, 12, 18, 24 y 29 (tier 6 sin objetos todavía).
+- **6c:** estados (Aturdido, Debilitado, Enfermo, Acobardado) y consumibles con Q, E, R y F que se gastan de verdad (`rt-estados.js`); cinco habilidades de enemigo archivadas sin asignar (`RTR.ARCHIVO_ENEMIGOS`). **Afligido y Afectado eliminados de todo el juego** (tablero incluido). Tiers de habilidades en los niveles 6 y 12. Vampiro bajado a 20 puntos cada 8 s (comprobar). Lo que no tiene efecto: lista en `docs/motor-tiempo-real-estado.md`, para cuando el motor esté terminado.
+- **Decidido antes de la 6c:** Afligido y Afectado descartados; ningún Borrado causa estados, pero hay que **archivar alguna habilidad de enemigo que los cause, sin asignarla**.
+- **A revisar con Nacho:** el reparto al quitar Afligido/Afectado (eventos 12 y 23 y peligro del cofre); probar el tablero después de ese cambio; siguiente: fase 7 (jefes), enseñando antes el plan.
+- Sin probar: jugado a mano; ventana de subida de nivel con cuatro opciones (niveles 22 y 27).
+
 ## Motor en tiempo real · FASES 0 a 5 HECHAS (3-12-2026) — SUBIDO a GitHub (main, 2ddd44d)
 **Resumen al día de fases, archivos, decisiones y cifras: `docs/motor-tiempo-real-estado.md`.**
 **Fase 5 (habilidades y hechizos), hecha el 3-12 en el portátil y subida:** barra de cuatro medallones (teclas 1-4 o ratón), Poder en gotas, recargas; una habilidad por clase (12) y los 6 hechizos de Morwen; van solos al más cercano y nunca fallan; las que costaban una herida tardan más en recargarse. Nuevo `rt-habilidades.js` (`RTH`); tocados `rt-reglas.js` (`HABIL`, `PODER`, `HABILIDADES`, `HECHIZOS`), `rt-nucleo.js`, `rt-combate.js`, `rt-mundo.js`, `rt-dibujo.js`, `rt-ui.js/.css`, `expedicion.js`, `build.py`, `final-tpl.html`. Probado en el navegador (1440×810, pestaña visible) con guion y teclas reales, sin errores; falta jugarlo a mano. **Pendiente: elegir las habilidades en la ficha de la Taberna** (decisión de Nacho; hoy van la de clase y los tres primeros hechizos, y en pruebas la tecla T cambia de tanda); resto de listas de hechizos; dotes y pasivas; duda de «Nacido de las sombras». **Siguiente: fase 6 (equipo, runas y estados)**; enseñar antes el plan.

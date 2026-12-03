@@ -1,0 +1,126 @@
+/* MOTOR EN TIEMPO REAL · ESTADOS Y CONSUMIBLES (fase 6c, 2026-12-03). Encargo: docs/motor-tiempo-real.md, 4.4 y 4.5. Todo DE LA CASA y PROVISIONAL.
+   NO conoce el canvas. Cifras en rt-reglas.js (RTR.ESTADOS, RTR.CONSUMIBLES, RTR.ARCHIVO_ENEMIGOS).
+   ESTADOS (decisión de Nacho: Afligido y Afectado NO existen). Valen para el héroe y para los Borrados; cada uno dura unos segundos:
+     Aturdido    no ataca ni usa habilidades. El Borrado se queda quieto; el héroe apenas se arrastra (ESTADOS.aturdidoVel).
+     Debilitado  se mueve a la mitad.
+     Enfermo     pierde vida poco a poco. Héroe: una herida de Borrado cada ESTADOS.enfermoCada s. Borrado (veneno): en cada golpe del veneno, 4+ = 1 herida; si no, se le pasa.
+     Acobardado  (solo Borrados) huye del héroe y no ataca.
+   CONSUMIBLES: los cuatro primeros del cinturón del héroe (h.inv), teclas Q, E, R y F. Se GASTAN DE VERDAD del héroe de la Taberna (decisión de Nacho).
+     «Hasta el final de la ronda» = RTR.HABIL.ronda s; «3 rondas» = el triple. Las bombas van solas al Borrado más cercano dentro de su alcance; los señuelos
+     se lanzan hacia donde mira el héroe. Nunca fallan (como las habilidades). Un consumible que aquí no hace nada NO se gasta: avisa y se queda.
+   HABILIDADES DE ENEMIGO ARCHIVADAS (RTR.ARCHIVO_ENEMIGOS): causan estados al héroe. NO las tiene ningún Borrado (decisión de Nacho). Para dársela a uno,
+     se añade su nombre a BORRADOS.x.rg.hab, por ejemplo rg:{…,hab:["Toque del Olvido"]}.
+   Deja en el héroe, para rt-combate.js y rt-mundo.js: kEst (velocidad), cAc (Acierto), cEsq (Esquiva), cAlc (alcance, en pulgadas).
+   API: RTS.inicia(est,ficha) · RTS.paso(est,dt,entrada) · RTS.pone(est,quien,estado,seg) · RTS.tiene(quien,estado) · RTS.quieto(borrado)
+        RTS.velB(est,borrado) · RTS.blancoIA(est) · RTS.alHerir(est,borrado,carga) · RTS.modelo(est). */
+const RTS=(()=>{
+const NOM={aturdido:"Aturdido",debilitado:"Debilitado",enfermo:"Enfermo",acobardado:"Acobardado"};
+const TONO={aturdido:"#a0782a",debilitado:"#6b4d30",enfermo:"#3f6b4a",acobardado:"#4b3a6e"};
+const TECLAS=["Q","E","R","F"];
+const tiene=(o,n)=>!!(o&&o.st&&o.st[n]>0);
+const quieto=e=>tiene(e,"aturdido")||tiene(e,"acobardado");
+const nota=(est,txt)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-40,txt,"gris")};
+function pone(est,o,n,seg){if(!o||o.muerto||!NOM[n])return false;const E=RTR.ESTADOS,esH=o===est.heroe;
+ if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
+ if(esH&&n==="acobardado")return false;
+ o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;
+ if(nuevo)RTC.texto(est,o.x,o.y-o.r-(esH?24:0),NOM[n],"hab");return true}
+function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
+ for(const n in st)if(st[n]>0){st[n]-=dt;if(st[n]>0)col=TONO[n]}
+ if(st.enfermo>0&&(o.tEnf-=dt)<=0){
+  if(esH){o.tEnf=E.enfermoCada;o.hp-=C.danoEnemigo;o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+C.danoEnemigo,"sangre")}
+  else{o.tEnf=E.venenoCada;if(est.azar()<.5)RTC.hiere(est,o,1,0,0);else st.enfermo=0}}
+ o.estC=col}
+/* ---------- lo que lee la IA ---------- */
+/* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan estados, madeja y grasa */
+function velB(est,e){const E=RTR.ESTADOS;if(tiene(e,"aturdido"))return 0;if(tiene(e,"acobardado"))return -1;let k=1;
+ if(tiene(e,"debilitado"))k*=E.debilitadoVel;if(e.pega>0)k*=E.madeja;
+ const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
+ return k}
+/* a quién persiguen los Borrados: el héroe o, si hay, el señuelo */
+function blancoIA(est){const s=est.cons&&est.cons.sen;if(s){if(!s.ent)return s;if(!s.ent.muerto)return s.ent}return est.heroe}
+/* ---------- habilidades de enemigo archivadas ---------- */
+function alHerir(est,e,carga){const L=(e.rg||{}).hab;if(!L)return;const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe;
+ for(const n of L){const d=A[n];if(!d||(d.al!=="herir"&&!(d.al==="carga"&&carga)))continue;if(est.azar()<(d.prob||1))pone(est,h,d.estado,d.seg)}}
+function auras(est,dt){const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe,P=RTR.COMBATE.pulgada;
+ for(const e of est.borrados){const L=e.rg&&e.rg.hab;if(!L||e.nace>0||e.muerto||quieto(e))continue;
+  for(const n of L){const d=A[n];if(!d||d.al!=="cerca")continue;e.tHab=e.tHab==null?d.cada*est.azar():e.tHab-dt;
+   if(e.tHab<=0&&Math.hypot(e.x-h.x,e.y-h.y)<=d.alc*P+e.r){e.tHab=d.cada;RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:d.alc*P,tono:"#2a2018",m:160,v:1,dura:.6});pone(est,h,d.estado,d.seg)}}}}
+/* ---------- consumibles ---------- */
+function cinto(src){const out=[null,null,null,null];if(!src||!Array.isArray(src.inv))return out;let I={};try{I=typeof TV!=="undefined"&&TV.items?TV.items():{}}catch(e){I={}}
+ src.inv.slice(0,4).forEach((x,i)=>{const n=x&&(I[x.k]?I[x.k].n:x.n);if(n)out[i]={n,id:x.id}});return out}
+function inicia(est,f){est.cons={L:cinto(f&&f.src),src:f&&f.src||null,buffs:[],zonas:[],sen:null,cd:0,vino:0,bajas0:0,ver:1};
+ const h=est.heroe;h.st={};h.kEst=1;h.cAc=h.cEsq=h.cAlc=0}
+/* lo usado desaparece del héroe de verdad (su cinturón de la Taberna) y se guarda */
+function gasta(c,it){const s=c.src;if(!s||!Array.isArray(s.inv))return;const j=s.inv.findIndex(x=>x&&x.id===it.id);if(j<0)return;s.inv.splice(j,1);
+ try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(s))hfSave()}catch(e){}}
+function cerca(est,alc){const h=est.heroe;let m=null,md=alc*RTR.COMBATE.pulgada;
+ for(const e of est.borrados){if(e.nace>0||e.muerto)continue;const d=Math.hypot(e.x-h.x,e.y-h.y)-e.r;if(d<=md){md=d;m=e}}return m}
+function unidad(est,t,incluye){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=incluye?[t]:[];
+ for(const o of est.borrados){if(o===t||o.nace>0||o.muerto)continue;if(Math.hypot(o.x-t.x,o.y-t.y)-o.r<=R)L.push(o)}return L}
+/* el punto libre más lejano, hasta «d» unidades, desde (x,y) en la dirección (ux,uy) */
+function libre(est,x,y,ux,uy,d){for(let s=d;s>8;s-=8)if(!RTC.tapado(est,x+ux*s,y+uy*s))return[x+ux*s,y+uy*s];return[x,y]}
+const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono,m:160,v:1,dura:.6});
+function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda;
+ const t=d.alc?cerca(est,d.alc):null,ux=Math.cos(h.ang),uy=Math.sin(h.ang);
+ switch(d.k){
+  case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
+  case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;
+  case"cura":{if(h.eq&&h.eq.noPotion){nota(est,"no puede beber");return false}if(h.hp>=h.hpMax){nota(est,"vida completa");return false}
+   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+v,"cura");return true}
+  case"poder":{if(!h.pwMax||h.pw>=h.pwMax){nota(est,h.pwMax?"Poder completo":"sin Poder que recuperar");return false}
+   const g=Math.min(h.pwMax-h.pw,d.n);h.pw+=g;RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab");return true}
+  case"limpia":{if(!Object.keys(h.st).some(n=>h.st[n]>0)){nota(est,"sin estados");return false}h.st={};onda(est,h.x,h.y,60,d.tono);return true}
+  case"salto":{const p=libre(est,h.x,h.y,ux,uy,d.salto*P);if(p[0]===h.x&&p[1]===h.y){nota(est,"sin sitio");return false}
+   onda(est,h.x,h.y,40,d.tono);h.x=h.px=p[0];h.y=h.py=p[1];onda(est,h.x,h.y,50,d.tono);return true}
+  case"senuelo":{const p=libre(est,h.x,h.y,ux,uy,d.alc*P);c.sen={x:p[0],y:p[1],r:12,t:dur,tono:d.tono,pulso:0};return true}
+  case"humo":c.zonas.push({tipo:"humo",x:h.x,y:h.y,r:E.zona*P,t:dur,tono:d.tono,pulso:0});return true}
+ /* a partir de aquí hace falta un Borrado a tiro */
+ if(!t){nota(est,"sin blanco");return false}
+ const U=unidad(est,t,true);
+ switch(d.k){
+  case"cebo":c.sen={ent:t,t:dur,tono:d.tono,pulso:0};return true;
+  case"empuja":U.forEach(e=>{const dx=e.x-h.x,dy=e.y-h.y,l=Math.hypot(dx,dy)||1,p=libre(est,e.x,e.y,dx/l,dy/l,d.empuja*P);e.x=p[0];e.y=p[1];e.vx=e.vy=0});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"zona":c.zonas.push({tipo:d.zona,x:t.x,y:t.y,r:E.zona*P,t:dur,tono:d.tono,pulso:0,tic:0});return true;
+  case"veneno":U.forEach(e=>pone(est,e,"enfermo",E.veneno));onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"ciega":U.forEach(e=>{e.ciego=dur});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"pega":U.forEach(e=>{e.pega=dur});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"polvora":U.slice(0,d.explosion||1).forEach(e=>RTC.impactoSuelto(est,e,d.ap||0));onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"aturde":U.forEach(e=>{if(e.vida<d.vidaMax)pone(est,e,"aturdido")});onda(est,t.x,t.y,E.zona*P,d.tono);return true}
+ return false}
+function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
+ if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
+ if(!aplica(est,d))return;
+ RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;c.L[i]=null;c.ver++;gasta(c,it)}
+function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
+ if(c.cd>0)c.cd-=dt;
+ if(ent&&ent.hab>=10)usa(est,ent.hab-10);
+ /* estados */
+ tic(est,h,dt,true);
+ for(const e of est.borrados){if(e.ciego>0)e.ciego-=dt;if(e.pega>0)e.pega-=dt;if(e.st&&!e.muerto)tic(est,e,dt,false)}
+ auras(est,dt);
+ /* elixires */
+ let ac=0,es=0,al=0,kv=1;for(const b of c.buffs){b.t-=dt;ac+=b.ac;es+=b.esq;al+=b.alc;if(b.vel)kv*=b.vel}
+ if(c.buffs.some(b=>b.t<=0))c.buffs=c.buffs.filter(b=>b.t>0);
+ /* Vino del vencedor: al deshacer un Borrado, un acelerón */
+ if(c.vino>0){c.vino-=dt;if(est.bajas>c.bajas0){c.vino=0;c.buffs.push({t:E.vinoDura,ac:0,esq:0,alc:0,vel:E.vinoVel})}}
+ /* zonas: grasa (frena, en velB), brea (hiere a los Borrados de dentro) y humo (cobertura para el héroe) */
+ for(const z of c.zonas){z.t-=dt;if((z.pulso-=dt)<=0){z.pulso=.9;onda(est,z.x,z.y,z.r,z.tono)}
+  if(z.tipo==="humo"&&(h.x-z.x)*(h.x-z.x)+(h.y-z.y)*(h.y-z.y)<z.r*z.r)es+=1;
+  if(z.tipo==="brea"&&(z.tic-=dt)<=0){z.tic=E.breaCada;for(const e of est.borrados){if(e.nace>0||e.muerto||(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)>z.r*z.r)continue;
+   /* terreno peligroso: un dado por cada herida que le quede; cada 1 es una herida */
+   let her=0;for(let k=Math.ceil(e.hp/C.herida);k>0;k--)if(est.azar()<1/6)her++;if(her)RTC.hiere(est,e,her,0,0)}}}
+ if(c.zonas.some(z=>z.t<=0))c.zonas=c.zonas.filter(z=>z.t>0);
+ /* señuelo: dura lo suyo, o hasta que un Borrado llega a 1″ de él (el cebo, hasta que cae el Borrado elegido) */
+ const s=c.sen;if(s){s.t-=dt;const x=s.ent?s.ent.x:s.x,y=s.ent?s.ent.y:s.y;if((s.pulso-=dt)<=0){s.pulso=.7;onda(est,x,y,26,s.tono)}
+  let fuera=s.t<=0||(s.ent&&s.ent.muerto);
+  if(!fuera&&!s.ent)for(const e of est.borrados){if(e.nace>0||e.muerto)continue;if(Math.hypot(e.x-x,e.y-y)<e.r+s.r+C.pulgada){fuera=true;break}}
+  if(fuera)c.sen=null}
+ h.cAc=ac/6;h.cEsq=es/6;h.cAlc=al;
+ h.kEst=kv*(tiene(h,"aturdido")?E.aturdidoVel:1)*(tiene(h,"debilitado")?E.debilitadoVel:1)}
+/* para la interfaz: el cinturón y los estados del héroe */
+function modelo(est){const c=est.cons,h=est.heroe;if(!c||!h)return null;
+ return{ver:c.ver,L:c.L.map((it,i)=>{if(!it)return null;const d=RTR.CONSUMIBLES[it.n]||{};return{n:it.n,tecla:TECLAS[i],txt:d.txt||"Aquí todavía no tiene efecto.",tono:d.tono||"#6b4d30",nada:!d.k||d.k==="nada"}}),
+  st:Object.keys(NOM).filter(n=>tiene(h,n)).map(n=>({n:NOM[n],t:h.st[n],tono:TONO[n]}))}}
+return{inicia,paso,pone,tiene,quieto,velB,blancoIA,alHerir,modelo,cinto};
+})();

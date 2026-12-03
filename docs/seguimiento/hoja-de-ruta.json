@@ -522,7 +522,7 @@
           "text": "Nueva partida+ con héroes mantenidos y enemigos escalados. M"
         }
       ],
-      "notes": "Hecho: progresión de campaña (XP, niveles 1-20, mejoras y habilidades). Parcial: el hub de Varek's Hold es navegable con la Taberna funcional, pero la Tienda, la Herrería y los cuarteles están en «Próximamente»; inventario solo del héroe activo; guardado automático en localStorage (una sola partida); cinco dificultades, sin asistencias; resumen de misión con rondas y bajas, sin estadísticas de campaña."
+      "notes": "Hecho: progresión de campaña (XP, niveles 1-30, mejoras y habilidades). Parcial: el hub de Varek's Hold es navegable con la Taberna funcional, pero la Tienda, la Herrería y los cuarteles están en «Próximamente»; inventario solo del héroe activo; guardado automático en localStorage (una sola partida); cinco dificultades, sin asistencias; resumen de misión con rondas y bajas, sin estadísticas de campaña."
     },
     {
       "id": "s11",

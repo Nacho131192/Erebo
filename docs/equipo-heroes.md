@@ -22,7 +22,7 @@ Pedido por Nacho el 2026-12-02. **Regla de la casa.** Ya está en el motor (`src
 - Las legendarias de clase solo las lleva su clase.
 - Defensa de armadura + escudo: máximo +5, o +6 con armadura de tier 5 (desde 2026-12-02); al llegar al máximo, **Peso aplastante** (`docs/armaduras-por-tier.md`).
 
-- **Nivel mínimo:** Tier 1 → 1, Tier 2 → 5, Tier 3 → 10, Tier 4 → 15, Tier 5 → 17. Lo de las Voces pide el nivel de su propio tier (sus escudos, armaduras y accesorios son Maestra: 15). Las armas iniciales no piden nivel.
+- **Nivel mínimo:** Tier 1 → 1, Tier 2 → 6, Tier 3 → 12, Tier 4 → 18, Tier 5 → 24, Tier 6 → 29 (reajuste del 2026-12-03 al pasar a 30 niveles; el tier 6 aún no tiene objetos). Lo de las Voces pide el nivel de su propio tier (sus escudos, armaduras y accesorios son Maestra: 18). Las armas iniciales no piden nivel.
 - **Firme:** +1 a la Voluntad. **Proteger:** una vez por ronda, cuando un Héroe aliado a 3″ o menos recibe impactos, puedes interponerte: ese aliado suma +2 a la Defensa contra ellos (sin pasar de su máximo: +5, o +6 con armadura de tier 5). Solo contra ataques con armas.
 
 ## Ficha de cada objeto (norma de Nacho, 2026-12-02)

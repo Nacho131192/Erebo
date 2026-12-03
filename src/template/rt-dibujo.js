@@ -288,6 +288,7 @@ function figura(e,alfa,t){const f=ASPECTO[e.asp];if(!f)return;
   c.rotate(ang);c.drawImage(s,-SPR_R*z,-SPR_R*z,SPR_R*2*z,SPR_R*2*z);
   if(e.gol>0){c.fillStyle="rgba("+PAPEL+",.62)";c.beginPath();c.ellipse(0,0,20*z,16*z,0,0,TAU);c.fill()}
   /* fase 5: marcado por una habilidad */
+  if(e.estC){c.strokeStyle=e.estC;c.globalAlpha=.8;c.lineWidth=2.6;c.beginPath();c.arc(0,0,20*z,0,TAU);c.stroke()}   /* 6c: estado */
   if(e.marca>0){c.strokeStyle="#4b3a6e";c.globalAlpha=Math.min(.85,e.marca);c.lineWidth=2.2;c.setLineDash([6,5]);c.beginPath();c.arc(0,0,24*z,0,TAU);c.stroke();c.setLineDash([])}
   c.restore();return}
  c.save();c.translate(x,y);if(e.esc)c.scale(e.esc,e.esc);f(e.px!=null?Object.assign({},e,{ang,t}):e);c.restore()}

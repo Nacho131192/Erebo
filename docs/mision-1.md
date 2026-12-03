@@ -37,7 +37,7 @@ Cada héroe recibe el XP y el oro de la misión. D es el nivel de dificultad (de
 | Máximo de XP | 5 × D | 5 | 10 | 15 | 20 |
 | Paga de riesgo (oro) | 5 × D | 5 | 10 | 15 | 20 |
 
-Un héroe sube a nivel 2 con 3 XP y a nivel 3 con 6 XP (tabla completa hasta el nivel 20 en `docs/niveles-heroes.md`). Las fórmulas son las del Campaign Builder v2.1.0 de OPR.
+Un héroe sube a nivel 2 con 3 XP y a nivel 3 con 6 XP (tabla completa hasta el nivel 30 en `docs/niveles-heroes.md`). Las fórmulas son las del Campaign Builder v2.1.0 de OPR.
 
 ## Preparación
 
@@ -69,10 +69,9 @@ El cofre desaparece. Si el héroe está a 1", sufre un estado.
 
 | 1d6 | Estado | Efecto |
 |---|---|---|
-| 1 | Afligido | Al activarse debe superar Fuerza para quitárselo; si falla, recibe 1 herida. |
+| 1 | Aturdido | Al activarse se queda quieto y pasa la activación recuperándose. |
 | 2 | Enfermo | Al activarse debe superar Voluntad para quitárselo; recibe tantas heridas como poder gaste. |
-| 3 | Afectado | Puede gastar D3 de poder para quitárselo; mientras tanto tiene -1 a todas las tiradas de característica. |
-| 4 | Debilitado | Al activarse debe superar Destreza para quitárselo; mientras tanto mueve la mitad. |
+| 3-4 | Debilitado | Al activarse debe superar Destreza para quitárselo; mientras tanto mueve la mitad. |
 | 5-6 | Ninguno | El aire huele a ceniza, y nada más. |
 
 **3. Bolsa de elixires (1d6)**
@@ -129,14 +128,14 @@ Los héroes obtienen 5 × D de oro (D es el nivel de dificultad) y surge un Borr
 | 2d6 | Evento | Efecto |
 |---|---|---|
 | 11 | Golpe del vacío | Un héroe al azar queda Aturdido. |
-| 12 | Suelo de ceniza | Un héroe al azar queda Afectado. |
+| 12 | Suelo de ceniza | Un héroe al azar queda Debilitado. |
 | 13 | Maldición del olvido | Un héroe al azar tiene -1 a las tiradas de Fuerza hasta el siguiente evento. |
 | 14 | Derrumbe | Un héroe al azar sufre D3 heridas. |
 | 15 | Zarzas secas | Un héroe al azar queda Debilitado. |
 | 16 | Memoria falsa | Un héroe al azar tiene -1 a las tiradas de Voluntad hasta el siguiente evento. |
 | 21 | Trampa del Umbral | Un héroe al azar sufre D3 impactos. |
 | 22 | Susurros sin voz | Un héroe al azar pierde D3 de poder. |
-| 23 | Viento maldito | Un héroe al azar queda Afligido. |
+| 23 | Viento maldito | Un héroe al azar queda Enfermo. |
 | 24 | Enjambre de sombras | Un héroe al azar queda Aturdido. |
 | 25 | Hilos de olvido | Un héroe al azar tiene -1 a las tiradas de Destreza hasta el siguiente evento. |
 | 26 | Moho gris | Un héroe al azar queda Enfermo. |
