@@ -103,6 +103,8 @@ function cat(){if(CAT)return CAT;const C={sk:{},rg:{}};
  SKD.feats.forEach(f=>{const e={...f,a:"",tier:-1,dote:true};C.sk[nrm(f.n)]=C.sk[nrm(f.en)]=e});
  const R=(typeof HC!=="undefined"&&HC.rg)||{};Object.keys(R).forEach(es=>{const[en,t]=R[es];C.rg[nrm(es)]=C.rg[nrm(en)]={n:es,en,t}});
  Object.keys(RX).forEach(en=>{const[es,t]=RX[en];if(!C.rg[nrm(en)])C.rg[nrm(en)]={n:es,en,t};if(!C.rg[nrm(es)])C.rg[nrm(es)]=C.rg[nrm(en)]});
+ /* Runas de la Herrería (equipo.js): las que no son reglas del catálogo llevan su propio nombre y texto. */
+ if(typeof EQ!=="undefined"&&EQ.listaRunas){EQ.listaRunas.forEach(r=>r.tk.forEach(k=>{if(/^Runa /.test(k)&&!C.rg[nrm(k)])C.rg[nrm(k)]={n:k,en:k,t:r.d}}));if(!C.rg[nrm("Vampiro")])C.rg[nrm("Vampiro")]={n:"Vampiro",en:"Vampiro",t:EQ.data.reglas.Vampiro}}
  /* Reglas del ejército de los Borrados (docs/ejercito-borrados-es.md → reglas-ghostly.json): nombre en español, inglés y texto. */
  GLOS.forEach(g=>{const en=g.en.replace(/\(X\)$/,"").trim(),es=g.es.replace(/\(X\)$/,"").trim(),e={n:es,en,t:g.desc};if(!C.rg[nrm(en)])C.rg[nrm(en)]=e;if(!C.rg[nrm(es)])C.rg[nrm(es)]=C.rg[nrm(en)]});
  return CAT=C}
@@ -784,7 +786,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   xr(!melee&&(wHas(w,"Relentless")||has(A,"Relentless"))&&gap(A,B)>9,"Implacable (disparo a más de 9″)");
   xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Furia de horda":has(A,"Savage")?"Salvaje":"Afortunado");
   if(fatSix>0&&(has(A,"Primal")||has(A,"Royal Warrior"))){let ex=0;for(let j=0;j<fatSix;j++)if(hitOk(d6()))ex++;h+=ex;say(`${has(A,"Primal")?"Instinto salvaje":"Estirpe de guerra"}: +${fatSix} ataque${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} → ${ex} impacto${ex!==1?"s":""} (los nuevos 6 no se encadenan).`)}
-  {const k=Math.min(fatSix,eqm(A).sixes||0);if(k){h+=k;say(`Anillo: +${k} impacto${k>1?"s":""} extra por los 6 naturales.`)}}
+  {const k=Math.min(fatSix,eqm(A).sixes||0);if(k){h+=k;say(`Equipo: +${k} impacto${k>1?"s":""} extra por los 6 naturales.`)}}
   xr(wHas(w,"Fragmentar")&&B.models()>=3,"Fragmentar");
   if(wHas(w,"Peligroso")&&v.includes(1)){out.selfW+=1;say(`Peligroso (${w.n}): ${A.name} sufre 1 herida.`)}
   const rend=wHas(w,"Rending")&&!fat?six:0,pin=wHas(w,"Pinchar")&&!fat?six:0;
@@ -821,13 +823,13 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   if(hitsN<=0){if(T===B)out.hits+=0;continue}
   const gd=await eqGuard(T,(tm.def||0)+eqd,hitsN);if(gd)say(`${T.name} está protegido: +${gd} a la Defensa.`);
   /* Los primeros cr dados son los de los impactos críticos: solo los salva un 6. */
-  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)+(k<(p.pin||0)?2:0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm+gd>=T.d));
+  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)+(k<(p.pin||0)?(wN(w,"Pinchar")||2):0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm+gd>=T.d));
   const groups=cr?[{label:`${cr>1?"Críticos":"Crítico"}: solo se salva con 6`,n:cr},{label:"Impactos normales",n:hitsN-cr}].filter(g=>g.n>0):null;
   const apShow=Math.max(0,w.ap+apB+thr-red);
   /* Causas de cada modificador, para la bandeja y la escena de duelo. */
   const dwh=[],aph=[],dB=defMod(T);if(dB)dwh.push(`Defensa(X), estado o evento ${sg(dB)}`);if(cv)dwh.push("cobertura +1");if(eqd)dwh.push(`equipo ${sg(eqd)}`);dwh.push(...fxWhy(T,"def",cT));ruleDefL(T,cT).forEach(x=>dwh.push(`${x[0]} ${sg(x[1])}`));
   aph.push(...fxWhy(A,"ap",cT));ruleApL(A,T,cT).forEach(x=>aph.push(`${x[0]} AP ${sg(x[1])}`));if(melee&&o.upf>=1&&o.upf<=3)aph.push("Luchador impredecible AP +1");
-  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");{const x=wpnAp(A,T,w,melee,o);if(x)aph.push(`Regla del arma AP +${x}`)}if(p.pin)aph.push(`Pinchar AP +2 en ${p.pin}`);if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
+  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");{const x=wpnAp(A,T,w,melee,o);if(x)aph.push(`Regla del arma AP +${x}`)}if(p.pin)aph.push(`Pinchar AP +${wN(w,"Pinchar")||2} en ${p.pin}`);if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
   fxList(T,"apRed",cT).forEach(e=>aph.push(`${e.id||"efecto"} AP −${e.v}`));if(ruleApRed(T))aph.push("Escudo vivo / Piel de guardián AP −1");
   const rrw=[];if(wHas(w,"Bane"))rrw.push("Perdición");if(has(A,"Mischievous")||has(A,"Bestial")||has(A,"Raider"))rrw.push("regla del atacante");if(wHas(w,"Smash")&&w.rng>0&&gap(A,T)>w.rng/2)rrw.push("Aplastar");
   const whyTxt=[dwh.length?`A la defensa: ${dwh.join(", ")}`:"",aph.length?`AP: ${aph.join(", ")}`:"",rrw.length?`repite los 6 de defensa (${rrw.join(", ")})`:""].filter(Boolean).join(" · ");
@@ -853,6 +855,9 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   if(wds>0&&wHas(w,"Lacerar")){wds+=1;say(`Lacerar (${w.n}): 1 herida más.`)}
   if(wds>0&&wHas(w,"Fractura")&&!fxOf(T).some(e=>e.id==="Fractura")){fxAdd(T,{k:"def",v:-1,id:"Fractura"});say(`Fractura: ${T.name} tiene −1 a la Defensa hasta el final de la ronda.`)}
   if(wds>0&&wHas(w,"Purgar"))T.g.purged=G.round;
+  /* Runa del Vampiro (Herrería, 2026-12-03): cada herida cura 1 de Vida a quien empuña el arma, como mucho 3 por ronda. */
+  if(wds>0&&A.kind==="h"&&wHas(w,"Vampiro")&&A.h.hp<A.h.hpMax){if(A.g.vampR!==G.round){A.g.vampR=G.round;A.g.vampN=0}
+   const k=Math.min(wds,3-A.g.vampN,A.h.hpMax-A.h.hp);if(k>0){A.g.vampN+=k;A.h.hp+=k;hfSync();say(`Vampiro (${w.n}): ${A.name} recupera ${k} de Vida.`)}}
   if(T===B){out.wounds+=wds;out.hits+=hitsN}
   else{out.extra.push({to:T,hits:hitsN,wounds:wds});out.lines.push(`${T.name} (explosión): ${hitsN} impactos → ${wds} heridas`)}}
  /* Reprimenda devota: quien ataca al protegido sufre D3 impactos. */

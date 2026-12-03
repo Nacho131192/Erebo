@@ -3870,7 +3870,7 @@ body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}
 /* cartela del herrero (como la de la Tienda) */
 #herreria .hrBoc{position:absolute;z-index:5;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(980px,calc(100% - 48px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
 #herreria .hrBoc.on{opacity:1;transform:translate(-50%,0)}
-#herreria.foco .hrBoc,#herreria.cat .hrBoc,#herreria.cat .hrBack{opacity:0;pointer-events:none}
+#herreria.cat .hrBoc,#herreria.cat .hrBack{opacity:0;pointer-events:none}
 #herreria .hrBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
 #herreria .hrBocQ{display:block;min-height:1.4em;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
 #herreria .hrBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:hrLat 1.2s ease-in-out infinite}
@@ -3955,12 +3955,17 @@ body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}
 #herreria .hrCmp td.up{color:var(--lacre)}
 #herreria .hrCmp td.up:not(.tx)::after{content:" ▲";font-size:10px}
 #herreria .hrCmp td.fl{width:18px;color:var(--sepia);font-size:14px;padding:0}
-#herreria .hrRunas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#herreria .hrRuna{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid rgba(110,74,44,.5);border-radius:6px;font:15px/1.2 "IM Fell English",Georgia,serif}
+#herreria .hrRunas{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#herreria .hrRT{display:flex;align-items:center;gap:8px;margin-top:2px;font:600 12px/1 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lacre)}
+#herreria .hrRT::after{content:"";flex:1;height:1px;background:rgba(110,74,44,.4)}
+#herreria .hrRuna.exp{border-style:dashed}
+#herreria .hrRuna i{font-style:normal;margin-left:auto;color:#31406b}
+#herreria .hrRuna{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 7px;border:1px solid rgba(110,74,44,.5);border-radius:6px;font:14px/1.2 "IM Fell English",Georgia,serif}
 #herreria .hrRuna[aria-pressed="true"]{border-color:#1d2747;background:rgba(49,64,107,.12);box-shadow:inset 0 0 0 1px #1d2747}
 #herreria .hrRuna .hrRn{flex:0 0 auto;width:20px;height:23px;font-size:11px;margin:0}
 #herreria .hrNota{margin:0;text-align:center;font:14px/1.3 "IM Fell English",Georgia,serif;color:var(--sepia)}
 #herreria .hrNota b{color:var(--tinta);font-weight:400;font-family:"IM Fell English SC",Georgia,serif}
+#herreria .hrNota.hrSel{padding:5px 8px;border:1px solid rgba(29,39,71,.45);border-radius:6px;background:rgba(49,64,107,.08);color:var(--tinta)}
 #herreria .hrNota.no{color:var(--lacre);font-style:italic}
 #herreria .hrRes{align-self:center;padding:5px 12px;border:2px solid var(--lacre);border-radius:4px;color:var(--lacre);font:700 14px "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
 #herreria .hrCoste{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:58px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35)}
@@ -6852,6 +6857,52 @@ const EQ=(()=>{
   const tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   /* Una pieza forjada («Base [II · temple 2 · Preciso]») entra en el catálogo la primera vez que se pregunta por ella. */
   const own=(o,k)=>{if(typeof k!=="string")return null;if(!tiene(o,k)&&k.endsWith("]"))ver(k);return tiene(o,k)?o[k]:null};
+  /* ---------- RUNAS DE ARMA (2026-12-03, lista aprobada por Nacho; DE LA CASA) ----------
+     6 por tier. Una pieza admite runas de su tier o inferior (las iniciales, de tier I). a: "cc" solo cuerpo a cuerpo, "dist" solo a distancia.
+     tk: lo que la runa añade al perfil del arma (reglas del catálogo que el tablero ya aplica, o el nombre de la runa).
+     m: efectos del héroe mientras lleve el arma equipada (los mismos de anillos y colgantes; se suman a ellos).
+     rng: alcance extra. exp: efectos de las Expediciones (sección que aún no existe: se graban, pero no hacen nada todavía). */
+  const RUNAS=[
+    {n:"Runa de la Espina",t:1,tk:["Pinchar(1)"],d:"Cada 6 natural al impactar da +1 de Penetración a ese impacto."},
+    {n:"Runa del Pulso",t:1,a:"dist",tk:["Runa del Pulso"],m:{hitStill:1},d:"+1 a impactar al disparar si el héroe no se ha movido en su turno."},
+    {n:"Runa del Ariete",t:1,a:"cc",tk:["Runa del Ariete"],m:{impact:1},d:"Impacto(1): al cargar, 1 impacto automático antes del combate."},
+    {n:"Runa de la Bolsa",t:1,tk:["Runa de la Bolsa"],m:{gold:5},d:"+5 % de oro encontrado."},
+    {n:"Runa del Cronista",t:1,tk:["Runa del Cronista"],m:{xp:5},d:"+5 % de experiencia."},
+    {n:"Runa del Grumete",t:1,tk:["Runa del Grumete"],exp:{xp:5},d:"+5 % de experiencia en las expediciones."},
+    {n:"Runa del Ojo",t:2,tk:["Preciso"],d:"+1 a impactar."},
+    {n:"Runa de la Espina mayor",t:2,tk:["Pinchar"],d:"Cada 6 natural al impactar da +2 de Penetración a ese impacto."},
+    {n:"Runa de la Horda",t:2,tk:["Azote"],d:"+1 ataque contra unidades con 3 o más miniaturas en pie."},
+    {n:"Runa del Halcón",t:2,a:"dist",tk:["Runa del Halcón"],rng:3,d:"+3″ de alcance."},
+    {n:"Runa del Saqueador",t:2,tk:["Runa del Saqueador"],m:{chest:1},d:"+1 a la tirada al abrir un cofre."},
+    {n:"Runa del Navegante",t:2,tk:["Runa del Navegante"],exp:{gold:10},d:"+10 % de oro traído por las expediciones."},
+    {n:"Runa de la Herida",t:3,tk:["Lacerar"],d:"Si el ataque causa al menos una herida, causa 1 más."},
+    {n:"Runa del Quebranto",t:3,tk:["Quebrar"],d:"El objetivo no puede usar Parada contra esta arma."},
+    {n:"Runa de la Purga",t:3,tk:["Purgar"],d:"Ignora la Regeneración; si hiere, el objetivo no puede usar Etéreo esa ronda."},
+    {n:"Runa del Colmillo",t:3,tk:["Runa del Colmillo"],m:{sixes:1},d:"El primer 6 natural al impactar de cada ataque causa un impacto extra."},
+    {n:"Runa de la Memoria",t:3,tk:["Runa de la Memoria"],m:{xp:15},d:"+15 % de experiencia."},
+    {n:"Runa del Cartógrafo",t:3,tk:["Runa del Cartógrafo"],exp:{xp:15,gold:15},d:"+15 % de experiencia y de oro en las expediciones."},
+    {n:"Runa del Tajo",t:4,tk:["Desgarrador"],d:"Ignora la Regeneración; cada 6 natural al impactar da +4 de Penetración."},
+    {n:"Runa de la Perdición",t:4,tk:["Perdición"],d:"Ignora la Regeneración y el objetivo repite sus 6 naturales de Defensa."},
+    {n:"Runa del Gigante",t:4,tk:["Aniquilar"],d:"+2 de Penetración contra objetivos con Vida 9 o más."},
+    {n:"Runa del Depredador",t:4,tk:["Runa del Depredador"],m:{sixes:2},d:"Los dos primeros 6 naturales al impactar de cada ataque causan un impacto extra."},
+    {n:"Runa del Tesoro",t:4,tk:["Runa del Tesoro"],m:{gold:20,chest:1},d:"+20 % de oro encontrado y +1 al abrir un cofre."},
+    {n:"Runa del Capitán",t:4,tk:["Runa del Capitán"],exp:{items:1},d:"Cada expedición trae 1 objeto más."},
+    {n:"Runa Imparable",t:5,tk:["Imparable"],d:"Ignora la Regeneración y todos los penalizadores, salvo los de las reglas del propio portador."},
+    {n:"Runa del Muro Roto",t:5,tk:["Demoler","Desgarrador"],d:"Ignora la cobertura y Escudado; cada 6 natural al impactar da +4 de Penetración."},
+    {n:"Runa del Destino Roto",t:5,tk:["Runa del Destino Roto"],m:{reDie:3},d:"Repite un dado cualquiera, 3 veces por misión."},
+    {n:"Runa de la Fortuna",t:5,tk:["Runa de la Fortuna"],m:{gold:25,xp:25},d:"+25 % de oro encontrado y +25 % de experiencia."},
+    {n:"Runa del Vampiro",t:5,a:"cc",tk:["Vampiro"],d:"Cada herida que causa cura 1 de Vida al héroe (como mucho 3 por ronda)."},
+    {n:"Runa del Almirante",t:5,tk:["Runa del Almirante"],exp:{tier:1},d:"Uno de los objetos de cada expedición sube un tier."}];
+  const RUNA={};RUNAS.forEach(r=>{RUNA[r.n]=r;r.tk.forEach(k=>{if(/^Runa /.test(k))D.reglas[k]=r.d});if(r.exp)D.reglas[r.n]+=" Sin efecto hasta que se abran las Expediciones."});
+  D.reglas["Vampiro"]="Cada herida que causa esta arma cura 1 de Vida a quien la empuña (como mucho 3 por ronda).";
+  D.reglas["Pinchar"]="Cada 6 natural al impactar da PA(+{x}) a ese impacto.";
+  const lejos=p=>/^\s*\d+["″]/.test(p);
+  /* Runas de arma que admite una pieza (o [] si no es un arma). */
+  function runas(n){const f=typeof n==="string"&&n.endsWith("]")?(ver(n),n):n,cat=catDe(f);if(cat!=="armas"&&cat!=="iniciales")return[];
+    const it=D[cat][f],t=Math.max(1,it.t||0),dist=lejos(it.p);return RUNAS.filter(r=>r.t<=t&&(!r.a||(r.a==="dist")===dist))}
+  /* Efectos de héroe de las runas de un arma (para mods) y de las Expediciones. */
+  const runasDeArma=n=>{const it=arma(n);return it&&it.fj?it.fj.r.map(x=>RUNA[x]).filter(Boolean):[]};
+
   D.reglas["Vida extra"]="+{x} a la Vida máxima del héroe (temple de la Herrería).";
   /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
      Una pieza mejorada es una entrada nueva del catálogo cuyo NOMBRE lo dice todo: «Base [tier · temple n · runas]».
@@ -6885,7 +6936,9 @@ const EQ=(()=>{
       if(temple>=3)sube1(toks,"Defensa",1);
       if(temple)toks.push(`Vida extra(${temple>=2?2:1})`);
     }
-    runas.forEach(r=>toks.push(r));
+    runas.forEach(r=>{const R=RUNA[r];if(!R){toks.push(r);return}
+      R.tk.forEach(k=>{if(!toks.includes(k))toks.push(k)});
+      if(R.rng){const i=toks.findIndex(x=>/^\d+["″]$/.test(x));if(i>=0)toks[i]=(+toks[i].match(/\d+/)[0]+R.rng)+"\""}});
     const e=Object.assign({},it,{p:toks.join(", "),fj:{b:base,t,g:temple,r:runas}});delete e["g$"];if(cat!=="iniciales")e.t=t;
     D[cat][n]=e;return n}
   function ver(n){const m=/^(.+) \[([^\]]+)\]$/.exec(n);if(!m)return;const cat=catDe(m[1]);if(!FORJ.includes(cat))return;
@@ -6984,6 +7037,7 @@ const EQ=(()=>{
     if(!h||!h.eq)return{};const r=of(h),e=r.eq,m={};
     [own(D.armaduras,e.armadura),own(D.escudos,e.escudo)].forEach(it=>{if(it)join(m,itemMods(it.p))});
     /* Dos accesorios con el mismo número de efecto no se suman: cuenta el mejor. */
+    e.armas.forEach(n=>runasDeArma(n).forEach(R=>{if(R.m)join(m,R.m)}));   /* runas de las armas equipadas */
     const same={};e.anillos.concat(e.colgante||[]).forEach(n=>{const x=own(ACC,n);if(!x)return;const k=own(D.accesorios,n).e||n,b=same[k]=same[k]||{};
       for(const f in x)b[f]=best(b[f],x[f],f)});
     Object.values(same).forEach(x=>join(m,x));
@@ -7013,11 +7067,13 @@ const EQ=(()=>{
     const toks=own(D.accesorios,n)?f.efecto.match(/\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?: [a-záéíóú]+)*\(\d+\+?\)/g)||[]:f.efecto.split(/,\s*/);
     const out=[];
     toks.forEach(t=>{t=t.trim();if(!t||/^\d+["″]$/.test(t)||/^A\d+$/.test(t))return;
-      const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||"";
+      const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||(base==="Pinchar"?"2":"");
       const texto=own(D.reglas,base)||(own(rg,base)||[])[1];if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,hands:n=>{const a=arma(n);return a?a.m:null}};
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,runa:n=>RUNA[n]||null,listaRunas:RUNAS,
+    /* Efectos de Expedición de un héroe (runas de sus armas equipadas): {xp, gold, items, tier}. Aún sin uso. */
+    expedicion:h=>{const o={};if(h&&h.eq)of(h).eq.armas.forEach(n=>runasDeArma(n).forEach(R=>{for(const k in R.exp||{})o[k]=(o[k]||0)+R.exp[k]}));return o},hands:n=>{const a=arma(n);return a?a.m:null}};
 })();
 
 /* Creador de héroes (raza y clase): ventana propia #hc. Datos reales del creador de héroes en HCDATA (heroes-data.json).
@@ -7961,6 +8017,8 @@ function cat(){if(CAT)return CAT;const C={sk:{},rg:{}};
  SKD.feats.forEach(f=>{const e={...f,a:"",tier:-1,dote:true};C.sk[nrm(f.n)]=C.sk[nrm(f.en)]=e});
  const R=(typeof HC!=="undefined"&&HC.rg)||{};Object.keys(R).forEach(es=>{const[en,t]=R[es];C.rg[nrm(es)]=C.rg[nrm(en)]={n:es,en,t}});
  Object.keys(RX).forEach(en=>{const[es,t]=RX[en];if(!C.rg[nrm(en)])C.rg[nrm(en)]={n:es,en,t};if(!C.rg[nrm(es)])C.rg[nrm(es)]=C.rg[nrm(en)]});
+ /* Runas de la Herrería (equipo.js): las que no son reglas del catálogo llevan su propio nombre y texto. */
+ if(typeof EQ!=="undefined"&&EQ.listaRunas){EQ.listaRunas.forEach(r=>r.tk.forEach(k=>{if(/^Runa /.test(k)&&!C.rg[nrm(k)])C.rg[nrm(k)]={n:k,en:k,t:r.d}}));if(!C.rg[nrm("Vampiro")])C.rg[nrm("Vampiro")]={n:"Vampiro",en:"Vampiro",t:EQ.data.reglas.Vampiro}}
  /* Reglas del ejército de los Borrados (docs/ejercito-borrados-es.md → reglas-ghostly.json): nombre en español, inglés y texto. */
  GLOS.forEach(g=>{const en=g.en.replace(/\(X\)$/,"").trim(),es=g.es.replace(/\(X\)$/,"").trim(),e={n:es,en,t:g.desc};if(!C.rg[nrm(en)])C.rg[nrm(en)]=e;if(!C.rg[nrm(es)])C.rg[nrm(es)]=C.rg[nrm(en)]});
  return CAT=C}
@@ -8642,7 +8700,7 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   xr(!melee&&(wHas(w,"Relentless")||has(A,"Relentless"))&&gap(A,B)>9,"Implacable (disparo a más de 9″)");
   xr(c.far&&(has(A,"Ferocious")||has(A,"Savage")||has(A,"Lucky")),has(A,"Ferocious")?"Furia de horda":has(A,"Savage")?"Salvaje":"Afortunado");
   if(fatSix>0&&(has(A,"Primal")||has(A,"Royal Warrior"))){let ex=0;for(let j=0;j<fatSix;j++)if(hitOk(d6()))ex++;h+=ex;say(`${has(A,"Primal")?"Instinto salvaje":"Estirpe de guerra"}: +${fatSix} ataque${fatSix>1?"s":""} extra por ${fatSix>1?"los 6 naturales":"el 6 natural"} → ${ex} impacto${ex!==1?"s":""} (los nuevos 6 no se encadenan).`)}
-  {const k=Math.min(fatSix,eqm(A).sixes||0);if(k){h+=k;say(`Anillo: +${k} impacto${k>1?"s":""} extra por los 6 naturales.`)}}
+  {const k=Math.min(fatSix,eqm(A).sixes||0);if(k){h+=k;say(`Equipo: +${k} impacto${k>1?"s":""} extra por los 6 naturales.`)}}
   xr(wHas(w,"Fragmentar")&&B.models()>=3,"Fragmentar");
   if(wHas(w,"Peligroso")&&v.includes(1)){out.selfW+=1;say(`Peligroso (${w.n}): ${A.name} sufre 1 herida.`)}
   const rend=wHas(w,"Rending")&&!fat?six:0,pin=wHas(w,"Pinchar")&&!fat?six:0;
@@ -8679,13 +8737,13 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   if(hitsN<=0){if(T===B)out.hits+=0;continue}
   const gd=await eqGuard(T,(tm.def||0)+eqd,hitsN);if(gd)say(`${T.name} está protegido: +${gd} a la Defensa.`);
   /* Los primeros cr dados son los de los impactos críticos: solo los salva un 6. */
-  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)+(k<(p.pin||0)?2:0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm+gd>=T.d));
+  const cr=Math.min(p.crit||0,hitsN),apOf=k=>Math.max(0,w.ap+apB+thr+(k<p.six?4:0)+(k<(p.pin||0)?(wN(w,"Pinchar")||2):0)-red),blkOf=(r,k)=>k<cr?r===6:(r===6||(r!==1&&r-apOf(k)+dm+gd>=T.d));
   const groups=cr?[{label:`${cr>1?"Críticos":"Crítico"}: solo se salva con 6`,n:cr},{label:"Impactos normales",n:hitsN-cr}].filter(g=>g.n>0):null;
   const apShow=Math.max(0,w.ap+apB+thr-red);
   /* Causas de cada modificador, para la bandeja y la escena de duelo. */
   const dwh=[],aph=[],dB=defMod(T);if(dB)dwh.push(`Defensa(X), estado o evento ${sg(dB)}`);if(cv)dwh.push("cobertura +1");if(eqd)dwh.push(`equipo ${sg(eqd)}`);dwh.push(...fxWhy(T,"def",cT));ruleDefL(T,cT).forEach(x=>dwh.push(`${x[0]} ${sg(x[1])}`));
   aph.push(...fxWhy(A,"ap",cT));ruleApL(A,T,cT).forEach(x=>aph.push(`${x[0]} AP ${sg(x[1])}`));if(melee&&o.upf>=1&&o.upf<=3)aph.push("Luchador impredecible AP +1");
-  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");{const x=wpnAp(A,T,w,melee,o);if(x)aph.push(`Regla del arma AP +${x}`)}if(p.pin)aph.push(`Pinchar AP +2 en ${p.pin}`);if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
+  if(T.kind==="u"&&T.g.boss&&A.kind==="h"&&(A.h.sk||[]).some(x=>x.n===DIARY.n))aph.push("Diario del olvidado AP +1");if(thr)aph.push("Estocada AP +1");{const x=wpnAp(A,T,w,melee,o);if(x)aph.push(`Regla del arma AP +${x}`)}if(p.pin)aph.push(`Pinchar AP +${wN(w,"Pinchar")||2} en ${p.pin}`);if(dstr)aph.push("Destructivo AP +1 (conserva más de la mitad)");
   fxList(T,"apRed",cT).forEach(e=>aph.push(`${e.id||"efecto"} AP −${e.v}`));if(ruleApRed(T))aph.push("Escudo vivo / Piel de guardián AP −1");
   const rrw=[];if(wHas(w,"Bane"))rrw.push("Perdición");if(has(A,"Mischievous")||has(A,"Bestial")||has(A,"Raider"))rrw.push("regla del atacante");if(wHas(w,"Smash")&&w.rng>0&&gap(A,T)>w.rng/2)rrw.push("Aplastar");
   const whyTxt=[dwh.length?`A la defensa: ${dwh.join(", ")}`:"",aph.length?`AP: ${aph.join(", ")}`:"",rrw.length?`repite los 6 de defensa (${rrw.join(", ")})`:""].filter(Boolean).join(" · ");
@@ -8711,6 +8769,9 @@ async function strike(A,B,ws,o){o=o||{};const melee=!!o.melee,out={hits:0,wounds
   if(wds>0&&wHas(w,"Lacerar")){wds+=1;say(`Lacerar (${w.n}): 1 herida más.`)}
   if(wds>0&&wHas(w,"Fractura")&&!fxOf(T).some(e=>e.id==="Fractura")){fxAdd(T,{k:"def",v:-1,id:"Fractura"});say(`Fractura: ${T.name} tiene −1 a la Defensa hasta el final de la ronda.`)}
   if(wds>0&&wHas(w,"Purgar"))T.g.purged=G.round;
+  /* Runa del Vampiro (Herrería, 2026-12-03): cada herida cura 1 de Vida a quien empuña el arma, como mucho 3 por ronda. */
+  if(wds>0&&A.kind==="h"&&wHas(w,"Vampiro")&&A.h.hp<A.h.hpMax){if(A.g.vampR!==G.round){A.g.vampR=G.round;A.g.vampN=0}
+   const k=Math.min(wds,3-A.g.vampN,A.h.hpMax-A.h.hp);if(k>0){A.g.vampN+=k;A.h.hp+=k;hfSync();say(`Vampiro (${w.n}): ${A.name} recupera ${k} de Vida.`)}}
   if(T===B){out.wounds+=wds;out.hits+=hitsN}
   else{out.extra.push({to:T,hits:hitsN,wounds:wds});out.lines.push(`${T.name} (explosión): ${hitsN} impactos → ${wds} heridas`)}}
  /* Reprimenda devota: quien ataca al protegido sufre D3 impactos. */
@@ -12037,7 +12098,14 @@ const huecos=f=>f.cat==="accesorios"?0:f.t>=4?2:1;
 const baseR=r=>r.replace(/\(.*$/,"");
 /* Las armas iniciales usan los nombres del creador: la misma regla no se graba dos veces con otro nombre. */
 const SIN={Preciso:"Certero",Estocada:"Embestida",Desgarrador:"Tajo certero"};
-function runasDe(f){const tk=EQ.ficha(f.n).efecto.split(/,\s*/).map(baseR);return(RUNAS[f.cat]||[]).filter(r=>!tk.includes(baseR(r))&&!tk.includes(SIN[r]))}
+/* Runas que admite la pieza: en armas, el catálogo de runas por tier (EQ.runas); en armaduras y escudos, la lista corta de RUNAS.
+   No se ofrece una runa ya grabada ni una que daría una regla que el arma ya tiene. */
+function runasDe(f){const tk=EQ.ficha(f.n).efecto.split(/,\s*/).map(baseR),tiene=r=>tk.includes(baseR(r))||tk.includes(SIN[r]);
+ if(f.cat==="armas"||f.cat==="iniciales")return EQ.runas(f.n).filter(R=>!f.runas.includes(R.n)&&!R.tk.some(k=>!/^Runa /.test(k)&&tiene(k))).map(R=>R.n);
+ return(RUNAS[f.cat]||[]).filter(r=>!tiene(r))}
+/* Coste de grabar: según el tier de la runa (las de armadura y escudo, como una de tier I). */
+const RCOSTE=[0,40,70,110,160,240];
+const tierRuna=r=>{const R=EQ.runa(r);return R?R.t:1};
 /* ---------- qué ofrece la forja por una pieza: resultado, coste y por qué no ---------- */
 function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,ascua:0,esq:0}},no=t=>({ok:false,por:t});
  if(z.src==="yq")return no(z.listo?"Ya está lista: recógela.":"Está en el yunque: estará lista al volver de la próxima misión.");
@@ -12052,8 +12120,8 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
   const g=f.temple+1;o.res=EQ.hecha(f.base,f.t,g,f.runas);o.oro=Math.max(10,Math.round((f.precio||10)*[0,.3,.5,.8][g]/5)*5);o.m={ling:g,ascua:g>=2?1:0,esq:0}}
  else if(s==="runas"){if(acc)return no("Los anillos y colgantes no admiten runas.");
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
-  o.runas=runasDe(f);o.oro=40;o.m={ling:0,ascua:1,esq:1};
-  if(!o.runas.includes(S.runa)){o.ok=false;o.por="Elige la runa que quieres grabar."}else o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}
+  o.runas=runasDe(f);
+  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=RCOSTE[t];o.m={ling:0,ascua:t,esq:Math.max(0,t-2)};o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
  else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
   o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25),ling:Math.max(1,f.t),ascua:f.t>=2?1:0};return o}
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
@@ -12083,8 +12151,12 @@ function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Tier",A.t,B.t);
 function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";
  c+=`<span class="hrCasa">Regla de la casa · cifras provisionales</span>`;
  if(z.src==="yq")c+=`<table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(z.de)}</td><td class="fl">→</td><td class="tx up">${esc(z.n)}</td></tr></tbody></table><p class="hrNota">${esc(EQ.ficha(z.n).efecto)}</p>`;
- else if(s==="runas"&&o.runas){c+=`<div class="hrRunas">${o.runas.map(r=>`<button class="hrRuna" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}"><span class="hrRn on">ᚱ</span>${esc(r)}</button>`).join("")}</div>`;
-  if(o.res){const R=EQ.reglas(o.res).find(x=>x.regla===S.runa);if(R)c+=`<p class="hrNota"><b>${esc(R.regla)}.</b> ${esc(R.texto)}</p>`;c+=compara(z.n,o.res)}}
+ else if(s==="runas"&&o.runas){const btn=r=>{const R=EQ.runa(r);return`<button class="hrRuna${R&&R.exp?" exp":""}" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}" title="${esc(R?R.d:r)}"><span class="hrRn on">ᚱ</span>${esc(r.replace(/^Runa (de la |del |de )?/,""))}${R&&R.exp?' <i aria-label="Expedición">⚓</i>':""}</button>`};
+  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · tier ${ROM[R.t]}.</b> ${esc(R.d)}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
+  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Tier ${ROM[t]} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
+  else c+=`<div class="hrRunas">${o.runas.map(btn).join("")}</div>`;
+  if(S.runa&&o.res){const R=EQ.runa(S.runa),G=R?null:EQ.reglas(o.res).find(x=>x.regla===S.runa);
+   c+=R?"":G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(G.texto)}</p>`:"";c+=compara(z.n,o.res)}}
  else if(o.fundir)c+=`<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(z.n)}</td><td class="fl">→</td><td><span class="hrBolsa c">${mat("ling",o.da.ling)}${o.da.ascua?mat("ascua",o.da.ascua):""}${o.da.oro?`<span class="hrMat">${COIN}${o.da.oro}</span>`:""}</span></td></tr></tbody></table>`;
  else if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Saldrá del yunque como <b>${esc(o.res)}</b>.</p>`;
  if(o.nota&&!rs)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
@@ -12114,7 +12186,7 @@ ${Z.map((z,i)=>`<mask id="hrCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width
 ${[1,0].map(i=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0}" mask="url(#hrCp${i})" filter="url(#hrLit)"/><polygon class="hrHit" points="${Z[i].poly}" data-hr="${Z[i].k}" data-i="${i}" tabindex="0" role="button" aria-label="${i?"Abrir la fragua: mejorar el equipo":"Hablar con "+HERRERO}"/></g>`).join("")}</svg>
 <i class="hrFuego" style="left:${FU[0]}px;top:${FU[1]}px"></i>
 ${Array.from({length:9},(_,i)=>`<i class="hrChispa" style="left:${FU[0]-70+i*17}px;top:${FU[1]-10+(i%3)*14}px;--d:${(3+i%4*.9).toFixed(1)}s;--r:${(-i*.83).toFixed(2)}s;--x:${(i%2?1:-1)*(12+i*5)}px"></i>`).join("")}
-${Z.map((z,i)=>`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true">${i?FLAMA:CARA}<b>${z.n}</b><i>${z.t}</i></div>`).join("")}</div>
+${Z.map((z,i)=>i?`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true">${i?FLAMA:CARA}<b>${z.n}</b><i>${z.t}</i></div>`:"").join("")}</div>
 <div class="hrVig" aria-hidden="true"></div>
 <button class="hrBack" type="button" data-hr="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="hrBoc" aria-live="polite"><span class="hrBocN">${HERRERO}</span><span class="hrBocQ"></span></div>
@@ -12124,15 +12196,16 @@ function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
  const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,H/770,1.3).toFixed(4)})`}
-function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i>=0);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
-function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i===1);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+/* Cartela fija (petición de Nacho, 2026-12-03): aparece al entrar y no se va; al pulsar al herrero cambia la frase. */
+function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.add("on");
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length]);
 function pinta(){const C=q(".hrCat"),f=C.querySelector(".hrFilas"),y=f?f.scrollTop:0;
  C.innerHTML=`<button class="hrX" type="button" data-hr="cerrar" aria-label="Volver a la forja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="hrMs"><div class="hrPap"><div class="hrFx" aria-hidden="true"></div>${pergamino()}</div></div>`;
  const f2=C.querySelector(".hrFilas");if(f2)f2.scrollTop=y;fit()}
-function abrir(){hot(-1);abierta=true;S.res=null;q(".hrBoc").classList.remove("on");el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
+function abrir(){hot(-1);abierta=true;S.res=null;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
  const x=C.querySelector(".hrX");if(x)x.focus({preventScroll:true})}
 function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;el().classList.remove("cat");const h=q('.hrHit[data-i="1"]');if(h)h.focus({preventScroll:true})}
 /* ---------- encargar, fundir y recoger ---------- */

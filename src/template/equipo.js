@@ -14,6 +14,52 @@ const EQ=(()=>{
   const tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   /* Una pieza forjada («Base [II · temple 2 · Preciso]») entra en el catálogo la primera vez que se pregunta por ella. */
   const own=(o,k)=>{if(typeof k!=="string")return null;if(!tiene(o,k)&&k.endsWith("]"))ver(k);return tiene(o,k)?o[k]:null};
+  /* ---------- RUNAS DE ARMA (2026-12-03, lista aprobada por Nacho; DE LA CASA) ----------
+     6 por tier. Una pieza admite runas de su tier o inferior (las iniciales, de tier I). a: "cc" solo cuerpo a cuerpo, "dist" solo a distancia.
+     tk: lo que la runa añade al perfil del arma (reglas del catálogo que el tablero ya aplica, o el nombre de la runa).
+     m: efectos del héroe mientras lleve el arma equipada (los mismos de anillos y colgantes; se suman a ellos).
+     rng: alcance extra. exp: efectos de las Expediciones (sección que aún no existe: se graban, pero no hacen nada todavía). */
+  const RUNAS=[
+    {n:"Runa de la Espina",t:1,tk:["Pinchar(1)"],d:"Cada 6 natural al impactar da +1 de Penetración a ese impacto."},
+    {n:"Runa del Pulso",t:1,a:"dist",tk:["Runa del Pulso"],m:{hitStill:1},d:"+1 a impactar al disparar si el héroe no se ha movido en su turno."},
+    {n:"Runa del Ariete",t:1,a:"cc",tk:["Runa del Ariete"],m:{impact:1},d:"Impacto(1): al cargar, 1 impacto automático antes del combate."},
+    {n:"Runa de la Bolsa",t:1,tk:["Runa de la Bolsa"],m:{gold:5},d:"+5 % de oro encontrado."},
+    {n:"Runa del Cronista",t:1,tk:["Runa del Cronista"],m:{xp:5},d:"+5 % de experiencia."},
+    {n:"Runa del Grumete",t:1,tk:["Runa del Grumete"],exp:{xp:5},d:"+5 % de experiencia en las expediciones."},
+    {n:"Runa del Ojo",t:2,tk:["Preciso"],d:"+1 a impactar."},
+    {n:"Runa de la Espina mayor",t:2,tk:["Pinchar"],d:"Cada 6 natural al impactar da +2 de Penetración a ese impacto."},
+    {n:"Runa de la Horda",t:2,tk:["Azote"],d:"+1 ataque contra unidades con 3 o más miniaturas en pie."},
+    {n:"Runa del Halcón",t:2,a:"dist",tk:["Runa del Halcón"],rng:3,d:"+3″ de alcance."},
+    {n:"Runa del Saqueador",t:2,tk:["Runa del Saqueador"],m:{chest:1},d:"+1 a la tirada al abrir un cofre."},
+    {n:"Runa del Navegante",t:2,tk:["Runa del Navegante"],exp:{gold:10},d:"+10 % de oro traído por las expediciones."},
+    {n:"Runa de la Herida",t:3,tk:["Lacerar"],d:"Si el ataque causa al menos una herida, causa 1 más."},
+    {n:"Runa del Quebranto",t:3,tk:["Quebrar"],d:"El objetivo no puede usar Parada contra esta arma."},
+    {n:"Runa de la Purga",t:3,tk:["Purgar"],d:"Ignora la Regeneración; si hiere, el objetivo no puede usar Etéreo esa ronda."},
+    {n:"Runa del Colmillo",t:3,tk:["Runa del Colmillo"],m:{sixes:1},d:"El primer 6 natural al impactar de cada ataque causa un impacto extra."},
+    {n:"Runa de la Memoria",t:3,tk:["Runa de la Memoria"],m:{xp:15},d:"+15 % de experiencia."},
+    {n:"Runa del Cartógrafo",t:3,tk:["Runa del Cartógrafo"],exp:{xp:15,gold:15},d:"+15 % de experiencia y de oro en las expediciones."},
+    {n:"Runa del Tajo",t:4,tk:["Desgarrador"],d:"Ignora la Regeneración; cada 6 natural al impactar da +4 de Penetración."},
+    {n:"Runa de la Perdición",t:4,tk:["Perdición"],d:"Ignora la Regeneración y el objetivo repite sus 6 naturales de Defensa."},
+    {n:"Runa del Gigante",t:4,tk:["Aniquilar"],d:"+2 de Penetración contra objetivos con Vida 9 o más."},
+    {n:"Runa del Depredador",t:4,tk:["Runa del Depredador"],m:{sixes:2},d:"Los dos primeros 6 naturales al impactar de cada ataque causan un impacto extra."},
+    {n:"Runa del Tesoro",t:4,tk:["Runa del Tesoro"],m:{gold:20,chest:1},d:"+20 % de oro encontrado y +1 al abrir un cofre."},
+    {n:"Runa del Capitán",t:4,tk:["Runa del Capitán"],exp:{items:1},d:"Cada expedición trae 1 objeto más."},
+    {n:"Runa Imparable",t:5,tk:["Imparable"],d:"Ignora la Regeneración y todos los penalizadores, salvo los de las reglas del propio portador."},
+    {n:"Runa del Muro Roto",t:5,tk:["Demoler","Desgarrador"],d:"Ignora la cobertura y Escudado; cada 6 natural al impactar da +4 de Penetración."},
+    {n:"Runa del Destino Roto",t:5,tk:["Runa del Destino Roto"],m:{reDie:3},d:"Repite un dado cualquiera, 3 veces por misión."},
+    {n:"Runa de la Fortuna",t:5,tk:["Runa de la Fortuna"],m:{gold:25,xp:25},d:"+25 % de oro encontrado y +25 % de experiencia."},
+    {n:"Runa del Vampiro",t:5,a:"cc",tk:["Vampiro"],d:"Cada herida que causa cura 1 de Vida al héroe (como mucho 3 por ronda)."},
+    {n:"Runa del Almirante",t:5,tk:["Runa del Almirante"],exp:{tier:1},d:"Uno de los objetos de cada expedición sube un tier."}];
+  const RUNA={};RUNAS.forEach(r=>{RUNA[r.n]=r;r.tk.forEach(k=>{if(/^Runa /.test(k))D.reglas[k]=r.d});if(r.exp)D.reglas[r.n]+=" Sin efecto hasta que se abran las Expediciones."});
+  D.reglas["Vampiro"]="Cada herida que causa esta arma cura 1 de Vida a quien la empuña (como mucho 3 por ronda).";
+  D.reglas["Pinchar"]="Cada 6 natural al impactar da PA(+{x}) a ese impacto.";
+  const lejos=p=>/^\s*\d+["″]/.test(p);
+  /* Runas de arma que admite una pieza (o [] si no es un arma). */
+  function runas(n){const f=typeof n==="string"&&n.endsWith("]")?(ver(n),n):n,cat=catDe(f);if(cat!=="armas"&&cat!=="iniciales")return[];
+    const it=D[cat][f],t=Math.max(1,it.t||0),dist=lejos(it.p);return RUNAS.filter(r=>r.t<=t&&(!r.a||(r.a==="dist")===dist))}
+  /* Efectos de héroe de las runas de un arma (para mods) y de las Expediciones. */
+  const runasDeArma=n=>{const it=arma(n);return it&&it.fj?it.fj.r.map(x=>RUNA[x]).filter(Boolean):[]};
+
   D.reglas["Vida extra"]="+{x} a la Vida máxima del héroe (temple de la Herrería).";
   /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
      Una pieza mejorada es una entrada nueva del catálogo cuyo NOMBRE lo dice todo: «Base [tier · temple n · runas]».
@@ -47,7 +93,9 @@ const EQ=(()=>{
       if(temple>=3)sube1(toks,"Defensa",1);
       if(temple)toks.push(`Vida extra(${temple>=2?2:1})`);
     }
-    runas.forEach(r=>toks.push(r));
+    runas.forEach(r=>{const R=RUNA[r];if(!R){toks.push(r);return}
+      R.tk.forEach(k=>{if(!toks.includes(k))toks.push(k)});
+      if(R.rng){const i=toks.findIndex(x=>/^\d+["″]$/.test(x));if(i>=0)toks[i]=(+toks[i].match(/\d+/)[0]+R.rng)+"\""}});
     const e=Object.assign({},it,{p:toks.join(", "),fj:{b:base,t,g:temple,r:runas}});delete e["g$"];if(cat!=="iniciales")e.t=t;
     D[cat][n]=e;return n}
   function ver(n){const m=/^(.+) \[([^\]]+)\]$/.exec(n);if(!m)return;const cat=catDe(m[1]);if(!FORJ.includes(cat))return;
@@ -146,6 +194,7 @@ const EQ=(()=>{
     if(!h||!h.eq)return{};const r=of(h),e=r.eq,m={};
     [own(D.armaduras,e.armadura),own(D.escudos,e.escudo)].forEach(it=>{if(it)join(m,itemMods(it.p))});
     /* Dos accesorios con el mismo número de efecto no se suman: cuenta el mejor. */
+    e.armas.forEach(n=>runasDeArma(n).forEach(R=>{if(R.m)join(m,R.m)}));   /* runas de las armas equipadas */
     const same={};e.anillos.concat(e.colgante||[]).forEach(n=>{const x=own(ACC,n);if(!x)return;const k=own(D.accesorios,n).e||n,b=same[k]=same[k]||{};
       for(const f in x)b[f]=best(b[f],x[f],f)});
     Object.values(same).forEach(x=>join(m,x));
@@ -175,9 +224,11 @@ const EQ=(()=>{
     const toks=own(D.accesorios,n)?f.efecto.match(/\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?: [a-záéíóú]+)*\(\d+\+?\)/g)||[]:f.efecto.split(/,\s*/);
     const out=[];
     toks.forEach(t=>{t=t.trim();if(!t||/^\d+["″]$/.test(t)||/^A\d+$/.test(t))return;
-      const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||"";
+      const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||(base==="Pinchar"?"2":"");
       const texto=own(D.reglas,base)||(own(rg,base)||[])[1];if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,hands:n=>{const a=arma(n);return a?a.m:null}};
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,runa:n=>RUNA[n]||null,listaRunas:RUNAS,
+    /* Efectos de Expedición de un héroe (runas de sus armas equipadas): {xp, gold, items, tier}. Aún sin uso. */
+    expedicion:h=>{const o={};if(h&&h.eq)of(h).eq.armas.forEach(n=>runasDeArma(n).forEach(R=>{for(const k in R.exp||{})o[k]=(o[k]||0)+R.exp[k]}));return o},hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

@@ -61,7 +61,14 @@ const huecos=f=>f.cat==="accesorios"?0:f.t>=4?2:1;
 const baseR=r=>r.replace(/\(.*$/,"");
 /* Las armas iniciales usan los nombres del creador: la misma regla no se graba dos veces con otro nombre. */
 const SIN={Preciso:"Certero",Estocada:"Embestida",Desgarrador:"Tajo certero"};
-function runasDe(f){const tk=EQ.ficha(f.n).efecto.split(/,\s*/).map(baseR);return(RUNAS[f.cat]||[]).filter(r=>!tk.includes(baseR(r))&&!tk.includes(SIN[r]))}
+/* Runas que admite la pieza: en armas, el catálogo de runas por tier (EQ.runas); en armaduras y escudos, la lista corta de RUNAS.
+   No se ofrece una runa ya grabada ni una que daría una regla que el arma ya tiene. */
+function runasDe(f){const tk=EQ.ficha(f.n).efecto.split(/,\s*/).map(baseR),tiene=r=>tk.includes(baseR(r))||tk.includes(SIN[r]);
+ if(f.cat==="armas"||f.cat==="iniciales")return EQ.runas(f.n).filter(R=>!f.runas.includes(R.n)&&!R.tk.some(k=>!/^Runa /.test(k)&&tiene(k))).map(R=>R.n);
+ return(RUNAS[f.cat]||[]).filter(r=>!tiene(r))}
+/* Coste de grabar: según el tier de la runa (las de armadura y escudo, como una de tier I). */
+const RCOSTE=[0,40,70,110,160,240];
+const tierRuna=r=>{const R=EQ.runa(r);return R?R.t:1};
 /* ---------- qué ofrece la forja por una pieza: resultado, coste y por qué no ---------- */
 function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,ascua:0,esq:0}},no=t=>({ok:false,por:t});
  if(z.src==="yq")return no(z.listo?"Ya está lista: recógela.":"Está en el yunque: estará lista al volver de la próxima misión.");
@@ -76,8 +83,8 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
   const g=f.temple+1;o.res=EQ.hecha(f.base,f.t,g,f.runas);o.oro=Math.max(10,Math.round((f.precio||10)*[0,.3,.5,.8][g]/5)*5);o.m={ling:g,ascua:g>=2?1:0,esq:0}}
  else if(s==="runas"){if(acc)return no("Los anillos y colgantes no admiten runas.");
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
-  o.runas=runasDe(f);o.oro=40;o.m={ling:0,ascua:1,esq:1};
-  if(!o.runas.includes(S.runa)){o.ok=false;o.por="Elige la runa que quieres grabar."}else o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}
+  o.runas=runasDe(f);
+  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=RCOSTE[t];o.m={ling:0,ascua:t,esq:Math.max(0,t-2)};o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
  else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
   o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25),ling:Math.max(1,f.t),ascua:f.t>=2?1:0};return o}
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
@@ -107,8 +114,12 @@ function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Tier",A.t,B.t);
 function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";
  c+=`<span class="hrCasa">Regla de la casa · cifras provisionales</span>`;
  if(z.src==="yq")c+=`<table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(z.de)}</td><td class="fl">→</td><td class="tx up">${esc(z.n)}</td></tr></tbody></table><p class="hrNota">${esc(EQ.ficha(z.n).efecto)}</p>`;
- else if(s==="runas"&&o.runas){c+=`<div class="hrRunas">${o.runas.map(r=>`<button class="hrRuna" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}"><span class="hrRn on">ᚱ</span>${esc(r)}</button>`).join("")}</div>`;
-  if(o.res){const R=EQ.reglas(o.res).find(x=>x.regla===S.runa);if(R)c+=`<p class="hrNota"><b>${esc(R.regla)}.</b> ${esc(R.texto)}</p>`;c+=compara(z.n,o.res)}}
+ else if(s==="runas"&&o.runas){const btn=r=>{const R=EQ.runa(r);return`<button class="hrRuna${R&&R.exp?" exp":""}" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}" title="${esc(R?R.d:r)}"><span class="hrRn on">ᚱ</span>${esc(r.replace(/^Runa (de la |del |de )?/,""))}${R&&R.exp?' <i aria-label="Expedición">⚓</i>':""}</button>`};
+  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · tier ${ROM[R.t]}.</b> ${esc(R.d)}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
+  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Tier ${ROM[t]} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
+  else c+=`<div class="hrRunas">${o.runas.map(btn).join("")}</div>`;
+  if(S.runa&&o.res){const R=EQ.runa(S.runa),G=R?null:EQ.reglas(o.res).find(x=>x.regla===S.runa);
+   c+=R?"":G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(G.texto)}</p>`:"";c+=compara(z.n,o.res)}}
  else if(o.fundir)c+=`<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(z.n)}</td><td class="fl">→</td><td><span class="hrBolsa c">${mat("ling",o.da.ling)}${o.da.ascua?mat("ascua",o.da.ascua):""}${o.da.oro?`<span class="hrMat">${COIN}${o.da.oro}</span>`:""}</span></td></tr></tbody></table>`;
  else if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Saldrá del yunque como <b>${esc(o.res)}</b>.</p>`;
  if(o.nota&&!rs)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
@@ -138,7 +149,7 @@ ${Z.map((z,i)=>`<mask id="hrCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width
 ${[1,0].map(i=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0}" mask="url(#hrCp${i})" filter="url(#hrLit)"/><polygon class="hrHit" points="${Z[i].poly}" data-hr="${Z[i].k}" data-i="${i}" tabindex="0" role="button" aria-label="${i?"Abrir la fragua: mejorar el equipo":"Hablar con "+HERRERO}"/></g>`).join("")}</svg>
 <i class="hrFuego" style="left:${FU[0]}px;top:${FU[1]}px"></i>
 ${Array.from({length:9},(_,i)=>`<i class="hrChispa" style="left:${FU[0]-70+i*17}px;top:${FU[1]-10+(i%3)*14}px;--d:${(3+i%4*.9).toFixed(1)}s;--r:${(-i*.83).toFixed(2)}s;--x:${(i%2?1:-1)*(12+i*5)}px"></i>`).join("")}
-${Z.map((z,i)=>`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true">${i?FLAMA:CARA}<b>${z.n}</b><i>${z.t}</i></div>`).join("")}</div>
+${Z.map((z,i)=>i?`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true">${i?FLAMA:CARA}<b>${z.n}</b><i>${z.t}</i></div>`:"").join("")}</div>
 <div class="hrVig" aria-hidden="true"></div>
 <button class="hrBack" type="button" data-hr="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="hrBoc" aria-live="polite"><span class="hrBocN">${HERRERO}</span><span class="hrBocQ"></span></div>
@@ -148,15 +159,16 @@ function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
  const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,H/770,1.3).toFixed(4)})`}
-function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i>=0);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
-function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i===1);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+/* Cartela fija (petición de Nacho, 2026-12-03): aparece al entrar y no se va; al pulsar al herrero cambia la frase. */
+function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.add("on");
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length]);
 function pinta(){const C=q(".hrCat"),f=C.querySelector(".hrFilas"),y=f?f.scrollTop:0;
  C.innerHTML=`<button class="hrX" type="button" data-hr="cerrar" aria-label="Volver a la forja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="hrMs"><div class="hrPap"><div class="hrFx" aria-hidden="true"></div>${pergamino()}</div></div>`;
  const f2=C.querySelector(".hrFilas");if(f2)f2.scrollTop=y;fit()}
-function abrir(){hot(-1);abierta=true;S.res=null;q(".hrBoc").classList.remove("on");el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
+function abrir(){hot(-1);abierta=true;S.res=null;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
  const x=C.querySelector(".hrX");if(x)x.focus({preventScroll:true})}
 function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;el().classList.remove("cat");const h=q('.hrHit[data-i="1"]');if(h)h.focus({preventScroll:true})}
 /* ---------- encargar, fundir y recoger ---------- */
