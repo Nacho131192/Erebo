@@ -306,7 +306,7 @@ Hechizos de Morwen: Acosador de sueños (1; marca, Luchador impredecible cuerpo 
 - **Sin probar:** jugado a mano; el cinturón rellenado desde la Taberna (en la prueba se rellenó por código); el tablero después de quitar Afligido y Afectado (solo se comprobó que la página carga sin errores).
 - **Archivos:** nuevo `rt-estados.js`; `rt-reglas.js`, `rt-combate.js`, `rt-ia.js`, `rt-mundo.js`, `rt-habilidades.js`, `rt-nucleo.js` (teclas), `rt-dibujo.js` (cerco), `rt-ui.js/.css` (cinturón y estados), `expedicion.js`, `build.py`, `final-tpl.html`; por Afligido/Afectado: `tablero.js`, `final-tpl.html`, `data.js`, `manuscrito.js`, `docs/mision-1.md`, `docs/mision-2.md`, `docs/heroes-campana.md`, `docs/notas/reglas.md`, `CLAUDE.md`.
 
-## 2026-12-03 · Fase 7 (jefes): el Heraldo del Umbral — hecha en el portátil, SIN SUBIR
+## 2026-12-03 · Fase 7 (jefes): el Heraldo del Umbral — hecha en el portátil, subida (a83f3da)
 
 **Decisiones de Nacho al ver el plan:** el Heraldo es **opcional** (aparece su llamada al cumplir la misión principal, junto con la salida); **tres fases** con el reparto propuesto; **Miedo y Villano = los Borrados cercanos pegan más deprisa**; **el Heraldo sí puede poner estados**; **el Umbral, para más adelante**.
 

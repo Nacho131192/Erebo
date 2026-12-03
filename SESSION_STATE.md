@@ -2,7 +2,7 @@
 
 Última actualización: 2026-12-03
 
-## Motor en tiempo real · FASE 7 (el Heraldo como jefe) HECHA el 3-12-2026 en el portátil — SIN SUBIR, esperando el visto bueno de Nacho
+## Motor en tiempo real · FASE 7 (el Heraldo como jefe) HECHA el 3-12-2026 en el portátil — SUBIDA a GitHub (main, a83f3da); falta jugarla a mano
 Opcional: al cumplir la misión principal aparece su llamada en el mapa. Tres fases, cuatro ataques avisados en el suelo, barra de vida propia; «desaparece». Módulo `rt-jefe.js`, cifras en `RTR.JEFES`. Detalle: última entrada de `docs/notas/motor-tiempo-real.md`. Siguiente: fase 8 (vuelta al hub y recompensas), enseñando antes el plan.
 
 ## Motor en tiempo real · FASE 6 COMPLETA (6a, 6b y 6c; 3-12-2026, portátil) — SUBIDA a GitHub (main, 0b1c33e); falta jugarla a mano
