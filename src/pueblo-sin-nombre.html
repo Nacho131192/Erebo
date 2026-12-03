@@ -3991,12 +3991,48 @@ body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}
 /* con el pergamino abierto, el botón del tablero no lo tapa */
 body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}
 
+/* ---------- El Puerto · Expediciones (puerto.js) ---------- */
+#puerto{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c}
+#puerto[hidden]{display:none}
+#puerto .puBg{position:absolute;inset:-40px;background:url(img/puerto/muelle.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#puerto .puStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#puerto .puImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#puerto .puVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* zonas: el capitán y la nave se iluminan (la propia lámina recortada y aclarada) */
+#puerto .puZ{position:absolute;inset:0;width:1792px;height:768px}
+#puerto .puZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#puerto .puZ g.on image{opacity:1}
+#puerto .puHit{fill:transparent;cursor:pointer;outline:none}
+#puerto .puLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#puerto .puLab.on{opacity:1;transform:translate(-50%,0)}
+#puerto .puLab svg{display:block;width:38px;height:38px;margin:0 auto 4px;fill:none;stroke:#ffe3a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #000)}
+#puerto .puLab b{display:block;font:700 34px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#puerto .puLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#puerto .puLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+/* volver */
+#puerto .puBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#puerto .puBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#puerto .puBack:hover,#puerto .puBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* cartela del capitán (como la de la Herrería), a la izquierda para no tapar al capitán, que está a la derecha */
+/* left: deja libre el botón del tablero (#tvFab, abajo a la izquierda, ~170 px) */
+#puerto .puBoc{position:absolute;z-index:5;left:calc(190px + env(safe-area-inset-left,0px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(760px,calc(100% - 214px));transform:translateY(14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
+#puerto .puBoc.on{opacity:1;transform:none}
+#puerto .puBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#puerto .puBocN small{margin-left:8px;font:italic 15px/1 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#bfae86}
+#puerto .puBocQ{display:block;min-height:2.8em;font:22px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#puerto .puBoc::after{content:"▾";position:absolute;right:20px;bottom:10px;color:var(--oro);font-size:15px;animation:puLat 1.2s ease-in-out infinite}
+@keyframes puLat{50%{transform:translateY(3px)}}
+/* móvil en horizontal: el botón del tablero sube a la esquina de arriba, así que la cartela va a la izquierda y más estrecha */
+@media (max-height:500px){#puerto .puBoc{left:max(16px,env(safe-area-inset-left,0px));width:min(620px,60%);padding:10px 20px 12px}#puerto .puBocQ{font-size:17px;min-height:2.6em}#puerto .puBack{top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){#puerto .puZ image,#puerto .puLab,#puerto .puBoc{transition:none}#puerto .puBoc::after{animation:none}}
+
 </style>
 
 <div class="view hub" id="hub"></div>
 <div class="view tabv" id="tab" hidden></div>
 <div class="view tiendav" id="tienda" hidden></div>
 <div class="view herrv" id="herreria" hidden></div>
+<div class="view puertov" id="puerto" hidden></div>
 <div class="view camp" id="camp" hidden></div>
 <div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="kload" role="status" aria-live="polite" aria-label="Cargando las campañas de Érebo"><div class="kl-ec" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kl-ring"><circle cx="60" cy="60" r="52" fill="none" stroke="#d9b86c" stroke-width="2.4" stroke-dasharray="26 14" stroke-linecap="round"/></g><g class="kl-ring b"><circle cx="60" cy="60" r="43" fill="none" stroke="#5f86d6" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round"/></g><circle cx="60" cy="60" r="31" fill="#02030a" stroke="#f0d79a" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="7"/></svg></div><h1 class="kl-title">Érebo</h1><p class="kl-sub">Campañas de Érebo</p><div class="kl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-fill"></div></div><div class="kl-pct">0 %</div><p class="kl-ph"></p></div>
@@ -4389,7 +4425,7 @@ document.addEventListener("click",e=>{
 
 /* ---------- vistas: selector de misiones, pergamino y mesa ---------- */
 let VIEW="hub",misY=0,swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",camp:"#camp",home:"#home",m1:"#mis"};
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",camp:"#camp",home:"#home",m1:"#mis"};
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -4432,9 +4468,10 @@ function NAV(t){
  if(VIEW==="tab")TAB.leave();
  if(VIEW==="tienda")TIENDA.leave();
  if(VIEW==="herreria")HERR.leave();
+ if(VIEW==="puerto")PUERTO.leave();
  VIEW=t;
- if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();
- swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else HOME.focusCamp()}});
+ if(t==="home"){HOME.closePop();HOME.map()}else if(t==="camp")HOME.camp();else if(t==="hub")HUB.build();else if(t==="tab")TAB.show();else if(t==="tienda")TIENDA.show();else if(t==="herreria")HERR.show();else if(t==="puerto")PUERTO.show();
+ swapView(from,to,()=>{if(t==="m1"){toTop(misY);$("#mis .back").focus({preventScroll:true})}else{toTop(0);if(t==="home")HOME.mapAfter();else if(t==="hub"){HUB.fit();HUB.focus()}else if(t==="tab"){TAB.fit();TAB.focus()}else if(t==="tienda"){TIENDA.fit();TIENDA.focus()}else if(t==="herreria"){HERR.fit();HERR.focus()}else if(t==="puerto"){PUERTO.fit();PUERTO.focus()}else HOME.focusCamp()}});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#panel").classList.contains("open")){e.preventDefault();if(UI.board){UI.board=false;UI.bsel=null;paintBoard();$("#btab").focus({preventScroll:true});return}closeMesa()}});
 let COLS=0;const MQ3=matchMedia("(min-width:1280px)"),MQ2=matchMedia("(min-width:760px)");
@@ -11390,7 +11427,8 @@ const IC={
  tienda:'M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7',
  muro:'M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4',
  filo:'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3',
- heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6'};
+ heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
+ puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
 /* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir a las campañas",p:[155,380,160,445,60,50],go:"camp"},
@@ -11401,7 +11439,8 @@ const L=[
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
- {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
+ {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
+ {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
  filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
@@ -11432,6 +11471,7 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
@@ -12243,6 +12283,59 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
 return{build,fit,tick,botin,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
  show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="herreria"&&!abierta){if(listos())di(LISTO);else habla()}},450)},
  focus(){const b=q(".hrBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* EL PUERTO · EXPEDICIONES (2026-12-03). Vista #puerto, desde «El Puerto» del hub.
+   Elección de Nacho sobre la maqueta (docs/notas/web-diseno.md §16): lámina III con la nave abisal s11, el muelle de madera s11
+   y el barco acercado s71; capitán Nerevan Marfondo (elfo abisal, «Señor del coral»); cartela desdeñosa; los barcos responden.
+   Las expediciones todavía NO existen: el capitán solo dice que llegarán más adelante (runas ⚓ de equipo.js, sin efecto aún).
+   Imagen NO incrustada: img/puerto/muelle.jpg (1792×768; el capitán y el barco van pintados dentro).
+   API: PUERTO.build/fit/show/leave/focus. */
+const PUERTO=(()=>{
+const W0=1792,H0=768,VIS=[80,1700];
+const CAPITAN="Nerevan Marfondo";
+/* Zonas en px de la lámina: 0 = el capitán, 1 = la nave. Si cambia la lámina, hay que medirlas otra vez. */
+const Z=[{k:"habla",n:CAPITAN,t:"Señor del muelle",poly:"1232,58 1442,58 1458,200 1512,330 1508,620 1462,762 1212,762 1202,560 1192,270 1238,180"},
+ {k:"barco",n:"Los barcos",t:"Zarpar en expedición",poly:"92,250 262,28 425,175 692,228 692,292 562,560 118,545 92,400",lab:[400,40]}];
+const FRASES=["¿Expediciones? ¿Con vosotros? Mis barcos no zarpan con cualquiera. De momento no hay travesías: volved más adelante, si el mar os tolera.",
+ "Ahórrate la reverencia, no te la he pedido. Las expediciones no están disponibles… todavía. Ya os avisaré cuando seáis dignos de mi cubierta.",
+ "Aparta las botas de mi cabo. Las rutas siguen cerradas y llegarán más adelante. Hasta entonces, el muelle es mío y vosotros, visitas."];
+const BARCO="Esas naves son de la flota, no barcas de pesca. Ninguna sale con vosotros hasta que se abran las expediciones, más adelante.";
+const VELA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 4l6.5 10H12zM11 6l-5 8h5M3 16h18l-2.5 4h-13zM2 21.5c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/></svg>';
+let built=false,typ=0,fr=0;
+const el=()=>document.getElementById("puerto"),q=s=>el().querySelector(s);
+function html(){const src="img/puerto/muelle.jpg";
+ return`<div class="puBg" aria-hidden="true"></div>
+<div class="puStage"><img class="puImg" src="${src}" width="${W0}" height="${H0}" alt="">
+<svg class="puZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="puLit"><feComponentTransfer><feFuncR type="linear" slope="1.2"/><feFuncG type="linear" slope="1.17"/><feFuncB type="linear" slope="1.1"/></feComponentTransfer></filter><filter id="puSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter>
+${Z.map((z,i)=>`<mask id="puCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><polygon points="${z.poly}" fill="#fff" filter="url(#puSoft)"/></mask>`).join("")}</defs>
+${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0}" mask="url(#puCp${i})" filter="url(#puLit)"/><polygon class="puHit" points="${z.poly}" data-pu="${z.k}" data-i="${i}" tabindex="0" role="button" aria-label="${i?"Los barcos de la flota":"Hablar con "+CAPITAN}"/></g>`).join("")}</svg>
+<div class="puLab" data-l="1" style="left:${Z[1].lab[0]}px;top:${Z[1].lab[1]}px" aria-hidden="true">${VELA}<b>${Z[1].n}</b><i>${Z[1].t}</i></div></div>
+<div class="puVig" aria-hidden="true"></div>
+<button class="puBack" type="button" data-pu="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<div class="puBoc" aria-live="polite"><span class="puBocN">${CAPITAN}<small>· Señor del muelle</small></span><span class="puBocQ"></span></div>`}
+/* La lámina cubre la pantalla sin recortar la franja VIS (de la nave al capitán). */
+function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
+ q(".puStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}
+function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".puLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+/* Cartela fija (como la de la Herrería): aparece al entrar y no se va; pulsar al capitán cambia la frase, pulsar los barcos también contesta. */
+function di(h){const b=q(".puBoc"),t=q(".puBocQ");clearInterval(typ);b.classList.add("on");
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
+ typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
+const habla=()=>di(FRASES[fr++%FRASES.length]);
+function act(k){if(k==="habla")habla();else if(k==="barco")di(BARCO);else if(k==="back")NAV("hub")}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-pu]");if(b)act(b.dataset.pu)});
+ E.addEventListener("pointerover",e=>{const h=e.target.closest(".puHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("focusin",e=>{const h=e.target.closest(".puHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".puHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.pu)}});
+ q(".puImg").addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,leave(){if(built){hot(-1);clearInterval(typ);q(".puBoc").classList.remove("on")}},
+ show(){build();fr=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="puerto")habla()},450)},
+ focus(){const b=q(".puBack");if(b)b.focus({preventScroll:true})}};
 })();
 
 /* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */

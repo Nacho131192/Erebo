@@ -14,7 +14,8 @@ const IC={
  tienda:'M9 4h6l-1 3h-4zM10 7c-4 2-6 6-5 9 1 3 4 4 7 4s6-1 7-4c1-3-1-7-5-9M10 12.5c0-1.2 4-1.2 4 .4s-4 1-4 2.6 4 1.4 4 0M12 10.5v7',
  muro:'M7 21V9h10v12M6 9V5h2v2h2V5h4v2h2V5h2v4M10 21v-4a2 2 0 0 1 4 0v4',
  filo:'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3',
- heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6'};
+ heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
+ puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
 /* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir a las campañas",p:[155,380,160,445,60,50],go:"camp"},
@@ -25,7 +26,8 @@ const L=[
  {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
  {id:"mercado",n:"El Mercado",t:"Gremios y lonjas",p:[700,385,700,470,190,100]},
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
- {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]}];
+ {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
+ {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",muro:"Los Custodios no abren su cuartel… todavía.",
  filo:"El cuartel del Filo aún no recibe visitas. Sus contratos se firman, de momento, en el mapa de misiones.",
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
@@ -56,6 +58,7 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="camp"){NAV("camp");return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();

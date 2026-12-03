@@ -2,6 +2,9 @@
 
 Última actualización: 2026-12-02
 
+## Puerto · Expediciones (3-12-2026) — HECHO, sin subir
+Vista `#puerto` (`puerto.js`/`puerto.css`, lámina `src/img/puerto/muelle.jpg`), desde «El Puerto · Expediciones» del hub (icono de ancla, a la derecha sobre el muelle). Elección final de Nacho: lámina III, nave abisal s11, muelle de madera s11, barco acercado s71, capitán Nerevan Marfondo (Señor del coral), cartela desdeñosa (pulsar al capitán cambia la frase) y barcos que responden (brillan con rótulo «Los barcos · Zarpar en expedición» y el capitán contesta). Las expediciones no existen todavía: solo el aviso. Probado en el navegador (1440×810 y 844×390): entrar desde el hub, cartela al entrar, capitán, barcos, volver, y Herrería/Tienda/Taberna siguen abriendo; sin errores de consola. Pendiente: al publicar el artefacto principal, subir `img/puerto/muelle.jpg`; subir a GitHub cuando Nacho lo diga. Detalle en `docs/notas/web-diseno.md` §16.
+
 ## Herrería (2-12-2026) — HECHA y subida
 Vista `#herreria` (`herreria.js`/`herreria.css`, lámina `src/img/herreria/sala.jpg`), desde «La Herrería» del hub. Elección de Nacho: lámina II, Grumnir Mediojo, pergamino único (B), los cuatro servicios, oro y materiales, trabajo por encargo. Las piezas mejoradas son entradas nuevas del catálogo con el nombre «Base [II · temple 1 · Runa]» (`EQ.hecha` en `equipo.js`). Detalle en `docs/notas/web-diseno.md` §15 y reglas en `docs/notas/reglas.md`.
 Probado en el navegador (1440×810): hub → herrería, cartela, horno, reforjar/templar/runas/fundir, encargo, `HERR.tick()`, recoger, recarga de página; sin errores de consola. **Sin probar**: terminar una misión jugada (materiales en el resumen y encargos listos) y combatir con un arma forjada. Pendiente: que Nacho valide cifras; al publicar el artefacto principal, subir `img/herreria/sala.jpg`.
