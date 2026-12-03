@@ -4352,6 +4352,14 @@ body:has(#exped:not([hidden])) .tvfab{display:none}
 #exped .rtEst span{padding:3px 10px 4px;background:var(--tono,var(--tinta));color:#efe3c6;border-radius:12px 3px 11px 4px/4px 11px 3px 12px;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em}
 #exped .rtEst i{font-style:normal;opacity:.8}
 @media (prefers-reduced-motion:reduce){#exped .rtCb{transition:none}}
+/* fase 7: barra de vida del jefe, arriba en el centro */
+#exped .rtJefe{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(520px,44vw);text-align:center;color:var(--tinta);pointer-events:none}
+#exped .rtJefe[hidden]{display:none}
+#exped .rtJefe b{display:block;font:700 19px/1.1 "Cinzel",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 10px #ecdfc2,0 0 4px #ecdfc2}
+#exped .rtJefe svg{display:block;width:100%;height:20px;margin:6px 0 4px;overflow:visible}
+#exped .rtJefe .rtJR{fill:#4b3a6e;transition:width .25s}
+#exped .rtJefe i{font:italic 15px/1 "IM Fell English",Georgia,serif;opacity:.85;text-shadow:0 0 8px #ecdfc2}
+@media (prefers-reduced-motion:reduce){#exped .rtJefe .rtJR{transition:none}}
 
 </style>
 
@@ -13184,6 +13192,32 @@ const RTR={
   "Grito hueco":{al:"cerca",cada:12,alc:4,estado:"aturdido",seg:1,txt:"Cada 12 s, si el héroe está a 4″ o menos, lo deja Aturdido 1 s."},
   "Lodo de ceniza":{al:"cerca",cada:10,alc:3,estado:"debilitado",seg:4,txt:"Cada 10 s, si el héroe está a 3″ o menos, lo deja Debilitado 4 s."}
  },
+ /* FASE 7 (2026-12-03): JEFES. Todo DE LA CASA y PROVISIONAL. Cómo se usa: rt-jefe.js.
+    El Heraldo del Umbral con la ficha de EXPERTO (la de la misión 1; docs/ejercito-borrados-es.md, tabla 3). Las otras dificultades van en «dificultades»,
+    para cuando el motor tenga selector de dificultad: hoy NO se usan. */
+ JEFES:{
+  heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
+   cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
+   evita:.33,         /* de la casa: parte de los aciertos del héroe que evita (con su Defensa 3+ de tabla evitaría el 67 %: demasiado) */
+   vida:6,            /* de la tabla (Experto, un héroe) */
+   vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
+   dano:10,           /* puntos de vida que quita cada herida suya (los Borrados quitan 5) */
+   vel:95,radio:30,esc:2,peso:60,
+   nace:1.6,          /* segundos que tarda en formarse al llamarlo */
+   aparece:330,       /* a qué distancia del héroe aparece */
+   entre:1.5,         /* segundos entre un ataque y el siguiente */
+   prisa3:.7,         /* en la fase 3, sus esperas y avisos se multiplican por esto */
+   villano:12,        /* Miedo y Villano (Nacho): los Borrados a estas pulgadas de él… */
+   miedo:.75,         /* …esperan esta parte entre ataques (pegan un tercio más deprisa) */
+   hoz:{a:4,ap:2,r:120,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
+   borrado:{imp:3,ap:1,alc:12,r:2.6,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
+   olvido:{alc:12,ancho:44,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
+   silencio:{r:9,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
+   llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
+   salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
+   dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},
+    legendario:{vida:7,hoz:{a:6,ap:2}},abisal:{vida:10,hoz:{a:8,ap:3}}}}
+ },
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
@@ -13324,7 +13358,7 @@ const MAPAS=[
   "oleadas": [
    {"t": 6, "cada": 20, "n": 8, "crece": 3, "donde": "alrededor", "mezcla": {"errante": 6, "acechador": 3, "capataz": 1}}
   ],
-  "jefe": null
+  "jefe": {"tipo": "heraldo", "x": 2640, "y": 1040, "r": 105, "texto": "Opcional: llama al Heraldo del Umbral", "debil": "fragmentos"}
  }
 ];
 const CEL=64;   /* casilla de la rejilla espacial: mayor que el diámetro del Borrado más grande */
@@ -13340,7 +13374,7 @@ function inicia(est,id,f){
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
  est.esp={cols,fil,cab:new Int32Array(cols*fil),sig:new Int32Array(256)};
- RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTI.inicia(est);RTO.inicia(est)}
+ RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est)}
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
  const m=est.mapa,aj=RTR.OBSTACULO.ajuste;
@@ -13386,7 +13420,7 @@ function paso(est,dt,ent){
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
- RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTC.paso(est,dt,ent);RTO.paso(est,dt);
+ RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;
@@ -13584,7 +13618,7 @@ const pImpH=h=>h.acierto!=null?h.acierto:pImp(h.cal-RTR.COMBATE.punteria);
 const pEviB=(e,ap)=>e.evita!=null?e.evita:pEvi(e.def,ap);
 const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva-(ap||0)/6:pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
 /* fase 5: Penetración que añaden las habilidades (h.bAp) y lo que evita de menos un Borrado marcado (e.mDef). Se cuenta en sextos, aparte de «evita» */
-const eviB=(e,ap,mas)=>lim(pEviB(e,ap)-(mas+(e.marca>0?e.mDef||0:0))/6,0,1);
+const eviB=(e,ap,mas)=>lim(pEviB(e,ap)-(mas+(e.marca>0?e.mDef||0:0)+(e.debil?1:0))/6,0,1);   /* debil: punto débil del jefe (fase 7) */
 /* valor de una regla en un arma: RG(w,"Letal") -> 3; 0 si no la tiene */
 const RG=(w,n)=>(w&&w.r&&w.r[n])||0;
 /* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"],r:{Certero:1}} */
@@ -13632,7 +13666,7 @@ function creaHeroe(f,x,y){const H=RTR.HEROE,v=f.vida*RTR.COMBATE.herida,q=f.eq||
 function fx(est,o){const F=est.fx;F.push(o);if(F.length>180)F.shift()}
 const texto=(est,x,y,txt,tono,grande)=>fx(est,{tipo:"num",x:x+(est.azar()-.5)*14,y:y-14,txt,tono,grande:grande?1:0,v:1,dura:.85});
 /* un enemigo recibe «her» heridas. k: cuánto más empuja (armas a dos manos) */
-function hiere(est,e,her,ux,uy,k){const C=RTR.COMBATE;e.hp-=her*C.herida;e.gol=.14;e.x+=ux*C.empujon*(k||1)/e.peso;e.y+=uy*C.empujon*(k||1)/e.peso;
+function hiere(est,e,her,ux,uy,k){const C=RTR.COMBATE;e.hp-=her*C.herida;e.gol=.14;if(!e.jefe){e.x+=ux*C.empujon*(k||1)/e.peso;e.y+=uy*C.empujon*(k||1)/e.peso}
  texto(est,e.x,e.y-e.r,String(her*C.herida),"dano",her>1);
  if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
@@ -13725,14 +13759,14 @@ function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
 function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.azar,q=h.eq||{};
  for(const e of est.borrados){if(e.gol>0)e.gol-=dt;if(e.emb>0)e.emb-=dt;if(e.frac>0)e.frac-=dt;if(e.sinEt>0)e.sinEt-=dt;
   if(e.nace>0||e.muerto)continue;if(e.cd>0)e.cd-=dt;
-  if(RTS.quieto(e))continue;   /* Aturdido o Acobardado: no ataca */
+  if(e.jefe||RTS.quieto(e))continue;   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
   const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1,rg=e.rg||{};
   if(d>e.r+h.r+C.toque){e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}
   const carga=(e.fuera||0)>=K.cargaEnemigo;
   /* Contraataque (arma del héroe): el que carga tarda un poco más en pegar */
   if(carga&&!e.ctr&&RG(h.cuerpo,"Contraataque")){e.ctr=1;if(e.cd<K.contra)e.cd=K.contra}
   if(e.cd>0||h.inv>0)continue;
-  e.cd=C.cadEnemigo*(.85+az()*.3);e.emb=C.embDura;e.fuera=0;
+  e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
   let asusta=0;if(q.scare>=2)asusta=1;else if(q.scare&&!h.scUs){h.scUs=1;asusta=1}   /* mirada (una vez por ronda) / espanto (siempre) */
   const emb=carga&&rg.embestida,pi=pImp(e.cal)-(q.evade?1/6:0)-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0),ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
   for(let i=0;i<e.a;i++){const u=az();if(u<pi){imp++;if(carga&&rg.furioso&&u<1/6)imp++}}
@@ -13771,10 +13805,13 @@ function paso(est,dt,ent){const h=est.heroe,C=RTR.COMBATE;
  if(h.hp<=0&&q.last&&!h.usLast){h.usLast=1;h.hp=C.herida;h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Último aliento","hab",1)}
  if(h.hp<=0&&q.rise&&!h.usRise){h.usRise=1;h.hp=q.rise==="half"?Math.round(h.hpMax/2):Math.min(h.hpMax,q.rise*C.herida);h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Se levanta","hab",1)}
  if(h.hp<=0){h.hp=0;est.fin={motivo:"caido",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
+/* fase 7: heridas que le entran al héroe de «imp» impactos del jefe (su Acierto pi, Penetración ap): Esquiva y Resguardo, como siempre */
+function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe=pEviH(h,Math.max(0,ap-(q.apRed||0)));let her=0;
+ for(let i=0;i<imp;i++)if(az()<pi&&!(az()<pe)&&!(q.ward&&az()<q.ward))her++;return her}
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,tapado,impactoSuelto};
+return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,tapado,impactoSuelto,heridasHeroe};
 })();
 
 /* MOTOR EN TIEMPO REAL · HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA y PROVISIONAL.
@@ -13853,7 +13890,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  else fx(est,{tipo:"onda",x:h.x,y:h.y,r:70,tono:d.tono,m:160,v:1,dura:.6});
  for(const o of d.ef){
   if(o.k==="impactos")impactos(est,o,t,ap);
-  else if(o.k==="atrae"){if(!t.muerto){const dx=h.x-t.x,dy=h.y-t.y,dd=Math.hypot(dx,dy)||1,q=Math.max(0,Math.min(o.tira*C.pulgada,dd-t.r-h.r-2));t.x+=dx/dd*q;t.y+=dy/dd*q;RTM.choca(est,t)}}
+  else if(o.k==="atrae"){if(!t.muerto&&!t.jefe){const dx=h.x-t.x,dy=h.y-t.y,dd=Math.hypot(dx,dy)||1,q=Math.max(0,Math.min(o.tira*C.pulgada,dd-t.r-h.r-2));t.x+=dx/dd*q;t.y+=dy/dd*q;RTM.choca(est,t)}}
   else if(o.k==="marca"){const dur=HB[o.dura]||HB.ronda;for(const e of unidad(est,t)){e.marca=dur;e.mDef=o.def||0;e.mLi=o.li||0}
    fx(est,{tipo:"onda",x:t.x,y:t.y,r:HB.unidad*C.pulgada+t.r,tono:d.tono,m:160,v:1,dura:.6})}
   else if(o.k==="mejora")pone(h,{n:d.n,t:HB.ronda,tono:d.tono,acCuerpo:o.acCuerpo||0,esq:o.esq||0,ap:o.ap||0,vel:o.vel||0});
@@ -13902,7 +13939,8 @@ const TECLAS=["Q","E","R","F"];
 const tiene=(o,n)=>!!(o&&o.st&&o.st[n]>0);
 const quieto=e=>tiene(e,"aturdido")||tiene(e,"acobardado");
 const nota=(est,txt)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-40,txt,"gris")};
-function pone(est,o,n,seg){if(!o||o.muerto||!NOM[n])return false;const E=RTR.ESTADOS,esH=o===est.heroe;
+function pone(est,o,n,seg){if(!o||o.muerto||o.jefe||!NOM[n])return false;   /* al jefe no le entran los estados */
+const E=RTR.ESTADOS,esH=o===est.heroe;
  if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
  if(esH&&n==="acobardado")return false;
  o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;
@@ -13915,7 +13953,8 @@ function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=nul
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
 /* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan estados, madeja y grasa */
-function velB(est,e){const E=RTR.ESTADOS;if(tiene(e,"aturdido"))return 0;if(tiene(e,"acobardado"))return -1;let k=1;
+function velB(est,e){const E=RTR.ESTADOS;if(e.para||tiene(e,"aturdido"))return 0;   /* para: el jefe, mientras prepara un golpe */
+ if(tiene(e,"acobardado"))return -1;let k=1;
  if(tiene(e,"debilitado"))k*=E.debilitadoVel;if(e.pega>0)k*=E.madeja;
  const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
  return k}
@@ -13962,7 +14001,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
  const U=unidad(est,t,true);
  switch(d.k){
   case"cebo":c.sen={ent:t,t:dur,tono:d.tono,pulso:0};return true;
-  case"empuja":U.forEach(e=>{const dx=e.x-h.x,dy=e.y-h.y,l=Math.hypot(dx,dy)||1,p=libre(est,e.x,e.y,dx/l,dy/l,d.empuja*P);e.x=p[0];e.y=p[1];e.vx=e.vy=0});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"empuja":U.forEach(e=>{if(e.jefe)return;const dx=e.x-h.x,dy=e.y-h.y,l=Math.hypot(dx,dy)||1,p=libre(est,e.x,e.y,dx/l,dy/l,d.empuja*P);e.x=p[0];e.y=p[1];e.vx=e.vy=0});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
   case"zona":c.zonas.push({tipo:d.zona,x:t.x,y:t.y,r:E.zona*P,t:dur,tono:d.tono,pulso:0,tic:0});return true;
   case"veneno":U.forEach(e=>pone(est,e,"enfermo",E.veneno));onda(est,t.x,t.y,E.zona*P,d.tono);return true;
   case"ciega":U.forEach(e=>{e.ciego=dur});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
@@ -14005,6 +14044,106 @@ function modelo(est){const c=est.cons,h=est.heroe;if(!c||!h)return null;
  return{ver:c.ver,L:c.L.map((it,i)=>{if(!it)return null;const d=RTR.CONSUMIBLES[it.n]||{};return{n:it.n,tecla:TECLAS[i],txt:d.txt||"Aquí todavía no tiene efecto.",tono:d.tono||"#6b4d30",nada:!d.k||d.k==="nada"}}),
   st:Object.keys(NOM).filter(n=>tiene(h,n)).map(n=>({n:NOM[n],t:h.st[n],tono:TONO[n]}))}}
 return{inicia,paso,pone,tiene,quieto,velB,blancoIA,alHerir,modelo,cinto};
+})();
+
+/* MOTOR EN TIEMPO REAL · JEFES (fase 7, 2026-12-03). Encargo: docs/motor-tiempo-real.md, fase 7. Todo DE LA CASA y PROVISIONAL.
+   El HERALDO DEL UMBRAL como jefe. NO conoce el canvas. Cifras en rt-reglas.js (RTR.JEFES). El Heraldo «desaparece», nunca «muere».
+   DECISIONES DE NACHO (2026-12-03):
+     · Es OPCIONAL: al cumplir la misión principal aparecen la salida y, si el mapa lo trae (mapa.jefe), un círculo que lo llama. El jugador elige irse o entrar.
+     · Tres fases según su vida: 1) hoz y Borrado · 2) por debajo de dos tercios, además Olvido y llama Borrados · 3) por debajo de un tercio,
+       además Silencio, ataca más deprisa y se desvanece para reaparecer en otro punto.
+     · Miedo y Villano: los Borrados que tiene cerca pegan más deprisa (lo aplica rt-combate.js con RTJ.prisa).
+     · El Heraldo SÍ puede poner estados al héroe.
+   CÓMO FUNCIONA: el Heraldo es un Borrado más de est.borrados (así le alcanzan las armas, los hechizos y las bombas del héroe sin tocar nada),
+     marcado con jefe:1. Camina con la IA de siempre (rodea muros); lo que cambia es cómo ataca: cada ataque se AVISA en el suelo (est.avisos) y
+     golpea al llenarse, solo si el héroe sigue dentro. No se le puede empujar, aturdir, acobardar ni debilitar.
+     Hoz del vacío   cono delante de él.                              Impactos = A de la hoz; cada uno tira su Calidad y la Esquiva del héroe.
+     Borrado         círculo bajo los pies del héroe.                  3 impactos con Penetración 1.
+     Olvido          raya larga hacia el héroe.                        Si le alcanza: sus habilidades se bloquean unos segundos y queda Debilitado.
+     Silencio        círculo grande alrededor del Heraldo.             Si le pilla dentro: pierde D3 de Poder y queda Aturdido un momento.
+     Sigilo: los disparos desde más de 9″ aciertan un 17 % menos (lo lleva como rg.empireo, que hace lo mismo).
+     Punto débil (el diario del olvidado): si el héroe cumplió el objetivo mapa.jefe.debil, sus ataques ganan Penetración +1 contra él.
+   API: RTJ.inicia(est) · RTJ.paso(est,dt) · RTJ.prisa(est,borrado) · RTJ.modelo(est). */
+const RTJ=(()=>{
+const lim=(v,a,b)=>v<a?a:v>b?b:v;
+function inicia(est){const d=est.mapa.jefe;est.avisos=[];
+ est.jefe=d&&RTR.JEFES[d.tipo]?{d,J:RTR.JEFES[d.tipo],estado:"oculto",e:null,fase:1,t:0}:null}
+/* aparece a unos pasos del héroe, en un punto libre, formándose como una mancha */
+function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x=d.x,y=d.y;
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2+est.azar()*.4,px=h.x+Math.cos(a)*J.aparece,py=h.y+Math.sin(a)*J.aparece;
+  if(![[0,0],[J.radio,0],[-J.radio,0],[0,J.radio],[0,-J.radio]].some(o=>RTC.tapado(est,px+o[0],py+o[1]))){x=px;y=py;break}}
+ const hp=J.vida*C.herida*J.vidaK;
+ const e={tipo:d.tipo,jefe:1,asp:J.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(h.y-y,h.x-x),r:J.radio,esc:J.esc,peso:J.peso,vel:J.vel,sem:77,
+  nace:J.nace,brote:1,nombre:J.nombre,cal:J.cal,def:J.def,evita:J.evita,a:J.hoz.a,ap:J.hoz.ap,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
+  rg:{empireo:1},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
+ e.pang=e.ang;est.borrados.push(e);B.e=e;B.estado="lucha";B.fase=1;B.t=0;B.cdAtq=J.nace+1;B.cdBor=3;B.cdOlv=5;B.cdSil=6;B.cdLlama=4;B.cdSalto=6;B.accion=null;
+ est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
+/* ---------- daño al héroe ---------- */
+function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
+ if(her){h.hp-=her*J.dano;h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+her*J.dano,"sangre",1)}
+ else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
+ if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
+/* ¿el héroe está dentro del aviso? */
+function dentro(h,a){const dx=h.x-a.x,dy=h.y-a.y,d=Math.hypot(dx,dy);
+ if(a.forma==="circulo")return d<=a.r+h.r*.5;
+ if(a.forma==="cono"){if(d>a.r+h.r)return false;let g=Math.atan2(dy,dx)-a.ang;g=Math.atan2(Math.sin(g),Math.cos(g));return Math.abs(g)<=a.medio||d<h.r+10}
+ /* raya: distancia al segmento */
+ const ux=Math.cos(a.ang),uy=Math.sin(a.ang),u=lim(dx*ux+dy*uy,0,a.largo),qx=dx-ux*u,qy=dy-uy*u;return Math.hypot(qx,qy)<=a.ancho/2+h.r}
+function avisa(est,a){a.t=a.dura;est.avisos.push(a);return a}
+/* lo que pasa cuando un aviso se llena */
+function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);
+ RTC.fx(est,{tipo:"onda",x:a.forma==="raya"?a.x+Math.cos(a.ang)*a.largo/2:a.x,y:a.forma==="raya"?a.y+Math.sin(a.ang)*a.largo/2:a.y,r:a.r||90,tono:"#8a1c12",m:a.r||200,v:1,dura:.45});
+ if(a.que==="hoz"){if(e)e.golpe=1;RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r,v:1,dura:.3});if(si)golpea(est,J.hoz.a,J.hoz.ap)}
+ else if(a.que==="borrado"){if(si)golpea(est,J.borrado.imp,J.borrado.ap)}
+ else if(a.que==="olvido"){if(si){RTC.texto(est,h.x,h.y-h.r-40,"Olvido","hab",1);RTS.pone(est,h,"debilitado",J.olvido.debil);
+   if(h.todas)for(const s of h.todas)if(s.cd<J.olvido.bloqueo)s.cd=J.olvido.bloqueo}}
+ else if(a.que==="silencio"){if(si){const p=Math.min(h.pw||0,1+Math.floor(est.azar()*3));if(p>0)h.pw-=p;
+   RTC.texto(est,h.x,h.y-h.r-40,p>0?"Silencio · −"+p+" Poder":"Silencio","hab",1);RTS.pone(est,h,"aturdido",J.silencio.aturde)}}}
+function paso(est,dt){const B=est.jefe,A=est.avisos;
+ /* los avisos se llenan aunque el Heraldo ya no esté */
+ for(let i=A.length-1;i>=0;i--){const a=A[i];a.t-=dt;if(a.t<=0){A.splice(i,1);if(B&&B.estado==="lucha")estalla(est,a)}}
+ if(!B||est.fin)return;const h=est.heroe,J=B.J,d=B.d,P=RTR.COMBATE.pulgada;
+ if(B.estado==="oculto"){if(est.obj.principal){B.estado="llamada";est.obj.ver++}return}
+ if(B.estado==="llamada"){if((h.x-d.x)*(h.x-d.x)+(h.y-d.y)*(h.y-d.y)<=d.r*d.r)llama(est);return}
+ if(B.estado!=="lucha")return;
+ const e=B.e;B.t+=dt;
+ /* ha caído: se deshace en tinta y desaparece */
+ if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;
+  RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
+ if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
+ if(e.nace>0)return;
+ /* punto débil: el diario */
+ e.debil=d.debil&&est.obj.L.some(o=>o.id===d.debil&&o.estado==="hecho")?1:0;
+ /* fases */
+ const f=e.hp>e.hpMax*2/3?1:e.hp>e.hpMax/3?2:3;
+ if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
+ const k=f===3?J.prisa3:1;B.cdAtq-=dt;B.cdBor-=dt;B.cdOlv-=dt;B.cdSil-=dt;B.cdLlama-=dt;B.cdSalto-=dt;
+ /* está preparando un golpe: quieto, mirando a donde apuntó */
+ if(B.accion){e.para=1;e.ang=B.accion.ang;if((B.accion.t-=dt)<=0)B.accion=null;return}
+ e.para=0;
+ const dx=h.x-e.x,dy=h.y-e.y,dist=Math.hypot(dx,dy)||1,ang=Math.atan2(dy,dx);
+ /* fase 2: llama Borrados */
+ if(f>=2&&B.cdLlama<=0){B.cdLlama=J.llama.cada;RTI.suelta(est,{mezcla:J.llama.mezcla},J.llama.n,"alrededor")}
+ /* fase 3: se desvanece y reaparece a unos pasos del héroe */
+ if(f>=3&&B.cdSalto<=0&&dist>J.hoz.r){B.cdSalto=J.salto.cada;for(let i=0;i<10;i++){const a=est.azar()*Math.PI*2,x=h.x+Math.cos(a)*J.salto.dist*P,y=h.y+Math.sin(a)*J.salto.dist*P;
+   if([[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,x+o[0],y+o[1])))continue;
+   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:e.r+30,tono:"#4b3a6e",m:160,v:1,dura:.5});e.x=e.px=x;e.y=e.py=y;e.vx=e.vy=0;RTC.fx(est,{tipo:"onda",x,y,r:e.r+40,tono:"#4b3a6e",m:160,v:1,dura:.6});B.cdAtq=Math.max(B.cdAtq,.5);break}
+  return}
+ if(B.cdAtq>0)return;
+ const hace=(que,o,pausa)=>{avisa(est,Object.assign({que},o));B.accion={t:o.dura+pausa,ang};B.cdAtq=J.entre*k};
+ /* qué hace: el Silencio en cuanto puede (también con el héroe pegado); pegado, la hoz, y de vez en cuando un Borrado; de lejos, Olvido o Borrado */
+ const pegado=dist-h.r<=J.hoz.r*.8;
+ if(f>=3&&B.cdSil<=0&&dist<=J.silencio.r*P){B.cdSil=J.silencio.cada;hace("silencio",{forma:"circulo",x:e.x,y:e.y,r:J.silencio.r*P,dura:J.silencio.aviso},.4)}
+ else if(pegado&&!(B.cdBor<=0&&est.azar()<J.borrado.pegado))hace("hoz",{forma:"cono",x:e.x,y:e.y,ang,r:J.hoz.r,medio:J.hoz.arco*Math.PI/360,dura:J.hoz.aviso*k},J.hoz.pausa);
+ else if(!pegado&&f>=2&&B.cdOlv<=0&&dist<=J.olvido.alc*P){B.cdOlv=J.olvido.cada;hace("olvido",{forma:"raya",x:e.x,y:e.y,ang,largo:J.olvido.alc*P,ancho:J.olvido.ancho,dura:J.olvido.aviso},.3)}
+ else if(B.cdBor<=0&&dist<=J.borrado.alc*P){B.cdBor=J.borrado.cada*k;hace("borrado",{forma:"circulo",x:h.x,y:h.y,r:J.borrado.r*P,dura:J.borrado.aviso},.2)}}
+/* Miedo y Villano: los Borrados que están cerca del Heraldo pegan más deprisa. Devuelve por cuánto se multiplica su espera entre ataques */
+function prisa(est,b){const B=est.jefe;if(!B||B.estado!=="lucha"||!B.e||b===B.e)return 1;const R=B.J.villano*RTR.COMBATE.pulgada;
+ return(b.x-B.e.x)*(b.x-B.e.x)+(b.y-B.e.y)*(b.y-B.e.y)<=R*R?B.J.miedo:1}
+/* para la interfaz: su barra de vida, y su línea en la lista de objetivos y en la hoja final */
+function modelo(est){const B=est.jefe;if(!B||B.estado==="oculto")return null;
+ return{estado:B.estado,nombre:B.J.nombre,texto:B.d.texto||"Llama al Heraldo",hp:B.e?Math.max(0,B.e.hp):0,hpMax:B.e?B.e.hpMax:1,fase:B.fase,debil:!!(B.e&&B.e.debil)}}
+return{inicia,paso,prisa,modelo};
 })();
 
 /* MOTOR EN TIEMPO REAL · OBJETIVOS (fase 4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -14050,9 +14189,12 @@ function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="recoger")return o.prog+" de "+d.puntos.length;if(d.tipo==="bajas")return o.prog+" de "+d.n;return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
- return{principal:p,secundaria:f("secundaria")}}
+ /* fase 7: el jefe, opcional, como una línea más de la secundaria */
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
+ return{principal:p,secundaria:s}}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
- return{principal:f("principal"),secundaria:f("secundaria"),principalHecha:O.principal}}
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada")s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
+ return{principal:f("principal"),secundaria:s,principalHecha:O.principal}}
 return{inicia,paso,modelo,resumen};
 })();
 
@@ -14164,6 +14306,30 @@ function borrado(e,v){
 const borradoMenor=e=>borrado(e,{jirones:0,largo:40,sx:1.3,sy:.7,aleteo:8,ojos:[[9,3.6]]});
 /* grande y lento: abultado, con cinco jirones y cuatro ojos */
 const borradoMayor=e=>borrado(e,{jirones:2,sep:6.5,largo:26,amp:.2,sx:1.1,sy:1.1,aleteo:1.6,rayas:1,ojos:[[9,4.5],[3,9.5]]});
+/* FASE 7 · El Heraldo del Umbral, visto desde arriba: túnica negra con jirones que arrastra, capucha honda con una máscara pálida sin rasgos
+   y la hoz del vacío, que barre al golpear (e.golpe 1 → 0). Se dibuja a radio 15 y se escala con e.esc. Al formarse (e.brote), crece de una mancha. */
+function heraldo(e){const s=e.sem||7,lat=QUIETO?0:Math.sin((e.t||0)*1.7),lat2=QUIETO?0:Math.sin((e.t||0)*2.3+1);
+ if(e.brote>0){const p=1-e.brote;c.save();c.fillStyle="#17131b";c.globalAlpha=.55-.25*p;curva(c,mancha(30*Math.min(1,p*1.6),13,s+300,.3));c.fill();c.restore();
+  if(p<.35)return;const z=.15+.85*(p-.35)/.65;c.scale(z,z)}
+ sombra(26,20);
+ if(e.gol>0){c.save();c.fillStyle="rgba("+PAPEL+",.5)";c.beginPath();c.arc(0,0,24,0,TAU);c.fill();c.restore()}
+ if(e.debil){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.55;c.lineWidth=1.6;c.setLineDash([4,4]);c.beginPath();c.arc(0,0,27,0,TAU);c.stroke();c.restore()}
+ c.rotate(e.ang||0);
+ /* jirones de la túnica, que se deshacen hacia atrás */
+ for(let i=-2;i<=2;i++){const y=i*6.5,l=30+ruido(s+i,K)*6+(i?0:10),o=(i%2?lat:lat2)*4;
+  const j=[[-5,y-4],[-l*.55,y-2+o*.5],[-l,y+o],[-l*.55,y+2+o*.5],[-5,y+4]];c.save();c.fillStyle="#17131b";c.globalAlpha=.82;curva(c,j);c.fill();c.restore()}
+ c.save();c.fillStyle="#17131b";for(let i=0;i<5;i++){c.globalAlpha=.25+.08*i;c.beginPath();c.arc(-34-i*5+ruido(s+i*2.2,K)*3,ruido(s+i*4.1,0)*15+lat*3,1.2+((i*7+s)%3)*.6,0,TAU);c.fill()}c.restore();
+ /* la hoz: asta larga cruzada y hoja curva; barre de un lado a otro al golpear */
+ c.save();c.translate(6,13);c.rotate(.55-(e.golpe>0?Math.sin((1-e.golpe)*Math.PI)*2.1:0)+lat*.04);
+ linea(-16,0,34,0,2.6,1,"#3a2c1a");linea(-16,0,34,0,.9,.6);
+ const hoja=[[32,-1],[38,-9],[36,-20],[27,-28],[15,-30],[24,-24],[29,-16],[29,-7],[30,1]];c.fillStyle="#d9d3c2";curva(c,hoja);c.fill();tinta(hoja,1.3);c.restore();
+ /* túnica y hombros */
+ const tu=mancha(17,13,s+200,.12,1.15,1.2);aguada(tu,"#17131b",.94);tinta(tu,1.9,.9);
+ const ho=mancha(10,10,s+80,.06,1,1.9);aguada(ho,"#231c2e",.95);tinta(ho,1.7);
+ /* capucha honda y máscara pálida */
+ const cap=tiembla([[12,0],[8,-8],[-1,-10.5],[-10,-6.5],[-17,0],[-10,6.5],[-1,10.5],[8,8]],s+120,.6);aguada(cap,"#0f0c14",.98);tinta(cap,1.9);
+ c.save();c.fillStyle="#e9e2cf";c.globalAlpha=.92;c.beginPath();c.ellipse(5.5,0,3.6,5,0,0,TAU);c.fill();c.strokeStyle=TINTA;c.lineWidth=.9;c.stroke();
+ c.strokeStyle="#4b3a6e";c.globalAlpha=.5+.2*lat;c.lineWidth=1.3;c.beginPath();c.arc(0,0,21+lat,0,TAU);c.stroke();c.restore()}
 /* Piedra suelta de adorno (alargada): aguada gris y rayado de plumilla en la sombra. */
 function piedra(e){const s=e.sem||1;sombra(27,15);quieto(()=>{const Q=mancha(20,9,s,.2,1.25,.85);aguada(Q,"#9b9384",.75);tinta(tiembla(Q,s,.5),2)});
  for(let i=0;i<4;i++)linea(-2+i*5,4+i*.6,-8+i*5,12-i*.4,1,.5);linea(-12,-6,-3,-9,1,.35)}
@@ -14180,7 +14346,7 @@ function columna(e){const s=e.sem||1;sombra(24,20);quieto(()=>{const Q=mancha(20
  linea(-7,-3,2,5,1.1,.5);linea(2,5,6,3,1.1,.5)}
 /* Huella de tinta que deja el héroe y que se va secando. */
 function huella(e){c.save();c.rotate(e.ang||0);c.fillStyle=TINTA;c.globalAlpha=Math.max(0,e.v)*.2;quieto(()=>curva(c,mancha(5.5,7,e.sem||1,.3,1.5,.8)));c.fill();c.restore()}
-const ASPECTO={"heroe:prueba":heroe,"borrado:prueba":e=>borrado(e),"borrado:menor":borradoMenor,"borrado:mayor":borradoMayor,"decorado:piedra":piedra,"decorado:roca":roca,"decorado:columna":columna,"marca:huella":huella};
+const ASPECTO={"heroe:prueba":heroe,"borrado:prueba":e=>borrado(e),"borrado:menor":borradoMenor,"borrado:mayor":borradoMayor,"jefe:heraldo":heraldo,"decorado:piedra":piedra,"decorado:roca":roca,"decorado:columna":columna,"marca:huella":huella};
 
 /* ---------- muros ---------- */
 /* La forma de cada muro (contorno algo torcido, juntas de sillar y rayado de sombra) se calcula una sola vez y se guarda. */
@@ -14292,6 +14458,15 @@ function proyectil(q,alfa){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;i
 function zona(x,y,r,p,tono){c.save();c.translate(x,y);c.fillStyle=tono;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
  c.strokeStyle=TINTA;c.globalAlpha=.45;c.lineWidth=2.2;c.setLineDash([11,9]);c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();c.setLineDash([]);
  if(p>0){c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=6;c.lineCap="round";c.beginPath();c.arc(0,0,r,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,p));c.stroke()}c.restore()}
+/* FASE 7 · avisos del jefe: la forma del golpe en el suelo (cono, círculo o raya), que se va llenando de rojo hasta que cae */
+function avisos(est){const A=est.avisos;if(!A)return;for(const a of A){const p=1-Math.max(0,a.t)/a.dura;c.save();c.translate(a.x,a.y);c.rotate(a.ang||0);
+  const forma=k=>{c.beginPath();if(a.forma==="circulo")c.arc(0,0,a.r*k,0,TAU);else if(a.forma==="cono"){c.moveTo(0,0);c.arc(0,0,a.r*k,-a.medio,a.medio);c.closePath()}else c.rect(0,-a.ancho/2,a.largo*k,a.ancho)};
+  c.fillStyle="#8a1c12";c.globalAlpha=.1;forma(1);c.fill();c.globalAlpha=.3;forma(a.forma==="raya"?p:Math.sqrt(p));c.fill();
+  c.strokeStyle="#8a1c12";c.globalAlpha=.75;c.lineWidth=2.2;c.setLineDash([9,7]);forma(1);c.stroke();c.setLineDash([]);c.restore()}}
+/* círculo que llama al jefe: aguada morada, cerco que late y una hoz pintada en el suelo */
+function llamada(d,t){const lat=QUIETO?0:Math.sin(t*2);zona(d.x,d.y,d.r,0,"rgba(75,58,110,.16)");c.save();c.translate(d.x,d.y);
+ c.strokeStyle="#4b3a6e";c.globalAlpha=.55+.2*lat;c.lineWidth=2.4;c.beginPath();c.arc(0,0,d.r*.62+lat*3,0,TAU);c.stroke();
+ c.globalAlpha=.75;c.lineCap="round";c.lineWidth=3;c.beginPath();c.moveTo(-14,22);c.lineTo(8,-20);c.stroke();c.lineWidth=2.4;c.beginPath();c.arc(-6,-16,16,-1.9,-.1);c.stroke();c.restore()}
 /* estandarte borrado: asta y bandera negra a medio borrar, que ondea. Sin bandera cuando ya se la han arrancado */
 function estandarte(x,y,t,sin){c.save();c.translate(x,y);sombra(17,9);
  c.fillStyle="#4a3622";c.beginPath();c.ellipse(0,10,10,5.5,0,0,TAU);c.fill();c.strokeStyle=TINTA;c.lineWidth=1.4;c.stroke();
@@ -14319,13 +14494,15 @@ function salida(s,t){const lat=QUIETO?0:Math.sin(t*2.2);zona(s.x,s.y,s.r,0,"rgba
 function objetivos(est,t,capa){const O=est.obj;if(!O)return;
  if(!capa){for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,d.r+20))continue;
    zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.08)":"rgba(96,112,128,.1)")}
-  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))salida(O.salida,t);return}
+  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))salida(O.salida,t);
+  if(est.jefe&&est.jefe.estado==="llamada"&&seVe(est.jefe.d.x,est.jefe.d.y,est.jefe.d.r+20))llamada(est.jefe.d,t);avisos(est);return}
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,90))estandarte(d.x,d.y,t,o.estado==="hecho");
   if(d.tipo==="recoger"&&o.estado==="activo")d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],40))fragmento(p[0],p[1],t,i)})}}
 /* flechas en el borde de la pantalla: una grande a tinta hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia los fragmentos */
 function flechas(est){const O=est.obj;if(!O)return;const T=[];
  const pr=O.L.find(o=>o.mis==="principal"&&o.estado==="activo"&&o.d.x!=null);if(pr)T.push([pr.d.x,pr.d.y,1]);else if(O.salida&&O.salida.activa)T.push([O.salida.x,O.salida.y,1]);
  for(const o of O.L)if(o.d.tipo==="recoger"&&o.estado==="activo")o.d.puntos.forEach((p,i)=>{if(!o.cog[i])T.push([p[0],p[1],0])});
+ if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);   /* fase 7: hacia el círculo que llama al jefe */
  const k=esc*dpr,m=58*dpr,w=cv.width,h=cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
   const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=dpr*(q[2]?1.15:.7);
@@ -14418,6 +14595,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <p class="rtAyuda fuera">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</p>
 <div class="rtHab" hidden></div>
 <div class="rtCin" hidden></div>
+<div class="rtJefe" hidden><b></b><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtJc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtJR" x="0" y="0" width="260" height="21" clip-path="url(#rtJc)"/><path class="rtVM" d="${BARRA}"/></svg><i role="status"></i></div>
 <div class="rtEst" role="status"></div>
 <button class="rtPausa" type="button" data-rt="pausa" aria-label="Pausar la partida" hidden>${ICO}</button>
 <div class="rtObj" hidden></div>
@@ -14492,6 +14670,11 @@ function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");
  const cl=String(m.ver);if(cl!==cinV){cinV=cl;B.hidden=!m.L.some(Boolean);
   B.innerHTML=m.L.map((x,i)=>x?`<button class="rtCb${x.nada?" nada":""}" type="button" data-rt="hab" data-i="${10+i}" style="--tono:${esc(x.tono)}" aria-label="${esc(x.n+", tecla "+x.tecla+". "+x.txt)}"><kbd>${x.tecla}</kbd><b>${esc(x.n)}</b><span class="rtHbT"><b>${esc(x.n)}</b><u>Consumible · un solo uso</u>${esc(x.txt)}</span></button>`:`<span class="rtCb vacio" aria-hidden="true"><kbd>${"QERF"[i]}</kbd></span>`).join("")}
  const ev=m.st.map(s=>s.n+Math.ceil(s.t)).join("|");if(ev!==estV){estV=ev;S.innerHTML=m.st.map(s=>`<span style="--tono:${esc(s.tono)}">${esc(s.n)} <i>${Math.ceil(s.t)} s</i></span>`).join("")}}
+/* fase 7: barra de vida del jefe, arriba en el centro. m = RTJ.modelo() */
+let jefV="";
+function jefe(m){if(!E)return;const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");if(!on){if(jefV){jefV="";J.hidden=true}return}
+ const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase+"|"+m.debil;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
+ J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]+(m.debil?" · el diario lo debilita":"")}
 function rotulo(b,i){if(!E)return;q(".rtCab b").textContent=b||"Expedición";q(".rtCab i").textContent=i||""}
 /* nota de cómo moverse: se va sola en cuanto el jugador echa a andar */
 function ayuda(on){if(E)q(".rtAyuda").classList.toggle("fuera",!on)}
@@ -14500,7 +14683,7 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{monta,elige,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,cinto,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV=""}};
+return{monta,elige,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();
 
 /* EXPEDICIONES · vista #exped (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -14523,7 +14706,7 @@ const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}}
 const el=()=>document.getElementById("exped");
 function alternar(){if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
-function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));
+function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
@@ -14543,7 +14726,7 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta()}
 return{build,fit,
  show(){build();RT.para();pruebas=/^#exped/.test(location.hash);
-  RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba · fase 6c");RTU.ayuda(false);RTU.auto(opc.auto);
+  RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba · fase 7");RTU.ayuda(false);RTU.auto(opc.auto);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{const T=RTH.lista(f),hz=T.filter(d=>d.tipo==="hechizo").length;f.habil=T.filter(d=>d.tipo!=="hechizo").map(d=>d.n).concat(hz?[hz+" hechizos"]:[])});

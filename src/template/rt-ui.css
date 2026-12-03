@@ -154,3 +154,11 @@
 #exped .rtEst span{padding:3px 10px 4px;background:var(--tono,var(--tinta));color:#efe3c6;border-radius:12px 3px 11px 4px/4px 11px 3px 12px;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em}
 #exped .rtEst i{font-style:normal;opacity:.8}
 @media (prefers-reduced-motion:reduce){#exped .rtCb{transition:none}}
+/* fase 7: barra de vida del jefe, arriba en el centro */
+#exped .rtJefe{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(520px,44vw);text-align:center;color:var(--tinta);pointer-events:none}
+#exped .rtJefe[hidden]{display:none}
+#exped .rtJefe b{display:block;font:700 19px/1.1 "Cinzel",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 10px #ecdfc2,0 0 4px #ecdfc2}
+#exped .rtJefe svg{display:block;width:100%;height:20px;margin:6px 0 4px;overflow:visible}
+#exped .rtJefe .rtJR{fill:#4b3a6e;transition:width .25s}
+#exped .rtJefe i{font:italic 15px/1 "IM Fell English",Georgia,serif;opacity:.85;text-shadow:0 0 8px #ecdfc2}
+@media (prefers-reduced-motion:reduce){#exped .rtJefe .rtJR{transition:none}}

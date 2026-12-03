@@ -25,7 +25,7 @@ function inicia(est,id,f){
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
  est.esp={cols,fil,cab:new Int32Array(cols*fil),sig:new Int32Array(256)};
- RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTI.inicia(est);RTO.inicia(est)}
+ RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est)}
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
  const m=est.mapa,aj=RTR.OBSTACULO.ajuste;
@@ -71,7 +71,7 @@ function paso(est,dt,ent){
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
- RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTC.paso(est,dt,ent);RTO.paso(est,dt);
+ RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;

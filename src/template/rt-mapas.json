@@ -52,6 +52,6 @@
   "oleadas": [
    {"t": 6, "cada": 20, "n": 8, "crece": 3, "donde": "alrededor", "mezcla": {"errante": 6, "acechador": 3, "capataz": 1}}
   ],
-  "jefe": null
+  "jefe": {"tipo": "heraldo", "x": 2640, "y": 1040, "r": 105, "texto": "Opcional: llama al Heraldo del Umbral", "debil": "fragmentos"}
  }
 ]

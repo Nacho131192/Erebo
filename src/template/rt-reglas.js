@@ -156,6 +156,32 @@ const RTR={
   "Grito hueco":{al:"cerca",cada:12,alc:4,estado:"aturdido",seg:1,txt:"Cada 12 s, si el héroe está a 4″ o menos, lo deja Aturdido 1 s."},
   "Lodo de ceniza":{al:"cerca",cada:10,alc:3,estado:"debilitado",seg:4,txt:"Cada 10 s, si el héroe está a 3″ o menos, lo deja Debilitado 4 s."}
  },
+ /* FASE 7 (2026-12-03): JEFES. Todo DE LA CASA y PROVISIONAL. Cómo se usa: rt-jefe.js.
+    El Heraldo del Umbral con la ficha de EXPERTO (la de la misión 1; docs/ejercito-borrados-es.md, tabla 3). Las otras dificultades van en «dificultades»,
+    para cuando el motor tenga selector de dificultad: hoy NO se usan. */
+ JEFES:{
+  heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
+   cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
+   evita:.33,         /* de la casa: parte de los aciertos del héroe que evita (con su Defensa 3+ de tabla evitaría el 67 %: demasiado) */
+   vida:6,            /* de la tabla (Experto, un héroe) */
+   vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
+   dano:10,           /* puntos de vida que quita cada herida suya (los Borrados quitan 5) */
+   vel:95,radio:30,esc:2,peso:60,
+   nace:1.6,          /* segundos que tarda en formarse al llamarlo */
+   aparece:330,       /* a qué distancia del héroe aparece */
+   entre:1.5,         /* segundos entre un ataque y el siguiente */
+   prisa3:.7,         /* en la fase 3, sus esperas y avisos se multiplican por esto */
+   villano:12,        /* Miedo y Villano (Nacho): los Borrados a estas pulgadas de él… */
+   miedo:.75,         /* …esperan esta parte entre ataques (pegan un tercio más deprisa) */
+   hoz:{a:4,ap:2,r:120,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
+   borrado:{imp:3,ap:1,alc:12,r:2.6,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
+   olvido:{alc:12,ancho:44,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
+   silencio:{r:9,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
+   llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
+   salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
+   dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},
+    legendario:{vida:7,hoz:{a:6,ap:2}},abisal:{vida:10,hoz:{a:8,ap:3}}}}
+ },
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */

@@ -18,7 +18,7 @@ const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}}
 const el=()=>document.getElementById("exped");
 function alternar(){if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
-function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));
+function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
@@ -38,7 +38,7 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta()}
 return{build,fit,
  show(){build();RT.para();pruebas=/^#exped/.test(location.hash);
-  RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba · fase 6c");RTU.ayuda(false);RTU.auto(opc.auto);
+  RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba · fase 7");RTU.ayuda(false);RTU.auto(opc.auto);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{const T=RTH.lista(f),hz=T.filter(d=>d.tipo==="hechizo").length;f.habil=T.filter(d=>d.tipo!=="hechizo").map(d=>d.n).concat(hz?[hz+" hechizos"]:[])});

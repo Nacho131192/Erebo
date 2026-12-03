@@ -74,7 +74,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  else fx(est,{tipo:"onda",x:h.x,y:h.y,r:70,tono:d.tono,m:160,v:1,dura:.6});
  for(const o of d.ef){
   if(o.k==="impactos")impactos(est,o,t,ap);
-  else if(o.k==="atrae"){if(!t.muerto){const dx=h.x-t.x,dy=h.y-t.y,dd=Math.hypot(dx,dy)||1,q=Math.max(0,Math.min(o.tira*C.pulgada,dd-t.r-h.r-2));t.x+=dx/dd*q;t.y+=dy/dd*q;RTM.choca(est,t)}}
+  else if(o.k==="atrae"){if(!t.muerto&&!t.jefe){const dx=h.x-t.x,dy=h.y-t.y,dd=Math.hypot(dx,dy)||1,q=Math.max(0,Math.min(o.tira*C.pulgada,dd-t.r-h.r-2));t.x+=dx/dd*q;t.y+=dy/dd*q;RTM.choca(est,t)}}
   else if(o.k==="marca"){const dur=HB[o.dura]||HB.ronda;for(const e of unidad(est,t)){e.marca=dur;e.mDef=o.def||0;e.mLi=o.li||0}
    fx(est,{tipo:"onda",x:t.x,y:t.y,r:HB.unidad*C.pulgada+t.r,tono:d.tono,m:160,v:1,dura:.6})}
   else if(o.k==="mejora")pone(h,{n:d.n,t:HB.ronda,tono:d.tono,acCuerpo:o.acCuerpo||0,esq:o.esq||0,ap:o.ap||0,vel:o.vel||0});

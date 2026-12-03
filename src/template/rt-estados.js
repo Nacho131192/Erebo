@@ -20,7 +20,8 @@ const TECLAS=["Q","E","R","F"];
 const tiene=(o,n)=>!!(o&&o.st&&o.st[n]>0);
 const quieto=e=>tiene(e,"aturdido")||tiene(e,"acobardado");
 const nota=(est,txt)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-40,txt,"gris")};
-function pone(est,o,n,seg){if(!o||o.muerto||!NOM[n])return false;const E=RTR.ESTADOS,esH=o===est.heroe;
+function pone(est,o,n,seg){if(!o||o.muerto||o.jefe||!NOM[n])return false;   /* al jefe no le entran los estados */
+const E=RTR.ESTADOS,esH=o===est.heroe;
  if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
  if(esH&&n==="acobardado")return false;
  o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;
@@ -33,7 +34,8 @@ function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=nul
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
 /* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan estados, madeja y grasa */
-function velB(est,e){const E=RTR.ESTADOS;if(tiene(e,"aturdido"))return 0;if(tiene(e,"acobardado"))return -1;let k=1;
+function velB(est,e){const E=RTR.ESTADOS;if(e.para||tiene(e,"aturdido"))return 0;   /* para: el jefe, mientras prepara un golpe */
+ if(tiene(e,"acobardado"))return -1;let k=1;
  if(tiene(e,"debilitado"))k*=E.debilitadoVel;if(e.pega>0)k*=E.madeja;
  const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
  return k}
@@ -80,7 +82,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
  const U=unidad(est,t,true);
  switch(d.k){
   case"cebo":c.sen={ent:t,t:dur,tono:d.tono,pulso:0};return true;
-  case"empuja":U.forEach(e=>{const dx=e.x-h.x,dy=e.y-h.y,l=Math.hypot(dx,dy)||1,p=libre(est,e.x,e.y,dx/l,dy/l,d.empuja*P);e.x=p[0];e.y=p[1];e.vx=e.vy=0});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
+  case"empuja":U.forEach(e=>{if(e.jefe)return;const dx=e.x-h.x,dy=e.y-h.y,l=Math.hypot(dx,dy)||1,p=libre(est,e.x,e.y,dx/l,dy/l,d.empuja*P);e.x=p[0];e.y=p[1];e.vx=e.vy=0});onda(est,t.x,t.y,E.zona*P,d.tono);return true;
   case"zona":c.zonas.push({tipo:d.zona,x:t.x,y:t.y,r:E.zona*P,t:dur,tono:d.tono,pulso:0,tic:0});return true;
   case"veneno":U.forEach(e=>pone(est,e,"enfermo",E.veneno));onda(est,t.x,t.y,E.zona*P,d.tono);return true;
   case"ciega":U.forEach(e=>{e.ciego=dur});onda(est,t.x,t.y,E.zona*P,d.tono);return true;

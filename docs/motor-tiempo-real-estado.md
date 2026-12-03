@@ -30,7 +30,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 | **4 · Mapa de datos y objetivos** | Misión principal y secundaria, salida, victoria y derrota | ✅ Hecha |
 | **5 · Habilidades y hechizos** | Barra de 4 (teclas 1-4), Poder, recargas; una habilidad por clase y los hechizos de Morwen | ✅ Hecha (resto de listas, por tandas) |
 | **6 · Equipo, runas y estados** | Armaduras, escudos, accesorios, consumibles, runas y estados aplicados al combate | ✅ Hecha en tres tandas (6a armaduras, escudos, reglas de armas y Borrados, nivel · 6b runas y accesorios · 6c estados y consumibles). Cifras provisionales; falta jugarla a mano |
-| **7 · Jefes** | El Heraldo como jefe, con ataques avisados y fases | ⬜ Sin empezar |
+| **7 · Jefes** | El Heraldo como jefe, con ataques avisados y fases | ✅ Hecha (opcional tras la misión principal; cifras provisionales; el Umbral, más adelante) |
 | **8 · Vuelta al hub** | Recompensas (experiencia, oro, materiales), elegir mapa, entrada desde el Puerto | ⬜ Sin empezar |
 | **9 · Pulido** | Animaciones, sonido si se quiere, ajuste fino de cifras y accesibilidad | ⬜ Sin empezar |
 

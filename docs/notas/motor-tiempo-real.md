@@ -305,3 +305,32 @@ Hechizos de Morwen: Acosador de sueños (1; marca, Luchador impredecible cuerpo 
 - **Comprobado en partida real** (horda de 200, pestaña con el panel oculto, sin errores de consola): la poción se gasta del héroe y se guarda; el Café no se gasta; 19 consumibles usados uno tras otro con su efecto; rótulos de estado; cuatro de las cinco habilidades archivadas causan su estado al asignarlas a mano (el Mazazo sordo no llegó a saltar: en la prueba ningún Borrado cargaba).
 - **Sin probar:** jugado a mano; el cinturón rellenado desde la Taberna (en la prueba se rellenó por código); el tablero después de quitar Afligido y Afectado (solo se comprobó que la página carga sin errores).
 - **Archivos:** nuevo `rt-estados.js`; `rt-reglas.js`, `rt-combate.js`, `rt-ia.js`, `rt-mundo.js`, `rt-habilidades.js`, `rt-nucleo.js` (teclas), `rt-dibujo.js` (cerco), `rt-ui.js/.css` (cinturón y estados), `expedicion.js`, `build.py`, `final-tpl.html`; por Afligido/Afectado: `tablero.js`, `final-tpl.html`, `data.js`, `manuscrito.js`, `docs/mision-1.md`, `docs/mision-2.md`, `docs/heroes-campana.md`, `docs/notas/reglas.md`, `CLAUDE.md`.
+
+## 2026-12-03 · Fase 7 (jefes): el Heraldo del Umbral — hecha en el portátil, SIN SUBIR
+
+**Decisiones de Nacho al ver el plan:** el Heraldo es **opcional** (aparece su llamada al cumplir la misión principal, junto con la salida); **tres fases** con el reparto propuesto; **Miedo y Villano = los Borrados cercanos pegan más deprisa**; **el Heraldo sí puede poner estados**; **el Umbral, para más adelante**.
+
+**Cómo queda** (de la casa, provisional; módulo nuevo `rt-jefe.js` (`RTJ`), cifras en `RTR.JEFES.heraldo`):
+- **Entrada:** el mapa lleva `jefe:{tipo,x,y,r,texto,debil}`. Cumplida la principal aparece un círculo morado con una hoz pintada (y su flecha en el borde). Al pisarlo, el Heraldo se forma a unos pasos. La salida sigue abierta: se puede huir.
+- **Es un Borrado más de `est.borrados`** marcado con `jefe:1`: así le alcanzan armas, hechizos y bombas sin tocar nada. Camina con la IA normal (rodea muros). No se le puede empujar, atraer, aturdir, debilitar ni acobardar.
+- **Ficha (Experto, la de la misión 1):** Calidad 3+ (acierta el 67 %); evita el 33 % de los aciertos del héroe (cifra propia); Vida 6 × 10 × 15 = **900 puntos**; cada herida suya quita **10** (los Borrados, 5). Las otras cuatro dificultades están guardadas en los datos, sin uso hasta que haya selector.
+- **Ataques avisados** (la forma se pinta en el suelo y se llena de rojo; solo golpea si sigues dentro):
+
+| Ataque | Aviso | Efecto |
+|---|---|---|
+| Hoz del vacío | cono de 110° delante de él, 0,8 s | 4 impactos con Penetración 2 |
+| Borrado | círculo de 2,6″ bajo tus pies, 1,1 s | 3 impactos con Penetración 1 |
+| Olvido (fase 2) | raya de 12″ hacia ti, 0,9 s | habilidades bloqueadas 5 s y Debilitado 4 s |
+| Silencio (fase 3) | círculo de 9″ a su alrededor, 1,6 s | −D3 de Poder y Aturdido 1 s |
+
+- **Fases:** 1) hoz y Borrado · 2) por debajo de 2/3: Olvido y llama 6 Borrados cada 14 s · 3) por debajo de 1/3: Silencio, todo un 30 % más rápido y se desvanece para reaparecer a 7″ cada 9 s.
+- **Miedo y Villano:** los Borrados a 12″ de él esperan un 25 % menos entre ataques.
+- **Sigilo:** disparos desde más de 9″, −17 %. **Punto débil (el diario):** con la secundaria de los fragmentos cumplida, Penetración +1 contra él.
+- **Final:** se deshace en tinta y «desaparece» (nunca «muere»); sale en la lista de objetivos y en la hoja final. La recompensa se reparte en la fase 8.
+- **Interfaz:** barra de vida morada arriba en el centro, con su nombre y la fase.
+- **Interpretaciones de Claude a revisar:** los golpes del jefe pasan por la Esquiva del héroe además de poder esquivarse saliendo del aviso; ignoran el «respiro» y el tope de una herida por ataque; el Olvido pone Debilitado y el Silencio Aturdido.
+- **Qué elige en cada momento:** el Silencio en cuanto puede (fase 3); con el héroe pegado, la hoz y, el 40 % de las veces que lo tiene listo, un Borrado; de lejos, Olvido (fase 2) o Borrado.
+- **Comprobado** (partida real avanzada paso a paso por código, sin errores de consola): la llamada aparece al cumplir la principal y el Heraldo se forma al pisarla; salen los cuatro ataques; el Olvido bloquea las habilidades y deja Debilitado; el Silencio quita Poder y deja Aturdido; en la fase 3 se desvanece y reaparece (3 veces en 25 s); todos los Borrados cercanos pegan más deprisa; **saliendo de cada aviso el héroe no pierde vida** (0 en 20 s); quieto y pegado pierde unos 21 puntos por segundo; al quedarse sin vida «desaparece» y sale en la lista y en la hoja final.
+- **A revisar jugando:** Morwen, quieta a su lado, solo le quitó 100 de sus 900 puntos en 20 s: el combate puede hacerse largo con héroes de poco daño (`vidaK`). En las fases 2 y 3 se juntaron unos 90 Borrados en minuto y medio (`llama`).
+- **Sin probar:** jugado a mano, que es lo que de verdad dice si los avisos dan tiempo a esquivar.
+- **Pendiente:** el Umbral; dificultades; arte del Heraldo con capas; recompensa.

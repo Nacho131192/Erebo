@@ -106,6 +106,30 @@ function borrado(e,v){
 const borradoMenor=e=>borrado(e,{jirones:0,largo:40,sx:1.3,sy:.7,aleteo:8,ojos:[[9,3.6]]});
 /* grande y lento: abultado, con cinco jirones y cuatro ojos */
 const borradoMayor=e=>borrado(e,{jirones:2,sep:6.5,largo:26,amp:.2,sx:1.1,sy:1.1,aleteo:1.6,rayas:1,ojos:[[9,4.5],[3,9.5]]});
+/* FASE 7 · El Heraldo del Umbral, visto desde arriba: túnica negra con jirones que arrastra, capucha honda con una máscara pálida sin rasgos
+   y la hoz del vacío, que barre al golpear (e.golpe 1 → 0). Se dibuja a radio 15 y se escala con e.esc. Al formarse (e.brote), crece de una mancha. */
+function heraldo(e){const s=e.sem||7,lat=QUIETO?0:Math.sin((e.t||0)*1.7),lat2=QUIETO?0:Math.sin((e.t||0)*2.3+1);
+ if(e.brote>0){const p=1-e.brote;c.save();c.fillStyle="#17131b";c.globalAlpha=.55-.25*p;curva(c,mancha(30*Math.min(1,p*1.6),13,s+300,.3));c.fill();c.restore();
+  if(p<.35)return;const z=.15+.85*(p-.35)/.65;c.scale(z,z)}
+ sombra(26,20);
+ if(e.gol>0){c.save();c.fillStyle="rgba("+PAPEL+",.5)";c.beginPath();c.arc(0,0,24,0,TAU);c.fill();c.restore()}
+ if(e.debil){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.55;c.lineWidth=1.6;c.setLineDash([4,4]);c.beginPath();c.arc(0,0,27,0,TAU);c.stroke();c.restore()}
+ c.rotate(e.ang||0);
+ /* jirones de la túnica, que se deshacen hacia atrás */
+ for(let i=-2;i<=2;i++){const y=i*6.5,l=30+ruido(s+i,K)*6+(i?0:10),o=(i%2?lat:lat2)*4;
+  const j=[[-5,y-4],[-l*.55,y-2+o*.5],[-l,y+o],[-l*.55,y+2+o*.5],[-5,y+4]];c.save();c.fillStyle="#17131b";c.globalAlpha=.82;curva(c,j);c.fill();c.restore()}
+ c.save();c.fillStyle="#17131b";for(let i=0;i<5;i++){c.globalAlpha=.25+.08*i;c.beginPath();c.arc(-34-i*5+ruido(s+i*2.2,K)*3,ruido(s+i*4.1,0)*15+lat*3,1.2+((i*7+s)%3)*.6,0,TAU);c.fill()}c.restore();
+ /* la hoz: asta larga cruzada y hoja curva; barre de un lado a otro al golpear */
+ c.save();c.translate(6,13);c.rotate(.55-(e.golpe>0?Math.sin((1-e.golpe)*Math.PI)*2.1:0)+lat*.04);
+ linea(-16,0,34,0,2.6,1,"#3a2c1a");linea(-16,0,34,0,.9,.6);
+ const hoja=[[32,-1],[38,-9],[36,-20],[27,-28],[15,-30],[24,-24],[29,-16],[29,-7],[30,1]];c.fillStyle="#d9d3c2";curva(c,hoja);c.fill();tinta(hoja,1.3);c.restore();
+ /* túnica y hombros */
+ const tu=mancha(17,13,s+200,.12,1.15,1.2);aguada(tu,"#17131b",.94);tinta(tu,1.9,.9);
+ const ho=mancha(10,10,s+80,.06,1,1.9);aguada(ho,"#231c2e",.95);tinta(ho,1.7);
+ /* capucha honda y máscara pálida */
+ const cap=tiembla([[12,0],[8,-8],[-1,-10.5],[-10,-6.5],[-17,0],[-10,6.5],[-1,10.5],[8,8]],s+120,.6);aguada(cap,"#0f0c14",.98);tinta(cap,1.9);
+ c.save();c.fillStyle="#e9e2cf";c.globalAlpha=.92;c.beginPath();c.ellipse(5.5,0,3.6,5,0,0,TAU);c.fill();c.strokeStyle=TINTA;c.lineWidth=.9;c.stroke();
+ c.strokeStyle="#4b3a6e";c.globalAlpha=.5+.2*lat;c.lineWidth=1.3;c.beginPath();c.arc(0,0,21+lat,0,TAU);c.stroke();c.restore()}
 /* Piedra suelta de adorno (alargada): aguada gris y rayado de plumilla en la sombra. */
 function piedra(e){const s=e.sem||1;sombra(27,15);quieto(()=>{const Q=mancha(20,9,s,.2,1.25,.85);aguada(Q,"#9b9384",.75);tinta(tiembla(Q,s,.5),2)});
  for(let i=0;i<4;i++)linea(-2+i*5,4+i*.6,-8+i*5,12-i*.4,1,.5);linea(-12,-6,-3,-9,1,.35)}
@@ -122,7 +146,7 @@ function columna(e){const s=e.sem||1;sombra(24,20);quieto(()=>{const Q=mancha(20
  linea(-7,-3,2,5,1.1,.5);linea(2,5,6,3,1.1,.5)}
 /* Huella de tinta que deja el héroe y que se va secando. */
 function huella(e){c.save();c.rotate(e.ang||0);c.fillStyle=TINTA;c.globalAlpha=Math.max(0,e.v)*.2;quieto(()=>curva(c,mancha(5.5,7,e.sem||1,.3,1.5,.8)));c.fill();c.restore()}
-const ASPECTO={"heroe:prueba":heroe,"borrado:prueba":e=>borrado(e),"borrado:menor":borradoMenor,"borrado:mayor":borradoMayor,"decorado:piedra":piedra,"decorado:roca":roca,"decorado:columna":columna,"marca:huella":huella};
+const ASPECTO={"heroe:prueba":heroe,"borrado:prueba":e=>borrado(e),"borrado:menor":borradoMenor,"borrado:mayor":borradoMayor,"jefe:heraldo":heraldo,"decorado:piedra":piedra,"decorado:roca":roca,"decorado:columna":columna,"marca:huella":huella};
 
 /* ---------- muros ---------- */
 /* La forma de cada muro (contorno algo torcido, juntas de sillar y rayado de sombra) se calcula una sola vez y se guarda. */
@@ -234,6 +258,15 @@ function proyectil(q,alfa){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;i
 function zona(x,y,r,p,tono){c.save();c.translate(x,y);c.fillStyle=tono;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
  c.strokeStyle=TINTA;c.globalAlpha=.45;c.lineWidth=2.2;c.setLineDash([11,9]);c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();c.setLineDash([]);
  if(p>0){c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=6;c.lineCap="round";c.beginPath();c.arc(0,0,r,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,p));c.stroke()}c.restore()}
+/* FASE 7 · avisos del jefe: la forma del golpe en el suelo (cono, círculo o raya), que se va llenando de rojo hasta que cae */
+function avisos(est){const A=est.avisos;if(!A)return;for(const a of A){const p=1-Math.max(0,a.t)/a.dura;c.save();c.translate(a.x,a.y);c.rotate(a.ang||0);
+  const forma=k=>{c.beginPath();if(a.forma==="circulo")c.arc(0,0,a.r*k,0,TAU);else if(a.forma==="cono"){c.moveTo(0,0);c.arc(0,0,a.r*k,-a.medio,a.medio);c.closePath()}else c.rect(0,-a.ancho/2,a.largo*k,a.ancho)};
+  c.fillStyle="#8a1c12";c.globalAlpha=.1;forma(1);c.fill();c.globalAlpha=.3;forma(a.forma==="raya"?p:Math.sqrt(p));c.fill();
+  c.strokeStyle="#8a1c12";c.globalAlpha=.75;c.lineWidth=2.2;c.setLineDash([9,7]);forma(1);c.stroke();c.setLineDash([]);c.restore()}}
+/* círculo que llama al jefe: aguada morada, cerco que late y una hoz pintada en el suelo */
+function llamada(d,t){const lat=QUIETO?0:Math.sin(t*2);zona(d.x,d.y,d.r,0,"rgba(75,58,110,.16)");c.save();c.translate(d.x,d.y);
+ c.strokeStyle="#4b3a6e";c.globalAlpha=.55+.2*lat;c.lineWidth=2.4;c.beginPath();c.arc(0,0,d.r*.62+lat*3,0,TAU);c.stroke();
+ c.globalAlpha=.75;c.lineCap="round";c.lineWidth=3;c.beginPath();c.moveTo(-14,22);c.lineTo(8,-20);c.stroke();c.lineWidth=2.4;c.beginPath();c.arc(-6,-16,16,-1.9,-.1);c.stroke();c.restore()}
 /* estandarte borrado: asta y bandera negra a medio borrar, que ondea. Sin bandera cuando ya se la han arrancado */
 function estandarte(x,y,t,sin){c.save();c.translate(x,y);sombra(17,9);
  c.fillStyle="#4a3622";c.beginPath();c.ellipse(0,10,10,5.5,0,0,TAU);c.fill();c.strokeStyle=TINTA;c.lineWidth=1.4;c.stroke();
@@ -261,13 +294,15 @@ function salida(s,t){const lat=QUIETO?0:Math.sin(t*2.2);zona(s.x,s.y,s.r,0,"rgba
 function objetivos(est,t,capa){const O=est.obj;if(!O)return;
  if(!capa){for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,d.r+20))continue;
    zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.08)":"rgba(96,112,128,.1)")}
-  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))salida(O.salida,t);return}
+  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))salida(O.salida,t);
+  if(est.jefe&&est.jefe.estado==="llamada"&&seVe(est.jefe.d.x,est.jefe.d.y,est.jefe.d.r+20))llamada(est.jefe.d,t);avisos(est);return}
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,90))estandarte(d.x,d.y,t,o.estado==="hecho");
   if(d.tipo==="recoger"&&o.estado==="activo")d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],40))fragmento(p[0],p[1],t,i)})}}
 /* flechas en el borde de la pantalla: una grande a tinta hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia los fragmentos */
 function flechas(est){const O=est.obj;if(!O)return;const T=[];
  const pr=O.L.find(o=>o.mis==="principal"&&o.estado==="activo"&&o.d.x!=null);if(pr)T.push([pr.d.x,pr.d.y,1]);else if(O.salida&&O.salida.activa)T.push([O.salida.x,O.salida.y,1]);
  for(const o of O.L)if(o.d.tipo==="recoger"&&o.estado==="activo")o.d.puntos.forEach((p,i)=>{if(!o.cog[i])T.push([p[0],p[1],0])});
+ if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);   /* fase 7: hacia el círculo que llama al jefe */
  const k=esc*dpr,m=58*dpr,w=cv.width,h=cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
   const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=dpr*(q[2]?1.15:.7);

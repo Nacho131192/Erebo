@@ -41,8 +41,11 @@ function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="recoger")return o.prog+" de "+d.puntos.length;if(d.tipo==="bajas")return o.prog+" de "+d.n;return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
- return{principal:p,secundaria:f("secundaria")}}
+ /* fase 7: el jefe, opcional, como una línea más de la secundaria */
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
+ return{principal:p,secundaria:s}}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
- return{principal:f("principal"),secundaria:f("secundaria"),principalHecha:O.principal}}
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada")s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
+ return{principal:f("principal"),secundaria:s,principalHecha:O.principal}}
 return{inicia,paso,modelo,resumen};
 })();
