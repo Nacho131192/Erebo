@@ -164,7 +164,7 @@ Jugador simulado, seis partidas: Morwen quieta 20-23 s y 1-4 deshechos; huyendo 
 - **Las estadísticas de combate no se tocan** hasta que el motor esté completo, salvo que una fase las necesite. No proponer ajustes de equilibrio mientras tanto.
 - Siguiente: fase 5 (habilidades y hechizos); plan enseñado en el chat, a la espera de sus respuestas.
 
-## 2026-12-03 · Fase 5 (habilidades y hechizos) hecha — desde el portátil, sin subir
+## 2026-12-03 · Fase 5 (habilidades y hechizos) hecha — desde el portátil, subida (2ddd44d)
 **Decisiones de Nacho**
 - Alcance: el sistema completo, **una habilidad por clase** (las 12) y **los hechizos del héroe actual** (Morwen, lista «Acechadores de las sombras»). El resto de listas y habilidades, por tandas más adelante.
 - Teclas **1 a 4** (ya se verá si se cambian). También se pueden pulsar los medallones con el ratón.
