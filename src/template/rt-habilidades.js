@@ -69,7 +69,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  /* se paga y empieza la recarga */
  if(d.coste)h.pw-=d.coste;s.cd=d.rec;if(hech)for(const o of h.todas)if(o.d.tipo==="hechizo"&&o.cd<d.rec)o.cd=d.rec;
  const ap=pr.reduce((a,b)=>a+(b.hechAp||0),0);h.golpe=1;est.hab.ver++;
- RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");
+ RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,hech?"hechizo":"habilidad",h.x,h.y);
  if(t)fx(est,{tipo:"rayo",x:t.x,y:t.y,x0:h.x,y0:h.y,tono:d.tono,sem:est.n,m:420,v:1,dura:.45});
  else fx(est,{tipo:"onda",x:h.x,y:h.y,r:70,tono:d.tono,m:160,v:1,dura:.6});
  for(const o of d.ef){

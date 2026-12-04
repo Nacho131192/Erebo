@@ -61,6 +61,10 @@
 #exped .rtAsp{fill:none;stroke:#7a1f14;stroke-width:2.7;stroke-linecap:round;opacity:0;transition:opacity .15s}
 #exped .rtCas[aria-checked="true"] .rtAsp{opacity:1}
 #exped .rtCas:hover,#exped .rtCas:focus-visible{color:#7a1f14}
+/* fase 9b: sonido y volumen, en la hoja de pausa */
+#exped .rtSon{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
+#exped .rtVol{width:calc(var(--u)*20);margin:0;accent-color:#7a1f14;cursor:pointer}
+#exped .rtCas[aria-checked="false"]+.rtVol{opacity:.35}
 /* elección de héroe */
 #exped .rtVelo[data-modo="elige"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.5),rgba(20,13,6,.82))}
 #exped .rtLista{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);width:100%;max-height:calc(var(--u)*39);overflow:auto}

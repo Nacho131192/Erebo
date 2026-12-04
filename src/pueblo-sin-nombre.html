@@ -4259,6 +4259,10 @@ body:has(#exped:not([hidden])) .tvfab{display:none}
 #exped .rtAsp{fill:none;stroke:#7a1f14;stroke-width:2.7;stroke-linecap:round;opacity:0;transition:opacity .15s}
 #exped .rtCas[aria-checked="true"] .rtAsp{opacity:1}
 #exped .rtCas:hover,#exped .rtCas:focus-visible{color:#7a1f14}
+/* fase 9b: sonido y volumen, en la hoja de pausa */
+#exped .rtSon{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
+#exped .rtVol{width:calc(var(--u)*20);margin:0;accent-color:#7a1f14;cursor:pointer}
+#exped .rtCas[aria-checked="false"]+.rtVol{opacity:.35}
 /* elección de héroe */
 #exped .rtVelo[data-modo="elige"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.5),rgba(20,13,6,.82))}
 #exped .rtLista{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);width:100%;max-height:calc(var(--u)*39);overflow:auto}
@@ -13713,11 +13717,13 @@ function creaHeroe(f,x,y){const H=RTR.HEROE,v=f.vida*RTR.COMBATE.herida,q=f.eq||
   eq:q,kAtq:f.kAtq||1,kEq:q.kVel||1,kPod:q.kPod||1,sinCu:9,usLast:0,usBloq:0,usRise:0,usDie:0,usImp:0,quieto:0,tRonda:0,vamp:0,reUs:0,scUs:0}}
 
 function fx(est,o){const F=est.fx;F.push(o);if(F.length>180)F.shift()}
+/* fase 9b: apunta un sonido [nombre, x, y]; lo toca rt-sonido.js al final del paso (la lógica no sabe nada de audio) */
+function son(est,k,x,y){const S=est.son||(est.son=[]);if(S.length<48)S.push([k,x,y])}
 const texto=(est,x,y,txt,tono,grande)=>fx(est,{tipo:"num",x:x+(est.azar()-.5)*14,y:y-14,txt,tono,grande:grande?1:0,v:1,dura:.85});
 /* un enemigo recibe «her» heridas. k: cuánto más empuja (armas a dos manos) */
 function hiere(est,e,her,ux,uy,k){const C=RTR.COMBATE;e.hp-=her*C.herida;e.gol=.14;if(!e.jefe){e.x+=ux*C.empujon*(k||1)/e.peso;e.y+=uy*C.empujon*(k||1)/e.peso}
- texto(est,e.x,e.y-e.r,String(her*C.herida),"dano",her>1);
- if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
+ texto(est,e.x,e.y-e.r,String(her*C.herida),"dano",her>1);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
+ if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
 function vecinos(est,e,max){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=[];if(max<1)return L;
  for(const o of est.borrados){if(o===e||o.nace>0||o.muerto)continue;if(Math.hypot(o.x-e.x,o.y-e.y)-o.r<=R){L.push(o);if(L.length>=max)break}}return L}
@@ -13776,6 +13782,7 @@ function ataca(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w
  const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{},at={six:q.sixes||0},
   n=w.a+(RG(w,"Azote")&&gr?1:0)+(q.rage&&h.hp<=h.hpMax*q.rage?1:0)+(!w.alc?q.meleeAtk||0:0);h.golpe=1;
  h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
+ son(est,w.alc?"disparo":"tajo",h.x,h.y);
  if(!w.alc){const carga=h.sinCu>=RTR.REGLAS.cargaHeroe;h.sinCu=0;h.cd=C.ciclo*ritmo(w)/(h.kAtq||1);
   fx(est,{tipo:"tajo",x:h.x,y:h.y,ang,r:alcance(w)+16,v:1,dura:.26});
   if(!o.blancos.length)return;const R=new Map(),B=o.blancos;
@@ -13796,7 +13803,7 @@ function tapado(est,x,y){const m=est.mapa;if(x<0||y<0||x>m.tam[0]||y>m.tam[1])re
 function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
  for(let i=P.length-1;i>=0;i--){const p=P[i],w=p.w;p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vida-=dt;let fuera=p.vida<=0;
   /* Indirecto: pasa por encima de muros y rocas (pero no sale del mapa) */
-  if(!fuera&&tapado(est,p.x,p.y)&&!(RG(w,"Indirecto")&&p.x>0&&p.y>0&&p.x<est.mapa.tam[0]&&p.y<est.mapa.tam[1])){fuera=true;fx(est,{tipo:"salpica",x:p.x,y:p.y,sem:est.n+i,v:1,dura:.35})}
+  if(!fuera&&tapado(est,p.x,p.y)&&!(RG(w,"Indirecto")&&p.x>0&&p.y>0&&p.x<est.mapa.tam[0]&&p.y<est.mapa.tam[1])){fuera=true;fx(est,{tipo:"salpica",x:p.x,y:p.y,sem:est.n+i,v:1,dura:.35});son(est,"choca",p.x,p.y)}
   if(!fuera)for(const e of est.borrados){if(e.nace>0||e.muerto)continue;
    /* distancia del enemigo al tramo recorrido en este paso, para que un proyectil rápido no lo salte */
    const sx=p.x-p.px,sy=p.y-p.py,l2=sx*sx+sy*sy||1,u=lim(((e.x-p.px)*sx+(e.y-p.py)*sy)/l2,0,1),qx=p.px+sx*u-e.x,qy=p.py+sy*u-e.y;
@@ -13816,7 +13823,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   /* Contraataque (arma del héroe): el que carga tarda un poco más en pegar */
   if(carga&&!e.ctr&&RG(h.cuerpo,"Contraataque")){e.ctr=1;if(e.cd<K.contra)e.cd=K.contra}
   if(e.cd>0||h.inv>0)continue;
-  e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
+  e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;son(est,"zarpazo",e.x,e.y);   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
   let asusta=0;if(q.scare>=2)asusta=1;else if(q.scare&&!h.scUs){h.scUs=1;asusta=1}   /* mirada (una vez por ronda) / espanto (siempre) */
   const emb=carga&&rg.embestida,pi=pImp(e.cal)-(q.evade?1/6:0)-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0),ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
   for(let i=0;i<e.a;i++){const u=az();if(u<pi){imp++;if(carga&&rg.furioso&&u<1/6)imp++}}
@@ -13835,7 +13842,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
    if(entra)her++}
   if(her>C.heridasEnemigo)her=C.heridasEnemigo;
   if(her&&q.block&&!h.usBloq&&h.hp<=h.hpMax*RTR.EQUIPO.bloqueoVida){h.usBloq=1;her=0;texto(est,h.x,h.y-h.r-6,"Bloqueo total","hab",1)}
-  else if(her){h.hp-=her*C.danoEnemigo;h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+her*C.danoEnemigo,"sangre",her>2);RTS.alHerir(est,e,carga)}
+  else if(her){h.hp-=her*C.danoEnemigo;h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+her*C.danoEnemigo,"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
   else texto(est,h.x,h.y-h.r-6,total?(par&&!imp?"parado":"evitado"):"fallo","gris");
   /* Represalia (por cada impacto parado) y Espinas (tras cada ataque): con 5+, el atacante sufre una herida */
   let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;
@@ -13854,14 +13861,14 @@ function paso(est,dt,ent){const h=est.heroe,C=RTR.COMBATE;
  /* al caer: Último aliento (armadura) y después chispa / Lágrima del Fénix (colgantes), una vez cada uno */
  if(h.hp<=0&&q.last&&!h.usLast){h.usLast=1;h.hp=C.herida;h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Último aliento","hab",1)}
  if(h.hp<=0&&q.rise&&!h.usRise){h.usRise=1;h.hp=q.rise==="half"?Math.round(h.hpMax/2):Math.min(h.hpMax,q.rise*C.herida);h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Se levanta","hab",1)}
- if(h.hp<=0){h.hp=0;est.fin={motivo:"caido",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
+ if(h.hp<=0){h.hp=0;son(est,"cae",h.x,h.y);est.fin={motivo:"caido",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* fase 7: heridas que le entran al héroe de «imp» impactos del jefe (su Acierto pi, Penetración ap): Esquiva y Resguardo, como siempre */
 function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe=pEviH(h,Math.max(0,ap-(q.apRed||0)));let her=0;
  for(let i=0;i<imp;i++)if(az()<pi&&!(az()<pe)&&!(q.ward&&az()<q.ward))her++;return her}
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,tapado,impactoSuelto,heridasHeroe};
+return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();
 
 /* MOTOR EN TIEMPO REAL · HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA y PROVISIONAL.
@@ -13935,7 +13942,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  /* se paga y empieza la recarga */
  if(d.coste)h.pw-=d.coste;s.cd=d.rec;if(hech)for(const o of h.todas)if(o.d.tipo==="hechizo"&&o.cd<d.rec)o.cd=d.rec;
  const ap=pr.reduce((a,b)=>a+(b.hechAp||0),0);h.golpe=1;est.hab.ver++;
- RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");
+ RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,hech?"hechizo":"habilidad",h.x,h.y);
  if(t)fx(est,{tipo:"rayo",x:t.x,y:t.y,x0:h.x,y0:h.y,tono:d.tono,sem:est.n,m:420,v:1,dura:.45});
  else fx(est,{tipo:"onda",x:h.x,y:h.y,r:70,tono:d.tono,m:160,v:1,dura:.6});
  for(const o of d.ef){
@@ -14061,7 +14068,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
  return false}
 function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
  if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
- if(!aplica(est,d))return;
+ if(!aplica(est,d))return;RTC.son(est,"consumible",est.heroe.x,est.heroe.y);
  RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;c.L[i]=null;c.ver++;gasta(c,it)}
 function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
  if(c.cd>0)c.cd-=dt;
@@ -14139,9 +14146,9 @@ function dentro(h,a){const dx=h.x-a.x,dy=h.y-a.y,d=Math.hypot(dx,dy);
  if(a.forma==="cono"){if(d>a.r+h.r)return false;let g=Math.atan2(dy,dx)-a.ang;g=Math.atan2(Math.sin(g),Math.cos(g));return Math.abs(g)<=a.medio||d<h.r+10}
  /* raya: distancia al segmento */
  const ux=Math.cos(a.ang),uy=Math.sin(a.ang),u=lim(dx*ux+dy*uy,0,a.largo),qx=dx-ux*u,qy=dy-uy*u;return Math.hypot(qx,qy)<=a.ancho/2+h.r}
-function avisa(est,a){a.t=a.dura;est.avisos.push(a);return a}
+function avisa(est,a){a.t=a.dura;est.avisos.push(a);RTC.son(est,"aviso",a.x,a.y);return a}
 /* lo que pasa cuando un aviso se llena */
-function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);
+function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);RTC.son(est,"estalla",a.x,a.y);
  RTC.fx(est,{tipo:"onda",x:a.forma==="raya"?a.x+Math.cos(a.ang)*a.largo/2:a.x,y:a.forma==="raya"?a.y+Math.sin(a.ang)*a.largo/2:a.y,r:a.r||90,tono:"#8a1c12",m:a.r||200,v:1,dura:.45});
  if(a.que==="hoz"){if(e)e.golpe=1;RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r,v:1,dura:.3});if(si)golpea(est,J.hoz.a,J.hoz.ap)}
  else if(a.que==="borrado"){if(si)golpea(est,J.borrado.imp,J.borrado.ap)}
@@ -14158,7 +14165,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  if(B.estado!=="lucha")return;
  const e=B.e;B.t+=dt;
  /* ha caído: se deshace en tinta y desaparece */
- if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;
+ if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;RTC.son(est,"jefeIdo",e.x,e.y);
   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
  if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
  if(e.nace>0)return;
@@ -14166,7 +14173,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  e.debil=d.debil&&est.obj.L.some(o=>o.id===d.debil&&o.estado==="hecho")?1:0;
  /* fases */
  const f=e.hp>e.hpMax*2/3?1:e.hp>e.hpMax/3?2:3;
- if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
+ if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.son(est,"jefeFase",e.x,e.y);RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
  const k=f===3?J.prisa3:1;B.cdAtq-=dt;B.cdBor-=dt;B.cdOlv-=dt;B.cdSil-=dt;B.cdLlama-=dt;B.cdSalto-=dt;
  /* está preparando un golpe: quieto, mirando a donde apuntó */
  if(B.accion){e.para=1;e.ang=B.accion.ang;if((B.accion.t-=dt)<=0)B.accion=null;return}
@@ -14232,9 +14239,9 @@ const lista=(oro,m)=>(oro?[oro+" de oro"]:[]).concat(["ling","ascua","esq"].filt
 function abre(est,c){const R=RTR.COFRES,q=est.bonos||{},mas=(q.chest||0)+(q.chestBig?1:0),d=()=>1+Math.floor(est.azar()*6);
  let t=d();if(q.chestRe)t=Math.max(t,d());t+=mas;let f=R.tabla[0];for(const x of R.tabla)if(t>=x.min)f=x;
  const B=est.botin;B.oro+=f.oro||0;for(const k in f.m||{})B.m[k]+=f.m[k];B.cofres++;c.abierto=1;est.obj.ver++;
- est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});avisa(est,"Cofre: "+lista(f.oro,f.m))}
+ est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: "+lista(f.oro,f.m))}
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
-function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;avisa(est,"Cumplido: "+o.d.texto);
+function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;avisa(est,"Cumplido: "+o.d.texto);RTC.son(est,"cumplido",est.heroe.x,est.heroe.y);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
@@ -14249,11 +14256,11 @@ function paso(est,dt){if(est.fin)return;const h=est.heroe,O=est.obj,R=RTR.OBJETI
    if(o.prog>=d.seg)cumple(est,o)}
   else if(d.tipo==="llegar"){if(dentro(h,d.x,d.y,d.r))cumple(est,o)}
   else if(d.tipo==="recoger"){d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
-    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
+    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
   else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v;if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
- const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r))est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}
+ const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="tomar"||d.tipo==="aguantar")return o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
@@ -14830,6 +14837,111 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
 return{listo,pinta,KY,estado:()=>({estado,faltan,error})};
 })();
 
+/* MOTOR EN TIEMPO REAL · SONIDO (fase 9b, primera tanda de prueba, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
+   Los 20 sonidos son ARCHIVOS sacados con Pollinations (src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes).
+   Debajo quedan las recetas SINTETIZADAS de la primera tanda (S): suenan mientras un archivo no ha cargado o si falla, y con
+   RTA.sintetizado(true) en la consola, para comparar.
+   La lógica apunta los sucesos en est.son ([nombre, x, y], con RTC.son) y aquí se tocan al final de cada paso: más flojos cuanto más lejos
+   del héroe y ladeados a izquierda o derecha. Los del propio héroe y los de la misión suenan siempre enteros.
+   Todo pasa por un eco corto de sala de piedra y un compresor (para que veinte golpes a la vez no revienten).
+   Volumen y silencio: hoja de pausa (rt-ui.js); se guardan en psn-rt-v1 (expedicion.js).
+   El audio del navegador solo puede arrancar tras un clic: RTA.despierta() se llama al elegir héroe.
+   API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre) · RTA.NOMBRES */
+const RTA=(()=>{
+let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false,sinte=false;const ult={};   /* sinte: fuerza las recetas sintetizadas (para comparar) */
+const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
+/* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
+const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
+/* suenan siempre enteros y al centro, estén donde estén */
+const CERCA={herido:1,cae:1,habilidad:1,hechizo:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
+function despierta(){
+ if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
+  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
+  sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);
+  /* eco de sala de piedra: ruido que se apaga en 1,6 s */
+  const n=Math.floor(A.sampleRate*1.6),b=A.createBuffer(2,n,A.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
+  const cv=A.createConvolver();cv.buffer=b;eco=A.createGain();eco.gain.value=.2;eco.connect(cv);cv.connect(sal);
+  const m=A.sampleRate*2,r=A.createBuffer(1,m,A.sampleRate),rd=r.getChannelData(0);for(let i=0;i<m;i++)rd[i]=Math.random()*2-1;ruido=r;carga()}
+ if(A.state==="suspended")A.resume()}
+
+/* ---------- los sonidos pintados con Pollinations (src/son/rt/NOMBRE.mp3; ElevenLabs, de pago, autorizado por Nacho el 2026-12-04) ----------
+   Se cargan de uno en uno al despertar el audio; mientras uno no esté (o si no carga), suena su receta sintetizada de abajo.
+   «ini»: dónde empieza de verdad el sonido (se salta el silencio del principio, para que no llegue tarde). */
+const DIR="son/rt/",B={};
+/* volumen de cada archivo (vienen todos muy altos y parejos; estos los igualan con el juego) */
+const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,hechizo:.65,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.35,
+ aviso:.75,estalla:.85,golpeJefe:.7,jefeFase:.8,jefeIdo:.85,recoger:.6,cofre:.7,cumplido:.7,victoria:.8};
+function carga(){const K=Object.keys(VOL);let i=0;
+ const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0;
+  const va=()=>fetch(DIR+k+".mp3").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>A.decodeAudioData(b)).then(buf=>{
+    const d=buf.getChannelData(0);let s=0;while(s<d.length&&Math.abs(d[s])<.012)s++;B[k]={buf,ini:Math.max(0,s/buf.sampleRate-.004)};sig()})
+   .catch(()=>{if(++n<3)setTimeout(va,300*n);else sig()});va()};
+ sig()}
+/* toca el archivo, con un poco de azar en el tono para que veinte golpes seguidos no suenen idénticos */
+function archivo(o,t,k,r){const x=B[k],s=A.createBufferSource(),v=A.createGain();s.buffer=x.buf;s.playbackRate.value=.94+r*.12;v.gain.value=VOL[k];
+ s.connect(v);v.connect(o);s.start(t,x.ini)}
+
+/* ---------- piezas sueltas ---------- */
+/* volumen que sube en «a» segundos hasta «g» y cae en «d» */
+function env(p,t,a,g,d){p.setValueAtTime(.0001,t);p.linearRampToValueAtTime(g,t+a);p.exponentialRampToValueAtTime(.0001,t+a+d)}
+/* un tono de f a f2 */
+function tono(o,t,f,f2,tipo,a,d,g){const s=A.createOscillator(),v=A.createGain();s.type=tipo||"sine";s.frequency.setValueAtTime(f,t);
+ if(f2&&f2!==f)s.frequency.exponentialRampToValueAtTime(f2,t+a+d);env(v.gain,t,a,g,d);s.connect(v);v.connect(o);s.start(t);s.stop(t+a+d+.05)}
+/* ruido filtrado, con el filtro de f a f2 */
+function soplo(o,t,tipo,f,f2,q,a,d,g){const s=A.createBufferSource(),fl=A.createBiquadFilter(),v=A.createGain();s.buffer=ruido;s.loop=true;
+ fl.type=tipo;fl.frequency.setValueAtTime(f,t);if(f2&&f2!==f)fl.frequency.exponentialRampToValueAtTime(f2,t+a+d);fl.Q.value=q||1;
+ env(v.gain,t,a,g,d);s.connect(fl);fl.connect(v);v.connect(o);s.start(t,Math.random()*1.5);s.stop(t+a+d+.05)}
+/* campana: parciales no armónicos que se apagan antes cuanto más agudos */
+function campana(o,t,f,d,g){for(const[k,gg]of[[1,1],[2.76,.42],[5.4,.2],[8.93,.08]])tono(o,t,f*k,0,"sine",.004,d/Math.sqrt(k),g*gg)}
+/* un filtro de paso bajo fijo, para sonidos ásperos (sierra) que no deben chirriar */
+function grave(o,f){const l=A.createBiquadFilter();l.type="lowpass";l.frequency.value=f;l.connect(o);return l}
+
+/* ---------- las recetas. o = salida del sonido, t = cuándo, r = azar 0..1 para que no suenen siempre igual ---------- */
+const S={
+ /* el héroe */
+ tajo:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*500,480,1.3,.025,.16,.55);soplo(o,t,"lowpass",900,300,.7,.02,.12,.18)},
+ disparo:(o,t,r)=>{tono(o,t,210+r*30,140,"triangle",.002,.18,.32);soplo(o,t+.01,"highpass",3200,6500,.7,.004,.1,.22)},
+ herido:(o,t,r)=>{tono(o,t,115,68,"sine",.004,.24,.75);soplo(o,t,"lowpass",900,250,.8,.003,.12,.5);tono(grave(o,900),t,233,220,"sawtooth",.01,.2,.1)},
+ cae:(o,t)=>{tono(o,t,110,52,"sine",.02,1.9,.6);soplo(o,t,"lowpass",700,90,.7,.05,1.6,.3);campana(o,t+.06,196,2.6,.22);campana(o,t+.06,233,2.6,.14)},
+ habilidad:(o,t)=>{[392,494,587].forEach((f,i)=>tono(o,t+i*.06,f,f*1.01,"sine",.01,.4,.2));soplo(o,t,"bandpass",1200,4200,2,.05,.3,.14)},
+ hechizo:(o,t)=>{tono(o,t,196,392,"triangle",.05,.42,.18);tono(o,t,294,587,"sine",.05,.42,.14);soplo(o,t,"bandpass",600,3200,4,.1,.4,.24);campana(o,t+.16,784,.9,.09)},
+ consumible:(o,t)=>{tono(o,t,250,430,"sine",.005,.07,.38);tono(o,t+.11,235,410,"sine",.005,.07,.32);campana(o,t+.24,1046,.45,.07)},
+ /* los Borrados */
+ golpe:(o,t,r)=>{tono(o,t,150+r*35,55,"sine",.003,.14,.75);soplo(o,t,"lowpass",1500,300,.7,.002,.07,.55);soplo(o,t+.01,"bandpass",650+r*200,0,3,.01,.1,.25)},
+ zarpazo:(o,t,r)=>{soplo(o,t,"bandpass",3300+r*400,1500,2,.005,.07,.42);soplo(o,t+.06,"bandpass",2800+r*300,1200,2,.005,.08,.32)},
+ deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
+ choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
+ /* el Heraldo */
+ aviso:(o,t)=>{tono(grave(o,380),t,55,52,"sawtooth",.35,.5,.16);tono(o,t,110,104,"sine",.4,.5,.22);soplo(o,t,"lowpass",300,900,.8,.4,.4,.18)},
+ estalla:(o,t)=>{tono(o,t,92,32,"sine",.005,.5,.9);soplo(o,t,"lowpass",1900,200,.7,.005,.45,.7)},
+ golpeJefe:(o,t,r)=>{tono(o,t,95+r*20,40,"sine",.003,.2,.8);soplo(o,t,"lowpass",1100,250,.7,.002,.12,.5);campana(o,t,131,.5,.08)},
+ jefeFase:(o,t)=>{campana(o,t,98,3,.34);tono(o,t,49,47,"sine",.05,2.5,.32)},
+ jefeIdo:(o,t)=>{soplo(o,t,"bandpass",400,3500,1.5,.8,.6,.34);campana(o,t+.9,147,3,.24);campana(o,t+.9,175,3,.16);tono(o,t+.85,73,37,"sine",.05,2.5,.3)},
+ /* la misión */
+ recoger:(o,t)=>{campana(o,t,1318,.7,.18);campana(o,t+.07,1975,.6,.11)},
+ cofre:(o,t,r)=>{tono(grave(o,700),t,90,140,"sawtooth",.02,.26,.08);soplo(o,t,"bandpass",420,0,2,.01,.15,.22);
+  for(let i=0;i<4;i++)campana(o,t+.26+i*.065+r*.02,2500+i*260,.28,.06)},
+ cumplido:(o,t)=>{campana(o,t,659,1.4,.2);campana(o,t+.18,988,1.6,.18)},
+ victoria:(o,t)=>{campana(o,t,523,2,.2);campana(o,t+.16,659,2,.18);campana(o,t+.32,784,2.4,.2)}
+};
+/* la salida de un sonido: su volumen, ladeado, y una parte al eco */
+/* «ecoK»: cuánto va al eco (los archivos ya traen algo de sala: menos) */
+function bus(g,p,ecoK){const v=A.createGain();v.gain.value=g;let o=v;if(A.createStereoPanner){const s=A.createStereoPanner();s.pan.value=p;v.connect(s);o=s}
+ o.connect(sal);const e=A.createGain();e.gain.value=ecoK==null?1:ecoK;o.connect(e);e.connect(eco);return v}
+function toca(k,g,p){const f=S[k];if((!f&&!B[k])||!A||mudo||vol<=0)return;const t=A.currentTime;if(ult[k]&&t-ult[k]<(MIN[k]||0))return;ult[k]=t;
+ try{if(B[k]&&!sinte)archivo(bus(g,p,.45),t+.01,k,Math.random());else f(bus(g,p),t+.01,Math.random())}catch(e){console.warn("Sonido «"+k+"»:",e)}}   /* un sonido roto no para el juego */
+/* al final de cada paso: lo que ha pasado */
+function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="running"){const h=est.heroe;
+  for(const[k,x,y]of L){if(CERCA[k]||x==null){toca(k,1,0);continue}const d=Math.hypot(x-h.x,y-h.y);if(d>=OIR)continue;
+   toca(k,Math.pow(1-d/OIR,1.6),Math.max(-.8,Math.min(.8,(x-h.x)/900)))}}
+ L.length=0}
+function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
+function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
+return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},NOMBRES:Object.keys(S),
+ sintetizado:on=>{sinte=!!on},cargados:()=>Object.keys(B)};
+})();
+
 /* MOTOR EN TIEMPO REAL · INTERFAZ sobre el canvas (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
    Rótulo, vida del héroe, control de pausa y una HOJA (el pergamino de la Tienda, img/tienda/hoja.png, NO incrustada) que sirve para tres cosas:
      · elegir héroe antes de empezar               RTU.elige(fichas)
@@ -14881,20 +14993,27 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="heroe")cb.alElegir&&cb.alElegir(+b.dataset.i);
   else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
-  else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}})}
+  else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
+  else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
+ /* fase 9b: el volumen se oye mientras se arrastra */
+ E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
 /* enseña la hoja con un contenido; «tipo» cambia el velo (la elección no deja ver el campo) */
 function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;
  const f=foco&&q(foco);if(f)f.focus({preventScroll:true})}
 function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true}
 function casilla(){return`<button class="rtCas" type="button" role="checkbox" aria-checked="${autoOn}" data-rt="auto">${CAJA}<span>Ataque automático</span></button>`}
-function auto(on){autoOn=!!on;const c=E&&q(".rtCas");if(c)c.setAttribute("aria-checked",autoOn)}
+function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribute("aria-checked",autoOn)}
+/* fase 9b: sonido sí o no, y su volumen (0 a 100) */
+let sonOn=true,volV=70;
+function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
+function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
 function pausa(on,motivo){if(!E)return;
  if(!on){if(modo==="pausa"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */
  hoja("pausa",`<h2 id="rtPT">En pausa</h2><p class="rtPM">${esc(MOTIVO[motivo]||MOTIVO.jugador)}</p>
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">Abandonar la misión</button>
-${casilla()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
+${casilla()}${casillaSon()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
 function elige(F){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
@@ -14968,7 +15087,7 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{monta,elige,mapas,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{monta,elige,mapas,pausa,fin,cierra,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();
 
 /* EXPEDICIONES · vista #exped (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -14992,13 +15111,14 @@ return{monta,elige,mapas,pausa,fin,cierra,vida,objetivos,aviso,auto,habil,cinto,
 const EXPED=(()=>{
 const OKEY="psn-rt-v1";
 let MAPA="ruinas-prueba",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
-const opc={auto:false};
-try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto)}catch(e){}
+const opc={auto:false,son:true,vol:70};   /* fase 9b: sonido sí o no y volumen (0 a 100) */
+try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto);if(o&&o.son===false)opc.son=false;if(o&&o.vol!=null)opc.vol=Math.max(0,Math.min(100,+o.vol||0))}catch(e){}
+const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 function alternar(){if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
-function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
+function paso(est,dt,ent){RTM.paso(est,dt,ent);RTA.oye(est);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
@@ -15024,12 +15144,13 @@ function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.boti
 function mapas(){const T=typeof FILO!=="undefined"?FILO.enMision():[];RTU.rotulo("Varek's Hold","La Puerta");
  RTU.mapas(RTM.MAPAS.map(m=>({id:m.id,nombre:m.nombre,nota:m.lema||"Mapa de prueba",encargos:T.filter(e=>(m.encargos||{})[e.id]).length})))}
 function mapa(id){MAPA=RTM.mapa(id).id;RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba");RTU.elige(fichas)}
-function empieza(i){const f=fichas[i];if(!f)return;cur=f;movido=false;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
+function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */movido=false;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}RTM.inicia(e,MAPA,f)},paso,dibuja:RTD.pinta,alCambiar:(p,m)=>RTU.pausa(p,m)});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alAuto:v=>{opc.auto=v;guarda()}});
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alAuto:v=>{opc.auto=v;guarda()},
+  alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});   /* una campanilla, para oír el volumen nuevo */
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
  document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||document.body.classList.contains("tvopen"))return;
@@ -15039,7 +15160,7 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta()}
 return{build,fit,
  show(){build();RT.para();pruebas=/^#exped/.test(location.hash);
-  RTU.ayuda(false);RTU.auto(opc.auto);
+  RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{const T=RTH.lista(f),hz=T.filter(d=>d.tipo==="hechizo").length;f.habil=T.filter(d=>d.tipo!=="hechizo").map(d=>d.n).concat(hz?[hz+" hechizos"]:[])});

@@ -187,6 +187,8 @@ Qué hay en el motor (`rt-pintura.js`, imágenes en `src/img/rt/`, 7 MB, sin inc
 - **Fase 8:** jugarla a mano; lo demás, en la lista de la fase 10.
 
 ### Fase 9 · Pulido (por secciones: 9a hecha · 9b sonido · 9c equilibrio · 9d accesibilidad)
+**9b · Sonido, primera tanda (2026-12-04, pendiente de que Nacho la oiga):** 20 sonidos sintetizados con Web Audio en `rt-sonido.js` (`RTA`), sin archivos. La lógica los apunta con `RTC.son(est,nombre,x,y)`; se oyen más flojos y ladeados cuanto más lejos del héroe, con eco de sala de piedra. Casilla «Sonido» y volumen en la hoja de pausa (`psn-rt-v1`). Si no convencen, se cambian por grabaciones libres (CC0), empezando por los más pobres, y se añade ambiente; la música, al final.
+**Después (mismo día), a petición de Nacho: los 20 sacados con Pollinations** (`elevenlabs/eleven-text-to-sound-v3`, de pago, autorizado con tope de 0,5 pollen; gastado ≈ 0,055). Archivos en `src/son/rt/` (sin incrustar); `rt-sonido.js` los carga y toca, con volumen por archivo (`VOL`), y deja los sintetizados de reserva. Orden nueva: `py tools/pollinations.py efecto "…" --duracion S --salida x.mp3 --permitir-pago` (duración mínima 0,5 s). Descripciones: `assets/pruebas/son/sacar.py` (solo en el portátil).
 Animaciones, sonido de prueba si Nacho lo quiere, ajuste de cifras y accesibilidad. **Aquí toca revisar el equilibrio**, que Nacho ha dejado aparcado hasta que el motor esté completo.
 
 ### Fase 10 · Pendientes acumulados y expediciones (añadida por Nacho el 2026-12-04)

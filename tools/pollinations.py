@@ -325,6 +325,33 @@ def cmd_voz(a):
     print(f"Guardado: {destino.relative_to(RAIZ) if RAIZ in destino.parents else destino}  ({len(datos) // 1024} KB)")
 
 
+def cmd_efecto(a):
+    """Efecto de sonido a partir de una descripción (2026-12-04; los modelos de efectos son todos de PAGO: Nacho lo autorizó con tope)."""
+    m = buscar_modelo(a.modelo, "audio")
+    comprobar_coste(m, a.permitir_pago)
+    if not clave():
+        sys.exit("Falta la clave: crea una sk_ en enter.pollinations.ai/keys y guárdala en POLLINATIONS_API_KEY.")
+    params = {"model": m["name"]}
+    if a.duracion:
+        params["duration"] = a.duracion
+    if a.seed is not None:
+        params["seed"] = a.seed
+    url = f"{API}/audio/{urllib.parse.quote(a.texto, safe='')}?{urllib.parse.urlencode(params)}"
+    print(f"Generando efecto ({a.duracion or 'duración libre'} s)…")
+    datos, cab = peticion(url)
+    ct = (cab.get("Content-Type") or cab.get("content-type") or "").split(";")[0]
+    if not ct.startswith("audio"):
+        sys.exit(f"No ha devuelto audio ({ct}): {datos[:400]!r}")
+    destino = Path(a.salida)
+    if not destino.is_absolute():
+        destino = RAIZ / destino
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(datos)
+    destino.with_suffix(".json").write_text(json.dumps({"modelo": m["name"], "texto": a.texto, "duracion": a.duracion,
+                                                       "seed": a.seed, "tipo": ct}, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Guardado: {destino}  ({len(datos) // 1024} KB, {ct})")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Láminas y voces de Érebo con Pollinations.")
     sub = ap.add_subparsers(dest="orden", required=True)
@@ -366,6 +393,15 @@ def main():
     p.add_argument("--salida", help="ruta del archivo (relativa a Erebo/)")
     p.add_argument("--permitir-pago", action="store_true")
     p.set_defaults(f=cmd_voz)
+
+    p = sub.add_parser("efecto", help="efecto de sonido a partir de una descripción (modelos de PAGO)")
+    p.add_argument("texto", help="descripción del sonido, en inglés")
+    p.add_argument("--modelo", default="elevenlabs/eleven-text-to-sound-v3")
+    p.add_argument("--duracion", type=float, help="segundos")
+    p.add_argument("--seed", type=int)
+    p.add_argument("--salida", required=True, help="ruta del archivo (relativa a Erebo/)")
+    p.add_argument("--permitir-pago", action="store_true")
+    p.set_defaults(f=cmd_efecto)
 
     a = ap.parse_args()
     a.f(a)

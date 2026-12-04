@@ -41,9 +41,9 @@ function dentro(h,a){const dx=h.x-a.x,dy=h.y-a.y,d=Math.hypot(dx,dy);
  if(a.forma==="cono"){if(d>a.r+h.r)return false;let g=Math.atan2(dy,dx)-a.ang;g=Math.atan2(Math.sin(g),Math.cos(g));return Math.abs(g)<=a.medio||d<h.r+10}
  /* raya: distancia al segmento */
  const ux=Math.cos(a.ang),uy=Math.sin(a.ang),u=lim(dx*ux+dy*uy,0,a.largo),qx=dx-ux*u,qy=dy-uy*u;return Math.hypot(qx,qy)<=a.ancho/2+h.r}
-function avisa(est,a){a.t=a.dura;est.avisos.push(a);return a}
+function avisa(est,a){a.t=a.dura;est.avisos.push(a);RTC.son(est,"aviso",a.x,a.y);return a}
 /* lo que pasa cuando un aviso se llena */
-function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);
+function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);RTC.son(est,"estalla",a.x,a.y);
  RTC.fx(est,{tipo:"onda",x:a.forma==="raya"?a.x+Math.cos(a.ang)*a.largo/2:a.x,y:a.forma==="raya"?a.y+Math.sin(a.ang)*a.largo/2:a.y,r:a.r||90,tono:"#8a1c12",m:a.r||200,v:1,dura:.45});
  if(a.que==="hoz"){if(e)e.golpe=1;RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r,v:1,dura:.3});if(si)golpea(est,J.hoz.a,J.hoz.ap)}
  else if(a.que==="borrado"){if(si)golpea(est,J.borrado.imp,J.borrado.ap)}
@@ -60,7 +60,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  if(B.estado!=="lucha")return;
  const e=B.e;B.t+=dt;
  /* ha caído: se deshace en tinta y desaparece */
- if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;
+ if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;RTC.son(est,"jefeIdo",e.x,e.y);
   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
  if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
  if(e.nace>0)return;
@@ -68,7 +68,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  e.debil=d.debil&&est.obj.L.some(o=>o.id===d.debil&&o.estado==="hecho")?1:0;
  /* fases */
  const f=e.hp>e.hpMax*2/3?1:e.hp>e.hpMax/3?2:3;
- if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
+ if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.son(est,"jefeFase",e.x,e.y);RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
  const k=f===3?J.prisa3:1;B.cdAtq-=dt;B.cdBor-=dt;B.cdOlv-=dt;B.cdSil-=dt;B.cdLlama-=dt;B.cdSalto-=dt;
  /* está preparando un golpe: quieto, mirando a donde apuntó */
  if(B.accion){e.para=1;e.ang=B.accion.ang;if((B.accion.t-=dt)<=0)B.accion=null;return}

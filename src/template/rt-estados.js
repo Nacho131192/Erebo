@@ -92,7 +92,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
  return false}
 function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
  if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
- if(!aplica(est,d))return;
+ if(!aplica(est,d))return;RTC.son(est,"consumible",est.heroe.x,est.heroe.y);
  RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;c.L[i]=null;c.ver++;gasta(c,it)}
 function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
  if(c.cd>0)c.cd-=dt;

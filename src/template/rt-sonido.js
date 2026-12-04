@@ -1,0 +1,104 @@
+/* MOTOR EN TIEMPO REAL · SONIDO (fase 9b, primera tanda de prueba, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
+   Los 20 sonidos son ARCHIVOS sacados con Pollinations (src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes).
+   Debajo quedan las recetas SINTETIZADAS de la primera tanda (S): suenan mientras un archivo no ha cargado o si falla, y con
+   RTA.sintetizado(true) en la consola, para comparar.
+   La lógica apunta los sucesos en est.son ([nombre, x, y], con RTC.son) y aquí se tocan al final de cada paso: más flojos cuanto más lejos
+   del héroe y ladeados a izquierda o derecha. Los del propio héroe y los de la misión suenan siempre enteros.
+   Todo pasa por un eco corto de sala de piedra y un compresor (para que veinte golpes a la vez no revienten).
+   Volumen y silencio: hoja de pausa (rt-ui.js); se guardan en psn-rt-v1 (expedicion.js).
+   El audio del navegador solo puede arrancar tras un clic: RTA.despierta() se llama al elegir héroe.
+   API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre) · RTA.NOMBRES */
+const RTA=(()=>{
+let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false,sinte=false;const ult={};   /* sinte: fuerza las recetas sintetizadas (para comparar) */
+const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
+/* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
+const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
+/* suenan siempre enteros y al centro, estén donde estén */
+const CERCA={herido:1,cae:1,habilidad:1,hechizo:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
+function despierta(){
+ if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
+  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
+  sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);
+  /* eco de sala de piedra: ruido que se apaga en 1,6 s */
+  const n=Math.floor(A.sampleRate*1.6),b=A.createBuffer(2,n,A.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
+  const cv=A.createConvolver();cv.buffer=b;eco=A.createGain();eco.gain.value=.2;eco.connect(cv);cv.connect(sal);
+  const m=A.sampleRate*2,r=A.createBuffer(1,m,A.sampleRate),rd=r.getChannelData(0);for(let i=0;i<m;i++)rd[i]=Math.random()*2-1;ruido=r;carga()}
+ if(A.state==="suspended")A.resume()}
+
+/* ---------- los sonidos pintados con Pollinations (src/son/rt/NOMBRE.mp3; ElevenLabs, de pago, autorizado por Nacho el 2026-12-04) ----------
+   Se cargan de uno en uno al despertar el audio; mientras uno no esté (o si no carga), suena su receta sintetizada de abajo.
+   «ini»: dónde empieza de verdad el sonido (se salta el silencio del principio, para que no llegue tarde). */
+const DIR="son/rt/",B={};
+/* volumen de cada archivo (vienen todos muy altos y parejos; estos los igualan con el juego) */
+const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,hechizo:.65,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.35,
+ aviso:.75,estalla:.85,golpeJefe:.7,jefeFase:.8,jefeIdo:.85,recoger:.6,cofre:.7,cumplido:.7,victoria:.8};
+function carga(){const K=Object.keys(VOL);let i=0;
+ const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0;
+  const va=()=>fetch(DIR+k+".mp3").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>A.decodeAudioData(b)).then(buf=>{
+    const d=buf.getChannelData(0);let s=0;while(s<d.length&&Math.abs(d[s])<.012)s++;B[k]={buf,ini:Math.max(0,s/buf.sampleRate-.004)};sig()})
+   .catch(()=>{if(++n<3)setTimeout(va,300*n);else sig()});va()};
+ sig()}
+/* toca el archivo, con un poco de azar en el tono para que veinte golpes seguidos no suenen idénticos */
+function archivo(o,t,k,r){const x=B[k],s=A.createBufferSource(),v=A.createGain();s.buffer=x.buf;s.playbackRate.value=.94+r*.12;v.gain.value=VOL[k];
+ s.connect(v);v.connect(o);s.start(t,x.ini)}
+
+/* ---------- piezas sueltas ---------- */
+/* volumen que sube en «a» segundos hasta «g» y cae en «d» */
+function env(p,t,a,g,d){p.setValueAtTime(.0001,t);p.linearRampToValueAtTime(g,t+a);p.exponentialRampToValueAtTime(.0001,t+a+d)}
+/* un tono de f a f2 */
+function tono(o,t,f,f2,tipo,a,d,g){const s=A.createOscillator(),v=A.createGain();s.type=tipo||"sine";s.frequency.setValueAtTime(f,t);
+ if(f2&&f2!==f)s.frequency.exponentialRampToValueAtTime(f2,t+a+d);env(v.gain,t,a,g,d);s.connect(v);v.connect(o);s.start(t);s.stop(t+a+d+.05)}
+/* ruido filtrado, con el filtro de f a f2 */
+function soplo(o,t,tipo,f,f2,q,a,d,g){const s=A.createBufferSource(),fl=A.createBiquadFilter(),v=A.createGain();s.buffer=ruido;s.loop=true;
+ fl.type=tipo;fl.frequency.setValueAtTime(f,t);if(f2&&f2!==f)fl.frequency.exponentialRampToValueAtTime(f2,t+a+d);fl.Q.value=q||1;
+ env(v.gain,t,a,g,d);s.connect(fl);fl.connect(v);v.connect(o);s.start(t,Math.random()*1.5);s.stop(t+a+d+.05)}
+/* campana: parciales no armónicos que se apagan antes cuanto más agudos */
+function campana(o,t,f,d,g){for(const[k,gg]of[[1,1],[2.76,.42],[5.4,.2],[8.93,.08]])tono(o,t,f*k,0,"sine",.004,d/Math.sqrt(k),g*gg)}
+/* un filtro de paso bajo fijo, para sonidos ásperos (sierra) que no deben chirriar */
+function grave(o,f){const l=A.createBiquadFilter();l.type="lowpass";l.frequency.value=f;l.connect(o);return l}
+
+/* ---------- las recetas. o = salida del sonido, t = cuándo, r = azar 0..1 para que no suenen siempre igual ---------- */
+const S={
+ /* el héroe */
+ tajo:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*500,480,1.3,.025,.16,.55);soplo(o,t,"lowpass",900,300,.7,.02,.12,.18)},
+ disparo:(o,t,r)=>{tono(o,t,210+r*30,140,"triangle",.002,.18,.32);soplo(o,t+.01,"highpass",3200,6500,.7,.004,.1,.22)},
+ herido:(o,t,r)=>{tono(o,t,115,68,"sine",.004,.24,.75);soplo(o,t,"lowpass",900,250,.8,.003,.12,.5);tono(grave(o,900),t,233,220,"sawtooth",.01,.2,.1)},
+ cae:(o,t)=>{tono(o,t,110,52,"sine",.02,1.9,.6);soplo(o,t,"lowpass",700,90,.7,.05,1.6,.3);campana(o,t+.06,196,2.6,.22);campana(o,t+.06,233,2.6,.14)},
+ habilidad:(o,t)=>{[392,494,587].forEach((f,i)=>tono(o,t+i*.06,f,f*1.01,"sine",.01,.4,.2));soplo(o,t,"bandpass",1200,4200,2,.05,.3,.14)},
+ hechizo:(o,t)=>{tono(o,t,196,392,"triangle",.05,.42,.18);tono(o,t,294,587,"sine",.05,.42,.14);soplo(o,t,"bandpass",600,3200,4,.1,.4,.24);campana(o,t+.16,784,.9,.09)},
+ consumible:(o,t)=>{tono(o,t,250,430,"sine",.005,.07,.38);tono(o,t+.11,235,410,"sine",.005,.07,.32);campana(o,t+.24,1046,.45,.07)},
+ /* los Borrados */
+ golpe:(o,t,r)=>{tono(o,t,150+r*35,55,"sine",.003,.14,.75);soplo(o,t,"lowpass",1500,300,.7,.002,.07,.55);soplo(o,t+.01,"bandpass",650+r*200,0,3,.01,.1,.25)},
+ zarpazo:(o,t,r)=>{soplo(o,t,"bandpass",3300+r*400,1500,2,.005,.07,.42);soplo(o,t+.06,"bandpass",2800+r*300,1200,2,.005,.08,.32)},
+ deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
+ choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
+ /* el Heraldo */
+ aviso:(o,t)=>{tono(grave(o,380),t,55,52,"sawtooth",.35,.5,.16);tono(o,t,110,104,"sine",.4,.5,.22);soplo(o,t,"lowpass",300,900,.8,.4,.4,.18)},
+ estalla:(o,t)=>{tono(o,t,92,32,"sine",.005,.5,.9);soplo(o,t,"lowpass",1900,200,.7,.005,.45,.7)},
+ golpeJefe:(o,t,r)=>{tono(o,t,95+r*20,40,"sine",.003,.2,.8);soplo(o,t,"lowpass",1100,250,.7,.002,.12,.5);campana(o,t,131,.5,.08)},
+ jefeFase:(o,t)=>{campana(o,t,98,3,.34);tono(o,t,49,47,"sine",.05,2.5,.32)},
+ jefeIdo:(o,t)=>{soplo(o,t,"bandpass",400,3500,1.5,.8,.6,.34);campana(o,t+.9,147,3,.24);campana(o,t+.9,175,3,.16);tono(o,t+.85,73,37,"sine",.05,2.5,.3)},
+ /* la misión */
+ recoger:(o,t)=>{campana(o,t,1318,.7,.18);campana(o,t+.07,1975,.6,.11)},
+ cofre:(o,t,r)=>{tono(grave(o,700),t,90,140,"sawtooth",.02,.26,.08);soplo(o,t,"bandpass",420,0,2,.01,.15,.22);
+  for(let i=0;i<4;i++)campana(o,t+.26+i*.065+r*.02,2500+i*260,.28,.06)},
+ cumplido:(o,t)=>{campana(o,t,659,1.4,.2);campana(o,t+.18,988,1.6,.18)},
+ victoria:(o,t)=>{campana(o,t,523,2,.2);campana(o,t+.16,659,2,.18);campana(o,t+.32,784,2.4,.2)}
+};
+/* la salida de un sonido: su volumen, ladeado, y una parte al eco */
+/* «ecoK»: cuánto va al eco (los archivos ya traen algo de sala: menos) */
+function bus(g,p,ecoK){const v=A.createGain();v.gain.value=g;let o=v;if(A.createStereoPanner){const s=A.createStereoPanner();s.pan.value=p;v.connect(s);o=s}
+ o.connect(sal);const e=A.createGain();e.gain.value=ecoK==null?1:ecoK;o.connect(e);e.connect(eco);return v}
+function toca(k,g,p){const f=S[k];if((!f&&!B[k])||!A||mudo||vol<=0)return;const t=A.currentTime;if(ult[k]&&t-ult[k]<(MIN[k]||0))return;ult[k]=t;
+ try{if(B[k]&&!sinte)archivo(bus(g,p,.45),t+.01,k,Math.random());else f(bus(g,p),t+.01,Math.random())}catch(e){console.warn("Sonido «"+k+"»:",e)}}   /* un sonido roto no para el juego */
+/* al final de cada paso: lo que ha pasado */
+function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="running"){const h=est.heroe;
+  for(const[k,x,y]of L){if(CERCA[k]||x==null){toca(k,1,0);continue}const d=Math.hypot(x-h.x,y-h.y);if(d>=OIR)continue;
+   toca(k,Math.pow(1-d/OIR,1.6),Math.max(-.8,Math.min(.8,(x-h.x)/900)))}}
+ L.length=0}
+function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
+function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
+return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},NOMBRES:Object.keys(S),
+ sintetizado:on=>{sinte=!!on},cargados:()=>Object.keys(B)};
+})();
