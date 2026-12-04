@@ -1,6 +1,9 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-12-03
+Última actualización: 2026-12-04
+
+## Documentación del motor al día (4-12-2026) — SUBIDA a GitHub (main)
+`docs/motor-tiempo-real-estado.md` recoge ya las fases 0 a 7 (qué incluye cada una, archivos, decisiones, cifras y pendientes); corregidos también `CLAUDE.md` y la cabecera y la tabla de fases de `docs/motor-tiempo-real.md`. Solo documentación, sin tocar código.
 
 ## Motor en tiempo real · FASE 7 (el Heraldo como jefe) HECHA el 3-12-2026 en el portátil — SUBIDA a GitHub (main, a83f3da); falta jugarla a mano
 Opcional: al cumplir la misión principal aparece su llamada en el mapa. Tres fases, cuatro ataques avisados en el suelo, barra de vida propia; «desaparece». Módulo `rt-jefe.js`, cifras en `RTR.JEFES`. Detalle: última entrada de `docs/notas/motor-tiempo-real.md`. Siguiente: fase 8 (vuelta al hub y recompensas), enseñando antes el plan.

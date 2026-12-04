@@ -1,7 +1,7 @@
 # Motor nuevo de Érebo · combate en tiempo real (encargo para otra sesión)
 
 > **Documento de arranque** escrito el 2026-12-03 en la conversación entre Nacho y Claude.
-> **Estado (2026-12-03): fases 0 a 4 HECHAS; fases 5-9 sin empezar.** Resumen de fases, archivos, decisiones y cifras en **`docs/motor-tiempo-real-estado.md`**; historial por fechas en `docs/notas/motor-tiempo-real.md`. Varias cosas de este encargo han cambiado al hacerlo (la Calidad ya no cuenta para el héroe, hay archivos nuevos…): **manda el documento de estado.** Este archivo es el encargo completo:
+> **Estado (2026-12-04): fases 0 a 7 HECHAS; fases 8 y 9 sin empezar.** Resumen de fases, archivos, decisiones y cifras en **`docs/motor-tiempo-real-estado.md`**; historial por fechas en `docs/notas/motor-tiempo-real.md`. Varias cosas de este encargo han cambiado al hacerlo (la Calidad ya no cuenta para el héroe, hay archivos nuevos…): **manda el documento de estado.** Este archivo es el encargo completo:
 > qué se ha decidido, qué se hace, qué **no** se hace y en qué orden.
 > Copia de seguridad previa: rama de GitHub `copia-seguridad-2026-12-03` (= `main` en `efd1e51`).
 
@@ -158,9 +158,9 @@ Cada fase termina con algo que se puede **ver y probar en el navegador**. «Hech
 | **2 · Enemigos** ✅ hecha 2026-12-03 | Borrados como formas simples, que aparecen en puntos o en oleadas. IA básica: perseguir, rodear obstáculos (pathfinding sencillo sobre rejilla) y no amontonarse. Rejilla espacial para cientos de enemigos. | 200 enemigos persiguiendo al héroe con fluidez. |
 | **3 · Combate** ✅ hecha 2026-12-03 (cifras sin equilibrar) | Ataque del arma del héroe (cuerpo a cuerpo con arco; distancia con proyectiles). Daño, impacto y defensa según el apartado 4. Muerte de enemigos. Vida del héroe y muerte del héroe. | Se puede matar y morir; las cifras salen del equipo real del héroe. |
 | **4 · Mapa de datos y objetivos** ✅ hecha 2026-12-03 | Formato de mapa en datos (apartado 6.3). Objetivos y su seguimiento en la interfaz. Zona de salida. Final de partida con victoria o derrota. | Un mapa de prueba con 2-3 objetivos, jugable de principio a fin. |
-| **5 · Habilidades y hechizos** | Teclas o botones para 2-4 habilidades activas del héroe, con su recarga y su gasto de Poder. Pasivas de clase. | Al menos una habilidad por clase funcionando. |
-| **6 · Equipo, runas y estados** | Toda la tabla del apartado 4 aplicada: armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional, que **decide el jugador**) y runas. Estados. | Cambiar el equipo en la Herrería o la Tienda cambia el combate. |
-| **7 · Jefes** | El Heraldo como jefe, con ataques telegrafiados y fases. «Desaparece», nunca «muere». | Combate contra el Heraldo jugable. |
+| **5 · Habilidades y hechizos** ✅ hecha 2026-12-03 | Teclas o botones para 2-4 habilidades activas del héroe, con su recarga y su gasto de Poder. Pasivas de clase. | Al menos una habilidad por clase funcionando. |
+| **6 · Equipo, runas y estados** ✅ hecha 2026-12-03 (tres tandas) | Toda la tabla del apartado 4 aplicada: armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional, que **decide el jugador**) y runas. Estados. | Cambiar el equipo en la Herrería o la Tienda cambia el combate. |
+| **7 · Jefes** ✅ hecha 2026-12-03 (el Heraldo, opcional) | El Heraldo como jefe, con ataques telegrafiados y fases. «Desaparece», nunca «muere». | Combate contra el Heraldo jugable. |
 | **8 · Vuelta al hub** | Recompensas: XP permanente (sistema actual, con el aviso de «¡Sube de nivel!» en la Taberna), oro y materiales. Elegir héroe y mapa antes de salir. Entrada desde el Puerto. | Ciclo completo: hub → expedición → hub con el héroe mejorado. |
 | **9 · Pulido** | Animaciones procedurales (apartado 6.4), sonidos de prueba si Nacho los quiere, ajustes de cifras y accesibilidad. | Nacho lo prueba y da el visto bueno. |
 

@@ -44,7 +44,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
 | Hoja de ruta (hasta Steam, fases 0-15; la de Nacho, 2026-12-01) | `docs/seguimiento/hoja-de-ruta.json` → `py tools/seguimiento.py` (PDF con casillas). Original: `docs/hoja-de-ruta-erebo.pdf` |
 | Dudas de reglas | `docs/seguimiento/pendiente-revision.json` → mismo script |
-| Motor nuevo en tiempo real (expediciones, Canvas; fases 0-4 hechas) | **Estado y fases: `docs/motor-tiempo-real-estado.md`** · encargo: `docs/motor-tiempo-real.md` · historial: `docs/notas/motor-tiempo-real.md` |
+| Motor nuevo en tiempo real (expediciones, Canvas; fases 0-7 hechas) | **Estado y fases: `docs/motor-tiempo-real-estado.md`** · encargo: `docs/motor-tiempo-real.md` · historial: `docs/notas/motor-tiempo-real.md` |
 
 ## 4. Notas detalladas (leer solo lo que toque)
 
