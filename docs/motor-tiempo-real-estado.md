@@ -168,6 +168,7 @@ Qué hay en el motor (`rt-pintura.js`, imágenes en `src/img/rt/`, 7 MB, sin inc
 - **Avisos del Heraldo:** una mancha de tinta que crece hasta llenar la forma del golpe.
 - **Suelo de papel frío** con cuatro baldosas mezcladas y giradas.
 - **Decorado en piedra media:** muros con altura (de frente y de lado), columnas enteras y rotas, rocas, y **dos casas en ruinas** (de madera y de piedra) que bloquean el paso.
+- **Decorado que el mapa pide por su nombre** (2026-12-04, 23 piezas más; Nacho descartó el muro con arco tapiado): columnas (estriada, tumbada, con hiedra, pedestal), muro derruido, empalizada, verja, piedras (peñasco, losa, escombros, roca con musgo, menhir con runas violetas), torreón, pozo, carro, altar, estatua, hoguera apagada, barriles y lápidas, y tres casas con un toque de color lavado (teja, entramado, cobertizo). En el mapa: `"pieza":"pozo"` en un obstáculo (tabla `DECO` de `rt-pintura.js`: ancho en radios y punto de apoyo); las casas, como muros con el nombre de quinto dato. Todas bloquean el paso. Hay una de cada en las Ruinas de prueba. Originales, prompts y recortes: `assets/pruebas/de2/` (solo en el portátil).
 - **Piezas de misión:** cofres, estandarte y mástil, arco de salida, fragmentos (rojos), las seis piezas de los encargos y el círculo del Heraldo.
 - **Sombras** de todo, hacia atrás y a la derecha.
 - **El Heraldo sigue con su figura por código** hasta que se pinte.

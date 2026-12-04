@@ -23,7 +23,14 @@ const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34};
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
 const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42]};   /* encargo -> pieza y ancho */
-const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo"];
+/* DECORADO QUE EL MAPA PIDE POR SU NOMBRE (2026-12-04): un obstáculo con "pieza":"pozo" se pinta con esa imagen. Cada una: [ancho en radios del obstáculo, pie].
+   «pie» = a qué altura de la imagen cae el punto de apoyo (las piezas tumbadas, como la losa, se apoyan más cerca de su centro). Las casas nuevas
+   (casa-teja, casa-entramado, cobertizo) van como las otras: un muro con el nombre de la pieza de quinto dato. */
+const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tumbada":[3.7,.7],pedestal:[3,.8],"muro-derruido":[4.2,.75],empalizada:[3.5,.82],verja:[3.9,.82],
+ penasco:[2.7,.88],losa:[3.6,.62],escombros:[3.5,.7],"roca-musgo":[3.1,.8],menhir:[2.6,.9],torreon:[3.4,.86],pozo:[3.2,.8],carro:[3.7,.75],altar:[3.4,.75],estatua:[2.9,.9],
+ hoguera:[3.4,.62],barriles:[3.5,.8],lapidas:[3.3,.82]};
+const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
+ "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO));
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
@@ -144,8 +151,9 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   if(w[4])L.push({y:base-8,f:()=>pieza(w[4],w[0]+w[2]/2,py(base)+14,w[2]*TAM.casa,.84)});
   else if(w[2]>=w[3])L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroH(D,w[0],w[0]+w[2],py(base)))});
   else L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroV(D,w[0]+w[2]/2,py(w[1]),py(base),w[2]))})}
- est.deco.forEach((o,i)=>{if(!o.r||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna";
-  L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
+ est.deco.forEach((o,i)=>{if(!o.r||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
+  if(P)L.push({y:o.y+o.r*.6,f:()=>pieza(o.pieza,o.x,py(o.y)+o.r*.45,o.r*P[0],P[1])});
+  else L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
  for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
   if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]||["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{

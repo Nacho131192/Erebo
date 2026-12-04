@@ -20,7 +20,7 @@ function inicia(est,id,f){
  est.mapa=m;
  est.heroe=RTC.creaHeroe(f||RTC.ficha(RTR.HEROE_PRUEBA),x,y);
  est.proy=[];est.fx=[];est.bajas=0;est.fin=null;est.opc=est.opc||{auto:false};
- est.deco=(m.obstaculos||[]).map((o,i)=>({asp:"decorado:"+(o.asp||"roca"),x:o.x,y:o.y,r:o.r,esc:o.r/20,sem:11+i*13}));
+ est.deco=(m.obstaculos||[]).map((o,i)=>({asp:"decorado:"+(o.asp||"roca"),pieza:o.pieza,x:o.x,y:o.y,r:o.r,esc:o.r/20,sem:11+i*13}));
  est.borrados=[];est.huellas=[];est.tHuella=0;est.orden=null;
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
