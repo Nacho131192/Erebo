@@ -15,7 +15,7 @@ Todo lo de este motor es **de la casa**.
 
 Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe de la Taberna, entra en un mapa, cumple una misión (principal y secundaria) mientras llegan oleadas de Borrados, y sale. Está hecho en Canvas a mano, sin librerías, y convive con el resto de la web sin tocar la mesa de juego (`#panel`) ni el tablero virtual (`#tv`).
 
-**Cómo se entra hoy (solo pruebas):** abrir la página con `#exped` al final de la dirección, o escribir `NAV("exped")` en la consola. El Puerto no está conectado todavía (fase 8).
+**Cómo se entra:** por la Puerta del hub. De pruebas, abrir la página con `#exped` al final de la dirección. El Puerto no está conectado: sus expediciones son la fase 10.
 
 **Teclas:** WASD o flechas para moverse · barra espaciadora para atacar · 1 a 4 para habilidades y hechizos · Q, E, R y F para los consumibles del cinturón · Escape o P para pausar. Solo en pruebas (`#exped`): H suelta una horda y T enseña la tanda siguiente de habilidades.
 
@@ -114,7 +114,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 - **Borrados:** Guardia, Embestida, Impacto, Furioso, Espíritu empíreo y Etéreo. **El Etéreo lo conserva solo el Acechador.**
 
 **6b · Runas y accesorios**
-- **Las 30 runas:** 19 con efecto en la expedición; las 11 de oro, experiencia, cofres y las ⚓ esperan a la fase 8.
+- **Las 30 runas:** 19 con efecto en el combate; las 6 de oro, experiencia y cofres se activaron en la fase 8; las 5 ⚓ esperan a las expediciones (fase 10).
 - **Accesorios:** los de combate ya cuentan; el resto está en la lista de «sin efecto» del apartado 9.
 - **Tiers de equipo y de habilidades** repartidos en 30 niveles: tier 2 en el 6, tier 3 en el 12, tier 4 en el 18, tier 5 en el 24 y tier 6 en el 29 (el tier 6 aún no tiene objetos).
 
@@ -135,6 +135,46 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 - **«Desaparece», nunca «muere».** Sale en la lista de objetivos y en la hoja final.
 - No se le puede empujar, atraer, aturdir, debilitar ni acobardar.
 
+### Fase 8 · Vuelta al hub ✅ (2026-12-04; cifras provisionales)
+
+- **Se entra por la Puerta del hub**, no por el Puerto. Sale un selector rápido de mapas («¿Adónde?», hoy solo las Ruinas) y después «¿Quién parte?». Las campañas y misiones ya creadas **no se usan todavía**: quedan a un enlace del selector («Campañas y misiones»).
+- **Recompensas al volver por la salida**, con las mismas fórmulas que el tablero y dificultad Experto fija (`RTR.RECOMPENSA`):
+
+| Cumplido | Experiencia | Oro | Materiales |
+|---|---|---|---|
+| Misión principal | 6 | 15 | 4 lingotes, 2 ascuas, 1 esquirla |
+| Secundaria completa (a medias, la parte proporcional) | +3 | — | — |
+| El Heraldo desaparece | +7 | +5 | +1 esquirla |
+| Tope | 15 | — | — |
+
+- **Abandonar o caer no da nada**: lo recogido en los cofres se pierde y los encargos siguen arrancados.
+- **Cofres:** tres en las Ruinas. Se abren quedándose 2 s al lado. Dan oro y materiales de forja con una tirada propia (`RTR.COFRES.tabla`), no con la tabla del tablero. **Icono temporal.**
+- **Runas y accesorios de oro, experiencia y cofres**, activos: el oro y la experiencia suben el porcentaje de la recompensa; los de cofre suman a la tirada (el Anillo de la Fortuna Ciega tira dos veces y se queda la mejor).
+- **Encargos:** los arrancados del tablón que se cumplen «durante una misión» salen en un apartado propio, con el color de su gremio. Son siete: el cajón, las brasas, Ceniza, «Sin firma», los hongos, los faroles (Muro) y las pesas (Mercado). Al volver se cobra su oro, sus materiales y su escalafón. Las brasas usan tres Capataces señalados en lugar de Cultistas.
+- **Al acabar** (victoria o caída) se renuevan la Tienda y el tablón y quedan listos los encargos de la Herrería. Si el héroe sube de nivel, la hoja final lleva a la Taberna.
+- **Runas ⚓:** sin tocar; son de las expediciones del Puerto (fase 10).
+
+### Fase 9a · Animaciones y pintura ✅ (2026-12-04; falta jugarla a mano)
+
+Lo que empezó como «animaciones» acabó cambiando el aspecto entero del juego. Decisiones de Nacho, por orden:
+- **Cámara inclinada** («marcada»): el suelo se aplasta en vertical (0,62) y todo lo que se levanta se ve de pie. La lógica no cambia.
+- **Nada dibujado por código: todo sale de Pollinations**, en **tinta china** (negro y grises a pincel, el violeta solo en las runas), con fotogramas pintados uno a uno.
+- **12 fotogramas por segundo.**
+
+Qué hay en el motor (`rt-pintura.js`, imágenes en `src/img/rt/`, 7 MB, sin incrustar):
+- **El brujo de los Elfos oscuros** en ocho direcciones: correr, tajo, disparo parado y disparo en carrera. **Todos los héroes usan su figura** hasta que se pinten los demás.
+- **El Borrado** (el Errante, sacado de una miniatura de Nacho, sin la peana): avanzar y zarpazo. **Acechador y Capataz usan la misma figura a otro tamaño.**
+- **Al deshacerse**, el Borrado se ennegrece, se encoge en una bola y se funde en el suelo (8 fotogramas).
+- **Avisos del Heraldo:** una mancha de tinta que crece hasta llenar la forma del golpe.
+- **Suelo de papel frío** con cuatro baldosas mezcladas y giradas.
+- **Decorado en piedra media:** muros con altura (de frente y de lado), columnas enteras y rotas, rocas, y **dos casas en ruinas** (de madera y de piedra) que bloquean el paso.
+- **Piezas de misión:** cofres, estandarte y mástil, arco de salida, fragmentos (rojos), las seis piezas de los encargos y el círculo del Heraldo.
+- **Sombras** de todo, hacia atrás y a la derecha.
+- **El Heraldo sigue con su figura por código** hasta que se pinte.
+- Si las imágenes no cargan, el juego se ve como antes (cenital, por código).
+
+**Sin hacer de lo hablado:** el tajo **no** frena al héroe (en la prueba sí lo paraba; en el motor habría que tocar el movimiento y con el ataque automático iría a trompicones: por decidir con Nacho). Las huellas del héroe ya no se pintan.
+
 ---
 
 ## 4. Lo que falta, fase a fase
@@ -143,12 +183,32 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 - **Fase 5:** resto de listas de hechizos y de habilidades de cada clase (por tandas); dotes de «una vez por partida» y pasivas de clase; **elegir las habilidades en la ficha de la Taberna**.
 - **Fase 6:** todo lo que hoy no tiene efecto (lista del apartado 9); objetos de tier 6.
 - **Fase 7:** el Umbral; las otras cuatro dificultades del Heraldo (guardadas en los datos, sin selector); arte del Heraldo con capas.
+- **Fase 8:** jugarla a mano; lo demás, en la lista de la fase 10.
 
-### Fase 8 · Vuelta al hub
-Recompensas reales: experiencia permanente (con el aviso de subir de nivel en la Taberna), oro y materiales. **Dependen de lo cumplido en la misión principal y en la secundaria; abandonar no da nada.** Recompensa del Heraldo. Runas y accesorios de oro, experiencia y cofres, y las runas ⚓. Elegir mapa. Entrada desde el Puerto (los barcos).
-
-### Fase 9 · Pulido
+### Fase 9 · Pulido (por secciones: 9a hecha · 9b sonido · 9c equilibrio · 9d accesibilidad)
 Animaciones, sonido de prueba si Nacho lo quiere, ajuste de cifras y accesibilidad. **Aquí toca revisar el equilibrio**, que Nacho ha dejado aparcado hasta que el motor esté completo.
+
+### Fase 10 · Pendientes acumulados y expediciones (añadida por Nacho el 2026-12-04)
+La última. Aquí va todo lo que Nacho ha ido anotando durante el cambio de motor:
+- **Ajustar las recompensas** (experiencia, oro, materiales, tabla de cofres y paga de los encargos) según se vaya jugando.
+- **Expediciones del Puerto** (los barcos) como modo aparte, y con ellas el efecto de las runas ⚓ y qué se conserva al caer.
+- **Usar las campañas y misiones ya creadas** como entrada (hoy la Puerta abre un selector rápido de mapas).
+- **Encargos de escaramuza propia** (la bodega, la red, el huésped, la campana, la carga, el desertor, la paga, el aceite y el cobro): necesitan mapa propio. **Cultistas del Umbral** para el encargo de las brasas.
+- **Cofres: qué llevan dentro** (oro, materiales, objetos, consumibles) **y qué hay que hacer para abrirlos** (esperar un tiempo al lado, como hoy, o cualquier otra cosa: una llave, limpiar la zona, una tirada…).
+- **Selector de dificultad.**
+- **«Objetivos principales y secundarios: revisar si hay que cambiarlos»** — entre comillas a petición de Nacho (2026-12-04): no está decidido si se hace; pertenece más al diseño de la campaña que al motor.
+- **Lo que no tiene efecto** (lista del apartado 9): reglas de armas y armaduras, accesorios, cuatro consumibles, Acobardado.
+- **Elegir las habilidades en la ficha de la Taberna**; resto de listas de hechizos y habilidades de cada clase; dotes de «una vez por partida» y pasivas.
+- **Objetos de tier 6.**
+- **El Umbral**; las otras cuatro dificultades del Heraldo y su selector; arte del Heraldo por capas.
+- **Asignar las cinco habilidades de enemigo archivadas** (`RTR.ARCHIVO_ENEMIGOS`).
+- **Objetivos de cada misión**, detallados con la historia; objetivos «destruir» y «proteger».
+- **Arte definitivo** de cofres, materiales y demás iconos temporales.
+- **Revisiones pendientes con Nacho:** reparto al quitar Afligido y Afectado, tiers por nivel, «Nacido de las sombras», niveles 21-30.
+- **Preguntas abiertas del encargo:** dificultades, duración y número de objetivos por mapa, varios héroes.
+- **Reducir los héroes y el creador** a los que tengan figura pintada con sus fotogramas; el primero, el brujo de los Elfos oscuros. Por decidir cuáles se quedan.
+- **Fotogramas pintados de los enemigos** (Borrados y Heraldo) con el mismo método que el héroe.
+- **Móvil**, si se llega a usar.
 
 ---
 
@@ -164,11 +224,12 @@ Animaciones, sonido de prueba si Nacho lo quiere, ajuste de cifras y accesibilid
 | `rt-habilidades.js` (`RTH`) | Habilidades y hechizos: qué lleva el héroe, Poder, recargas y efectos | 5 |
 | `rt-estados.js` (`RTS`) | Estados con duración y consumibles | 6 |
 | `rt-jefe.js` (`RTJ`) | El Heraldo: llamada, ataques avisados y fases | 7 |
-| `rt-objetivos.js` (`RTO`) | Misión del mapa, salida, victoria | 4, 7 |
-| `rt-dibujo.js` (`RTD`) | Todo lo que pinta en el canvas; solo lee el estado | 0-7 |
+| `rt-objetivos.js` (`RTO`) | Misión del mapa, salida, victoria; cofres y encargos | 4, 7, 8 |
+| `rt-dibujo.js` (`RTD`) | El lienzo, las marcas del suelo, los números y la figura del Heraldo; y el dibujo antiguo (cenital, por código), que queda de reserva si las imágenes no cargan | 0-9a |
+| `rt-pintura.js` (`RTP`) | **Lo que se ve en el juego desde la fase 9a:** cámara inclinada, figuras, decorado, suelo, efectos y sombras, con las imágenes de `src/img/rt/`. Su cabecera explica las hojas de fotogramas | 9a |
 | `rt-ui.js` + `rt-ui.css` (`RTU`) | Rótulo, vida, Poder, estados, barra de habilidades, cinturón, barra del jefe, pausa, lista de objetivos, avisos y la hoja (elegir héroe, pausa, final) | 0-7 |
 | `rt-mapas.json` | Los mapas: muros, obstáculos, apariciones, oleadas, objetivos, salida y jefe | 1-7 |
-| `expedicion.js` + `expedicion.css` (`EXPED`) | La vista `#exped`: une todo y lleva el recorrido de la partida | 0-7 |
+| `expedicion.js` + `expedicion.css` (`EXPED`) | La vista `#exped`: une todo y lleva el recorrido de la partida; selector de mapas y reparto de la recompensa | 0-8 |
 
 **Tocados fuera del motor** por las fases 6 y 7: `taberna.js` (nivel máximo 30 y tiers de habilidades), `equipo.js` (tiers por nivel), `tablero.js`, `data.js` y `manuscrito.js` (fuera Afligido y Afectado), y `docs/niveles-heroes.md`.
 
@@ -176,7 +237,9 @@ Se integran con placeholders `%%RT_…%%` y `%%EXPED_…%%` en `build.py` y `fin
 
 Guardado local: `psn-rt-v1` = `{auto}` (la casilla de ataque automático). La partida **no se guarda a medias**. Los consumibles usados sí se descuentan del héroe guardado.
 
-Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de las hojas).
+Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino de las hojas) y **todo `img/rt/`** (hojas de fotogramas, suelo, efectos y `piezas/`). Al publicar el artefacto hay que subirlas.
+
+**Cómo se hace una figura o una pieza nueva:** método, trucos de Pollinations y herramienta de recorte (`tools/figura-hoja.ps1`), en el apartado 6, «Cámara y animación». Los originales y las pruebas están en `assets/pruebas/` y `assets/borradores/` (no se suben).
 
 ---
 
@@ -190,6 +253,47 @@ Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de la
 - Antes de cada fase, enseñarle el plan en el chat y esperar su visto bueno.
 - **Los objetivos de cada misión se detallarán con la historia**; los de las Ruinas son de prueba.
 - **Las cifras de combate no se revisan hasta que el motor esté completo**, salvo que una fase lo pida. No proponer ajustes de equilibrio mientras tanto.
+
+**Cámara y animación (fase 9a, 2026-12-04)**
+- **Cámara inclinada «marcada»**: el suelo se aplasta en vertical y las figuras, muros y decorado se ven de pie. Ya no es cenital.
+- **Animación fotograma a fotograma, a tinta y aguada, por código**, a unos **12 fotogramas por segundo** (Nacho vio 8 y 10 y pidió algo más que 10; es una sola cifra, ajustable).
+- Prueba con la que se eligió: `assets/borradores/prueba-camara/` (servidor `prueba-camara`, puerto 8777). El estilo del dibujo se elige después, con láminas de alternativas.
+- **Las figuras NO se dibujan por código** (Nacho, 2026-12-04): rechazó la maqueta de estilo (`assets/borradores/maqueta-estilo/`) porque las figuras eran «monigotes» sin rasgos ni personalidad. Quiere figuras con carácter, **pintadas con Pollinations** a partir de las láminas de héroes que ya existen (`src/img/heroes/`).
+- **De esa maqueta solo se quedan:** el Borrado que se deshace como **tinta en el agua**, los avisos del Heraldo como **mancha que crece** y, de momento, el suelo de **papel frío del Muro** (el suelo se decidirá por mapa más adelante).
+- **Estilo de las figuras: tinta china** (Nacho, 2026-12-04): negro y grises a pincel, con el violeta solo en las runas. Rechazó el balanceo sin fotogramas («van dando saltitos»): quiere **fotogramas pintados de verdad**, cuantos más mejor sin pasarse.
+- **Método que funciona con Pollinations** (`flux.2-klein-4b`, 0,005 por imagen): 1) una hoja de giro (frente, lado, espalda) con `--ref` a la lámina del héroe; 2) se recorta cada vista y se usa de `--ref` para pedir **un fotograma por imagen**, diciendo «same size and the same position… change only the pose of the legs» (o de los brazos); así el personaje no cambia y los fotogramas salen ya alineados. Hay que decir «violet only in the small glowing runes. Do not tint the figure violet», o lo tiñe entero. Pedir el ciclo entero en una sola hoja NO funciona (mezcla vistas). Fondo: `tools/quitafondo.ps1 -Border 0 -SinHuecos`.
+- **Prueba hecha (segunda tanda, 2026-12-04):** `assets/borradores/prueba-figuras/` (servidor `prueba-figuras`, puerto 8779; `py montar.py`). Brujo de los Elfos oscuros: `brujo-hoja.png`, **20 × 3 celdas de 190 × 336**: columna 0 reposo, 1-8 correr, 9-14 tajo, 15-19 disparo con arco; filas lado, frente, espalda (el lado mira a la izquierda y se refleja). Originales en `assets/pruebas/c2-*` y lista en `assets/pruebas/ch/lista-brujo.txt`.
+- **Recorte y hoja: `tools/figura-hoja.ps1`** (quita el papel, vacía los blancos encerrados entre las piernas y el vano del arco, y junta la rejilla). Nacho pidió expresamente que no se vea blanco entre las piernas.
+- **Pedidos de Nacho sobre el movimiento:** al correr, que se muevan hombros y brazos (el prompt de correr lo pide: «the arms swinging and the shoulders twisting»); más fotogramas en el golpe (6); y **el disparo es con arco, que será el arma por defecto**.
+- **Tercera tanda (2026-12-04):** disparo con arco rehecho (`assets/pruebas/c3-*`). Truco que funciona: sacar primero la pose de plena tensión con varias semillas, elegir la que apunta bien y usarla de `--ref` para el resto de fotogramas del disparo («keep the bow on the same side and pointing the same way»). De lado hay que decir dónde queda cada cosa en la imagen («the bow… on the left side of the figure, in front of the face… the arrow tip points to the left edge of the picture»). De espaldas no se consigue que apunte al fondo: queda con el arco en alto a un lado.
+- **Vídeo de referencia de Nacho** (*Harmony Strike*): https://www.youtube.com/watch?v=Q1ZLPGc6qyU . Visto fotograma a fotograma hacia el minuto 17:30 (a 480p, figuras muy pequeñas): es pixel art; el personaje **solo tiene vista de lado y se refleja** a izquierda y derecha, aunque se mueva en diagonal; cada pose se mantiene unos 3 fotogramas de vídeo (**unas 10 poses por segundo**) y la carrera usa pocas poses; dispara sin dejar de moverse.
+- **Cuarta tanda (2026-12-04): diagonales.** Dos vistas nuevas (diagonal de frente, hacia abajo-izquierda, y diagonal de espaldas, hacia arriba-izquierda; se reflejan para la derecha) con reposo, 8 de correr y 5 de disparo (`assets/pruebas/c4-*`). Sin tajo propio: usan el de lado. La hoja pasa a **20 × 5 celdas de 170 × 300**. Nacho dio por buenas las vistas anteriores y la carrera con los fotogramas que tiene.
+- **Quinta tanda (2026-12-04): disparo en carrera y primer Borrado.** Nacho decidió que **se dispara sin dejar de correr** (el tajo sí frena). Brujo: 4 fotogramas de disparo en carrera por vista (`assets/pruebas/c5-*`, usando de `--ref` la pose de plena tensión y pidiendo «change only the legs»). Hoja del brujo: **24 × 5 celdas de 150 × 264** (0 reposo, 1-8 correr, 9-14 tajo, 15-19 disparo parado, 20-23 disparo corriendo).
+- **Borrado** a partir de la miniatura que pasó Nacho (`assets/pruebas/bo/miniatura.jpg`), **sin la peana**: giro con `--ref` a la foto pidiendo «do not draw the base»; después una pasada de tono («slate blue-grey skin… no white paper left inside the figure») porque salía casi blanco y no se podía recortar del papel. Hoja `borrado-hoja.png`: **8 × 5 celdas de 150 × 264** (0 reposo, 1-4 avanzar, 5-7 zarpazo), mismas cinco filas que el brujo. Lista en `assets/pruebas/bo/lista-borrado.txt`.
+- **Nacho dio el visto bueno al brujo y al Borrado** (prueba en `assets/borradores/prueba-figuras/`) el 2026-12-04.
+- **TODO lo que se ve sale de Pollinations, nada dibujado por código** (Nacho, 2026-12-04): también el suelo, el decorado (muros, columnas, rocas, cofres, estandartes) y los dos efectos, estos fotograma a fotograma. Excepción temporal: el Heraldo sigue con su figura por código hasta pintarlo.
+- **Reparto provisional de figuras:** todos los héroes entran con el aspecto del brujo; el Borrado pintado es el **Errante**, y el Acechador y el Capataz usan la misma figura con otro tamaño.
+- **Maqueta del mundo** (pendiente de que Nacho elija): `assets/borradores/maqueta-mundo/` (servidor `maqueta-mundo`, puerto 8780; `py montar.py`). A) suelo: papel frío, losas o tierra helada, una baldosa que se repite reflejada; B) decorado: tres láminas con las mismas piezas en piedra clara, media u oscura; C) Borrado que se deshace (7 fotogramas: `borrado-fin.png`) y aviso del Heraldo (5 pasos de mancha: `mancha.png`, recortada a la forma del golpe). Originales en `assets/pruebas/mu-*`, `bo-fin-*`, `bo-humo-*`.
+- **Elegido por Nacho en la maqueta del mundo (2026-12-04):** suelo **I · Papel frío** (pide que el patrón no se repita tanto: pintar varias baldosas distintas y mezclarlas); decorado **II · Piedra media**; **aviso del Heraldo, vale** (la mancha que crece, 5 pasos).
+- **El Borrado ya NO se deshace como «tinta en el agua»**: a Nacho la versión pintada le pareció extraña y pidió otra cosa: **se vuelve negro, se encoge en una bolita negra y se funde en el suelo**. Hecha en 8 fotogramas (`assets/pruebas/bo-bola-*` y `bo-bolb-*`; hoja `assets/borradores/maqueta-mundo/borrado-fin.png`, 8 celdas de 150 × 264), **con el visto bueno de Nacho**. Se pidió en cadena: los cuatro primeros pasos con `--ref` al Borrado, los dos siguientes con `--ref` a la bola y los dos últimos con `--ref` al charco.
+- **Suelo de papel frío con cuatro baldosas** (pedido por Nacho, que pidió seguir adelante con él): `assets/borradores/maqueta-mundo/suelo-a.jpg`, `suelo-a2.jpg`, `suelo-a3.jpg`, `suelo-a4.jpg` (originales `assets/pruebas/mu-suelo-a_…s81` y `mu-suelo-a2_…s85/86/87`). Se colocan de cuatro en cuatro (en cada bloque de 2 × 2 entran las cuatro, en orden distinto), giradas 0/90/180/270° y a veces volteadas, y cada una se pinta un 22 % más grande que su casilla con el borde difuminado para que no se vea la junta (funciones `baldosa`, `hazMezcla` y `sueloMezcla` de la maqueta). Con `--ref` a la primera baldosa las nuevas repetían la misma grieta: hay que pedirlas sin referencia, describiendo el tono.
+- **Piezas sueltas de decorado en piedra media** (2026-12-04; pendientes de que Nacho las vea montadas): doce PNG recortados en `assets/borradores/maqueta-mundo/piezas/`: `muro-h` (768 × 256), `muro-v` (206 × 512), `columna`, `columna-rota`, `roca`, `rocas`, `cofre-cerrado`, `cofre-abierto`, `estandarte`, `mastil`, `salida`, `fragmento`. Siete salen recortadas de la lámina elegida (`assets/pruebas/mu-deco-b_…s91`) y cinco se pintaron con `--ref` a su pieza de la lámina (`assets/pruebas/de-*`).
+- **Cómo se montan los muros** (funciones `muroH` y `muroV` de la maqueta): el de frente usa la punta izquierda (150 px), el centro repetido alternando derecho y reflejado, y la punta derecha; el de lado, el lomo repetido hacia arriba y la cara del final abajo. Se pintan de atrás hacia delante junto con las figuras, por la «y» de su base.
+- Arreglado `tools/figura-hoja.ps1`: con una lista de una sola imagen no recortaba nada.
+- **Correcciones de Nacho a las piezas (2026-12-04), hechas y pendientes de que las vea:** el **muro de lado** tenía los bloques mucho más pequeños que el de frente → rehecho con tres losas grandes (`assets/pruebas/d2-muro-v_…s41`; cortes de `muroV`: 30 px arriba, 395 abajo, escala 0,4); el **arco de salida** llevaba el blanco del papel dentro → recortado con `-HuecosDesde 0 -HuecoMin 400`; el **fragmento**, en **rojo oscuro** para que destaque; el **cofre abierto**, **sin tapa**. Le valen el estandarte, el mástil y el cofre cerrado.
+- **Piezas nuevas** (`assets/pruebas/d2-*`, recortes en `assets/borradores/maqueta-mundo/piezas/`): `casa-madera` y `casa-piedra` (ruinas de 384 × 384; **no se entra en ellas, se rodean**: en el motor serán obstáculos), las seis de los encargos (`cajon`, `hongos`, `farol`, `pesa`, `gato`, `marca`) y `circulo` (el círculo del Heraldo, 400 × 400, tinta con transparencia; se pinta en el suelo aplastado por la cámara). Total: 21 piezas.
+- **Nacho se queda con las dos casas** (madera y piedra).
+- **Muro de lado, tercera versión** (las dos anteriores no le parecían reales): una fila de bloques grandes y cuadrados, rotos, con su cara en sombra a la derecha (`assets/pruebas/d3-muro-v_…s63`; cortes de `muroV`: 70 px arriba, 400 abajo, escala 0,46). Pendiente de que la vea.
+- **SOMBRAS: todo tiene que llevar sombra; nada puede parecer una pegatina** (Nacho, 2026-12-04). Dos cosas, las dos en la maqueta:
+  1. **Sombra proyectada** de cada pieza, muro y figura: su propia silueta, tumbada hacia atrás y a la derecha (la luz viene de delante y de la izquierda), oscura y difuminada, pegada a la base (`LUZ` y `conSombra` en la maqueta: 0,55 a la derecha y 0,36 hacia el fondo por unidad de altura).
+  2. **La aguada clara pintada bajo cada pieza** era más clara que el suelo y hacía cerco blanco: `tools/figura-hoja.ps1 -Aguada 150` la convierte en tinta oscura transparente. Las piezas se recortan con `-Blanco 208 -BlancoHueco 236 -Aguada 150` (lista y parámetros de cada una en `assets/pruebas/de/piezas.txt`).
+- **Sombras más marcadas** (segunda petición de Nacho; había cosas en las que apenas se veían): `LUZ` pasa a 0,62 a la derecha y 0,4 hacia el fondo, opacidad 0,56. **Sin óvalos de contacto bajo la base**: se probaron y a Nacho no le gustaron (no entendía qué eran); solo la sombra proyectada con la forma de la silueta. **Nacho da por bueno todo lo demás de la maqueta del mundo** (muro de lado incluido).
+- **Montaje del muro de lado, corregido** (a Nacho le parecía «una especie de columna» tumbada: no tenía altura): el lomo (`muro-v`) se pinta **levantado** lo que mide la cara del muro de frente, y en la punta de abajo va la **cara del muro de frente, estrecha** (su punta izquierda y su punta derecha juntas, de `muro-h` a la misma escala). Constantes en `MURO` y función `muroV` de la maqueta. Pendiente de que lo vea.
+- **Huecos que había que vaciar:** el del arco de salida y los cristales del farol (`-HuecosDesde 0` y `-HuecoMin` pequeño). Revisar siempre los blancos encerrados al recortar una pieza nueva.
+- **Lo que no salió con Pollinations:** pedir en una sola hoja las fases de una mancha o de una disolución (las mezcla); funciona pedir cada paso por separado con `--ref` al paso final o al anterior. Las láminas de decorado con la misma `--ref` salen casi iguales entre sí: solo cambia el tono.
+- **Defectos conocidos:** la daga cambia de largo entre fotogramas (a Nacho no le molesta); al correr de lado los brazos casi no cambian; queda una cuña blanca pequeña junto al arco en dos fotogramas de frente.
+- **El brujo de los Elfos oscuros será uno de los héroes disponibles.** Como cada héroe necesita sus fotogramas, **se reducirá el número de héroes y lo que permite el creador** (por decidir cuáles; apuntado en la fase 10).
+- La fase 9 va por secciones: 9a animaciones, 9b sonido, 9c equilibrio, 9d accesibilidad. La velocidad de movimiento y de ataque del héroe se quedan como están.
 
 **Héroe y combate**
 - Mira hacia donde camina.
@@ -270,7 +374,7 @@ Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de la
 
 **Dónde está cada grupo de cifras:** `RTR.COMBATE` (ataque y daño), `RTR.BORRADOS`, `RTR.NIVEL`, `RTR.EQUIPO` (armaduras, runas, accesorios), `RTR.REGLAS` (reglas de armas), `RTR.HABIL`, `RTR.PODER`, `RTR.HABILIDADES`, `RTR.HECHIZOS`, `RTR.ESTADOS`, `RTR.CONSUMIBLES`, `RTR.ARCHIVO_ENEMIGOS`, `RTR.JEFES`, `RTR.OBJETIVOS`, `RTR.APARICION`, `RTR.IA`. Las tablas de habilidades, hechizos, runas y ataques del Heraldo están en el historial.
 
-**Lo que no se usa todavía:** las runas y accesorios de oro, experiencia y cofres (fase 8) y la lista de «sin efecto» del apartado 9.
+**Lo que no se usa todavía:** las runas ⚓ y la lista de «sin efecto» del apartado 9. Cifras de la fase 8: `RTR.RECOMPENSA` y `RTR.COFRES`.
 
 ---
 
@@ -281,6 +385,10 @@ Imagen que usa y que no va incrustada: `img/tienda/hoja.png` (el pergamino de la
 Regenerado sin placeholders pendientes; sintaxis correcta de todos los archivos y del script completo de la página; todas las vistas abren (hub, Taberna, Tienda, Herrería, Puerto, Muro, Filo, campañas, misiones y expedición) sin errores de JavaScript; la misión de las Ruinas se completa de principio a fin; 4 minutos de paseo al azar con 200 Borrados sin que nadie atraviese un muro (coste máximo, 1,5 ms por paso); misma semilla, misma partida; la mesa de juego y el tablero virtual siguen en su sitio.
 
 **Fases 5, 6 y 7 (2026-12-03, desde el portátil):** cada una comprobada con guiones en partida real y sin errores de consola: las 12 habilidades y los 6 hechizos uno a uno; nivel, armaduras, runas y accesorios simulando diez minutos de combate por caso; 19 consumibles usados con su efecto; los cuatro ataques y las tres fases del Heraldo. El detalle está en el historial.
+
+**Fase 8 (2026-12-04):** página regenerada sin placeholders y sin errores de sintaxis ni de consola. Con guion en el navegador: Puerta → selector → héroe → partida; tres cofres abiertos; tres encargos cumplidos (faroles, cajón, brasas); salida. Morwen cobró 8 de experiencia, 210 de oro y 8 lingotes, 5 ascuas y 1 esquirla, y el Muro subió un punto de escalafón. Al caer: nada cobrado y los encargos siguieron arrancados. **Sin probar:** jugarla a mano, la recompensa del Heraldo, las runas y anillos de oro, experiencia y cofres con un héroe que los lleve, y el paso a la Taberna al subir de nivel.
+
+**Fase 9a (2026-12-04):** página regenerada sin placeholders ni errores de sintaxis. En el navegador (1280 × 720, con guion): las imágenes cargan y el juego se pinta con la cámara inclinada; recorrido por las Ruinas con muros de frente y de lado, columnas, rocas y las dos casas; cofre abierto, estandarte, fragmentos, círculo del Heraldo, su aviso en mancha y el arco de salida; 200 Borrados a la vez a 1,26 ms por imagen. Sin errores de consola propios. **Sin probar:** jugarlo a mano (animaciones en movimiento), el disparo en carrera con un héroe de arco, las piezas de los encargos dentro de una partida y el aspecto cuando falla la carga de imágenes a media partida.
 
 **Al bajar esas fases a este equipo (2026-12-04):** sintaxis correcta de todos los archivos del motor y página generada sin placeholders pendientes. No se volvió a abrir en el navegador.
 
@@ -299,7 +407,7 @@ Regenerado sin placeholders pendientes; sintaxis correcta de todos los archivos 
 
 ### Sin efecto en el motor: para trabajarlo cuando el motor esté terminado (encargo de Nacho, 2026-12-03)
 - **Reglas de armas y armaduras:** Anticobertura y Demoler (no hay cobertura); Antirregeneración (ningún Borrado se regenera); Velo, Atrincherado, Reflejar, Defensa contra disparos y Resistencia a hechizos (ningún Borrado dispara ni lanza hechizos); Proteger y Cobertura viva (no hay aliados); Abrigo (no hay terreno peligroso para el héroe); Firme (no hay tiradas de Voluntad); «peso aplastante»; el Espíritu empíreo contra cargas cuerpo a cuerpo.
-- **Runas:** Bolsa, Cronista, Saqueador, Memoria, Tesoro y Fortuna (oro, experiencia, cofres) y las cinco ⚓ (Grumete, Navegante, Cartógrafo, Capitán, Almirante): recompensas, fase 8.
+- **Runas:** las cinco ⚓ (Grumete, Navegante, Cartógrafo, Capitán, Almirante): esperan a las expediciones del Puerto, fase 10.
 - **Accesorios:** parpadeo y umbral (teletransporte: falta decidir tecla); danzante; cabrero; rastro claro y sin velos; aprendiz, erudito y archimago; pozo, disciplina y Primer Héroe; estandarte, capitán y valor; sal, obsidiana y Ojo del Silencio; salamandra; y todos los de oro, experiencia, cofres, trampas y tienda.
 - **Consumibles:** Café de centinela, Elixir del temple, Bomba de silencio, Aliento de vuelta.
 - **Estados:** Acobardado existe pero nada lo causa todavía. Ningún Borrado causa estados: hay cinco habilidades archivadas en `RTR.ARCHIVO_ENEMIGOS` para asignarlas cuando Nacho lo diga.

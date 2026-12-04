@@ -16,7 +16,8 @@
    [900, 1550, 360, 40], [900, 1550, 40, 300],
    [4000, 1100, 40, 420], [4000, 1100, 300, 40], [4260, 1100, 40, 160],
    [4100, 300, 400, 40], [4460, 300, 40, 300],
-   [1500, 1750, 40, 260], [1500, 1750, 300, 40], [2050, 1620, 40, 300]
+   [1500, 1750, 40, 260], [1500, 1750, 300, 40], [2050, 1620, 40, 300],
+   [1290, 1480, 160, 110, "casa-piedra"], [3880, 1700, 160, 110, "casa-madera"]
   ],
   "obstaculos": [
    {"x": 2900, "y": 1520, "r": 28, "asp": "columna"}, {"x": 3300, "y": 1520, "r": 28, "asp": "columna"},
@@ -52,6 +53,16 @@
   "oleadas": [
    {"t": 6, "cada": 20, "n": 8, "crece": 3, "donde": "alrededor", "mezcla": {"errante": 6, "acechador": 3, "capataz": 1}}
   ],
+  "cofres": [[2440, 560], [4130, 1200], [1050, 1700]],
+  "encargos": {
+   "cajon": {"tipo": "recoger", "r": 30, "puntos": [[4300, 620]], "texto": "Recupera el cajón de hebillas"},
+   "brasas": {"tipo": "marcados", "x": 3800, "y": 1250, "r": 90, "n": 3, "enemigo": "capataz", "texto": "Deshaz a los tres portadores de brasas"},
+   "gato": {"tipo": "recoger", "r": 30, "puntos": [[700, 1950]], "texto": "Encuentra a Ceniza"},
+   "sinfirma": {"tipo": "recoger", "r": 30, "puntos": [[3400, 720]], "texto": "Encuentra algo con la marca de la patrulla"},
+   "hongos": {"tipo": "recoger", "r": 30, "puntos": [[1250, 1400], [1900, 1400], [2500, 1700], [2350, 1150], [400, 1500], [1300, 1950]], "texto": "Recoge seis hongos pálidos"},
+   "faroles": {"tipo": "recoger", "r": 34, "puntos": [[1400, 700], [2900, 1000], [3900, 700]], "texto": "Revisa los tres faroles apagados"},
+   "pesas": {"tipo": "recoger", "r": 30, "puntos": [[2150, 1750]], "texto": "Encuentra una pesa limada"}
+  },
   "jefe": {"tipo": "heraldo", "x": 2640, "y": 1040, "r": 105, "texto": "Opcional: llama al Heraldo del Umbral", "debil": "fragmentos"}
  }
 ]

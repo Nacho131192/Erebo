@@ -3,15 +3,22 @@
    Recorrido: se entra -> hoja «¿Quién parte?» con los héroes de la compañía (los de la Taberna, HS) -> partida en el mapa de prueba
    «ruinas-prueba», con su misión (principal y secundaria) -> hoja final: «Expedición cumplida» al llegar a la salida o «Tu héroe ha caído»
    -> vuelta a Varek's Hold. Para irse antes: pausa y «Abandonar la expedición», sin recompensa. El héroe no pierde nada permanente.
-   Todavía no hay recompensas ni se elige mapa (fase 8).
+   FASE 8 (2026-12-04) · VUELTA AL HUB. Decisiones de Nacho:
+     · Se entra por LA PUERTA del hub (no por el Puerto: las expediciones de los barcos serán otro modo, fase 10). Primero un selector rápido de mapas
+       («¿Adónde?»; hoy solo las Ruinas), después «¿Quién parte?». Las campañas y misiones ya creadas NO se usan todavía: quedan a un enlace del selector.
+     · Recompensas al volver por la salida (premia): experiencia, oro y materiales de la Herrería según lo cumplido, más lo de los cofres y la paga de los
+       encargos cumplidos. Cifras en RTR.RECOMPENSA y RTR.COFRES (provisionales). ABANDONAR O CAER NO DA NADA: lo de los cofres se pierde y los encargos siguen arrancados.
+     · Runas y accesorios de oro, experiencia y cofres: EQ.mods(héroe) -> est.bonos. Las runas ⚓ no se tocan (son de las expediciones).
+     · Encargos: FILO.enMision() -> est.enc0; los cumplidos se cobran con FILO.cumplir(id), que además da el escalafón del gremio.
+     · Al acabar (victoria o caída) se renuevan la Tienda y el tablón y quedan listos los encargos de la Herrería, como tras una misión del tablero.
    Opciones del jugador: localStorage «psn-rt-v1» = {auto:true|false} (ataque automático; sin marcar se pega con la barra espaciadora).
    Solo en modo de pruebas (#exped en la dirección): contador de ritmo, tecla H, que suelta Borrados hasta el tope, y tecla T, que enseña
    la tanda siguiente de habilidades (fase 5: se elegirán en la ficha de la Taberna; pendiente).
-   Entrada, solo de pruebas: NAV("exped") o abrir la página con #exped en la dirección. El Puerto no se ha tocado: los barcos llevarán aquí en la fase 8.
+   Entrada: la Puerta del hub (NAV("exped")). De pruebas: abrir la página con #exped en la dirección. El Puerto no se ha tocado.
    API: EXPED.build/fit/show/leave/focus. */
 const EXPED=(()=>{
-const MAPA="ruinas-prueba",OKEY="psn-rt-v1";
-let built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
+const OKEY="psn-rt-v1";
+let MAPA="ruinas-prueba",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
 const opc={auto:false};
 try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto)}catch(e){}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
@@ -22,13 +29,34 @@ function paso(est,dt,ent){RTM.paso(est,dt,ent);RTU.vida(est.heroe);RTU.habil(RTH
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
- if(est.fin&&!acabada){acabada=true;RT.termina();RTU.ayuda(false);RTU.fin(Object.assign({lugar:"las "+est.mapa.nombre,resumen:RTO.resumen(est)},est.fin))}}
-function empieza(i){const f=fichas[i];if(!f)return;movido=false;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
- RT.arranca({inicia:e=>{e.opc=opc;RTM.inicia(e,MAPA,f)},paso,dibuja:RTD.pinta,alCambiar:(p,m)=>RTU.pausa(p,m)});
+ if(est.fin&&!acabada){acabada=true;RT.termina();RTU.ayuda(false);const r=RTO.resumen(est);
+  RTU.fin(Object.assign({lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):null},est.fin));cierre()}}
+const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
+/* fin de una misión jugada hasta el final: como shopTick() del tablero */
+function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
+/* FASE 8 · reparte la recompensa al héroe de la Taberna y devuelve lo cobrado, para la hoja final. r = RTO.resumen(est) */
+function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.botin,h=cur&&cur.src,ok=real(h),pct=(v,p)=>Math.ceil(v*(1+(p||0)/100));
+ const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),q.xp);
+ let oro=pct(K.oro*D+(r.jefe?K.oroJefe:0)+B.oro,q.gold);
+ /* materiales: los de la misión (misma cuenta que la Herrería da tras el tablero) más los de los cofres y los encargos */
+ const base={};if(typeof HERR!=="undefined")HERR.botin(base,D,r.jefe);const m={ling:0,ascua:0,esq:0};for(const k in m)m[k]=((base.mat||{})[k]||0)+B.m[k];
+ const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=e.oro||0;for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
+ const nota=[B.cofres?(B.cofres===1?"un cofre":B.cofres+" cofres"):"",enc.length?(enc.length===1?"un encargo":enc.length+" encargos"):""].filter(Boolean).join(" y ");
+ const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
+ if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
+  const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;
+  try{if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined"){TAB.paint();p.sube=!!TAB.pend(h)}}catch(e){}}
+ return p}
+/* qué mapas hay y cuántos encargos arrancados se pueden cumplir en cada uno */
+function mapas(){const T=typeof FILO!=="undefined"?FILO.enMision():[];RTU.rotulo("Varek's Hold","La Puerta");
+ RTU.mapas(RTM.MAPAS.map(m=>({id:m.id,nombre:m.nombre,nota:m.lema||"Mapa de prueba",encargos:T.filter(e=>(m.encargos||{})[e.id]).length})))}
+function mapa(id){MAPA=RTM.mapa(id).id;RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba");RTU.elige(fichas)}
+function empieza(i){const f=fichas[i];if(!f)return;cur=f;movido=false;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
+ RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}RTM.inicia(e,MAPA,f)},paso,dibuja:RTD.pinta,alCambiar:(p,m)=>RTU.pausa(p,m)});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alHabil:i=>RT.habil(i),alAuto:v=>{opc.auto=v;guarda()}});
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alAuto:v=>{opc.auto=v;guarda()}});
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
  document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||document.body.classList.contains("tvopen"))return;
@@ -38,11 +66,11 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta()}
 return{build,fit,
  show(){build();RT.para();pruebas=/^#exped/.test(location.hash);
-  RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba · fase 7");RTU.ayuda(false);RTU.auto(opc.auto);
+  RTU.ayuda(false);RTU.auto(opc.auto);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{const T=RTH.lista(f),hz=T.filter(d=>d.tipo==="hechizo").length;f.habil=T.filter(d=>d.tipo!=="hechizo").map(d=>d.n).concat(hz?[hz+" hechizos"]:[])});
-  RTU.elige(fichas);requestAnimationFrame(fit)},
+  mapas();requestAnimationFrame(fit)},
  leave(){RT.para();if(built){RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  focus(){const b=built&&el().querySelector(".rtVelo:not([hidden]) .rtHer");if(b)b.focus({preventScroll:true})}};
 })();

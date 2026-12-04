@@ -23,9 +23,10 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - Fuentes: `src/template/` → `final-tpl.html` (CSS+HTML+JS), `data.js`, `tablero.js/.css`, `creador.js/.css`, JSON de datos.
 - Regenerar: `py src/template/build.py` (en Windows es `py`; en Linux `python3`).
 - **Los arreglos van en la plantilla y después se regenera.**
+- **La Puerta del hub abre el motor en tiempo real** (`#exped`, selector rápido de mapas; 2026-12-04); las campañas, desde un enlace de ese selector.
 - Vistas: `#hub` (Varek's Hold, primera pantalla tras la carga) → `#camp` campañas → `#home` selector de misiones → `#mis` misión; `#tv` tablero virtual (su botón, siempre en una esquina). Navegación `NAV("hub"|"camp"|"home"|"m1")`. Héroes: solo desde la Taberna del hub.
 - **Mesa de juego (`#panel`) fuera del proyecto, oculta pero NO se borra** (ni en limpiezas de código sin uso): preguntar antes a Nacho.
-- Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`).
+- Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`). El motor en tiempo real se pinta con `src/img/rt/` (`rt-pintura.js`); **sus figuras y decorado salen de Pollinations, nunca dibujados por código**.
 - Artefacto principal: https://claude.ai/artifact/KqZJgnaBrhxonFkHZJyCFL
 - Capturas: `tools/captura.sh`, `tools/vista-camp.sh`, `tools/vista-mapa.sh` (Edge sin cabeza o Playwright).
 
@@ -44,7 +45,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
 | Hoja de ruta (hasta Steam, fases 0-15; la de Nacho, 2026-12-01) | `docs/seguimiento/hoja-de-ruta.json` → `py tools/seguimiento.py` (PDF con casillas). Original: `docs/hoja-de-ruta-erebo.pdf` |
 | Dudas de reglas | `docs/seguimiento/pendiente-revision.json` → mismo script |
-| Motor nuevo en tiempo real (expediciones, Canvas; fases 0-7 hechas) | **Estado y fases: `docs/motor-tiempo-real-estado.md`** · encargo: `docs/motor-tiempo-real.md` · historial: `docs/notas/motor-tiempo-real.md` |
+| Motor nuevo en tiempo real (expediciones, Canvas; fases 0-8 y 9a hechas) | **Estado y fases: `docs/motor-tiempo-real-estado.md`** · encargo: `docs/motor-tiempo-real.md` · historial: `docs/notas/motor-tiempo-real.md` |
 
 ## 4. Notas detalladas (leer solo lo que toque)
 

@@ -62,8 +62,8 @@
      Guardián / bastión: repite los 1 al esquivar (una vez por ronda / siempre).     Mirada / espanto: los Borrados aciertan un 17 % menos (una vez por ronda / siempre).
      Destino Roto, dado torcido: 3 / 1 veces por partida, repite la Esquiva de una herida que iba a entrar (salta solo).
      Eco: +3″ de alcance de hechizos (rt-habilidades.js).
-     SIN EFECTO EN LA EXPEDICIÓN: oro, experiencia y cofres (Bolsa, Cronista, Saqueador, Memoria, Tesoro, Fortuna y sus anillos) y las cinco runas ⚓
-     (Grumete, Navegante, Cartógrafo, Capitán, Almirante): recompensas, fase 8. Parpadeo y umbral (teletransporte: falta decidir tecla), danzante,
+     FASE 8: oro, experiencia y cofres (Bolsa, Cronista, Saqueador, Memoria, Tesoro, Fortuna y sus anillos) cuentan en la recompensa (expedicion.js). SIN EFECTO: las cinco runas ⚓
+     (Grumete, Navegante, Cartógrafo, Capitán, Almirante): son de las expediciones del Puerto, fase 10. Parpadeo y umbral (teletransporte: falta decidir tecla), danzante,
      cabrero (no hay terreno difícil), rastro claro y sin velos (no hay cobertura), aprendiz, erudito y archimago (los hechizos no se tiran),
      pozo, disciplina, Primer Héroe, estandarte, capitán y valor (fichas, atributos, aliados, Voluntad), víbora y salamandra (estados: tanda 6c).
    SIN EFECTO TODAVÍA (apuntadas en docs/notas/motor-tiempo-real.md): Anticobertura y Demoler (no hay cobertura),
@@ -187,6 +187,7 @@ const GOLPE_ESCUDO={n:"Impacto",alc:0,a:1,ap:0,reglas:[],r:{},manos:1};   /* los
 function ataca(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w)return;
  const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{},at={six:q.sixes||0},
   n=w.a+(RG(w,"Azote")&&gr?1:0)+(q.rage&&h.hp<=h.hpMax*q.rage?1:0)+(!w.alc?q.meleeAtk||0:0);h.golpe=1;
+ h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
  if(!w.alc){const carga=h.sinCu>=RTR.REGLAS.cargaHeroe;h.sinCu=0;h.cd=C.ciclo*ritmo(w)/(h.kAtq||1);
   fx(est,{tipo:"tajo",x:h.x,y:h.y,ang,r:alcance(w)+16,v:1,dura:.26});
   if(!o.blancos.length)return;const R=new Map(),B=o.blancos;

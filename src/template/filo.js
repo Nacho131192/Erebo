@@ -6,7 +6,8 @@
    ESCALAFÓN (petición de Nacho): algunos encargos son de un gremio (gr: "filo" | "muro" | "mercado") y dan puntos en su escalafón.
    En el tablón hay SIEMPRE al menos dos encargos de gremio. Los rangos y lo que cuesta cada uno NO están decididos todavía:
    aquí solo se guardan y se muestran los puntos.
-   TODAVÍA NO EXISTE: cumplir un encargo (ni dentro de una misión ni como escaramuza). Cuando se haga, usar FILO.cumplir(id).
+   CUMPLIR (2026-12-04, fase 8 del motor en tiempo real): los de modo "m" se cumplen en las misiones en tiempo real (expedicion.js los pide con
+   FILO.enMision() y los cobra con FILO.cumplir(id)). Los de escaramuza propia (modo "e") siguen sin poder cumplirse: fase 10.
    La Voz no ofrece nada aún: al pulsarla cambia la frase (entrada futura: act("voz")).
    Guardado: localStorage psn-filo-v1 = {tab:[{id,cad}|null ×8], tom:[id…], esc:{filo,muro,mercado}}.
    Imágenes NO incrustadas: img/filo/sala.jpg (1792×768, tools/filo-montaje.ps1), tablon.jpg, jiron1-3.png (el aviso arrancado), lacre.png;
@@ -220,6 +221,8 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  q(".fiImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-return{build,fit,focus,tick,cumplir,leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
+/* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
+const enMision=()=>{carga();return S.tom.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
+return{build,fit,focus,tick,cumplir,enMision,leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
  show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();

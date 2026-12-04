@@ -1,0 +1,170 @@
+/* MOTOR EN TIEMPO REAL · PINTURA (fase 9a, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
+   El juego visto con la CÁMARA INCLINADA y pintado con imágenes: nada de figuras ni decorado dibujados por código (decisión de Nacho).
+   Todo sale de Pollinations, en tinta china, y está en src/img/rt/ (NO va incrustado en la página: se carga al entrar en la expedición).
+   Si alguna imagen no carga, RTP.listo() nunca da verdadero y rt-dibujo.js sigue pintando como antes (cenital, por código).
+   SOLO LEE el estado del juego; la lógica (movimiento, colisiones, alcances) no cambia: el suelo sigue siendo plano, solo se pinta aplastado.
+
+   CÁMARA: el suelo se aplasta en vertical (KY). Lo que está en el suelo (baldosas, círculos, manchas) se pinta con esa deformación;
+   lo que se levanta (figuras, muros, piezas) se pinta derecho, apoyado en su punto del suelo, y de atrás hacia delante.
+   SOMBRAS: la luz viene de delante y de la izquierda; cada figura y cada pieza echa su silueta hacia atrás y a la derecha (LUZ).
+
+   HOJAS DE FOTOGRAMAS (celdas de 150 x 264; filas: lado, frente, espalda, diagonal de frente, diagonal de espaldas; las que miran a la izquierda se reflejan):
+     brujo-hoja.png   24 columnas: 0 reposo · 1-8 correr · 9-14 tajo (las diagonales usan el de lado) · 15-19 disparo parado · 20-23 disparo corriendo.
+                      De momento TODOS los héroes usan esta figura (solo está pintado el brujo de los Elfos oscuros).
+     borrado-hoja.png  8 columnas: 0 reposo · 1-4 avanzar · 5-7 zarpazo. Es el Errante; el Acechador y el Capataz usan la misma figura a otro tamaño.
+     borrado-fin.png   8 celdas en una fila: el Borrado se ennegrece, se encoge en una bola y se funde en el suelo.
+   mancha.png: 5 pasos de 300 x 300 de la mancha de tinta de los avisos del Heraldo. suelo-a…a4.jpg: las cuatro baldosas de papel frío.
+   piezas/: decorado y objetos de misión, ya recortados y con su sombra de suelo.
+   El Heraldo sigue con su figura por código (rt-dibujo.js) hasta que se pinte.
+   API: RTP.listo() · RTP.pinta(est,alfa,X), con X = lo que le presta rt-dibujo.js (lienzo, medidas y sus funciones de marcas y números). */
+const RTP=(()=>{
+const KY=.62,FPS=12,TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
+const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34};
+/* tamaños, en unidades de mundo */
+const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
+const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42]};   /* encargo -> pieza y ancho */
+const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo"];
+const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
+const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
+function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
+function pide(){estado=1;const L={brujo:"brujo-hoja.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
+ for(const p of PIEZAS)L[p]="piezas/"+p+".png";faltan=Object.keys(L).length;
+ /* de una en una y con reintentos: un servidor sencillo corta la conexión si se le piden treinta imágenes a la vez */
+ const K=Object.keys(L);let i=0;const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
+  const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+L[k]}};
+   im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
+   im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
+ for(let q=0;q<3;q++)sig()}
+function prepara(){try{for(const k of["brujo","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
+function listo(){if(estado===0)pide();return estado===2}
+
+/* ---------- suelo: cuatro baldosas de papel frío, mezcladas ---------- */
+/* En cada bloque de 2 x 2 entran las cuatro, en un orden distinto; cada una va girada 0, 90, 180 o 270 grados y a veces volteada, y se pinta un poco más
+   grande que su casilla con el borde difuminado, para que se funda con las vecinas. El resultado es un bloque de N x N baldosas que se repite sin costura. */
+const hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);n^=n>>>16;return(n>>>0)/4294967296};
+const ORD=[[0,1,2,3],[1,3,0,2],[2,0,3,1],[3,2,1,0],[0,2,1,3],[3,1,2,0]],SN=6,ST=256,SW=340;   /* SW: lado de una baldosa en el mundo */
+function hazSuelo(){const m=Math.round(ST*.22),S=ST+m*2,o=lienzo(ST*SN,ST*SN),g=o.getContext("2d");g.fillStyle="#c9d3d9";g.fillRect(0,0,o.width,o.height);
+ const B=[I.s0,I.s1,I.s2,I.s3].map(im=>{const b=lienzo(S,S),q=b.getContext("2d");q.drawImage(im,0,0,S,S);q.globalCompositeOperation="destination-in";
+  for(const[x0,y0,x1,y1]of[[0,0,m,0],[S,0,S-m,0],[0,0,0,m],[0,S,0,S-m]]){const gr=q.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)");q.fillStyle=gr;q.fillRect(0,0,S,S)}return b});
+ for(let pas=0;pas<2;pas++)for(let j=-1;j<=SN;j++)for(let i=-1;i<=SN;i++){if(((i+j)&1)!==pas)continue;const a=((i%SN)+SN)%SN,b=((j%SN)+SN)%SN;
+  const k=ORD[Math.floor(hz((a>>1)*31+(b>>1)*57+7)*6)][(a&1)+(b&1)*2],r=Math.floor(hz(a*13+b*29+3)*4),v=hz(a*7+b*11+5)<.5;
+  g.save();g.translate(i*ST+ST/2,j*ST+ST/2);g.rotate(r*Math.PI/2);if(v)g.scale(-1,1);g.drawImage(B[k],-ST/2-m,-ST/2-m);g.restore()}
+ return o}
+
+/* ---------- lo que se levanta del suelo ---------- */
+const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m;
+/* una imagen con su sombra: primero la silueta tumbada hacia atrás y a la derecha, después la imagen. (x,y) = punto del suelo, ya en pantalla */
+function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
+ if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
+function pieza(k,x,y,ancho,pie){const im=I[k],w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h))}
+/* una celda de una hoja de fotogramas; «esp» = reflejada */
+function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
+ conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
+/* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
+const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
+const ZAN=[1,2,3,5,6,7];   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
+function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3);
+ if(an&&an.q==="tajo"&&da<.5){col=9+Math.min(5,Math.floor(da*FPS));if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
+ else if(an&&an.q==="arco"&&da<.42)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
+ else if(anda)col=ZAN[((paso%6)+6)%6];
+ celda("brujo",col,fila,x,y,TAM.heroe,ESP[d],null,0)}
+function borrado(b,x,y,t){const d=dir8(b.ang),EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+ if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
+ else if(Math.hypot(b.x-b.px,b.y-b.py)*30>10)col=1+Math.floor((t*b.vel/85+b.sem*.37)*4)%4;
+ celda("borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}
+/* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
+   enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
+const MU={e:.49,cara:.42,lomo:.2,ci:150,cd:618,margen:26};
+/* muro de frente entre x0 y x1, con la base en «y» (ya en pantalla): punta izquierda, centro repetido (una vez del derecho y otra reflejado) y punta derecha */
+function muroH(D,x0,x1,y){const im=D["muro-h"],e=MU.e,ph=256*e,top=y-ph*.88,L=x1-x0;let wl=MU.ci*e,wr=(768-MU.cd)*e;x0-=MU.margen*e;x1+=MU.margen*e;
+ if(wl+wr>x1-x0){const w=(x1-x0)/2;c.drawImage(im,0,0,w/e,256,x0,top,w,ph);c.drawImage(im,768-w/e,0,w/e,256,x0+w,top,w,ph);return}
+ c.drawImage(im,0,0,MU.ci,256,x0,top,wl,ph);let x=x0+wl,k=0;const fin=x1-wr,wm=(MU.cd-MU.ci)*e;
+ while(x<fin-.5){const w=Math.min(wm,fin-x),sw=w/e;if(k%2){c.save();c.translate(x+w,top);c.scale(-1,1);c.drawImage(im,MU.cd-sw,0,sw,256,0,0,w,ph);c.restore()}else c.drawImage(im,MU.ci,0,sw,256,x,top,w,ph);x+=w;k++}
+ c.drawImage(im,MU.cd,0,768-MU.cd,256,fin,top,wr,ph)}
+/* muro de lado, de grueso «g», entre y0 e y1 (ya en pantalla): el lomo (muro-v) va levantado lo que mide la cara, y en la punta de abajo va la cara
+   del muro de frente, estrechada (su punta izquierda y su punta derecha juntas) */
+function muroV(D,x,y0,y1,g){const iv=D["muro-v"],ih=D["muro-h"],ph=256*MU.e,sube=ph*MU.cara,fondo=ph*MU.lomo,e=g/110,pw=206*e,ca=70,cb=400,ha=ca*e,hm=(cb-ca)*e,izq=x-pw/2,arr=y0-sube-fondo,fin=y1-sube-fondo*.4;
+ c.drawImage(iv,0,0,206,ca,izq,arr,pw,ha);let y=arr+ha,k=0;
+ while(y<fin-.5){const h=Math.min(hm,fin-y),sh=h/e;if(k%2){c.save();c.translate(izq,y+h);c.scale(1,-1);c.drawImage(iv,0,cb-sh,206,sh,0,0,pw,h);c.restore()}else c.drawImage(iv,0,ca,206,sh,izq,y,pw,h);y+=h;k++}
+ const med=(g+8)/(2*MU.e),mw=med*MU.e,top=y1-ph*.88;c.drawImage(ih,MU.margen,0,med,256,x-mw,top,mw,ph);c.drawImage(ih,768-MU.margen-med,0,med,256,x,top,mw,ph)}
+
+/* ---------- lo que va pintado en el suelo ---------- */
+const FR=[.15,.27,.78,.8,.85];   /* cuánto ocupa la tinta en cada uno de los cinco pasos de mancha.png */
+/* aviso de un golpe del jefe: la mancha de tinta crece hasta llenar la forma (círculo, cono o raya). Coordenadas de mundo, con el suelo ya aplastado */
+function aviso(a){const p=Math.min(.999,1-Math.max(0,a.t)/a.dura),n=Math.min(4,Math.floor(p*5)),q=Math.floor((p*5-n)*3)/3,v=n<4?FR[n]+(FR[n+1]-FR[n])*q:FR[4];
+ const R=a.forma==="raya"?a.largo:a.r,r=R/FR[4]*(v/FR[n]);c.save();c.translate(a.x,a.y);
+ c.beginPath();if(a.forma==="circulo")c.arc(0,0,R,0,TAU);else if(a.forma==="cono"){c.moveTo(0,0);c.arc(0,0,R,(a.ang||0)-a.medio,(a.ang||0)+a.medio);c.closePath()}
+ else{c.rotate(a.ang||0);c.rect(0,-a.ancho/2,a.largo,a.ancho);c.rotate(-(a.ang||0))}
+ c.save();c.strokeStyle=TINTA;c.globalAlpha=.45;c.lineWidth=2;c.setLineDash([7,8]);c.stroke();c.restore();c.clip();c.globalAlpha=.82;c.drawImage(I.mancha,n*300,0,300,300,-r,-r,r*2,r*2);c.restore()}
+function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAlpha=alfa;c.lineWidth=g;if(raya)c.setLineDash(raya);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
+
+/* flechas en el borde de la pantalla: una grande hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia lo que se puede recoger */
+function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
+ const pr=O.L.find(o=>o.mis==="principal"&&o.estado==="activo"&&o.d.x!=null);if(pr)T.push([pr.d.x,pr.d.y,1]);else if(O.salida&&O.salida.activa)T.push([O.salida.x,O.salida.y,1]);
+ for(const o of O.L){if(o.estado!=="activo")continue;if(o.d.tipo==="recoger")o.d.puntos.forEach((p,i)=>{if(!o.cog[i])T.push([p[0],p[1],0])});
+  else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0])}
+ if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
+ const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
+ for(const q of T){if(seVe(q[0],q[1],-30))continue;
+  const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]?1.15:.7);
+  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:"#8a1c12";
+  c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
+  c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
+
+/* ---------- una imagen ---------- */
+function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
+ F=Math.floor(t*FPS);
+ let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
+ cx=tam[0]<=vw?tam[0]/2:Math.max(vw/2,Math.min(tam[0]-vw/2,cx));cy=tam[1]<=vh?tam[1]/2:Math.max(vh/2,Math.min(tam[1]-vh/2,cy));
+ ojo={x:cx,y:cy,x0:cx-vw/2,y0:cy-vh/2,vw,vh};X.ojo(ojo);
+ const ox=Math.round(-ojo.x0*k),oy=Math.round(-ojo.y0*k*KY);
+ const SUELO=()=>c.setTransform(k,0,0,k*KY,ox,oy),DERECHO=()=>c.setTransform(k,0,0,k,ox,oy),py=y=>y*KY;
+ const ix=e=>e.px!=null?e.px+(e.x-e.px)*alfa:e.x,iy=e=>e.py!=null?e.py+(e.y-e.py)*alfa:e.y;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle="#20242b";c.fillRect(0,0,cv.width,cv.height);
+ /* 1 · el suelo */
+ SUELO();const PW=SW*SN;for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)c.drawImage(sup,bx,by,PW+.6,PW+.6);
+ c.save();c.fillStyle="rgba(24,28,36,.86)";c.beginPath();c.rect(ojo.x0-9,ojo.y0-9,vw+18,vh+18);c.rect(0,0,tam[0],tam[1]);c.fill("evenodd");c.strokeStyle=TINTA;c.lineWidth=5;c.globalAlpha=.7;c.strokeRect(0,0,tam[0],tam[1]);c.restore();
+ /* 2 · las marcas del suelo */
+ for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
+ if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))X.zona(O.salida.x,O.salida.y,O.salida.r,0,"rgba(58,104,76,.16)");
+ if(est.jefe&&est.jefe.estado==="llamada"){const d=est.jefe.d;if(seVe(d.x,d.y,d.r+20)){c.save();c.globalAlpha=.92;c.drawImage(I.circulo,d.x-d.r,d.y-d.r,d.r*2,d.r*2);c.restore()}}
+ if(est.avisos)for(const a of est.avisos)aviso(a);
+ for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
+ const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo")&&seVe(f.x,f.y,f.m||120))X.efecto(f);
+ /* cercos bajo el héroe (daño, respiro, mejora) y bajo los Borrados señalados */
+ const hx=ix(h),hy=iy(h);
+ if(h.dol>0){c.save();c.fillStyle="#8a1c12";c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
+ if(h.inv>0)elipse(hx,hy,30,"#8a1c12",Math.min(.65,h.inv*1.5),2.6,[7,5]);
+ if(h.aura)elipse(hx,hy,35,h.aura,.6,2.4);
+ for(const b of est.borrados){if(b.muerto||!(b.enc||b.marca>0||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
+  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc)elipse(bx,by,b.r+14,"#8a1c12",.85,2.6,[4,5])}
+ /* 3 · lo que se levanta, de atrás hacia delante */
+ DERECHO();const L=[];
+ for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;const base=w[1]+w[3];
+  if(w[4])L.push({y:base-8,f:()=>pieza(w[4],w[0]+w[2]/2,py(base)+14,w[2]*TAM.casa,.84)});
+  else if(w[2]>=w[3])L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroH(D,w[0],w[0]+w[2],py(base)))});
+  else L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroV(D,w[0]+w[2]/2,py(w[1]),py(base),w[2]))})}
+ est.deco.forEach((o,i)=>{if(!o.r||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna";
+  L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
+ for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});
+ for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
+  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]||["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+    /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
+    SUELO();elipse(p[0],p[1],24+Math.sin(t*3+i*2)*3,"#8a1c12",.5,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+ if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
+ for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
+  if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
+ L.push({y:hy,f:()=>heroe(h,hx,py(hy),t)});
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
+ /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
+ if(est.proy)for(const q of est.proy){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,60))continue;
+  c.save();c.translate(x,py(y)-40);c.rotate(Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)));c.strokeStyle=TINTA;c.lineCap="round";
+  c.globalAlpha=.3;c.lineWidth=2;c.beginPath();c.moveTo(-34,0);c.lineTo(-9,0);c.stroke();c.globalAlpha=1;c.lineWidth=2.6;c.beginPath();c.moveTo(-11,0);c.lineTo(4,0);c.stroke();
+  c.fillStyle=TINTA;c.beginPath();c.moveTo(10,0);c.lineTo(2,-3.4);c.lineTo(2,3.4);c.closePath();c.fill();c.restore()}
+ for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||!seVe(f.x,f.y,f.m||90))continue;
+  X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
+ /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
+ c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
+return{listo,pinta,KY,estado:()=>({estado,faltan,error})};
+})();

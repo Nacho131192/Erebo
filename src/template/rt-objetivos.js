@@ -6,6 +6,12 @@
      llegar    {x,y,r}            entrar en el círculo
      recoger   {puntos:[[x,y]…],r} pasar por encima de todos
      bajas     {n}                deshacer «n» Borrados en la partida
+     marcados  {x,y,r,n,enemigo}  deshacer a «n» Borrados señalados, que aparecen juntos en ese punto al empezar (solo encargos, fase 8)
+   FASE 8 (2026-12-04):
+     · ENCARGOS de gremio y de vecinos: est.enc0=[{id,t,gr}] (los arrancados del tablón del Filo que se cumplen «durante una misión»). Los que tengan
+       definición en el mapa (mapa.encargos[id]) entran como objetivos de mision:"encargo", en un apartado propio. No cuentan para la principal ni la secundaria.
+     · COFRES: mapa.cofres=[[x,y]…]. Se abren quedándose RTR.COFRES.seg segundos al lado. Lo que sale va a est.botin y solo se cobra al volver por la salida.
+       est.bonos={chest,chestBig,chestRe} = bonos de cofre del equipo del héroe (los pone expedicion.js).
    REGLAS DE LA MISIÓN (decisiones de Nacho, 2026-12-03):
      · Al cumplir TODA la principal aparece la salida (antes no existe) y las oleadas del mapa se quedan en la mitad.
      · Entrar en la salida = victoria. La secundaria es opcional (mejorará la recompensa, fase 8).
@@ -14,15 +20,29 @@
 const RTO=(()=>{
 const dentro=(h,x,y,r)=>(h.x-x)*(h.x-x)+(h.y-y)*(h.y-y)<=r*r;
 function inicia(est){const m=est.mapa,s=m.salida;
- est.obj={L:(m.objetivos||[]).map(d=>({d,id:d.id,mis:d.mision||"principal",estado:d.tras?"espera":"activo",prog:0,dentro:false,cog:d.puntos?d.puntos.map(()=>0):null,tOl:0})),
+ const E=m.encargos||{},D=(m.objetivos||[]).concat((est.enc0||[]).filter(e=>E[e.id]).map(e=>Object.assign({},E[e.id],{id:"enc:"+e.id,mision:"encargo",enc:e.id,gr:e.gr||"",titulo:e.t||""})));
+ est.obj={L:D.map(d=>({d,id:d.id,mis:d.mision||"principal",estado:d.tras?"espera":"activo",prog:0,dentro:false,cog:d.puntos?d.puntos.map(()=>0):null,tOl:0})),
   principal:false,salida:s?{x:s.x,y:s.y,r:s.r,texto:s.texto||"Vuelve a la salida",activa:false}:null,ver:0};
- est.factorOleadas=1;est.aviso=null}
+ est.factorOleadas=1;est.aviso=null;
+ est.cofres=(m.cofres||[]).map(p=>({x:p[0],y:p[1],abierto:0,prog:0}));est.botin={oro:0,m:{ling:0,ascua:0,esq:0},cofres:0};
+ /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
+ for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
+  for(let i=n0;i<est.borrados.length;i++)est.borrados[i].enc=o.id;o.total=est.borrados.length-n0}}
+/* fase 8: lo que guarda un cofre. Devuelve el texto del aviso */
+const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
+const lista=(oro,m)=>(oro?[oro+" de oro"]:[]).concat(["ling","ascua","esq"].filter(k=>m&&m[k]).map(k=>m[k]+" "+MAT[k][m[k]===1?0:1])).join(", ");
+function abre(est,c){const R=RTR.COFRES,q=est.bonos||{},mas=(q.chest||0)+(q.chestBig?1:0),d=()=>1+Math.floor(est.azar()*6);
+ let t=d();if(q.chestRe)t=Math.max(t,d());t+=mas;let f=R.tabla[0];for(const x of R.tabla)if(t>=x.min)f=x;
+ const B=est.botin;B.oro+=f.oro||0;for(const k in f.m||{})B.m[k]+=f.m[k];B.cofres++;c.abierto=1;est.obj.ver++;
+ est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});avisa(est,"Cofre: "+lista(f.oro,f.m))}
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
 function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;avisa(est,"Cumplido: "+o.d.texto);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
 function paso(est,dt){if(est.fin)return;const h=est.heroe,O=est.obj,R=RTR.OBJETIVOS;
+ for(const c of est.cofres){if(c.abierto)continue;const K=RTR.COFRES;
+  if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt;if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
  for(const o of O.L){if(o.estado!=="activo")continue;const d=o.d;
   if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro;o.dentro=dentro(h,d.x,d.y,d.r);
    if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
@@ -33,19 +53,25 @@ function paso(est,dt){if(est.fin)return;const h=est.heroe,O=est.obj,R=RTR.OBJETI
   else if(d.tipo==="recoger"){d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
     est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
-  else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}}
+  else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
+  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v;if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r))est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="tomar"||d.tipo==="aguantar")return o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
- if(d.tipo==="recoger")return o.prog+" de "+d.puntos.length;if(d.tipo==="bajas")return o.prog+" de "+d.n;return""}
+ if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
  const s=f("secundaria"),j=RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
- return{principal:p,secundaria:s}}
+ const C=est.cofres||[];
+ return{principal:p,secundaria:s,encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o),gr:o.d.gr})),cofres:C.length?{n:C.filter(c=>c.abierto).length,total:C.length}:null}}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
  const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada")s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
- return{principal:f("principal"),secundaria:s,principalHecha:O.principal}}
+ /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
+ const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
+ return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),
+  encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
+  cofres:{n:C.filter(c=>c.abierto).length,total:C.length},botin:est.botin,lista}}
 return{inicia,paso,modelo,resumen};
 })();

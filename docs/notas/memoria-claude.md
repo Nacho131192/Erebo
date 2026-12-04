@@ -45,3 +45,11 @@ Copia de la memoria automática de Claude (que vive fuera de la carpeta y está 
 Ni commit ni push hasta que Nacho lo diga expresamente; cada «súbelo» vale solo para esa vez.
 
 - **Solo PC (2026-12-02):** por ahora se trabaja solo la versión de escritorio. No comprobar ni ajustar nada en móvil salvo que Nacho lo pida expresamente.
+
+## Figuras pintadas, no por código (2026-12-04)
+
+- Las figuras del motor en tiempo real (héroes y enemigos) y también el decorado, el suelo y los efectos **no se dibujan por código**: se pintan con Pollinations (`flux.2-klein-4b`), en **tinta china**, partiendo de las láminas que ya existen (`src/img/heroes/`) o de la imagen que pase Nacho. Rechazó de plano una maqueta con figuras hechas por código («monigotes tan feos, sin rasgos ni personalidad»).
+- Las animaciones van con **fotogramas pintados de verdad**, no con balanceos: tampoco le valió una figura fija que se mecía.
+- **Todo tiene que llevar sombra** y estar integrado en el suelo; nada puede parecer una pegatina. Sin óvalos de sombra bajo las piezas: solo la sombra con la forma de cada silueta.
+- Al recortar una pieza, **vaciar los blancos encerrados** (entre las piernas, dentro de un arco, los cristales de un farol): se lo tuvo que pedir dos veces.
+- Antes de integrar nada nuevo, **enseñarle pruebas o una maqueta** y esperar su visto bueno. El método para pintar y recortar está en `docs/motor-tiempo-real-estado.md`, apartado 6.

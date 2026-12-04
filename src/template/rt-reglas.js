@@ -182,6 +182,23 @@ const RTR={
    dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},
     legendario:{vida:7,hoz:{a:6,ap:2}},abisal:{vida:10,hoz:{a:8,ap:3}}}}
  },
+ /* FASE 8 (2026-12-04) · COFRES Y RECOMPENSAS. Todo DE LA CASA y PROVISIONAL: se ajusta jugando (fase 10 del plan). */
+ COFRES:{
+  radio:46,   /* a esta distancia del cofre (más el radio del héroe) se va abriendo */
+  seg:2,      /* segundos seguidos al lado para abrirlo; sin tirada de Voluntad */
+  /* 1d6 + los bonos de cofre del equipo (runas del Saqueador y del Tesoro, anillos). Vale la fila más alta que se alcance. */
+  tabla:[{min:1,oro:10},{min:3,m:{ling:2}},{min:4,m:{ling:1,ascua:1}},{min:5,oro:20,m:{ling:1}},{min:6,oro:15,m:{esq:1}},{min:7,oro:25,m:{ascua:1,esq:1}}]
+ },
+ /* Mismas fórmulas que el tablero (missionRewards): D = dificultad 1-5. Los materiales los da HERR.botin(h,D,jefe). */
+ RECOMPENSA:{
+  dif:3,           /* Experto, la ficha del Heraldo: todavía no hay selector de dificultad */
+  xpPrincipal:2,   /* × D por la misión principal */
+  xpSecundaria:1,  /* × D por la secundaria completa; a medias, la parte proporcional */
+  xpJefe:2,        /* × D + 1 si el Heraldo desaparece */
+  xpTope:5,        /* × D como máximo */
+  oro:5,           /* × D por volver con la principal cumplida */
+  oroJefe:5        /* fijo, si el Heraldo desaparece */
+ },
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */

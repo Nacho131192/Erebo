@@ -13,6 +13,8 @@
    - Fase 3: tajo de pincel, proyectiles con estela, números de daño, destello y embestida de los Borrados, y su muerte en manchas de tinta.
    - Fase 4: objetivos (estandarte, zonas con su cuenta, fragmentos), zona de salida y flechas en el borde hacia lo que queda fuera de la vista.
    - Con «movimiento reducido» el trazo no tiembla.
+   - FASE 9a (2026-12-04): lo que se ve en el juego lo pinta rt-pintura.js (RTP) con imágenes y cámara inclinada. Este archivo le presta el lienzo,
+     las marcas del suelo (zona), los números y salpicaduras (efecto) y la figura del Heraldo, y queda como reserva si las imágenes no cargan.
    API: RTD.ajusta(canvas) · RTD.pinta(est,alfa) · RTD.ASPECTO · RTD.vista(). */
 const RTD=(()=>{
 const ALTO=720,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
@@ -285,6 +287,17 @@ function fragmento(x,y,t,i){const lat=QUIETO?0:Math.sin(t*3+i*2);c.save();c.tran
  c.rotate(.3+i);c.fillStyle="#f1e8cf";c.strokeStyle=TINTA;c.lineWidth=1.9;c.lineJoin="round";
  c.beginPath();c.moveTo(0,-14);c.lineTo(9,-2);c.lineTo(3,13);c.lineTo(-7,8);c.lineTo(-9,-4);c.closePath();c.fill();c.stroke();
  linea(0,-14,-1,6,1,.5);linea(9,-2,-1,6,1,.4);c.restore()}
+/* FASE 8 · cofre (ICONO TEMPORAL: el arte se hará cuando el motor esté terminado). Cerrado, con el arco de lo que llevas abriéndolo; abierto, la tapa levantada y vacío */
+function cofre(k,t){const lat=QUIETO?0:Math.sin(t*2.4+k.x);c.save();c.translate(k.x,k.y);
+ c.fillStyle="rgba(58,40,20,.17)";c.beginPath();c.ellipse(4,13,24,9,0,0,TAU);c.fill();c.lineJoin="round";c.strokeStyle=TINTA;c.lineWidth=2;
+ if(!k.abierto){c.strokeStyle="#9a7a2c";c.globalAlpha=.4+.2*lat;c.lineWidth=1.7;c.beginPath();c.arc(0,0,30+lat*3,0,TAU);c.stroke();c.globalAlpha=1;c.strokeStyle=TINTA;c.lineWidth=2;
+  c.fillStyle="#7a5a34";c.beginPath();c.rect(-19,-4,38,18);c.fill();c.stroke();
+  c.fillStyle="#8d6b3f";c.beginPath();c.moveTo(-19,-4);c.quadraticCurveTo(-19,-19,0,-19);c.quadraticCurveTo(19,-19,19,-4);c.closePath();c.fill();c.stroke();
+  c.fillStyle="#d9c08a";c.beginPath();c.rect(-4,-8,8,9);c.fill();c.stroke();linea(-9,-17,-9,14,1.2,.5);linea(9,-17,9,14,1.2,.5);
+  if(k.prog>0){c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(0,0,34,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,k.prog/RTR.COFRES.seg));c.stroke()}}
+ else{c.globalAlpha=.6;c.fillStyle="#3a2c1a";c.beginPath();c.rect(-19,-4,38,18);c.fill();c.stroke();c.fillStyle="#7a5a34";c.beginPath();c.rect(-19,2,38,12);c.fill();c.stroke();
+  c.fillStyle="#8d6b3f";c.beginPath();c.moveTo(-19,-5);c.lineTo(-15,-22);c.lineTo(15,-22);c.lineTo(19,-5);c.closePath();c.fill();c.stroke()}
+ c.restore()}
 /* zona de salida: un arco de puerta a tinta dentro de un círculo verdoso que late */
 function salida(s,t){const lat=QUIETO?0:Math.sin(t*2.2);zona(s.x,s.y,s.r,0,"rgba(70,110,84,.14)");c.save();c.translate(s.x,s.y);c.strokeStyle=TINTA;c.lineCap=c.lineJoin="round";
  c.globalAlpha=.4+.2*lat;c.lineWidth=2.4;c.beginPath();c.arc(0,0,s.r*.6+lat*4,0,TAU);c.stroke();
@@ -296,12 +309,14 @@ function objetivos(est,t,capa){const O=est.obj;if(!O)return;
    zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.08)":"rgba(96,112,128,.1)")}
   if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))salida(O.salida,t);
   if(est.jefe&&est.jefe.estado==="llamada"&&seVe(est.jefe.d.x,est.jefe.d.y,est.jefe.d.r+20))llamada(est.jefe.d,t);avisos(est);return}
+ if(est.cofres)for(const k of est.cofres)if(seVe(k.x,k.y,60))cofre(k,t);
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,90))estandarte(d.x,d.y,t,o.estado==="hecho");
   if(d.tipo==="recoger"&&o.estado==="activo")d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],40))fragmento(p[0],p[1],t,i)})}}
 /* flechas en el borde de la pantalla: una grande a tinta hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia los fragmentos */
 function flechas(est){const O=est.obj;if(!O)return;const T=[];
  const pr=O.L.find(o=>o.mis==="principal"&&o.estado==="activo"&&o.d.x!=null);if(pr)T.push([pr.d.x,pr.d.y,1]);else if(O.salida&&O.salida.activa)T.push([O.salida.x,O.salida.y,1]);
  for(const o of O.L)if(o.d.tipo==="recoger"&&o.estado==="activo")o.d.puntos.forEach((p,i)=>{if(!o.cog[i])T.push([p[0],p[1],0])});
+ for(const o of O.L)if(o.d.tipo==="marcados"&&o.estado==="activo")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);   /* fase 8 */
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);   /* fase 7: hacia el círculo que llama al jefe */
  const k=esc*dpr,m=58*dpr,w=cv.width,h=cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -312,10 +327,10 @@ function flechas(est){const O=est.obj;if(!O)return;const T=[];
 
 /* ---------- una imagen ---------- */
 const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m;
-function figura(e,alfa,t){const f=ASPECTO[e.asp];if(!f)return;
+function figura(e,alfa,t,libre){const f=ASPECTO[e.asp];if(!f)return;   /* libre: sin comprobar si cae en pantalla (lo llama rt-pintura.js, con otras coordenadas) */
  let x=e.x,y=e.y,ang=e.ang||0;
  if(e.px!=null){x=e.px+(e.x-e.px)*alfa;y=e.py+(e.y-e.py)*alfa;let d=ang-e.pang;d=Math.atan2(Math.sin(d),Math.cos(d));ang=e.pang+d*alfa}
- if(!seVe(x,y,90*(e.esc||1)))return;
+ if(!libre&&!seVe(x,y,90*(e.esc||1)))return;
  if(ESTAMPA[e.asp]&&!(e.brote>0)){const z=e.esc||1,s=estampa(e.asp,e.sem%SPR_V,QUIETO?0:(Math.floor(t*7)+e.sem)%SPR_F,esc*dpr*z);
   /* al pegar da una embestida corta hacia delante; al recibir daño, un destello del color del papel */
   if(e.emb>0){const q=Math.sin(Math.min(1,e.emb/.2)*Math.PI)*8;x+=Math.cos(ang)*q;y+=Math.sin(ang)*q}
@@ -324,12 +339,16 @@ function figura(e,alfa,t){const f=ASPECTO[e.asp];if(!f)return;
   if(e.gol>0){c.fillStyle="rgba("+PAPEL+",.62)";c.beginPath();c.ellipse(0,0,20*z,16*z,0,0,TAU);c.fill()}
   /* fase 5: marcado por una habilidad */
   if(e.estC){c.strokeStyle=e.estC;c.globalAlpha=.8;c.lineWidth=2.6;c.beginPath();c.arc(0,0,20*z,0,TAU);c.stroke()}   /* 6c: estado */
+  if(e.enc){c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=2.6;c.setLineDash([4,5]);c.beginPath();c.arc(0,0,27*z,0,TAU);c.stroke();c.setLineDash([])}   /* fase 8: señalado por un encargo */
   if(e.marca>0){c.strokeStyle="#4b3a6e";c.globalAlpha=Math.min(.85,e.marca);c.lineWidth=2.2;c.setLineDash([6,5]);c.beginPath();c.arc(0,0,24*z,0,TAU);c.stroke();c.setLineDash([])}
   c.restore();return}
  c.save();c.translate(x,y);if(e.esc)c.scale(e.esc,e.esc);f(e.px!=null?Object.assign({},e,{ang,t}):e);c.restore()}
 function pinta(est,alfa){
  if(!c||!W||!est)return;
  const t=est.t;K=QUIETO?0:Math.floor(t*7);
+ /* FASE 9a: si las imágenes pintadas están cargadas, pinta rt-pintura.js (cámara inclinada, figuras y decorado de Pollinations).
+    Lo de aquí abajo (cenital, dibujado por código) se queda solo como reserva, por si las imágenes no cargan. */
+ if(typeof RTP!=="undefined"&&RTP.listo()){RTP.pinta(est,alfa,{c,cv,W,H,dpr,esc,ALTO,velo:()=>velo||(velo=hazVelo()),efecto,zona,figura,ojo:o=>{ojo=o}});return}
  if(!suelo)suelo=hazSuelo();if(!velo)velo=hazVelo();
  /* qué trozo del mundo se ve: la cámara, recortada contra los bordes del mapa */
  const k=esc*dpr,vw=W/esc,vh=ALTO,cam=est.cam||{x:0,y:0},m=est.mapa,tam=m?m.tam:null;

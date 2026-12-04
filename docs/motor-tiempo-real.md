@@ -161,8 +161,9 @@ Cada fase termina con algo que se puede **ver y probar en el navegador**. «Hech
 | **5 · Habilidades y hechizos** ✅ hecha 2026-12-03 | Teclas o botones para 2-4 habilidades activas del héroe, con su recarga y su gasto de Poder. Pasivas de clase. | Al menos una habilidad por clase funcionando. |
 | **6 · Equipo, runas y estados** ✅ hecha 2026-12-03 (tres tandas) | Toda la tabla del apartado 4 aplicada: armaduras, escudos, accesorios, consumibles (con su ventanita de uso opcional, que **decide el jugador**) y runas. Estados. | Cambiar el equipo en la Herrería o la Tienda cambia el combate. |
 | **7 · Jefes** ✅ hecha 2026-12-03 (el Heraldo, opcional) | El Heraldo como jefe, con ataques telegrafiados y fases. «Desaparece», nunca «muere». | Combate contra el Heraldo jugable. |
-| **8 · Vuelta al hub** | Recompensas: XP permanente (sistema actual, con el aviso de «¡Sube de nivel!» en la Taberna), oro y materiales. Elegir héroe y mapa antes de salir. Entrada desde el Puerto. | Ciclo completo: hub → expedición → hub con el héroe mejorado. |
+| **8 · Vuelta al hub** ✅ hecha 2026-12-04 (entrada por la Puerta, no por el Puerto) | Recompensas: XP permanente (sistema actual, con el aviso de «¡Sube de nivel!» en la Taberna), oro y materiales. Elegir héroe y mapa antes de salir. Entrada desde el Puerto. | Ciclo completo: hub → expedición → hub con el héroe mejorado. |
 | **9 · Pulido** | Animaciones procedurales (apartado 6.4), sonidos de prueba si Nacho los quiere, ajustes de cifras y accesibilidad. | Nacho lo prueba y da el visto bueno. |
+| **10 · Pendientes acumulados y expediciones** (añadida 2026-12-04) | Todo lo que Nacho ha ido anotando durante el cambio de motor y las expediciones del Puerto como modo aparte. Lista en `docs/motor-tiempo-real-estado.md`, apartado 4. | Lista vacía. |
 
 ---
 

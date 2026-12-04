@@ -162,3 +162,19 @@
 #exped .rtJefe .rtJR{fill:#4b3a6e;transition:width .25s}
 #exped .rtJefe i{font:italic 15px/1 "IM Fell English",Georgia,serif;opacity:.85;text-shadow:0 0 8px #ecdfc2}
 @media (prefers-reduced-motion:reduce){#exped .rtJefe .rtJR{transition:none}}
+/* FASE 8 (2026-12-04): encargos en la lista de objetivos (color de su gremio) y recompensa en la hoja final */
+#exped .rtObj li.g-filo{color:#7a1f14}#exped .rtObj li.g-muro{color:#2c4a63}#exped .rtObj li.g-mercado{color:#6b5210}
+#exped .rtFin li b{font:400 calc(var(--u)*2.5)/1 "IM Fell English SC",Georgia,serif;color:#7a1f14;margin-left:calc(var(--u)*.6);white-space:nowrap}
+#exped .rtPremio{width:100%}
+#exped .rtPremio h3{margin:0 0 calc(var(--u)*.5);font:400 calc(var(--u)*2.4)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;opacity:.62}
+#exped .rtPremio p{margin:0;font:400 calc(var(--u)*3)/1.35 "IM Fell English",Georgia,serif}
+#exped .rtPremio p b{font:400 calc(var(--u)*3.5)/1 "IM Fell English SC",Georgia,serif;color:#7a1f14}
+#exped .rtPremio p i{font-size:calc(var(--u)*2.6);opacity:.7}
+/* la hoja final con encargos y recompensa no cabe entera: la lista de lo cumplido se desplaza dentro de la hoja y el resto se aprieta */
+#exped .rtVelo[data-modo="fin"] .rtHojaIn h2{font-size:calc(var(--u)*5)}
+#exped .rtVelo[data-modo="fin"] .rtHojaIn h2::after{margin-top:calc(var(--u)*.7)}
+#exped .rtVelo[data-modo="fin"] .rtFin{flex:0 1 auto;min-height:calc(var(--u)*12);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(29,21,14,.4) transparent}
+#exped .rtVelo[data-modo="fin"] .rtFin li{font-size:calc(var(--u)*2.7);line-height:1.22}
+#exped .rtVelo[data-modo="fin"] .rtRes,#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*2.8)}
+#exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*4.2);flex:none}
+#exped .rtVelo[data-modo="fin"] .rtPremio,#exped .rtVelo[data-modo="fin"] h2,#exped .rtVelo[data-modo="fin"] .rtPM,#exped .rtVelo[data-modo="fin"] .rtRes{flex:none}
