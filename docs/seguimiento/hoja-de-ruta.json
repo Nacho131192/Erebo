@@ -88,8 +88,8 @@
         {
           "id": "f1-8",
           "tag": "",
-          "done": false,
-          "text": "Fase 9c: equilibrio de cifras. Ajustar los números del combate para que se sienta bien. Hecho el 5-12-2026: la Penetración en escalera (los Borrados evitan del 30 % sin Penetración al 3 % con Penetración 5, y nada con 6; el Heraldo, del 40 % al 5 %) y los tres Borrados básicos (vida 2, 1 y 7 heridas; un golpe por ataque de 5, 3 y 15; aciertan el 40, 40 y 45 %; atacan cada 1,5 s). Falta: reglas especiales de los Borrados y el Espíritu empíreo (propuesta enseñada, sin respuesta), el héroe, las oleadas, el Heraldo y las habilidades. Por qué: sin cifras justas el juego no divierte; Nacho las dejó aparcadas hasta tener el motor completo. Estado: en marcha. Se rehará en parte con los dones (fase 3), porque cambian la fuerza del héroe. (Origen: motor y Nacho, 5-12-2026)"
+          "done": true,
+          "text": "Fase 9c: equilibrio de cifras. Ajustar los números del combate para que se sienta bien. Hecho el 5-12-2026: la Penetración en escalera (los Borrados evitan del 30 % sin Penetración al 3 % con Penetración 5, y nada con 6; el Heraldo, del 40 % al 5 %) y los tres Borrados básicos (vida 2, 1 y 7 heridas; un golpe por ataque de 5, 3 y 15; aciertan el 40, 40 y 45 %; atacan cada 1,5 s). Falta: reglas especiales de los Borrados y el Espíritu empíreo (propuesta enseñada, sin respuesta), el héroe, las oleadas, el Heraldo y las habilidades. Por qué: sin cifras justas el juego no divierte; Nacho las dejó aparcadas hasta tener el motor completo. Estado: en marcha. Se rehará en parte con los dones (fase 3), porque cambian la fuerza del héroe. (Origen: motor y Nacho, 5-12-2026) CERRADA el 5-12-2026: también sin tope de heridas por ataque, Luz espectral a 2 de Poder, áreas del Heraldo al doble y, al aparecer un jefe, los demás Borrados se van y se paran las oleadas del mapa."
         },
         {
           "id": "f1-9",
@@ -100,8 +100,8 @@
         {
           "id": "f1-10",
           "tag": "",
-          "done": false,
-          "text": "Fase 9d: accesibilidad. Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del juego. Por qué: el estudio lo pone como interfaz mínima (§10.7); detalle en la fase 11 de esta hoja. Estado: pendiente. (Origen: motor)"
+          "done": true,
+          "text": "Fase 9d: accesibilidad. Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del juego. Por qué: el estudio lo pone como interfaz mínima (§10.7); detalle en la fase 11 de esta hoja. Estado: pendiente. (Origen: motor) HECHO el 5-12-2026: hoja «Opciones» desde la pausa con tamaño del texto, velocidad del juego, contraste alto, ayuda para el daltonismo y reducir movimiento."
         },
         {
           "id": "f1-11",
@@ -678,8 +678,8 @@
         {
           "id": "f10-9",
           "tag": "Estudio",
-          "done": false,
-          "text": "Accesibilidad (9d). Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del juego. Estado: pendiente. (Origen: estudio §10.7)"
+          "done": true,
+          "text": "Accesibilidad (9d). Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del juego. Estado: pendiente. (Origen: estudio §10.7) HECHO el 5-12-2026: hoja «Opciones» desde la pausa con tamaño del texto, velocidad del juego, contraste alto, ayuda para el daltonismo y reducir movimiento."
         },
         {
           "id": "f10-10",

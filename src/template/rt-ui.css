@@ -193,3 +193,23 @@
 #exped .rtVelo[data-modo="don"] .rtHer i{margin-top:calc(var(--u)*.2);font-size:calc(var(--u)*2.35);line-height:1.2}
 #exped .rtVelo[data-modo="don"] .rtHer small{margin-top:calc(var(--u)*.15);font-size:calc(var(--u)*2.3);opacity:.85}
 #exped .rtVelo[data-modo="don"] .rtHojaIn>small{margin-top:0;font-size:calc(var(--u)*2.2)}
+
+/* 9d · ACCESIBILIDAD (2026-12-05). Lo activa rt-ui.js (RTU.ajustes) con atributos en .exUi.
+   Tamaño del texto: --k escala SOLO el HUD (vida, objetivos, habilidades, avisos); las hojas de pergamino no, para que no se salgan de la pantalla. */
+#exped .exUi>:not(.rtVelo){--u:calc(min(88vh,640px)/100*var(--k,1))}
+@supports (height:1cqh){#exped .exUi>:not(.rtVelo){--u:calc(min(88cqh,640px)/100*var(--k,1))}}
+#exped .exUi[data-contraste]{--tinta:#000}
+#exped .exUi[data-contraste]>:not(.rtVelo){text-shadow:0 0 2px #f4efe4,0 0 5px #f4efe4,0 0 9px rgba(244,239,228,.9)}
+#exped .exUi[data-dalt] .rtObj b,#exped .exUi[data-dalt] .rtObj .g-filo{color:#1f5fa8}
+#exped .exUi[data-quieto] *,#exped .exUi[data-quieto] *::before,#exped .exUi[data-quieto] *::after{animation:none!important;transition:none!important}
+/* hoja «Opciones» */
+#exped .rtVelo[data-modo="opciones"] .rtHojaIn{inset:15% 12% 12%;gap:calc(var(--u)*1.6)}
+#exped .rtVelo[data-modo="opciones"] .rtHojaIn h2{font-size:calc(var(--u)*5.2)}
+#exped .rtOpc{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.5);width:100%}
+#exped .rtOpc h3{margin:0;font:400 calc(var(--u)*2.9)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;opacity:.75}
+#exped .rtOpc .rtTri{display:flex;justify-content:center;gap:calc(var(--u)*3)}
+#exped .rtEl{all:unset;cursor:pointer;font:italic calc(var(--u)*3.4)/1.2 "IM Fell English",Georgia,serif;color:var(--tinta);padding-bottom:calc(var(--u)*.9);opacity:.6;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%231d150e'/%3E%3C/svg%3E") center bottom/0% calc(var(--u)*1) no-repeat;transition:background-size .2s,opacity .2s}
+#exped .rtEl:hover,#exped .rtEl:focus-visible{opacity:.9}
+#exped .rtEl[aria-pressed="true"]{opacity:1;font-style:normal;font-weight:700;background-size:100% calc(var(--u)*1)}
+#exped .rtOpc .rtCas{font-size:calc(var(--u)*3.3)}

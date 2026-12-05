@@ -122,7 +122,66 @@ console.log("\n8 · Reglas apartadas");
   prueba("Peligroso queda guardada en RTR.REGLAS_APARTADAS", !!(R.REGLAS_APARTADAS && R.REGLAS_APARTADAS.Peligroso));
 }
 
-console.log("\n9 · Determinismo");
+console.log("\n9 · El Heraldo (2026-12-05)");
+{
+  const J = R.JEFES.heraldo;
+  prueba("Áreas de sus ataques al doble (hoz 240, Borrado 5,2″, Olvido 88, Silencio 18″)", J.hoz.r === 240 && J.borrado.r === 5.2 && J.olvido.ancho === 88 && J.silencio.r === 18);
+  /* partida real: se dejan llegar Borrados, se da la principal por cumplida y el héroe entra en el círculo que llama al Heraldo */
+  const e = M.partida({semilla: 31}), h = e.heroe; h.hp = h.hpMax = 1e9;
+  for (let i = 0; i < 30 * 40; i++) M.paso(e, {});
+  const antes = e.borrados.filter(b => !b.muerto).length, bajas0 = e.bajas;
+  e.obj.principal = true; M.paso(e, {});
+  const d = e.jefe.d; h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {});
+  const vivos = e.borrados.filter(b => !b.muerto && !b.jefe).length;
+  prueba("Al aparecer el Heraldo, los demás Borrados desaparecen (sin contar como bajas)", e.jefe.estado === "lucha" && antes > 0 && vivos === 0 && e.bajas === bajas0, `${antes} antes → ${vivos} después`);
+  /* 40 s peleando sin tocarle: solo puede haber Borrados llamados por él (6 cada 14 s), no oleadas del mapa (8 cada 20 s, y creciendo) */
+  for (let i = 0; i < 30 * 40; i++) { h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {}); }
+  const llegados = e.borrados.filter(b => !b.jefe).length;
+  prueba("Mientras pelea, las oleadas del mapa se paran (solo llegan los que llama él)", llegados <= 6 * 3, `${llegados} Borrados en 40 s`);
+  e.jefe.e.hp = 0; for (let i = 0; i < 30 * 30; i++) M.paso(e, {});
+  const tras = e.borrados.filter(b => !b.jefe && !b.muerto).length;
+  prueba("Cuando el Heraldo desaparece, vuelven las oleadas normales", e.jefe.estado === "ido" && tras > 0, `estado «${e.jefe.estado}», ${tras} Borrados vivos 30 s después`);
+}
+
+{
+  /* encargo de señalados (los tres portadores de brasas): al llegar el Heraldo se van sin contar, y los siguientes que aparecen heredan la marca */
+  const e = M.partida({semilla: 41, encargos: ["brasas"]}), h = e.heroe; h.hp = h.hpMax = 1e9;
+  const o = e.obj.L.find(q => q.id === "enc:brasas");
+  M.paso(e, {});
+  const marcados = () => e.borrados.filter(b => !b.muerto && b.enc === o.id).length;
+  const al0 = marcados();
+  e.obj.principal = true; M.paso(e, {});
+  const d = e.jefe.d; h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {});
+  M.paso(e, {});
+  prueba("Encargo de señalados: al llegar el jefe se van, pero no cuentan como deshechos", al0 === 3 && o.prog === 0 && (o.pend || 0) + marcados() === 3, `señalados ${al0}, progreso ${o.prog}, pendientes ${o.pend || 0}`);
+  for (let i = 0; i < 30 * 30 && (o.pend || 0) > 0; i++) { h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {}); }
+  prueba("Los siguientes Borrados que aparecen heredan la marca", marcados() === 3 && !(o.pend > 0), `${marcados()} señalados otra vez`);
+  for (const b of e.borrados) if (b.enc === o.id && !b.muerto) M.RTC.hiere(e, b, 99, 1, 0);
+  M.paso(e, {}); M.paso(e, {});
+  prueba("Al deshacer a los nuevos señalados, el encargo se cumple", o.estado === "hecho", "estado: " + o.estado);
+}
+
+console.log("\n10 · Disparo automático solo a la vista (2026-12-05)");
+{
+  /* arena con un muro entre el héroe y un Borrado cercano; otro más lejos, a la vista. Los Borrados no se mueven */
+  M.RTM.MAPAS.push({id: "arena-muro", nombre: "Arena con muro", tam: [3000, 3000], inicio: [1500, 1500], muros: [[1570, 1380, 40, 240]], obstaculos: [], objetivos: []});
+  const BAL = [{g: "equipo", n: "Ballesta", k: '18", A3'}];
+  const arenaMuro = s => { const e = M.partida({semilla: s, mapa: "arena-muro", ficha: M.heroe({sk: BAL})}); e.borrados.length = 0; return e; };
+  const quieto = (e, tipo, x, y) => { const b = M.RTI.crea(e, tipo, x, y); b.nace = 0; b.brote = 0; b.vel = 0; return b; };
+  let tapadoIntacto = 0, visibleTocado = 0;
+  for (let s = 0; s < 10; s++) {
+    const e = arenaMuro(60 + s), h = e.heroe; h.ang = 0;
+    const tras = quieto(e, "capataz", 1680, 1500), vis = quieto(e, "capataz", 1500, 1740);
+    for (let i = 0; i < 30 * 3; i++) { tras.x = 1680; tras.y = 1500; vis.x = 1500; vis.y = 1740; M.paso(e, {}); }
+    if (tras.hp === tras.hpMax) tapadoIntacto++; if (vis.hp < vis.hpMax) visibleTocado++;
+  }
+  prueba("Con un Borrado tapado más cerca y otro a la vista, dispara al que se ve", tapadoIntacto === 10 && visibleTocado === 10, `tapado intacto ${tapadoIntacto}/10 · visible herido ${visibleTocado}/10`);
+  const e = arenaMuro(70); const solo = quieto(e, "capataz", 1680, 1500); let disparos = 0;
+  for (let i = 0; i < 30 * 3; i++) { solo.x = 1680; solo.y = 1500; M.paso(e, {}); disparos += e.proy.length ? 1 : 0; }
+  prueba("Si el único Borrado a tiro está detrás de un muro, no dispara", disparos === 0, disparos + " pasos con virotes en el aire");
+}
+
+console.log("\n11 · Determinismo");
 {
   const corre = () => { const e = M.partida({semilla: 99}); for (let i = 0; i < 30 * 40 && !e.fin; i++) M.paso(e, {}); return [e.bajas, e.heroe.hp, e.borrados.length, e.t.toFixed(2)].join("|"); };
   const a = corre(), b = corre();

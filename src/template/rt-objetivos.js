@@ -75,7 +75,7 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
     est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
-  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v;if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
+  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";

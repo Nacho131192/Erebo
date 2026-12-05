@@ -51,6 +51,8 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
+  else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
+  else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
   else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
  /* fase 9b: el volumen se oye mientras se arrastra */
  E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
@@ -64,13 +66,27 @@ function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribu
 let sonOn=true,volV=70;
 function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
 function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
-function pausa(on,motivo){if(!E)return;
- if(!on){if(modo==="pausa"){cierra();q(".rtPausa").hidden=false;foco()}return}
+function pausa(on,motivo){if(!E)return;if(on&&motivo)ultMot=motivo;
+ if(!on){if(modo==="pausa"||modo==="opciones"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */
  hoja("pausa",`<h2 id="rtPT">En pausa</h2><p class="rtPM">${esc(MOTIVO[motivo]||MOTIVO.jugador)}</p>
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">Abandonar la misión</button>
+<button class="rtLink" type="button" data-rt="opciones">Opciones</button>
 ${casilla()}${casillaSon()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
+/* 9d · ACCESIBILIDAD (2026-12-05): hoja «Opciones», que se abre desde la pausa. AJ = opciones actuales (las guarda expedicion.js en psn-rt-v1).
+   ajustes(o) las aplica a la interfaz: --k (tamaño del texto del HUD) y atributos data-contraste, data-dalt y data-quieto en .exUi. */
+let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1},ultMot="jugador";
+function ajustes(o){AJ=Object.assign({},AJ,o||{});if(!E)return;E.style.setProperty("--k",AJ.texto||1);
+ for(const k of["contraste","dalt","quieto"])if(AJ[k])E.dataset[k]="1";else delete E.dataset[k]}
+function opciones(){if(!E)return;
+ const tri=(c,L)=>`<div class="rtTri">${L.map(([v,t])=>`<button class="rtEl" type="button" data-rt="opc" data-c="${c}" data-v="${v}" aria-pressed="${+AJ[c]===v}">${t}</button>`).join("")}</div>`,
+  cas=(c,t)=>`<button class="rtCas" type="button" role="checkbox" aria-checked="${!!AJ[c]}" data-rt="opc" data-c="${c}">${CAJA}<span>${t}</span></button>`;
+ hoja("opciones",`<h2 id="rtPT">Opciones</h2><div class="rtOpc">
+<h3>Tamaño del texto</h3>${tri("texto",[[1,"Normal"],[1.15,"Grande"],[1.3,"Muy grande"]])}
+<h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
+${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
+<button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
 function elige(F){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
@@ -153,5 +169,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();

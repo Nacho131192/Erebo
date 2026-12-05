@@ -179,6 +179,9 @@ const RTR={
  JEFES:{
   heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
    cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
+   /* ÁREAS DE SUS ATAQUES al doble (Nacho, 2026-12-05: «demasiado pequeñas»): hoz r 120 → 240, Borrado r 2,6″ → 5,2″, Olvido ancho 44 → 88,
+      Silencio r 9″ → 18″. AL APARECER (Nacho, mismo día): los demás Borrados se deshacen y las oleadas del mapa se paran mientras pelea;
+      solo llegan los que llama él. Cuando desaparece, vuelven las oleadas normales (rt-jefe.js y rt-ia.js). */
    evita:.4,evita5:.05, /* de la casa (Nacho, 2026-12-05): evita el 40 % de los aciertos del héroe; baja 7 puntos por punto de Penetración hasta el 5 % con 5, y 0 con 6 */
    vida:6,            /* de la tabla (Experto, un héroe) */
    vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
@@ -190,10 +193,10 @@ const RTR={
    prisa3:.7,         /* en la fase 3, sus esperas y avisos se multiplican por esto */
    villano:12,        /* Miedo y Villano (Nacho): los Borrados a estas pulgadas de él… */
    miedo:.75,         /* …esperan esta parte entre ataques (pegan un tercio más deprisa) */
-   hoz:{a:4,ap:2,r:120,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
-   borrado:{imp:3,ap:1,alc:12,r:2.6,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
-   olvido:{alc:12,ancho:44,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
-   silencio:{r:9,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
+   hoz:{a:4,ap:2,r:240,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
+   borrado:{imp:3,ap:1,alc:12,r:5.2,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
+   olvido:{alc:12,ancho:88,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
+   silencio:{r:18,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
    salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
    dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},

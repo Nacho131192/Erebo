@@ -4392,6 +4392,26 @@ body:has(#exped:not([hidden])) .tvfab{display:none}
 #exped .rtVelo[data-modo="don"] .rtHer small{margin-top:calc(var(--u)*.15);font-size:calc(var(--u)*2.3);opacity:.85}
 #exped .rtVelo[data-modo="don"] .rtHojaIn>small{margin-top:0;font-size:calc(var(--u)*2.2)}
 
+/* 9d · ACCESIBILIDAD (2026-12-05). Lo activa rt-ui.js (RTU.ajustes) con atributos en .exUi.
+   Tamaño del texto: --k escala SOLO el HUD (vida, objetivos, habilidades, avisos); las hojas de pergamino no, para que no se salgan de la pantalla. */
+#exped .exUi>:not(.rtVelo){--u:calc(min(88vh,640px)/100*var(--k,1))}
+@supports (height:1cqh){#exped .exUi>:not(.rtVelo){--u:calc(min(88cqh,640px)/100*var(--k,1))}}
+#exped .exUi[data-contraste]{--tinta:#000}
+#exped .exUi[data-contraste]>:not(.rtVelo){text-shadow:0 0 2px #f4efe4,0 0 5px #f4efe4,0 0 9px rgba(244,239,228,.9)}
+#exped .exUi[data-dalt] .rtObj b,#exped .exUi[data-dalt] .rtObj .g-filo{color:#1f5fa8}
+#exped .exUi[data-quieto] *,#exped .exUi[data-quieto] *::before,#exped .exUi[data-quieto] *::after{animation:none!important;transition:none!important}
+/* hoja «Opciones» */
+#exped .rtVelo[data-modo="opciones"] .rtHojaIn{inset:15% 12% 12%;gap:calc(var(--u)*1.6)}
+#exped .rtVelo[data-modo="opciones"] .rtHojaIn h2{font-size:calc(var(--u)*5.2)}
+#exped .rtOpc{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.5);width:100%}
+#exped .rtOpc h3{margin:0;font:400 calc(var(--u)*2.9)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;opacity:.75}
+#exped .rtOpc .rtTri{display:flex;justify-content:center;gap:calc(var(--u)*3)}
+#exped .rtEl{all:unset;cursor:pointer;font:italic calc(var(--u)*3.4)/1.2 "IM Fell English",Georgia,serif;color:var(--tinta);padding-bottom:calc(var(--u)*.9);opacity:.6;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%231d150e'/%3E%3C/svg%3E") center bottom/0% calc(var(--u)*1) no-repeat;transition:background-size .2s,opacity .2s}
+#exped .rtEl:hover,#exped .rtEl:focus-visible{opacity:.9}
+#exped .rtEl[aria-pressed="true"]{opacity:1;font-style:normal;font-weight:700;background-size:100% calc(var(--u)*1)}
+#exped .rtOpc .rtCas{font-size:calc(var(--u)*3.3)}
+
 </style>
 
 <div class="view hub" id="hub"></div>
@@ -13016,6 +13036,7 @@ const RT=(()=>{
 const PASOS=30,DT=1/PASOS;
 const IMG_MAX=0;        /* tope de imágenes por segundo; 0 = las que dé la pantalla */
 const MAX_SEGUIDOS=5;   /* si la página se atasca, no intenta recuperar más de 5 pasos de golpe */
+let vel=1;   /* 9d: velocidad del juego (1, .85 o .7): el reloj real avanza más despacio, la lógica sigue con el mismo paso */
 let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0,ultImg=0;
 let cP=0,cI=0,cT=0,cMs=0,ritmo={pasos:0,img:0,ms:0};
 /* Azar con semilla (mulberry32): la misma semilla repite la misma partida, para buscar errores. */
@@ -13037,7 +13058,7 @@ addEventListener("keyup",e=>{if(e.code==="Space"&&on&&!parado)e.preventDefault()
 function tic(ahora){
  if(!on||parado)return;raf=requestAnimationFrame(tic);
  let d=(ahora-prev)/1000;prev=ahora;if(d>.25)d=.25;if(d<0)d=0;
- acum+=d;let k=0;const m0=performance.now();
+ acum+=d*vel;let k=0;const m0=performance.now();
  while(acum>=DT&&k<MAX_SEGUIDOS){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}
  cMs+=performance.now()-m0;
  if(k===MAX_SEGUIDOS)acum=0;
@@ -13066,7 +13087,7 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();
 
 /* MOTOR EN TIEMPO REAL · REGLAS Y CIFRAS (fases 1-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md, apartado 4.
@@ -13250,6 +13271,9 @@ const RTR={
  JEFES:{
   heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
    cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
+   /* ÁREAS DE SUS ATAQUES al doble (Nacho, 2026-12-05: «demasiado pequeñas»): hoz r 120 → 240, Borrado r 2,6″ → 5,2″, Olvido ancho 44 → 88,
+      Silencio r 9″ → 18″. AL APARECER (Nacho, mismo día): los demás Borrados se deshacen y las oleadas del mapa se paran mientras pelea;
+      solo llegan los que llama él. Cuando desaparece, vuelven las oleadas normales (rt-jefe.js y rt-ia.js). */
    evita:.4,evita5:.05, /* de la casa (Nacho, 2026-12-05): evita el 40 % de los aciertos del héroe; baja 7 puntos por punto de Penetración hasta el 5 % con 5, y 0 con 6 */
    vida:6,            /* de la tabla (Experto, un héroe) */
    vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
@@ -13261,10 +13285,10 @@ const RTR={
    prisa3:.7,         /* en la fase 3, sus esperas y avisos se multiplican por esto */
    villano:12,        /* Miedo y Villano (Nacho): los Borrados a estas pulgadas de él… */
    miedo:.75,         /* …esperan esta parte entre ataques (pegan un tercio más deprisa) */
-   hoz:{a:4,ap:2,r:120,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
-   borrado:{imp:3,ap:1,alc:12,r:2.6,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
-   olvido:{alc:12,ancho:44,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
-   silencio:{r:9,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
+   hoz:{a:4,ap:2,r:240,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
+   borrado:{imp:3,ap:1,alc:12,r:5.2,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
+   olvido:{alc:12,ancho:88,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
+   silencio:{r:18,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
    salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
    dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},
@@ -13575,7 +13599,9 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
   sem:1+(est.ia.cuenta++*17)%9973,nace:RTR.APARICION.dura,brote:1,ux:0,uy:0,tap:0,fren:0,
   nombre:B.nombre,cal:B.cal,acierta:B.acierta,def:B.def,evita:B.evita,evita5:B.evita5,a:B.a,ap:B.ap,dano:B.dano,hp:B.vida*RTR.COMBATE.herida,hpMax:B.vida*RTR.COMBATE.herida,cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
   /* fase 6a: sus reglas (rg), su Vida de tabla, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
-  vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);return b}
+  vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);/* plazas pendientes de un encargo de señalados (se fueron al aparecer un jefe): las hereda el siguiente que aparece */
+ if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;o.pend--;break}
+ return b}
 const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.dist[c]<LEJOS};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
 function sitio(est,donde,p){const A=RTR.APARICION,h=est.heroe,m=est.mapa,az=est.azar;
@@ -13597,7 +13623,9 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
  if(--ia.tRuta<=0){ia.tRuta=I.cadaRuta;rutas(est)}
  /* quién aparece ahora */
  for(const x of ia.ap)if(!x.hecho&&est.t>=(x.a.t||0)){x.hecho=true;suelta(est,x.a,x.a.n||1,"punto",x.a)}
- for(const x of ia.ol)while(est.t>=x.prox){suelta(est,x.o,Math.max(1,Math.round(((x.o.n||1)+(x.o.crece||0)*x.k)*(est.factorOleadas||1)*RTO.masDones(est))),x.o.donde||"alrededor");x.k++;x.prox=x.o.cada?x.prox+x.o.cada:Infinity}
+ /* mientras pelea un jefe, las oleadas del mapa se paran (su reloj también) y solo llegan los Borrados que llama él */
+ if(est.jefe&&est.jefe.estado==="lucha")for(const x of ia.ol)x.prox+=dt;
+ else for(const x of ia.ol)while(est.t>=x.prox){suelta(est,x.o,Math.max(1,Math.round(((x.o.n||1)+(x.o.crece||0)*x.k)*(est.factorOleadas||1)*RTO.masDones(est))),x.o.donde||"alrededor");x.k++;x.prox=x.o.cada?x.prox+x.o.cada:Infinity}
  if(est.orden){if(est.orden.horda)horda(est,est.orden.horda);est.orden=null}
  /* persecución */
  const gi=1-Math.exp(-I.giro*dt),{cols,fil,bloq,dist}=g;
@@ -13782,8 +13810,13 @@ function apunta(est){const h=est.heroe,C=RTR.COMBATE,medio=C.arco*Math.PI/360,cu
   if(h.cuerpo&&d<=aC&&Math.abs(a)<=medio)cu.push([d,e]);else if(h.dist&&d<=aD)di.push([d,e])}
  const ord=L=>L.sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
  if(cu.length)return{arma:h.cuerpo,blancos:ord(cu)};
- if(di.length)return{arma:h.dist,blancos:ord(di)};
+ /* A DISTANCIA, SOLO A LA VISTA (Nacho, 2026-12-05): el blanco es el Borrado más cercano que se vea, sin muros, rocas ni casas en medio.
+    Si no hay ninguno a la vista, en automático no dispara (con la barra pulsada sigue disparando al frente). Indirecto pasa por encima. */
+ if(di.length){const L=ord(di);if(RG(h.dist,"Indirecto"))return{arma:h.dist,blancos:L};const v=L.find(e=>aLaVista(est,e.x,e.y));if(v)return{arma:h.dist,blancos:[v]}}
  return{arma:h.dist||h.cuerpo,blancos:[]}}
+/* ¿hay línea de tiro libre del héroe a (x,y)? Se mira cada 16 unidades si el punto cae dentro de un muro o de un obstáculo (rt-combate.js, tapado) */
+function aLaVista(est,x,y){const h=est.heroe,dx=x-h.x,dy=y-h.y,n=Math.ceil(Math.hypot(dx,dy)/16);
+ for(let i=1;i<n;i++)if(tapado(est,h.x+dx*i/n,h.y+dy*i/n))return false;return true}
 /* UNA tirada de ataque del héroe con el arma w contra e. c = {carga, dist, grupo}. Devuelve 0 si falla o {mas, n}: Penetración añadida e impactos conseguidos */
 function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,rg=e.rg||{};
  const q=h.eq||{};let pi=pImpH(h)+(w.alc?0:h.bAcC||0)+(r.Preciso||r.Certero?1/6:0)-(r.Impreciso?1/6:0)+(q.hitAll?1/6:0)+(h.cAc||0),mas=h.bAp||0;
@@ -13916,7 +13949,7 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+return{aLaVista,registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();
 
 /* MOTOR EN TIEMPO REAL · HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA y PROVISIONAL.
@@ -14181,6 +14214,9 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  const e={tipo:d.tipo,jefe:1,asp:J.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(h.y-y,h.x-x),r:J.radio,esc:J.esc,peso:J.peso,vel:J.vel,sem:77,
   nace:J.nace,brote:1,nombre:J.nombre,cal:J.cal,def:J.def,evita:J.evita,evita5:J.evita5,a:J.hoz.a,ap:J.hoz.ap,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
   rg:{empireo:1},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
+ /* al aparecer el jefe, los demás Borrados se deshacen, sin contar como bajas del héroe. Los señalados de un encargo también, pero NO cuentan para él:
+    dejan una plaza pendiente (o.pend) que heredan los siguientes que aparezcan (rt-ia.js, crea), y el encargo se cumple con esos (Nacho, 2026-12-05) */
+ for(const b of est.borrados){if(b.muerto||b.jefe)continue;if(b.enc){const o=est.obj.L.find(q=>q.id===b.enc);if(o)o.pend=(o.pend||0)+1;b.enc=0}b.muerto=1;RTC.fx(est,{tipo:"muerte",x:b.x,y:b.y,esc:b.esc,sem:b.sem,ang:0,v:1,dura:1.5})}
  e.pang=e.ang;est.borrados.push(e);B.e=e;B.estado="lucha";B.fase=1;B.t=0;B.cdAtq=J.nace+1;B.cdBor=3;B.cdOlv=5;B.cdSil=6;B.cdLlama=4;B.cdSalto=6;B.accion=null;
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */
@@ -14328,7 +14364,7 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
     est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
-  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v;if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
+  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
@@ -14748,8 +14784,12 @@ return{ALTO,ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
    El Heraldo sigue con su figura por código (rt-dibujo.js) hasta que se pinte.
    API: RTP.listo() · RTP.pinta(est,alfa,X), con X = lo que le presta rt-dibujo.js (lienzo, medidas y sus funciones de marcas y números). */
 const RTP=(()=>{
-const KY=.62,FPS=12,TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
-const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34};
+const KY=.62,FPS=6,   /* fotogramas por segundo de todas las animaciones (Nacho, 2026-12-05: 12 de siempre; se probó con 8; ahora prueba con 6) */TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
+const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34}
+/* 9d · ACCESIBILIDAD (2026-12-05). dalt: el rojo de las marcas importantes pasa a azul intenso y llevan doble cerco.
+   contraste: cercos más gruesos y opacos. quieto: sin latidos ni destello de daño. Lo pone expedicion.js con RTP.opciones(). */
+const OPC={dalt:0,contraste:0,quieto:0};
+const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
 const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42]};   /* encargo -> pieza y ancho */
@@ -14799,15 +14839,29 @@ function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
-const ZAN=[1,2,3,5,6,7];   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
-function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3);
- if(an&&an.q==="tajo"&&da<.5){col=9+Math.min(5,Math.floor(da*FPS));if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
- else if(an&&an.q==="arco"&&da<.42)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
- else if(anda)col=ZAN[((paso%6)+6)%6];
+/* 6 fotogramas por segundo (Nacho, 2026-12-05): la zancada usa 4 dibujos (1, 3, 5 y 7: apoyo, paso, apoyo, paso) y el tajo los 4 del golpe
+   (10 brazo arriba, 11 bajando, 12 golpe a fondo, 13 remate; fuera la guardia 9 y la recuperación 14), para que quepa en el ritmo de ataque (0,7 s).
+   Con 12 fotogramas por segundo se usaban 6 de zancada (1, 2, 3, 5, 6, 7) y los 6 del tajo. */
+const ZAN=FPS>=12?[1,2,3,5,6,7]:[1,3,5,7],TAJO=FPS>=12?[9,10,11,12,13,14]:[10,11,12,13];   /* era: const ZAN=[1,2,3,5,6,7]; */   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
+function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12);   /* zancada: a toda velocidad, FPS dibujos por segundo (con 12 salía *3) */
+ if(an&&an.q==="tajo"&&da<TAJO.length/FPS){   /* dura lo que tardan sus dibujos */col=TAJO[Math.min(TAJO.length-1,Math.floor(da*FPS))];if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
+ else if(an&&an.q==="arco"&&da<5/FPS)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
+ else if(anda)col=ZAN[((paso%ZAN.length)+ZAN.length)%ZAN.length];
  celda("brujo",col,fila,x,y,TAM.heroe,ESP[d],null,0)}
-function borrado(b,x,y,t){const d=dir8(b.ang),EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+/* BORRADOS (2026-12-05: «parecen convulsionar»). Tres arreglos, solo de dibujo (no cambian la lógica):
+   1) andar o estar quieto con margen: la velocidad se suaviza y hace falta pasar de 30 para echar a andar y bajar de 12 para pararse;
+      antes bastaba un empujón del corro para alternar quieto/andando cada paso;
+   2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
+   3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
+function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+ /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
+ const v=Math.hypot(b.x-b.px,b.y-b.py)*30,dt=b.dT==null?0:Math.max(0,Math.min(.2,t-b.dT));b.dT=t;
+ if(b.dV==null){b.dV=v;b.dPaso=b.sem*7}else if(dt>0){b.dV+=(v-b.dV)*(1-Math.exp(-dt*8));b.dPaso+=v*dt/(20*(b.esc||1))}
+ if(b.dAnda){if(b.dV<12)b.dAnda=0}else if(b.dV>30)b.dAnda=1;
+ if(b.dDir==null)b.dDir=dir8(b.ang);else{let q=b.ang-b.dDir*Math.PI/4;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)>Math.PI/8+.21)b.dDir=dir8(b.ang)}
+ const d=b.dDir;
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
- else if(Math.hypot(b.x-b.px,b.y-b.py)*30>10)col=1+Math.floor((t*b.vel/85+b.sem*.37)*4)%4;
+ else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
  celda("borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
@@ -14833,7 +14887,7 @@ function aviso(a){const p=Math.min(.999,1-Math.max(0,a.t)/a.dura),n=Math.min(4,M
  c.beginPath();if(a.forma==="circulo")c.arc(0,0,R,0,TAU);else if(a.forma==="cono"){c.moveTo(0,0);c.arc(0,0,R,(a.ang||0)-a.medio,(a.ang||0)+a.medio);c.closePath()}
  else{c.rotate(a.ang||0);c.rect(0,-a.ancho/2,a.largo,a.ancho);c.rotate(-(a.ang||0))}
  c.save();c.strokeStyle=TINTA;c.globalAlpha=.45;c.lineWidth=2;c.setLineDash([7,8]);c.stroke();c.restore();c.clip();c.globalAlpha=.82;c.drawImage(I.mancha,n*300,0,300,300,-r,-r,r*2,r*2);c.restore()}
-function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAlpha=alfa;c.lineWidth=g;if(raya)c.setLineDash(raya);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
+function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAlpha=OPC.contraste?Math.max(alfa,.95):alfa;c.lineWidth=OPC.contraste?g*1.6:g;if(raya)c.setLineDash(raya);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
 
 /* flechas en el borde de la pantalla: una grande hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia lo que se puede recoger */
 function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
@@ -14844,7 +14898,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
   const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]?1.15:.7);
-  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:"#8a1c12";
+  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:ROJO();
   c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
   c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
 
@@ -14866,15 +14920,15 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))X.zona(O.salida.x,O.salida.y,O.salida.r,0,"rgba(58,104,76,.16)");
  if(est.jefe&&est.jefe.estado==="llamada"){const d=est.jefe.d;if(seVe(d.x,d.y,d.r+20)){c.save();c.globalAlpha=.92;c.drawImage(I.circulo,d.x-d.r,d.y-d.r,d.r*2,d.r*2);c.restore()}}
  if(est.avisos)for(const a of est.avisos)aviso(a);
- for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
+ for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle=ROJO();c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
  const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo")&&seVe(f.x,f.y,f.m||120))X.efecto(f);
  /* cercos bajo el héroe (daño, respiro, mejora) y bajo los Borrados señalados */
  const hx=ix(h),hy=iy(h);
- if(h.dol>0){c.save();c.fillStyle="#8a1c12";c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
- if(h.inv>0)elipse(hx,hy,30,"#8a1c12",Math.min(.65,h.inv*1.5),2.6,[7,5]);
+ if(h.dol>0&&!OPC.quieto){c.save();c.fillStyle=ROJO();c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
+ if(h.inv>0)elipse(hx,hy,30,ROJO(),Math.min(.65,h.inv*1.5),2.6,[7,5]);
  if(h.aura)elipse(hx,hy,35,h.aura,.6,2.4);
  for(const b of est.borrados){if(b.muerto||!(b.enc||b.marca>0||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
-  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc)elipse(bx,by,b.r+14,"#8a1c12",.85,2.6,[4,5])}
+  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
  /* 3 · lo que se levanta, de atrás hacia delante */
  DERECHO();const L=[];
  for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;const base=w[1]+w[3];
@@ -14888,7 +14942,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
   if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]||["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
     /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
-    SUELO();elipse(p[0],p[1],24+Math.sin(t*3+i*2)*3,"#8a1c12",.5,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
@@ -14904,7 +14958,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{listo,pinta,KY,estado:()=>({estado,faltan,error})};
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,KY,estado:()=>({estado,faltan,error})};
 })();
 
 /* MOTOR EN TIEMPO REAL · SONIDO (fase 9b, primera tanda de prueba, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
@@ -15065,6 +15119,8 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
+  else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
+  else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
   else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
  /* fase 9b: el volumen se oye mientras se arrastra */
  E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
@@ -15078,13 +15134,27 @@ function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribu
 let sonOn=true,volV=70;
 function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
 function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
-function pausa(on,motivo){if(!E)return;
- if(!on){if(modo==="pausa"){cierra();q(".rtPausa").hidden=false;foco()}return}
+function pausa(on,motivo){if(!E)return;if(on&&motivo)ultMot=motivo;
+ if(!on){if(modo==="pausa"||modo==="opciones"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */
  hoja("pausa",`<h2 id="rtPT">En pausa</h2><p class="rtPM">${esc(MOTIVO[motivo]||MOTIVO.jugador)}</p>
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">Abandonar la misión</button>
+<button class="rtLink" type="button" data-rt="opciones">Opciones</button>
 ${casilla()}${casillaSon()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
+/* 9d · ACCESIBILIDAD (2026-12-05): hoja «Opciones», que se abre desde la pausa. AJ = opciones actuales (las guarda expedicion.js en psn-rt-v1).
+   ajustes(o) las aplica a la interfaz: --k (tamaño del texto del HUD) y atributos data-contraste, data-dalt y data-quieto en .exUi. */
+let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1},ultMot="jugador";
+function ajustes(o){AJ=Object.assign({},AJ,o||{});if(!E)return;E.style.setProperty("--k",AJ.texto||1);
+ for(const k of["contraste","dalt","quieto"])if(AJ[k])E.dataset[k]="1";else delete E.dataset[k]}
+function opciones(){if(!E)return;
+ const tri=(c,L)=>`<div class="rtTri">${L.map(([v,t])=>`<button class="rtEl" type="button" data-rt="opc" data-c="${c}" data-v="${v}" aria-pressed="${+AJ[c]===v}">${t}</button>`).join("")}</div>`,
+  cas=(c,t)=>`<button class="rtCas" type="button" role="checkbox" aria-checked="${!!AJ[c]}" data-rt="opc" data-c="${c}">${CAJA}<span>${t}</span></button>`;
+ hoja("opciones",`<h2 id="rtPT">Opciones</h2><div class="rtOpc">
+<h3>Tamaño del texto</h3>${tri("texto",[[1,"Normal"],[1.15,"Grande"],[1.3,"Muy grande"]])}
+<h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
+${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
+<button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
 function elige(F){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
@@ -15167,7 +15237,7 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();
 
 /* EXPEDICIONES · vista #exped (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -15191,8 +15261,11 @@ return{monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto
 const EXPED=(()=>{
 const OKEY="psn-rt-v1";
 let MAPA="ruinas-prueba",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
-const opc={auto:false,son:true,vol:70};   /* fase 9b: sonido sí o no y volumen (0 a 100) */
-try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto);if(o&&o.son===false)opc.son=false;if(o&&o.vol!=null)opc.vol=Math.max(0,Math.min(100,+o.vol||0))}catch(e){}
+const opc={auto:false,son:true,vol:70,texto:1,contraste:false,dalt:false,quieto:false,vel:1};   /* 9b: sonido y volumen · 9d: accesibilidad */
+try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto);if(o&&o.son===false)opc.son=false;if(o&&o.vol!=null)opc.vol=Math.max(0,Math.min(100,+o.vol||0));
+ for(const k of["contraste","dalt","quieto"])opc[k]=!!(o&&o[k]);if(o&&[1,1.15,1.3].includes(+o.texto))opc.texto=+o.texto;if(o&&[1,.85,.7].includes(+o.vel))opc.vel=+o.vel}catch(e){}
+/* 9d: aplica las opciones de accesibilidad a la interfaz, al dibujo y al reloj */
+const aplica=()=>{RTU.ajustes(opc);try{RTP.opciones({dalt:opc.dalt,contraste:opc.contraste,quieto:opc.quieto})}catch(e){}RT.velocidad(opc.vel)};
 const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
@@ -15233,8 +15306,9 @@ function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* e
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
-  alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});   /* una campanilla, para oír el volumen nuevo */
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+  alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
+ aplica();   /* una campanilla, para oír el volumen nuevo */
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
  document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||document.body.classList.contains("tvopen"))return;

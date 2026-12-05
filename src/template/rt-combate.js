@@ -150,8 +150,13 @@ function apunta(est){const h=est.heroe,C=RTR.COMBATE,medio=C.arco*Math.PI/360,cu
   if(h.cuerpo&&d<=aC&&Math.abs(a)<=medio)cu.push([d,e]);else if(h.dist&&d<=aD)di.push([d,e])}
  const ord=L=>L.sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
  if(cu.length)return{arma:h.cuerpo,blancos:ord(cu)};
- if(di.length)return{arma:h.dist,blancos:ord(di)};
+ /* A DISTANCIA, SOLO A LA VISTA (Nacho, 2026-12-05): el blanco es el Borrado más cercano que se vea, sin muros, rocas ni casas en medio.
+    Si no hay ninguno a la vista, en automático no dispara (con la barra pulsada sigue disparando al frente). Indirecto pasa por encima. */
+ if(di.length){const L=ord(di);if(RG(h.dist,"Indirecto"))return{arma:h.dist,blancos:L};const v=L.find(e=>aLaVista(est,e.x,e.y));if(v)return{arma:h.dist,blancos:[v]}}
  return{arma:h.dist||h.cuerpo,blancos:[]}}
+/* ¿hay línea de tiro libre del héroe a (x,y)? Se mira cada 16 unidades si el punto cae dentro de un muro o de un obstáculo (rt-combate.js, tapado) */
+function aLaVista(est,x,y){const h=est.heroe,dx=x-h.x,dy=y-h.y,n=Math.ceil(Math.hypot(dx,dy)/16);
+ for(let i=1;i<n;i++)if(tapado(est,h.x+dx*i/n,h.y+dy*i/n))return false;return true}
 /* UNA tirada de ataque del héroe con el arma w contra e. c = {carga, dist, grupo}. Devuelve 0 si falla o {mas, n}: Penetración añadida e impactos conseguidos */
 function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,rg=e.rg||{};
  const q=h.eq||{};let pi=pImpH(h)+(w.alc?0:h.bAcC||0)+(r.Preciso||r.Certero?1/6:0)-(r.Impreciso?1/6:0)+(q.hitAll?1/6:0)+(h.cAc||0),mas=h.bAp||0;
@@ -284,5 +289,5 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+return{aLaVista,registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();

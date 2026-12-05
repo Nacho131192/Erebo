@@ -14,6 +14,7 @@ const RT=(()=>{
 const PASOS=30,DT=1/PASOS;
 const IMG_MAX=0;        /* tope de imágenes por segundo; 0 = las que dé la pantalla */
 const MAX_SEGUIDOS=5;   /* si la página se atasca, no intenta recuperar más de 5 pasos de golpe */
+let vel=1;   /* 9d: velocidad del juego (1, .85 o .7): el reloj real avanza más despacio, la lógica sigue con el mismo paso */
 let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0,ultImg=0;
 let cP=0,cI=0,cT=0,cMs=0,ritmo={pasos:0,img:0,ms:0};
 /* Azar con semilla (mulberry32): la misma semilla repite la misma partida, para buscar errores. */
@@ -35,7 +36,7 @@ addEventListener("keyup",e=>{if(e.code==="Space"&&on&&!parado)e.preventDefault()
 function tic(ahora){
  if(!on||parado)return;raf=requestAnimationFrame(tic);
  let d=(ahora-prev)/1000;prev=ahora;if(d>.25)d=.25;if(d<0)d=0;
- acum+=d;let k=0;const m0=performance.now();
+ acum+=d*vel;let k=0;const m0=performance.now();
  while(acum>=DT&&k<MAX_SEGUIDOS){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}
  cMs+=performance.now()-m0;
  if(k===MAX_SEGUIDOS)acum=0;
@@ -64,5 +65,5 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();

@@ -28,6 +28,9 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  const e={tipo:d.tipo,jefe:1,asp:J.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(h.y-y,h.x-x),r:J.radio,esc:J.esc,peso:J.peso,vel:J.vel,sem:77,
   nace:J.nace,brote:1,nombre:J.nombre,cal:J.cal,def:J.def,evita:J.evita,evita5:J.evita5,a:J.hoz.a,ap:J.hoz.ap,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
   rg:{empireo:1},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
+ /* al aparecer el jefe, los demás Borrados se deshacen, sin contar como bajas del héroe. Los señalados de un encargo también, pero NO cuentan para él:
+    dejan una plaza pendiente (o.pend) que heredan los siguientes que aparezcan (rt-ia.js, crea), y el encargo se cumple con esos (Nacho, 2026-12-05) */
+ for(const b of est.borrados){if(b.muerto||b.jefe)continue;if(b.enc){const o=est.obj.L.find(q=>q.id===b.enc);if(o)o.pend=(o.pend||0)+1;b.enc=0}b.muerto=1;RTC.fx(est,{tipo:"muerte",x:b.x,y:b.y,esc:b.esc,sem:b.sem,ang:0,v:1,dura:1.5})}
  e.pang=e.ang;est.borrados.push(e);B.e=e;B.estado="lucha";B.fase=1;B.t=0;B.cdAtq=J.nace+1;B.cdBor=3;B.cdOlv=5;B.cdSil=6;B.cdLlama=4;B.cdSalto=6;B.accion=null;
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */

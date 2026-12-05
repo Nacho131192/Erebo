@@ -18,8 +18,12 @@
    El Heraldo sigue con su figura por código (rt-dibujo.js) hasta que se pinte.
    API: RTP.listo() · RTP.pinta(est,alfa,X), con X = lo que le presta rt-dibujo.js (lienzo, medidas y sus funciones de marcas y números). */
 const RTP=(()=>{
-const KY=.62,FPS=12,TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
-const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34};
+const KY=.62,FPS=6,   /* fotogramas por segundo de todas las animaciones (Nacho, 2026-12-05: 12 de siempre; se probó con 8; ahora prueba con 6) */TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
+const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34}
+/* 9d · ACCESIBILIDAD (2026-12-05). dalt: el rojo de las marcas importantes pasa a azul intenso y llevan doble cerco.
+   contraste: cercos más gruesos y opacos. quieto: sin latidos ni destello de daño. Lo pone expedicion.js con RTP.opciones(). */
+const OPC={dalt:0,contraste:0,quieto:0};
+const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
 const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42]};   /* encargo -> pieza y ancho */
@@ -69,15 +73,29 @@ function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
-const ZAN=[1,2,3,5,6,7];   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
-function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3);
- if(an&&an.q==="tajo"&&da<.5){col=9+Math.min(5,Math.floor(da*FPS));if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
- else if(an&&an.q==="arco"&&da<.42)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
- else if(anda)col=ZAN[((paso%6)+6)%6];
+/* 6 fotogramas por segundo (Nacho, 2026-12-05): la zancada usa 4 dibujos (1, 3, 5 y 7: apoyo, paso, apoyo, paso) y el tajo los 4 del golpe
+   (10 brazo arriba, 11 bajando, 12 golpe a fondo, 13 remate; fuera la guardia 9 y la recuperación 14), para que quepa en el ritmo de ataque (0,7 s).
+   Con 12 fotogramas por segundo se usaban 6 de zancada (1, 2, 3, 5, 6, 7) y los 6 del tajo. */
+const ZAN=FPS>=12?[1,2,3,5,6,7]:[1,3,5,7],TAJO=FPS>=12?[9,10,11,12,13,14]:[10,11,12,13];   /* era: const ZAN=[1,2,3,5,6,7]; */   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
+function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12);   /* zancada: a toda velocidad, FPS dibujos por segundo (con 12 salía *3) */
+ if(an&&an.q==="tajo"&&da<TAJO.length/FPS){   /* dura lo que tardan sus dibujos */col=TAJO[Math.min(TAJO.length-1,Math.floor(da*FPS))];if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
+ else if(an&&an.q==="arco"&&da<5/FPS)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
+ else if(anda)col=ZAN[((paso%ZAN.length)+ZAN.length)%ZAN.length];
  celda("brujo",col,fila,x,y,TAM.heroe,ESP[d],null,0)}
-function borrado(b,x,y,t){const d=dir8(b.ang),EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+/* BORRADOS (2026-12-05: «parecen convulsionar»). Tres arreglos, solo de dibujo (no cambian la lógica):
+   1) andar o estar quieto con margen: la velocidad se suaviza y hace falta pasar de 30 para echar a andar y bajar de 12 para pararse;
+      antes bastaba un empujón del corro para alternar quieto/andando cada paso;
+   2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
+   3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
+function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+ /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
+ const v=Math.hypot(b.x-b.px,b.y-b.py)*30,dt=b.dT==null?0:Math.max(0,Math.min(.2,t-b.dT));b.dT=t;
+ if(b.dV==null){b.dV=v;b.dPaso=b.sem*7}else if(dt>0){b.dV+=(v-b.dV)*(1-Math.exp(-dt*8));b.dPaso+=v*dt/(20*(b.esc||1))}
+ if(b.dAnda){if(b.dV<12)b.dAnda=0}else if(b.dV>30)b.dAnda=1;
+ if(b.dDir==null)b.dDir=dir8(b.ang);else{let q=b.ang-b.dDir*Math.PI/4;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)>Math.PI/8+.21)b.dDir=dir8(b.ang)}
+ const d=b.dDir;
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
- else if(Math.hypot(b.x-b.px,b.y-b.py)*30>10)col=1+Math.floor((t*b.vel/85+b.sem*.37)*4)%4;
+ else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
  celda("borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
@@ -103,7 +121,7 @@ function aviso(a){const p=Math.min(.999,1-Math.max(0,a.t)/a.dura),n=Math.min(4,M
  c.beginPath();if(a.forma==="circulo")c.arc(0,0,R,0,TAU);else if(a.forma==="cono"){c.moveTo(0,0);c.arc(0,0,R,(a.ang||0)-a.medio,(a.ang||0)+a.medio);c.closePath()}
  else{c.rotate(a.ang||0);c.rect(0,-a.ancho/2,a.largo,a.ancho);c.rotate(-(a.ang||0))}
  c.save();c.strokeStyle=TINTA;c.globalAlpha=.45;c.lineWidth=2;c.setLineDash([7,8]);c.stroke();c.restore();c.clip();c.globalAlpha=.82;c.drawImage(I.mancha,n*300,0,300,300,-r,-r,r*2,r*2);c.restore()}
-function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAlpha=alfa;c.lineWidth=g;if(raya)c.setLineDash(raya);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
+function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAlpha=OPC.contraste?Math.max(alfa,.95):alfa;c.lineWidth=OPC.contraste?g*1.6:g;if(raya)c.setLineDash(raya);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
 
 /* flechas en el borde de la pantalla: una grande hacia el objetivo principal (o la salida) y otras pequeñas, rojas, hacia lo que se puede recoger */
 function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
@@ -114,7 +132,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
   const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]?1.15:.7);
-  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:"#8a1c12";
+  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:ROJO();
   c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
   c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
 
@@ -136,15 +154,15 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))X.zona(O.salida.x,O.salida.y,O.salida.r,0,"rgba(58,104,76,.16)");
  if(est.jefe&&est.jefe.estado==="llamada"){const d=est.jefe.d;if(seVe(d.x,d.y,d.r+20)){c.save();c.globalAlpha=.92;c.drawImage(I.circulo,d.x-d.r,d.y-d.r,d.r*2,d.r*2);c.restore()}}
  if(est.avisos)for(const a of est.avisos)aviso(a);
- for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
+ for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle=ROJO();c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
  const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo")&&seVe(f.x,f.y,f.m||120))X.efecto(f);
  /* cercos bajo el héroe (daño, respiro, mejora) y bajo los Borrados señalados */
  const hx=ix(h),hy=iy(h);
- if(h.dol>0){c.save();c.fillStyle="#8a1c12";c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
- if(h.inv>0)elipse(hx,hy,30,"#8a1c12",Math.min(.65,h.inv*1.5),2.6,[7,5]);
+ if(h.dol>0&&!OPC.quieto){c.save();c.fillStyle=ROJO();c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
+ if(h.inv>0)elipse(hx,hy,30,ROJO(),Math.min(.65,h.inv*1.5),2.6,[7,5]);
  if(h.aura)elipse(hx,hy,35,h.aura,.6,2.4);
  for(const b of est.borrados){if(b.muerto||!(b.enc||b.marca>0||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
-  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc)elipse(bx,by,b.r+14,"#8a1c12",.85,2.6,[4,5])}
+  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
  /* 3 · lo que se levanta, de atrás hacia delante */
  DERECHO();const L=[];
  for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;const base=w[1]+w[3];
@@ -158,7 +176,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
   if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]||["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
     /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
-    SUELO();elipse(p[0],p[1],24+Math.sin(t*3+i*2)*3,"#8a1c12",.5,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
@@ -174,5 +192,5 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{listo,pinta,KY,estado:()=>({estado,faltan,error})};
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,KY,estado:()=>({estado,faltan,error})};
 })();

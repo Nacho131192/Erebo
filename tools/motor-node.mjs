@@ -30,10 +30,10 @@ export function motor() {
   const azarDe = s => { let a = s >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
   /* una ficha de héroe con la forma de los de la Taberna (sin equipo de la Tienda: las armas van en sk) */
   const heroe = (o = {}) => Object.assign({name: "Héroe", prof: "Guerrero", raza: "", nivel: 1, cal: 4, def: 4, hp: 9, hpMax: 9, sk: [{g: "equipo", n: "Espada", k: "A3"}]}, o);
-  function partida({semilla = 1, ficha = heroe(), mapa = "ruinas-prueba", auto = true} = {}) {
+  function partida({semilla = 1, ficha = heroe(), mapa = "ruinas-prueba", auto = true, encargos = []} = {}) {
     const est = {t: 0, n: 0, semilla, azar: azarDe(semilla), mods: []};
     est.opc = {auto};
-    est.enc0 = [];
+    est.enc0 = encargos.map(id => ({id, gr: "", t: id}));   /* encargos del tablón del Filo que lleva el héroe (ids de rt-mapas.json → encargos) */
     est.bonos = {};
     G.RTM.inicia(est, mapa, G.RTC.ficha(ficha));
     return est;
