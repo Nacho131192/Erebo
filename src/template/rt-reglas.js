@@ -48,7 +48,7 @@ const RTR={
      Lo que evitan los Borrados va en cada tipo (BORRADOS.x.evita). */
   punteria:2,     /* SIN USO mientras aciertoHeroe tenga valor: mejora de la Calidad del héroe al impactar: con 2, un 6+ pega como un 4+ (50 %). 0 = la tabla tal cual */
   danoEnemigo:5,  /* daño por herida de un Borrado que no tenga «dano» propio (BORRADOS.x.dano); también lo usan Enfermo y Peligroso */
-  heridasEnemigo:1, /* como mucho, cuántas heridas le entran al héroe de un solo ataque de un Borrado. 99 = sin tope */
+  heridasEnemigo:99, /* como mucho, cuántas heridas le entran al héroe de un solo ataque de un Borrado. 99 = sin tope (Nacho, 2026-12-05: se quita el tope de 1; con un golpe por ataque solo frenaba las cargas) */
   herida:10,      /* puntos de vida por cada punto de Vida (y daño de cada herida) */
   arco:120,       /* grados del arco en el que pega el héroe CUERPO A CUERPO, centrado hacia donde mira. A distancia no hay arco */
   cuerpo:44,      /* alcance del cuerpo a cuerpo, desde el héroe hasta el borde del enemigo */
@@ -158,6 +158,14 @@ const RTR={
  /* HABILIDADES DE ENEMIGO ARCHIVADAS (encargo de Nacho, 2026-12-03): inventadas por Claude, causan estados al héroe y NO LAS TIENE NADIE.
     Para dársela a un Borrado: añadir hab:["nombre"] a su rg (arriba, en BORRADOS). al: "herir" (cuando le hace daño), "carga" (cuando le hace daño
     cargando) o "cerca" (cada «cada» segundos, si el héroe está a «alc» pulgadas). prob: probabilidad; seg: duración (si falta, la de ESTADOS). */
+ /* REGLAS APARTADAS (Nacho, 2026-12-05): reglas que NO se usan en el juego de momento. Se guardan aquí por si se recuperan más adelante.
+    Peligroso: la tenía solo el Fusil sobrecargado («30", A3, PA(1), Peligroso»); se le quitó. En el tablero: «si sacas algún 1 al impactar, sufres
+    1 herida (máximo 1 por ataque)». En tiempo real se aplicaba en cada ráfaga (el 42 % de las de 3 balas) y quitaba unos 2,3 de vida por segundo
+    disparando sin parar: un héroe de 90 moría solo en unos 40 s. El código sigue en rt-combate.js (peligro()), pero ningún arma la lleva.
+    Si se recupera, la propuesta era: como mucho una herida cada ronda (8 s). */
+ REGLAS_APARTADAS:{
+  "Peligroso":{arma:"Fusil sobrecargado",txt:"Si sacas algún 1 al impactar, sufres 1 herida (máximo 1 por ataque).",motivo:"Hacía demasiado daño al propio héroe en tiempo real."}
+ },
  ARCHIVO_ENEMIGOS:{
   "Toque del Olvido":{al:"herir",prob:1/3,estado:"debilitado",txt:"Al herir al héroe, una de cada tres veces lo deja Debilitado 6 s."},
   "Mazazo sordo":{al:"carga",prob:1,estado:"aturdido",seg:1.5,txt:"Si hiere al héroe cargando, lo deja Aturdido 1,5 s."},
@@ -208,6 +216,18 @@ const RTR={
   oro:5,           /* × D por volver con la principal cumplida */
   oroJefe:5        /* fijo, si el Heraldo desaparece */
  },
+ /* DONES DE PRUEBA (Nacho, 2026-12-05). PROVISIONALES: inventados para probar la idea; los definitivos se diseñan en la fase 3 de la hoja de ruta.
+    Regla de Nacho: al cumplir un objetivo y al abrir un cofre se ofrecen entre «min» y «max» dones al azar (sin repetir los que ya tienes) y se elige 1.
+    Cada uno suma «pct» de la estadística BASE del héroe (la que tenía al empezar la expedición), nunca de lo ya sumado. Se pierden al terminar.
+    «oleadas» (Nacho, 2026-12-05): cada don elegido hace que las oleadas traigan esa parte más de Borrados (0,15 = un 15 % más por don).
+    Se puede no coger ninguno (botón «No coger ninguno»); entonces no crecen. Esto NO se le dice al jugador.
+    Lógica: rt-objetivos.js (RTO.elige); hoja: rt-ui.js (RTU.dones). Simulados al 10 y al 15 %: docs/informe-pruebas-y-simulacion.md. */
+ DONES:{prueba:1,pct:.10,min:2,max:5,oleadas:.15,L:[
+  {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
+  {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+10 % de tu Esquiva base."},
+  {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
+  {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+10 % de tu Acierto base."},
+  {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."}]},
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
@@ -248,7 +268,7 @@ const RTR={
  HECHIZOS:{
   "Acechadores de las sombras":[
    {n:"Acosador de sueños",coste:1,ico:"ojo",tono:"#4b3a6e",alc:18,vista:1,ef:[{k:"marca",li:1,dura:"proxima"}],txt:"Marca al Borrado más cercano (18″, a la vista) y a los que tenga a 3″. Durante {p} s, cada golpe tuyo cuerpo a cuerpo contra ellos gana +17 % de Acierto o Penetración +1."},
-   {n:"Luz espectral",coste:1,ico:"rayo",tono:"#4b3a6e",alc:6,ef:[{k:"impactos",n:1,ap:2,letal:3}],txt:"Un impacto con Penetración 2 al Borrado más cercano (6″); si entra, causa 3 heridas."},
+   {n:"Luz espectral",coste:2,ico:"rayo",tono:"#4b3a6e",alc:6,ef:[{k:"impactos",n:1,ap:2,letal:3}],txt:"Un impacto con Penetración 2 al Borrado más cercano (6″); si entra, causa 3 heridas."},
    {n:"Posesión de combate",coste:2,ico:"aro",tono:"#4b3a6e",ef:[{k:"mejora",vel:1.33}],txt:"Durante {r} s te mueves un tercio más deprisa."},
    {n:"Enredaderas laberínticas",coste:2,ico:"zarza",tono:"#3f6b4a",alc:18,vista:1,ef:[{k:"impactos",n:4,destructivo:1}],txt:"4 impactos al Borrado más cercano (18″, a la vista) y a los que tenga a 3″. Penetración +1 contra los que conservan más de media vida."},
    {n:"Destello laberíntico",coste:3,ico:"aro",tono:"#4b3a6e",ef:[{k:"mejora",esq:1}],txt:"Durante {r} s, +17 % de Esquiva."},

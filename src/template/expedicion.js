@@ -24,14 +24,18 @@ try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto);
 const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
-function alternar(){if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
+/* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
+function alternar(){if(RT.motivo()==="don")return;if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
-function paso(est,dt,ent){RTM.paso(est,dt,ent);RTA.oye(est);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
+/* DONES DE PRUEBA: si la lógica ha preparado una oferta, se pausa y se enseña la hoja (una sola vez por oferta) */
+let donV=-1;
+function paso(est,dt,ent){RTM.paso(est,dt,ent);
+ if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTA.oye(est);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada){acabada=true;RT.termina();RTU.ayuda(false);const r=RTO.resumen(est);
-  RTU.fin(Object.assign({lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):null},est.fin));cierre()}}
+  RTU.fin(Object.assign({golpes:est.golpes||[],lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):null},est.fin));cierre()}}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
@@ -52,12 +56,12 @@ function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.boti
 function mapas(){const T=typeof FILO!=="undefined"?FILO.enMision():[];RTU.rotulo("Varek's Hold","La Puerta");
  RTU.mapas(RTM.MAPAS.map(m=>({id:m.id,nombre:m.nombre,nota:m.lema||"Mapa de prueba",encargos:T.filter(e=>(m.encargos||{})[e.id]).length})))}
 function mapa(id){MAPA=RTM.mapa(id).id;RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba");RTU.elige(fichas)}
-function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */movido=false;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
+function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */movido=false;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}RTM.inicia(e,MAPA,f)},paso,dibuja:RTD.pinta,alCambiar:(p,m)=>RTU.pausa(p,m)});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});   /* una campanilla, para oír el volumen nuevo */
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);

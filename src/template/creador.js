@@ -285,7 +285,7 @@ function parseW(str){
     return{n:m[2],cnt:+(m[1]||1),rng,atk,ap,spe};
   });
 }
-const ruleItems=(t,c)=>{const a=["Vida("+t.tough+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
+const ruleItems=(t,c)=>{const a=["Vida("+String(t.tough).replace(/\d+/g,x=>x*10)+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
 /* Habilidades iniciales: las de la clase y las comunes (petición de Nacho, 2026-11-20). Se ven solo con el nombre;
    al pasar el ratón sale una ventanita con lo que hace. */
 const COMUN_INI=[{"n": "Descanso de batalla", "en": "Battle Rest", "a": "Fuerza (Fue)", "t": "El Héroe recupera D3+1 de Poder."}, {"n": "Protector", "en": "Protector", "a": "Fuerza (Fue)", "t": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."}, {"n": "Toque curativo", "en": "Curing Touch", "a": "Destreza (Des)", "t": "El Héroe pierde un estado. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Concentración", "en": "Concentrate", "a": "Destreza (Des)", "t": "El Héroe sufre 1 herida y obtiene +2 en su próxima tirada de atributo."}, {"n": "Toque sanador", "en": "Healing Touch", "a": "Voluntad (Vol)", "t": "El Héroe recupera D3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Inspeccionar", "en": "Inspect", "a": "Voluntad (Vol)", "t": "El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 9\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."}];
@@ -359,7 +359,7 @@ function raceList(){
 }
 function classList(){
   const r=R();
-  return `<div class="classes">${D.classes.map((c,i)=>okCls(r,c)?`<button class="cc" type="button" data-act="cls" data-i="${i}" data-hv="c:${i}" aria-pressed="${ST.cls===i}"><span class="gl">${gsvg(CG[c.n]||CG["Guerrero"],30)}</span><b>${esc(c.n)}</b><span class="bn">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}</span><span class="vd"><small>Vida</small>${hpFor(r,c)}</span></button>`:"").join("")}</div>`;
+  return `<div class="classes">${D.classes.map((c,i)=>okCls(r,c)?`<button class="cc" type="button" data-act="cls" data-i="${i}" data-hv="c:${i}" aria-pressed="${ST.cls===i}"><span class="gl">${gsvg(CG[c.n]||CG["Guerrero"],30)}</span><b>${esc(c.n)}</b><span class="bn">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}</span><span class="vd"><small>Vida</small>${hpFor(r,c)*10}</span></button>`:"").join("")}</div>`;
 }
 
 /* ---------- hoja del héroe ---------- */
@@ -374,7 +374,7 @@ function portrait(r,c,pv){
 }
 function statGrid(t,c){
   const s=statsFor(t,c);
-  const L=[["Calidad",s.cal+"+",s.dc,0],["Defensa",s.def+"+",0,0],["Fuerza",s.fue+"+",s.df,!c],["Destreza",s.des+"+",s.dd,!c],["Voluntad",s.vol+"+",s.dv,!c],["Heridas",s.hp,0,0],["Poder",s.pod,s.pod,!c&&!s.pod]];
+  const L=[["Calidad",s.cal+"+",s.dc,0],["Defensa",s.def+"+",0,0],["Fuerza",s.fue+"+",s.df,!c],["Destreza",s.des+"+",s.dd,!c],["Voluntad",s.vol+"+",s.dv,!c],["Vida",s.hp*10,0,0],["Poder",s.pod,s.pod,!c&&!s.pod]];
   return `<section class="stats"><h3 class="lab">Características<small>${c?"Con los bonos de "+esc(c.n):"Solo la raza"}</small></h3><div class="sg">${L.map(([l,v,d,dim])=>`<div class="st${d?" hi":""}${dim?" dim":""}"><small>${l}</small><span class="sv">${v}</span>${d?`<i class="up">▲${d}</i>`:""}</div>`).join("")}</div></section>`;
 }
 const tg=(l,cls="",rt="",tip=l)=>`<button type="button" class="htg ${cls}"${rt?` style="--rt:${rt}"`:""} data-tip="${esc(tip)}" aria-expanded="false">${esc(l)}</button>`;

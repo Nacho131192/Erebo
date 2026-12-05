@@ -187,9 +187,12 @@ function resuelve(est,h,w,R,dir){const HB=RTR.HABIL;let lac=RG(w,"Lacerar");
    if(RG(w,"Vampiro")){const k=Math.min(x.her,RTR.EQUIPO.vampiro-h.vamp);if(k>0&&h.hp<h.hpMax){h.vamp+=k;const v=Math.min(h.hpMax-h.hp,k*RTR.COMBATE.herida);h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+v,"cura")}}
    hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1)}
   else texto(est,e.x,e.y-e.r,x.imp?"evitado":x.par?"parado":"fallo","gris")})}
+/* REGISTRO DE GOLPES (2026-12-05, para ver de dónde sale el daño): los últimos 8 golpes que recibe el héroe, con quién, cuánto y a qué distancia
+   (borde con borde, en unidades de mundo). La hoja final lo enseña si el héroe cae. */
+function registra(est,dn,quien,dist){const L=est.golpes||(est.golpes=[]);L.push({t:est.t,dn,quien,dist:Math.max(0,Math.round(dist||0))});if(L.length>8)L.shift()}
 /* Peligroso: si sale algún 1 al impactar, el héroe pierde una herida (como mucho una por ataque) */
 function peligro(est,h,w,n){if(!RG(w,"Peligroso")||!(est.azar()<1-Math.pow(5/6,n)))return;const C=RTR.COMBATE;
- h.hp-=C.danoEnemigo;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+C.danoEnemigo,"sangre")}
+ h.hp-=C.danoEnemigo;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+C.danoEnemigo,"sangre");registra(est,C.danoEnemigo,"Tu arma (regla Peligroso)",0)}
 const GOLPE_ESCUDO={n:"Impacto",alc:0,a:1,ap:0,reglas:[],r:{},manos:1};   /* los impactos de la regla Impacto(X) del escudo */
 function ataca(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w)return;
  const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{},at={six:q.sixes||0},
@@ -255,7 +258,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
    if(entra)her++}
   if(her>C.heridasEnemigo)her=C.heridasEnemigo;
   if(her&&q.block&&!h.usBloq&&h.hp<=h.hpMax*RTR.EQUIPO.bloqueoVida){h.usBloq=1;her=0;texto(est,h.x,h.y-h.r-6,"Bloqueo total","hab",1)}
-  else if(her){const dn=her*(e.dano!=null?e.dano:C.danoEnemigo);h.hp-=dn;h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+dn,"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
+  else if(her){const dn=her*(e.dano!=null?e.dano:C.danoEnemigo);h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":"")+(her>1?" ("+her+" golpes)":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+dn,"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
   else texto(est,h.x,h.y-h.r-6,total?(par&&!imp?"parado":"evitado"):"fallo","gris");
   /* Represalia (por cada impacto parado) y Espinas (tras cada ataque): con 5+, el atacante sufre una herida */
   let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;
@@ -281,5 +284,5 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+return{registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();

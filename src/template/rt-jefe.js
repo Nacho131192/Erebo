@@ -32,7 +32,7 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */
 function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
- if(her){h.hp-=her*J.dano;h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+her*J.dano,"sangre",1)}
+ if(her){h.hp-=her*J.dano;RTC.registra(est,her*J.dano,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+her*J.dano,"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
 /* ¿el héroe está dentro del aviso? */

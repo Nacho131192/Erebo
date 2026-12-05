@@ -68,7 +68,7 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
  if(--ia.tRuta<=0){ia.tRuta=I.cadaRuta;rutas(est)}
  /* quién aparece ahora */
  for(const x of ia.ap)if(!x.hecho&&est.t>=(x.a.t||0)){x.hecho=true;suelta(est,x.a,x.a.n||1,"punto",x.a)}
- for(const x of ia.ol)while(est.t>=x.prox){suelta(est,x.o,Math.max(1,Math.round(((x.o.n||1)+(x.o.crece||0)*x.k)*(est.factorOleadas||1))),x.o.donde||"alrededor");x.k++;x.prox=x.o.cada?x.prox+x.o.cada:Infinity}
+ for(const x of ia.ol)while(est.t>=x.prox){suelta(est,x.o,Math.max(1,Math.round(((x.o.n||1)+(x.o.crece||0)*x.k)*(est.factorOleadas||1)*RTO.masDones(est))),x.o.donde||"alrededor");x.k++;x.prox=x.o.cada?x.prox+x.o.cada:Infinity}
  if(est.orden){if(est.orden.horda)horda(est,est.orden.horda);est.orden=null}
  /* persecución */
  const gi=1-Math.exp(-I.giro*dt),{cols,fil,bloq,dist}=g;

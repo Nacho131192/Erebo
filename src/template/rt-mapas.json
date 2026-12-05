@@ -41,7 +41,7 @@
   ],
   "objetivos": [
    {"id": "estandarte", "mision": "principal", "tipo": "tomar", "x": 3100, "y": 1630, "r": 75, "seg": 5, "asp": "estandarte", "texto": "Arranca la bandera del estandarte borrado"},
-   {"id": "torre", "mision": "principal", "tipo": "aguantar", "tras": "estandarte", "x": 3460, "y": 950, "r": 150, "seg": 30, "texto": "Resiste junto a la torre",
+   {"id": "torre", "mision": "principal", "tipo": "aguantar", "tras": "estandarte", "x": 3460, "y": 950, "r": 172, "seg": 20, "texto": "Resiste junto a la torre",
     "oleada": {"n": 5, "cada": 10, "donde": "alrededor", "mezcla": {"errante": 6, "acechador": 3, "capataz": 1}}},
    {"id": "fragmentos", "mision": "secundaria", "tipo": "recoger", "r": 30, "puntos": [[1000, 700], [2150, 480], [1620, 1860]], "texto": "Recoge los tres fragmentos"},
    {"id": "caza", "mision": "secundaria", "tipo": "bajas", "n": 25, "texto": "Deshaz 25 Borrados"}

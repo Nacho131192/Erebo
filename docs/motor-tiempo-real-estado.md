@@ -88,7 +88,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 
 - La misión se lee del mapa. Tipos de objetivo: **tomar** (quedarse un tiempo seguido), **aguantar** (sumar tiempo en una zona, con su propia oleada), **llegar**, **recoger** y **bajas**.
 - **Misión de las Ruinas**
-  - Principal: arrancar la bandera del estandarte borrado del templo (5 s dentro del círculo) → resistir 30 s junto a la torre → volver a la salida.
+  - Principal: arrancar la bandera del estandarte borrado del templo (5 s dentro del círculo) → resistir junto a la torre (20 s en un círculo de 172; Nacho, 2026-12-05: antes 30 s y 150, porque el simulador mostró que ahí caía casi todo el mundo) → volver a la salida.
   - Secundaria (opcional): recoger tres fragmentos y deshacer 25 Borrados.
 - **La salida no existe** hasta cumplir la principal, y está en el lado contrario al estandarte.
 - Al cumplir la principal, **las oleadas se quedan en la mitad**; no se detienen.

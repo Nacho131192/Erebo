@@ -182,3 +182,14 @@
 #exped .rtVelo[data-modo="fin"] .rtRes,#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*2.8)}
 #exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*4.2);flex:none}
 #exped .rtVelo[data-modo="fin"] .rtPremio,#exped .rtVelo[data-modo="fin"] h2,#exped .rtVelo[data-modo="fin"] .rtPM,#exped .rtVelo[data-modo="fin"] .rtRes{flex:none}
+/* DONES DE PRUEBA (2026-12-05): hoja «Elige un don», más apretada para que quepan hasta 5 sin tener que desplazarse */
+#exped .rtVelo[data-modo="don"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.45),rgba(20,13,6,.78))}
+#exped .rtVelo[data-modo="don"] .rtHojaIn{inset:15% 11% 11%;gap:calc(var(--u)*1.1)}
+#exped .rtVelo[data-modo="don"] .rtHojaIn h2{font-size:calc(var(--u)*5)}
+#exped .rtVelo[data-modo="don"] .rtPM{margin:0;font-size:calc(var(--u)*2.8)}
+#exped .rtVelo[data-modo="don"] .rtLista{gap:calc(var(--u)*.3);max-height:none;overflow:visible}
+#exped .rtVelo[data-modo="don"] .rtHer{padding:calc(var(--u)*.2) 0 calc(var(--u)*.95)}
+#exped .rtVelo[data-modo="don"] .rtHer b{font-size:calc(var(--u)*3.15)}
+#exped .rtVelo[data-modo="don"] .rtHer i{margin-top:calc(var(--u)*.2);font-size:calc(var(--u)*2.35);line-height:1.2}
+#exped .rtVelo[data-modo="don"] .rtHer small{margin-top:calc(var(--u)*.15);font-size:calc(var(--u)*2.3);opacity:.85}
+#exped .rtVelo[data-modo="don"] .rtHojaIn>small{margin-top:0;font-size:calc(var(--u)*2.2)}

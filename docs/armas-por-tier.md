@@ -78,7 +78,7 @@ Las llevan los héroes al crearlos. Sin precio ni opción de compra.
 | Dalla doble consumada | Quien sabe girarla parece rodeado de lunas. | Cuerpo a cuerpo | A4, PA(1), Segar | A2, PA(4), Segar | Guadaña doble maestra | 10 g |
 | Enorme martillo consumado | Gran martillo equilibrado por un maestro herrero. | Cuerpo a cuerpo | A1, PA(1), Explosión(3) | A1, PA(2), Explosión(3), Pinchar | Gran martillo maestro | 15 g |
 | Enorme tizona guadañadora | Espadón que siega como si la guerra fuera cosecha. | Cuerpo a cuerpo | A4, PA(1), Letal(3) | A1, PA(2), Letal(3), Triturar | Gran espada segadora | 15 g |
-| Fusil sobrecargado | Lleva más pólvora de la que su armero aconsejaría. | Distancia 30" | 30", A3, PA(1), Peligroso | 30", A1, Peligroso, Preciso | Rifle de francotirador sobreajustado | 10 g |
+| Fusil sobrecargado | Lleva más pólvora de la que su armero aconsejaría. | Distancia 30" | 30", A3, PA(1) (Peligroso quitado el 2026-12-05) | 30", A1, Peligroso, Preciso | Rifle de francotirador sobreajustado | 10 g |
 | Martillo sideral | Metal de estrella que pesa menos de lo que debería. | Cuerpo a cuerpo | A1, Explosión(3) | A1, PA(1), Explosión(3), Anticobertura | Martillo celeste | 15 g |
 | Partesana | Alabarda de guardia, útil contra jinetes y curiosos. | Cuerpo a cuerpo | A4, PA(1), Desgarrador | A3, Desgarrador | Alabarda | 10 g |
 | Pica para acosar | Larga y con tope: hecha para frenar monstruos. | Cuerpo a cuerpo | A4, PA(1), Aniquilar | A3, PA(1), Aniquilar, Pinchar | Lanza para cazar monstruos | 10 g |

@@ -29,7 +29,7 @@ const E=RTR.ESTADOS,esH=o===est.heroe;
 function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
  for(const n in st)if(st[n]>0){st[n]-=dt;if(st[n]>0)col=TONO[n]}
  if(st.enfermo>0&&(o.tEnf-=dt)<=0){
-  if(esH){o.tEnf=E.enfermoCada;o.hp-=C.danoEnemigo;o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+C.danoEnemigo,"sangre")}
+  if(esH){o.tEnf=E.enfermoCada;o.hp-=C.danoEnemigo;RTC.registra(est,C.danoEnemigo,"Estado Enfermo",0);o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+C.danoEnemigo,"sangre")}
   else{o.tEnf=E.venenoCada;if(est.azar()<.5)RTC.hiere(est,o,1,0,0);else st.enfermo=0}}
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */

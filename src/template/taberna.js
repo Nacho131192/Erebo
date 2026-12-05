@@ -35,13 +35,13 @@ const NMAX=30,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,2
 const BASEPTS=125;
 const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>22?15:hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
 const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
-const oV=n=>({k:"vida",n,t:`Vida +${n}`}),oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
+const oV=n=>({k:"vida",n,t:`Vida +${n*10}`})   /* la vida se enseña en puntos (×10, como en el juego; Nacho, 2026-12-05) */,oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
 const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));
 const OPS=[0,0,[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],[oP(2),oH(2),oL],[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],oA,[oV(3),oC],[oP(2),oH(2),oL],
- [{k:"multi",parts:[oV(2),oP(1)],t:"Vida +2 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
+ [{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
  /* niveles 21 a 30 (2026-12-03). En los de atributo se ofrece también Vida +1, por si los tres atributos ya están en 2+ */
- [oV(1),oP(1)],oA.concat(oV(1)),[oV(2),oP(2)],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(2),oP(1)],t:"Vida +2 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
- [oV(1),oH(1)],oA.concat(oV(1)),[oV(3),oC],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(3),oP(2)],t:"Vida +3 y Poder +2"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
+ [oV(1),oP(1)],oA.concat(oV(1)),[oV(2),oP(2)],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
+ [oV(1),oH(1)],oA.concat(oV(1)),[oV(3),oC],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(3),oP(2)],t:"Vida +30 y Poder +2"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
 const lvl=h=>Math.min(NMAX,Math.max(1,+h.nivel||1));
 const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
 /* XP del héroe. La primera vez que se mira, un héroe cuyo nivel supera su XP (los de serie) sube a la XP de ese nivel. */
@@ -60,11 +60,11 @@ function bad(h,o,L){if(o.k==="cal")return+h.cal<=2?"Ya es 2+":"";if(o.k==="attr"
  if(o.k==="hab")return pool(h,L).length?"":"No quedan habilidades";return""}
 const need=(h,o,L)=>o.k==="hab"?Math.min(o.n,pool(h,L).length):o.k==="attr2"?2:0;
 /* Antes → después de cada parte de la mejora. */
-function eff(h,o){return(o.k==="multi"?o.parts:[o]).map(p=>p.k==="vida"?`Vida ${h.hpMax} → ${h.hpMax+p.n}`:p.k==="pod"?`Poder ${h.pwMax} → ${h.pwMax+p.n}`:p.k==="cal"?`Calidad ${h.cal}+ → ${Math.max(2,h.cal-1)}+`:
+function eff(h,o){return(o.k==="multi"?o.parts:[o]).map(p=>p.k==="vida"?`Vida ${h.hpMax*10} → ${(h.hpMax+p.n)*10}`:p.k==="pod"?`Poder ${h.pwMax} → ${h.pwMax+p.n}`:p.k==="cal"?`Calidad ${h.cal}+ → ${Math.max(2,h.cal-1)}+`:
  p.k==="attr"?`${NAT[p.a]} ${h[p.a]}+ → ${Math.max(2,h[p.a]-1)}+`:p.k==="lanz"?(()=>{const i=casterIdx(h),v=i>=0?+(h.sk[i].n.match(/\((\d+)\)/)||[0,0])[1]:0;return`Lanzador ${v?"("+v+")":"(ninguno)"} → (${v+1})`})():"").filter(Boolean).join(" · ")}
 function applyUp(h,o,sel,L){const out=[];h.pts=+h.pts||BASEPTS;
  (o.k==="multi"?o.parts:[o]).forEach(p=>{
-  if(p.k==="vida"){h.pts+=costVida(p.n,+h.hpMax);h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n}`)}
+  if(p.k==="vida"){h.pts+=costVida(p.n,+h.hpMax);h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n*10}`)}
   else if(p.k==="pod"){h.pts+=15*p.n;h.pwMax=(+h.pwMax||0)+p.n;h.pw=(+h.pw||0)+p.n;out.push(`Poder +${p.n}`)}
   else if(p.k==="cal"){const n=Math.max(2,+h.cal-1);if(n<+h.cal)h.pts+=costCal(n);h.cal=n;out.push("Calidad +1")}
   else if(p.k==="attr"){const c0=costAt(h);h[p.a]=Math.max(2,+h[p.a]-1);h.pts+=costAt(h)-c0;out.push(`+1 ${NAT[p.a]}`)}
@@ -252,7 +252,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} · Elegir mejora</button>`:""}
   <h3 class="fhH">Atributos</h3>
-  ${led("Vida",h.hpMax,"",bon.hp?`+${bon.hp} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
+  ${led("Vida",h.hpMax*10,"",bon.hp?`+${bon.hp*10} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
   <div class="fhSep"></div>
   ${HF_STAT.map(([c,nm])=>{const d=mod[c]||0,base=+h[c],v=d?Math.max(2,Math.min(6,base-d)):base;
    return led(nm,v+"+",hfDebuff(h,c)||v>base?"dn":v<base?"up":"",d?`${d>0?"+":"−"}${Math.abs(d)} equipo (base ${base}+)`:"")}).join("")}
