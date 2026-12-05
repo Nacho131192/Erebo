@@ -3,6 +3,8 @@
 Última actualización: 2026-12-05
 
 ## HECHO y SUBIDO · Móvil: controles táctiles y HUD para pantalla pequeña (5-12-2026, tarde, PC grande)
+
+**Arreglo posterior (5-12-2026, subido):** la mancha de pausa y la de ataque no recibían toques. Causa: `all:unset` en `.rtPausa` y `.rtAtq` hace que `pointer-events` se herede de `.exUi` (`none`); se les devuelve `pointer-events:auto` en `rt-ui.css`. Ojo al añadir controles nuevos con `all:unset` dentro de `.exUi`, y probarlos pulsando de verdad, no disparando eventos desde código. Falta probar en un teléfono real.
 Palanca táctil (mitad izquierda), mancha de ataque y habilidades en arco (derecha), cinturón abajo en el centro; HUD compacto, hojas ajustadas y vista más cercana en pantallas pequeñas. Detalle: `docs/motor-tiempo-real-estado.md`, «Móvil y táctil». Probado en el navegador a 812 × 375 y 375 × 812, y dentro del marco girado de los teléfonos; 44/44 pruebas. **Falta:** que Nacho lo pruebe en su teléfono; decidir cómo enseñar en táctil la nota de cada habilidad. Ojo: NO poner avisos de «gira el teléfono» (decisión del 27-11: el marco lo gira solo).
 **Siguiente:** seguir con las figuras de los enemigos (abajo) en cuanto Nacho suba el tope de la clave de Pollinations.
 
