@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 7,
+  "ancho": 768,
+  "alto": 1024,
+  "referencias": [
+    "assets/heraldo-jefe.jpg"
+  ],
+  "prompt": "Sumi-e ink wash drawing on plain white paper, bold black brush outlines, grey and slate-blue ink washes, black wisps of smoke, violet only in a few small glowing runes. Full body, a single figure, no text, no frame. The reference image shows the Herald of the Threshold. Keep the same character: a towering figure in black plate armour over a long torn dark robe, a deep hood with only darkness inside where the face should be, curved horns rising from the pauldrons, a round pale emblem on the chest, and a long war scythe with a glowing violet blade. Make it far more epic: seen from a low angle so it looms over the viewer, the robe and the hood torn into swirling ink smoke that rises like black wings behind it, the scythe raised high, a dark eclipsed moon with a violet halo behind its head, violet runes burning along the blade and the armour, tiny kneeling faceless Borrados dissolving into ink at its feet. Awe-inspiring, dreadful, majestic, still in ink and watercolour. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

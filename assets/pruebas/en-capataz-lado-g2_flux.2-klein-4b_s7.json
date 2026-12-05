@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 7,
+  "ancho": 544,
+  "alto": 1024,
+  "referencias": [
+    "assets/pruebas/en/ref-capataz-lado.jpg"
+  ],
+  "prompt": "Exactly the same creature, the same size and the same position in the frame, a strict side view in profile, facing the left edge of the picture, the same sumi-e ink wash drawing style with bold black brush outlines, on plain white paper, full body, feet visible, no text, no frame, no extra figures. Keep exactly the same colours: slate blue-grey skin, grey hood and torn grey loincloth, rusted brown iron shoulder plate, strap, bracers and belt, iron chains with a small brass padlock, thick black smoke rising from the back. No white paper inside the figure. Keep the hood, the smooth blank faceless head, the armour pieces and the chains identical. Barefoot. It always holds a heavy rusted cleaver in EACH hand. Exactly two arms and two legs. Change only the pose of the arms, the weapon and the lean of the body, one moment of an attack to the left: the right cleaver chopping down and forward to the left, the arm fully extended at chest height, the huge body lunging forward with the front knee bent. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

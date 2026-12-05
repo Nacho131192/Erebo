@@ -1,0 +1,5 @@
+assets/pruebas/en/ref-heraldo-lado.jpg
+assets/pruebas/en/ref-heraldo-frente.jpg
+assets/pruebas/en/ref-heraldo-espalda.jpg
+assets/pruebas/en/ref-heraldo-dfrente.jpg
+assets/pruebas/en/ref-heraldo-despalda.jpg

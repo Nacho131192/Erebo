@@ -1,0 +1,5 @@
+assets/pruebas/en/ref-capataz-lado.jpg
+assets/pruebas/en/ref-capataz-frente.jpg
+assets/pruebas/en/ref-capataz-espalda.jpg
+assets/pruebas/en/ref-capataz-dfrente.jpg
+assets/pruebas/en/ref-capataz-despalda.jpg

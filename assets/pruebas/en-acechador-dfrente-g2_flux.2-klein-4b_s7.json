@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 7,
+  "ancho": 544,
+  "alto": 1024,
+  "referencias": [
+    "assets/pruebas/en/ref-acechador-dfrente.jpg"
+  ],
+  "prompt": "Exactly the same creature, the same size and the same position in the frame, a three-quarter front view facing the lower-left corner of the picture, the same sumi-e ink wash drawing style with bold black brush outlines, on plain white paper, full body, feet visible, no text, no frame, no extra figures. Keep exactly the same colours: pale slate blue-grey skin, charcoal grey pointed hood, grey torn rag tunic, thin wisps of black smoke. No white paper inside the figure. Keep the hood, the smooth blank faceless head, the rags and the clawed feet identical. It always holds ONE long glaive with a curved blade in both hands. Exactly two arms and two legs. Change only the pose of the arms, the weapon and the lean of the body, one moment of an attack toward the lower-left corner: the glaive is NOT upright any more: it is thrust forward horizontally at chest height with both arms fully stretched out, the whole shaft out in front of the body, the blade far ahead pointing at the lower-left corner of the picture; the body lunging forward, the front knee deeply bent, the back leg stretched. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

@@ -1,0 +1,5 @@
+assets/pruebas/en/ref-acechador-lado.jpg
+assets/pruebas/en/ref-acechador-frente.jpg
+assets/pruebas/en/ref-acechador-espalda.jpg
+assets/pruebas/en/ref-acechador-dfrente.jpg
+assets/pruebas/en/ref-acechador-despalda.jpg

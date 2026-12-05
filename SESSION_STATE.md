@@ -2,6 +2,16 @@
 
 Última actualización: 2026-12-05
 
+## ⚠ AL ABRIR EN EL PORTÁTIL · los bocetos de los tres enemigos están en GitHub solo de paso (5-12-2026)
+
+Nacho pidió subir, **como excepción única**, los fotogramas y borradores del Acechador, el Capataz y el Heraldo para seguir en el portátil: `assets/pruebas/en/` (guiones, referencias, hojas de revisión, `motor-hojas.patch`) y `assets/pruebas/{en-,boceto-}*{acechador,capataz,heraldo}*` (261 archivos, 18 MB; añadidos con `git add -f`, las carpetas siguen en `.gitignore`).
+
+**Orden de Nacho: una vez en el portátil, todo se queda en local.** Al empezar allí:
+1. `git pull` (baja los bocetos).
+2. Quitarlos del repositorio sin borrarlos del disco: `git rm -r -q --cached assets/pruebas`, commit «Bocetos de enemigos: de vuelta a solo local» y push (decírselo a Nacho al hacerlo; es lo que él dejó mandado). Siguen en el historial de git; si quiere borrarlos también de ahí, preguntarle.
+3. Desde entonces no se vuelve a subir nada de `assets/pruebas/` ni `assets/borradores/`: los fotogramas nuevos se quedan en el portátil. A GitHub solo irán las tres hojas finales de `src/img/rt/` y el cambio de `rt-pintura.js`.
+4. **Ojo en el PC grande:** cuando después se haga allí `git pull`, git borrará del disco esos 261 archivos (elimina lo que deja de seguir). Antes de ese `git pull`, copiar `assets/pruebas/` a otro sitio y devolverlo después, o avisar a Nacho.
+
 ## HECHO y SUBIDO · Móvil: controles táctiles y HUD para pantalla pequeña (5-12-2026, tarde, PC grande)
 
 **Arreglo posterior (5-12-2026, subido):** la mancha de pausa y la de ataque no recibían toques. Causa: `all:unset` en `.rtPausa` y `.rtAtq` hace que `pointer-events` se herede de `.exUi` (`none`); se les devuelve `pointer-events:auto` en `rt-ui.css`. Ojo al añadir controles nuevos con `all:unset` dentro de `.exUi`, y probarlos pulsando de verdad, no disparando eventos desde código. Falta probar en un teléfono real.

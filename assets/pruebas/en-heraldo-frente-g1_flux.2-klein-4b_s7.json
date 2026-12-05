@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 7,
+  "ancho": 544,
+  "alto": 1024,
+  "referencias": [
+    "assets/pruebas/en/ref-heraldo-frente.jpg"
+  ],
+  "prompt": "Exactly the same character, the same size and the same position in the frame, the same front view facing the viewer, the same sumi-e ink wash drawing style with bold black brush outlines, on plain white paper, full body, feet visible, no text, no frame, no extra figures. Keep exactly the same colours: black plate armour, long torn dark grey robe down to the ground, deep hood with only darkness inside, curved horns on the pauldrons, wings of swirling black ink smoke on the back. Violet only on the scythe blade; do not tint the figure violet. No white paper inside the figure. Keep the hood, the armour, the robe and the smoke wings identical. It always holds ONE long war scythe with a glowing violet blade. Exactly two arms. No moon, no small kneeling figures. Change only the pose of the arms, the weapon and the lean of the body, one moment of an attack toward the viewer: there is only ONE scythe and it no longer rests on the ground: both hands lift it above the head, the shaft slanting over the shoulder, the violet blade high up behind the head; the body leaning back, ready to reap. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

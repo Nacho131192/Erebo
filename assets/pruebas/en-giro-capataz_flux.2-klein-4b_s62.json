@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 62,
+  "ancho": 1280,
+  "alto": 768,
+  "referencias": [
+    "assets/pruebas/bo/elegido-capataz.jpg"
+  ],
+  "prompt": "The creature from the reference image, in the same sumi-e ink wash style with bold black brush outlines: a huge hulking faceless brute with slate blue-grey skin, a smooth blank pale face inside a grey hood, massive shoulders and long heavy arms, a rusted brown iron shoulder plate with a diagonal strap, rusted iron bracers, a wide leather belt, iron chains wrapped around chest and waist with a small brass padlock at the collar, a torn grey loincloth, bare feet, legs apart. It holds a heavy rusted cleaver in each hand, arms hanging at its sides. Thick black smoke rises from its back. Exactly two arms and two legs. No pure white areas on the figure: the lightest tone is a light grey. The figure stands alone on plain white paper with only a faint grey ink shadow under the feet. No text, no frame, no background. Character turnaround sheet: the same figure standing still in a neutral pose drawn three times in one horizontal row, evenly spaced, identical size, with clear white gaps between them: first facing the viewer from the front, second in strict side profile facing left, third from behind showing the back. Seen from a slightly high camera, full body, feet visible. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

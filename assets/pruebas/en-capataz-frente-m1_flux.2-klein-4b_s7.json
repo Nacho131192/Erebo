@@ -1,0 +1,12 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 7,
+  "ancho": 544,
+  "alto": 1024,
+  "referencias": [
+    "assets/pruebas/en/ref-capataz-frente.jpg",
+    "assets/pruebas/c2-frente-a1_flux.2-klein-4b_s7.jpg"
+  ],
+  "prompt": "The first reference image shows the creature: exactly the same creature, the same size and the same position in the frame, the same front view facing the viewer, the same sumi-e ink wash drawing style with bold black brush outlines, on plain white paper, full body, feet visible, no text, no frame, no extra figures. Keep exactly the same colours: slate blue-grey skin, grey hood and torn grey loincloth, rusted brown iron shoulder plate, strap, bracers and belt, iron chains with a small brass padlock, thick black smoke rising from the back. No white paper inside the figure. Keep the hood, the smooth blank faceless head, the armour pieces and the chains identical. Barefoot. It always holds a heavy rusted cleaver in EACH hand. Exactly two arms and two legs. The second reference image is a different character: from it copy ONLY the position of the legs; ignore its clothes, armour, weapon, face and camera angle. It moves toward the viewer. A slow, heavy, stomping walk, the huge body swaying, the long arms hanging with a cleaver in each hand. Step: the RIGHT leg steps forward, its foot flat on the ground ahead and the knee bent; the LEFT leg is stretched behind, on its toes. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}

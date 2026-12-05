@@ -1,0 +1,11 @@
+{
+  "modelo": "black-forest-labs/flux.2-klein-4b",
+  "seed": 62,
+  "ancho": 1280,
+  "alto": 768,
+  "referencias": [
+    "assets/pruebas/bo/elegido-heraldo.jpg"
+  ],
+  "prompt": "The character from the reference image, in the same sumi-e ink wash style with bold black brush outlines and black and grey ink washes: a towering figure in black plate armour over a long torn dark robe that reaches the ground, a deep hood with only darkness inside where the face should be, curved horns rising from the pauldrons, a round pale emblem on the chest, wings of swirling black ink smoke rising from its back. It holds upright in one hand a long war scythe with a glowing violet blade. Violet only on the scythe blade and a few small runes; do not tint the figure violet. Do not draw the moon, do not draw the small kneeling figures. Exactly two arms. No pure white areas on the figure: the lightest tone is a light grey. The figure stands alone on plain white paper with only a faint grey ink shadow under the feet. No text, no frame, no background. Character turnaround sheet: the same figure standing still in a neutral pose drawn three times in one horizontal row, evenly spaced, identical size, with clear white gaps between them: first facing the viewer from the front, second in strict side profile facing left, third from behind showing the back. Seen from a slightly high camera, full body, feet visible. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
+  "dimensiones_servidor": null
+}
