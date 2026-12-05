@@ -17,11 +17,11 @@
      las marcas del suelo (zona), los números y salpicaduras (efecto) y la figura del Heraldo, y queda como reserva si las imágenes no cargan.
    API: RTD.ajusta(canvas) · RTD.pinta(est,alfa) · RTD.ASPECTO · RTD.vista(). */
 const RTD=(()=>{
-const ALTO=720,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
+const ALTO0=720,ESC_MIN=.7,ANCHO_MIN=620,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
 const BW=1500,BH=1100;   /* tamaño de la baldosa de suelo, en unidades de mundo */
 const QUIETO=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TACTIL=matchMedia("(pointer:coarse)").matches;
-let cv=null,c=null,W=0,H=0,dpr=1,esc=1,suelo=null,velo=null,K=0,ojo={x:0,y:0,x0:0,y0:0,vw:0,vh:0};
+let ALTO=ALTO0,cv=null,c=null,W=0,H=0,dpr=1,esc=1,suelo=null,velo=null,K=0,ojo={x:0,y:0,x0:0,y0:0,vw:0,vh:0};
 const GEO=new Map(),SPR=new Map(),SPR_R=72,SPR_F=4,SPR_V=3;
 const ruido=(s,k)=>{const v=Math.sin(s*127.1+k*311.7)*43758.5453;return(v-Math.floor(v))*2-1};
 function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -29,7 +29,9 @@ function ajusta(canvas){
  cv=canvas;c=cv.getContext("2d");W=cv.clientWidth|0;H=cv.clientHeight|0;if(!W||!H)return false;
  dpr=Math.min(window.devicePixelRatio||1,TACTIL?1.5:2);
  const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;suelo=velo=null;SPR.clear()}
- esc=H/ALTO;return true}
+ /* MÓVIL (2026-12-05): en una pantalla baja (un teléfono tumbado) la vista se acerca para que las figuras no queden diminutas (ESC_MIN),
+    y en una estrecha (teléfono de pie) se aleja lo justo para que quepan ANCHO_MIN unidades de ancho. ALTO deja de ser fijo: es lo que se ve de alto. */
+ esc=Math.min(Math.max(H/ALTO0,ESC_MIN),W/ANCHO_MIN);ALTO=H/esc;return true}
 
 /* ---------- trazo y aguada ---------- */
 /* curva cerrada y suave que pasa cerca de los puntos P */
@@ -372,5 +374,5 @@ function pinta(est,alfa){
  for(const f of F)if(f.tipo!=="muerte"&&seVe(f.x,f.y,f.m||90))efecto(f);
  c.setTransform(1,0,0,1,0,0);c.drawImage(velo,0,0);flechas(est);
 }
-return{ALTO,ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
+return{get ALTO(){return ALTO},ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
 })();

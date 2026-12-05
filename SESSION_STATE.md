@@ -2,11 +2,23 @@
 
 Última actualización: 2026-12-05
 
+## HECHO y SUBIDO · Móvil: controles táctiles y HUD para pantalla pequeña (5-12-2026, tarde, PC grande)
+Palanca táctil (mitad izquierda), mancha de ataque y habilidades en arco (derecha), cinturón abajo en el centro; HUD compacto, hojas ajustadas y vista más cercana en pantallas pequeñas. Detalle: `docs/motor-tiempo-real-estado.md`, «Móvil y táctil». Probado en el navegador a 812 × 375 y 375 × 812, y dentro del marco girado de los teléfonos; 44/44 pruebas. **Falta:** que Nacho lo pruebe en su teléfono; decidir cómo enseñar en táctil la nota de cada habilidad. Ojo: NO poner avisos de «gira el teléfono» (decisión del 27-11: el marco lo gira solo).
+**Siguiente:** seguir con las figuras de los enemigos (abajo) en cuanto Nacho suba el tope de la clave de Pollinations.
+
 ## FASE 1 CERRADA y todo subido (5-12-2026, tarde, PC grande)
 - **Nacho da por terminada la fase 1 (motor).** Da por buenos: accesibilidad (9d), andar de los Borrados, carrera en diagonal de frente del héroe, registro de golpes y las propuestas del informe de simulación. Lo que el motor no sabe aplicar aún (estadísticas, reglas de objetos, armas y armaduras) va después.
 - **Dones: 10 % los normales y 15 % los raros** (decidido). En el motor: `RTR.DONES.pctRaro` y `raro:1` en el don (`rt-objetivos.js`, `elige`); los cinco de prueba son normales. Prueba automática nueva.
 - **Todo lo que abajo dice «sin subir» ESTÁ SUBIDO** a GitHub (main; comprobado el 5-12 por la tarde: nada pendiente tras `bd02231`), más esta tanda.
 - **En curso:** hojas de giro y fotogramas del Acechador, el Capataz y el Heraldo (mismos gestos que el Errante: reposo, 4 de andar, 3 de ataque, en las cinco vistas).
+
+## EN CURSO (parado por el tope de la clave de Pollinations) · Figuras del Acechador, el Capataz y el Heraldo (5-12-2026, tarde)
+Todo en `assets/pruebas/en/` (bocetos, no se suben). Guiones: `giros.py` (hojas de giro), `vistas.py` (lado y diagonales), `fotogramas.py` (m1-m4 andar, g1-g3 ataque; salta lo ya pintado, `--forzar --seed N` para repetir), `comun.py`, `recorta.ps1`, `ver.ps1` (láminas de revisión `rev-*.jpg`).
+- **Hechas las cinco vistas quietas de los tres** (`ref-<quien>-<vista>.jpg`). Heraldo sin luna ni Borrados arrodillados (estorban en cada fotograma); con alas de humo y hoz violeta.
+- **Fotogramas pintados (semilla 7):** Acechador 35/35, Capataz 35/35, Heraldo 15/35 (lado y frente enteros, espalda m1). **Faltan 20 del Heraldo**: la clave de Pollinations dio `KEY_BUDGET_EXHAUSTED` (saldo de la clave 0; la cuenta tiene 7,9). Nacho tiene que subir el tope de la clave en enter.pollinations.ai.
+- **A repetir con otras semillas** (revisado en `rev-*.jpg`): Capataz casi todo vale (flojos: espalda g2-g3 y el andar de espaldas, casi quieto; lado g3). Acechador: lado g1 y g2 (la guja sigue en alto), andar de frente, de espaldas y diagonal de frente (piernas casi quietas), andar en diagonal de espaldas m1-m4 (copió la falda negra y las botas del héroe: quitar la segunda referencia o describir las piernas). Heraldo: lado g2 (no cambia), frente g2 (la hoz pierde la hoja) y g3 (hoja suelta en el suelo).
+- **Motor ya preparado, SIN aplicar:** `assets/pruebas/en/motor-hojas.patch` (para `src/template/rt-pintura.js`): hojas `acechador-hoja.png`, `capataz-hoja.png`, `heraldo-hoja.png` (8 × 5 celdas de 150 × 264, como el Errante), tamaños en `ENEMIGO` (a ojo, por ajustar en partida) y el Heraldo pintado (arma en alto mientras prepara un golpe, siega con `e.golpe`). No aplicarlo hasta tener las tres hojas en `src/img/rt/`: si falta una imagen, el motor vuelve al dibujo por código.
+- **Para montar:** lista por filas (lado, frente, espalda, dfrente, despalda; columnas: ref, m1-m4, g1-g3) y `tools/figura-hoja.ps1 -Cols 8 -CeldaW 150 -CeldaH 264` (el recorte ya está probado con las vistas quietas: `refs-*.png`).
 
 ## BOCETOS DE ENEMIGOS ELEGIDOS (5-12-2026, Nacho desde el teléfono)
 Pintados con `assets/pruebas/bo/bocetos-enemigos.py` (2 por enemigo; referencia: el Borrado básico o la lámina del Heraldo). **Elegidos** (copias en `assets/pruebas/bo/elegido-*.jpg`): **Acechador** = el A de los pintados solo con texto (`boceto-acechador-libre_flux.2-klein-4b_s7`, elegido por Nacho el 5-12; los de referencia daban tres brazos o el brazo de arriba saliendo del hombro del fondo); **Capataz** = B (`boceto-capataz_…_s23`, «impresionante»); **Heraldo** = B (`boceto-heraldo_…_s23`, más épico: alas de humo, luna eclipsada, Borrados arrodillados). **Siguiente:** con ellos, hojas de giro (frente, lado, espalda) y luego sus fotogramas, como el brujo y el Errante.

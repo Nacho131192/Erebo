@@ -2,7 +2,9 @@
    Bucle de paso fijo, reloj, pausa y azar con semilla. NO conoce el canvas ni la página:
    quien arranca el motor le da dos funciones, paso(est,dt,entrada) para la lógica y dibuja(est,alfa) para pintar.
    - Entrada (fase 1): teclado, WASD y flechas, como un eje {x,y} de -1 a 1. La lógica la recibe en cada paso; no lee teclas por su cuenta.
-     Se usa la posición física de la tecla (e.code), así que vale igual en cualquier distribución de teclado. Táctil y mando: más adelante.
+     Se usa la posición física de la tecla (e.code), así que vale igual en cualquier distribución de teclado. Mando: más adelante.
+     TÁCTIL (2026-12-05): RT.palanca(x,y) pone el eje desde la palanca en pantalla (analógico, de -1 a 1; 0,0 la suelta) y RT.ataca(v)
+     hace de barra espaciadora mientras el dedo está en el botón de ataque. Los dibuja y los lee rt-ui.js.
      Fase 3: la barra espaciadora es «atacar» (entrada.atq, verdadero mientras está pulsada).
    - RT.termina() deja la partida parada para siempre (el héroe ha caído): ya no se puede reanudar, solo salir.
    - La lógica avanza PASOS veces por segundo, siempre con el mismo dt (decisión de Nacho: 30).
@@ -26,7 +28,10 @@ const teclas=new Set();
 const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3,
  /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) */
  KeyQ:10,KeyE:11,KeyR:12,KeyF:13};let cola=[];
-function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+let eje=null,dedo=false;   /* táctil: palanca y botón de ataque */
+function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}if(eje&&!x&&!y){x=eje.x;y=eje.y}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:dedo||teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+function palanca(x,y){eje=on&&!parado&&(x||y)?{x:+x||0,y:+y||0}:null}
+function ataca(v){dedo=!!v&&on&&!parado}
 addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space"||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
  if(HAB[e.code]!=null){if(!e.repeat)cola.push(HAB[e.code]);e.preventDefault();return}
@@ -55,9 +60,9 @@ function arranca(o){
  on=true;parado=false;motivo="";acum=0;ritmo={pasos:0,img:0,ms:0};
  if(document.hidden){parado=true;motivo="oculta";H.alCambiar(true,motivo)}else anda();
  pinta();return est}
-function para(){cancelAnimationFrame(raf);cola=[];teclas.clear();on=false;parado=false;est=null;H=null}
-function pausa(m){if(!on||parado)return;cola=[];teclas.clear();parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
-function termina(){if(!on)return;teclas.clear();parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
+function para(){cancelAnimationFrame(raf);cola=[];teclas.clear();eje=null;dedo=false;on=false;parado=false;est=null;H=null}
+function pausa(m){if(!on||parado)return;cola=[];teclas.clear();eje=null;dedo=false;parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
+function termina(){if(!on)return;teclas.clear();eje=null;dedo=false;parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
 function sigue(){if(!on||!parado||motivo==="fin"||document.hidden)return;parado=false;motivo="";acum=0;anda();H.alCambiar(false,"")}
 /* Se pausa sola al ocultar la pestaña o al irse a otra ventana. No se reanuda sola: lo decide el jugador. */
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pausa("oculta")});
@@ -65,5 +70,5 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();

@@ -4196,6 +4196,7 @@ body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}
 /* el botón flotante del tablero virtual no se enseña dentro de la expedición (el tablero y la mesa no se tocan) */
 body:has(#exped:not([hidden])) .tvfab{display:none}
 
+
 /* ---------- Motor en tiempo real · interfaz sobre el canvas (rt-ui.js) ---------- */
 #exped .exUi{position:absolute;inset:0;pointer-events:none;--tinta:#1d150e;--u:calc(min(88vh,640px)/100)}
 @supports (height:1cqh){#exped .exUi{--u:calc(min(88cqh,640px)/100)}}
@@ -4411,6 +4412,101 @@ body:has(#exped:not([hidden])) .tvfab{display:none}
 #exped .rtEl:hover,#exped .rtEl:focus-visible{opacity:.9}
 #exped .rtEl[aria-pressed="true"]{opacity:1;font-style:normal;font-weight:700;background-size:100% calc(var(--u)*1)}
 #exped .rtOpc .rtCas{font-size:calc(var(--u)*3.3)}
+
+/* ---------- MÓVIL (2026-12-05) ---------- */
+/* las hojas de pergamino no se salen de una pantalla estrecha (teléfono de pie): su ancho es 0,71 veces su alto */
+#exped .exUi{--u:calc(min(88vh,640px,134vw)/100)}
+@supports (height:1cqh){#exped .exUi{--u:calc(min(88cqh,640px,134cqw)/100)}}
+#exped .rtAyD{display:none}
+#exped .exUi[data-tactil] .rtAyK{display:none}
+#exped .exUi[data-tactil] .rtAyD{display:inline}
+#exped .rtTac[hidden],#exped .rtAtq[hidden]{display:none}
+#exped .rtObj{pointer-events:auto;cursor:pointer}
+#exped .rtObj.pleg h3,#exped .rtObj.pleg li.hecho,#exped .rtObj.pleg li.espera{display:none}
+#exped .rtObj.pleg::after{content:"…";display:block;font:400 18px/.6 "IM Fell English",Georgia,serif;opacity:.6}
+/* PANTALLA PEQUEÑA (teléfono tumbado o de pie, o una ventana pequeña): el HUD se compacta para no tapar el campo */
+@media (max-height:520px),(max-width:720px){
+ #exped .exUi{--u:calc(min(97vh,640px,134vw)/100)}
+ @supports (height:1cqh){#exped .exUi{--u:calc(min(97cqh,640px,134cqw)/100)}}
+ #exped .rtCab{left:max(12px,env(safe-area-inset-left,0px));top:max(7px,env(safe-area-inset-top,0px))}
+ #exped .rtCab b{font-size:calc(12px*var(--k,1));letter-spacing:.1em}
+ #exped .rtCab i{display:none}
+ #exped .rtVida{left:max(12px,env(safe-area-inset-left,0px));top:calc(max(7px,env(safe-area-inset-top,0px)) + 18px)}
+ #exped .rtVN{font-size:calc(12px*var(--k,1));margin-bottom:2px}
+ #exped .rtVida svg{width:150px;height:13px}
+ #exped .rtVT{font-size:calc(11px*var(--k,1));margin-top:2px}
+ #exped .rtPod{margin-top:4px}#exped .rtPod span{display:none}#exped .rtPod svg{width:9px;height:12px}
+ #exped .rtEst{left:max(12px,env(safe-area-inset-left,0px));top:calc(max(7px,env(safe-area-inset-top,0px)) + 86px);gap:5px;flex-wrap:wrap;max-width:44vw}
+ #exped .rtEst span{font-size:calc(11px*var(--k,1));padding:2px 7px 3px}
+ #exped .rtPausa{width:44px;height:44px;right:max(10px,env(safe-area-inset-right,0px));top:max(6px,env(safe-area-inset-top,0px))}
+ #exped .rtObj{right:max(12px,env(safe-area-inset-right,0px));top:calc(max(6px,env(safe-area-inset-top,0px)) + 50px);width:min(44vw,250px)}
+ #exped .rtObj h3{font-size:calc(10px*var(--k,1));margin:5px 0 1px}
+ #exped .rtObj li{font-size:calc(12.5px*var(--k,1));line-height:1.2}
+ #exped .rtObj li b{font-size:calc(11.5px*var(--k,1))}
+ #exped .rtAviso{top:52px;font-size:calc(15px*var(--k,1));max-width:46%}
+ #exped .rtJefe{top:7px;width:min(300px,34vw)}
+ #exped .rtJefe b{font-size:12px}#exped .rtJefe svg{height:12px;margin:3px 0 2px}#exped .rtJefe i{font-size:11px}
+ #exped .rtAyuda{font-size:13px;white-space:normal;width:64%;text-align:center;bottom:max(96px,env(safe-area-inset-bottom,0px))}
+ #exped .rtAyuda b{font-size:12px}
+ #exped .rtDev{display:none}
+ /* con teclado y ratón en una ventana pequeña: barra y cinturón más chicos */
+ #exped .exUi:not([data-tactil]) .rtHab{gap:6px;bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ #exped .exUi:not([data-tactil]) .rtHb{width:78px}
+ #exped .exUi:not([data-tactil]) .rtHb>svg{width:44px;height:44px}
+ #exped .exUi:not([data-tactil]) .rtHb kbd{margin-left:-30px;width:17px;height:17px;font-size:10px;line-height:17px}
+ #exped .exUi:not([data-tactil]) .rtHb em{top:13px;font-size:16px}
+ #exped .exUi:not([data-tactil]) .rtHb>b{font-size:10.5px;margin-top:3px}
+ #exped .exUi:not([data-tactil]) .rtCin{left:12px;gap:4px;bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ #exped .exUi:not([data-tactil]) .rtCb{min-height:22px;font-size:12px;padding:2px 9px 2px 3px;gap:6px}
+ #exped .exUi:not([data-tactil]) .rtCb kbd{width:17px;height:17px;font-size:10px;line-height:17px}
+}
+/* teléfono de pie: la barra del jefe y los avisos bajan, que arriba no caben junto a la vida y los objetivos */
+@media (max-width:520px){
+ #exped .rtJefe{top:118px;width:62vw}
+ #exped .rtAviso{top:170px;max-width:84%}
+ #exped .rtObj{width:min(48vw,250px)}
+}
+/* CONTROLES TÁCTILES: manchas de tinta translúcidas. --b = tamaño de un botón pequeño */
+#exped .exUi[data-tactil]{--b:clamp(44px,13vmin,62px);--mi:max(16px,env(safe-area-inset-left,0px));--md:max(16px,env(safe-area-inset-right,0px));--mb:max(14px,env(safe-area-inset-bottom,0px))}
+#exped .rtTac{position:absolute;left:0;bottom:0;width:46%;height:66%;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#exped .rtPal{position:absolute;left:calc(var(--mi) + var(--b)*1.15);top:calc(100% - var(--mb) - var(--b)*1.15);width:calc(var(--b)*2.3);height:calc(var(--b)*2.3);margin:calc(var(--b)*-1.15) 0 0 calc(var(--b)*-1.15);pointer-events:none;opacity:.5;transition:opacity .15s}
+#exped .rtPal.on{opacity:.85}
+#exped .rtPal>svg{display:block;width:100%;height:100%;overflow:visible}
+#exped .rtPal>svg path{fill:rgba(239,227,198,.2);stroke:#1d150e;stroke-width:1.6;stroke-opacity:.6;stroke-dasharray:5 3.5}
+#exped .rtPal i{position:absolute;left:50%;top:50%;width:var(--b);height:var(--b);margin:calc(var(--b)*-.5) 0 0 calc(var(--b)*-.5)}
+#exped .rtPal i svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(40,26,10,.3))}
+#exped .rtPal i path{fill:#1d150e;fill-opacity:.55;stroke:#efe3c6;stroke-width:1.6;stroke-opacity:.6}
+#exped .rtAtq{all:unset;box-sizing:border-box;position:absolute;right:var(--md);bottom:var(--mb);width:calc(var(--b)*1.55);height:calc(var(--b)*1.55);opacity:.56;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;transition:opacity .1s,transform .1s}
+#exped .rtAtq svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(40,26,10,.3))}
+#exped .rtAtM{fill:#7a1f14}
+#exped .rtAtI{fill:none;stroke:#efe3c6;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#exped .rtAtq.on{opacity:.92;transform:scale(.93)}
+#exped .rtAtq:focus-visible{outline:2px dashed #1d150e;outline-offset:3px;border-radius:50%}
+/* habilidades: solo el medallón, en arco alrededor del ataque (1 abajo a su izquierda … 4 encima de él) */
+#exped .exUi[data-tactil] .rtHab{left:auto;right:0;bottom:0;width:0;height:0;transform:none;display:block}
+#exped .exUi[data-tactil] .rtHab[hidden]{display:none}
+#exped .exUi[data-tactil] .rtHb{position:absolute;width:var(--b);height:var(--b);opacity:.72;touch-action:manipulation}
+#exped .exUi[data-tactil] .rtHb:nth-child(1){right:calc(var(--md) + var(--b)*2.03);bottom:calc(var(--mb) + var(--b)*.28)}
+#exped .exUi[data-tactil] .rtHb:nth-child(2){right:calc(var(--md) + var(--b)*1.74);bottom:calc(var(--mb) + var(--b)*1.23)}
+#exped .exUi[data-tactil] .rtHb:nth-child(3){right:calc(var(--md) + var(--b)*.99);bottom:calc(var(--mb) + var(--b)*1.88)}
+#exped .exUi[data-tactil] .rtHb:nth-child(4){right:calc(var(--md) + var(--b)*0);bottom:calc(var(--mb) + var(--b)*2.02)}
+#exped .exUi[data-tactil] .rtHb>svg{width:var(--b);height:var(--b)}
+#exped .exUi[data-tactil] .rtHb:hover>svg,#exped .exUi[data-tactil] .rtHb:focus-visible>svg{transform:none}
+#exped .exUi[data-tactil] .rtHb:active{opacity:1}
+#exped .exUi[data-tactil] .rtHb kbd,#exped .exUi[data-tactil] .rtHb>b,#exped .exUi[data-tactil] .rtHbT{display:none}
+#exped .exUi[data-tactil] .rtHb em{top:calc(var(--b)*.31);font-size:calc(var(--b)*.36)}
+#exped .exUi[data-tactil] .rtHb>i{position:absolute;left:0;right:0;bottom:calc(var(--b)*.02);justify-content:center;margin:0;pointer-events:none}
+#exped .exUi[data-tactil] .rtHb[data-e^="recarga"],#exped .exUi[data-tactil] .rtHb[data-e^="sinpoder"]{opacity:.5}
+/* cinturón: una fila corta abajo en el centro */
+#exped .exUi[data-tactil] .rtCin{left:50%;transform:translateX(-50%);flex-direction:row;gap:6px;bottom:var(--mb);max-width:calc(100% - var(--b)*7.4)}
+#exped .exUi[data-tactil] .rtCb{opacity:.76;min-height:30px;padding:3px 10px;font-size:12.5px;min-width:0;touch-action:manipulation}
+#exped .exUi[data-tactil] .rtCb:hover,#exped .exUi[data-tactil] .rtCb:focus-visible{transform:none}
+#exped .exUi[data-tactil] .rtCb:active{opacity:1}
+#exped .exUi[data-tactil] .rtCb kbd,#exped .exUi[data-tactil] .rtCb.vacio{display:none}
+#exped .exUi[data-tactil] .rtCb>b{overflow:hidden;text-overflow:ellipsis;max-width:18vw}
+@media (max-width:520px){#exped .exUi[data-tactil] .rtCin{bottom:calc(var(--mb) + var(--b)*3.3);max-width:92%}#exped .exUi[data-tactil] .rtCb>b{max-width:26vw}}
+#exped .exUi[data-tactil] .rtAyuda{bottom:calc(var(--mb) + var(--b)*3.4)}
+@media (prefers-reduced-motion:reduce){#exped .rtPal,#exped .rtAtq{transition:none}}
 
 </style>
 
@@ -13024,7 +13120,9 @@ return{build,fit,focus,tick,cumplir,enMision,leave(){if(built){hot(-1);clearInte
    Bucle de paso fijo, reloj, pausa y azar con semilla. NO conoce el canvas ni la página:
    quien arranca el motor le da dos funciones, paso(est,dt,entrada) para la lógica y dibuja(est,alfa) para pintar.
    - Entrada (fase 1): teclado, WASD y flechas, como un eje {x,y} de -1 a 1. La lógica la recibe en cada paso; no lee teclas por su cuenta.
-     Se usa la posición física de la tecla (e.code), así que vale igual en cualquier distribución de teclado. Táctil y mando: más adelante.
+     Se usa la posición física de la tecla (e.code), así que vale igual en cualquier distribución de teclado. Mando: más adelante.
+     TÁCTIL (2026-12-05): RT.palanca(x,y) pone el eje desde la palanca en pantalla (analógico, de -1 a 1; 0,0 la suelta) y RT.ataca(v)
+     hace de barra espaciadora mientras el dedo está en el botón de ataque. Los dibuja y los lee rt-ui.js.
      Fase 3: la barra espaciadora es «atacar» (entrada.atq, verdadero mientras está pulsada).
    - RT.termina() deja la partida parada para siempre (el héroe ha caído): ya no se puede reanudar, solo salir.
    - La lógica avanza PASOS veces por segundo, siempre con el mismo dt (decisión de Nacho: 30).
@@ -13048,7 +13146,10 @@ const teclas=new Set();
 const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3,
  /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) */
  KeyQ:10,KeyE:11,KeyR:12,KeyF:13};let cola=[];
-function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+let eje=null,dedo=false;   /* táctil: palanca y botón de ataque */
+function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}if(eje&&!x&&!y){x=eje.x;y=eje.y}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:dedo||teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+function palanca(x,y){eje=on&&!parado&&(x||y)?{x:+x||0,y:+y||0}:null}
+function ataca(v){dedo=!!v&&on&&!parado}
 addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space"||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
  if(HAB[e.code]!=null){if(!e.repeat)cola.push(HAB[e.code]);e.preventDefault();return}
@@ -13077,9 +13178,9 @@ function arranca(o){
  on=true;parado=false;motivo="";acum=0;ritmo={pasos:0,img:0,ms:0};
  if(document.hidden){parado=true;motivo="oculta";H.alCambiar(true,motivo)}else anda();
  pinta();return est}
-function para(){cancelAnimationFrame(raf);cola=[];teclas.clear();on=false;parado=false;est=null;H=null}
-function pausa(m){if(!on||parado)return;cola=[];teclas.clear();parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
-function termina(){if(!on)return;teclas.clear();parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
+function para(){cancelAnimationFrame(raf);cola=[];teclas.clear();eje=null;dedo=false;on=false;parado=false;est=null;H=null}
+function pausa(m){if(!on||parado)return;cola=[];teclas.clear();eje=null;dedo=false;parado=true;motivo=m||"jugador";cancelAnimationFrame(raf);pinta();H.alCambiar(true,motivo)}
+function termina(){if(!on)return;teclas.clear();eje=null;dedo=false;parado=true;motivo="fin";cancelAnimationFrame(raf);pinta()}
 function sigue(){if(!on||!parado||motivo==="fin"||document.hidden)return;parado=false;motivo="";acum=0;anda();H.alCambiar(false,"")}
 /* Se pausa sola al ocultar la pestaña o al irse a otra ventana. No se reanuda sola: lo decide el jugador. */
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pausa("oculta")});
@@ -13087,7 +13188,7 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();
 
 /* MOTOR EN TIEMPO REAL · REGLAS Y CIFRAS (fases 1-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md, apartado 4.
@@ -14408,11 +14509,11 @@ return{inicia,paso,modelo,resumen,elige,oferta,masDones};
      las marcas del suelo (zona), los números y salpicaduras (efecto) y la figura del Heraldo, y queda como reserva si las imágenes no cargan.
    API: RTD.ajusta(canvas) · RTD.pinta(est,alfa) · RTD.ASPECTO · RTD.vista(). */
 const RTD=(()=>{
-const ALTO=720,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
+const ALTO0=720,ESC_MIN=.7,ANCHO_MIN=620,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
 const BW=1500,BH=1100;   /* tamaño de la baldosa de suelo, en unidades de mundo */
 const QUIETO=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TACTIL=matchMedia("(pointer:coarse)").matches;
-let cv=null,c=null,W=0,H=0,dpr=1,esc=1,suelo=null,velo=null,K=0,ojo={x:0,y:0,x0:0,y0:0,vw:0,vh:0};
+let ALTO=ALTO0,cv=null,c=null,W=0,H=0,dpr=1,esc=1,suelo=null,velo=null,K=0,ojo={x:0,y:0,x0:0,y0:0,vw:0,vh:0};
 const GEO=new Map(),SPR=new Map(),SPR_R=72,SPR_F=4,SPR_V=3;
 const ruido=(s,k)=>{const v=Math.sin(s*127.1+k*311.7)*43758.5453;return(v-Math.floor(v))*2-1};
 function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -14420,7 +14521,9 @@ function ajusta(canvas){
  cv=canvas;c=cv.getContext("2d");W=cv.clientWidth|0;H=cv.clientHeight|0;if(!W||!H)return false;
  dpr=Math.min(window.devicePixelRatio||1,TACTIL?1.5:2);
  const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;suelo=velo=null;SPR.clear()}
- esc=H/ALTO;return true}
+ /* MÓVIL (2026-12-05): en una pantalla baja (un teléfono tumbado) la vista se acerca para que las figuras no queden diminutas (ESC_MIN),
+    y en una estrecha (teléfono de pie) se aleja lo justo para que quepan ANCHO_MIN unidades de ancho. ALTO deja de ser fijo: es lo que se ve de alto. */
+ esc=Math.min(Math.max(H/ALTO0,ESC_MIN),W/ANCHO_MIN);ALTO=H/esc;return true}
 
 /* ---------- trazo y aguada ---------- */
 /* curva cerrada y suave que pasa cerca de los puntos P */
@@ -14763,7 +14866,7 @@ function pinta(est,alfa){
  for(const f of F)if(f.tipo!=="muerte"&&seVe(f.x,f.y,f.m||90))efecto(f);
  c.setTransform(1,0,0,1,0,0);c.drawImage(velo,0,0);flechas(est);
 }
-return{ALTO,ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
+return{get ALTO(){return ALTO},ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
 })();
 
 /* MOTOR EN TIEMPO REAL · PINTURA (fase 9a, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
@@ -15082,6 +15185,13 @@ return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toc
    API: RTU.monta(el,{alPausar,alSeguir,alSalir,alElegir,alAuto}) · RTU.elige(fichas) · RTU.pausa(on,motivo) · RTU.fin(datos) · RTU.cierra()
         · RTU.vida(heroe) · RTU.auto(on) · RTU.rotulo(titulo,sub) · RTU.ayuda(on) · RTU.dev(on,extra) · RTU.foco(). */
 const RTU=(()=>{
+/* TÁCTIL (2026-12-05, Nacho: «un menú táctil como cualquier juego, con botones semitransparentes»). Con pantalla táctil (o al primer toque)
+   .exUi lleva data-tactil y aparecen: la PALANCA (zona .rtTac, abajo a la izquierda: nace donde se apoya el dedo; analógica) y el BOTÓN DE ATAQUE
+   (.rtAtq, abajo a la derecha: mientras se pulsa, ataca). Las habilidades (.rtHab) pasan a un arco alrededor del ataque, solo con su medallón,
+   y el cinturón (.rtCin) a una fila corta abajo en el centro. Todo son manchas de tinta translúcidas (rt-ui.css), no botones.
+   Avisa a expedicion.js con cb.alEje(x,y) y cb.alAtq(v), que lo pasan a RT.palanca y RT.ataca. */
+const TAC0=matchMedia("(pointer:coarse)").matches||(navigator.maxTouchPoints>0&&matchMedia("(hover:none)").matches);
+let TAC=false,sueltaTac=()=>{};
 let E=null,cb={},tDev=0,tAv=0,modo="",hpV=-1,autoOn=false,objV="",habV="",podV="",habM=null;
 const q=s=>E.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -15104,7 +15214,9 @@ const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
 <div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
-<p class="rtAyuda fuera">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</p>
+<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades</span></p>
+<div class="rtTac" hidden aria-hidden="true"><div class="rtPal"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><i><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg></i></div></div>
+<button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
 <div class="rtHab" hidden></div>
 <div class="rtCin" hidden></div>
 <div class="rtJefe" hidden><b></b><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtJc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtJR" x="0" y="0" width="260" height="21" clip-path="url(#rtJc)"/><path class="rtVM" d="${BARRA}"/></svg><i role="status"></i></div>
@@ -15124,26 +15236,50 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
   else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
   else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
+ montaTac();
  /* fase 9b: el volumen se oye mientras se arrastra */
  E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
+/* TÁCTIL: palanca que nace donde se apoya el dedo y botón de ataque. Con punteros (valen dedo, lápiz y ratón), cada uno con su dedo */
+function montaTac(){const Z=q(".rtTac"),P=q(".rtPal"),N=P.querySelector("i"),A=q(".rtAtq");let pid=null,ox=0,oy=0,aid=null;
+ const radio=()=>P.offsetWidth*.42||40;
+ const mueve=e=>{if(e.pointerId!==pid)return;let dx=e.clientX-ox,dy=e.clientY-oy;const r=radio(),l=Math.hypot(dx,dy)||1;if(l>r){dx*=r/l;dy*=r/l}
+  N.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)";const m=Math.min(1,l/r);
+  /* zona muerta del 18 %; a partir del 75 % del recorrido ya va a toda velocidad */
+  if(m<.18)cb.alEje&&cb.alEje(0,0);else{const k=Math.min(1,m/.75)/l;cb.alEje&&cb.alEje((e.clientX-ox)*k,(e.clientY-oy)*k)}};
+ const fuera=e=>{if(e&&e.pointerId!==pid)return;pid=null;P.classList.remove("on");P.style.left=P.style.top="";N.style.transform="";cb.alEje&&cb.alEje(0,0)};
+ Z.addEventListener("pointerdown",e=>{if(pid!=null)return;pid=e.pointerId;try{Z.setPointerCapture(pid)}catch(x){}const r=Z.getBoundingClientRect();ox=e.clientX;oy=e.clientY;
+  P.style.left=(ox-r.left)+"px";P.style.top=(oy-r.top)+"px";P.classList.add("on");e.preventDefault()});
+ Z.addEventListener("pointermove",mueve);Z.addEventListener("pointerup",fuera);Z.addEventListener("pointercancel",fuera);Z.addEventListener("lostpointercapture",fuera);
+ const pega=v=>{A.classList.toggle("on",v);cb.alAtq&&cb.alAtq(v)};
+ A.addEventListener("pointerdown",e=>{if(aid!=null)return;aid=e.pointerId;try{A.setPointerCapture(aid)}catch(x){}pega(true);e.preventDefault()});
+ const alza=e=>{if(e&&e.pointerId!==aid)return;aid=null;pega(false)};
+ A.addEventListener("pointerup",alza);A.addEventListener("pointercancel",alza);A.addEventListener("lostpointercapture",alza);
+ A.addEventListener("contextmenu",e=>e.preventDefault());Z.addEventListener("contextmenu",e=>e.preventDefault());
+ sueltaTac=()=>{fuera();alza()};
+ /* la lista de objetivos se pliega y se despliega al tocarla (en una pantalla pequeña tapa mucho) */
+ q(".rtObj").addEventListener("click",e=>e.currentTarget.classList.toggle("pleg"));
+ tactil(TAC0);if(!TAC0)addEventListener("touchstart",()=>tactil(true),{once:true,passive:true})}
+/* pone o quita el modo táctil; los controles solo se ven con la partida en marcha (con la vida a la vista) */
+function tactil(on){TAC=!!on;if(!E)return;if(TAC)E.dataset.tactil="1";else delete E.dataset.tactil;verTac()}
+function verTac(){if(!E)return;const v=!TAC||!!modo||q(".rtVida").hidden;q(".rtTac").hidden=v;q(".rtAtq").hidden=v;if(v)sueltaTac()}
 /* enseña la hoja con un contenido; «tipo» cambia el velo (la elección no deja ver el campo) */
-function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;
+function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;verTac();
  const f=foco&&q(foco);if(f)f.focus({preventScroll:true})}
-function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true}
+function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true;verTac()}
 function casilla(){return`<button class="rtCas" type="button" role="checkbox" aria-checked="${autoOn}" data-rt="auto">${CAJA}<span>Ataque automático</span></button>`}
 function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribute("aria-checked",autoOn)}
 /* fase 9b: sonido sí o no, y su volumen (0 a 100) */
 let sonOn=true,volV=70;
 function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
 function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
-function pausa(on,motivo){if(!E)return;if(on&&motivo)ultMot=motivo;
+function pausa(on,motivo){if(!E)return;if(on)sueltaTac();if(on&&motivo)ultMot=motivo;
  if(!on){if(modo==="pausa"||modo==="opciones"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */
  hoja("pausa",`<h2 id="rtPT">En pausa</h2><p class="rtPM">${esc(MOTIVO[motivo]||MOTIVO.jugador)}</p>
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">Abandonar la misión</button>
 <button class="rtLink" type="button" data-rt="opciones">Opciones</button>
-${casilla()}${casillaSon()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
+${casilla()}${casillaSon()}<small>Sin marcar, se ataca con ${TAC?"la mancha grande de la derecha":"la barra espaciadora"}.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
 /* 9d · ACCESIBILIDAD (2026-12-05): hoja «Opciones», que se abre desde la pausa. AJ = opciones actuales (las guarda expedicion.js en psn-rt-v1).
    ajustes(o) las aplica a la interfaz: --k (tamaño del texto del HUD) y atributos data-contraste, data-dalt y data-quieto en .exUi. */
 let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1},ultMot="jugador";
@@ -15158,7 +15294,7 @@ function opciones(){if(!E)return;
 ${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
-function elige(F){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
+function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
 <div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${f.vida*RTR.COMBATE.herida} · Acierto ${Math.round(f.acierto*100)} % · Esquiva ${Math.round(f.esquiva*100)} %</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="mapas">Elegir otro mapa</button>`,".rtHer")}
@@ -15170,7 +15306,7 @@ function dones(o){if(!E||!o)return;
 <button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
-function mapas(M){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
+function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Adónde?</h2><p class="rtPM">Elige el mapa de esta salida.</p>
 <div class="rtLista">${M.map(m=>`<button class="rtHer" type="button" data-rt="mapa" data-id="${esc(m.id)}"><b>${esc(m.nombre)}</b><i>${esc(m.nota||"")}</i>${m.encargos?`<small>${m.encargos===1?"Un encargo vuestro puede cumplirse aquí":m.encargos+" encargos vuestros pueden cumplirse aquí"}</small>`:""}</button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="camp">Campañas y misiones</button>
@@ -15199,7 +15335,7 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
-function vida(h){if(!E||!h||h.hp===hpV)return;hpV=h.hp;const v=q(".rtVida");v.hidden=false;
+function vida(h){if(!E||!h||h.hp===hpV)return;hpV=h.hp;const v=q(".rtVida");v.hidden=false;verTac();
  q(".rtVN").textContent=h.nombre;q(".rtVR").setAttribute("width",(260*Math.max(0,h.hp)/h.hpMax).toFixed(1));
  q(".rtVT").textContent="Vida "+Math.max(0,h.hp)+" / "+h.hpMax;v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
 /* fase 5: barra de habilidades y Poder. m = lo que devuelve RTH.modelo(); null la esconde */
@@ -15239,7 +15375,7 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{tactil,esTactil:()=>TAC,ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();
 
 /* EXPEDICIONES · vista #exped (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -15308,7 +15444,7 @@ function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* e
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
  aplica();   /* una campanilla, para oír el volumen nuevo */
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */

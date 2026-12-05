@@ -26,7 +26,7 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 | Fase | Qué incluye | Estado |
 |---|---|---|
 | **0 · Esqueleto** | Vista `#exped`, canvas a pantalla completa, bucle de juego, pausa, volver al hub | ✅ Hecha |
-| **1 · Movimiento** | Héroe con teclado, cámara, mapa grande con muros y obstáculos | ✅ Hecha (sin palanca táctil: el móvil se deja para el final) |
+| **1 · Movimiento** | Héroe con teclado, cámara, mapa grande con muros y obstáculos | ✅ Hecha (palanca táctil añadida el 2026-12-05: apartado «Móvil y táctil») |
 | **2 · Enemigos** | Borrados que aparecen, persiguen rodeando muros y no se amontonan; 200 a la vez | ✅ Hecha |
 | **3 · Combate** | Elegir héroe, atacar, daño, muerte de enemigos y del héroe | ✅ Hecha (equilibrio provisional) |
 | **4 · Mapa de datos y objetivos** | Misión principal y secundaria, salida, victoria y derrota | ✅ Hecha |
@@ -178,6 +178,17 @@ Qué hay en el motor (`rt-pintura.js`, imágenes en `src/img/rt/`, 7 MB, sin inc
 **Sin hacer de lo hablado:** el tajo **no** frena al héroe (en la prueba sí lo paraba; en el motor habría que tocar el movimiento y con el ataque automático iría a trompicones: por decidir con Nacho). Las huellas del héroe ya no se pintan.
 
 ---
+
+### Móvil y táctil ✅ (2026-12-05; falta probarlo en un teléfono de verdad)
+Pedido de Nacho: «responsive» y «un menú táctil como cualquier juego, con botones semitransparentes para que no tapen demasiado».
+- **Cuándo se activa:** con pantalla táctil (`pointer:coarse`) o al primer toque; `.exUi` lleva `data-tactil` (`RTU.tactil(on)`, `RTU.esTactil()`).
+- **Palanca** (`.rtTac`, mitad izquierda, dos tercios de abajo): nace donde se apoya el dedo; analógica, con zona muerta del 18 % y velocidad plena desde el 75 % del recorrido. Llama a `RT.palanca(x,y)`.
+- **Ataque** (`.rtAtq`, mancha roja abajo a la derecha): mientras se pulsa, hace de barra espaciadora (`RT.ataca(v)`). El ataque automático sigue en la pausa.
+- **Habilidades:** los mismos medallones, sin nombre ni tecla, en arco alrededor del ataque (1 abajo a su izquierda … 4 encima). **Cinturón:** fila corta abajo en el centro. Las notas de ayuda al pasar el ratón no salen en táctil (pendiente decidir cómo enseñarlas).
+- **Todo son manchas de tinta translúcidas** (el `BLOT` de la pausa), no botones; tamaño `--b` = entre 44 y 62 px según la pantalla. Se esconden con cualquier hoja abierta.
+- **Pantalla pequeña** (alto ≤ 520 px o ancho ≤ 720 px, también con ratón): HUD compacto, la lista de objetivos se pliega al tocarla, las hojas de pergamino se ajustan al ancho, y la vista se acerca (`rt-dibujo.js`: escala mínima 0,7; en pantallas estrechas caben al menos 620 unidades de ancho; `ALTO` ya no es fijo).
+- **Teléfonos:** siguen entrando por el marco girado de `final-tpl.html` (2026-11-27: todo en horizontal, **sin pedir que se gire nada**); dentro de él los punteros llegan ya girados. Probado arrastrando la palanca dentro del marco.
+- Archivos: `rt-nucleo.js` (entrada), `rt-ui.js` (`montaTac`, `verTac`), `rt-ui.css` (final: «MÓVIL»), `rt-dibujo.js` (`ajusta`), `expedicion.js` (`alEje`, `alAtq`).
 
 ## 4. Lo que falta, fase a fase
 

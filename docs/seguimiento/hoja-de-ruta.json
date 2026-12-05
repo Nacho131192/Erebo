@@ -121,6 +121,12 @@
           "tag": "",
           "done": false,
           "text": "Partida entera a mano. Jugar una expedición completa de principio a fin y apuntar todo lo que chirríe. Por qué: ninguna fase se ha jugado entera todavía; todo se ha probado con guiones. Estado: pendiente. (Origen: motor) CERRADO el 5-12-2026: Nacho, tras jugarlo, dice que el motor funciona y da la fase 1 por terminada. Lo que el motor aún no sabe hacer (estadísticas y reglas de objetos, armas y armaduras sin efecto) no es de esta fase: se añadirá después, en las fases de pendientes del motor y de equipo."
+        },
+        {
+          "id": "f1-movil",
+          "tag": "",
+          "done": true,
+          "text": "Móvil: controles táctiles y pantalla pequeña. Qué es: en un teléfono (o cualquier pantalla táctil) el juego se maneja con una palanca que nace donde se apoya el dedo en la mitad izquierda, una mancha grande abajo a la derecha para atacar (se mantiene pulsada) y las cuatro habilidades en arco alrededor de ella; el cinturón queda en una fila corta abajo en el centro. Todo son manchas de tinta translúcidas para tapar poco. Además el HUD (vida, Poder, objetivos, jefe, avisos) se encoge en pantallas pequeñas, la lista de objetivos se pliega al tocarla, las hojas de pergamino no se salen de la pantalla y la vista se acerca para que las figuras no queden diminutas. Por qué: Nacho pidió poder abrirlo en el móvil «como cualquier juego». Estado: hecho el 5-12-2026 y probado en el navegador a tamaño de teléfono, tumbado y de pie, también dentro del marco que gira la página en los teléfonos (el de noviembre: todo en horizontal sin pedir que se gire nada). Falta probarlo en un teléfono de verdad. Las notas de ayuda de cada habilidad no salen en táctil (iban al pasar el ratón): pendiente decidir cómo enseñarlas. El resto de vistas (pueblo, Taberna, Tienda…) ya se adaptaban al teléfono con ese marco. (Origen: Nacho, 5-12-2026)"
         }
       ],
       "done_when": "Una partida completa jugada a mano sin errores, con las cifras de la 9c validadas por Nacho y las pruebas automáticas en verde.",
@@ -739,7 +745,7 @@
           "id": "f11-4",
           "tag": "",
           "done": false,
-          "text": "Plataformas. Windows primero; Linux y Steam Deck después; móvil fuera del 1.0. Estado: propuesta. (Origen: hoja anterior)"
+          "text": "Plataformas. Windows primero; Linux y Steam Deck después; móvil fuera del 1.0. Estado: propuesta. (Origen: hoja anterior) Nota del 5-12-2026: la versión web ya se puede jugar en el móvil con controles táctiles (fase 1); lo que sigue fuera del 1.0 es publicarlo como aplicación de móvil."
         },
         {
           "id": "f11-5",

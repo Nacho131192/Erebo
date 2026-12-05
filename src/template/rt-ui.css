@@ -213,3 +213,98 @@
 #exped .rtEl:hover,#exped .rtEl:focus-visible{opacity:.9}
 #exped .rtEl[aria-pressed="true"]{opacity:1;font-style:normal;font-weight:700;background-size:100% calc(var(--u)*1)}
 #exped .rtOpc .rtCas{font-size:calc(var(--u)*3.3)}
+
+/* ---------- MÓVIL (2026-12-05) ---------- */
+/* las hojas de pergamino no se salen de una pantalla estrecha (teléfono de pie): su ancho es 0,71 veces su alto */
+#exped .exUi{--u:calc(min(88vh,640px,134vw)/100)}
+@supports (height:1cqh){#exped .exUi{--u:calc(min(88cqh,640px,134cqw)/100)}}
+#exped .rtAyD{display:none}
+#exped .exUi[data-tactil] .rtAyK{display:none}
+#exped .exUi[data-tactil] .rtAyD{display:inline}
+#exped .rtTac[hidden],#exped .rtAtq[hidden]{display:none}
+#exped .rtObj{pointer-events:auto;cursor:pointer}
+#exped .rtObj.pleg h3,#exped .rtObj.pleg li.hecho,#exped .rtObj.pleg li.espera{display:none}
+#exped .rtObj.pleg::after{content:"…";display:block;font:400 18px/.6 "IM Fell English",Georgia,serif;opacity:.6}
+/* PANTALLA PEQUEÑA (teléfono tumbado o de pie, o una ventana pequeña): el HUD se compacta para no tapar el campo */
+@media (max-height:520px),(max-width:720px){
+ #exped .exUi{--u:calc(min(97vh,640px,134vw)/100)}
+ @supports (height:1cqh){#exped .exUi{--u:calc(min(97cqh,640px,134cqw)/100)}}
+ #exped .rtCab{left:max(12px,env(safe-area-inset-left,0px));top:max(7px,env(safe-area-inset-top,0px))}
+ #exped .rtCab b{font-size:calc(12px*var(--k,1));letter-spacing:.1em}
+ #exped .rtCab i{display:none}
+ #exped .rtVida{left:max(12px,env(safe-area-inset-left,0px));top:calc(max(7px,env(safe-area-inset-top,0px)) + 18px)}
+ #exped .rtVN{font-size:calc(12px*var(--k,1));margin-bottom:2px}
+ #exped .rtVida svg{width:150px;height:13px}
+ #exped .rtVT{font-size:calc(11px*var(--k,1));margin-top:2px}
+ #exped .rtPod{margin-top:4px}#exped .rtPod span{display:none}#exped .rtPod svg{width:9px;height:12px}
+ #exped .rtEst{left:max(12px,env(safe-area-inset-left,0px));top:calc(max(7px,env(safe-area-inset-top,0px)) + 86px);gap:5px;flex-wrap:wrap;max-width:44vw}
+ #exped .rtEst span{font-size:calc(11px*var(--k,1));padding:2px 7px 3px}
+ #exped .rtPausa{width:44px;height:44px;right:max(10px,env(safe-area-inset-right,0px));top:max(6px,env(safe-area-inset-top,0px))}
+ #exped .rtObj{right:max(12px,env(safe-area-inset-right,0px));top:calc(max(6px,env(safe-area-inset-top,0px)) + 50px);width:min(44vw,250px)}
+ #exped .rtObj h3{font-size:calc(10px*var(--k,1));margin:5px 0 1px}
+ #exped .rtObj li{font-size:calc(12.5px*var(--k,1));line-height:1.2}
+ #exped .rtObj li b{font-size:calc(11.5px*var(--k,1))}
+ #exped .rtAviso{top:52px;font-size:calc(15px*var(--k,1));max-width:46%}
+ #exped .rtJefe{top:7px;width:min(300px,34vw)}
+ #exped .rtJefe b{font-size:12px}#exped .rtJefe svg{height:12px;margin:3px 0 2px}#exped .rtJefe i{font-size:11px}
+ #exped .rtAyuda{font-size:13px;white-space:normal;width:64%;text-align:center;bottom:max(96px,env(safe-area-inset-bottom,0px))}
+ #exped .rtAyuda b{font-size:12px}
+ #exped .rtDev{display:none}
+ /* con teclado y ratón en una ventana pequeña: barra y cinturón más chicos */
+ #exped .exUi:not([data-tactil]) .rtHab{gap:6px;bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ #exped .exUi:not([data-tactil]) .rtHb{width:78px}
+ #exped .exUi:not([data-tactil]) .rtHb>svg{width:44px;height:44px}
+ #exped .exUi:not([data-tactil]) .rtHb kbd{margin-left:-30px;width:17px;height:17px;font-size:10px;line-height:17px}
+ #exped .exUi:not([data-tactil]) .rtHb em{top:13px;font-size:16px}
+ #exped .exUi:not([data-tactil]) .rtHb>b{font-size:10.5px;margin-top:3px}
+ #exped .exUi:not([data-tactil]) .rtCin{left:12px;gap:4px;bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ #exped .exUi:not([data-tactil]) .rtCb{min-height:22px;font-size:12px;padding:2px 9px 2px 3px;gap:6px}
+ #exped .exUi:not([data-tactil]) .rtCb kbd{width:17px;height:17px;font-size:10px;line-height:17px}
+}
+/* teléfono de pie: la barra del jefe y los avisos bajan, que arriba no caben junto a la vida y los objetivos */
+@media (max-width:520px){
+ #exped .rtJefe{top:118px;width:62vw}
+ #exped .rtAviso{top:170px;max-width:84%}
+ #exped .rtObj{width:min(48vw,250px)}
+}
+/* CONTROLES TÁCTILES: manchas de tinta translúcidas. --b = tamaño de un botón pequeño */
+#exped .exUi[data-tactil]{--b:clamp(44px,13vmin,62px);--mi:max(16px,env(safe-area-inset-left,0px));--md:max(16px,env(safe-area-inset-right,0px));--mb:max(14px,env(safe-area-inset-bottom,0px))}
+#exped .rtTac{position:absolute;left:0;bottom:0;width:46%;height:66%;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#exped .rtPal{position:absolute;left:calc(var(--mi) + var(--b)*1.15);top:calc(100% - var(--mb) - var(--b)*1.15);width:calc(var(--b)*2.3);height:calc(var(--b)*2.3);margin:calc(var(--b)*-1.15) 0 0 calc(var(--b)*-1.15);pointer-events:none;opacity:.5;transition:opacity .15s}
+#exped .rtPal.on{opacity:.85}
+#exped .rtPal>svg{display:block;width:100%;height:100%;overflow:visible}
+#exped .rtPal>svg path{fill:rgba(239,227,198,.2);stroke:#1d150e;stroke-width:1.6;stroke-opacity:.6;stroke-dasharray:5 3.5}
+#exped .rtPal i{position:absolute;left:50%;top:50%;width:var(--b);height:var(--b);margin:calc(var(--b)*-.5) 0 0 calc(var(--b)*-.5)}
+#exped .rtPal i svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(40,26,10,.3))}
+#exped .rtPal i path{fill:#1d150e;fill-opacity:.55;stroke:#efe3c6;stroke-width:1.6;stroke-opacity:.6}
+#exped .rtAtq{all:unset;box-sizing:border-box;position:absolute;right:var(--md);bottom:var(--mb);width:calc(var(--b)*1.55);height:calc(var(--b)*1.55);opacity:.56;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;transition:opacity .1s,transform .1s}
+#exped .rtAtq svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(40,26,10,.3))}
+#exped .rtAtM{fill:#7a1f14}
+#exped .rtAtI{fill:none;stroke:#efe3c6;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#exped .rtAtq.on{opacity:.92;transform:scale(.93)}
+#exped .rtAtq:focus-visible{outline:2px dashed #1d150e;outline-offset:3px;border-radius:50%}
+/* habilidades: solo el medallón, en arco alrededor del ataque (1 abajo a su izquierda … 4 encima de él) */
+#exped .exUi[data-tactil] .rtHab{left:auto;right:0;bottom:0;width:0;height:0;transform:none;display:block}
+#exped .exUi[data-tactil] .rtHab[hidden]{display:none}
+#exped .exUi[data-tactil] .rtHb{position:absolute;width:var(--b);height:var(--b);opacity:.72;touch-action:manipulation}
+#exped .exUi[data-tactil] .rtHb:nth-child(1){right:calc(var(--md) + var(--b)*2.03);bottom:calc(var(--mb) + var(--b)*.28)}
+#exped .exUi[data-tactil] .rtHb:nth-child(2){right:calc(var(--md) + var(--b)*1.74);bottom:calc(var(--mb) + var(--b)*1.23)}
+#exped .exUi[data-tactil] .rtHb:nth-child(3){right:calc(var(--md) + var(--b)*.99);bottom:calc(var(--mb) + var(--b)*1.88)}
+#exped .exUi[data-tactil] .rtHb:nth-child(4){right:calc(var(--md) + var(--b)*0);bottom:calc(var(--mb) + var(--b)*2.02)}
+#exped .exUi[data-tactil] .rtHb>svg{width:var(--b);height:var(--b)}
+#exped .exUi[data-tactil] .rtHb:hover>svg,#exped .exUi[data-tactil] .rtHb:focus-visible>svg{transform:none}
+#exped .exUi[data-tactil] .rtHb:active{opacity:1}
+#exped .exUi[data-tactil] .rtHb kbd,#exped .exUi[data-tactil] .rtHb>b,#exped .exUi[data-tactil] .rtHbT{display:none}
+#exped .exUi[data-tactil] .rtHb em{top:calc(var(--b)*.31);font-size:calc(var(--b)*.36)}
+#exped .exUi[data-tactil] .rtHb>i{position:absolute;left:0;right:0;bottom:calc(var(--b)*.02);justify-content:center;margin:0;pointer-events:none}
+#exped .exUi[data-tactil] .rtHb[data-e^="recarga"],#exped .exUi[data-tactil] .rtHb[data-e^="sinpoder"]{opacity:.5}
+/* cinturón: una fila corta abajo en el centro */
+#exped .exUi[data-tactil] .rtCin{left:50%;transform:translateX(-50%);flex-direction:row;gap:6px;bottom:var(--mb);max-width:calc(100% - var(--b)*7.4)}
+#exped .exUi[data-tactil] .rtCb{opacity:.76;min-height:30px;padding:3px 10px;font-size:12.5px;min-width:0;touch-action:manipulation}
+#exped .exUi[data-tactil] .rtCb:hover,#exped .exUi[data-tactil] .rtCb:focus-visible{transform:none}
+#exped .exUi[data-tactil] .rtCb:active{opacity:1}
+#exped .exUi[data-tactil] .rtCb kbd,#exped .exUi[data-tactil] .rtCb.vacio{display:none}
+#exped .exUi[data-tactil] .rtCb>b{overflow:hidden;text-overflow:ellipsis;max-width:18vw}
+@media (max-width:520px){#exped .exUi[data-tactil] .rtCin{bottom:calc(var(--mb) + var(--b)*3.3);max-width:92%}#exped .exUi[data-tactil] .rtCb>b{max-width:26vw}}
+#exped .exUi[data-tactil] .rtAyuda{bottom:calc(var(--mb) + var(--b)*3.4)}
+@media (prefers-reduced-motion:reduce){#exped .rtPal,#exped .rtAtq{transition:none}}

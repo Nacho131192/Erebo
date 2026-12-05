@@ -12,6 +12,13 @@
    API: RTU.monta(el,{alPausar,alSeguir,alSalir,alElegir,alAuto}) · RTU.elige(fichas) · RTU.pausa(on,motivo) · RTU.fin(datos) · RTU.cierra()
         · RTU.vida(heroe) · RTU.auto(on) · RTU.rotulo(titulo,sub) · RTU.ayuda(on) · RTU.dev(on,extra) · RTU.foco(). */
 const RTU=(()=>{
+/* TÁCTIL (2026-12-05, Nacho: «un menú táctil como cualquier juego, con botones semitransparentes»). Con pantalla táctil (o al primer toque)
+   .exUi lleva data-tactil y aparecen: la PALANCA (zona .rtTac, abajo a la izquierda: nace donde se apoya el dedo; analógica) y el BOTÓN DE ATAQUE
+   (.rtAtq, abajo a la derecha: mientras se pulsa, ataca). Las habilidades (.rtHab) pasan a un arco alrededor del ataque, solo con su medallón,
+   y el cinturón (.rtCin) a una fila corta abajo en el centro. Todo son manchas de tinta translúcidas (rt-ui.css), no botones.
+   Avisa a expedicion.js con cb.alEje(x,y) y cb.alAtq(v), que lo pasan a RT.palanca y RT.ataca. */
+const TAC0=matchMedia("(pointer:coarse)").matches||(navigator.maxTouchPoints>0&&matchMedia("(hover:none)").matches);
+let TAC=false,sueltaTac=()=>{};
 let E=null,cb={},tDev=0,tAv=0,modo="",hpV=-1,autoOn=false,objV="",habV="",podV="",habM=null;
 const q=s=>E.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -34,7 +41,9 @@ const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
 <div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
-<p class="rtAyuda fuera">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</p>
+<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades</span></p>
+<div class="rtTac" hidden aria-hidden="true"><div class="rtPal"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><i><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg></i></div></div>
+<button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
 <div class="rtHab" hidden></div>
 <div class="rtCin" hidden></div>
 <div class="rtJefe" hidden><b></b><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtJc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtJR" x="0" y="0" width="260" height="21" clip-path="url(#rtJc)"/><path class="rtVM" d="${BARRA}"/></svg><i role="status"></i></div>
@@ -54,26 +63,50 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
   else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
   else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
+ montaTac();
  /* fase 9b: el volumen se oye mientras se arrastra */
  E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
+/* TÁCTIL: palanca que nace donde se apoya el dedo y botón de ataque. Con punteros (valen dedo, lápiz y ratón), cada uno con su dedo */
+function montaTac(){const Z=q(".rtTac"),P=q(".rtPal"),N=P.querySelector("i"),A=q(".rtAtq");let pid=null,ox=0,oy=0,aid=null;
+ const radio=()=>P.offsetWidth*.42||40;
+ const mueve=e=>{if(e.pointerId!==pid)return;let dx=e.clientX-ox,dy=e.clientY-oy;const r=radio(),l=Math.hypot(dx,dy)||1;if(l>r){dx*=r/l;dy*=r/l}
+  N.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)";const m=Math.min(1,l/r);
+  /* zona muerta del 18 %; a partir del 75 % del recorrido ya va a toda velocidad */
+  if(m<.18)cb.alEje&&cb.alEje(0,0);else{const k=Math.min(1,m/.75)/l;cb.alEje&&cb.alEje((e.clientX-ox)*k,(e.clientY-oy)*k)}};
+ const fuera=e=>{if(e&&e.pointerId!==pid)return;pid=null;P.classList.remove("on");P.style.left=P.style.top="";N.style.transform="";cb.alEje&&cb.alEje(0,0)};
+ Z.addEventListener("pointerdown",e=>{if(pid!=null)return;pid=e.pointerId;try{Z.setPointerCapture(pid)}catch(x){}const r=Z.getBoundingClientRect();ox=e.clientX;oy=e.clientY;
+  P.style.left=(ox-r.left)+"px";P.style.top=(oy-r.top)+"px";P.classList.add("on");e.preventDefault()});
+ Z.addEventListener("pointermove",mueve);Z.addEventListener("pointerup",fuera);Z.addEventListener("pointercancel",fuera);Z.addEventListener("lostpointercapture",fuera);
+ const pega=v=>{A.classList.toggle("on",v);cb.alAtq&&cb.alAtq(v)};
+ A.addEventListener("pointerdown",e=>{if(aid!=null)return;aid=e.pointerId;try{A.setPointerCapture(aid)}catch(x){}pega(true);e.preventDefault()});
+ const alza=e=>{if(e&&e.pointerId!==aid)return;aid=null;pega(false)};
+ A.addEventListener("pointerup",alza);A.addEventListener("pointercancel",alza);A.addEventListener("lostpointercapture",alza);
+ A.addEventListener("contextmenu",e=>e.preventDefault());Z.addEventListener("contextmenu",e=>e.preventDefault());
+ sueltaTac=()=>{fuera();alza()};
+ /* la lista de objetivos se pliega y se despliega al tocarla (en una pantalla pequeña tapa mucho) */
+ q(".rtObj").addEventListener("click",e=>e.currentTarget.classList.toggle("pleg"));
+ tactil(TAC0);if(!TAC0)addEventListener("touchstart",()=>tactil(true),{once:true,passive:true})}
+/* pone o quita el modo táctil; los controles solo se ven con la partida en marcha (con la vida a la vista) */
+function tactil(on){TAC=!!on;if(!E)return;if(TAC)E.dataset.tactil="1";else delete E.dataset.tactil;verTac()}
+function verTac(){if(!E)return;const v=!TAC||!!modo||q(".rtVida").hidden;q(".rtTac").hidden=v;q(".rtAtq").hidden=v;if(v)sueltaTac()}
 /* enseña la hoja con un contenido; «tipo» cambia el velo (la elección no deja ver el campo) */
-function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;
+function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;verTac();
  const f=foco&&q(foco);if(f)f.focus({preventScroll:true})}
-function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true}
+function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true;verTac()}
 function casilla(){return`<button class="rtCas" type="button" role="checkbox" aria-checked="${autoOn}" data-rt="auto">${CAJA}<span>Ataque automático</span></button>`}
 function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribute("aria-checked",autoOn)}
 /* fase 9b: sonido sí o no, y su volumen (0 a 100) */
 let sonOn=true,volV=70;
 function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
 function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
-function pausa(on,motivo){if(!E)return;if(on&&motivo)ultMot=motivo;
+function pausa(on,motivo){if(!E)return;if(on)sueltaTac();if(on&&motivo)ultMot=motivo;
  if(!on){if(modo==="pausa"||modo==="opciones"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */
  hoja("pausa",`<h2 id="rtPT">En pausa</h2><p class="rtPM">${esc(MOTIVO[motivo]||MOTIVO.jugador)}</p>
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">Abandonar la misión</button>
 <button class="rtLink" type="button" data-rt="opciones">Opciones</button>
-${casilla()}${casillaSon()}<small>Sin marcar, se ataca con la barra espaciadora.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
+${casilla()}${casillaSon()}<small>Sin marcar, se ataca con ${TAC?"la mancha grande de la derecha":"la barra espaciadora"}.<br>Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.</small>`,'[data-rt="sigue"]')}
 /* 9d · ACCESIBILIDAD (2026-12-05): hoja «Opciones», que se abre desde la pausa. AJ = opciones actuales (las guarda expedicion.js en psn-rt-v1).
    ajustes(o) las aplica a la interfaz: --k (tamaño del texto del HUD) y atributos data-contraste, data-dalt y data-quieto en .exUi. */
 let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1},ultMot="jugador";
@@ -88,7 +121,7 @@ function opciones(){if(!E)return;
 ${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
-function elige(F){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
+function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
 <div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${f.vida*RTR.COMBATE.herida} · Acierto ${Math.round(f.acierto*100)} % · Esquiva ${Math.round(f.esquiva*100)} %</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="mapas">Elegir otro mapa</button>`,".rtHer")}
@@ -100,7 +133,7 @@ function dones(o){if(!E||!o)return;
 <button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
-function mapas(M){if(!E)return;q(".rtVida").hidden=true;objetivos(null);habil(null);
+function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Adónde?</h2><p class="rtPM">Elige el mapa de esta salida.</p>
 <div class="rtLista">${M.map(m=>`<button class="rtHer" type="button" data-rt="mapa" data-id="${esc(m.id)}"><b>${esc(m.nombre)}</b><i>${esc(m.nota||"")}</i>${m.encargos?`<small>${m.encargos===1?"Un encargo vuestro puede cumplirse aquí":m.encargos+" encargos vuestros pueden cumplirse aquí"}</small>`:""}</button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="camp">Campañas y misiones</button>
@@ -129,7 +162,7 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
-function vida(h){if(!E||!h||h.hp===hpV)return;hpV=h.hp;const v=q(".rtVida");v.hidden=false;
+function vida(h){if(!E||!h||h.hp===hpV)return;hpV=h.hp;const v=q(".rtVida");v.hidden=false;verTac();
  q(".rtVN").textContent=h.nombre;q(".rtVR").setAttribute("width",(260*Math.max(0,h.hp)/h.hpMax).toFixed(1));
  q(".rtVT").textContent="Vida "+Math.max(0,h.hp)+" / "+h.hpMax;v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
 /* fase 5: barra de habilidades y Poder. m = lo que devuelve RTH.modelo(); null la esconde */
@@ -169,5 +202,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{tactil,esTactil:()=>TAC,ajustes,monta,elige,mapas,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();
