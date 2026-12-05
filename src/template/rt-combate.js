@@ -1,13 +1,14 @@
 /* MOTOR EN TIEMPO REAL · COMBATE (fase 3, 2026-12-03; fase 6a el mismo día). Encargo: docs/motor-tiempo-real.md, apartado 4. Todo DE LA CASA y PROVISIONAL.
    Traduce las fichas a tiempo real y resuelve los golpes. NO conoce el canvas. Las cifras salen de rt-reglas.js (RTR.COMBATE, NIVEL, EQUIPO, REGLAS).
-   - Defensa X+ -> probabilidad de evitar cada impacto (7-X-Penetración)/6.
+   - Defensa X+ -> probabilidad de evitar cada impacto (7-X-Penetración)/6, si el enemigo no tiene «evita». Con «evita» (todos hoy), la Penetración
+     baja en tramos de «evita» a «evita5» entre 0 y RTR.COMBATE.penTope, y por encima no evita nada (tramo(), 2026-12-05).
    - Vida        -> puntos de vida = Vida x RTR.COMBATE.herida.  - A(n) -> golpes (o proyectiles) por ataque.
    - Alcance     -> 1" = RTR.COMBATE.pulgada unidades. Sin alcance, cuerpo a cuerpo.
    EL HÉROE (decisiones de Nacho, 2026-12-03): pega con la barra espaciadora o, con «ataque automático», solo.
    CUERPO A CUERPO: siempre dentro de un arco de 120 grados hacia donde mira (60 a cada lado), al más cercano que esté dentro y pegado.
    A DISTANCIA: sin arco; dispara al más cercano que tenga a tiro, mire hacia donde mire.
    ACIERTO: estadística propia del héroe (la Calidad no cuenta para él). 75 % + medio punto por nivel (RTR.NIVEL).
-   De sus aciertos, cada tipo de Borrado evita una parte (BORRADOS.x.evita).
+   De sus aciertos, cada tipo de Borrado evita una parte (BORRADOS.x.evita), menos cuanta más Penetración lleve el golpe.
    ESQUIVA: la otra estadística propia del héroe. Sale de su Defensa MÁS la de su armadura y su escudo (fase 6a), con tope RTR.EQUIPO.esquivaTope.
    VELOCIDAD DE ATAQUE: sube un 1 % por nivel; las armas a dos manos y las dobles cambian el ritmo (RTR.EQUIPO).
      · Cuerpo a cuerpo: los A(n) golpes se reparten entre los enemigos del arco, empezando por el más cercano.
@@ -75,11 +76,15 @@ const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const pImp=cal=>lim((7-cal)/6,0,1),pEvi=(def,ap)=>lim((7-def-(ap||0))/6,0,1);
 /* el héroe: si RTR.COMBATE fija sus probabilidades, mandan esas; si no (null), las de la tabla */
 const pImpH=h=>h.acierto!=null?h.acierto:pImp(h.cal-RTR.COMBATE.punteria);
+/* PENETRACIÓN (Nacho, 2026-12-05): con «evita», cada punto baja en tramos iguales de «evita» (0) a «evita5» (RTR.COMBATE.penTope); por encima, 0. */
+const tramo=(e,p)=>{const T=RTR.COMBATE.penTope;p=Math.max(0,p||0);if(p>T)return 0;const fin=e.evita5!=null?e.evita5:e.evita*.1;return e.evita-(e.evita-fin)*p/T};
 /* lo que evita un Borrado de los golpes del héroe */
-const pEviB=(e,ap)=>e.evita!=null?e.evita:pEvi(e.def,ap);
-const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva-(ap||0)/6:pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
-/* fase 5: Penetración que añaden las habilidades (h.bAp) y lo que evita de menos un Borrado marcado (e.mDef). Se cuenta en sextos, aparte de «evita» */
-const eviB=(e,ap,mas)=>lim(pEviB(e,ap)-(mas+(e.marca>0?e.mDef||0:0)+(e.debil?1:0))/6,0,1);   /* debil: punto débil del jefe (fase 7) */
+const pEviB=(e,ap)=>e.evita!=null?tramo(e,ap):pEvi(e.def,ap);
+/* la Esquiva del héroe: cada punto de Penetración del enemigo le quita RTR.COMBATE.penHeroe de lo que esquiva (antes, un sexto entero) */
+const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva*Math.max(0,1-RTR.COMBATE.penHeroe*(ap||0)):pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
+/* fase 5: Penetración que añaden las reglas y habilidades (mas, h.bAp), lo que evita de menos un Borrado marcado (e.mDef) y el punto débil del jefe:
+   con «evita», son puntos de Penetración más en la misma escala; sin él, sextos de Defensa, como en el tablero */
+const eviB=(e,ap,mas)=>{const x=(mas||0)+(e.marca>0?e.mDef||0:0)+(e.debil?1:0);return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* debil: punto débil del jefe (fase 7) */
 /* valor de una regla en un arma: RG(w,"Letal") -> 3; 0 si no la tiene */
 const RG=(w,n)=>(w&&w.r&&w.r[n])||0;
 /* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"],r:{Certero:1}} */
@@ -233,7 +238,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   if(e.cd>0||h.inv>0)continue;
   e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;son(est,"zarpazo",e.x,e.y);   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
   let asusta=0;if(q.scare>=2)asusta=1;else if(q.scare&&!h.scUs){h.scUs=1;asusta=1}   /* mirada (una vez por ronda) / espanto (siempre) */
-  const emb=carga&&rg.embestida,pi=pImp(e.cal)-(q.evade?1/6:0)-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0),ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
+  const emb=carga&&rg.embestida,pi=(e.acierta!=null?e.acierta:pImp(e.cal))-(q.evade?1/6:0)-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0),ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
   for(let i=0;i<e.a;i++){const u=az();if(u<pi){imp++;if(carga&&rg.furioso&&u<1/6)imp++}}
   /* Impacto(X) al cargar: cada dado de 2+ es un impacto; Afianzado(X) del héroe resta X a esos dados */
   if(carga&&rg.impacto){const p2=lim((5-(q.brace||0))/6,0,1);for(let i=0;i<rg.impacto;i++)if(az()<p2)imp++}
@@ -250,7 +255,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
    if(entra)her++}
   if(her>C.heridasEnemigo)her=C.heridasEnemigo;
   if(her&&q.block&&!h.usBloq&&h.hp<=h.hpMax*RTR.EQUIPO.bloqueoVida){h.usBloq=1;her=0;texto(est,h.x,h.y-h.r-6,"Bloqueo total","hab",1)}
-  else if(her){h.hp-=her*C.danoEnemigo;h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+her*C.danoEnemigo,"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
+  else if(her){const dn=her*(e.dano!=null?e.dano:C.danoEnemigo);h.hp-=dn;h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+dn,"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
   else texto(est,h.x,h.y-h.r-6,total?(par&&!imp?"parado":"evitado"):"fallo","gris");
   /* Represalia (por cada impacto parado) y Espinas (tras cada ataque): con 5+, el atacante sufre una herida */
   let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;
@@ -276,5 +281,5 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+return{arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();

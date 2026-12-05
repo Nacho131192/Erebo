@@ -44,7 +44,7 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
  if(e.length>=RTR.APARICION.tope)return null;
  const b={tipo,asp:B.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(est.heroe.y-y,est.heroe.x-x),r:B.radio,esc:B.esc,peso:B.peso,vel:B.vel*(.92+est.azar()*.16),
   sem:1+(est.ia.cuenta++*17)%9973,nace:RTR.APARICION.dura,brote:1,ux:0,uy:0,tap:0,fren:0,
-  nombre:B.nombre,cal:B.cal,def:B.def,evita:B.evita,a:B.a,ap:B.ap,hp:B.vida*RTR.COMBATE.herida,hpMax:B.vida*RTR.COMBATE.herida,cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
+  nombre:B.nombre,cal:B.cal,acierta:B.acierta,def:B.def,evita:B.evita,evita5:B.evita5,a:B.a,ap:B.ap,dano:B.dano,hp:B.vida*RTR.COMBATE.herida,hpMax:B.vida*RTR.COMBATE.herida,cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
   /* fase 6a: sus reglas (rg), su Vida de tabla, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
   vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);return b}
 const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.dist[c]<LEJOS};

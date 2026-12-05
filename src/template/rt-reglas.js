@@ -17,28 +17,37 @@ const RTR={
  },
  OBSTACULO:{ajuste:.92},   /* las rocas chocan un poco por dentro de su dibujo */
  /* BORRADOS (fase 3): tres unidades reales de docs/ejercito-borrados-es.md, con su perfil de las tablas.
-    cal, def, vida, a (golpes por ataque), ap (Penetración): de la tabla. vel, radio, esc, peso y asp: de la casa.
-    evita: de la casa (Nacho, 2026-12-03). Parte de los aciertos del héroe que ese tipo de Borrado EVITA. Hoy .2 en los tres: con el
-    75 % de Acierto del héroe, el 60 % de sus ataques hace daño. Va por tipo de enemigo para poder hacerlos distintos; sin «evita», se usaría su Defensa.
+    cal, def, a (golpes por ataque), ap (Penetración): de la tabla. VIDA (Nacho, 2026-12-05, fase 9c): virotes que tienen que entrar de una
+    ballesta A3 inicial: Errante 2, Acechador 1, Capataz 7 (antes 3, 3 y 9, los de la tabla).
+    GOLPES Y DAÑO (Nacho, 2026-12-05): un golpe por ataque los tres (a:1; antes 3, 3 y 12) y daño propio por golpe que entra (dano):
+    Errante 5, Acechador 3, Capataz 15. Sin «dano», se usa COMBATE.danoEnemigo.
+    ACIERTO (Nacho, 2026-12-05): «acierta» = probabilidad de que cada golpe acierte antes de la Esquiva del héroe: Errante 40 %, Acechador 40 %,
+    Capataz 45 % (antes salía de la Calidad: 33, 33 y 50 %). Sin «acierta», se usa la Calidad (cal). vel, radio, esc, peso y asp: de la casa.
+    evita: de la casa. Parte de los aciertos del héroe que ese tipo de Borrado EVITA sin Penetración. evita5: lo que evita contra Penetración 5.
+    PENETRACIÓN (Nacho, 2026-12-05): entre 0 y 5 baja en tramos iguales de «evita» a «evita5»; con 6 o más (Penetración 5 templada en la forja
+    o con un «+1») ya no evita nada. Los «+1 de Penetración» de reglas, habilidades y runas son un punto más en esa escala (COMBATE.penTope).
+    Borrados: 30 % → 24,6 → 19,2 → 13,8 → 8,4 → 3 % → 0. Va por tipo de enemigo para poder hacerlos distintos; sin «evita», se usaría su Defensa.
     rg: sus reglas especiales de la tabla (fase 6a): guardia (Guardia X), embestida, impacto (Impacto X), furioso, etereo, empireo (Espíritu empíreo).
     ETÉREO (Nacho, 2026-12-03): en la tabla lo tienen los tres, pero aquí SOLO lo usa el Acechador de la Ruptura («quítaselo a todos menos a uno»).
     Cómo se traducen: RTR.REGLAS y la cabecera de rt-combate.js. «Rápido» ya cuenta como velocidad. */
  BORRADOS:{
-  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
-  acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,def:5,evita:.2,vida:3,a:3, ap:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{embestida:1,impacto:3,etereo:1,empireo:1}},   /* intermedio, corre (Rápido) */
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,def:5,evita:.2,vida:9,a:12,ap:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
+  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:2,a:1, ap:0,dano:5, vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
+  acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:1,a:1, ap:0,dano:3, vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{embestida:1,impacto:3,etereo:1,empireo:1}},   /* intermedio, corre (Rápido) */
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,acierta:.45,def:5,evita:.3,evita5:.03,vida:7,a:1, ap:0,dano:15,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
  },
  COMBATE:{
   /* AJUSTES DE EQUILIBRIO (Nacho, 2026-12-03, tras probar las cifras de la tabla tal cual). Solo afectan a lo que se indica. */
   /* ACIERTO: estadística propia del héroe en este motor (Nacho, 2026-12-03: «nos olvidamos de la Calidad»). Probabilidad de que acierte
      cada golpe o disparo, cuerpo a cuerpo y a distancia. Todos los héroes empiezan con este valor; subirá con los niveles y el equipo
      (igual que la velocidad de ataque), cuando se hagan los objetos. */
-  aciertoHeroe:.75,   /* 75 % de acierto x 80 % que los Borrados no evitan = el 60 % de los ataques hace daño (lo que pidió Nacho) */
+  aciertoHeroe:.75,   /* 75 % de acierto x 70 % que los Borrados no evitan sin Penetración = el 52,5 % de los ataques hace daño (con Penetración 2, el 60 %) */
+  penTope:5,          /* Penetración con la que un enemigo evita «evita5»; con más, ya no evita nada (ver BORRADOS) */
+  penHeroe:.18,       /* cada punto de Penetración de un enemigo (el Heraldo) quita esta parte de la Esquiva del héroe: con 5 le queda una décima; con 6, nada */
   /* ESQUIVA: la otra estadística propia del héroe. Probabilidad de librarse de cada impacto de un Borrado. De momento sale de su Defensa
      ((7 - Defensa) / 6: Morwen, bruja de armadura ligera, 17 %); más adelante dependerá de la clase, el nivel y el equipo.
      Lo que evitan los Borrados va en cada tipo (BORRADOS.x.evita). */
   punteria:2,     /* SIN USO mientras aciertoHeroe tenga valor: mejora de la Calidad del héroe al impactar: con 2, un 6+ pega como un 4+ (50 %). 0 = la tabla tal cual */
-  danoEnemigo:5,  /* puntos de vida que quita al héroe cada herida de un Borrado (la tabla diría 10, lo mismo que «herida») */
+  danoEnemigo:5,  /* daño por herida de un Borrado que no tenga «dano» propio (BORRADOS.x.dano); también lo usan Enfermo y Peligroso */
   heridasEnemigo:1, /* como mucho, cuántas heridas le entran al héroe de un solo ataque de un Borrado. 99 = sin tope */
   herida:10,      /* puntos de vida por cada punto de Vida (y daño de cada herida) */
   arco:120,       /* grados del arco en el que pega el héroe CUERPO A CUERPO, centrado hacia donde mira. A distancia no hay arco */
@@ -51,7 +60,7 @@ const RTR={
   dispersion:.09, /* cuánto se abren los proyectiles de una ráfaga (radianes) */
   empujon:9,      /* retroceso de un Borrado al recibir daño (dividido por su peso) */
   respiro:.5,     /* segundos sin poder ser herido después de recibir daño */
-  cadEnemigo:1.8, /* segundos entre ataques de cada Borrado (era 1,3 antes del ajuste de equilibrio) */
+  cadEnemigo:1.5, /* segundos entre ataques de cada Borrado, de media: cada espera se elige al azar entre el 85 % y el 115 % (1,28 a 1,73 s). Nacho, 2026-12-05: de 1,8 a 1,5 */
   toque:8,        /* a esta distancia del héroe un Borrado ya puede pegarle */
   embDura:.2      /* segundos que dura la embestida de un Borrado al pegar */
  },
@@ -162,7 +171,7 @@ const RTR={
  JEFES:{
   heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
    cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
-   evita:.33,         /* de la casa: parte de los aciertos del héroe que evita (con su Defensa 3+ de tabla evitaría el 67 %: demasiado) */
+   evita:.4,evita5:.05, /* de la casa (Nacho, 2026-12-05): evita el 40 % de los aciertos del héroe; baja 7 puntos por punto de Penetración hasta el 5 % con 5, y 0 con 6 */
    vida:6,            /* de la tabla (Experto, un héroe) */
    vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
    dano:10,           /* puntos de vida que quita cada herida suya (los Borrados quitan 5) */

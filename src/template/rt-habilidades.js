@@ -52,7 +52,7 @@ function blanco(est,alc,vista){const h=est.heroe;let m=null,md=1e9;
 function unidad(est,t){const r=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=[];
  for(const e of est.borrados){if(e===t||e.nace>0||e.muerto)continue;const d=Math.hypot(e.x-t.x,e.y-t.y)-e.r;if(d<=r)L.push([d,e])}
  return[t].concat(L.sort((a,b)=>a[0]-b[0]).map(p=>p[1]))}
-const evita=(e,ap)=>lim((e.evita!=null?e.evita:RTC.pEvi(e.def,0))-(ap+(e.marca>0?e.mDef||0:0))/6,0,1);
+const evita=(e,ap)=>RTC.eviB(e,0,ap);   /* misma escala de Penetración que las armas (rt-combate.js) */
 function impactos(est,o,t,ap){const h=est.heroe,C=RTR.COMBATE,az=est.azar,U=o.letal?[t]:unidad(est,t),vida=new Map,R=new Map,por=o.letal||1;
  for(let i=0;i<o.n;i++){const e=U.find(x=>(vida.has(x)?vida.get(x):x.hp)>0);if(!e)break;const r=R.get(e)||{her:0};R.set(e,r);
   const a=ap+(o.ap||0)+(o.destructivo&&e.hp>e.hpMax/2?1:0);

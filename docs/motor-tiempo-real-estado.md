@@ -33,8 +33,9 @@ Un modo de acción en tiempo real visto desde arriba: el jugador elige un héroe
 | **5 · Habilidades y hechizos** | Barra de 4 (teclas 1-4), Poder, recargas; una habilidad por clase y los hechizos de Morwen | ✅ Hecha (resto de listas, por tandas) |
 | **6 · Equipo, runas y estados** | Armaduras, escudos, accesorios, consumibles, runas y estados aplicados al combate | ✅ Hecha en tres tandas (6a armaduras, escudos, reglas de armas y Borrados, nivel · 6b runas y accesorios · 6c estados y consumibles). Cifras provisionales; falta jugarla a mano |
 | **7 · Jefes** | El Heraldo como jefe, con ataques avisados y fases | ✅ Hecha (opcional tras la misión principal; cifras provisionales; el Umbral, más adelante) |
-| **8 · Vuelta al hub** | Recompensas (experiencia, oro, materiales), elegir mapa, entrada desde el Puerto | ⬜ Sin empezar |
-| **9 · Pulido** | Animaciones, sonido si se quiere, ajuste fino de cifras y accesibilidad | ⬜ Sin empezar |
+| **8 · Vuelta al hub** | Recompensas (experiencia, oro, materiales), elegir mapa, entrada desde el Puerto | ✅ Hecha (cifras provisionales; la entrada desde el Puerto pasa a la fase 10) |
+| **9 · Pulido** | Animaciones, sonido, ajuste fino de cifras y accesibilidad | 🔶 En marcha: 9a pintura ✅ (y 23 piezas de decorado más) · 9b sonido ✅ · 9c equilibrio ⬜ · 9d accesibilidad ⬜ |
+| **10 · Pendientes y expediciones** | Lo acumulado durante el cambio de motor y las expediciones del Puerto (lista en el apartado 4) | ⬜ Sin empezar |
 
 **Ninguna fase se ha jugado todavía a mano de principio a fin.** Nacho dio el visto bueno a las fases 0-4 desde el portátil; las fases 5 a 7 se comprobaron con guiones y simulando la lógica. Lo primero que falta es jugarlo entero.
 
@@ -186,9 +187,10 @@ Qué hay en el motor (`rt-pintura.js`, imágenes en `src/img/rt/`, 7 MB, sin inc
 - **Fase 7:** el Umbral; las otras cuatro dificultades del Heraldo (guardadas en los datos, sin selector); arte del Heraldo con capas.
 - **Fase 8:** jugarla a mano; lo demás, en la lista de la fase 10.
 
-### Fase 9 · Pulido (por secciones: 9a hecha · 9b sonido · 9c equilibrio · 9d accesibilidad)
-**9b · Sonido, primera tanda (2026-12-04, pendiente de que Nacho la oiga):** 20 sonidos sintetizados con Web Audio en `rt-sonido.js` (`RTA`), sin archivos. La lógica los apunta con `RTC.son(est,nombre,x,y)`; se oyen más flojos y ladeados cuanto más lejos del héroe, con eco de sala de piedra. Casilla «Sonido» y volumen en la hoja de pausa (`psn-rt-v1`). Si no convencen, se cambian por grabaciones libres (CC0), empezando por los más pobres, y se añade ambiente; la música, al final.
+### Fase 9 · Pulido (por secciones: 9a hecha · 9b hecha · 9c equilibrio · 9d accesibilidad)
+**9b · Sonido ✅ — cerrada el 2026-12-05: Nacho dio por buenos los 20 sonidos de Pollinations tal como están.** Primera tanda (2026-12-04): 20 sonidos sintetizados con Web Audio en `rt-sonido.js` (`RTA`), sin archivos. La lógica los apunta con `RTC.son(est,nombre,x,y)`; se oyen más flojos y ladeados cuanto más lejos del héroe, con eco de sala de piedra. Casilla «Sonido» y volumen en la hoja de pausa (`psn-rt-v1`). Si no convencen, se cambian por grabaciones libres (CC0), empezando por los más pobres, y se añade ambiente; la música, al final.
 **Después (mismo día), a petición de Nacho: los 20 sacados con Pollinations** (`elevenlabs/eleven-text-to-sound-v3`, de pago, autorizado con tope de 0,5 pollen; gastado ≈ 0,055). Archivos en `src/son/rt/` (sin incrustar); `rt-sonido.js` los carga y toca, con volumen por archivo (`VOL`), y deja los sintetizados de reserva. Orden nueva: `py tools/pollinations.py efecto "…" --duracion S --salida x.mp3 --permitir-pago` (duración mínima 0,5 s). Descripciones: `assets/pruebas/son/sacar.py` (solo en el portátil).
+**9c · Equilibrio (en marcha desde el 2026-12-05):** hoja de cifras y calculadora en `assets/borradores/equilibrio/` (no se sube; servidor `sonidos`, puerto 8771 → http://127.0.0.1:8771/assets/borradores/equilibrio/), que lee `rt-reglas.js` en directo. **Hecho:** la Penetración en escalera (apartado 6) y **la vida de los tres Borrados según los virotes que tienen que entrar de la ballesta A3 inicial (Nacho, 2026-12-05): Errante 2, Acechador 1, Capataz 7** (antes 3, 3 y 9). Se siguen tirando **3 virotes por disparo** (Nacho descartó una flecha por disparo). Con nivel 1 y sin Penetración: el Acechador cae a la primera andanada el 89 % de las veces (1 s), el Errante en 1,6 andanadas de media (1,4 s) y el Capataz en 4,8 (4,3 s). **Decidido (Nacho, 2026-12-05): se quedan como están.** Aniquilar (+2 contra Vida 9 o más) hoy no sirve contra ningún enemigo (el Capataz tiene 7, el Heraldo 6) y la Vasija del zumbido (aturde con menos de 9 de Vida) aturde también al Capataz; **servirán cuando se creen enemigos más fuertes** (con 9 o más de Vida). No tocar sus umbrales. **Siguiente, según Nacho: daño de los ataques y puntos de vida.** Pendientes vistos en la hoja: el Errante y el Acechador pelean igual; el Capataz casi no pega más fuerte (de sus 12 golpes entra como mucho una herida de 5).
 Animaciones, sonido de prueba si Nacho lo quiere, ajuste de cifras y accesibilidad. **Aquí toca revisar el equilibrio**, que Nacho ha dejado aparcado hasta que el motor esté completo.
 
 ### Fase 10 · Pendientes acumulados y expediciones (añadida por Nacho el 2026-12-04)
@@ -212,6 +214,8 @@ La última. Aquí va todo lo que Nacho ha ido anotando durante el cambio de moto
 - **Reducir los héroes y el creador** a los que tengan figura pintada con sus fotogramas; el primero, el brujo de los Elfos oscuros. Por decidir cuáles se quedan.
 - **Fotogramas pintados de los enemigos** (Borrados y Heraldo) con el mismo método que el héroe.
 - **Móvil**, si se llega a usar.
+- **Los héroes salen siempre con dos armas equipadas: una a distancia y otra cuerpo a cuerpo** (Nacho, 2026-12-05). Revisar el creador, las fichas de la Taberna y el equipo inicial para que nunca falte ninguna de las dos.
+- **Se eliminan las clases predefinidas** (Nacho, 2026-12-05): lo que define al héroe será **el árbol de clase**, que es lo que le hará decidirse. Afecta al creador, a la Taberna, a las habilidades de clase del motor (`RTR.HABILIDADES`, hoy una por clase) y a los hechizos por lista.
 
 ---
 
@@ -305,7 +309,8 @@ Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino 
 - **La Calidad ya no cuenta para los héroes.** En su lugar tienen dos estadísticas propias:
   - **Acierto**: probabilidad de acertar, igual a distancia que cuerpo a cuerpo.
   - **Esquiva**: probabilidad de librarse de cada golpe. Hoy sale de su Defensa. El 17 % de Morwen se queda: es bruja y lleva armadura ligera.
-- **El 60 % de los ataques del héroe tiene que hacer daño**, como punto de partida. Acierto, Esquiva y **velocidad de ataque** subirán con los niveles y el equipo; lo que evitan los enemigos cambiará según su tipo.
+- **Penetración en escalera (Nacho, 2026-12-05, fase 9c):** cada enemigo evita «evita» sin Penetración y «evita5» con Penetración 5; entre medias, tramos iguales; con **6 o más** (un arma de Penetración 5 templada **una sola vez** en la forja, o 5 con un «+1») **no evita nada**. Los «+1 de Penetración» de reglas de arma, habilidades, runas, marcas y el punto débil cuentan como un punto más en esa escala. Borrados **30 % → 3 %** (24,6 · 19,2 · 13,8 · 8,4); Heraldo **40 % → 5 %** (33 · 26 · 19 · 12). Contra el héroe: cada punto de Penetración del Heraldo le quita un 18 % de su Esquiva (`COMBATE.penHeroe`; con 5 le queda una décima). **Penetración 5 será del tier 6 de equipo** (aún sin objetos). Antes, con «evita» fijo, la Penetración de las armas no contaba (fallo arreglado).
+- ~~El 60 % de los ataques del héroe tiene que hacer daño~~ (sustituido el 2026-12-05: sin Penetración hace daño el 52,5 %; con Penetración 2, el 60 %), como punto de partida. Acierto, Esquiva y **velocidad de ataque** subirán con los niveles y el equipo; lo que evitan los enemigos cambiará según su tipo.
 - Respiro de medio segundo tras recibir daño.
 - Al caer: hoja de final y vuelta al hub.
 
@@ -357,12 +362,12 @@ Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino 
 
 | Unidad | Vida | Golpes | Velocidad | Evita |
 |---|---|---|---|---|
-| Borrado Errante (B05) | 30 | A3, Calidad 5+ | 120 | 20 % |
-| Acechador de la Ruptura (B11) | 30 | A3, Calidad 5+ | 185 | 20 % |
-| Capataz del Olvido (B03) | 90 | A12, Calidad 4+ | 74 | 20 % |
+| Borrado Errante (B05) | 20 (2 heridas) | 1 golpe de 5, acierta 40 % | 120 | 30 % (3 % con Penetración 5; 0 con 6) |
+| Acechador de la Ruptura (B11) | 10 (1 herida) | 1 golpe de 3, acierta 40 % | 185 | 30 % (3 % con Penetración 5; 0 con 6) |
+| Capataz del Olvido (B03) | 70 (7 heridas) | 1 golpe de 15, acierta 45 % | 74 | 30 % (3 % con Penetración 5; 0 con 6) |
 
-- 75 % de Acierto × 80 % que no evitan = **60 % de los ataques del héroe hace daño**.
-- Cada Borrado pega cada 1,8 s; de cada ataque entra como mucho **una herida**, que quita **5 puntos**.
+- 75 % de Acierto × 70 % que no evitan = **52,5 % de los ataques del héroe hace daño** sin Penetración (60 % con Penetración 2, 72,8 % con 5, 75 % con 6).
+- Cada Borrado pega cada **1,5 s** de media (entre 1,28 y 1,73 s al azar; Nacho, 2026-12-05, antes 1,8) con **un golpe** (Nacho, 2026-12-05; antes 3, 3 y 12) que quita su propio daño (`dano`): **Errante 5, Acechador 3, Capataz 15**. Sigue el tope de una herida por ataque (solo cuenta ya para Impacto y Furioso al cargar). **Acierto propio** (`acierta`, Nacho, 2026-12-05): Errante 40 %, Acechador 40 %, Capataz 45 % (antes salía de la Calidad: 33, 33 y 50 %), antes de la Esquiva del héroe.
 - Oleadas del mapa de prueba: 8 cada 20 s, creciendo de 3 en 3; mitad tras cumplir la principal.
 
 **El Heraldo del Umbral** (`RTR.JEFES.heraldo`, ficha de Experto)
@@ -371,7 +376,7 @@ Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino 
 |---|---|
 | Vida | 900 puntos |
 | Acierta | 67 % (Calidad 3+) |
-| Evita | 33 % de los aciertos del héroe |
+| Evita | 40 % de los aciertos del héroe (5 % con Penetración 5; 0 con 6) |
 | Daño por herida | 10 puntos (los Borrados, 5) |
 | Cambio de fase | a dos tercios y a un tercio de su vida |
 
