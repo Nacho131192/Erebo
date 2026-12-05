@@ -51,7 +51,7 @@ function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=
 function elige(est,id){const D=est.dones,R=RTR.DONES;
  if(id==="ninguno"&&D&&D.oferta){D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Sin don");return true}   /* «No coger ninguno»: no hay don y las oleadas no crecen */
  const d=R&&R.L.find(x=>x.id===id);if(!D||!d||!D.oferta||!D.oferta.includes(id))return false;
- const h=est.heroe,B=D.base,k=R.pct;
+ const h=est.heroe,B=D.base,k=d.raro?(R.pctRaro||R.pct):R.pct;   /* los raros suben más (Nacho, 2026-12-05) */
  if(id==="vida"){const m=Math.round(B.hp*k);h.hpMax+=m;h.hp=Math.min(h.hpMax,h.hp+m)}
  else if(id==="esq")h.esquiva=Math.min(RTR.EQUIPO.esquivaTope,(h.esquiva||0)+B.esq*k);
  else if(id==="atq")h.kAtq=(h.kAtq||1)+B.atq*k;

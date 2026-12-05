@@ -2,6 +2,12 @@
 
 Última actualización: 2026-12-05
 
+## FASE 1 CERRADA y todo subido (5-12-2026, tarde, PC grande)
+- **Nacho da por terminada la fase 1 (motor).** Da por buenos: accesibilidad (9d), andar de los Borrados, carrera en diagonal de frente del héroe, registro de golpes y las propuestas del informe de simulación. Lo que el motor no sabe aplicar aún (estadísticas, reglas de objetos, armas y armaduras) va después.
+- **Dones: 10 % los normales y 15 % los raros** (decidido). En el motor: `RTR.DONES.pctRaro` y `raro:1` en el don (`rt-objetivos.js`, `elige`); los cinco de prueba son normales. Prueba automática nueva.
+- **Todo lo que abajo dice «sin subir» ESTÁ SUBIDO** a GitHub (main; comprobado el 5-12 por la tarde: nada pendiente tras `bd02231`), más esta tanda.
+- **En curso:** hojas de giro y fotogramas del Acechador, el Capataz y el Heraldo (mismos gestos que el Errante: reposo, 4 de andar, 3 de ataque, en las cinco vistas).
+
 ## BOCETOS DE ENEMIGOS ELEGIDOS (5-12-2026, Nacho desde el teléfono)
 Pintados con `assets/pruebas/bo/bocetos-enemigos.py` (2 por enemigo; referencia: el Borrado básico o la lámina del Heraldo). **Elegidos** (copias en `assets/pruebas/bo/elegido-*.jpg`): **Acechador** = el A de los pintados solo con texto (`boceto-acechador-libre_flux.2-klein-4b_s7`, elegido por Nacho el 5-12; los de referencia daban tres brazos o el brazo de arriba saliendo del hombro del fondo); **Capataz** = B (`boceto-capataz_…_s23`, «impresionante»); **Heraldo** = B (`boceto-heraldo_…_s23`, más épico: alas de humo, luna eclipsada, Borrados arrodillados). **Siguiente:** con ellos, hojas de giro (frente, lado, espalda) y luego sus fotogramas, como el brujo y el Errante.
 

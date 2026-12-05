@@ -112,6 +112,11 @@ console.log("\n7 · Dones de prueba (provisionales, 2026-12-05)");
   const o2 = M.RTO.oferta(e);
   prueba("No vuelven a ofrecerse los dones que ya tiene", o2 && o2.L.every(d => !["vida", "ac", "esq"].includes(d.id)), o2 ? o2.L.map(d => d.id).join(", ") : "sin oferta");
   prueba("No se puede elegir un don que no está en la oferta", M.RTO.elige(e, "vida") === false);
+  { /* dones raros: 15 % (Nacho, 2026-12-05). Los de prueba son normales: se marca uno como raro solo para esta prueba */
+    const x = arena(21), dv = M.RTR.DONES.L.find(d => d.id === "vel"), b = x.dones.base.vel, k0 = x.heroe.kEq || 1;
+    dv.raro = 1; x.dones.oferta = ["vel"]; M.RTO.elige(x, "vel"); delete dv.raro;
+    prueba("Un don raro suma el 15 % de la base (los normales, el 10 %)", cerca(x.heroe.kEq - k0, b * .15, 1e-9), pct((x.heroe.kEq - k0) / b));
+  }
 }
 
 console.log("\n8 · Reglas apartadas");

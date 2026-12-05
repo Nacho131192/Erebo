@@ -52,7 +52,7 @@ stream
 endstream
 endobj
 16 0 obj
-<<  /Length 7513 >>
+<<  /Length 7547 >>
 stream
 0.07 0.1 0.19 rg 0 723.89 595.28 118 re f
 0.72 0.56 0.25 RG 1.2 w 50 723.89 m 545.28 723.89 l S
@@ -89,11 +89,11 @@ BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 434.39 Td (que declarar el uso de IA genera
 BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 421.89 Td (de ruta anterior\)) Tj ET
 0.55 0.56 0.6 RG 0.7 w 72.00 425.09 m 139.58 425.09 l S
 BT /F2 7.5 Tf 0.55 0.56 0.6 rg 72.00 404.89 Td (Notas:) Tj ET
-BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 336.89 Td (Fase 1 · Terminar el motor en tiempo real) Tj ET
+BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 336.89 Td (Fase 1 · Terminar el motor en tiempo real \(cerrada\)) Tj ET
 0.72 0.56 0.25 RG 0.9 w 50 330.89 m 545.28 330.89 l S
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 315.89 Td (El motor es el juego en sí: moverse, pelear, objetivos, jefe y vuelta al pueblo. Está casi terminado \(fases 0 a 9b del motor\).) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 303.89 Td (Lo que queda es equilibrar las cifras, la accesibilidad, los retoques que quiera Nacho y comprobarlo todo con pruebas) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 291.89 Td (automáticas. Detalle técnico: docs/motor-tiempo-real-estado.md.) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 315.89 Td (El motor es el juego en sí: moverse, pelear, objetivos, jefe y vuelta al pueblo. Nacho la dio por cerrada el 5-12-2026: el) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 303.89 Td (motor funciona \(fases 0 a 9d\). Lo que el motor aún no sabe aplicar \(estadísticas y reglas de objetos, armas y armaduras\) se) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 291.89 Td (añadirá después, en sus fases. Detalle técnico: docs/motor-tiempo-real-estado.md.) Tj ET
 BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 277.39 Td (Fases 0 a 4 del motor. Bucle de juego, movimiento con cámara, Borrados que persiguen rodeando muros) Tj ET
 0.55 0.56 0.6 RG 0.7 w 72.00 280.59 m 516.59 280.59 l S
 BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 264.89 Td (\(hasta 200 a la vez\), combate, objetivos de misión, salida, victoria y derrota. Estado: hecho. \(Origen: motor,) Tj ET
@@ -163,7 +163,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 10 0 R /F2 11 0 R /F3 12 0 R >> >> /Contents 16 0 R /Annots [17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R] >>
 endobj
 28 0 obj
-<<  /Length 8710 >>
+<<  /Length 9625 >>
 stream
 BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 776.39 Td (Fase 9b: sonido. 20 efectos de sonido \(golpes, disparos, hechizos, Heraldo, misión\) con volumen y casilla en la) Tj ET
 0.55 0.56 0.6 RG 0.7 w 72.00 779.59 m 540.87 779.59 l S
@@ -192,56 +192,62 @@ BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 626.89 Td (5-12-2026\) CERRADA el 5-12-2026
 BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 614.39 Td (del Heraldo al doble y, al aparecer un jefe, los demás Borrados se van y se paran las oleadas del mapa.) Tj ET
 0.55 0.56 0.6 RG 0.7 w 72.00 617.59 m 510.26 617.59 l S
 BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 595.89 Td (Retoques que pida Nacho. Ajustes sueltos que Nacho quiere dar al motor antes de cerrarlo. Estado: pendiente) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 583.39 Td (de que los diga. \(Origen: Nacho, 5-12-2026\)) Tj ET
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 564.89 Td (Fase 9d: accesibilidad. Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 568.09 m 526.07 568.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 552.39 Td (juego. Por qué: el estudio lo pone como interfaz mínima \(§10.7\); detalle en la fase 11 de esta hoja. Estado:) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 555.59 m 521.38 555.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 539.89 Td (pendiente. \(Origen: motor\) HECHO el 5-12-2026: hoja «Opciones» desde la pausa con tamaño del texto,) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 543.09 m 513.44 543.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 527.39 Td (velocidad del juego, contraste alto, ayuda para el daltonismo y reducir movimiento.) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 530.59 m 419.96 530.59 l S
-BT /F2 9.5 Tf 0.55 0.56 0.6 rg 72.00 508.89 Td ([Estudio]) Tj ET
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 116.18 508.89 Td (Pruebas automáticas del motor. Un script que se ejecuta con Node \(node tools/pruebas-motor.mjs\),) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 512.09 m 535.41 512.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 496.39 Td (sin navegador, que prepara situaciones con una semilla fija y comprueba que salen bien. Ejemplos: que un) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 499.59 m 522.41 499.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 483.89 Td (Errante cae con 2 impactos, que con Penetración 5 evita el 3 %, que el Capataz quita 15 por golpe. Contesta) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 487.09 m 530.89 487.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 471.39 Td («correcto» o «fallo» en segundos. Por qué: cuando se cambie algo, avisa si se ha roto otra cosa sin darnos) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 474.59 m 524.01 474.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 458.89 Td (cuenta. Se ejecutará antes de cada subida a GitHub. Estado: hecho el 5-12-2026: 25 pruebas, todas correctas) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 462.09 m 537.23 462.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 446.39 Td (\(informe en docs/informe-pruebas-y-simulacion.md\). Se amplían con cada cosa nueva. \(Origen: estudio §12 y) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 449.59 m 533.45 449.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 433.89 Td (Nacho\)) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 437.09 m 102.62 437.09 l S
-BT /F2 9.5 Tf 0.55 0.56 0.6 rg 72.00 415.39 Td ([Estudio]) Tj ET
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 116.18 415.39 Td (Simulador de equilibrio. El mismo motor sin dibujar, con un héroe en piloto automático \(huye,) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 418.59 m 507.42 418.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 402.89 Td (dispara, usa habilidades\), que juega cientos o miles de partidas a toda velocidad y saca una tabla: cuántas se) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 406.09 m 534.57 406.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 390.39 Td (ganan, cuánto duran, quién hace más daño, qué armas o dones ganan siempre y cuáles no sirven. Sus cifras) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 393.59 m 532.99 393.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 377.89 Td (sirven para comparar, no como verdad: el piloto no juega como una persona. Por qué: encontrar estrategias) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 381.09 m 526.63 381.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 365.39 Td (dominantes y cosas inútiles \(estudio §12, errores 4\) sin tener que jugar mil partidas a mano. Estado: hecho el) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 368.59 m 532.43 368.59 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 352.89 Td (5-12-2026 \(node tools/simulador.mjs 60\): duelo, rodeado y partida entera con piloto automático. Informe en) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 356.09 m 522.94 356.09 l S
-BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 340.39 Td (docs/informe-pruebas-y-simulacion.md; tablas en docs/simulacion-equilibrio.md. \(Origen: estudio y Nacho\)) Tj ET
-0.55 0.56 0.6 RG 0.7 w 72.00 343.59 m 520.22 343.59 l S
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 321.89 Td (Partida entera a mano. Jugar una expedición completa de principio a fin y apuntar todo lo que chirríe. Por qué:) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 309.39 Td (ninguna fase se ha jugado entera todavía; todo se ha probado con guiones. Estado: pendiente. \(Origen: motor\)) Tj ET
-BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 290.39 Td (Hecha cuando: Una partida completa jugada a mano sin errores, con las cifras de la 9c validadas por Nacho y) Tj ET
-BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 278.39 Td (las pruebas automáticas en verde.) Tj ET
-BT /F2 7.5 Tf 0.55 0.56 0.6 rg 72.00 264.39 Td (Notas:) Tj ET
-BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 196.39 Td (Fase 2 · Diseño del roguelite \(las decisiones\)) Tj ET
-0.72 0.56 0.25 RG 0.9 w 50 190.39 m 545.28 190.39 l S
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 175.39 Td (Las reglas de fondo que convierten el motor en un roguelite: qué es una partida, qué se gana, qué se pierde y cómo) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 163.39 Td (progresa el héroe. Las marcadas están decididas por Nacho \(5-12-2026\); las demás siguen abiertas. Origen: el estudio de) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 151.39 Td (roguelikes \(docs/estudio-roguelike/\) y la auditoría \(docs/auditoria-roguelike.md\). Los puntos [Decidido] son reglas ya fijadas:) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 139.39 Td (se dejan sin tachar para poder leerlas, y su casilla se marca cuando estén hechas en el juego.) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 583.39 Td (de que los diga. \(Origen: Nacho, 5-12-2026\) CERRADO el 5-12-2026: Nacho da por buenos el andar nuevo de) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 570.89 Td (los Borrados en todas las direcciones, la carrera en diagonal de frente del héroe, el registro de golpes de la) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 558.39 Td (hoja «Tu héroe ha caído», la accesibilidad \(9d\) y las propuestas del informe de pruebas y simulación. No pide) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 545.89 Td (más retoques.) Tj ET
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 527.39 Td (Fase 9d: accesibilidad. Tamaño de texto, contraste, daltonismo, reducir temblor y movimiento, velocidad del) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 530.59 m 526.07 530.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 514.89 Td (juego. Por qué: el estudio lo pone como interfaz mínima \(§10.7\); detalle en la fase 11 de esta hoja. Estado:) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 518.09 m 521.38 518.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 502.39 Td (pendiente. \(Origen: motor\) HECHO el 5-12-2026: hoja «Opciones» desde la pausa con tamaño del texto,) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 505.59 m 513.44 505.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 489.89 Td (velocidad del juego, contraste alto, ayuda para el daltonismo y reducir movimiento.) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 493.09 m 419.96 493.09 l S
+BT /F2 9.5 Tf 0.55 0.56 0.6 rg 72.00 471.39 Td ([Estudio]) Tj ET
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 116.18 471.39 Td (Pruebas automáticas del motor. Un script que se ejecuta con Node \(node tools/pruebas-motor.mjs\),) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 474.59 m 535.41 474.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 458.89 Td (sin navegador, que prepara situaciones con una semilla fija y comprueba que salen bien. Ejemplos: que un) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 462.09 m 522.41 462.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 446.39 Td (Errante cae con 2 impactos, que con Penetración 5 evita el 3 %, que el Capataz quita 15 por golpe. Contesta) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 449.59 m 530.89 449.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 433.89 Td («correcto» o «fallo» en segundos. Por qué: cuando se cambie algo, avisa si se ha roto otra cosa sin darnos) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 437.09 m 524.01 437.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 421.39 Td (cuenta. Se ejecutará antes de cada subida a GitHub. Estado: hecho el 5-12-2026: 25 pruebas, todas correctas) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 424.59 m 537.23 424.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 408.89 Td (\(informe en docs/informe-pruebas-y-simulacion.md\). Se amplían con cada cosa nueva. \(Origen: estudio §12 y) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 412.09 m 533.45 412.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 396.39 Td (Nacho\)) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 399.59 m 102.62 399.59 l S
+BT /F2 9.5 Tf 0.55 0.56 0.6 rg 72.00 377.89 Td ([Estudio]) Tj ET
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 116.18 377.89 Td (Simulador de equilibrio. El mismo motor sin dibujar, con un héroe en piloto automático \(huye,) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 381.09 m 507.42 381.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 365.39 Td (dispara, usa habilidades\), que juega cientos o miles de partidas a toda velocidad y saca una tabla: cuántas se) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 368.59 m 534.57 368.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 352.89 Td (ganan, cuánto duran, quién hace más daño, qué armas o dones ganan siempre y cuáles no sirven. Sus cifras) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 356.09 m 532.99 356.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 340.39 Td (sirven para comparar, no como verdad: el piloto no juega como una persona. Por qué: encontrar estrategias) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 343.59 m 526.63 343.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 327.89 Td (dominantes y cosas inútiles \(estudio §12, errores 4\) sin tener que jugar mil partidas a mano. Estado: hecho el) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 331.09 m 532.43 331.09 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 315.39 Td (5-12-2026 \(node tools/simulador.mjs 60\): duelo, rodeado y partida entera con piloto automático. Informe en) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 318.59 m 522.94 318.59 l S
+BT /F1 9.5 Tf 0.55 0.56 0.6 rg 72.00 302.89 Td (docs/informe-pruebas-y-simulacion.md; tablas en docs/simulacion-equilibrio.md. \(Origen: estudio y Nacho\)) Tj ET
+0.55 0.56 0.6 RG 0.7 w 72.00 306.09 m 520.22 306.09 l S
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 284.39 Td (Partida entera a mano. Jugar una expedición completa de principio a fin y apuntar todo lo que chirríe. Por qué:) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 271.89 Td (ninguna fase se ha jugado entera todavía; todo se ha probado con guiones. Estado: pendiente. \(Origen: motor\)) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 259.39 Td (CERRADO el 5-12-2026: Nacho, tras jugarlo, dice que el motor funciona y da la fase 1 por terminada. Lo que el) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 246.89 Td (motor aún no sabe hacer \(estadísticas y reglas de objetos, armas y armaduras sin efecto\) no es de esta fase:) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 234.39 Td (se añadirá después, en las fases de pendientes del motor y de equipo.) Tj ET
+BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 215.39 Td (Hecha cuando: Una partida completa jugada a mano sin errores, con las cifras de la 9c validadas por Nacho y) Tj ET
+BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 203.39 Td (las pruebas automáticas en verde.) Tj ET
+BT /F2 7.5 Tf 0.55 0.56 0.6 rg 72.00 189.39 Td (Notas:) Tj ET
+BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 121.39 Td (Fase 2 · Diseño del roguelite \(las decisiones\)) Tj ET
+0.72 0.56 0.25 RG 0.9 w 50 115.39 m 545.28 115.39 l S
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 100.39 Td (Las reglas de fondo que convierten el motor en un roguelite: qué es una partida, qué se gana, qué se pierde y cómo) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 88.39 Td (progresa el héroe. Las marcadas están decididas por Nacho \(5-12-2026\); las demás siguen abiertas. Origen: el estudio de) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 76.39 Td (roguelikes \(docs/estudio-roguelike/\) y la auditoría \(docs/auditoria-roguelike.md\). Los puntos [Decidido] son reglas ya fijadas:) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 64.39 Td (se dejan sin tachar para poder leerlas, y su casilla se marca cuando estén hechas en el juego.) Tj ET
 BT /F3 7.5 Tf 0.55 0.56 0.6 rg 50 30 Td (Hoja de ruta · Érebo · Documento vivo: se sigue trabajando en él · Actualizado 05/12/2026) Tj ET
 BT /F1 7.5 Tf 0.55 0.56 0.6 rg 505.28 30 Td (Página 2 de 12) Tj ET
 0.85 0.82 0.75 RG 0.5 w 50 42 m 545.28 42 l S
@@ -260,19 +266,19 @@ endobj
 << /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 593.39 62.00 605.39] /T (c-f1-9) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 33 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 562.39 62.00 574.39] /T (c-f1-10) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 524.89 62.00 536.89] /T (c-f1-10) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 34 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 506.39 62.00 518.39] /T (c-f1-11) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 468.89 62.00 480.89] /T (c-f1-11) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 35 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 412.89 62.00 424.89] /T (c-f1-12) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 375.39 62.00 387.39] /T (c-f1-12) /V /On /AS /On /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 36 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 319.39 62.00 331.39] /T (c-f1-13) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 38 0 R /Rect [50.00 281.89 62.00 293.89] /T (c-f1-13) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 37 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 4096 /F 4 /P 38 0 R /Rect [72.00 228.39 545.28 260.39] /T (n-f1) /V <FEFF> /DA (/Helv 9 Tf 0 g) /MK << /BC [0.75 0.7 0.6] /BG [1 0.99 0.95] >> >>
+<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 4096 /F 4 /P 38 0 R /Rect [72.00 153.39 545.28 185.39] /T (n-f1) /V <FEFF> /DA (/Helv 9 Tf 0 g) /MK << /BC [0.75 0.7 0.6] /BG [1 0.99 0.95] >> >>
 endobj
 38 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 10 0 R /F2 11 0 R /F3 12 0 R >> >> /Contents 28 0 R /Annots [29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R] >>
@@ -383,7 +389,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 10 0 R /F2 11 0 R /F3 12 0 R >> >> /Contents 39 0 R /Annots [40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R] >>
 endobj
 52 0 obj
-<<  /Length 6207 >>
+<<  /Length 6516 >>
 stream
 BT /F2 9.5 Tf 0.22 0.45 0.32 rg 72.00 776.39 Td ([Estudio]) Tj ET
 BT /F1 9.5 Tf 0.13 0.14 0.2 rg 116.18 776.39 Td (Duración de una expedición. Cuánto dura una expedición entera \(todas sus zonas\). Propuesta:) Tj ET
@@ -417,21 +423,23 @@ BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 403.89 Td (efecto\). Estado: pendiente; ens
 BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 391.39 Td (Nacho\)) Tj ET
 BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 372.89 Td (Primera tanda de dones. Una lista inicial con nombres de Érebo \(por ejemplo, ligados al Olvido y a la memoria\),) Tj ET
 BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 360.39 Td (con rarezas. Por qué: el estudio recomienda sinergias y rarezas \(§10.4\), vigilando el coste de contenido \(§12) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 347.89 Td (error 5\). Estado: pendiente: Claude propone la lista y Nacho la aprueba. \(Origen: estudio\)) Tj ET
-BT /F2 9.5 Tf 0.22 0.45 0.32 rg 72.00 329.39 Td ([Estudio]) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 116.18 329.39 Td (Que no se repitan. Un don ya elegido no vuelve a salir en la misma partida, y tras varias ofertas) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 316.89 Td (flojas sube la probabilidad de uno bueno \(garantía contra la mala suerte\). Por qué: la queja más repetida del) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 304.39 Td (género es el azar injusto \(estudio §9, §10.6\). Estado: propuesta: decidir si se hace. \(Origen: estudio\)) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 285.89 Td (Equilibrar con el simulador. Pasar los dones por el simulador para ver cuáles dominan y cuáles no sirven.) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 273.39 Td (Estado: pendiente. \(Origen: estudio §12\)) Tj ET
-BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 254.39 Td (Hecha cuando: Se ganan dones al cumplir objetivos y abrir cofres, se notan en la partida y se pierden al volver.) Tj ET
-BT /F2 7.5 Tf 0.55 0.56 0.6 rg 72.00 240.39 Td (Notas:) Tj ET
-BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 172.39 Td (Fase 4 · Expedición por zonas y mapa de ruta) Tj ET
-0.72 0.56 0.25 RG 0.9 w 50 166.39 m 545.28 166.39 l S
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 151.39 Td (Convertir la partida de un mapa en una expedición de varias zonas con ruta, como decidió Nacho \(fase 2\). Sustituye a los) Tj ET
-BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 139.39 Td (niveles de dificultad.) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 124.89 Td (Primera zona obligatoria. Toda expedición empieza en una zona fija de entrada; al cumplir su objetivo principal) Tj ET
-BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 112.39 Td (se puede avanzar. Estado: pendiente. \(Origen: Nacho, 5-12-2026\)) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 347.89 Td (error 5\). Estado: pendiente: Claude propone la lista y Nacho la aprueba. Decidido por Nacho el 5-12-2026: los) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 335.39 Td (dones normales suben un 10 % de la estadística base y los raros un 15 % \(el motor ya lo admite:) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 322.89 Td (RTR.DONES.pct y pctRaro; los cinco de prueba son todos normales\). \(Origen: estudio\)) Tj ET
+BT /F2 9.5 Tf 0.22 0.45 0.32 rg 72.00 304.39 Td ([Estudio]) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 116.18 304.39 Td (Que no se repitan. Un don ya elegido no vuelve a salir en la misma partida, y tras varias ofertas) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 291.89 Td (flojas sube la probabilidad de uno bueno \(garantía contra la mala suerte\). Por qué: la queja más repetida del) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 279.39 Td (género es el azar injusto \(estudio §9, §10.6\). Estado: propuesta: decidir si se hace. \(Origen: estudio\)) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 260.89 Td (Equilibrar con el simulador. Pasar los dones por el simulador para ver cuáles dominan y cuáles no sirven.) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 248.39 Td (Estado: pendiente. \(Origen: estudio §12\)) Tj ET
+BT /F2 9 Tf 0.72 0.56 0.25 rg 72.00 229.39 Td (Hecha cuando: Se ganan dones al cumplir objetivos y abrir cofres, se notan en la partida y se pierden al volver.) Tj ET
+BT /F2 7.5 Tf 0.55 0.56 0.6 rg 72.00 215.39 Td (Notas:) Tj ET
+BT /F2 14 Tf 0.07 0.1 0.19 rg 50.00 147.39 Td (Fase 4 · Expedición por zonas y mapa de ruta) Tj ET
+0.72 0.56 0.25 RG 0.9 w 50 141.39 m 545.28 141.39 l S
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 126.39 Td (Convertir la partida de un mapa en una expedición de varias zonas con ruta, como decidió Nacho \(fase 2\). Sustituye a los) Tj ET
+BT /F3 9 Tf 0.55 0.56 0.6 rg 50.00 114.39 Td (niveles de dificultad.) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 99.89 Td (Primera zona obligatoria. Toda expedición empieza en una zona fija de entrada; al cumplir su objetivo principal) Tj ET
+BT /F1 9.5 Tf 0.13 0.14 0.2 rg 72.00 87.39 Td (se puede avanzar. Estado: pendiente. \(Origen: Nacho, 5-12-2026\)) Tj ET
 BT /F3 7.5 Tf 0.55 0.56 0.6 rg 50 30 Td (Hoja de ruta · Érebo · Documento vivo: se sigue trabajando en él · Actualizado 05/12/2026) Tj ET
 BT /F1 7.5 Tf 0.55 0.56 0.6 rg 505.28 30 Td (Página 4 de 12) Tj ET
 0.85 0.82 0.75 RG 0.5 w 50 42 m 545.28 42 l S
@@ -462,16 +470,16 @@ endobj
 << /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 370.39 62.00 382.39] /T (c-f3-3) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 61 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 326.89 62.00 338.89] /T (c-f3-4) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 301.89 62.00 313.89] /T (c-f3-4) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 62 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 283.39 62.00 295.39] /T (c-f3-5) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 258.39 62.00 270.39] /T (c-f3-5) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 63 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 4096 /F 4 /P 65 0 R /Rect [72.00 204.39 545.28 236.39] /T (n-f3) /V <FEFF> /DA (/Helv 9 Tf 0 g) /MK << /BC [0.75 0.7 0.6] /BG [1 0.99 0.95] >> >>
+<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 4096 /F 4 /P 65 0 R /Rect [72.00 179.39 545.28 211.39] /T (n-f3) /V <FEFF> /DA (/Helv 9 Tf 0 g) /MK << /BC [0.75 0.7 0.6] /BG [1 0.99 0.95] >> >>
 endobj
 64 0 obj
-<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 122.39 62.00 134.39] /T (c-f4-0) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
+<< /Type /Annot /Subtype /Widget /FT /Btn /F 4 /P 65 0 R /Rect [50.00 97.39 62.00 109.39] /T (c-f4-0) /V /Off /AS /Off /DA (/ZaDb 0 Tf 0 g) /MK << /BC [0.55 0.47 0.3] /BG [1 1 1] /CA (4) >> /AP << /N << /On 15 0 R /Off 14 0 R >> >> >>
 endobj
 65 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 10 0 R /F2 11 0 R /F3 12 0 R >> >> /Contents 52 0 R /Annots [53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R] >>
@@ -1301,205 +1309,205 @@ xref
 0000002286 00000 n 
 0000002433 00000 n 
 0000002676 00000 n 
-0000010243 00000 n 
-0000010493 00000 n 
-0000010743 00000 n 
-0000010993 00000 n 
-0000011200 00000 n 
-0000011450 00000 n 
-0000011700 00000 n 
-0000011950 00000 n 
-0000012200 00000 n 
-0000012450 00000 n 
-0000012698 00000 n 
-0000012935 00000 n 
-0000021699 00000 n 
-0000021949 00000 n 
-0000022199 00000 n 
-0000022449 00000 n 
-0000022701 00000 n 
-0000022952 00000 n 
-0000023203 00000 n 
-0000023454 00000 n 
-0000023707 00000 n 
-0000023914 00000 n 
-0000024144 00000 n 
-0000032914 00000 n 
-0000033166 00000 n 
-0000033418 00000 n 
-0000033670 00000 n 
-0000033922 00000 n 
-0000034174 00000 n 
-0000034426 00000 n 
-0000034678 00000 n 
-0000034930 00000 n 
-0000035182 00000 n 
-0000035434 00000 n 
-0000035687 00000 n 
-0000035931 00000 n 
-0000042192 00000 n 
-0000042445 00000 n 
-0000042698 00000 n 
-0000042905 00000 n 
-0000043155 00000 n 
-0000043407 00000 n 
-0000043659 00000 n 
-0000043911 00000 n 
+0000010277 00000 n 
+0000010527 00000 n 
+0000010777 00000 n 
+0000011027 00000 n 
+0000011234 00000 n 
+0000011484 00000 n 
+0000011734 00000 n 
+0000011984 00000 n 
+0000012234 00000 n 
+0000012484 00000 n 
+0000012732 00000 n 
+0000012969 00000 n 
+0000022648 00000 n 
+0000022898 00000 n 
+0000023148 00000 n 
+0000023398 00000 n 
+0000023650 00000 n 
+0000023901 00000 n 
+0000024152 00000 n 
+0000024403 00000 n 
+0000024656 00000 n 
+0000024863 00000 n 
+0000025093 00000 n 
+0000033863 00000 n 
+0000034115 00000 n 
+0000034367 00000 n 
+0000034619 00000 n 
+0000034871 00000 n 
+0000035123 00000 n 
+0000035375 00000 n 
+0000035627 00000 n 
+0000035879 00000 n 
+0000036131 00000 n 
+0000036383 00000 n 
+0000036636 00000 n 
+0000036880 00000 n 
+0000043450 00000 n 
+0000043703 00000 n 
+0000043956 00000 n 
 0000044163 00000 n 
-0000044415 00000 n 
-0000044667 00000 n 
-0000044874 00000 n 
-0000045126 00000 n 
-0000045377 00000 n 
-0000052212 00000 n 
-0000052464 00000 n 
-0000052716 00000 n 
-0000052968 00000 n 
-0000053220 00000 n 
-0000053472 00000 n 
-0000053724 00000 n 
-0000053976 00000 n 
-0000054228 00000 n 
-0000054480 00000 n 
-0000054733 00000 n 
-0000054940 00000 n 
-0000055192 00000 n 
-0000055444 00000 n 
-0000055696 00000 n 
-0000055948 00000 n 
-0000056198 00000 n 
-0000056477 00000 n 
-0000063280 00000 n 
-0000063533 00000 n 
-0000063741 00000 n 
-0000063994 00000 n 
-0000064247 00000 n 
-0000064500 00000 n 
-0000064753 00000 n 
-0000065006 00000 n 
-0000065259 00000 n 
-0000065512 00000 n 
-0000065765 00000 n 
-0000066018 00000 n 
-0000066271 00000 n 
-0000066525 00000 n 
-0000066779 00000 n 
-0000067038 00000 n 
-0000067298 00000 n 
-0000067579 00000 n 
-0000072719 00000 n 
-0000072928 00000 n 
-0000073182 00000 n 
-0000073436 00000 n 
-0000073690 00000 n 
-0000073944 00000 n 
-0000074198 00000 n 
-0000074452 00000 n 
-0000074661 00000 n 
-0000074915 00000 n 
-0000075169 00000 n 
-0000075423 00000 n 
-0000075677 00000 n 
-0000075931 00000 n 
-0000076185 00000 n 
-0000076394 00000 n 
-0000076683 00000 n 
-0000082679 00000 n 
-0000082933 00000 n 
-0000083187 00000 n 
-0000083441 00000 n 
-0000083695 00000 n 
-0000083949 00000 n 
-0000084203 00000 n 
-0000084457 00000 n 
-0000084711 00000 n 
-0000084965 00000 n 
-0000085174 00000 n 
-0000085429 00000 n 
-0000085684 00000 n 
-0000085939 00000 n 
-0000086194 00000 n 
-0000086449 00000 n 
-0000086704 00000 n 
-0000086959 00000 n 
-0000087214 00000 n 
-0000087469 00000 n 
-0000087790 00000 n 
-0000093802 00000 n 
-0000094055 00000 n 
-0000094311 00000 n 
-0000094567 00000 n 
-0000094777 00000 n 
-0000095032 00000 n 
-0000095287 00000 n 
-0000095542 00000 n 
-0000095797 00000 n 
-0000096052 00000 n 
-0000096307 00000 n 
-0000096562 00000 n 
-0000096817 00000 n 
-0000097072 00000 n 
-0000097327 00000 n 
-0000097537 00000 n 
-0000097792 00000 n 
-0000098046 00000 n 
-0000098351 00000 n 
-0000103340 00000 n 
-0000103595 00000 n 
-0000103850 00000 n 
-0000104105 00000 n 
-0000104360 00000 n 
-0000104570 00000 n 
-0000104825 00000 n 
-0000105080 00000 n 
-0000105335 00000 n 
-0000105590 00000 n 
-0000105845 00000 n 
-0000106100 00000 n 
-0000106355 00000 n 
-0000106565 00000 n 
-0000106820 00000 n 
-0000107075 00000 n 
-0000107330 00000 n 
-0000107585 00000 n 
-0000107840 00000 n 
-0000108095 00000 n 
-0000108416 00000 n 
-0000113107 00000 n 
-0000113317 00000 n 
-0000113572 00000 n 
-0000113827 00000 n 
-0000114082 00000 n 
-0000114337 00000 n 
-0000114592 00000 n 
-0000114847 00000 n 
-0000115057 00000 n 
-0000115312 00000 n 
-0000115567 00000 n 
-0000115822 00000 n 
-0000116077 00000 n 
-0000116332 00000 n 
-0000116587 00000 n 
-0000116842 00000 n 
-0000117097 00000 n 
-0000117307 00000 n 
-0000117560 00000 n 
-0000117815 00000 n 
-0000118069 00000 n 
-0000118322 00000 n 
-0000118659 00000 n 
-0000120129 00000 n 
-0000120384 00000 n 
-0000120639 00000 n 
-0000120894 00000 n 
-0000121149 00000 n 
-0000121404 00000 n 
-0000121659 00000 n 
-0000121915 00000 n 
-0000122125 00000 n 
-0000122358 00000 n 
+0000044413 00000 n 
+0000044665 00000 n 
+0000044917 00000 n 
+0000045169 00000 n 
+0000045421 00000 n 
+0000045673 00000 n 
+0000045925 00000 n 
+0000046132 00000 n 
+0000046383 00000 n 
+0000046634 00000 n 
+0000053469 00000 n 
+0000053721 00000 n 
+0000053973 00000 n 
+0000054225 00000 n 
+0000054477 00000 n 
+0000054729 00000 n 
+0000054981 00000 n 
+0000055233 00000 n 
+0000055485 00000 n 
+0000055737 00000 n 
+0000055990 00000 n 
+0000056197 00000 n 
+0000056449 00000 n 
+0000056701 00000 n 
+0000056953 00000 n 
+0000057205 00000 n 
+0000057455 00000 n 
+0000057734 00000 n 
+0000064537 00000 n 
+0000064790 00000 n 
+0000064998 00000 n 
+0000065251 00000 n 
+0000065504 00000 n 
+0000065757 00000 n 
+0000066010 00000 n 
+0000066263 00000 n 
+0000066516 00000 n 
+0000066769 00000 n 
+0000067022 00000 n 
+0000067275 00000 n 
+0000067528 00000 n 
+0000067782 00000 n 
+0000068036 00000 n 
+0000068295 00000 n 
+0000068555 00000 n 
+0000068836 00000 n 
+0000073976 00000 n 
+0000074185 00000 n 
+0000074439 00000 n 
+0000074693 00000 n 
+0000074947 00000 n 
+0000075201 00000 n 
+0000075455 00000 n 
+0000075709 00000 n 
+0000075918 00000 n 
+0000076172 00000 n 
+0000076426 00000 n 
+0000076680 00000 n 
+0000076934 00000 n 
+0000077188 00000 n 
+0000077442 00000 n 
+0000077651 00000 n 
+0000077940 00000 n 
+0000083936 00000 n 
+0000084190 00000 n 
+0000084444 00000 n 
+0000084698 00000 n 
+0000084952 00000 n 
+0000085206 00000 n 
+0000085460 00000 n 
+0000085714 00000 n 
+0000085968 00000 n 
+0000086222 00000 n 
+0000086431 00000 n 
+0000086686 00000 n 
+0000086941 00000 n 
+0000087196 00000 n 
+0000087451 00000 n 
+0000087706 00000 n 
+0000087961 00000 n 
+0000088216 00000 n 
+0000088471 00000 n 
+0000088726 00000 n 
+0000089047 00000 n 
+0000095059 00000 n 
+0000095312 00000 n 
+0000095568 00000 n 
+0000095824 00000 n 
+0000096034 00000 n 
+0000096289 00000 n 
+0000096544 00000 n 
+0000096799 00000 n 
+0000097054 00000 n 
+0000097309 00000 n 
+0000097564 00000 n 
+0000097819 00000 n 
+0000098074 00000 n 
+0000098329 00000 n 
+0000098584 00000 n 
+0000098794 00000 n 
+0000099049 00000 n 
+0000099303 00000 n 
+0000099608 00000 n 
+0000104597 00000 n 
+0000104852 00000 n 
+0000105107 00000 n 
+0000105362 00000 n 
+0000105617 00000 n 
+0000105827 00000 n 
+0000106082 00000 n 
+0000106337 00000 n 
+0000106592 00000 n 
+0000106847 00000 n 
+0000107102 00000 n 
+0000107357 00000 n 
+0000107612 00000 n 
+0000107822 00000 n 
+0000108077 00000 n 
+0000108332 00000 n 
+0000108587 00000 n 
+0000108842 00000 n 
+0000109097 00000 n 
+0000109352 00000 n 
+0000109673 00000 n 
+0000114364 00000 n 
+0000114574 00000 n 
+0000114829 00000 n 
+0000115084 00000 n 
+0000115339 00000 n 
+0000115594 00000 n 
+0000115849 00000 n 
+0000116104 00000 n 
+0000116314 00000 n 
+0000116569 00000 n 
+0000116824 00000 n 
+0000117079 00000 n 
+0000117334 00000 n 
+0000117589 00000 n 
+0000117844 00000 n 
+0000118099 00000 n 
+0000118354 00000 n 
+0000118564 00000 n 
+0000118817 00000 n 
+0000119072 00000 n 
+0000119326 00000 n 
+0000119579 00000 n 
+0000119916 00000 n 
+0000121386 00000 n 
+0000121641 00000 n 
+0000121896 00000 n 
+0000122151 00000 n 
+0000122406 00000 n 
+0000122661 00000 n 
+0000122916 00000 n 
+0000123172 00000 n 
+0000123382 00000 n 
+0000123615 00000 n 
 trailer
 << /Size 214 /Root 1 0 R /Info 4 0 R >>
 startxref
-122457
+123714
 %%EOF
