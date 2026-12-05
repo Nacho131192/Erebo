@@ -1,9 +1,0 @@
-{
-  "modelo": "black-forest-labs/flux.2-klein-4b",
-  "seed": 41,
-  "ancho": 768,
-  "alto": 1024,
-  "referencias": [],
-  "prompt": "Sumi-e ink wash drawing on plain white paper, bold black brush outlines, grey and slate-blue ink washes, black wisps of smoke, violet only in a few small glowing runes. Full body, a single figure, no text, no frame. The Stalker of the Rupture, an erased creature called a Borrado: slate blue-grey skin, a completely blank smooth face with no eyes, nose or mouth, framed by a deep charcoal grey hood, torn grey rags around the waist and shoulders, black smoke trailing from its limbs. It is small, lean and wiry, with long thin limbs and clawed bare feet, crouching low like a predator about to pounce, legs bent and ready to leap. It has exactly TWO arms and holds a long glaive with a curved blade in both hands, ready to strike. Part of its body fades into smoke and ink, with a faint blurred trail of afterimages behind it, as if it could vanish and reappear. Fast, menacing, ethereal. Avoid: text, letters, captions, signature, watermark, frame, border, photorealism, 3D render, glossy digital painting, saturated colors, neon, anime style, gore",
-  "dimensiones_servidor": null
-}
