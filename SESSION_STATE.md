@@ -2,6 +2,20 @@
 
 Última actualización: 2026-12-05
 
+## PC grande al día con GitHub (6-12-2026)
+
+Resuelto: se sacaron del control de git los bocetos de `assets/pruebas/` (siguen en disco, solo en local) y se integró `57f4cbf` del portátil. Copia de seguridad en `C:/Users/nache/Desktop/pruebas-copia/` (se puede borrar cuando Nacho lo diga).
+
+## Pantalla de carga quitada (6-12-2026)
+
+Fuera la pantalla de carga del inicio (`#kload`: CSS, HTML y JS en `final-tpl.html`); la página abre directo en el hub. El atajo `#exped` sigue funcionando.
+
+## Plugins de Claude (6-12-2026)
+
+- **image-generation** (guía para escribir instrucciones a modelos de imagen, Flux incluido): instalado por Nacho. Usarlo al repetir los fotogramas flojos del Acechador, el Capataz y el Heraldo (golpes con el arma que no baja, andares con las piernas quietas). Solo instrucciones; no gasta saldo ni llama a servicios de fuera. Se carga en sesión nueva.
+- **animation-studio** (dibuja vídeos por código): Nacho lo intentó instalar pero no aparecía en su cuenta; comprobar con ListPlugins. No vale para las figuras del motor (se pintan con Pollinations); solo para tráiler o escenas.
+- Descartados: SpriteCook y CellCog (servicios externos, rompen la regla de Pollinations), Tweenkit y audit-suite (no son para figuras).
+
 ## ⚠ AL ABRIR EN EL PORTÁTIL · los bocetos de los tres enemigos están en GitHub solo de paso (5-12-2026)
 
 Nacho pidió subir, **como excepción única**, los fotogramas y borradores del Acechador, el Capataz y el Heraldo para seguir en el portátil: `assets/pruebas/en/` (guiones, referencias, hojas de revisión, `motor-hojas.patch`) y `assets/pruebas/{en-,boceto-}*{acechador,capataz,heraldo}*` (261 archivos, 18 MB; añadidos con `git add -f`, las carpetas siguen en `.gitignore`).

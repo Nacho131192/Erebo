@@ -1,5 +1,5 @@
 /* ---------- Hub de Varek's Hold: «El Pie del Muro» (2026-11-30) ----------
-   Primera pantalla tras la carga (#kload) y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
+   Primera pantalla al abrir la página y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
    hay que subirla junto a la página). Maqueta elegida por Nacho: C2, lámina I (docs/maquetas/hub/, docs/notas/web-diseno.md §9).
    Posiciones en px de la lámina: [iconoX, iconoY, brilloX, brilloY, radioX, radioY]. Si cambia la lámina, hay que medirlas otra vez.
    La Puerta abre el selector de campañas; la Taberna, su propia vista (#tab, taberna.js); el resto todavía no tiene pantalla («próximamente»). */
