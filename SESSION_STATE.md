@@ -9,7 +9,8 @@ Todo detallado en `docs/motor-tiempo-real-estado.md` (apartado «Zonas generadas
 - Comprobado: 44 pruebas del motor correctas; 200 semillas sin fallos; 48 con el motor y encargos; 1,04 ms/paso con 200 Borrados; en el navegador, la Puerta genera semilla nueva en cada salida, la zona se juega y el Filo impide aceite+faroles.
 - **Piezas nuevas con color METIDAS (Nacho: «mételas así»)**: 36 en `src/img/rt/piezas/`, dadas de alta en `rt-pintura.js` y usadas en el generador (versión 3). 200 semillas sin fallos, 48 con el motor, 44 pruebas correctas, 1,05 ms/paso. Capturas del juego en `assets/borradores/zonas/juego-*.jpg`. Detalle en `docs/motor-tiempo-real-estado.md`.
 - **Suelo por barrio METIDO** (pedido de Nacho, 6-12-2026 noche): 7 suelos con color en `src/img/rt/suelos/`, generador versión 4 (`mapa.suelo`), `suelos()` en `rt-pintura.js`. Capturas `assets/borradores/zonas/suelo-*.jpg`. Nada subido a GitHub todavía.
-- **Siguiente (cuando Nacho confirme):** maqueta de la orientación del jugador (brújula o mapa pequeño). Pendiente: láminas de las 15 piezas de encargo; jugarla a mano; mapa de ruta en papel y «seguir o volver», más adelante.
+- **Orientación METIDA (Nacho eligió B y C juntas)**: `rt-mapa.js` (minimapa abajo a la derecha + mapa grande con M o clic, con niebla y rastro). Probado en el navegador (abrir/cerrar con M, Esc y clic; la partida se pausa y sigue). SIN SUBIR, junto con el barro repintado.
+- **Barro repintado** (tenía anillos que se repetían): `src/img/rt/suelos/barro-1/2.jpg` nuevos, SIN SUBIR.
 
 ## PC grande al día con GitHub (6-12-2026)
 

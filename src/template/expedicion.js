@@ -28,7 +28,12 @@ const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 /* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
-function alternar(){if(RT.motivo()==="don")return;if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
+function alternar(){if(RTMA.abierto()){cierraMapa();return}if(RT.motivo()==="don")return;if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
+/* ORIENTACIÓN (2026-12-06, elección de Nacho «B y C juntas»): minimapa abajo a la derecha y mapa grande con M o pinchando el minimapa (rt-mapa.js).
+   El mapa grande pausa la partida con el motivo "mapa", que no enseña la hoja de pausa. */
+let mini=null,grande=null;
+function abreMapa(){const e=RT.est();if(!e||e.fin||RT.enPausa()||RTMA.abierto())return;RT.pausa("mapa");RTMA.abre(e)}
+function cierraMapa(){if(!RTMA.abierto())return;RTMA.cierra();RT.sigue()}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
 /* DONES DE PRUEBA: si la lógica ha preparado una oferta, se pausa y se enseña la hoja (una sola vez por oferta) */
 let donV=-1;
@@ -58,7 +63,7 @@ function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.boti
 /* qué mapas hay y cuántos encargos arrancados se pueden cumplir en cada uno.
    2026-12-06 (Nacho): una sola Puerta. «Ruinas del Muro» genera una ZONA NUEVA en cada salida (rt-generador.js, semilla nueva), con todos los
    encargos del Filo; las Ruinas de prueba siguen ahí (no se borran). */
-function mapas(){const T=typeof FILO!=="undefined"?FILO.enMision():[];RTU.rotulo("Varek's Hold","La Puerta");
+function mapas(){RTMA.oculta();const T=typeof FILO!=="undefined"?FILO.enMision():[];RTU.rotulo("Varek's Hold","La Puerta");
  const L=RTM.MAPAS.filter(m=>!/^zona-/.test(m.id)).map(m=>({id:m.id,nombre:m.nombre,nota:m.lema||"Mapa de prueba",encargos:T.filter(e=>(m.encargos||{})[e.id]).length}));
  if(typeof RTG!=="undefined")L.unshift({id:"zona",nombre:"Ruinas del Muro",nota:"Zona nueva en cada salida · "+RTG.COLS+" × "+RTG.FILAS,encargos:T.filter(e=>RTG.ENCARGOS[e.id]).length});
  RTU.mapas(L)}
@@ -68,20 +73,26 @@ function mapa(id){
   RTM.MAPAS.push(z);MAPA=z.id;RTU.rotulo(z.nombre,"Semilla "+s);RTU.elige(fichas);return}
  MAPA=RTM.mapa(id).id;RTU.rotulo(RTM.mapa(MAPA).nombre,"Mapa de prueba");RTU.elige(fichas)}
 function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */movido=false;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(true);
- RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}RTM.inicia(e,MAPA,f)},paso,dibuja:RTD.pinta,alCambiar:(p,m)=>RTU.pausa(p,m)});
+ RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}RTM.inicia(e,MAPA,f);RTMA.inicia(e,mini,grande)},paso,
+  dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&m==="mapa")return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
  RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
  aplica();   /* una campanilla, para oír el volumen nuevo */
+ /* el minimapa va el PRIMERO de la capa de interfaz (las hojas de pausa y de fin le quedan encima); el mapa grande, el último */
+ const U=E.querySelector(".exUi");U.insertAdjacentHTML("afterbegin",'<canvas class="rtMini" hidden role="button" tabindex="-1" aria-label="Minimapa. Pulsa M o pincha para ver el mapa grande"></canvas>');
+ U.insertAdjacentHTML("beforeend",'<canvas class="rtMapa" hidden aria-label="Mapa de la zona"></canvas>');mini=U.querySelector(".rtMini");grande=U.querySelector(".rtMapa");
+ mini.addEventListener("click",abreMapa);grande.addEventListener("click",cierraMapa);
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
  document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||document.body.classList.contains("tvopen"))return;
-  if(e.key==="Escape"||e.key==="p"||e.key==="P"){e.preventDefault();alternar()}
+  if(e.code==="KeyM"&&!e.repeat){e.preventDefault();if(RTMA.abierto())cierraMapa();else abreMapa()}
+  else if(e.key==="Escape"||e.key==="p"||e.key==="P"){e.preventDefault();alternar()}
   else if(pruebas&&e.code==="KeyH"&&!RT.enPausa())RT.est().orden={horda:RTR.APARICION.tope}
   else if(pruebas&&e.code==="KeyT"&&!RT.enPausa()){RTH.rota(RT.est());RTU.habil(RTH.modelo(RT.est()))}})}
-function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta()}
+function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta();RTMA.ajusta()}
 return{build,fit,
  show(){build();RT.para();pruebas=/^#exped/.test(location.hash);
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol);
@@ -89,6 +100,6 @@ return{build,fit,
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{const T=RTH.lista(f),hz=T.filter(d=>d.tipo==="hechizo").length;f.habil=T.filter(d=>d.tipo!=="hechizo").map(d=>d.n).concat(hz?[hz+" hechizos"]:[])});
   mapas();requestAnimationFrame(fit)},
- leave(){RT.para();if(built){RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
+ leave(){RT.para();RTMA.oculta();if(built){RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  focus(){const b=built&&el().querySelector(".rtVelo:not([hidden]) .rtHer");if(b)b.focus({preventScroll:true})}};
 })();
