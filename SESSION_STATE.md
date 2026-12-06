@@ -2,6 +2,15 @@
 
 Última actualización: 2026-12-05
 
+## HECHO (sin subir) · Zonas generadas con barrios, caminos y encargos del Filo (6-12-2026, portátil) — esperando el visto bueno de Nacho
+
+Todo detallado en `docs/motor-tiempo-real-estado.md` (apartado «Zonas generadas, barrios y encargos», con la lista de láminas de Pollinations) y decisiones en su §6.
+- Archivos: `rt-generador.js` (nuevo, en `build.py` y `final-tpl.html`), `rt-mundo.js`, `rt-ia.js`, `rt-combate.js`, `rt-reglas.js` (IA.alcance), `rt-jefe.js`, `rt-ui.js`, `rt-dibujo.js`, `rt-pintura.js`, `rt-mapas.json` (sin debil), `expedicion.js`, `filo.js`, `filo.css`; `tools/motor-node.mjs`, `tools/barrido-zonas.mjs`, `tools/rendimiento-zona.mjs`. Skills de juegos en `.claude/skills/` (commit `cbde7b1`); Node 26 instalado.
+- Comprobado: 44 pruebas del motor correctas; 200 semillas sin fallos; 48 con el motor y encargos; 1,04 ms/paso con 200 Borrados; en el navegador, la Puerta genera semilla nueva en cada salida, la zona se juega y el Filo impide aceite+faroles.
+- **Piezas nuevas con color METIDAS (Nacho: «mételas así»)**: 36 en `src/img/rt/piezas/`, dadas de alta en `rt-pintura.js` y usadas en el generador (versión 3). 200 semillas sin fallos, 48 con el motor, 44 pruebas correctas, 1,05 ms/paso. Capturas del juego en `assets/borradores/zonas/juego-*.jpg`. Detalle en `docs/motor-tiempo-real-estado.md`.
+- **Suelo por barrio METIDO** (pedido de Nacho, 6-12-2026 noche): 7 suelos con color en `src/img/rt/suelos/`, generador versión 4 (`mapa.suelo`), `suelos()` en `rt-pintura.js`. Capturas `assets/borradores/zonas/suelo-*.jpg`. Nada subido a GitHub todavía.
+- **Siguiente (cuando Nacho confirme):** maqueta de la orientación del jugador (brújula o mapa pequeño). Pendiente: láminas de las 15 piezas de encargo; jugarla a mano; mapa de ruta en papel y «seguir o volver», más adelante.
+
 ## PC grande al día con GitHub (6-12-2026)
 
 Resuelto: se sacaron del control de git los bocetos de `assets/pruebas/` (siguen en disco, solo en local) y se integró `57f4cbf` del portátil. Copia de seguridad en `C:/Users/nache/Desktop/pruebas-copia/` (se puede borrar cuando Nacho lo diga).

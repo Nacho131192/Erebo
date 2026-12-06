@@ -123,6 +123,9 @@
 #filo .fiArr.dev svg{width:30px;height:30px;stroke:#3a2616;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg);transition:transform .25s}
 #filo .fiArr.dev:hover svg,#filo .fiArr.dev:focus-visible svg{transform:rotate(0) translateY(3px)}
 #filo .fiArr.no{cursor:default;color:#6f6252;font-size:20px}
+/* aviso que se pisa con otro encargo o con la misión principal (2026-12-06) */
+#filo .fiArr.fiChoca{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:62%;font-size:16px;line-height:1.25;color:#6b1c25;background:none}
+#filo .fiArr.fiChoca b{font:600 italic 19px/1.1 var(--f-txt);color:#6b1c25}
 /* móvil en horizontal */
 @media (max-height:500px){#filo .fiBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#filo .fiBocQ{font-size:17px;min-height:2.6em}#filo .fiBack{top:calc(16px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){#filo .fiZ image,#filo .fiLab,#filo .fiBoc,#filo .fiTab,#filo .fiTabla,#filo .fiNota,#filo .fiPap,#filo .fiArr img,#filo .fiArr svg{transition:none}#filo .fiBoc::after,#filo .fiHoja{animation:none}}

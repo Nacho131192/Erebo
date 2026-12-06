@@ -1,0 +1,331 @@
+/* MOTOR EN TIEMPO REAL · GENERADOR DE ZONAS (2026-12-06, hoja de ruta fase 4 «Zonas»). Skill: procedural-gen. Todo DE LA CASA.
+   Hace un mapa con la MISMA FORMA que los de rt-mapas.json (muros, obstáculos, objetivos, apariciones, oleadas, cofres, encargos, jefe)
+   y además «caminos» (los pinta rt-pintura.js en el suelo). El motor lo usa tal cual.
+   DECISIONES DE NACHO (2026-12-06):
+   - Una sola Puerta: cada salida genera una zona nueva (semilla nueva). Tamaño 18 × 10 celdas de 480 (8640 × 4800): con tres encargos, unos 10 minutos.
+   - Misión PRINCIPAL: la escribe Nacho una a una según avance la historia. Hoy hay una (PRINCIPAL: el estandarte y el templo).
+   - Misión SECUNDARIA: siempre «Deshaz 200 Borrados», y además los encargos que lleve el jugador del Filo (máximo 3; ENCARGOS). Sin plus de recompensa:
+     cada encargo paga su bolsa. Los que se pisan entre sí o con la principal NO se pueden llevar juntos (INCOMPATIBLES, choque()).
+   - El Heraldo no tiene punto débil: nada de la zona le da ventaja al jugador.
+   CÓMO:
+   - BARRIOS: la rejilla se reparte en 7 barrios con su tema (aldea, camposanto, murallas, templos, campamento, campo abierto, ruinas).
+     Cada tema prefiere unos bloques; los bordes entre barrios son irregulares.
+   - CAMINOS: unen el inicio, el centro de cada barrio, la plaza y el templo (árbol mínimo más un par de atajos que cierran vueltas). Van por celdas
+     libres, con algo de rodeo al azar, y se suavizan. Ningún bloque se pone encima.
+   - BLOQUES hechos a mano (patio con pozo, casa, templo, muralla…), de 1×1, 2×1, 1×2 o 2×2 celdas, volteados y movidos un poco.
+   - Cada resultado se COMPRUEBA (rejilla fina inflada con el radio del héroe e inundación desde el inicio): se llega a la salida, a los objetivos,
+     al jefe, a los cofres y a todos los puntos de encargo, y sus zonas no están tapadas. Si falla, se repite con una semilla derivada.
+   - Azar con semilla y FLUJOS SEPARADOS (planta, barrios, caminos, decorado, puntos). No usa Math.random: igual en el navegador y en Node.
+   API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
+   Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
+const RTG=(()=>{
+const VERSION=4;   /* 3: piezas de entorno con color · 4: suelo por barrio (2026-12-06) */
+const CELDA=480,COLS=18,FILAS=10,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
+const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
+const ANCHO_CAMINO=150;
+
+/* ---------- la misión ---------- */
+/* PRINCIPAL de hoy. «excluye»: encargos que se pisan con ella (no se pueden llevar mientras sea esta). */
+const PRINCIPAL={id:"estandarte",nombre:"El estandarte borrado",excluye:{banderines:"La misión principal ya va de estandartes: se pisarían."}};
+/* Cómo se cumple en la zona cada encargo del Filo (los textos largos y la paga están en filo.js). pieza: imagen de src/img/rt/piezas/ */
+const ENCARGOS={
+ cajon:{tipo:"recoger",n:1,pieza:"cajon",texto:"Recupera el cajón de hebillas"},
+ brasas:{tipo:"marcados",n:3,enemigo:"capataz",r:90,texto:"Deshaz a los tres portadores de brasas"},
+ bodega:{tipo:"marcados",n:5,enemigo:"acechador",r:90,pieza:"trampilla",texto:"Deshaz a los cinco Acechadores de la bodega"},
+ gato:{tipo:"recoger",n:1,pieza:"gato",texto:"Encuentra a Ceniza"},
+ red:{tipo:"recoger",n:3,pieza:"red",texto:"Recupera las tres redes cortadas"},
+ sinfirma:{tipo:"recoger",n:1,pieza:"marca",texto:"Encuentra algo con la marca de la patrulla"},
+ huesped:{tipo:"recoger",n:1,pieza:"llave",texto:"Recupera la llave del huésped"},
+ campana:{tipo:"aguantar",seg:15,r:120,pieza:"campana",oleada:{n:3,cada:7,donde:"alrededor",mezcla:{errante:3,acechador:2}},texto:"Aguanta junto a la campana hasta que calle"},
+ hongos:{tipo:"recoger",n:6,pieza:"hongos",texto:"Recoge seis hongos pálidos"},
+ carga:{tipo:"recoger",n:6,pieza:"caja",texto:"Recupera las seis cajas de la nave abisal"},
+ desertor:{tipo:"tomar",seg:8,r:80,pieza:"desertor",texto:"Reduce al desertor Tobías Marr"},
+ paga:{tipo:"aguantar",seg:20,r:130,pieza:"arcon",oleada:{n:4,cada:8,donde:"alrededor",mezcla:{errante:6,capataz:1}},texto:"Defiende el arcón de la paga"},
+ faroles:{tipo:"recoger",n:3,pieza:"farol",r:34,texto:"Revisa los tres faroles apagados"},
+ aceite:{tipo:"recoger",n:4,pieza:"brasero",texto:"Enciende los cuatro braseros de la Línea"},
+ cobro:{tipo:"tomar",seg:6,r:80,pieza:"baul",texto:"Registra el baúl de Perrin Olmo"},
+ pesas:{tipo:"recoger",n:1,pieza:"pesa",texto:"Encuentra una pesa limada"},
+ nombres:{tipo:"recoger",n:5,pieza:"lapida-nombre",texto:"Calca los nombres de cinco lápidas"},
+ capataces:{tipo:"marcados",n:4,enemigo:"capataz",r:110,texto:"Deshaz a los cuatro Capataces que guían la horda"},
+ pozo:{tipo:"tomar",seg:10,r:80,pieza:"saco-sal",texto:"Echa la sal de plata en el pozo y espera"},
+ banderines:{tipo:"recoger",n:3,pieza:"banderin",texto:"Recupera los tres banderines de la patrulla"},
+ vigia:{tipo:"aguantar",seg:25,r:140,pieza:"senal",oleada:{n:4,cada:8,donde:"alrededor",mezcla:{errante:5,acechador:3}},texto:"Aguanta junto a la señal de la atalaya"},
+ mensajero:{tipo:"llegar",r:80,pieza:"mojon",lejos:1,texto:"Lleva el despacho al mojón del camino viejo"},
+ sombra:{tipo:"marcados",n:3,enemigo:"acechador",r:90,texto:"Deshaz a los tres Acechadores pálidos"},
+ rastro:{tipo:"recoger",n:4,pieza:"pisada",texto:"Marca con cal las cuatro pisadas"}};
+/* Pares que se pisan. Además: solo un encargo de «aguantar» a la vez (dos zonas que retener con oleadas propias se estorban). */
+const INCOMPATIBLES=[
+ ["aceite","faroles","Los dos van a las mismas luces de la Línea Blanca."],
+ ["brasas","capataces","Los dos señalan Capataces: no se sabría a cuáles hay que deshacer."],
+ ["bodega","sombra","Los dos señalan Acechadores: no se sabría a cuáles hay que deshacer."],
+ ["sinfirma","banderines","Los dos buscan restos de la misma patrulla perdida."]];
+const nombreDe=id=>(ENCARGOS[id]||{}).texto||id;
+/* ¿Se puede llevar «id» junto a «llevados» (y con la principal)? Devuelve "" si sí, o el motivo si no. */
+function choque(llevados,id){
+ if(PRINCIPAL.excluye[id])return PRINCIPAL.excluye[id];
+ const E=ENCARGOS[id];if(!E)return"";
+ for(const o of llevados||[]){if(o===id)continue;
+  for(const p of INCOMPATIBLES)if((p[0]===id&&p[1]===o)||(p[1]===id&&p[0]===o))return p[2];
+  if(E.tipo==="aguantar"&&(ENCARGOS[o]||{}).tipo==="aguantar")return"Solo se puede aguantar en un sitio a la vez: ya lleváis «"+nombreDe(o)+"».";}
+ return""}
+/* de una lista, los que se pueden llevar juntos (en orden: si uno choca con los anteriores, se queda fuera) */
+function compatibles(ids){const ok=[];for(const id of ids)if(!choque(ok,id))ok.push(id);return ok}
+
+/* ---------- azar ---------- */
+/* mulberry32, el mismo de rt-nucleo.js. La secuencia es nuestra: no cambia con el navegador ni con Node. */
+const azarDe=s=>{let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+/* mezcla dos números en una semilla nueva: así cada flujo y cada intento tiene la suya */
+const mezcla=(a,b)=>{let h=Math.imul((a>>>0)^0x9e3779b9,0x85ebca6b)^Math.imul((b>>>0)+0x7f4a7c15,0xc2b2ae35);h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return h>>>0};
+const flujo=(sem,nombre)=>{let h=sem>>>0;for(let i=0;i<nombre.length;i++)h=mezcla(h,nombre.charCodeAt(i));return azarDe(h)};
+const entre=(az,a,b)=>a+Math.floor(az()*(b-a+1));
+const elige=(az,l)=>l[Math.floor(az()*l.length)];
+function baraja(az,l){for(let i=l.length-1;i>0;i--){const j=Math.floor(az()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+function porPeso(az,l,peso){let t=az()*l.reduce((s,x)=>s+peso(x),0),k=0;while(k<l.length-1&&(t-=peso(l[k]))>0)k++;return l[k]}
+
+/* ---------- bloques hechos a mano ----------
+   Medidas en unidades del mundo, dentro de su caja (w×h celdas). Se deja un margen de 60 a cada lado, para que entre bloques
+   vecinos siempre quede paso. m: muros [x,y,ancho,alto,(casa)]; o: obstáculos [x,y,r,pieza,(asp)].
+   «CASA» se cambia por una de las cinco casas pintadas. a: anclas para la misión. */
+const B=(id,w,h,m,o,a)=>({id,w,h,m,o,a:a||{}});
+const BLOQUES=[
+ B("casa",1,1,[[160,170,160,110,"CASA"]],[[360,330,24,"barriles"],[120,370,26,null]]),
+ B("esquina",1,1,[[80,80,280,40],[80,80,40,260]],[[270,270,28,"escombros"],[190,190,22,null,"columna"]]),
+ B("pozo",1,1,[],[[240,240,34,"pozo"],[345,165,24,"barriles"],[140,335,32,"carro"]]),
+ B("columnata",1,1,[],[[150,150,28,null,"columna"],[330,150,28,null,"columna"],[150,330,28,null,"columna"],[330,330,28,"columna-tumbada"]]),
+ B("camposanto",1,1,[],[[175,200,30,"lapidas"],[310,300,30,"lapidas"],[330,140,24,"menhir"],[150,360,28,"verja"]]),
+ B("muro-roto",1,1,[[60,220,150,40],[290,220,130,40]],[[250,340,32,"columna-tumbada"],[160,120,36,"losa"]]),
+ B("campamento",1,1,[],[[240,250,26,"hoguera"],[130,150,32,"carro"],[350,350,34,"empalizada"],[345,150,24,"barriles"]]),
+ B("atalaya",1,1,[],[[240,210,50,"torreon"],[160,370,40,"muro-derruido"]]),
+ B("santuario",1,1,[],[[240,240,28,"altar"],[140,140,26,"estatua"],[345,345,30,"pedestal"]]),
+ B("huerto",1,1,[],[[150,160,34,"empalizada"],[330,160,34,"empalizada"],[240,330,28,"verja"],[360,360,26,"barriles"]]),
+ B("tumbas",1,1,[[90,90,40,120],[350,270,40,120]],[[240,180,30,"lapidas"],[240,320,24,"menhir"]]),
+ /* 2026-12-06: con las piezas de entorno con color */
+ B("arboleda",1,1,[],[[150,170,24,"arbol-otono"],[330,290,22,"arbol-seco"],[190,370,28,"arbusto"],[370,120,26,"matorral"]]),
+ B("pinar",1,1,[],[[140,140,20,"pino"],[310,120,20,"pino"],[230,290,20,"pino"],[380,350,24,"tocon"],[110,370,20,"juncos"]]),
+ B("granja",1,1,[],[[160,170,32,"heno"],[330,160,18,"espantapajaros"],[150,350,30,"tinajas"],[330,340,34,"abrevadero"]]),
+ B("cripta",1,1,[],[[240,210,50,"cripta"],[100,380,18,"farol-piedra"],[380,380,18,"farol-piedra"]]),
+ B("fuente",1,1,[],[[240,240,40,"fuente"],[110,110,18,"farol-piedra"],[370,370,28,"arbusto"],[370,110,26,"matorral"]]),
+ B("ruptura",1,1,[],[[190,190,28,"cristales"],[330,320,28,"cristales"],[120,370,28,"escombros"],[360,120,22,"arbol-seco"]]),
+ B("mercado",2,1,[],[[180,190,44,"puesto"],[470,170,44,"puesto"],[730,200,30,"tinajas"],[720,370,44,"carreta"],[360,370,30,"lena"],[150,380,24,"barriles"]]),
+ B("cuartel",2,1,[],[[170,170,44,"tienda"],[440,160,44,"tienda"],[730,180,26,"armero"],[290,360,30,"lena"],[600,350,40,"catapulta"],[830,380,26,"hoguera"]]),
+ B("nave",2,1,[[100,120,760,40],[100,320,300,40],[560,320,300,40],[100,120,40,240],[820,120,40,80],[820,280,40,80]],
+  [[300,240,22,"columna-estriada","columna"],[660,240,22,"columna-hiedra","columna"]]),
+ B("aldea",2,1,[[110,140,160,110,"CASA"],[650,200,160,110,"CASA"]],[[470,250,34,"pozo"],[330,380,24,"barriles"],[820,110,30,"lapidas"]]),
+ B("mercadillo",2,1,[[90,130,160,110,"CASA"]],[[380,200,32,"carro"],[520,300,32,"carro"],[460,140,24,"barriles"],[700,250,26,"hoguera"],[820,360,24,"barriles"]]),
+ B("muralla",2,1,[[60,215,260,50],[420,215,200,50],[720,215,180,50]],[[370,305,28,"escombros"],[680,140,30,"roca-musgo"]]),
+ B("muralla-v",1,2,[[215,60,50,260],[215,420,50,180],[215,720,50,180]],[[300,370,28,"escombros"],[150,660,30,"penasco"]]),
+ B("casas-v",1,2,[[160,130,160,110,"CASA"],[160,640,160,110,"CASA"]],[[360,480,32,"carro"],[130,420,24,"barriles"]]),
+ B("fortin",2,2,[[100,100,300,40],[560,100,300,40],[100,820,300,40],[560,820,300,40],[100,100,40,300],[100,560,40,300],[820,100,40,300],[820,560,40,300]],
+  [[480,480,50,"torreon"],[260,700,24,"barriles"],[700,260,32,"carro"]]),
+ /* con misión: la plaza del estandarte (tomar) y el templo (aguantar) */
+ B("plaza",2,2,[[380,140,200,40],[380,780,200,40]],[[250,250,32,"columna-tumbada"],[710,250,26,"estatua"],[250,710,30,"lapidas"],[710,710,24,"menhir"],[140,480,30,"penasco"]],
+  {tomar:[480,480]}),
+ B("templo",2,2,[[80,80,320,40],[560,80,320,40],[80,840,320,40],[560,840,320,40],[80,80,40,320],[80,560,40,320],[840,80,40,320],[840,560,40,320]],
+  [[250,250,28,null,"columna"],[710,250,28,null,"columna"],[250,710,28,null,"columna"],[710,710,28,null,"columna"],[480,300,28,"altar"]],
+  {aguantar:[480,540]})
+];
+const MISION={plaza:1,templo:1};
+/* temas de barrio: peso de cada bloque y cuántas celdas se quedan de campo abierto */
+/* s: piezas sueltas que se esparcen por el campo abierto de ese barrio */
+const TEMAS={
+ aldea:{campo:.14,b:{casa:3,pozo:2,aldea:3,"casas-v":2,huerto:2,mercadillo:2,campamento:1,granja:3,mercado:2,fuente:1,arboleda:1},
+  s:[["arbusto",28],["matorral",26],["heno",32],["tinajas",30],["arbol-otono",24],["lena",30]]},
+ camposanto:{campo:.22,b:{camposanto:4,tumbas:3,santuario:2,columnata:1,esquina:1,cripta:3,arboleda:1},
+  s:[["arbol-seco",22],["lapidas",30],["farol-piedra",18],["matorral",26],["menhir",24]]},
+ murallas:{campo:.18,b:{muralla:3,"muralla-v":3,"muro-roto":2,esquina:2,atalaya:2,fortin:2,cuartel:1},
+  s:[["escombros",28],["penasco",30],["lena",30],["arbusto",28],["carreta",44]]},
+ templos:{campo:.2,b:{columnata:3,santuario:2,nave:3,atalaya:1,tumbas:1,fuente:2,cripta:1},
+  s:[["farol-piedra",18],["columna-tumbada",32],["arbusto",28],["arbol-otono",24],["pedestal",30]]},
+ campamento:{campo:.25,b:{campamento:4,huerto:2,mercadillo:1,pozo:1,"muro-roto":1,cuartel:3,granja:1,pinar:1},
+  s:[["lena",30],["tocon",24],["pino",20],["carreta",44],["barriles",24]]},
+ campo:{campo:.6,b:{atalaya:1,"muro-roto":1,campamento:1,huerto:1,arboleda:3,pinar:3,granja:1},
+  s:[["arbol-otono",24],["arbol-seco",22],["pino",20],["arbusto",28],["matorral",26],["juncos",20],["tocon",24],["roca-musgo",30],["penasco",30]]},
+ ruinas:{campo:.2,b:{casa:1,esquina:2,"muro-roto":2,columnata:1,nave:1,muralla:1,atalaya:1,santuario:1,fortin:1,ruptura:2,arboleda:1},
+  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26]]}};
+/* SUELO por barrio (2026-12-06, Nacho: «que no sea todo tan gris»). Baldosas en src/img/rt/suelos/<suelo>-1.jpg y -2.jpg; los pinta rt-pintura.js
+   encima del papel frío, con los bordes difuminados. La plaza va empedrada y el templo enlosado; alguna celda suelta se queda en papel frío. */
+const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura"];
+const SUELO_DE={aldea:"tierra",camposanto:"musgo",murallas:"losas",templos:"adoquin",campamento:"barro",campo:"hierba",ruinas:"ruptura"};
+const CASAS=["casa-piedra","casa-madera","casa-teja","casa-entramado","cobertizo"];
+const SUELTAS=[["penasco",30],["roca-musgo",30],["escombros",28],["losa",34],[null,22],[null,34],["menhir",24],["columna-tumbada",32]];
+const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44]];
+
+/* ---------- planta ---------- */
+function libre(P,cx,cy,w,h){if(cx<0||cy<0||cx+w>P.C||cy+h>P.F)return false;for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)if(P.oc[y*P.C+x])return false;return true}
+function ocupa(P,cx,cy,w,h,v){for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)P.oc[y*P.C+x]=v}
+/* pone un bloque en el mundo: volteado (vx, vy) y movido hasta ±20 dentro de su caja */
+function pon(m,b,cx,cy,az,deco){
+ const W=b.w*CELDA,H=b.h*CELDA,vx=az()<.5,vy=az()<.5,ox=cx*CELDA+entre(az,-20,20),oy=cy*CELDA+entre(az,-20,20);
+ const X=(x,w)=>ox+(vx?W-x-(w||0):x),Y=(y,h)=>oy+(vy?H-y-(h||0):y);
+ for(const w of b.m){const r=[X(w[0],w[2]),Y(w[1],w[3]),w[2],w[3]];if(w[4])r.push(w[4]==="CASA"?elige(deco,CASAS):w[4]);m.muros.push(r)}
+ for(const o of b.o){const q={x:X(o[0]),y:Y(o[1]),r:o[2],asp:o[4]||"roca"};if(o[3])q.pieza=o[3];m.obstaculos.push(q)}
+ const a={};for(const k in b.a)a[k]=[X(b.a[k][0]),Y(b.a[k][1])];return a}
+const centro=(cx,cy)=>[cx*CELDA+CELDA/2,cy*CELDA+CELDA/2];
+/* distancia de un punto a una polilínea */
+function aCamino(x,y,L){let d=1e9;for(const c of L){const p=c.p;for(let i=1;i<p.length;i++){const ax=p[i-1][0],ay=p[i-1][1],bx=p[i][0],by=p[i][1],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;
+ let t=((x-ax)*dx+(y-ay)*dy)/l;t=t<0?0:t>1?1:t;const ex=ax+dx*t-x,ey=ay+dy*t-y,q=ex*ex+ey*ey;if(q<d)d=q}}return Math.sqrt(d)}
+
+/* BARRIOS: 7 semillas separadas; cada celda va al barrio de la semilla más cercana (con algo de azar, para que el borde no sea recto) */
+function barrios(sem,P){const az=flujo(sem,"barrios"),C=P.C,F=P.F,sd=[];
+ for(let t=0;t<600&&sd.length<7;t++){const x=entre(az,1,C-2),y=entre(az,1,F-2);if(sd.every(s=>Math.hypot(s[0]-x,s[1]-y)>=Math.min(C,F)*.38))sd.push([x,y])}
+ const temas=baraja(az,Object.keys(TEMAS));
+ P.barrio=new Array(C*F);P.temas=sd.map((s,i)=>temas[i%temas.length]);P.semillas=sd;
+ for(let y=0;y<F;y++)for(let x=0;x<C;x++){let mj=1e9,bi=0;sd.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-y)+az()*1.3;if(d<mj){mj=d;bi=i}});P.barrio[y*C+x]=bi}}
+
+/* CAMINOS: árbol mínimo entre los puntos que importan, más un par de atajos; cada tramo busca su ruta por celdas libres (con rodeos al azar) */
+function caminos(sem,P,m,nodos){const az=flujo(sem,"caminos"),C=P.C,F=P.F,coste=new Float32Array(C*F).map(()=>1+az()*.9);
+ const ruta=(a,b)=>{const d=new Float32Array(C*F).fill(1e9),de=new Int32Array(C*F).fill(-1),hecho=new Uint8Array(C*F);d[a]=0;
+  for(;;){let i=-1,mn=1e9;for(let k=0;k<C*F;k++)if(!hecho[k]&&d[k]<mn){mn=d[k];i=k}if(i<0||i===b)break;hecho[i]=1;const x=i%C,y=i/C|0;
+   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=C||ny>=F)continue;const j=ny*C+nx,o=P.oc[j];
+    if(j!==b&&(o==="plaza"||o==="templo"))continue;const nd=d[i]+coste[j]+(P.esCamino[j]?-.5:0);if(nd<d[j]){d[j]=nd;de[j]=i}}}
+  const L=[];for(let k=b;k>=0;k=de[k]){L.push(k);if(k===a)break}return L.reverse()};
+ /* árbol mínimo (Prim) por distancia en línea recta */
+ const N=nodos.length,en=[0],aris=[];const xy=i=>[nodos[i]%C,nodos[i]/C|0],dist=(i,j)=>{const a=xy(i),b=xy(j);return Math.hypot(a[0]-b[0],a[1]-b[1])};
+ while(en.length<N){let mj=1e9,par=null;for(const i of en)for(let j=0;j<N;j++)if(!en.includes(j)){const d=dist(i,j);if(d<mj){mj=d;par=[i,j]}}en.push(par[1]);aris.push(par)}
+ const extra=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(!aris.some(p=>(p[0]===i&&p[1]===j)||(p[0]===j&&p[1]===i))&&dist(i,j)<Math.min(C,F)*.75)extra.push([i,j,dist(i,j)]);
+ extra.sort((a,b)=>a[2]-b[2]);for(const e of extra.slice(0,2))aris.push([e[0],e[1]]);
+ m.caminos=[];
+ for(const[i,j]of aris){const L=ruta(nodos[i],nodos[j]);if(L.length<2)continue;for(const k of L)P.esCamino[k]=1;
+  /* de celdas a puntos del mundo, con un vaivén y suavizado (Chaikin, dos pasadas) */
+  let p=L.map((k,n)=>{const c=centro(k%C,k/C|0);return n===0||n===L.length-1?c:[c[0]+entre(az,-70,70),c[1]+entre(az,-70,70)]});
+  for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n++){const a=p[n],b=p[n+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
+  m.caminos.push({w:ANCHO_CAMINO,p:p.map(v=>[Math.round(v[0]),Math.round(v[1])])})}}
+
+function planta(sem,m,C,F){
+ const az=flujo(sem,"planta"),deco=flujo(sem,"decorado"),P={C,F,oc:new Array(C*F).fill(0),esCamino:new Uint8Array(C*F)},usos={},lista=[];
+ /* inicio a la izquierda; la salida en una celda vecina (se vuelve a ella al acabar) */
+ const fi=entre(az,2,F-3);ocupa(P,0,fi,1,1,"inicio");
+ const fs=fi+(az()<.5?-1:1);ocupa(P,0,fs,1,1,"salida");
+ m.inicio=[CELDA*.55|0,fi*CELDA+CELDA/2|0];
+ m.salida={x:CELDA/2|0,y:fs*CELDA+CELDA/2|0,r:85,texto:"Vuelve a la salida"};
+ /* la plaza, lejos (último cuarto); el templo, por el medio y separado de la plaza */
+ const anc={},rango=(a,b)=>{const l=[];for(let x=a;x<=b;x++)for(let y=0;y<=F-2;y++)l.push([x,y]);return l};
+ const pc=baraja(az,rango(Math.round(C*.72),C-2)).find(c=>libre(P,c[0],c[1],2,2));
+ ocupa(P,pc[0],pc[1],2,2,"plaza");lista.push(["plaza",pc[0],pc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="plaza"),pc[0],pc[1],az,deco));
+ const tc=baraja(az,rango(Math.round(C*.33),Math.round(C*.58))).find(c=>libre(P,c[0],c[1],2,2)&&Math.abs(c[0]-pc[0])+Math.abs(c[1]-pc[1])>=4);
+ ocupa(P,tc[0],tc[1],2,2,"templo");lista.push(["templo",tc[0],tc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="templo"),tc[0],tc[1],az,deco));
+ barrios(sem,P);
+ /* nodos de los caminos: el inicio, una celda pegada a la plaza y otra al templo, y el centro de cada barrio */
+ const pegada=c=>{const l=[];for(let y=c[1]-1;y<=c[1]+2;y++)for(let x=c[0]-1;x<=c[0]+2;x++){if(x<0||y<0||x>=C||y>=F)continue;if(x>=c[0]&&x<=c[0]+1&&y>=c[1]&&y<=c[1]+1)continue;if(!P.oc[y*C+x])l.push(y*C+x)}return elige(az,l)};
+ const nodos=[fi*C,pegada(pc),pegada(tc)];
+ for(const s of P.semillas){const k=s[1]*C+s[0];if(!P.oc[k]&&!nodos.includes(k))nodos.push(k)}
+ caminos(sem,P,m,nodos);
+ for(let k=0;k<C*F;k++)if(P.esCamino[k]&&!P.oc[k])P.oc[k]="camino";
+ /* el resto: bloques según el tema del barrio, y algo de campo abierto para que se respire */
+ const campo=[];
+ for(const i of baraja(az,[...Array(C*F).keys()])){if(P.oc[i])continue;const cx=i%C,cy=i/C|0,T=TEMAS[P.temas[P.barrio[i]]];
+  if(az()<T.campo){P.oc[i]="campo";campo.push([cx,cy]);continue}
+  /* caben los bloques de su tema; se prefieren los menos usados, para que no se repita siempre el mismo */
+  const caben=BLOQUES.filter(b=>!MISION[b.id]&&T.b[b.id]&&libre(P,cx,cy,b.w,b.h));if(!caben.length){P.oc[i]="campo";campo.push([cx,cy]);continue}
+  const b=porPeso(az,caben,b=>T.b[b.id]*(b.w*b.h>1?1.4:1)/(1+(usos[b.id]||0)*.35));
+  usos[b.id]=(usos[b.id]||0)+1;ocupa(P,cx,cy,b.w,b.h,b.id);lista.push([b.id,cx,cy,b.w,b.h]);pon(m,b,cx,cy,az,deco)}
+ /* campo: unas pocas piezas sueltas; orilla de los caminos: alguna cosa abandonada, sin pisar el camino */
+ const suelta=(x,y,s)=>{if(m.obstaculos.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+s[1]+90))return;if(aCamino(x,y,m.caminos)<ANCHO_CAMINO/2+s[1]+30)return;
+  const q={x,y,r:s[1],asp:"roca"};if(s[0])q.pieza=s[0];m.obstaculos.push(q)};
+ for(const[cx,cy]of campo){const T=TEMAS[P.temas[P.barrio[cy*C+cx]]],L=deco()<.75&&T.s?T.s:SUELTAS,n=entre(deco,1,3);for(let k=0;k<n;k++)suelta(cx*CELDA+entre(deco,90,390),cy*CELDA+entre(deco,90,390),elige(deco,L))}
+ for(let k=0;k<C*F;k++)if(P.oc[k]==="camino"&&deco()<.45){const cx=k%C,cy=k/C|0;suelta(cx*CELDA+elige(deco,[70,410]),cy*CELDA+elige(deco,[70,410]),elige(deco,ORILLA))}
+ /* el claro del Heraldo: la celda de campo más céntrica (lejos del inicio); si no hay, el centro del mapa */
+ const cen=[C/2,F/2],cj=campo.filter(c=>c[0]>=C*.25).sort((a,b)=>Math.hypot(a[0]+.5-cen[0],a[1]+.5-cen[1])-Math.hypot(b[0]+.5-cen[0],b[1]+.5-cen[1]))[0];
+ anc.jefe=cj?centro(cj[0],cj[1]):[cen[0]*CELDA,cen[1]*CELDA];
+ m.obstaculos=m.obstaculos.filter(o=>Math.hypot(o.x-anc.jefe[0],o.y-anc.jefe[1])>o.r+130);
+ m.barrios=P.semillas.map((s,i)=>({tema:P.temas[i],celda:s}));
+ /* suelo de cada celda: índice en m.suelo.tipos, o -1 = papel frío (flujo propio: no cambia la planta) */
+ const az2=flujo(sem,"suelo"),c=new Array(C*F);
+ for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=o==="plaza"?SUELOS.indexOf("adoquin"):o==="templo"?SUELOS.indexOf("losas"):o==="inicio"||o==="salida"?-1:az2()<.08?-1:SUELOS.indexOf(SUELO_DE[P.temas[P.barrio[k]]])}
+ m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c};
+ return{anc,lista}}
+
+/* ---------- comprobación ---------- */
+/* rejilla fina: 1 = no se puede pisar (muros y obstáculos inflados con el radio del héroe, y los bordes) */
+function rejilla(m){
+ const cw=Math.ceil(m.tam[0]/RES),ch=Math.ceil(m.tam[1]/RES),g=new Uint8Array(cw*ch),aj=.92;
+ for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const x=(i+.5)*RES,y=(j+.5)*RES;if(x<RADIO||y<RADIO||x>m.tam[0]-RADIO||y>m.tam[1]-RADIO)g[j*cw+i]=1}
+ for(const w of m.muros){const i0=Math.max(0,Math.floor((w[0]-RADIO)/RES)),i1=Math.min(cw-1,Math.floor((w[0]+w[2]+RADIO)/RES)),j0=Math.max(0,Math.floor((w[1]-RADIO)/RES)),j1=Math.min(ch-1,Math.floor((w[1]+w[3]+RADIO)/RES));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=(i+.5)*RES,y=(j+.5)*RES,dx=x-Math.max(w[0],Math.min(x,w[0]+w[2])),dy=y-Math.max(w[1],Math.min(y,w[1]+w[3]));if(dx*dx+dy*dy<RADIO*RADIO)g[j*cw+i]=1}}
+ for(const o of m.obstaculos){const R=o.r*aj+RADIO,i0=Math.max(0,Math.floor((o.x-R)/RES)),i1=Math.min(cw-1,Math.floor((o.x+R)/RES)),j0=Math.max(0,Math.floor((o.y-R)/RES)),j1=Math.min(ch-1,Math.floor((o.y+R)/RES));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=(i+.5)*RES-o.x,dy=(j+.5)*RES-o.y;if(dx*dx+dy*dy<R*R)g[j*cw+i]=1}}
+ return{cw,ch,g}}
+/* inunda desde un punto: devuelve 1 en cada casilla a la que se llega andando */
+function inunda(R,x,y){const{cw,ch,g}=R,v=new Uint8Array(cw*ch),i0=Math.floor(x/RES),j0=Math.floor(y/RES),pila=[];
+ if(i0<0||j0<0||i0>=cw||j0>=ch||g[j0*cw+i0])return v;v[j0*cw+i0]=1;pila.push(j0*cw+i0);
+ while(pila.length){const k=pila.pop(),i=k%cw,j=k/cw|0;
+  if(i+1<cw){const q=k+1;if(!v[q]&&!g[q]){v[q]=1;pila.push(q)}}if(i>0){const q=k-1;if(!v[q]&&!g[q]){v[q]=1;pila.push(q)}}
+  if(j+1<ch){const q=k+cw;if(!v[q]&&!g[q]){v[q]=1;pila.push(q)}}if(j>0){const q=k-cw;if(!v[q]&&!g[q]){v[q]=1;pila.push(q)}}}
+ return v}
+const casilla=(R,x,y)=>{const i=Math.floor(x/RES),j=Math.floor(y/RES);return i<0||j<0||i>=R.cw||j>=R.ch?-1:j*R.cw+i};
+const llega=(R,v,x,y)=>{const k=casilla(R,x,y);return k>=0&&v[k]===1};
+/* qué parte de un círculo se puede pisar y está conectada con el inicio */
+function abierto(R,v,x,y,r){let n=0,s=0;for(let j=Math.floor((y-r)/RES);j<=Math.floor((y+r)/RES);j++)for(let i=Math.floor((x-r)/RES);i<=Math.floor((x+r)/RES);i++){
+ const dx=(i+.5)*RES-x,dy=(j+.5)*RES-y;if(dx*dx+dy*dy>r*r)continue;n++;if(i>=0&&j>=0&&i<R.cw&&j<R.ch&&v[j*R.cw+i])s++}return n?s/n:0}
+
+/* Informe de un mapa (generado o hecho a mano): qué falla, si algo falla. */
+function comprueba(m){
+ const R=rejilla(m),v=inunda(R,m.inicio[0],m.inicio[1]),fallos=[];
+ let libres=0,llegan=0;for(let k=0;k<R.g.length;k++)if(!R.g[k]){libres++;if(v[k])llegan++}
+ const mira=(nom,x,y,r,min)=>{if(!llega(R,v,x,y))fallos.push(nom+": no se llega");else if(r&&abierto(R,v,x,y,r)<min)fallos.push(nom+": zona tapada ("+Math.round(abierto(R,v,x,y,r)*100)+" %)")};
+ if(!llega(R,v,m.inicio[0],m.inicio[1]))fallos.push("inicio: encajonado");
+ mira("salida",m.salida.x,m.salida.y,m.salida.r,.6);
+ const zona=t=>t==="aguantar"?.6:t==="tomar"||t==="llegar"?.7:0;
+ for(const o of m.objetivos||[]){if(o.x!=null)mira(o.id,o.x,o.y,o.r,zona(o.tipo));if(o.puntos)o.puntos.forEach((p,i)=>mira(o.id+" "+(i+1),p[0],p[1]))}
+ for(const k in m.encargos||{}){const e=m.encargos[k];if(e.puntos)e.puntos.forEach((p,i)=>mira("encargo "+k+" "+(i+1),p[0],p[1]));if(e.x!=null)mira("encargo "+k,e.x,e.y,e.r,zona(e.tipo))}
+ (m.cofres||[]).forEach((c,i)=>mira("cofre "+(i+1),c[0],c[1]));
+ if(m.jefe){mira("jefe",m.jefe.x,m.jefe.y,m.jefe.r,.7);if(m.jefe.debil)fallos.push("el jefe tiene punto débil (no se quiere)")}
+ for(const a of m.apariciones||[])if(Math.hypot(a.x-m.inicio[0],a.y-m.inicio[1])<900)fallos.push("aparición a menos de 900 del inicio");
+ const conectado=libres?llegan/libres:0;if(conectado<.95)fallos.push("bolsas cerradas: solo se llega al "+Math.round(conectado*100)+" % del suelo libre");
+ return{ok:!fallos.length,fallos,suelo:libres/R.g.length,conectado,R,v}}
+
+/* ---------- puntos de la misión (solo donde se llega) ---------- */
+function puntos(sem,m,R,v,anc){
+ const az=flujo(sem,"puntos"),pts=[];
+ /* casillas a las que se llega y con hueco alrededor (no pegadas a un muro) */
+ for(let j=3;j<R.ch-3;j+=2)for(let i=3;i<R.cw-3;i+=2){let ok=1;for(let dj=-2;dj<=2&&ok;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di]){ok=0;break}if(ok)pts.push([(i+.5)*RES|0,(j+.5)*RES|0])}
+ const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe],zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
+ const lejos=(p,sep,ini)=>Math.hypot(p[0]-m.inicio[0],p[1]-m.inicio[1])>=ini&&usados.every(u=>Math.hypot(u[0]-p[0],u[1]-p[1])>=sep)&&zonas.every(z=>Math.hypot(z[0][0]-p[0],z[0][1]-p[1])>=z[1]);
+ /* uno al azar a «sep» de todo lo usado y a «ini» del inicio; r: con un círculo despejado alrededor (zonas de tomar o aguantar) */
+ const toma=(sep,ini,r,cand)=>{const L=cand||pts;for(let t=0;t<600;t++){const p=L[Math.floor(az()*L.length)];if(!lejos(p,sep,ini))continue;if(r&&abierto(R,v,p[0],p[1],r+30)<.85)continue;
+  usados.push(p);if(r)zonas.push([p,r+260]);return p}
+  for(let t=0;t<600;t++){const p=pts[Math.floor(az()*pts.length)];if(r&&abierto(R,v,p[0],p[1],r+30)<.75)continue;usados.push(p);return p}
+  const p=pts[Math.floor(az()*pts.length)];usados.push(p);return p};
+ /* para «llegar lejos»: entre el 15 % de puntos más alejados del inicio */
+ const lejanos=pts.slice().sort((a,b)=>Math.hypot(b[0]-m.inicio[0],b[1]-m.inicio[1])-Math.hypot(a[0]-m.inicio[0],a[1]-m.inicio[1])).slice(0,Math.max(10,pts.length*.15|0));
+ return{toma,lejanos}}
+
+/* ---------- la zona entera ---------- */
+function intento(sem,id,C,F){
+ const m={id,nombre:"Ruinas del Muro",lema:"Zona nueva en cada salida",ruptura:"muro",tam:[C*CELDA,F*CELDA],
+  muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[]};
+ const{anc,lista}=planta(sem,m,C,F);m.bloques=lista;
+ /* la PRINCIPAL de hoy */
+ m.objetivos.push({id:"estandarte",mision:"principal",tipo:"tomar",x:anc.tomar[0],y:anc.tomar[1],r:75,seg:5,asp:"estandarte",texto:"Arranca la bandera del estandarte borrado"});
+ m.objetivos.push({id:"templo",mision:"principal",tipo:"aguantar",tras:"estandarte",x:anc.aguantar[0],y:anc.aguantar[1],r:172,seg:20,texto:"Resiste en el templo",
+  oleada:{n:5,cada:10,donde:"alrededor",mezcla:{errante:6,acechador:3,capataz:1}}});
+ /* la SECUNDARIA fija: 200 bajas, lleve los encargos que lleve */
+ m.objetivos.push({id:"caza",mision:"secundaria",tipo:"bajas",n:200,texto:"Deshaz 200 Borrados"});
+ /* el Heraldo, opcional y SIN punto débil */
+ m.jefe={tipo:"heraldo",x:anc.jefe[0],y:anc.jefe[1],r:105,texto:"Opcional: llama al Heraldo del Umbral"};
+ /* primera comprobación, sin los puntos sueltos: si la planta no vale, no merece la pena seguir */
+ const c=comprueba(m);if(!c.ok)return{m,c};
+ const P=puntos(sem,m,c.R,c.v,anc);
+ m.cofres=[0,1,2,3,4].map(()=>P.toma(900,900));
+ const ap=P.toma(600,1400);
+ m.apariciones=[{t:0,x:anc.tomar[0],y:anc.tomar[1],r:130,n:5,mezcla:{errante:4,capataz:1}},
+  {t:0,x:anc.aguantar[0],y:anc.aguantar[1]-190,r:70,n:3,enemigo:"acechador"},
+  {t:0,x:ap[0],y:ap[1],r:120,n:3,enemigo:"errante"}];
+ m.oleadas=[{t:6,cada:20,n:8,crece:3,donde:"alrededor",mezcla:{errante:6,acechador:3,capataz:1}}];
+ /* TODOS los encargos del Filo tienen sitio en la zona; el motor solo activa los que lleve el jugador */
+ for(const id of Object.keys(ENCARGOS)){const E=ENCARGOS[id],e={tipo:E.tipo,texto:E.texto};
+  if(E.tipo==="recoger"){e.r=E.r||30;e.puntos=[];for(let i=0;i<E.n;i++)e.puntos.push(P.toma(E.n>3?500:700,800))}
+  else if(E.tipo==="marcados"){const p=P.toma(800,1800);Object.assign(e,{x:p[0],y:p[1],r:E.r,n:E.n,enemigo:E.enemigo})}
+  else{const p=E.lejos?P.toma(500,2000,E.r,P.lejanos):P.toma(800,1400,E.r);Object.assign(e,{x:p[0],y:p[1],r:E.r});if(E.seg)e.seg=E.seg;if(E.oleada)e.oleada=E.oleada}
+  if(E.pieza)e.pieza=E.pieza;m.encargos[id]=e}
+ return{m,c:comprueba(m)}}
+
+/* Genera la zona de una semilla. Si un intento no pasa la comprobación, prueba con la semilla derivada siguiente (hasta 30). */
+function genera(semilla,op){
+ const s=semilla>>>0,C=Math.max(10,(op&&op.cols)||COLS),F=Math.max(6,(op&&op.filas)||FILAS),id="zona-"+s+(C!==COLS||F!==FILAS?"-"+C+"x"+F:"");let r=null;
+ for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
+ r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:30,fallos:r.c.fallos};return r.m}
+
+return{VERSION,CELDA,COLS,FILAS,RES,BLOQUES,TEMAS,SUELOS,SUELO_DE,ENCARGOS,INCOMPATIBLES,PRINCIPAL,genera,choque,compatibles,
+ /* detalle: devuelve también la rejilla (R) y lo que se alcanza desde el inicio (v), para el visor de semillas */
+ comprueba:(m,detalle)=>{const c=comprueba(m);return detalle?c:{ok:c.ok,fallos:c.fallos,suelo:c.suelo,conectado:c.conectado}},azarDe,mezcla}})();

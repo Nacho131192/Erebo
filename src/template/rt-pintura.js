@@ -26,20 +26,29 @@ const OPC={dalt:0,contraste:0,quieto:0};
 const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
-const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42]};   /* encargo -> pieza y ancho */
+const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42],
+ /* 2026-12-06: encargos rehechos y nuevos (piezas de assets/pruebas/de3, en ENCARGO). Si alguna no carga se ve «fragmento» o «marca». */
+ red:["red",60],huesped:["llave",36],carga:["caja",54],aceite:["brasero",58],nombres:["lapida-nombre",56],banderines:["banderin",62],rastro:["pisada",44],
+ bodega:["trampilla",86],campana:["campana",80],desertor:["desertor",70],paga:["arcon",72],cobro:["baul",64],pozo:["saco-sal",50],vigia:["senal",90],mensajero:["mojon",56]};   /* encargo -> pieza y ancho */
+const ENCARGO=["trampilla","red","llave","campana","caja","desertor","arcon","brasero","baul","lapida-nombre","saco-sal","banderin","senal","mojon","pisada"];
+const hay=(k,res)=>I[k]?k:res;   /* la pieza, o la de reserva si aún no está pintada */
 /* DECORADO QUE EL MAPA PIDE POR SU NOMBRE (2026-12-04): un obstáculo con "pieza":"pozo" se pinta con esa imagen. Cada una: [ancho en radios del obstáculo, pie].
    «pie» = a qué altura de la imagen cae el punto de apoyo (las piezas tumbadas, como la losa, se apoyan más cerca de su centro). Las casas nuevas
    (casa-teja, casa-entramado, cobertizo) van como las otras: un muro con el nombre de la pieza de quinto dato. */
 const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tumbada":[3.7,.7],pedestal:[3,.8],"muro-derruido":[4.2,.75],empalizada:[3.5,.82],verja:[3.9,.82],
  penasco:[2.7,.88],losa:[3.6,.62],escombros:[3.5,.7],"roca-musgo":[3.1,.8],menhir:[2.6,.9],torreon:[3.4,.86],pozo:[3.2,.8],carro:[3.7,.75],altar:[3.4,.75],estatua:[2.9,.9],
- hoguera:[3.4,.62],barriles:[3.5,.8],lapidas:[3.3,.82]};
+ hoguera:[3.4,.62],barriles:[3.5,.8],lapidas:[3.3,.82],
+ /* 2026-12-06: entorno con color para los barrios (Nacho). Los árboles chocan solo por el tronco: la copa se pinta mucho más ancha que su radio */
+ "arbol-seco":[8.5,.9],"arbol-otono":[8.5,.92],pino:[8,.95],arbusto:[3.6,.8],matorral:[3.8,.78],tocon:[3.4,.75],juncos:[4.2,.85],
+ puesto:[4.2,.82],heno:[3.4,.8],lena:[3.8,.72],tinajas:[3.6,.78],abrevadero:[3.8,.75],espantapajaros:[4.6,.93],tienda:[4.4,.85],armero:[3.4,.9],
+ catapulta:[4.2,.82],cripta:[4,.85],fuente:[3.4,.75],"farol-piedra":[3.4,.92],cristales:[3.8,.78],carreta:[4.2,.8]};
 const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
- "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO));
+ "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO);
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
 function pide(){estado=1;const L={brujo:"brujo-hoja.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
- for(const p of PIEZAS)L[p]="piezas/"+p+".png";faltan=Object.keys(L).length;
+ for(const p of PIEZAS)L[p]="piezas/"+p+".png";for(const n of SUELOS)for(const i of[1,2])L["su-"+n+"-"+i]="suelos/"+n+"-"+i+".jpg";faltan=Object.keys(L).length;
  /* de una en una y con reintentos: un servidor sencillo corta la conexión si se le piden treinta imágenes a la vez */
  const K=Object.keys(L);let i=0;const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
   const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+L[k]}};
@@ -127,7 +136,8 @@ function elipse(x,y,r,color,alfa,g,raya){c.save();c.strokeStyle=color;c.globalAl
 function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
  const pr=O.L.find(o=>o.mis==="principal"&&o.estado==="activo"&&o.d.x!=null);if(pr)T.push([pr.d.x,pr.d.y,1]);else if(O.salida&&O.salida.activa)T.push([O.salida.x,O.salida.y,1]);
  for(const o of O.L){if(o.estado!=="activo")continue;if(o.d.tipo==="recoger")o.d.puntos.forEach((p,i)=>{if(!o.cog[i])T.push([p[0],p[1],0])});
-  else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0])}
+  else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);
+  else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -135,6 +145,56 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:ROJO();
   c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
   c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
+
+/* ---------- suelos por barrio de las zonas generadas (2026-12-06; Nacho: «que no sea todo tan gris») ----------
+   Cada suelo tiene dos baldosas (img/rt/suelos/<suelo>-1.jpg y -2.jpg) que se mezclan como las del papel frío, giradas y con el borde difuminado,
+   en un bloque de SN2 × SN2 que se repite. El mapa trae qué suelo lleva cada celda (mapa.suelo, de rt-generador.js); de cada suelo se hace una
+   MÁSCARA a 24 px por celda, difuminada, para que los barrios se fundan unos con otros. En cada fotograma solo se pintan los suelos que se ven. */
+const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
+function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+"-2"]];if(!L[0]||!L[1])return null;
+ const m=Math.round(ST2*.22),S=ST2+m*2,o=lienzo(ST2*SN2,ST2*SN2),g=o.getContext("2d");
+ const B=L.map(im=>{const b=lienzo(S,S),q=b.getContext("2d");q.drawImage(im,0,0,S,S);q.globalCompositeOperation="destination-in";
+  for(const[x0,y0,x1,y1]of[[0,0,m,0],[S,0,S-m,0],[0,0,0,m],[0,S,0,S-m]]){const gr=q.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)");q.fillStyle=gr;q.fillRect(0,0,S,S)}return b});
+ /* primero una pasada lisa de la primera baldosa, para que no quede ningún hueco transparente entre las fundidas */
+ for(let j=0;j<SN2;j++)for(let i=0;i<SN2;i++)g.drawImage(L[0],i*ST2,j*ST2,ST2,ST2);
+ for(let pas=0;pas<2;pas++)for(let j=-1;j<=SN2;j++)for(let i=-1;i<=SN2;i++){if(((i+j)&1)!==pas)continue;const a=((i%SN2)+SN2)%SN2,b=((j%SN2)+SN2)%SN2;
+  const k=Math.floor(hz(a*31+b*57+n.length*7)*2),r=Math.floor(hz(a*13+b*29+3)*4),v=hz(a*7+b*11+5)<.5;
+  g.save();g.translate(i*ST2+ST2/2,j*ST2+ST2/2);g.rotate(r*Math.PI/2);if(v)g.scale(-1,1);g.drawImage(B[k],-ST2/2-m,-ST2/2-m);g.restore()}
+ return BLQ[n]=o}
+function mascaras(m){let R=MSK.get(m);if(R)return R;const S=m.suelo,px=24,w=S.cols*px,h=S.filas*px;R={};
+ S.tipos.forEach((n,t)=>{if(!S.c.includes(t))return;const a=lienzo(w,h),g=a.getContext("2d");g.fillStyle="#fff";
+  S.c.forEach((v,q)=>{if(v===t)g.fillRect((q%S.cols)*px-1,((q/S.cols)|0)*px-1,px+2,px+2)});
+  const b=lienzo(w,h),q=b.getContext("2d");q.filter="blur(6px)";q.drawImage(a,0,0);R[n]=b});
+ MSK.set(m,R);return R}
+function suelos(m,k,ox,oy,vw,vh,cv){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda;
+ const c0=Math.max(0,Math.floor(ojo.x0/C)-1),c1=Math.min(S.cols-1,Math.floor((ojo.x0+vw)/C)+1),f0=Math.max(0,Math.floor(ojo.y0/C)-1),f1=Math.min(S.filas-1,Math.floor((ojo.y0+vh)/C)+1);
+ for(let f=f0;f<=f1;f++)for(let q=c0;q<=c1;q++){const v=S.c[f*S.cols+q];if(v>=0)vis.add(S.tipos[v])}
+ if(!vis.size)return;if(!CAPA||CAPA.width!==cv.width||CAPA.height!==cv.height)CAPA=lienzo(cv.width,cv.height);const g=CAPA.getContext("2d"),PW=SW*SN2;
+ for(const n of vis){const B=bloqueDe(n);if(!B||!M[n])continue;
+  g.globalCompositeOperation="source-over";g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,CAPA.width,CAPA.height);g.setTransform(k,0,0,k*KY,ox,oy);
+  for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)g.drawImage(B,bx,by,PW+.6,PW+.6);
+  g.globalCompositeOperation="destination-in";g.drawImage(M[n],0,0,m.tam[0],m.tam[1]);
+  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(CAPA,0,0);c.restore()}}
+
+/* ---------- caminos de las zonas generadas (2026-12-06) ----------
+   Se pintan una vez por mapa en un lienzo a un cuarto de tamaño: aguada de tierra gris con el borde más oscuro, una pasada más clara por
+   el centro (lo pisado) y motas de grava. Después se copia en cada fotograma solo el trozo que se ve. */
+const CAM=new WeakMap();
+function caminos(m){let R=CAM.get(m);if(R)return R;const s=.25,cv=lienzo(Math.ceil(m.tam[0]*s),Math.ceil(m.tam[1]*s)),g=cv.getContext("2d");
+ g.scale(s,s);g.lineCap=g.lineJoin="round";
+ const traza=(p,dx,dy)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0]+dx,q[1]+dy):g.moveTo(q[0]+dx,q[1]+dy))};
+ for(const cm of m.caminos){const w=cm.w||150;
+  g.filter="blur(8px)";g.strokeStyle="rgba(96,90,82,.22)";g.lineWidth=w*1.12;traza(cm.p,0,0);g.stroke();
+  g.filter="blur(3px)";g.strokeStyle="rgba(128,118,104,.22)";g.lineWidth=w*.86;traza(cm.p,5,-3);g.stroke();
+  g.strokeStyle="rgba(226,222,212,.20)";g.lineWidth=w*.36;traza(cm.p,-4,2);g.stroke();g.filter="none";
+  /* las dos orillas a plumilla, con cortes, para que se lea como camino dibujado */
+  g.strokeStyle="rgba(40,36,32,.38)";g.lineWidth=2.6;g.setLineDash([46,18,22,30]);
+  for(const lado of[-1,1]){g.beginPath();cm.p.forEach((q,i)=>{const a=cm.p[Math.max(0,i-1)],b=cm.p[Math.min(cm.p.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,o=w*.47*lado+(hz(i*53+(lado>0?7:3))-.5)*10;
+   const x=q[0]-dy/l*o,y=q[1]+dx/l*o;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}g.setLineDash([]);
+  /* motas de grava a lo largo del camino */
+  g.fillStyle="rgba(52,46,40,.26)";for(let i=1;i<cm.p.length;i++){const a=cm.p[i-1],b=cm.p[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/26);
+   for(let k=0;k<n;k++){const t=k/n,h=hz(i*977+k*131),u=hz(i*313+k*719)-.5,x=a[0]+(b[0]-a[0])*t+(h-.5)*w*.8,y=a[1]+(b[1]-a[1])*t+u*w*.8;g.beginPath();g.arc(x,y,2+hz(k*17+i)*3.5,0,TAU);g.fill()}}}
+ R={cv,s};CAM.set(m,R);return R}
 
 /* ---------- una imagen ---------- */
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
@@ -148,6 +208,9 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  c.setTransform(1,0,0,1,0,0);c.fillStyle="#20242b";c.fillRect(0,0,cv.width,cv.height);
  /* 1 · el suelo */
  SUELO();const PW=SW*SN;for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)c.drawImage(sup,bx,by,PW+.6,PW+.6);
+ if(m.suelo)suelos(m,k,ox,oy,vw,vh,cv);
+ if(m.caminos&&m.caminos.length){const R=caminos(m),s=R.s,x0=Math.max(0,ojo.x0),y0=Math.max(0,ojo.y0),x1=Math.min(tam[0],ojo.x0+vw),y1=Math.min(tam[1],ojo.y0+vh);
+  if(x1>x0&&y1>y0)c.drawImage(R.cv,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,x0,y0,x1-x0,y1-y0)}
  c.save();c.fillStyle="rgba(24,28,36,.86)";c.beginPath();c.rect(ojo.x0-9,ojo.y0-9,vw+18,vh+18);c.rect(0,0,tam[0],tam[1]);c.fill("evenodd");c.strokeStyle=TINTA;c.lineWidth=5;c.globalAlpha=.7;c.strokeRect(0,0,tam[0],tam[1]);c.restore();
  /* 2 · las marcas del suelo */
  for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
@@ -174,9 +237,11 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   else L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
  for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});
  for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
-  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]||["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]?[hay(ENC[d.enc][0],"fragmento"),ENC[d.enc][1]]:["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
     /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
     SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+ /* lo que marca la zona de un encargo (la campana, el arcón, el mojón…), mientras está activo */
+ for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}

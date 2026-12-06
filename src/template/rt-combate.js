@@ -84,7 +84,7 @@ const pEviB=(e,ap)=>e.evita!=null?tramo(e,ap):pEvi(e.def,ap);
 const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva*Math.max(0,1-RTR.COMBATE.penHeroe*(ap||0)):pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
 /* fase 5: Penetración que añaden las reglas y habilidades (mas, h.bAp), lo que evita de menos un Borrado marcado (e.mDef) y el punto débil del jefe:
    con «evita», son puntos de Penetración más en la misma escala; sin él, sextos de Defensa, como en el tablero */
-const eviB=(e,ap,mas)=>{const x=(mas||0)+(e.marca>0?e.mDef||0:0)+(e.debil?1:0);return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* debil: punto débil del jefe (fase 7) */
+const eviB=(e,ap,mas)=>{const x=(mas||0)+(e.marca>0?e.mDef||0:0)+0;return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* el punto débil del jefe se quitó el 2026-12-06 (Nacho) */
 /* valor de una regla en un arma: RG(w,"Letal") -> 3; 0 si no la tiene */
 const RG=(w,n)=>(w&&w.r&&w.r[n])||0;
 /* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"],r:{Certero:1}} */
@@ -219,8 +219,9 @@ function ataca(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w
   peligro(est,h,w,n)}}
 /* ¿el punto está dentro de un muro o una roca? */
 function tapado(est,x,y){const m=est.mapa;if(x<0||y<0||x>m.tam[0]||y>m.tam[1])return true;
- for(const w of m.muros)if(x>=w[0]&&x<=w[0]+w[2]&&y>=w[1]&&y<=w[1]+w[3])return true;
- for(const o of est.deco)if(o.r&&(x-o.x)*(x-o.x)+(y-o.y)*(y-o.y)<o.r*o.r*.8)return true;return false}
+ const Q=RTM.cerca(est,x,y);   /* solo lo que hay cerca (rejilla fija de rt-mundo.js) */
+ for(const w of Q.w)if(x>=w[0]&&x<=w[0]+w[2]&&y>=w[1]&&y<=w[1]+w[3])return true;
+ for(const o of Q.o)if(o.r&&(x-o.x)*(x-o.x)+(y-o.y)*(y-o.y)<o.r*o.r*.8)return true;return false}
 function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
  for(let i=P.length-1;i>=0;i--){const p=P[i],w=p.w;p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vida-=dt;let fuera=p.vida<=0;
   /* Indirecto: pasa por encima de muros y rocas (pero no sale del mapa) */

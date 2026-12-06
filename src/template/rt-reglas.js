@@ -290,6 +290,7 @@ const RTR={
  },
  IA:{
   cadaRuta:6,     /* cada cuántos pasos se recalcula el mapa de rutas (6 pasos = 5 veces por segundo) */
+  alcance:75,     /* hasta cuántas casillas de camino (de 40) desde el héroe llega el mapa de rutas: 3000 unidades. Más lejos van derechos (2026-12-06) */
   vista:900,      /* a menos de esta distancia, si no hay muros por medio, va derecho al héroe en vez de seguir el mapa de rutas */
   holgura:18,     /* margen con el que el mapa de rutas esquiva muros y rocas */
   giro:8,         /* rapidez con la que un Borrado cambia de rumbo */

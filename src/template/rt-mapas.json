@@ -64,6 +64,6 @@
    "faroles": {"tipo": "recoger", "r": 34, "puntos": [[1400, 700], [2900, 1000], [3900, 700]], "texto": "Revisa los tres faroles apagados"},
    "pesas": {"tipo": "recoger", "r": 30, "puntos": [[2150, 1750]], "texto": "Encuentra una pesa limada"}
   },
-  "jefe": {"tipo": "heraldo", "x": 2640, "y": 1040, "r": 105, "texto": "Opcional: llama al Heraldo del Umbral", "debil": "fragmentos"}
+  "jefe": {"tipo": "heraldo", "x": 2640, "y": 1040, "r": 105, "texto": "Opcional: llama al Heraldo del Umbral"}
  }
 ]

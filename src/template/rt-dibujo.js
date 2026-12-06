@@ -117,7 +117,7 @@ function heraldo(e){const s=e.sem||7,lat=QUIETO?0:Math.sin((e.t||0)*1.7),lat2=QU
   if(p<.35)return;const z=.15+.85*(p-.35)/.65;c.scale(z,z)}
  sombra(26,20);
  if(e.gol>0){c.save();c.fillStyle="rgba("+PAPEL+",.5)";c.beginPath();c.arc(0,0,24,0,TAU);c.fill();c.restore()}
- if(e.debil){c.save();c.strokeStyle="#8a1c12";c.globalAlpha=.55;c.lineWidth=1.6;c.setLineDash([4,4]);c.beginPath();c.arc(0,0,27,0,TAU);c.stroke();c.restore()}
+
  c.rotate(e.ang||0);
  /* jirones de la túnica, que se deshacen hacia atrás */
  for(let i=-2;i<=2;i++){const y=i*6.5,l=30+ruido(s+i,K)*6+(i?0:10),o=(i%2?lat:lat2)*4;

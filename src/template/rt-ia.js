@@ -4,6 +4,10 @@
      a la vez, a cuántos pasos queda el héroe rodeando muros y rocas. Cada Borrado solo mira las casillas de su alrededor y va a la que
      esté más cerca del héroe: así 200 enemigos cuestan casi lo mismo que 20, y entran por las puertas en vez de pegarse a la pared.
      Cuando ya ve al héroe en línea recta, sin muros por medio, va derecho hacia él (si no, llegarían todos en fila por el mismo carril).
+     2026-12-06 (mapas grandes): el mapa de rutas solo se extiende hasta RTR.IA.alcance casillas de camino desde el héroe. Más lejos no hace falta
+     rodear nada al detalle: el Borrado va derecho hacia él (resbalando por los muros) hasta que entra en la zona calculada.
+     La rejilla se rellena marcando cada muro y cada roca solo en sus casillas, y guarda qué casillas se alcanzan desde el inicio (conex),
+     para no hacer aparecer a nadie en una bolsa cerrada.
    - APARICIÓN (datos del mapa):
        apariciones: [{x,y,r,n,enemigo|mezcla,t}]              puntos fijos, una vez, en el segundo t
        oleadas:     [{t,cada,n,crece,donde,enemigo|mezcla}]   en el segundo t y luego cada «cada» segundos; cada vez «crece» más
@@ -18,12 +22,18 @@ const DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1];
 const REJ=new WeakMap();
 /* Casillas por las que no se puede pasar: las que tocan un muro o una roca, con la holgura de un Borrado. Una vez por mapa. */
 function rejilla(m){let g=REJ.get(m);if(g)return g;
- const cols=Math.ceil(m.tam[0]/CASILLA),fil=Math.ceil(m.tam[1]/CASILLA),bloq=new Uint8Array(cols*fil),hol=RTR.IA.holgura,aj=RTR.OBSTACULO.ajuste;
- for(let y=0;y<fil;y++)for(let x=0;x<cols;x++){const cx=(x+.5)*CASILLA,cy=(y+.5)*CASILLA;let b=0;
-  for(const w of m.muros){const px=Math.max(w[0],Math.min(w[0]+w[2],cx)),py=Math.max(w[1],Math.min(w[1]+w[3],cy));if(Math.hypot(cx-px,cy-py)<hol){b=1;break}}
-  if(!b)for(const o of m.obstaculos||[])if(Math.hypot(cx-o.x,cy-o.y)<o.r*aj+hol*.7){b=1;break}
-  bloq[y*cols+x]=b}
- g={cols,fil,bloq,dist:new Float32Array(cols*fil),md:new Float32Array(cols*fil*8+8),mi:new Int32Array(cols*fil*8+8)};REJ.set(m,g);return g}
+ const cols=Math.ceil(m.tam[0]/CASILLA),fil=Math.ceil(m.tam[1]/CASILLA),bloq=new Uint8Array(cols*fil),hol=RTR.IA.holgura,aj=RTR.OBSTACULO.ajuste,C=CASILLA;
+ /* cada muro y cada roca marca solo las casillas que tiene alrededor (mismo resultado que mirar cada casilla contra todo el mapa) */
+ const caja=(x0,y0,x1,y1,f)=>{const i0=Math.max(0,Math.floor(x0/C)),i1=Math.min(cols-1,Math.floor(x1/C)),j0=Math.max(0,Math.floor(y0/C)),j1=Math.min(fil-1,Math.floor(y1/C));
+  for(let y=j0;y<=j1;y++)for(let x=i0;x<=i1;x++)if(!bloq[y*cols+x]&&f((x+.5)*C,(y+.5)*C))bloq[y*cols+x]=1};
+ for(const w of m.muros)caja(w[0]-hol,w[1]-hol,w[0]+w[2]+hol,w[1]+w[3]+hol,(cx,cy)=>Math.hypot(cx-Math.max(w[0],Math.min(w[0]+w[2],cx)),cy-Math.max(w[1],Math.min(w[1]+w[3],cy)))<hol);
+ for(const o of m.obstaculos||[]){const R=o.r*aj+hol*.7;caja(o.x-R,o.y-R,o.x+R,o.y+R,(cx,cy)=>Math.hypot(cx-o.x,cy-o.y)<R)}
+ /* casillas a las que se llega desde el inicio */
+ const conex=new Uint8Array(cols*fil),p0=m.inicio?Math.min(fil-1,m.inicio[1]/C|0)*cols+Math.min(cols-1,m.inicio[0]/C|0):-1,pila=[];
+ if(p0>=0&&!bloq[p0]){conex[p0]=1;pila.push(p0)}
+ while(pila.length){const k=pila.pop(),x=k%cols,y=(k/cols)|0;for(let q=0;q<4;q++){const nx=x+DX[q],ny=y+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;if(!conex[j]&&!bloq[j]){conex[j]=1;pila.push(j)}}}
+ if(pila.length===0&&!conex.some(v=>v))for(let k=0;k<conex.length;k++)conex[k]=bloq[k]?0:1;
+ g={cols,fil,bloq,conex,dist:new Float32Array(cols*fil),md:new Float32Array(cols*fil*8+8),mi:new Int32Array(cols*fil*8+8)};REJ.set(m,g);return g}
 const casilla=(g,x,y)=>{const cx=Math.max(0,Math.min(g.cols-1,x/CASILLA|0)),cy=Math.max(0,Math.min(g.fil-1,y/CASILLA|0));return cy*g.cols+cx};
 /* ¿Hay paso libre en línea recta de (x0,y0) a (x1,y1)? Se mira la rejilla a saltos de media casilla. */
 function despejado(g,x0,y0,x1,y1,d){const n=Math.ceil(d/(CASILLA*.5)),sx=(x1-x0)/n,sy=(y1-y0)/n;
@@ -32,7 +42,8 @@ function despejado(g,x0,y0,x1,y1,d){const n=Math.ceil(d/(CASILLA*.5)),sx=(x1-x0)
 function rutas(est){const g=est.ia.rj,{cols,fil,bloq,dist,md,mi}=g;dist.fill(LEJOS);
  let n=0;const mete=(d,i)=>{let k=n++;while(k>0){const p=(k-1)>>1;if(md[p]<=d)break;md[k]=md[p];mi[k]=mi[p];k=p}md[k]=d;mi[k]=i};
  const T=RTS.blancoIA(est),c0=casilla(g,T.x,T.y);   /* 6c: si hay señuelo, las rutas van a él */dist[c0]=0;mete(0,c0);
- while(n>0){const d=md[0],i=mi[0];n--;
+ const lim=RTR.IA.alcance||LEJOS;   /* más allá, no se calcula: el Borrado va derecho */
+ while(n>0){const d=md[0],i=mi[0];n--;if(d>lim)break;
   if(n>0){const ld=md[n],li=mi[n];let k=0;for(;;){let h=2*k+1;if(h>=n)break;if(h+1<n&&md[h+1]<md[h])h++;if(md[h]>=ld)break;md[k]=md[h];mi[k]=mi[h];k=h}md[k]=ld;mi[k]=li}
   if(d>dist[i])continue;const x=i%cols,y=(i/cols)|0;
   for(let q=0;q<8;q++){const nx=x+DX[q],ny=y+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;if(bloq[j])continue;
@@ -49,7 +60,7 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
   vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);/* plazas pendientes de un encargo de señalados (se fueron al aparecer un jefe): las hereda el siguiente que aparece */
  if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;o.pend--;break}
  return b}
-const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.dist[c]<LEJOS};
+const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
 function sitio(est,donde,p){const A=RTR.APARICION,h=est.heroe,m=est.mapa,az=est.azar;
  for(let k=0;k<40;k++){let x,y;

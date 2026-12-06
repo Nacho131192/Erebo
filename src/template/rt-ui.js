@@ -192,8 +192,8 @@ function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");
 /* fase 7: barra de vida del jefe, arriba en el centro. m = RTJ.modelo() */
 let jefV="";
 function jefe(m){if(!E)return;const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");if(!on){if(jefV){jefV="";J.hidden=true}return}
- const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase+"|"+m.debil;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
- J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]+(m.debil?" · el diario lo debilita":"")}
+ const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
+ J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]}
 function rotulo(b,i){if(!E)return;q(".rtCab b").textContent=b||"Expedición";q(".rtCab i").textContent=i||""}
 /* nota de cómo moverse: se va sola en cuanto el jugador echa a andar */
 function ayuda(on){if(E)q(".rtAyuda").classList.toggle("fuera",!on)}

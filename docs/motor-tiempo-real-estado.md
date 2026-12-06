@@ -190,6 +190,23 @@ Pedido de Nacho: «responsive» y «un menú táctil como cualquier juego, con b
 - **Teléfonos:** siguen entrando por el marco girado de `final-tpl.html` (2026-11-27: todo en horizontal, **sin pedir que se gire nada**); dentro de él los punteros llegan ya girados. Probado arrastrando la palanca dentro del marco.
 - Archivos: `rt-nucleo.js` (entrada), `rt-ui.js` (`montaTac`, `verTac`), `rt-ui.css` (final: «MÓVIL»), `rt-dibujo.js` (`ajusta`), `expedicion.js` (`alEje`, `alAtq`).
 
+### Zonas generadas, barrios y encargos ✅ (2026-12-06, portátil; falta jugarla a mano)
+Pedido de Nacho (decisiones en el apartado 6, «Zonas generadas y objetivos»).
+- **`rt-generador.js` (`RTG`)**: zona de **18 × 10 celdas de 480 (8640 × 4800)**, nueva en cada salida. **7 barrios** con tema (aldea, camposanto, murallas, templos, campamento, campo abierto, ruinas) y bloques hechos a mano según el tema; **caminos** (árbol mínimo entre inicio, plaza, templo y centros de barrio, más dos atajos) que ningún bloque pisa. Se comprueba cada zona (se llega a todo, zonas sin tapar, ≥95 % del suelo conectado); si falla, semilla derivada.
+- **Misión:** principal de hoy = estandarte y templo (`RTG.PRINCIPAL`). **Secundaria fija: «Deshaz 200 Borrados»**. Encargos del Filo como objetivos propios; **todos** los encargos tienen sitio en cada zona y el motor activa los que se lleven. **Sin plus de recompensa.** **El Heraldo ya no tiene punto débil** (quitado de datos y código).
+- **Compatibilidades** (`RTG.choque`, `RTG.INCOMPATIBLES`): aceite↔faroles, brasas↔capataces, bodega↔sombra, sinfirma↔banderines, un solo encargo de «aguantar» a la vez (campana, paga, vigía) y banderines↔principal del estandarte. El tablón del Filo no deja arrancar el que choca y dice por qué; `FILO.enMision()` solo pasa los compatibles.
+- **Encargos:** los 9 de escaramuza propia se rehicieron para cumplirse en la zona (textos provisionales) y hay **8 nuevos**: nombres, capataces, pozo, banderines, vigía, mensajero, sombra, rastro. Total 24, todos de modo «m».
+- **Rendimiento:** rejilla fija de muros y rocas en `rt-mundo.js` (`RTM.cerca`, la usan `choca` y `RTC.tapado`); mapa de rutas de `rt-ia.js` rellenado por sellado y limitado a `RTR.IA.alcance` = 75 casillas (3000 u) desde el héroe; aparición solo en casillas alcanzables desde el inicio (`conex`). Con 200 Borrados en la zona: **1,04 ms por paso** (sin las mejoras, 1,65; el presupuesto es 33).
+- **Puerta:** «¿Adónde?» ofrece «Ruinas del Muro · Zona nueva en cada salida» (genera con semilla nueva y la enseña en el rótulo) y las Ruinas de prueba.
+- **Pintura:** caminos como aguada de tierra con orillas a plumilla y grava (`caminos()` en `rt-pintura.js`, un lienzo a ¼ por mapa); piezas de las zonas de encargo; flechas hacia las zonas de encargo.
+- **Herramientas:** `node tools/barrido-zonas.mjs [n] [--motor]` (200 semillas sin fallos; con `--motor`, 3 encargos compatibles distintos por semilla, todos entran), `node tools/rendimiento-zona.mjs`. Visor (borrador, no se sube): `assets/borradores/zonas/visor.html` con la configuración `raiz` (puerto 8772).
+
+**Piezas nuevas con color (2026-12-06, noche; Nacho: «tanto gris puede cansar»; las aprobó tal cual).** 36 PNG en `src/img/rt/piezas/`, pintadas con `flux.2-klein-4b` y `--ref` a una pieza vieja (tinta + acuarela con el color natural de cada material). Originales, prompts, recorte y hojas en `assets/pruebas/de3/` (`pintar.py`, `recortar.ps1`, `hoja.ps1`; no se suben).
+- **De encargo (15)**, lista `ENCARGO` y tabla `ENC` de `rt-pintura.js`: trampilla, red, llave, campana, caja, desertor, arcón, brasero, baúl, lápida-nombre, saco de sal, banderín, señal, mojón, pisada. Se ven en los puntos que recoger o en el centro de la zona del encargo. Flojas, según Claude: la lápida (parece un poste) y la pisada (algo de color).
+- **De entorno (21)**, en `DECO` (los árboles chocan solo por el tronco; la copa se pinta mucho más ancha): árbol seco, árbol de otoño, pino, arbusto, matorral, tocón, juncos, puesto, heno, leña, tinajas, abrevadero, espantapájaros, tienda, armero, catapulta, cripta, fuente, farol de piedra, cristales de la Ruptura, carreta.
+- **En el generador (versión 3):** bloques nuevos `arboleda`, `pinar`, `granja`, `cripta`, `fuente`, `ruptura`, `mercado` y `cuartel`; cada tema de barrio tiene sus piezas sueltas (`TEMAS[...].s`) para el campo abierto, y las orillas de los caminos llevan leña, tinajas, faroles, arbustos o una carreta.
+**Suelo por barrio (2026-12-06, noche; Nacho: «que no sea todo tan gris»).** Siete suelos de dos baldosas cada uno (`src/img/rt/suelos/<suelo>-1.jpg` y `-2.jpg`, 640, ≈1 MB en total), pintados sin referencia con `flux.2-klein-4b` (`assets/pruebas/su/pintar.py`; `pasar.ps1` los pasa a 640 y monta `hoja-suelos.png`). Tema → suelo: aldea **tierra**, campo **hierba**, camposanto **musgo**, murallas **losas**, templos **adoquín**, campamento **barro**, ruinas **ruptura** (tierra agrietada con vetas violetas); la plaza va empedrada, el templo enlosado, el inicio y la salida y un 8 % de celdas sueltas se quedan en papel frío. El generador (versión 4) lo apunta en `mapa.suelo` = {celda, cols, filas, tipos, c} con un flujo de azar propio (la planta no cambia). `rt-pintura.js` (`suelos()`): bloque de 4 × 4 baldosas mezcladas por suelo (como el papel frío), máscara por suelo a 24 px por celda difuminada 6 px (los barrios se funden), y en cada fotograma solo los suelos que se ven, en una capa aparte. Sin coste apreciable (mismos fotogramas con y sin suelos). La segunda baldosa del barro tiene un dibujo en círculo que se nota algo al repetirse.
+
 ## 4. Lo que falta, fase a fase
 
 ### Pendiente de fases ya hechas
@@ -247,6 +264,7 @@ La última. Aquí va todo lo que Nacho ha ido anotando durante el cambio de moto
 | `rt-pintura.js` (`RTP`) | **Lo que se ve en el juego desde la fase 9a:** cámara inclinada, figuras, decorado, suelo, efectos y sombras, con las imágenes de `src/img/rt/`. Su cabecera explica las hojas de fotogramas | 9a |
 | `rt-ui.js` + `rt-ui.css` (`RTU`) | Rótulo, vida, Poder, estados, barra de habilidades, cinturón, barra del jefe, pausa, lista de objetivos, avisos y la hoja (elegir héroe, pausa, final) | 0-7 |
 | `rt-mapas.json` | Los mapas: muros, obstáculos, apariciones, oleadas, objetivos, salida y jefe | 1-7 |
+| `rt-generador.js` (`RTG`) | Zonas generadas (barrios, caminos, bloques), encargos en la zona y tabla de compatibilidades | 2026-12-06 |
 | `expedicion.js` + `expedicion.css` (`EXPED`) | La vista `#exped`: une todo y lleva el recorrido de la partida; selector de mapas y reparto de la recompensa | 0-8 |
 
 **Tocados fuera del motor** por las fases 6 y 7: `taberna.js` (nivel máximo 30 y tiers de habilidades), `equipo.js` (tiers por nivel), `tablero.js`, `data.js` y `manuscrito.js` (fuera Afligido y Afectado), y `docs/niveles-heroes.md`.
@@ -351,6 +369,13 @@ Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino 
 - La salida no existe hasta cumplir la principal y va en el lado contrario al objetivo.
 - Abandonar no da recompensa.
 - Al cumplir la principal las oleadas bajan a la mitad.
+
+**Zonas generadas y objetivos (Nacho, 2026-12-06)**
+- **Una sola Puerta**: cada salida genera un mapa nuevo (semilla nueva) con los objetivos que lleve el jugador. La pantalla de ofertas en la Puerta **no se usa de momento**.
+- **Objetivos SECUNDARIOS = los encargos del Filo** (el Cuartel; quizá también en otros sitios más adelante). Se eligen allí, se detallan allí, **máximo 3 a la vez**, y el mapa generado los incorpora a su lista. Si dos secundarios se pisan o no son compatibles entre sí o con la principal, **se impide** llevarlos juntos. **Cuantos más secundarios, mayor la recompensa**; se cobran al acabar el mapa si están hechos.
+- **Objetivos PRINCIPALES: los escribe Nacho uno por uno**, según avance la historia del juego. No se eligen en el hub.
+- **Mapas gigantescos** (tamaño por decidir; propuesta en el chat del 2026-12-06).
+- **Más adelante (no ahora):** un mapa de ruta dibujado en papel con varias rutas (número sin decidir) que se bifurcan y pueden volver a unirse. Al acabar un mapa, el jugador decide si **sigue** o **vuelve al hub**; si vuelve, **el progreso se queda donde está** y puede seguir avanzando después.
 
 ---
 

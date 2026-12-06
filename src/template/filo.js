@@ -57,64 +57,101 @@ const ENC=[
   ob:"Derrotar a 3 Cultistas del Umbral y traer las brasas de sus incensarios.",
   tx:"Arden con algo que no es carbón y no se enfrían. Las quiero en mi horno antes de que alguien las apague por miedo. Pago en hierro, que es lo que vale.",
   oro:20,m:{ascua:2,ling:1},pel:2,modo:"m",cad:2},
+ /* 2026-12-06: los de «escaramuza propia» pasan a cumplirse en las zonas generadas (Nacho). Textos provisionales. */
  {id:"bodega",t:"Algo araña bajo la bodega",de:"Odo Barrilete",rol:"tabernero",sg:"jarra",pap:"basto",let:"mano",
-  ob:"Limpiar la bodega de la Taberna de lo que haya anidado dentro.",
-  tx:"Empezó por las ratas. Luego dejaron de oírse las ratas. Ahora se oye otra cosa y los barriles amanecen mordidos por dentro. No bajo ni por el vino bueno.",
-  oro:45,m:{ling:1},pel:1,modo:"e",cad:2},
+  ob:"Bajar a la bodega de la vieja posada del camino y deshacer a los cinco Acechadores que han anidado dentro.",
+  tx:"Allí guardaba los barriles de reserva. Empezó por las ratas. Luego dejaron de oírse las ratas. Ahora se oye otra cosa y los barriles amanecen mordidos por dentro. No bajo ni por el vino bueno.",
+  oro:45,m:{ling:1},pel:1,modo:"m",cad:2},
  {id:"gato",t:"Mi gato Ceniza",de:"Nela",rol:"8 años, calle de los Tintoreros",sg:"casa",pap:"nina",let:"nino",
   ob:"Encontrar a Ceniza: gris, le falta media oreja. Se fue hacia la Línea Blanca.",
   tx:"Se llama Ceniza y es bueno aunque muerde. Mi madre dice que no vaya yo porque de allí la gente vuelve rara. Pago todo lo que tengo y mi piedra azul que brilla de noche.",
   oro:3,m:{esq:1},pel:1,modo:"m",cad:3},
  {id:"red",t:"La red vino rota",de:"Marga la Salada",rol:"patrona de la «Tres Viudas»",sg:"ancla",pap:"lona",let:"mano",
-  ob:"Averiguar qué destroza las redes en la bocana del puerto y acabar con ello.",
-  tx:"Cuatro redes en una semana, cortadas como con tijera. Lo que sea no come pescado: lo deja. Los del puerto ponemos el dinero entre todos.",
-  oro:80,m:{ling:2,ascua:1},pel:2,modo:"e",cad:3},
+  ob:"Seguir el rastro de las redes robadas del puerto y recuperar las tres que quedan tiradas en el pueblo vacío.",
+  tx:"Cuatro redes en una semana, cortadas como con tijera, y arrastradas tierra adentro. Lo que sea no come pescado: lo deja. Los del puerto ponemos el dinero entre todos.",
+  oro:80,m:{ling:2,ascua:1},pel:2,modo:"m",cad:3},
  {id:"sinfirma",t:"Sin firma",de:"Nadie firma",rol:"lacre gris, sin sello",sg:"nada",pap:"gris",anon:1,
   ob:"Traer del pueblo vacío cualquier objeto con la marca de la patrulla perdida.",
   tx:"Se paga bien y se paga en mano. No preguntéis de quién era la patrulla. No enseñéis lo que encontréis a nadie de uniforme, sea del color que sea.",
   oro:150,m:{esq:2},pel:3,modo:"m",cad:2},
  {id:"huesped",t:"El huésped de la cuarta",de:"Ilse Corvan",rol:"posadera de La Posada",sg:"llave",pap:"pergamino",
-  ob:"Sacar al huésped de la habitación cuatro sin romper la puerta.",
-  tx:"Nueve días sin salir. Paga puntual, por debajo de la puerta, con monedas que ya no circulan. Y yo no recuerdo haberle dado la llave a nadie.",
-  oro:70,m:{ascua:1},pel:2,modo:"e",cad:2},
+  ob:"Seguir al huésped de la cuarta hasta el pueblo vacío y recuperar la llave que se llevó.",
+  tx:"Nueve días sin salir y esta mañana la puerta abierta y la cama fría. Pagaba con monedas que ya no circulan. Se llevó mi única llave y yo no recuerdo habérsela dado a nadie.",
+  oro:70,m:{ascua:1},pel:2,modo:"m",cad:2},
  {id:"campana",t:"La campana suena sola",de:"Hermano Aldous",rol:"campanero de la ermita",sg:"campana",pap:"pergamino",
-  ob:"Pasar una noche en la ermita del camino y averiguar quién toca a difuntos.",
-  tx:"Toca cada noche a la misma hora, y cada noche por un nombre que no figura en mi libro. Yo ya no subo. Subid vosotros, que cobráis por ello.",
-  oro:55,m:{ascua:1},pel:2,modo:"e",cad:3},
+  ob:"Encontrar la campana caída en el pueblo vacío y aguantar a su lado mientras toca, hasta que calle.",
+  tx:"La robaron de mi ermita y sigue tocando a difuntos cada noche, ahora desde allí, por un nombre que no figura en mi libro. Lo que la oye acude. Vosotros cobráis por quedaros.",
+  oro:55,m:{ascua:1},pel:2,modo:"m",cad:3},
  {id:"hongos",t:"Hongos de sombra",de:"Yeva Raíz",rol:"boticaria",sg:"hoja",pap:"libro",let:"mano",
   ob:"Recoger seis hongos pálidos de los que crecen a la sombra del Muro.",
   tx:"Solo salen donde el Muro no deja pasar el sol. Cortadlos con cuchillo, no con la mano, y no los oláis. Si alguno os habla, dejadlo donde está.",
   oro:35,m:{ling:1,ascua:1},pel:1,modo:"m",cad:3},
  {id:"carga",t:"Carga de noche",de:"Capitán Nerevan Marfondo",rol:"señor del muelle",sg:"ancla",pap:"pergamino",
-  ob:"Vigilar la descarga de la nave abisal hasta el amanecer.",
-  tx:"Seis cajas. Llegan seis, se guardan seis. No se abren, no se huelen y no se cuentan dos veces. Si necesitáis saber qué llevan, no servís para esto.",
-  oro:100,m:{esq:1},pel:2,modo:"e",cad:2},
+  ob:"Recuperar las seis cajas de la nave abisal que acabaron desperdigadas por el pueblo vacío. Sin abrirlas.",
+  tx:"Seis cajas. Salieron seis del muelle y el carro llegó vacío. Se encuentran seis, se traen seis. No se abren, no se huelen y no se cuentan dos veces. Si necesitáis saber qué llevan, no servís para esto.",
+  oro:100,m:{esq:1},pel:2,modo:"m",cad:2},
  /* --- de gremio: dan escalafón --- */
  {id:"desertor",t:"Se busca",de:"Sargento Halda Reyes",rol:"guardia de la torre",gr:"filo",pt:2,pap:"cartel",busca:"Tobías Marr · desertor",
-  ob:"Traer vivo al cabo Tobías Marr, desertor.",
+  ob:"Encontrar al cabo Tobías Marr, escondido en el pueblo vacío, y quedarse con él hasta reducirlo. Vivo.",
   tx:"Abandonó su puesto con la paga de media compañía. Se le vio camino de la frontera. Vivo cobra doble: la Voz quiere preguntarle a quién le debía tanto.",
-  oro:120,m:{esq:1},pel:2,modo:"e",cad:4},
+  oro:120,m:{esq:1},pel:2,modo:"m",cad:4},
  {id:"paga",t:"La paga del fortín",de:"Intendencia del Filo",rol:"torre del cuartel",gr:"filo",pt:1,pap:"oficial",
-  ob:"Escoltar el arcón de la paga hasta el fortín del camino sin perder una moneda.",
-  tx:"Tres pagas atrasadas y una guarnición con poca paciencia. El arcón pesa y el camino ya no es el que era. Se cuenta al salir y se cuenta al llegar.",
-  oro:90,m:{ling:2},pel:2,modo:"e",cad:3},
+  ob:"Encontrar el arcón de la paga, perdido en el pueblo vacío, y defenderlo hasta que llegue la escolta.",
+  tx:"Tres pagas atrasadas y una guarnición con poca paciencia. El carro volcó y el arcón se quedó allí. La escolta tarda lo que tarda: hasta entonces, nadie le pone la mano encima.",
+  oro:90,m:{ling:2},pel:2,modo:"m",cad:3},
  {id:"faroles",t:"Faroles apagados",de:"Intendencia de los Custodios",rol:"cuartel del Muro",gr:"muro",pt:1,pap:"oficial",
   ob:"Averiguar quién apaga cada noche tres faroles de la Línea Blanca.",
   tx:"Siempre los mismos tres y siempre a la misma hora. La guardia jura no ver a nadie. La Orden paga por una respuesta y por discreción, en ese orden.",
   oro:85,m:{ascua:1,ling:1},pel:2,modo:"m",cad:3},
  {id:"aceite",t:"Aceite para la Línea",de:"Custodio de abastos",rol:"cuartel del Muro",gr:"muro",pt:1,pap:"oficial",
-  ob:"Llevar el carro de aceite hasta el último puesto de la Línea Blanca.",
-  tx:"El carro sale al anochecer. Los dos últimos no llegaron. No se pide que entendáis por qué: se pide que este llegue.",
-  oro:65,m:{ling:2},pel:1,modo:"e",cad:2},
+  ob:"Encender con aceite los cuatro braseros de la Línea que quedaron en el pueblo vacío.",
+  tx:"Los dos últimos carros no llegaron, así que el aceite lo lleváis vosotros. Cuatro braseros, cuatro luces. No se pide que entendáis por qué hacen falta: se pide que ardan.",
+  oro:65,m:{ling:2},pel:1,modo:"m",cad:2},
  {id:"cobro",t:"Cobro pendiente",de:"Escribanía del Mercado",rol:"por orden de la Voz del Mercado",gr:"mercado",pt:1,pap:"oficial",
-  ob:"Cobrar la deuda del cambista Perrin Olmo o traer algo que valga lo mismo.",
-  tx:"Debe cuarenta y dos piezas desde la feria de otoño y ha dejado de abrir la puerta. La casa no olvida una deuda. Tampoco pregunta cómo se cobra.",
-  oro:95,m:{ling:1},pel:1,modo:"e",cad:3},
+  ob:"Registrar el escondite del cambista Perrin Olmo en el pueblo vacío y cobrar de su baúl lo que debe.",
+  tx:"Debe cuarenta y dos piezas desde la feria de otoño y huyó hacia la Línea con su baúl. La casa no olvida una deuda. Tampoco pregunta cómo se cobra.",
+  oro:95,m:{ling:1},pel:1,modo:"m",cad:3},
  {id:"pesas",t:"Pesas limadas",de:"Lonja de los gremios",rol:"mesa de pesos y medidas",gr:"mercado",pt:2,pap:"oficial",
   ob:"Descubrir quién lima las pesas de la lonja y traer una como prueba.",
   tx:"Cada saco pesa un dedo menos de lo que marca. Alguien se está llevando un dedo de todo lo que se vende en Varek's Hold, y eso es mucho dedo.",
-  oro:110,m:{esq:1,ling:1},pel:2,modo:"m",cad:4}];
+  oro:110,m:{esq:1,ling:1},pel:2,modo:"m",cad:4},
+ /* --- nuevos (2026-12-06), pensados para las zonas generadas. Textos provisionales --- */
+ {id:"nombres",t:"Nombres que se borran",de:"Hermana Ysolde",rol:"archivera de los Custodios",gr:"muro",pt:1,pap:"oficial",
+  ob:"Calcar los nombres de cinco lápidas del pueblo vacío antes de que se borren del todo.",
+  tx:"Las lápidas de ahí fuera pierden letras cada noche. Si nadie copia los nombres, mañana nadie sabrá que existieron. Papel de calco y carboncillo: no hace falta más valor que ese.",
+  oro:75,m:{esq:1},pel:1,modo:"m",cad:3},
+ {id:"capataces",t:"Los que llevan la horda",de:"Cabo Ferrán Dosaguas",rol:"patrulla de la Línea",gr:"filo",pt:2,pap:"oficial",
+  ob:"Deshacer a los cuatro Capataces del Olvido que guían a los Borrados del pueblo vacío.",
+  tx:"Donde va uno de esos grandes, los demás le siguen como perros. Quitad a los cuatro que mandan y lo que quede se dispersará solo. O eso dice el manual.",
+  oro:130,m:{ling:1,esq:1},pel:3,modo:"m",cad:2},
+ {id:"pozo",t:"Agua que no se bebe",de:"Yeva Raíz",rol:"boticaria",sg:"hoja",pap:"libro",let:"mano",
+  ob:"Echar la sal de plata en el pozo del pueblo vacío y quedarse a su lado hasta que se asiente.",
+  tx:"El agua de ese pozo se ha vuelto gris y los que la beben olvidan el camino a casa. La sal de plata la limpia, pero hay que esperar a que baje. No os asoméis.",
+  oro:50,m:{ascua:1,ling:1},pel:2,modo:"m",cad:3},
+ {id:"banderines",t:"Los colores de la patrulla",de:"Intendencia del Filo",rol:"torre del cuartel",gr:"filo",pt:1,pap:"oficial",
+  ob:"Recuperar los tres banderines de la patrulla perdida que siguen clavados en el pueblo vacío.",
+  tx:"Una patrulla no se da por perdida mientras sus colores sigan en pie. Traedlos y la Voz firmará la baja. Dejadlos allí y seguirán cobrando paga muertos.",
+  oro:80,m:{ling:2},pel:2,modo:"m",cad:3},
+ {id:"vigia",t:"Guardia en la atalaya",de:"Capitana Irsa Vell",rol:"cuartel del Muro",gr:"muro",pt:2,pap:"oficial",
+  ob:"Encender la señal de la atalaya derruida y aguantar a su lado hasta que la Línea conteste.",
+  tx:"Desde la atalaya vieja se ve toda la Línea. Encended la señal y no os mováis de ella hasta que os contesten. Lo que suba por la ladera lo habréis llamado vosotros.",
+  oro:110,m:{ascua:1,esq:1},pel:3,modo:"m",cad:2},
+ {id:"mensajero",t:"El despacho",de:"Maese Oril Tantos",rol:"correos de la Lonja",gr:"mercado",pt:1,pap:"pergamino",
+  ob:"Llevar el despacho sellado hasta el mojón del extremo del pueblo vacío y dejarlo en su hueco.",
+  tx:"El mensajero de siempre no volvió y el de antes tampoco. El despacho tiene que llegar al mojón del camino viejo: allí lo recoge quien lo recoge. No lo abráis.",
+  oro:60,m:{ling:1},pel:1,modo:"m",cad:3},
+ {id:"sombra",t:"Una sombra pálida",de:"Tobe",rol:"pastor de la ladera",sg:"casa",pap:"basto",let:"mano",
+  ob:"Deshacer a los tres Acechadores pálidos que bajan de noche a por el rebaño.",
+  tx:"Son blancos, corren como galgos y no dejan huella en la nieve. Ya me faltan once ovejas. No tengo oro, pero tengo lana y un primo herrero.",
+  oro:15,m:{ling:2},pel:2,modo:"m",cad:3},
+ {id:"rastro",t:"Pisadas hacia dentro",de:"Guarda Mirel",rol:"puerta de la Línea Blanca",sg:"llave",pap:"pergamino",
+  ob:"Seguir las cuatro pisadas de tinta que cruzan el pueblo vacío y marcarlas con cal.",
+  tx:"Cada mañana aparecen pisadas que entran al pueblo y ninguna que salga. Marcadlas con cal, que la Orden quiere contarlas. Si alguna se mueve mientras la marcáis, apartaos.",
+  oro:45,m:{ascua:1},pel:1,modo:"m",cad:3}];
 const porId=id=>ENC.find(e=>e.id===id);
+/* COMPATIBILIDAD (Nacho, 2026-12-06): dos encargos que se pisan, o uno que se pisa con la misión principal, no se pueden llevar juntos.
+   La tabla está en rt-generador.js (RTG.choque), junto a cómo se cumple cada encargo en la zona. Devuelve "" o el motivo. */
+const choque=id=>typeof RTG!=="undefined"?RTG.choque(S.tom,id):"";
 /* ---------- guardado ---------- */
 let S=null;
 const azar=a=>a[Math.floor(Math.random()*a.length)];
@@ -189,6 +226,7 @@ function lado(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);
   if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
   const b=tom?`<button class="fiArr dev" type="button" data-fi="dev">${CLAVO}<span>Volver a clavarlo</span></button>`
    :S.tom.length>=MAXT?`<span class="fiArr no">Ya lleváis tres encargos</span>`
+   :choque(e.id)?`<span class="fiArr no fiChoca"><b>No casa con lo que lleváis</b>${esc(choque(e.id))}</span>`
    :`<button class="fiArr" type="button" data-fi="arr"><img src="img/filo/lacre.png" alt=""><span>Arrancar del clavo</span></button>`;
   h+=`<div class="fiHoja p-${e.pap}${e.let?" l-"+e.let:""}"><span class="fiPap" aria-hidden="true"></span><div class="fiHc">${sello(e)}<h3>${esc(e.t)}</h3><p class="fiHd">Encarga: ${esc(e.de)}, ${esc(e.rol)}</p>
    <p class="fiCarta">${esc(e.tx)}</p><h5>Objetivo</h5><p class="fiOb">${esc(e.ob)}</p><div class="fiEt">${et.map(t=>`<span>${t}</span>`).join("")}</div>
@@ -210,7 +248,7 @@ function act(k,b){
  else if(k==="cierra")cierra();
  else if(k==="back"){if(abierto)cierra();else NAV("hub")}
  else if(k==="nota"||k==="ver"){const id=b.dataset.id;sel=sel===id&&k==="nota"?null:id;pinta()}
- else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)){S.tom.push(sel);guarda();pinta()}
+ else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)&&!choque(sel)){S.tom.push(sel);guarda();pinta()}
  else if(k==="dev"&&sel){S.tom=S.tom.filter(x=>x!==sel);guarda();pinta()}}
 function focus(){const b=q(".fiBack");if(b)b.focus({preventScroll:true})}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
@@ -222,7 +260,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 /* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
-const enMision=()=>{carga();return S.tom.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
+const enMision=()=>{carga();const ok=typeof RTG!=="undefined"?RTG.compatibles(S.tom):S.tom;return ok.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
 return{build,fit,focus,tick,cumplir,enMision,leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
  show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();

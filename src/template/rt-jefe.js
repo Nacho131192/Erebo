@@ -14,7 +14,7 @@
      Olvido          raya larga hacia el héroe.                        Si le alcanza: sus habilidades se bloquean unos segundos y queda Debilitado.
      Silencio        círculo grande alrededor del Heraldo.             Si le pilla dentro: pierde D3 de Poder y queda Aturdido un momento.
      Sigilo: los disparos desde más de 9″ aciertan un 17 % menos (lo lleva como rg.empireo, que hace lo mismo).
-     Punto débil (el diario del olvidado): si el héroe cumplió el objetivo mapa.jefe.debil, sus ataques ganan Penetración +1 contra él.
+     SIN punto débil (Nacho, 2026-12-06): nada de la zona le da ventaja al jugador; se la gana con armas, armaduras y niveles.
    API: RTJ.inicia(est) · RTJ.paso(est,dt) · RTJ.prisa(est,borrado) · RTJ.modelo(est). */
 const RTJ=(()=>{
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
@@ -67,8 +67,6 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
  if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
  if(e.nace>0)return;
- /* punto débil: el diario */
- e.debil=d.debil&&est.obj.L.some(o=>o.id===d.debil&&o.estado==="hecho")?1:0;
  /* fases */
  const f=e.hp>e.hpMax*2/3?1:e.hp>e.hpMax/3?2:3;
  if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.son(est,"jefeFase",e.x,e.y);RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}
@@ -97,6 +95,6 @@ function prisa(est,b){const B=est.jefe;if(!B||B.estado!=="lucha"||!B.e||b===B.e)
  return(b.x-B.e.x)*(b.x-B.e.x)+(b.y-B.e.y)*(b.y-B.e.y)<=R*R?B.J.miedo:1}
 /* para la interfaz: su barra de vida, y su línea en la lista de objetivos y en la hoja final */
 function modelo(est){const B=est.jefe;if(!B||B.estado==="oculto")return null;
- return{estado:B.estado,nombre:B.J.nombre,texto:B.d.texto||"Llama al Heraldo",hp:B.e?Math.max(0,B.e.hp):0,hpMax:B.e?B.e.hpMax:1,fase:B.fase,debil:!!(B.e&&B.e.debil)}}
+ return{estado:B.estado,nombre:B.J.nombre,texto:B.d.texto||"Llama al Heraldo",hp:B.e?Math.max(0,B.e.hp):0,hpMax:B.e?B.e.hpMax:1,fase:B.fase}}
 return{inicia,paso,prisa,modelo};
 })();

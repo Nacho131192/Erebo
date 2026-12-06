@@ -11,7 +11,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "s
 const lee = n => fs.readFileSync(path.join(RAIZ, n), "utf8");
 
 /* el orden importa: cada módulo usa los de antes cuando se le llama, no al cargarse */
-const ARCHIVOS = ["equipo.js", "rt-reglas.js", "rt-ia.js", "rt-combate.js", "rt-habilidades.js", "rt-estados.js", "rt-jefe.js", "rt-objetivos.js", "rt-mundo.js"];
+const ARCHIVOS = ["equipo.js", "rt-reglas.js", "rt-generador.js", "rt-ia.js", "rt-combate.js", "rt-habilidades.js", "rt-estados.js", "rt-jefe.js", "rt-objetivos.js", "rt-mundo.js"];
 
 export function motor() {
   const ctx = {console, Math, Date, JSON, Object, Array, Map, Set, Int32Array, Float32Array, Number, String, isNaN, parseInt, parseFloat};
@@ -24,7 +24,7 @@ export function motor() {
     vm.runInContext(s, ctx, {filename: n});
   }
   /* los módulos son «const» de nivel superior: se sacan con una expresión dentro del contexto */
-  const G = vm.runInContext("({RTR,RTC,RTM,RTI,RTH,RTS,RTJ,RTO,EQ})", ctx);
+  const G = vm.runInContext("({RTR,RTC,RTM,RTI,RTH,RTS,RTJ,RTO,RTG,EQ})", ctx);
   const PASOS = 30, DT = 1 / PASOS;
   /* mismo azar con semilla que rt-nucleo.js (mulberry32) */
   const azarDe = s => { let a = s >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };

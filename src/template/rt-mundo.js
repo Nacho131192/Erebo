@@ -8,11 +8,23 @@
    - Fase 3: el héroe sale de la ficha de un héroe real (rt-combate.js) y el combate se resuelve al final de cada paso.
    - Fase 4: la misión del mapa (objetivos, salida, victoria) la lleva rt-objetivos.js, también al final de cada paso.
    - Fase 5: habilidades y hechizos (rt-habilidades.js), justo antes del combate; h.kVel multiplica la velocidad del héroe.
+   - 2026-12-06 (mapas grandes): REJILLA FIJA de muros y obstáculos (est.fijo). Cada casilla de FIJO unidades guarda qué muros y qué rocas
+     tiene cerca (con un margen mayor que el radio de cualquier figura), así que choca() y RTC.tapado() solo miran esos y no el mapa entero.
    Las cifras salen de rt-reglas.js.
-   API: RTM.MAPAS · RTM.mapa(id) · RTM.inicia(est,idMapa,fichaHeroe) · RTM.paso(est,dt,entrada). */
+   API: RTM.MAPAS · RTM.mapa(id) · RTM.inicia(est,idMapa,fichaHeroe) · RTM.paso(est,dt,entrada) · RTM.cerca(est,x,y) → {w:[muros],o:[rocas]}. */
 const RTM=(()=>{
 const MAPAS=%%RT_MAPAS%%;
 const CEL=64;   /* casilla de la rejilla espacial: mayor que el diámetro del Borrado más grande */
+const FIJO=160,MARGEN=72;   /* rejilla fija: lado de la casilla y margen (mayor que el radio de cualquier figura: el Heraldo tiene 30) */
+const NADA={w:[],o:[]};
+function fijo(est){const m=est.mapa,cols=Math.ceil(m.tam[0]/FIJO)+1,fil=Math.ceil(m.tam[1]/FIJO)+1,C=new Array(cols*fil);
+ const mete=(x0,y0,x1,y1,k,v)=>{const i0=Math.max(0,Math.floor((x0-MARGEN)/FIJO)),i1=Math.min(cols-1,Math.floor((x1+MARGEN)/FIJO)),j0=Math.max(0,Math.floor((y0-MARGEN)/FIJO)),j1=Math.min(fil-1,Math.floor((y1+MARGEN)/FIJO));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=j*cols+i;(C[q]||(C[q]={w:[],o:[]}))[k].push(v)}};
+ for(const w of m.muros)mete(w[0],w[1],w[0]+w[2],w[1]+w[3],"w",w);
+ for(const o of est.deco)if(o.r)mete(o.x-o.r,o.y-o.r,o.x+o.r,o.y+o.r,"o",o);
+ est.fijo={cols,fil,C}}
+/* muros y rocas cerca de (x,y): los de su casilla de la rejilla fija */
+function cerca(est,x,y){const F=est.fijo;if(!F)return{w:est.mapa.muros,o:est.deco};const i=x/FIJO|0,j=y/FIJO|0;if(i<0||j<0||i>=F.cols||j>=F.fil)return NADA;return F.C[j*F.cols+i]||NADA}
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const mapa=id=>MAPAS.find(m=>m.id===id)||MAPAS[0];
 function inicia(est,id,f){
@@ -21,6 +33,7 @@ function inicia(est,id,f){
  est.heroe=RTC.creaHeroe(f||RTC.ficha(RTR.HEROE_PRUEBA),x,y);
  est.proy=[];est.fx=[];est.bajas=0;est.fin=null;est.opc=est.opc||{auto:false};
  est.deco=(m.obstaculos||[]).map((o,i)=>({asp:"decorado:"+(o.asp||"roca"),pieza:o.pieza,x:o.x,y:o.y,r:o.r,esc:o.r/20,sem:11+i*13}));
+ fijo(est);
  est.borrados=[];est.huellas=[];est.tHuella=0;est.orden=null;
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
@@ -29,15 +42,15 @@ function inicia(est,id,f){
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
  const m=est.mapa,aj=RTR.OBSTACULO.ajuste;
- for(let p=0;p<4;p++){let toca=false;
-  for(const w of m.muros){
+ for(let p=0;p<4;p++){let toca=false;const Q=cerca(est,e.x,e.y);
+  for(const w of Q.w){
    const cx=lim(e.x,w[0],w[0]+w[2]),cy=lim(e.y,w[1],w[1]+w[3]),dx=e.x-cx,dy=e.y-cy,d2=dx*dx+dy*dy;
    if(d2>=e.r*e.r)continue;toca=true;
    if(d2>1e-9){const d=Math.sqrt(d2),k=(e.r-d)/d;e.x+=dx*k;e.y+=dy*k}
    else{/* el centro ha quedado dentro del muro: sale por el lado más cercano */
     const l=e.x-w[0],r=w[0]+w[2]-e.x,t=e.y-w[1],b=w[1]+w[3]-e.y,mn=Math.min(l,r,t,b);
     if(mn===l)e.x=w[0]-e.r;else if(mn===r)e.x=w[0]+w[2]+e.r;else if(mn===t)e.y=w[1]-e.r;else e.y=w[1]+w[3]+e.r}}
-  for(const o of est.deco){if(!o.r)continue;
+  for(const o of Q.o){
    const dx=e.x-o.x,dy=e.y-o.y,rr=e.r+o.r*aj,d2=dx*dx+dy*dy;if(d2>=rr*rr)continue;toca=true;
    const d=Math.sqrt(d2);if(d>1e-6){e.x=o.x+dx/d*rr;e.y=o.y+dy/d*rr}else e.x=o.x+rr}
   const x=lim(e.x,e.r,m.tam[0]-e.r),y=lim(e.y,e.r,m.tam[1]-e.r);if(x!==e.x||y!==e.y){e.x=x;e.y=y;toca=true}
@@ -82,5 +95,5 @@ function paso(est,dt,ent){
  for(const u of est.huellas)u.v-=dt/4;while(est.huellas.length&&est.huellas[0].v<=0)est.huellas.shift();
  /* cámara */
  const k=1-Math.exp(-C.suavidad*dt);cam.x+=(h.x+h.vx/H.vel*C.adelanto-cam.x)*k;cam.y+=(h.y+h.vy/H.vel*C.adelanto-cam.y)*k}
-return{MAPAS,mapa,inicia,paso,choca};
+return{MAPAS,mapa,inicia,paso,choca,cerca};
 })();
