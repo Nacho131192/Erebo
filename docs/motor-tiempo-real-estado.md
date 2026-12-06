@@ -212,6 +212,7 @@ Pedido de Nacho (decisiones en el apartado 6, «Zonas generadas y objetivos»).
 - **Minimapa** (B): círculo de pergamino abajo a la derecha (`.rtMini`, el primero de `.exUi` para que las hojas le queden encima), 2600 unidades alrededor del héroe, norte arriba, muescas hacia lo que queda fuera y el barrio y suelo debajo. Se repinta un fotograma de cada dos. No sale en táctil.
 - **Mapa grande** (C): tecla **M** o clic en el minimapa; pausa con el motivo `"mapa"` (sin hoja de pausa) y lo cierran M, Esc, P o un clic. Hoja de borde irregular con nombres de los barrios conocidos, rastro, niebla, iconos y leyenda.
 - Enganche en `expedicion.js` (`abreMapa`, `cierraMapa`, `dibuja` envuelto, `alCambiar` que no enseña la pausa con el mapa). Capturas: `juego-minimapa.png`, `juego-mapa-grande.png` (`captura-mapa.sh`).
+**Zona de 30 × 20 ✅ (2026-12-06, noche; Nacho).** `RTG` versión 5: 30 × 20 celdas (14400 × 9600). Crecen con el tamaño los barrios (uno por ~40 celdas, entre 7 y 16: 15), los atajos de los caminos (un tercio del número de barrios) y los cofres (8). La capa de caminos de `rt-pintura.js` baja de 1/4 a la escala que quepa en 3000 px. Comprobado: 200 semillas sin fallos (≈0,5 s por zona en Node, 0,2 s en el navegador), 48 con el motor, 44 pruebas, 1,33 ms por paso con 200 Borrados, 23 ms en arrancar la partida, y en el navegador el minimapa y el mapa grande sin errores. Cruzar la zona a lo ancho, unos 63 s andando.
 
 ## 4. Lo que falta, fase a fase
 
@@ -381,7 +382,7 @@ Imágenes que usa y que no van incrustadas: `img/tienda/hoja.png` (el pergamino 
 - **Una sola Puerta**: cada salida genera un mapa nuevo (semilla nueva) con los objetivos que lleve el jugador. La pantalla de ofertas en la Puerta **no se usa de momento**.
 - **Objetivos SECUNDARIOS = los encargos del Filo** (el Cuartel; quizá también en otros sitios más adelante). Se eligen allí, se detallan allí, **máximo 3 a la vez**, y el mapa generado los incorpora a su lista. Si dos secundarios se pisan o no son compatibles entre sí o con la principal, **se impide** llevarlos juntos. **Cuantos más secundarios, mayor la recompensa**; se cobran al acabar el mapa si están hechos.
 - **Objetivos PRINCIPALES: los escribe Nacho uno por uno**, según avance la historia del juego. No se eligen en el hub.
-- **Mapas gigantescos** (tamaño por decidir; propuesta en el chat del 2026-12-06).
+- **Mapas gigantescos:** primero 18 × 10 celdas; **desde la misma noche, 30 × 20 (14400 × 9600)**, una vez hecho el minimapa (Nacho).
 - **Más adelante (no ahora):** un mapa de ruta dibujado en papel con varias rutas (número sin decidir) que se bifurcan y pueden volver a unirse. Al acabar un mapa, el jugador decide si **sigue** o **vuelve al hub**; si vuelve, **el progreso se queda donde está** y puede seguir avanzando después.
 
 ---

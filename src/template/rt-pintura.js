@@ -180,7 +180,7 @@ function suelos(m,k,ox,oy,vw,vh,cv){const S=m.suelo,M=mascaras(m),vis=new Set(),
    Se pintan una vez por mapa en un lienzo a un cuarto de tamaño: aguada de tierra gris con el borde más oscuro, una pasada más clara por
    el centro (lo pisado) y motas de grava. Después se copia en cada fotograma solo el trozo que se ve. */
 const CAM=new WeakMap();
-function caminos(m){let R=CAM.get(m);if(R)return R;const s=.25,cv=lienzo(Math.ceil(m.tam[0]*s),Math.ceil(m.tam[1]*s)),g=cv.getContext("2d");
+function caminos(m){let R=CAM.get(m);if(R)return R;const s=Math.min(.25,3000/Math.max(m.tam[0],m.tam[1])),cv=   /* 1/4, o menos en mapas muy grandes (30 × 20: 1/4,8) */lienzo(Math.ceil(m.tam[0]*s),Math.ceil(m.tam[1]*s)),g=cv.getContext("2d");
  g.scale(s,s);g.lineCap=g.lineJoin="round";
  const traza=(p,dx,dy)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0]+dx,q[1]+dy):g.moveTo(q[0]+dx,q[1]+dy))};
  for(const cm of m.caminos){const w=cm.w||150;
