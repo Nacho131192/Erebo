@@ -47,17 +47,22 @@ function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada){acabada=true;RT.termina();RTU.ayuda(false);const r=RTO.resumen(est);
-  RTU.fin(Object.assign({golpes:est.golpes||[],lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):null},est.fin));cierre()}}
+  RTU.fin(Object.assign({golpes:est.golpes||[],lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):leccion(est,r),dones:est.fin.motivo==="victoria"&&RTB.premio(est).guarda&&real(cur&&cur.src)&&est.dones?[...new Set(est.dones.tiene)].map(id=>RTR.DONES.L.find(x=>x.id===id)).filter(Boolean):null},est.fin));cierre()}}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
+/* árbol · Lección aprendida: al caer, la mitad de la experiencia de lo cumplido (sin oro ni materiales). null si no la tiene */
+function leccion(est,r){if(!RTB.premio(est).leccion)return null;const K=RTR.RECOMPENSA,D=K.dif,h=cur&&cur.src,ok=real(h);
+ const xp=Math.ceil(Math.min(K.xpTope*D,(est.obj&&est.obj.principal?K.xpPrincipal*D:0)+Math.round(K.xpSecundaria*D*(r.parte||0))+(r.jefe?K.xpJefe*D+1:0))/2);
+ if(ok&&xp>0){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;try{hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
+ return{xp,oro:0,mat:"",enc:[],sube:false,nota:ok?"Lección aprendida: la mitad de la experiencia de lo cumplido.":"Héroe de prueba: no se guarda nada."}}
 /* FASE 8 · reparte la recompensa al héroe de la Taberna y devuelve lo cobrado, para la hoja final. r = RTO.resumen(est) */
 function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.botin,h=cur&&cur.src,ok=real(h),pct=(v,p)=>Math.ceil(v*(1+(p||0)/100));
- const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),q.xp);
+ const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),(q.xp||0)+100*RTB.premio(est).xp);   /* árbol: Buena memoria */
  let oro=pct(K.oro*D+(r.jefe?K.oroJefe:0)+B.oro,q.gold);
  /* materiales: los de la misión (misma cuenta que la Herrería da tras el tablero) más los de los cofres y los encargos */
  const base={};if(typeof HERR!=="undefined")HERR.botin(base,D,r.jefe);const m={ling:0,ascua:0,esq:0};for(const k in m)m[k]=((base.mat||{})[k]||0)+B.m[k];
- const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=e.oro||0;for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
+ const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+RTB.premio(est).filo));   /* árbol: Veterano del Filo */for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
  const nota=[B.cofres?(B.cofres===1?"un cofre":B.cofres+" cofres"):"",enc.length?(enc.length===1?"un encargo":enc.length+" encargos"):""].filter(Boolean).join(" y ");
  const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
@@ -82,7 +87,7 @@ function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* e
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alGuardaDon:id=>{const h=cur&&cur.src;if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},alDon:id=>{const e=RT.est();if(e&&id==="otras"){if(RTO.otras(e)){donV=e.dones.ver;RTU.dones(RTO.oferta(e))}return}   /* árbol: Don repetido */if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
  aplica();   /* una campanilla, para oír el volumen nuevo */
  /* el minimapa va el PRIMERO de la capa de interfaz (las hojas de pausa y de fin le quedan encima); el mapa grande, el último */

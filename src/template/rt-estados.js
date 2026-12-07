@@ -24,6 +24,7 @@ function pone(est,o,n,seg){if(!o||o.muerto||o.jefe||!NOM[n])return false;   /* a
 const E=RTR.ESTADOS,esH=o===est.heroe;
  if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
  if(esH&&n==="acobardado")return false;
+ if(esH){seg=RTB.estadoHeroe(est,n,seg||E[n]);if(!(seg>0))return false}   /* árbol: Sangre fría, Pie firme, Égida */
  o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;
  if(nuevo)RTC.texto(est,o.x,o.y-o.r-(esH?24:0),NOM[n],"hab");return true}
 function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
@@ -35,8 +36,8 @@ function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=nul
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
 /* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan estados, madeja y grasa */
-function velB(est,e){const E=RTR.ESTADOS;if(e.para||tiene(e,"aturdido"))return 0;   /* para: el jefe, mientras prepara un golpe */
- if(tiene(e,"acobardado"))return -1;let k=1;
+function velB(est,e){const E=RTR.ESTADOS;if(e.para||e.aClavo>0||tiene(e,"aturdido"))return 0;   /* aClavo: clavado por el árbol */   /* para: el jefe, mientras prepara un golpe */
+ if(tiene(e,"acobardado"))return -1;let k=1;if(e.aLen>0)k*=e.aLenK||1;
  if(tiene(e,"debilitado"))k*=E.debilitadoVel;if(e.pega>0)k*=E.madeja;
  const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
  return k}
@@ -64,13 +65,13 @@ function unidad(est,t,incluye){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=in
 /* el punto libre más lejano, hasta «d» unidades, desde (x,y) en la dirección (ux,uy) */
 function libre(est,x,y,ux,uy,d){for(let s=d;s>8;s-=8)if(!RTC.tapado(est,x+ux*s,y+uy*s))return[x+ux*s,y+uy*s];return[x,y]}
 const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono,m:160,v:1,dura:.6});
-function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda;
+function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda*RTB.duraCons(est);   /* árbol: Estómago de hierro */
  const t=d.alc?cerca(est,d.alc):null,ux=Math.cos(h.ang),uy=Math.sin(h.ang);
  switch(d.k){
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
   case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;
   case"cura":{if(h.eq&&h.eq.noPotion){nota(est,"no puede beber");return false}if(h.hp>=h.hpMax){nota(est,"vida completa");return false}
-   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
+   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0)+RTB.pocion(est))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
   case"poder":{if(!h.pwMax||h.pw>=h.pwMax){nota(est,h.pwMax?"Poder completo":"sin Poder que recuperar");return false}
    const g=Math.min(h.pwMax-h.pw,d.n);h.pw+=g;RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab");return true}
   case"limpia":{if(!Object.keys(h.st).some(n=>h.st[n]>0)){nota(est,"sin estados");return false}h.st={};onda(est,h.x,h.y,60,d.tono);return true}
@@ -94,7 +95,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
 function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
  if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
  if(!aplica(est,d))return;RTC.son(est,"consumible",est.heroe.x,est.heroe.y);
- RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;c.L[i]=null;c.ver++;gasta(c,it)}
+ RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;if(!RTB.noGasta(est)){c.L[i]=null;gasta(c,it)}c.ver++}   /* árbol: Reserva de boticario y Morral hondo */
 function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
  if(c.cd>0)c.cd-=dt;
  if(ent&&ent.hab>=10)usa(est,ent.hab-10);

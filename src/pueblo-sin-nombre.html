@@ -3670,6 +3670,75 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab .tbCtaN{padding:8px 12px;border-radius:10px;font:500 14.5px/1.35 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;text-align:right}
 @media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}
 
+/* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A: tres estandartes. Lo abre la ficha del héroe (arbol.js). */
+#arbol{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;padding:18px 16px 40px;background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%);color:#2b1d12;font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:17px;line-height:1.3}
+#arbol.on{display:block}
+#arbol *{box-sizing:border-box}
+#arbol .abTit{font-family:"Cinzel Decorative",var(--disp,Cinzel,serif);color:#e9d8b2;font-size:24px;letter-spacing:.06em;margin:0;text-align:center}
+#arbol .abSub{color:#b9a784;text-align:center;font-style:italic;margin:2px auto 12px;max-width:900px}
+#arbol .abMesa{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1420px;margin:0 auto;align-items:start}
+@media(max-width:1050px){#arbol .abMesa{grid-template-columns:1fr}}
+#arbol .abHoja{position:relative;background:#ead9b4;border-radius:4px;padding:14px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.28);overflow:hidden}
+#arbol .abHoja::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:radial-gradient(circle at 12% 18%,rgba(150,105,50,.35),transparent 28%),radial-gradient(circle at 88% 82%,rgba(120,70,30,.3),transparent 32%),radial-gradient(circle at 70% 10%,rgba(90,110,120,.16),transparent 30%)}
+#arbol .abHoja>*{position:relative}
+#arbol .abBarra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(90,60,30,.38);padding-bottom:10px;margin-bottom:10px}
+#arbol .abLab{font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5c4630}
+#arbol .abCifra{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:22px;color:#8a2a35;font-variant-numeric:tabular-nums;min-width:1.4em;display:inline-block;text-align:center}
+#arbol .abBtn{all:unset;cursor:pointer;font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #5c4630;padding:7px 11px;border-radius:2px;color:#2b1d12}
+#arbol .abBtn:hover{background:rgba(43,29,18,.08)}
+#arbol .abBtn[aria-pressed=true]{background:#2b1d12;color:#ead9b4}
+#arbol .abBtn.rojo{border-color:#8a2a35;color:#8a2a35}
+#arbol .abBtn.lleno{background:#8a2a35;border-color:#8a2a35;color:#f3e6c6}
+#arbol .abBtn:focus-visible,#arbol .abNodo:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
+#arbol .abX{position:fixed;top:14px;right:18px;z-index:2;all:unset;cursor:pointer;position:fixed;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e9d8b2;border:1px solid #8b7550;padding:8px 14px;border-radius:2px;background:rgba(18,13,11,.8)}
+#arbol .abX:hover{background:#2b1d12}
+#arbol .abF1{flex:1}
+#arbol .abTeclas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+#arbol .abTecla{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(90,60,30,.5);border-radius:3px;padding:4px 10px 4px 5px;font-size:15px;background:rgba(255,250,235,.35)}
+#arbol .abTecla b{font-family:var(--disp,Cinzel,serif);font-size:12px;background:#2b1d12;color:#ead9b4;border-radius:2px;min-width:20px;text-align:center;padding:1px 0}
+#arbol .abTecla.vacia{opacity:.5;font-style:italic}
+#arbol .abRamas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#arbol .abRama h3{font-family:var(--disp,Cinzel,serif);font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin:0;text-align:center}
+#arbol .abLema{font-family:"IM Fell English",Georgia,serif;font-style:italic;text-align:center;color:#5c4630;font-size:14px;margin:0 0 2px}
+#arbol .abGast{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.1em;text-align:center;color:#5c4630}
+#arbol svg{display:block;width:100%;height:auto;overflow:visible}
+#arbol .abNodo{cursor:pointer}
+#arbol .abNodo .cerco{fill:#efe2c2;stroke:#2b1d12;stroke-width:2.2}
+#arbol .abNodo .agua{opacity:0;transition:opacity .25s}
+#arbol .abNodo.on .agua{opacity:.85}
+#arbol .abNodo.on .cerco{fill:none}
+#arbol .abNodo.max .cerco{stroke-width:3.2}
+#arbol .abNodo.no{opacity:.42}
+#arbol .abNodo.puede:hover .cerco{stroke:#8a2a35}
+#arbol .abNodo .gl{fill:none;stroke:#2b1d12;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#arbol .abNodo text{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:10px;fill:#2b1d12;text-anchor:middle;font-variant-numeric:tabular-nums}
+#arbol .abNodo .nom{font-family:var(--serif,"Cormorant Garamond",serif);font-weight:600;font-size:11.5px}
+#arbol .abNodo.sel .cerco{stroke:#8a2a35;stroke-width:3.4}
+#arbol .abNodo .tecla{fill:#2b1d12}
+#arbol .abNodo .teclaT{fill:#ead9b4;font-size:9px}
+#arbol .abHilo{stroke:#5c4630;stroke-width:1.6;fill:none;opacity:.45;stroke-dasharray:5 4}
+#arbol .abHilo.on{opacity:.95;stroke:#2b1d12;stroke-dasharray:none;stroke-width:2.2}
+#arbol .abFila{font-family:var(--disp,Cinzel,serif);font-size:9px;letter-spacing:.14em;fill:#5c4630;opacity:.8}
+#arbol .abFicha{position:sticky;top:14px;background:#dcc79b;border-radius:4px;padding:16px 16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(120,80,30,.3);min-height:300px}
+#arbol .abFicha h2{font-family:var(--disp,Cinzel,serif);font-size:19px;margin:0 0 4px;letter-spacing:.06em;color:#2b1d12}
+#arbol .abTipo{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5c4630}
+#arbol .abSello{display:inline-block;font-family:var(--disp,Cinzel,serif);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;margin:8px 6px 0 0;color:#5c4630}
+#arbol .abSello.pend{color:#8a2a35}
+#arbol .abFicha p{margin:10px 0 0}
+#arbol .abPide{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:#5c4630;font-size:15px}
+#arbol .abAyuda{border-top:1px solid rgba(90,60,30,.38);margin-top:14px;padding-top:10px;font-size:14.5px;color:#5c4630}
+#arbol .abAcc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#arbol .abLey{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:#5c4630;margin-top:10px;border-top:1px solid rgba(90,60,30,.38);padding-top:10px}
+#arbol .abLey svg{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
+@media(prefers-reduced-motion:reduce){#arbol *{transition:none!important}}
+/* el botón de la ficha del héroe (taberna.js) */
+.tbArb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:8px 0 2px;padding:9px 12px;border:1px solid rgba(90,60,30,.55);border-radius:3px;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2b1d12;background:rgba(255,250,235,.35)}
+.tbArb:hover{background:rgba(43,29,18,.1)}
+.tbArb:focus-visible{outline:2px solid #8a2a35;outline-offset:2px}
+.tbArb small{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:14px;letter-spacing:0;text-transform:none;color:#5c4630}
+.tbArb.hay{border-color:#8a2a35;background:rgba(138,42,53,.1)}
+.tbArb.hay small{color:#8a2a35;font-weight:700}
+
 /* ---------- La Tienda de Varek's Hold (tienda.js) ---------- */
 #tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
 #tienda[hidden]{display:none}
@@ -7572,7 +7641,7 @@ const EQ=(()=>{
       return f}
     return null}
   /* Precio en la tienda para un héroe: descuento de sus anillos (el mejor), redondeado hacia abajo. */
-  function precio(h,base){const n=parseInt(base,10),d=h?mods(h).disc||0:0;return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
+  function precio(h,base){const n=parseInt(base,10),d=Math.min(60,(h?mods(h).disc||0:0)+(h&&h.arbol&&h.arbol.p?5*(h.arbol.p.m10|0):0));   /* árbol · Regateo: 5 % menos por rango */return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
   /* Explicación de cada regla que lleva un objeto: [{regla, texto}]. Las de armas salen del glosario del creador (HC.rg). */
   function reglas(n){const f=ficha(n);if(!f||D.consumibles[n])return[];
     const rg=typeof HC!=="undefined"&&HC.rg||{};
@@ -11995,7 +12064,11 @@ const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
    Nivel máximo 30 (de la casa; subido de 20 a 30 el 2026-12-03, decisión de Nacho). XPT[n] = XP total que hace falta para el nivel n. En cada nivel se elige UNA opción (OPS[n]).
    La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman directamente). h.nivel solo sube aquí,
    al elegir la mejora; h.lvH guarda lo elegido en cada nivel. Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel. */
-const NMAX=30,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,270,300,330,363,396,432,468,507,546,588,630,675];
+/* XP POR NIVEL (2026-12-07, Nacho: «se sube demasiado rápido»). Para pasar del nivel n al n+1 hacen falta XP_BASE + XP_PASO × (n − 1):
+   10, 14, 18, 22… El nivel 2 pide 10 de XP en total; el 10, 234; el 30, 1914; el 50, 5194. Antes: 3, 3, 6, 6, 9, 9… (675 en el 30).
+   Para afinarlo basta con tocar estas dos cifras. Las mejoras de los niveles 31 a 50 repiten las de diez niveles antes (más abajo). */
+const NMAX=50,XP_BASE=10,XP_PASO=4,XPT=[0,0];
+for(let n=2;n<=NMAX;n++)XPT[n]=XPT[n-1]+XP_BASE+XP_PASO*(n-2);
 /* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
    docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
 const BASEPTS=125;
@@ -12008,10 +12081,12 @@ const OPS=[0,0,[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV
  /* niveles 21 a 30 (2026-12-03). En los de atributo se ofrece también Vida +1, por si los tres atributos ya están en 2+ */
  [oV(1),oP(1)],oA.concat(oV(1)),[oV(2),oP(2)],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
  [oV(1),oH(1)],oA.concat(oV(1)),[oV(3),oC],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(3),oP(2)],t:"Vida +30 y Poder +2"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
+for(let n=31;n<=NMAX;n++)OPS[n]=OPS[n-10];
 const lvl=h=>Math.min(NMAX,Math.max(1,+h.nivel||1));
 const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
 /* XP del héroe. La primera vez que se mira, un héroe cuyo nivel supera su XP (los de serie) sube a la XP de ese nivel. */
-const xpOf=h=>{if(!h.xs){h.xs=1;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
+/* xs=2: marca de la tabla de XP del 2026-12-07. Un héroe de antes conserva su nivel: su XP se sube, si hace falta, a la que pide ese nivel con la tabla nueva */
+const xpOf=h=>{if(h.xs!==2){h.xs=2;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
 const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 6, 3 desde el 12: como los tiers de objetos, desde el 2026-12-03). */
@@ -12217,6 +12292,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
    <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} · Elegir mejora</button>`:""}
+  ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
   ${led("Vida",h.hpMax*10,"",bon.hp?`+${bon.hp*10} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
   <div class="fhSep"></div>
@@ -12268,6 +12344,7 @@ function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.class
 function paint(){if(!built)return;iniFixAll();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
+ if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
  if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
  if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
@@ -12359,6 +12436,103 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  fit()}
 try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
 return{ico,iniFix,build,fit,paint,leave,levelUps,pend,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A (tres estandartes), elegida por Nacho. Datos y reglas: rt-arbol.js (RTB).
+   Se abre desde la ficha del héroe (taberna.js, botón «Árbol de habilidades»): ARB.abre(heroe). Un punto por nivel por encima del 1.
+   Guarda en el héroe: h.arbol = {p:{id:rango}, barra:[ids de las de combate que se llevan a las teclas 1 a 4, en orden]}.
+   Clic: gastar un punto · clic derecho (o Supr): recuperarlo · «Recuperar todos»: gratis de momento (por decidir si costará monedas).
+   El paladín ve sus tres ramas y las tres del oficio común; los demás héroes, solo el oficio común. */
+const ARB=(()=>{
+let H=null,arbol="pal",sel=null,borra=0;
+const G={escudo:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",espada:"M4 20l3-3M6 14l4 4M8 16L19 5l1-2-2 1L7 15",
+ sol:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2",
+ corazon:"M12 20C5 15 3 11 5 8c2-3 6-2 7 1 1-3 5-4 7-1 2 3 0 7-7 12z",mano:"M8 20v-9M8 12V6M11 11V4M14 11V5M17 12V8M8 20h6c3 0 3-4 3-8",
+ bota:"M8 3v10l-3 4v3h13v-2c0-2-3-3-5-3V3z",torre:"M6 21V8H5V4h3v2h2V4h4v2h2V4h3v4h-1v13zM10 21v-5h4v5",
+ cadena:"M11 8H8a3 3 0 0 0 0 6h1M13 16h3a3 3 0 0 0 0-6h-1M9 12h6",estrella:"M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.5 6.4 20l1.6-6.3-5-4.2 6.5-.5z",
+ gota:"M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",llama:"M12 21c-4 0-6-3-6-6 0-4 4-5 4-11 4 2 8 6 8 11 0 3-2 6-6 6zM12 20c-1.5 0-2.5-1-2.5-2.5 0-2 2-2.5 2.5-4.5 1 2 2.5 2.5 2.5 4.5 0 1.5-1 2.5-2.5 2.5z",
+ ojo:"M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",viento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",
+ pluma:"M20 4c-8 0-13 5-14 13l-2 3M6 17c5 0 9-3 11-7M9 13h5",llave:"M7 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12h10M18 12v4M21 12v3",
+ reloj:"M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9",bolsa:"M8 8c-3 3-4 6-4 9 0 3 3 4 8 4s8-1 8-4c0-3-1-6-4-9zM9 8l-1-4h8l-1 4M8 8h8",
+ circulo:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=()=>document.getElementById("arbol");
+const nivelDe=h=>Math.max(1,Math.min(RTR.NIVEL.max,Math.round(+h.nivel||1)));
+const pDe=h=>(h&&h.arbol&&h.arbol.p)||{};
+const libresDe=h=>Math.max(0,nivelDe(h)-1-RTB.gastados(pDe(h)));
+const P=()=>H.arbol.p,pal=()=>RTB.esPal(H),lib=()=>libresDe(H);
+const lanza=n=>!!RTB.ACT[n.id];
+const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
+const puede=n=>(P()[n.id]|0)<n.r&&lib()>0&&RTB.abre(P(),n);
+/* lo que el motor pondrá en las teclas 1 a 4 (solo se sabe del todo para el paladín: los demás llevan delante su habilidad de clase y sus hechizos) */
+const teclas=()=>RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}).slice(0,4);
+function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():P()[id]>0);for(const k in P())if(!(P()[k]>0))delete P()[k];
+ try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
+function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(id!=="p0"&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
+function quita(id){const n=RTB.ID[id];if(!n||id==="p0"||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
+function barra(id){const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
+/* ---------- dibujo ---------- */
+function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
+ if(t==="R"){let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?R*.9:R*1.22;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"}
+ return`M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0Z`}
+function nudo(n,x,y,R){const k=n.t==="D"?1:P()[n.id]|0,d=forma(n.t,R),tono=n.rama?n.rama.tono:"#b0832a",dote=n.t==="D",T=teclas().findIndex(a=>a.arb===n.id);
+ const cl=["abNodo",k>0?"on":"",k>=n.r?"max":"",!k&&!RTB.abre(P(),n)?"no":"",!dote&&puede(n)?"puede":"",sel===n.id?"sel":""].join(" "),s=R/13;
+ const et=dote||n.r<2?"":`<text y="${R+12}">${k}/${n.r}</text>`,nm=`<text class="nom" y="${R+(n.r>1&&!dote?24:13)}">${esc(n.n)}</text>`;
+ const tc=T>=0&&pal()?`<circle class="tecla" cx="${R*.95}" cy="${-R*.95}" r="8"/><text class="teclaT" x="${R*.95}" y="${-R*.95+3}">${T+1}</text>`:"";
+ return`<g class="${cl}" data-ab="${n.id}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${esc(n.n)}, ${tipo(n)}, ${k} de ${n.r}">
+  <path class="agua" d="${d}" fill="${tono}" filter="url(#abAgua)"/><path class="cerco" d="${d}" filter="url(#abTinta)"/>
+  <path class="gl" d="${G[n.g]||G.sol}" transform="translate(${-12*s},${-12*s}) scale(${s})"/>${et}${nm}${tc}</g>`}
+function ramas(){const X=c=>62+c*98,Y=f=>56+(f-1)*94;
+ return RTB.RAMAS.filter(r=>r.arbol===arbol).map(R=>{let h="",l="";const pide=RTB.PASO(R);
+  for(let f=1;f<=8;f++)l+=`<text class="abFila" x="2" y="${Y(f)-30}">${f>1?"PIDE "+pide*(f-1):"INICIO"}</text><path d="M2 ${Y(f)-26}H318" stroke="rgba(90,60,30,.18)" stroke-width="1"/>`;
+  for(const n of R.N)for(const q of n.req){const a=RTB.ID[q];l+=`<path class="abHilo ${P()[q]>0?"on":""}" d="M${X(a.c)} ${Y(a.f)}L${X(n.c)} ${Y(n.f)}" filter="url(#abTinta)"/>`}
+  for(const n of R.N)h+=nudo(n,X(n.c),Y(n.f),n.t==="R"?22:19);
+  return`<div class="abRama"><h3 style="color:${R.tono}">${R.n}</h3><p class="abLema">${R.lema}</p><div class="abGast">${RTB.enRama(P(),R)} puntos en esta rama</div>
+   <svg viewBox="0 0 320 790" role="group" aria-label="${R.n}">${l}${h}</svg></div>`}).join("")}
+function ficha(){const n=RTB.ID[sel];
+ if(!n)return`<h2>Elige una habilidad</h2><p class="abPide">Pasa el ratón o pulsa sobre una habilidad para leerla.</p><div class="abAyuda"><strong>Clic:</strong> gastar un punto.<br><strong>Clic derecho:</strong> recuperarlo.<br>Cada fila pide puntos gastados antes en su misma rama, y algunas habilidades piden la de encima.<br>Las de combate se lanzan con las teclas 1 a 4: si tienes más de cuatro, elige cuáles llevas.</div>`;
+ const k=n.t==="D"?1:P()[n.id]|0,R=n.rama,pide=[];if(R&&n.f>1)pide.push(`${RTB.PASO(R)*(n.f-1)} puntos en ${R.n} (llevas ${RTB.enRama(P(),R)})`);for(const q of n.req)pide.push(RTB.ID[q].n);
+ const A=RTB.ACT[n.id],enB=H.arbol.barra.includes(n.id),acc=[];
+ if(n.t!=="D"&&puede(n))acc.push(`<button class="abBtn lleno" type="button" data-aba="mas">Gastar un punto</button>`);
+ if(n.t!=="D"&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="menos">Recuperar un punto</button>`);
+ if(A&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="barra" aria-pressed="${enB}">${enB?"En la barra · quitar":"Llevar en la barra"}</button>`);
+ return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:"Paladín"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
+  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de Poder</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}${n.pend?`<span class="abSello pend">Aún sin efecto en el juego</span>`:""}
+  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
+  ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}
+  <div class="abAyuda">${n.pend?"Se puede comprar, pero el juego todavía no la aplica: está apuntada para más adelante. ":""}Regla de la casa. Cifras provisionales.</div>`}
+function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scrollTop;
+ const tec=pal()?`<div class="abTeclas"><span class="abLab">En las teclas</span>${[0,1,2,3].map(i=>T[i]?`<span class="abTecla"><b>${i+1}</b>${esc(T[i].n)}</span>`:`<span class="abTecla vacia"><b>${i+1}</b>libre</span>`).join("")}</div>`
+  :`<div class="abTeclas"><span class="abLab">En las teclas</span><span class="abTecla vacia">Las de combate del oficio común se suman a tu habilidad de clase y tus hechizos.</span></div>`;
+ E.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="abTinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+  <filter id="abAgua" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter></defs></svg>
+ <button class="abX" type="button" data-aba="cierra">Volver a la ficha</button>
+ <h1 class="abTit">${pal()?"El juramento del paladín":"El oficio de Varek's Hold"}</h1>
+ <p class="abSub">${esc(H.name||"Héroe")} · nivel ${nivelDe(H)}. Un punto por cada nivel; se gastan aquí cuando quieras.</p>
+ <div class="abMesa"><div class="abHoja">
+  <div class="abBarra"><span class="abLab">Puntos libres</span><span class="abCifra">${L}</span><span class="abLab">Gastados</span><span class="abCifra" style="color:#2b1d12">${RTB.gastados(P())}</span><span class="abF1"></span>
+   ${pal()?`<button class="abBtn" type="button" data-aba="pal" aria-pressed="${arbol==="pal"}">Paladín</button><button class="abBtn" type="button" data-aba="com" aria-pressed="${arbol==="com"}">Oficio común</button>`:""}
+   <button class="abBtn rojo" type="button" data-aba="borra">${borra?"¿Seguro? Pulsa otra vez":"Recuperar todos los puntos"}</button></div>
+  ${tec}<div class="abRamas">${ramas()}</div>
+  <div class="abLey">${[["P","Pasiva"],["A","De combate"],["R","Remate de rama"]].map(([t,x])=>`<span><svg viewBox="-16 -16 32 32"><path d="${forma(t,10)}" fill="#efe2c2" stroke="#2b1d12" stroke-width="2"/></svg>${x}</span>`).join("")}<span>Todas son reglas de la casa.</span></div>
+ </div><aside class="abFicha" aria-live="polite">${ficha()}</aside></div>`;E.scrollTop=y}
+/* ---------- abrir, cerrar y pulsaciones ---------- */
+function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="arbol";E.setAttribute("role","dialog");E.setAttribute("aria-modal","true");E.setAttribute("aria-label","Árbol de habilidades");document.body.appendChild(E);
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
+   if(a==="cierra")return cierra();if(a==="pal"||a==="com"){arbol=a;borra=0;return pinta()}
+   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=[];borra=0;sel=null;guarda();return pinta()}
+   if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);return}
+  const n=e.target.closest("[data-ab]");if(n)gasta(n.dataset.ab)});
+ E.addEventListener("contextmenu",e=>{const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});
+ E.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();return cierra()}const n=e.target.closest&&e.target.closest("[data-ab]");if(!n)return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();gasta(n.dataset.ab)}else if(e.key==="Backspace"||e.key==="Delete")quita(n.dataset.ab)});
+ E.addEventListener("mouseover",e=>{const n=e.target.closest("[data-ab]");if(n&&sel!==n.dataset.ab){sel=n.dataset.ab;borra=0;E.querySelectorAll(".abNodo.sel").forEach(x=>x.classList.remove("sel"));n.classList.add("sel");E.querySelector(".abFicha").innerHTML=ficha()}});
+ return E}
+function abre(h){if(!h)return;if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};if(!Array.isArray(h.arbol.barra))h.arbol.barra=[];
+ H=h;arbol=pal()?"pal":"com";sel=null;borra=0;const E=monta();pinta();E.classList.add("on");E.scrollTop=0;const x=E.querySelector(".abX");if(x)x.focus()}
+function cierra(){const E=el();if(E)E.classList.remove("on");H=null}
+return{abre,cierra,libres:libresDe,gastados:h=>RTB.gastados(pDe(h))};
 })();
 
 /* ---------- La Tienda de Varek's Hold (2026-12-01) ----------
@@ -13288,7 +13462,7 @@ const RTR={
  /* FASE 6a (2026-12-03). Todo DE LA CASA y PROVISIONAL. */
  /* NIVEL (decisión de Nacho): con cada nivel sube el Acierto y, un poco, la velocidad de ataque. La Esquiva solo sube con el equipo. Nivel máximo: 30. */
  NIVEL:{
-  max:30,
+  max:50,   /* subido de 30 a 50 el 2026-12-07 (Nacho) */
   acierto:.005,   /* Acierto que gana por nivel por encima del 1 (medio punto: 75 % en el nivel 1, 89,5 % en el 30) */
   ataque:.01      /* velocidad de ataque que gana por nivel por encima del 1 (un 1 %: en el nivel 30 ataca un 29 % más deprisa) */
  },
@@ -14060,7 +14234,7 @@ function inicia(est,id,f){
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
  est.esp={cols,fil,cab:new Int32Array(cols*fil),sig:new Int32Array(256)};
- RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est)}
+ RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est)}
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
  const m=est.mapa,aj=RTR.OBSTACULO.ajuste;
@@ -14106,7 +14280,7 @@ function paso(est,dt,ent){
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
- RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);
+ RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;
@@ -14210,7 +14384,8 @@ function sitio(est,donde,p){const A=anillo(est),h=est.heroe,m=est.mapa,az=est.az
   if(libre(est,x,y))return[x,y]}
  return null}
 function tipoDe(est,o){if(!o.mezcla)return o.enemigo||"errante";let t=0;for(const k in o.mezcla)t+=o.mezcla[k];let r=est.azar()*t;for(const k in o.mezcla){r-=o.mezcla[k];if(r<=0)return k}return"errante"}
-function suelta(est,o,n,donde,p){for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
+function suelta(est,o,n,donde,p){n=RTB.oleada(est,n);   /* árbol: Nombre recordado */
+ for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
   const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(s)crea(est,tipoDe(est,o),s[0],s[1])}}
 function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"alrededor")}
 
@@ -14415,11 +14590,12 @@ function equipo(h,A){const E=RTR.EQUIPO;let m={};try{if(typeof EQ!=="undefined"&
 /* lo que el motor necesita de un héroe de la Taberna */
 function ficha(h){const A=armasDe(h),q=equipo(h,A),N=RTR.NIVEL,niv=lim(Math.round(+h.nivel||1),1,N.max);
  let di=A.find(w=>w.alc)||null,cu=A.find(w=>!w.alc)||null;if(di&&q.shotRange)di=Object.assign({},di,{alc:di.alc+q.shotRange});   /* anillos del halcón */if(!cu&&di&&RG(di,"Asalto"))cu=Object.assign({},di,{alc:0});
+ if(!di&&RTB.esPal({prof:h.prof}))di=Object.assign({},RTB.LUZ);   /* el paladín siempre tiene su Luz sagrada (2026-12-07) */
  return{nombre:h.name||"Héroe",clase:h.prof||"",raza:h.raza||"",nivel:niv,
   poder:+h.pwMax||0,lanz:+((((h.sk||[]).find(s=>/^Lanzador\(\d+\)/.test(s.n||""))||{}).n||"").match(/\d+/)||[0])[0],spk:h.spk||"",habs:(h.sk||[]).filter(s=>s.g==="hab").map(s=>s.n),
   cal:+h.cal||4,def:+h.def||4,acierto:Math.min(.95,RTR.COMBATE.aciertoHeroe+N.acierto*(niv-1)),kAtq:1+N.ataque*(niv-1),
   esquiva:Math.min(RTR.EQUIPO.esquivaTope,pEvi(Math.max(2,(+h.def||4)-q.def),0)),eq:q,
-  vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:cu,dist:di,src:h}}   /* src: el héroe de la Taberna, para gastarle los consumibles */
+  vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:cu,dist:di,src:h,arbol:(h.arbol&&h.arbol.p)||{},barra:(h.arbol&&h.arbol.barra)||[]}}   /* src: el héroe de la Taberna, para gastarle los consumibles */
 function creaHeroe(f,x,y){const H=RTR.HEROE,v=f.vida*RTR.COMBATE.herida,q=f.eq||{},v0=Math.max(RTR.COMBATE.herida,v-(q.startWounds||0)*RTR.COMBATE.herida);
  return{asp:"heroe:prueba",sem:5,x,y,px:x,py:y,r:H.radio,vx:0,vy:0,ang:0,pang:0,fase:0,mov:0,
   nombre:f.nombre,cal:f.cal,def:f.def,acierto:f.acierto,esquiva:f.esquiva,hp:v0,hpMax:v,cuerpo:f.cuerpo,dist:f.dist,cd:0,inv:0,golpe:0,dol:0,
@@ -14430,11 +14606,11 @@ function fx(est,o){const F=est.fx;F.push(o);if(F.length>180)F.shift()}
 function son(est,k,x,y){const S=est.son||(est.son=[]);if(S.length<48)S.push([k,x,y])}
 const texto=(est,x,y,txt,tono,grande)=>fx(est,{tipo:"num",x:x+(est.azar()-.5)*14,y:y-14,txt,tono,grande:grande?1:0,v:1,dura:.85});
 /* un enemigo recibe «her» heridas. k: cuánto más empuja (armas a dos manos) */
-function hiere(est,e,her,ux,uy,k){const C=RTR.COMBATE,h=est.heroe,dm=her*C.herida*(h&&h.kDan||1);e.hp-=dm;e.gol=.14;   /* Filo del recuerdo: kDan */
+function hiere(est,e,her,ux,uy,k,mul){const C=RTR.COMBATE,h=est.heroe,dm=her*C.herida*(h&&h.kDan||1)*(mul||1);e.hp-=dm;e.gol=.14;   /* mul: multiplicador del árbol (rt-arbol.js) */   /* Filo del recuerdo: kDan */
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){e.x+=ux*C.empujon*(k||1)/e.peso;e.y+=uy*C.empujon*(k||1)/e.peso}
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>1);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
- if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;
+ if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
   if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre,20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
@@ -14473,7 +14649,7 @@ function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,rg=e.rg||{};
  let n=1+(seis&&(r.Oleada||(r.Fragmentar&&c.grupo))?1:0);if(seis&&c.at&&c.at.six>0){c.at.six--;n++}
  return{mas,n}}
 /* un impacto ya conseguido contra e: ¿cuántas heridas causa? (0 = lo evita) */
-function defiende(est,e,w,mas,lejos){let q=eviB(e,w.ap,mas+(e.frac>0?1:0));
+function defiende(est,e,w,mas,lejos){let q=!w.alc&&RTB.seguro(est)?0:eviB(e,w.ap,mas+(e.frac>0?1:0));
  if(RG(w,"Segar")&&RTS.tiene(e,"aturdido"))q*=q;   /* Segar: contra Aturdidos, la defensa con éxito se repite */
  if(RG(w,"Perdición")||RG(w,"Ruina")||(lejos&&RG(w,"Aplastar")))q-=Math.min(q,1/6)*(1-q);
  const v=est.azar();if(v<q)return 0;return(RG(w,"Letal")||1)+((RG(w,"Triturar")||RG(w,"Desgarro"))&&v>5/6?1:0)}
@@ -14490,7 +14666,7 @@ function resuelve(est,h,w,R,dir){const HB=RTR.HABIL;let lac=RG(w,"Lacerar");
  R.forEach((x,e)=>{let ux,uy;if(dir){ux=dir[0];uy=dir[1]}else{const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
   if(x.her){if(lac){x.her++;lac=0}if(RG(w,"Fractura"))e.frac=HB.ronda;if(RG(w,"Purgar"))e.sinEt=HB.ronda;
    if(RG(w,"Vampiro")){const k=Math.min(x.her,RTR.EQUIPO.vampiro-h.vamp);if(k>0&&h.hp<h.hpMax){h.vamp+=k;const v=Math.min(h.hpMax-h.hp,k*RTR.COMBATE.herida);h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
-   hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1)}
+   hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1,RTB.dano(est,h,w,e,x.her))}
   else texto(est,e.x,e.y-e.r,x.imp?"evitado":x.par?"parado":"fallo","gris")})}
 /* REGISTRO DE GOLPES (2026-12-05, para ver de dónde sale el daño): los últimos 8 golpes que recibe el héroe, con quién, cuánto y a qué distancia
    (borde con borde, en unidades de mundo). La hoja final lo enseña si el héroe cae. */
@@ -14502,24 +14678,27 @@ const GOLPE_ESCUDO={n:"Impacto",alc:0,a:1,ap:0,reglas:[],r:{},manos:1};   /* los
 function ataca1(est,o){const h=est.heroe,C=RTR.COMBATE,w=o.arma,az=est.azar;if(!w)return;
  const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{},at={six:q.sixes||0},
   n=w.a+(RG(w,"Azote")&&gr?1:0)+(q.rage&&h.hp<=h.hpMax*q.rage?1:0)+(!w.alc?q.meleeAtk||0:0);h.golpe=1;
- h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
+ RTB.alAtacar(est,w);h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
  son(est,w.alc?"disparo":"tajo",h.x,h.y);
- if(!w.alc){const carga=h.sinCu>=RTR.REGLAS.cargaHeroe;h.sinCu=0;h.cd=C.ciclo*ritmo(w)/(h.kAtq||1);
+ if(!w.alc){const carga=h.sinCu>=RTR.REGLAS.cargaHeroe;h.sinCu=0;h.cd=C.ciclo*ritmo(w)/((h.kAtq||1)*(h.tAtq||1));
   fx(est,{tipo:"tajo",x:h.x,y:h.y,ang,r:alcance(w)+16,v:1,dura:.26});
   if(!o.blancos.length)return;const R=new Map(),B=o.blancos;
   for(let i=0;i<n;i++){const e=B[i%B.length],c={carga,dist:0,grupo:gr,at},s=tirada(est,h,w,e,c);
    if(!s){if(!R.has(e))R.set(e,{imp:0,her:0,par:0,gu:0});continue}
    for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,0,1)}
+  /* Tajo amplio (árbol): un ataque más contra cada enemigo de más que haya a tiro */
+  for(let i=0,ex=RTB.amplio(est);i<ex;i++){const e=B[w.a+i];if(!e)break;const s=tirada(est,h,w,e,{carga,dist:0,grupo:gr,at});if(!s){if(!R.has(e))R.set(e,{imp:0,her:0,par:0,gu:0});continue}for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,0,1)}
   /* Impacto(X) del escudo: al cargar, X dados; cada 2+ es un impacto más contra el primero */
   if(carga&&q.impact){const X=q.impact+(q.impactFirst&&!h.usImp?q.impactFirst:0);h.usImp=1;for(let i=0;i<X;i++)if(az()<5/6)impacta(est,R,GOLPE_ESCUDO,t,0,0,0)}
   resuelve(est,h,w,R,null);peligro(est,h,w,n)}
- else{h.cd=C.cicloDist/(h.kAtq||1);const vida=(w.alc+(h.cAlc||0))*C.pulgada*1.12/C.proyVel;
-  for(let i=0;i<n;i++){const a=ang+(az()-.5)*C.dispersion,ux=Math.cos(a),uy=Math.sin(a),s=18-i*16;
-   est.proy.push({x:h.x+ux*s,y:h.y+uy*s,px:h.x+ux*s,py:h.y+uy*s,vx:ux*C.proyVel,vy:uy*C.proyVel,ang:a,vida:vida+i*16/C.proyVel,w,ox:h.x,oy:h.y,at,pulso:q.hitStill&&h.quieto>=RTR.EQUIPO.quieto?1:0})}
+ else{h.cd=C.cicloDist/((h.kAtq||1)*(h.tAtq||1));const vida=(w.alc+(h.cAlc||0))*C.pulgada*1.12/C.proyVel,D=RTB.disparo(est,n);   /* árbol: más proyectiles, abanico, atravesar y rebotar */
+  for(let i=0;i<D.n;i++){const a=ang+(D.abre?(i-(D.n-1)/2)*D.abre:(az()-.5)*C.dispersion),ux=Math.cos(a),uy=Math.sin(a),s=D.abre?18:18-i*16;
+   est.proy.push({x:h.x+ux*s,y:h.y+uy*s,px:h.x+ux*s,py:h.y+uy*s,vx:ux*C.proyVel,vy:uy*C.proyVel,ang:a,vida:vida+(D.abre?0:i*16/C.proyVel),w,ox:h.x,oy:h.y,at,pulso:q.hitStill&&h.quieto>=RTR.EQUIPO.quieto?1:0,pasa:D.pasa,reb:D.reb,dev:D.dev})}
   peligro(est,h,w,n)}}
 /* Eco del golpe: con probabilidad h.eco, el ataque se repite una vez más al instante (la repetición no vuelve a repetirse) */
 function ataca(est,o){ataca1(est,o);const h=est.heroe;
- if(h.eco&&est.azar()<h.eco){const b=o.blancos.filter(e=>!e.muerto);if(b.length)ataca1(est,Object.assign({},o,{blancos:b}))}}
+ if(h.eco&&est.azar()<h.eco){const b=o.blancos.filter(e=>!e.muerto);if(b.length)ataca1(est,Object.assign({},o,{blancos:b}))}
+ if(o.arma&&!o.arma.alc&&RTB.doble(est)){const b=o.blancos.filter(e=>!e.muerto);if(b.length)ataca1(est,Object.assign({},o,{blancos:b}))}}   /* Filo doble (árbol) */
 /* ¿el punto está dentro de un muro o una roca? */
 function tapado(est,x,y){const m=est.mapa;if(x<0||y<0||x>m.tam[0]||y>m.tam[1])return true;
  const Q=RTM.cerca(est,x,y);   /* solo lo que hay cerca (rejilla fija de rt-mundo.js) */
@@ -14532,10 +14711,11 @@ function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
   if(!fuera)for(const e of est.borrados){if(e.nace>0||e.muerto)continue;
    /* distancia del enemigo al tramo recorrido en este paso, para que un proyectil rápido no lo salte */
    const sx=p.x-p.px,sy=p.y-p.py,l2=sx*sx+sy*sy||1,u=lim(((e.x-p.px)*sx+(e.y-p.py)*sy)/l2,0,1),qx=p.px+sx*u-e.x,qy=p.py+sy*u-e.y;
-   if(qx*qx+qy*qy>(e.r+4)*(e.r+4))continue;fuera=true;const v=Math.hypot(p.vx,p.vy)||1;
+   if(qx*qx+qy*qy>(e.r+4)*(e.r+4)||(p.dio&&p.dio.includes(e)))continue;fuera=true;est.arbP=p;const v=Math.hypot(p.vx,p.vy)||1;
    const dist=Math.hypot(e.x-p.ox,e.y-p.oy),s=tirada(est,h,w,e,{carga:0,dist,grupo:enGrupo(est,e),at:p.at,pulso:p.pulso});
    if(!s)texto(est,e.x,e.y-e.r,"fallo","gris");
    else{const R=new Map(),lejos=dist>w.alc*C.pulgada/2;for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,lejos,1);resuelve(est,h,w,R,[p.vx/v,p.vy/v])}
+   est.arbP=null;if(RTB.trasProy(est,p,e))fuera=false;   /* árbol: atraviesa o rebota */
    break}
   if(fuera)P.splice(i,1)}}
 function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.azar,q=h.eq||{};
@@ -14544,6 +14724,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   if(e.jefe||RTS.quieto(e))continue;   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
   const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1,rg=e.rg||{};
   if(d>e.r+h.r+C.toque){e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}
+  RTB.toca(est,e);
   if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo);continue}   /* un guardia dormido no pega: al tocar al héroe despierta con su grupo (2026-12-07) */
   const carga=(e.fuera||0)>=K.cargaEnemigo;
   /* Contraataque (arma del héroe): el que carga tarda un poco más en pegar */
@@ -14567,8 +14748,9 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
    if(entra&&h.usDie<(q.reDie||0)){h.usDie++;entra=!(az()<pe);texto(est,h.x,h.y-h.r-22,"Destino","hab")}
    if(entra)her++}
   if(her>C.heridasEnemigo)her=C.heridasEnemigo;
+  if(her&&RTB.para(est,e))continue;   /* árbol: parado con el escudo */
   if(her&&q.block&&!h.usBloq&&h.hp<=h.hpMax*RTR.EQUIPO.bloqueoVida){h.usBloq=1;her=0;texto(est,h.x,h.y-h.r-6,"Bloqueo total","hab",1)}
-  else if(her){const dn=Math.round(her*(e.dano!=null?e.dano:C.danoEnemigo)*(1-(h.kPiel||0))*10)/10;h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":"")+(her>1?" ("+her+" golpes)":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
+  else if(her){const dn=RTB.recibe(est,e,Math.round(her*(e.dano!=null?e.dano:C.danoEnemigo)*(1-(h.kPiel||0))*10)/10);h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":"")+(her>1?" ("+her+" golpes)":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
   else texto(est,h.x,h.y-h.r-6,total?(par&&!imp?"parado":"evitado"):"fallo","gris");
   /* Represalia (por cada impacto parado) y Espinas (tras cada ataque): con 5+, el atacante sufre una herida */
   let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;
@@ -14581,10 +14763,11 @@ function paso(est,dt,ent){const h=est.heroe,C=RTR.COMBATE;
   if(q.pwRoll&&h.hab&&h.pw<h.pwMax&&est.azar()<q.pwRoll)h.pw=Math.min(h.pwMax,h.pw+1)}
  if(h.regen&&h.hp<h.hpMax)h.hp=Math.min(h.hpMax,h.hp+h.regen*dt);   /* Sangre lenta */
  const pulsa=!!(ent&&ent.atq);
- if((pulsa||est.opc.auto)&&h.cd<=0&&!RTS.tiene(h,"aturdido")){const o=apunta(est);if(o.blancos.length||pulsa)ataca(est,o)}
+ if((pulsa||est.opc.auto)&&h.cd<=0&&!(h.egida>0)&&!RTS.tiene(h,"aturdido")){const o=apunta(est);if(o.blancos.length||pulsa)ataca(est,o)}
  proyectiles(est,dt);enemigos(est,dt);
  if(est.borrados.some(e=>e.muerto))est.borrados=est.borrados.filter(e=>!e.muerto);
  for(let i=est.fx.length-1;i>=0;i--){const f=est.fx[i];f.v-=dt/f.dura;if(f.v<=0)est.fx.splice(i,1)}
+ if(h.hp<=0)RTB.cae(est);   /* árbol: Último en pie */
  /* al caer: Último aliento (armadura) y después chispa / Lágrima del Fénix (colgantes), una vez cada uno */
  if(h.hp<=0&&q.last&&!h.usLast){h.usLast=1;h.hp=C.herida;h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Último aliento","hab",1)}
  if(h.hp<=0&&q.rise&&!h.usRise){h.usRise=1;h.hp=q.rise==="half"?Math.round(h.hpMax/2):Math.min(h.hpMax,q.rise*C.herida);h.inv=C.respiro*2;texto(est,h.x,h.y-h.r-22,"Se levanta","hab",1)}
@@ -14596,6 +14779,350 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
 return{aLaVista,registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+})();
+
+/* MOTOR EN TIEMPO REAL · ÁRBOL DE HABILIDADES (2026-12-07). Todo DE LA CASA y PROVISIONAL (nada de OPR). Decisiones de Nacho: nivel máximo 50,
+   un punto por nivel, habilidades tipo roguelite hechas para este motor; forma A (tres estandartes). Las del paladín SUSTITUYEN a sus habilidades
+   de clase y hechizos de antes; los demás héroes conservan los suyos y suman las del oficio común.
+   DATOS: RAMAS (tres del Paladín: Baluarte, Juicio, Vigilia; tres comunes: Temple, Maña, Memoria) y la dote. Cada nudo:
+     [id, nombre, tipo, rangos, glifo, fila, columna, pide, texto]. tipo: P pasiva · A de combate (va a la barra) · R remate. PEND = aún sin efecto.
+   EL HÉROE guarda lo comprado en h.arbol = {p:{id:rango}, barra:[ids]} (lo edita arbol.js en la Taberna). RTC.ficha lo pasa como f.arbol y f.barra.
+   EL MOTOR: est.arb = estado del árbol en la salida. NO conoce el canvas. Ganchos que llaman los demás módulos:
+     rt-habilidades.js  RTB.activas(f) (qué va a la barra) · RTB.usa(est,d) · RTB.recarga(est,s)
+     rt-mundo.js        RTB.inicia(est,f) · RTB.paso(est,dt)
+     rt-combate.js      RTB.dano (multiplicador de cada golpe) · RTB.baja (al deshacer a un enemigo) · RTB.recibe (daño que entra) · RTB.para (parar con el escudo)
+                        RTB.toca · RTB.alAtacar · RTB.amplio · RTB.seguro · RTB.disparo · RTB.trasProy · RTB.doble · RTB.cae
+     rt-estados.js      RTB.estadoHeroe (estados que le entran al héroe) · e.aClavo / e.aLen (velocidad de los Borrados)
+     rt-objetivos.js    RTB.cofre · RTB.don · RTB.masDon · RTB.raro        rt-jefe.js  RTB.recibe        expedicion.js  RTB.premio
+   En los Borrados deja: aToc (ya golpeado), aSen (señalado), aNom (nombrado), aClavo (clavado), aLen/aLenK (frenado), aRate/aQt (ardiendo). */
+const RTB=(()=>{
+const RAMAS=[
+{id:"b",arbol:"pal",n:"Baluarte",lema:"El escudo. Aguantar donde otros ceden.",tono:"#4a6279",N:[
+ ["b1","Guardia alta","P",3,"escudo",1,0,"","Paras un 4 % más de los golpes que te llegan de frente, por rango."],
+ ["b2","Curtido en el Muro","P",3,"corazon",1,1,"","+5 % de Vida máxima por rango."],
+ ["b3","Peso del acero","P",2,"torre",1,2,"","Los enemigos que te tocan se mueven un 10 % más despacio durante 2 s, por rango."],
+ ["b4","Embestida de escudo","A",1,"escudo",2,0,"b1","Cargas tres pasos con el escudo por delante: empujas a todo lo que encuentres y lo dejas Aturdido 1 s. Recarga: 8 s."],
+ ["b5","Pie firme","P",2,"bota",2,1,"","El estado Aturdido te dura un 25 % menos por rango."],
+ ["b6","Costra de batalla","P",3,"gota",2,2,"","Cada golpe que recibes te da un 2 % de reducción de daño durante 4 s, por rango. Se acumula hasta 5 veces."],
+ ["b13","Onda de choque","P",2,"circulo",3,0,"b4","La Embestida de escudo acaba en una onda que daña a los enemigos cercanos. Rango 2: la onda es el doble de ancha."],
+ ["b8","Muro de uno","P",3,"torre",3,1,"","Por cada enemigo pegado a ti (hasta 5) recibes un 2 % menos de daño, por rango."],
+ ["b9","Represalia","P",2,"espada",3,2,"b5","Después de parar un golpe, tu siguiente tajo hace un 20 % más de daño por rango."],
+ ["b10","Clavar la línea","A",1,"cadena",4,0,"","Golpeas el suelo con el escudo: los enemigos que te rodean quedan clavados en el sitio 2,5 s. Recarga: 16 s."],
+ ["b11","Juramento del centinela","P",1,"torre",4,1,"b8","Si llevas 2 s sin moverte: un 20 % menos de daño y paras también los golpes por la espalda, hasta que des un paso."],
+ ["b12","Espinas de hierro","P",3,"estrella",4,2,"","Quien te golpea cuerpo a cuerpo recibe un 15 % de ese daño, por rango."],
+ ["b7","Escudo en alto","A",1,"escudo",5,0,"","Mantienes el escudo levantado 3 s: paras todos los golpes de frente y cada golpe parado recorta 1 s la recarga de tus otras habilidades. Recarga: 12 s."],
+ ["b14","Hierro viejo","P",3,"escudo",5,1,"","Empiezas cada salida con un escudo que absorbe un 6 % de tu Vida por rango. Se rehace al abrir un cofre."],
+ ["b15","Deuda de sangre","P",2,"gota",5,2,"","Por debajo de media Vida, recuperas un 1 % de Vida por cada enemigo que deshaces, por rango."],
+ ["b16","Égida","A",1,"escudo",6,0,"b7","Te cubres 4 s: no recibes daño ni estados, pero tampoco atacas. Recarga: 60 s."],
+ ["b17","Ancla","P",2,"cadena",6,1,"","Los enemigos clavados o Aturdidos reciben un 15 % más de daño por rango."],
+ ["b18","Relevo","P",1,"sol",6,2,"","Cada don que eliges durante la salida te devuelve un 15 % de la Vida."],
+ ["b19","Bastión andante","P",2,"torre",7,0,"b14","Mientras te quede escudo de Hierro viejo, los estados no te frenan y haces un 8 % más de daño por rango."],
+ ["b20","Eco del escudo","P",1,"circulo",7,2,"","Uno de cada cuatro golpes parados devuelve una onda que Aturde 0,5 s a los de alrededor."],
+ ["b21","Último en pie","R",1,"torre",8,1,"b16","Una vez por salida, al caer te levantas con media Vida y dejas Aturdidos 3 s a todos los que te rodean. Cada jefe vencido lo recarga."]]},
+{id:"j",arbol:"pal",n:"Juicio",lema:"La espada. Que ningún golpe quede sin respuesta.",tono:"#8a2a35",N:[
+ ["j1","Filo consagrado","P",3,"espada",1,0,"","+4 % de daño con el tajo por rango."],
+ ["j2","Pulso firme","P",3,"mano",1,1,"","+3 % de ritmo de ataque por rango."],
+ ["j3","Primera sangre","P",2,"gota",1,2,"","El primer golpe contra cada enemigo hace un 15 % más de daño por rango."],
+ ["j4","Tajo amplio","P",2,"viento",2,0,"j1","El tajo alcanza a 1 enemigo más por rango."],
+ ["j5","Sentencia","A",1,"espada",2,1,"","Golpe de arriba abajo que hace el triple de daño al enemigo de delante y lo deja señalado 5 s. Recarga: 6 s."],
+ ["j6","Sed de justicia","P",3,"llama",2,2,"","Cada enemigo que deshaces te da un 3 % más de ritmo de ataque durante 4 s, por rango. Se acumula 5 veces."],
+ ["j10","Cadena de tajos","P",2,"cadena",3,0,"j4","El tercer tajo seguido hace un 25 % más de daño por rango."],
+ ["j11","Marca del reo","P",2,"ojo",3,1,"j5","Los enemigos señalados reciben un 10 % más de daño de todo, por rango."],
+ ["j9","Golpe certero","P",3,"ojo",3,2,"","+3 % de probabilidad de golpe crítico por rango. Un crítico hace el doble de daño."],
+ ["j7","Carga justiciera","A",1,"bota",4,0,"","Saltas hasta un enemigo a media pantalla y lo golpeas; los de alrededor salen empujados. Recarga: 9 s."],
+ ["j8","Verdugo","P",3,"estrella",4,1,"","+8 % de daño por rango contra enemigos con menos de media Vida."],
+ ["j12","Hoja que no se mella","P",2,"espada",4,2,"","Uno de cada seis tajos no se puede evitar. Con el rango 2, uno de cada cuatro."],
+ ["j13","Torbellino de acero","A",1,"viento",5,0,"","Giras con la espada tendida y golpeas dos veces a todos los que te rodean. Recarga: 14 s."],
+ ["j14","Racha","P",3,"llama",5,1,"","Cada enemigo deshecho sin que te toquen suma un 1 % de daño por rango, hasta 20 enemigos. Se pierde cuando te golpean."],
+ ["j15","Sin cuartel","P",2,"bota",5,2,"","Deshacer a un enemigo recorta 0,5 s la recarga de la Sentencia y de la Carga justiciera, por rango."],
+ ["j16","Ejecución","A",1,"estrella",6,0,"j8","Rematas al instante a un enemigo cercano con menos de un cuarto de Vida; a un jefe le quitas un cuarto de la suya. Recarga: 20 s, y se recarga sola si remata."],
+ ["j17","Críticos que arden","P",2,"llama",6,1,"j9","Los críticos dejan al enemigo ardiendo en luz 3 s: un 20 % del daño del golpe por rango."],
+ ["j18","Botín del vencedor","P",1,"llave",6,2,"","Los enemigos que no son Errantes sueltan 5 monedas al deshacerse."],
+ ["j19","Filo doble","P",2,"espada",7,0,"","10 % de probabilidad, por rango, de que el tajo golpee dos veces."],
+ ["j20","Furia fría","P",1,"reloj",7,2,"j14","Con la Racha al máximo, tus críticos hacen el triple de daño en vez del doble."],
+ ["j21","Veredicto","R",1,"sol",8,1,"j16","Los enemigos señalados estallan en luz al deshacerse y dañan a los de alrededor; si la explosión deshace a otro señalado, estalla también."]]},
+{id:"v",arbol:"pal",n:"Vigilia",lema:"La luz. Recordar lo que el Olvido quiere borrar.",tono:"#b0832a",N:[
+ ["v1","Luz certera","P",3,"sol",1,0,"","+4 % de daño con la Luz sagrada por rango."],
+ ["v2","Llama pequeña","P",3,"llama",1,1,"","Poder máximo +1 por rango."],
+ ["v3","Mano tendida","P",2,"mano",1,2,"","Toda la Vida que recuperas aumenta un 10 % por rango."],
+ ["v4","Segunda centella","P",3,"estrella",2,0,"v1","10 % de probabilidad, por rango, de que la Luz sagrada dispare un segundo proyectil."],
+ ["v5","Imposición de manos","A",1,"mano",2,1,"","Recuperas un 20 % de tu Vida. Recarga: 20 s."],
+ ["v6","Vela encendida","P",3,"llama",2,2,"v2","Recuperas Poder un 10 % más deprisa por rango."],
+ ["v7","Luz que atraviesa","P",2,"sol",3,0,"v4","El proyectil atraviesa a 1 enemigo por rango y sigue su camino."],
+ ["v8","Destello","A",1,"ojo",3,1,"","Fogonazo: los enemigos cercanos quedan Aturdidos 1,5 s. Recarga: 16 s."],
+ ["v9","Centella que rebota","P",2,"cadena",3,2,"","El proyectil salta a 1 enemigo cercano más por rango, con la mitad de daño."],
+ ["v13","Lanza de luz","A",1,"sol",4,0,"v7","Un rayo que cruza la pantalla y daña a todo lo que toca. Gasta 3 de Poder."],
+ ["v11","Farol del vigía","P",2,"ojo",4,1,"","La niebla del mapa se despeja un 40 % más lejos. Rango 2: los cofres cercanos salen en el mapa aunque estén bajo la niebla."],
+ ["v12","Quemadura de luz","P",3,"llama",4,2,"","La Luz sagrada deja al enemigo ardiendo 3 s: un 10 % del daño del golpe por rango."],
+ ["v10","Suelo consagrado","A",1,"circulo",5,0,"","Marcas un círculo 6 s: los enemigos de dentro arden en luz y tú recuperas Vida poco a poco. Gasta 2 de Poder."],
+ ["v14","Luz que cura","P",2,"gota",5,1,"","Cada enemigo deshecho con luz te devuelve un 1 % de Vida por rango."],
+ ["v15","Luz sobrante","P",2,"estrella",5,2,"","Curarte con la Vida llena te da un escudo por la mitad de lo que sobra. Rango 2: por todo."],
+ ["v16","Guardián de luz","A",1,"torre",6,0,"","Dejas un farol en el suelo 10 s que dispara Luz sagrada al enemigo más cercano. Gasta 2 de Poder."],
+ ["v17","Nombre recordado","P",2,"pluma",6,1,"","Por cada 5 Borrados que deshaces con luz, la siguiente oleada trae uno menos (como mucho, la mitad). Rango 2: por cada 3."],
+ ["v18","Poder desbordado","P",2,"llama",6,2,"","Con el Poder lleno, la Luz sagrada hace un 15 % más de daño por rango."],
+ ["v19","Lluvia de centellas","P",2,"estrella",7,0,"","Al usar cualquier habilidad de luz, tus 3 siguientes Luz sagrada salen de dos en dos. Rango 2: de tres en tres."],
+ ["v20","Vigilia eterna","P",1,"reloj",7,2,"","Si pasas 10 s sin recibir daño, recuperas Vida y Poder despacio."],
+ ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada acierto te devuelve Poder. Cada jefe vencido lo recarga."]]},
+{id:"t",arbol:"com",n:"Temple",lema:"El cuerpo. Volver entero a Varek's Hold.",tono:"#5d6b3a",N:[
+ ["t1","Curtido","P",3,"corazon",1,0,"","+4 % de Vida máxima por rango."],
+ ["t2","Piel dura","P",3,"escudo",1,2,"","Recibes un 2 % menos de daño por rango."],
+ ["t3","Segundo aliento","A",1,"gota",2,1,"","Recuperas un 15 % de la Vida ahora y otro 15 % a lo largo de 5 s. Recarga: 25 s."],
+ ["t4","Sangre fría","P",2,"mano",3,0,"t1","El primer estado (Aturdido, Enfermo o Debilitado) que te pongan en cada salida no te afecta. Rango 2: los dos primeros."],
+ ["t5","Morral hondo","P",2,"bolsa",3,2,"","15 % de probabilidad, por rango, de no gastar el consumible al usarlo."],
+ ["t6","Costurón","P",2,"corazon",4,1,"","Al abrir un cofre recuperas un 5 % de la Vida por rango."],
+ ["t7","Estómago de hierro","P",2,"gota",5,0,"","Las pociones curan 10 de vida más por rango y los consumibles con duración duran un 20 % más por rango."],
+ ["t8","Cicatrices","P",3,"estrella",5,2,"","Cada jefe o enemigo que no sea un Errante que deshaces te da un 1 % de Vida máxima por rango (hasta 10 veces) hasta el final de esa salida."],
+ ["t9","Tozudo","P",2,"torre",6,1,"","Por debajo de un tercio de Vida recibes un 10 % menos de daño por rango."],
+ ["t10","Descanso del guerrero","P",1,"reloj",7,0,"","Al cumplir la misión principal recuperas un 25 % de la Vida."],
+ ["t11","Reserva de boticario","P",1,"bolsa",7,2,"","El primer consumible que usas en cada salida no se gasta."],
+ ["t12","Hoy no","R",1,"reloj",8,1,"t9","Una vez por salida, el golpe que te tumbaría te deja con un 10 % de Vida y 2 s sin poder recibir daño."]]},
+{id:"m",arbol:"com",n:"Maña",lema:"Pies y manos. Llegar antes, salir antes.",tono:"#3f6b66",N:[
+ ["m1","Pies ligeros","P",3,"bota",1,0,"","+2 % de velocidad por rango."],
+ ["m2","Manos rápidas","P",3,"mano",1,2,"","Las recargas duran un 3 % menos por rango."],
+ ["m3","Voltereta","A",1,"viento",2,1,"","Ruedas dos pasos; mientras ruedas no pueden golpearte. Recarga: 5 s."],
+ ["m4","Ojo para el botín","P",3,"ojo",3,0,"","Los cofres dan un 8 % más de monedas por rango."],
+ ["m5","Cerrajero","P",1,"llave",3,2,"","Abres los cofres al instante."],
+ ["m6","Golpe de suerte","P",3,"estrella",4,1,"","+2 % de probabilidad de golpe crítico por rango."],
+ ["m7","Doble voltereta","P",1,"viento",5,0,"m3","La Voltereta guarda dos cargas."],
+ ["m8","Sombra entre ruinas","P",1,"ojo",5,2,"","Si llevas 4 s sin atacar, tu siguiente golpe es crítico."],
+ ["m9","Buena estrella","P",2,"estrella",6,1,"","5 % de probabilidad, por rango, de que un cofre suelte un objeto de más."],
+ ["m10","Regateo","P",2,"llave",7,0,"","Los precios de Varek's Hold bajan un 5 % por rango."],
+ ["m11","Impulso","P",2,"bota",7,2,"","Deshacer a un enemigo te da un 10 % de velocidad durante 2 s, por rango."],
+ ["m12","Ruta de escape","R",1,"bota",8,1,"m9","Al bajar de un cuarto de Vida: +30 % de velocidad y nadie te frena durante 4 s. Recarga: 45 s."]]},
+{id:"o",arbol:"com",n:"Memoria",lema:"La cabeza. Lo que se recuerda no se borra.",tono:"#5b4a7a",N:[
+ ["o1","Buena memoria","P",3,"pluma",1,0,"","+3 % de XP por rango."],
+ ["o2","Reserva","P",3,"llama",1,2,"","Poder máximo +1 por rango."],
+ ["o3","Nombrar al Borrado","A",1,"pluma",2,1,"","Le devuelves el nombre un instante: el enemigo señalado recibe un 25 % más de daño durante 6 s. Recarga: 12 s."],
+ ["o4","Rastreador","P",1,"ojo",3,0,"","Una flecha violeta en el borde de la pantalla te señala el cofre cerrado más cercano."],
+ ["o5","Contener el Olvido","P",3,"reloj",3,2,"","Cada don hace crecer las oleadas un 15 %: con esto crecen 1,5 puntos menos por rango."],
+ ["o6","Don repetido","P",2,"estrella",4,1,"","Al elegir un don puedes pedir otras tres opciones una vez por salida. Rango 2: dos veces."],
+ ["o7","Veterano del Filo","P",2,"llave",5,0,"","Los encargos del Filo pagan un 10 % más por rango."],
+ ["o8","Concentración","P",2,"llama",5,2,"","Tras usar una habilidad, la siguiente se recarga un 10 % antes por rango."],
+ ["o9","Buen ojo para los dones","P",2,"sol",6,1,"o6","La probabilidad de que salga un don raro sube 3 puntos por rango."],
+ ["o10","Lección aprendida","P",1,"pluma",7,0,"","Si caes, cobras la mitad de la experiencia de lo que llevabas cumplido (sin oro ni materiales)."],
+ ["o11","Cuarta opción","P",1,"estrella",7,2,"","Al elegir un don se te ofrece una opción más."],
+ ["o12","Lo que no se olvida","R",1,"estrella",8,1,"o9","Al ganar una salida eliges uno de tus dones para empezar con él la siguiente. No se acumulan."]]}];
+const DOTE={id:"p0",n:"Grito del paladín",t:"D",r:1,g:"sol",f:0,c:1,req:[],d:"Dote de clase, tuya desde el nivel 1. Una vez por salida: un grito que empuja a los enemigos cercanos, los deja Aturdidos 2 s y te devuelve un cuarto de la Vida."};
+/* nudos que todavía no hacen nada en el motor (se compran, pero la Taberna avisa) */
+const PEND=new Set([]);   /* las doce que faltaban se aplicaron el 2026-12-07 */
+const ID={p0:DOTE};
+for(const R of RAMAS){R.N=R.N.map(a=>({id:a[0],n:a[1],t:a[2],r:a[3],g:a[4],f:a[5],c:a[6],req:a[7]?a[7].split(","):[],d:a[8],rama:R,pend:PEND.has(a[0])}));for(const n of R.N)ID[n.id]=n}
+const PASO=r=>r.arbol==="pal"?3:2;   /* puntos que pide cada fila en su rama */
+/* las que se lanzan: recarga (s), coste de Poder, luz (cuenta como habilidad de luz), una (una vez por salida; un jefe vencido la recarga) */
+const ACT={p0:{rec:9999,una:1},b4:{rec:8},b10:{rec:16},b7:{rec:12},b16:{rec:60},j5:{rec:6},j7:{rec:9},j13:{rec:14},j16:{rec:20},
+ v5:{rec:20,luz:1},v8:{rec:16,luz:1},v13:{rec:1.5,coste:3,luz:1},v10:{rec:1.5,coste:2,luz:1},v16:{rec:1.5,coste:2,luz:1},v21:{rec:9999,una:1,luz:1},
+ t3:{rec:25},m3:{rec:5},o3:{rec:12}};
+const ICO={escudo:"aro",espada:"filo",sol:"rayo",mano:"gota",ojo:"ojo",viento:"aro",cadena:"zarza",torre:"aro",estrella:"filo",circulo:"aro",bota:"garra",gota:"gota",pluma:"ojo",llama:"rayo"};
+const esPal=f=>/palad/i.test(String(f&&(f.clase||f.prof)||""));
+/* ---------- cuentas de puntos (las usa también la Taberna) ---------- */
+const gastados=P=>Object.keys(P||{}).reduce((s,k)=>s+(ID[k]&&k!=="p0"?P[k]|0:0),0);
+const enRama=(P,R)=>R.N.reduce((s,n)=>s+(P[n.id]|0),0);
+const abre=(P,n)=>enRama(P,n.rama)>=PASO(n.rama)*(n.f-1)&&n.req.every(q=>P[q]>0);
+function valido(P){for(const R of RAMAS)for(const n of R.N){if(!(P[n.id]>0))continue;if(P[n.id]>n.r||!n.req.every(q=>P[q]>0))return false;
+  if(R.N.filter(m=>m.f<n.f).reduce((s,m)=>s+(P[m.id]|0),0)<PASO(R)*(n.f-1))return false}return true}
+/* ---------- lo que va a la barra ---------- */
+function def(n){const a=ACT[n.id];return{n:n.n,tipo:"habilidad",arb:n.id,coste:a.coste||0,rec:a.rec,ico:ICO[n.g]||"aro",tono:n.rama?n.rama.tono:"#b0832a",txt:n.d,ef:[]}}
+function activas(f){const P=f.arbol||{},pal=esPal(f),L=[];if(pal)L.push(def(DOTE));
+ for(const R of RAMAS){if(R.arbol==="pal"&&!pal)continue;for(const n of R.N)if(ACT[n.id]&&P[n.id]>0)L.push(def(n))}
+ const B=f.barra||[],o=x=>{const i=B.indexOf(x.arb);return i<0?99:i};return L.map((x,i)=>[o(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+/* ---------- arranque ---------- */
+function inicia(est,f){const h=est.heroe,r=Object.assign({},(f&&f.arbol)||{}),pal=esPal(f);
+ for(const id in r)if(!ID[id]||(!pal&&ID[id].rama&&ID[id].rama.arbol==="pal"))delete r[id];
+ const g=id=>r[id]|0,A=est.arb={r,g,pal,bloq:.04*g("b1"),crit:.03*g("j9")+.02*g("m6"),escudo:0,escMax:0,costra:0,costraT:0,sed:0,sedT:0,racha:0,cad:0,cadT:0,cad3:0,seg:0,
+  sinDano:0,sinAtq:9,sombra:0,rep:0,zonas:[],faros:[],lluvia:0,amanecer:0,alto:0,invT:0,usUlt:0,usHoy:0,rutaCd:0,sangre:g("t4"),alT:0,alR:0,volt:0,conc:0,luz:0,expl:0,cic:0,tic:0,hp0:0,xp:.03*g("o1"),filo:.1*g("o7"),luzB:0,bot:g("t11"),otras:g("o6"),don0:null};
+ /* Lo que no se olvida: el don guardado al ganar la salida anterior se gasta ahora (lo aplica rt-objetivos.js al arrancar) */
+ const src=f&&f.src;if(src&&src.arbol&&src.arbol.don){if(g("o12"))A.don0=src.arbol.don;delete src.arbol.don;try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(src))hfSave()}catch(e){}}
+ const falta=h.hpMax-h.hp;h.hpMax=Math.round(h.hpMax*(1+.05*g("b2")+.04*g("t1")));h.hp=Math.max(1,h.hpMax-falta);A.hp0=h.hpMax;
+ h.kAtq=(h.kAtq||1)*(1+.03*g("j2"));h.kEq=(h.kEq||1)*(1+.02*g("m1"));h.kPiel=Math.min(.5,(h.kPiel||0)+.02*g("t2"));h.kRec=Math.min(.5,(h.kRec||0)+.03*g("m2"));if(g("m5"))h.kSaq=99;
+ if(h.pwMax>0){h.pwMax+=g("v2")+g("o2");h.pw=h.pwMax;h.kPod=(h.kPod||1)*(1+.1*g("v6"));if(!h.lanz)h.lanz=1}
+ A.escMax=A.escudo=Math.round(h.hpMax*.06*g("b14"));h.tAtq=1;h.egida=0}
+/* ---------- utilidades ---------- */
+const C=()=>RTR.COMBATE,vivo=e=>!(e.nace>0||e.muerto);
+const cerca=(est,x,y,R)=>est.borrados.filter(e=>vivo(e)&&Math.hypot(e.x-x,e.y-y)-e.r<=R);
+function masCerca(est,R,cond){const h=est.heroe;let m=null,md=1e9;for(const e of est.borrados){if(!vivo(e)||(cond&&!cond(e)))continue;const d=Math.hypot(e.x-h.x,e.y-h.y)-e.r;if(d<=R&&d<md){m=e;md=d}}return m}
+const nota=(est,t)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-22,t,"gris")};
+const letrero=(est,t)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-40,t,"hab")};
+const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono:tono||"#b0832a",m:r+90,v:1,dura:.6});
+function aturde(est,x,y,R,seg){for(const e of cerca(est,x,y,R))RTS.pone(est,e,"aturdido",seg)}
+function empuja(est,e,ux,uy,d){if(e.jefe)return;e.x+=ux*d;e.y+=uy*d;RTM.choca(est,e)}
+/* recupera vida (Mano tendida la aumenta; Luz sobrante convierte lo que sobra en escudo) */
+function cura(est,pts,callado){const h=est.heroe,A=est.arb,g=A.g;pts*=1+.1*g("v3");const v=Math.min(h.hpMax-h.hp,pts);h.hp+=v;
+ const s=pts-v;if(s>0&&g("v15"))A.escudo=Math.min(Math.round(h.hpMax*.5),A.escudo+s*(g("v15")>=2?1:.5));
+ if(v>=1&&!callado)RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(Math.round(v)),"cura")}
+/* daño suelto en puntos (ondas, quemaduras, espinas): sin tirada */
+function puntos(est,e,p,luz){if(!vivo(e)||!(p>0))return;const h=est.heroe,dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;est.arb.luz=luz?1:0;RTC.hiere(est,e,p/C().herida,dx/d,dy/d,.01)}
+/* un golpe de habilidad: «her» heridas con los multiplicadores del árbol (cu: cuenta como tajo; si no, como luz) */
+function golpe(est,e,her,cu){if(!vivo(e))return;const h=est.heroe,dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;RTC.hiere(est,e,her,dx/d,dy/d,1,dano(est,h,{alc:cu?0:1},e,her))}
+function arde(e,total,seg){e.aRate=(e.aQt>0?e.aRate||0:0)+total/seg;e.aQt=seg}
+/* ---------- combate: lo que hace el héroe ---------- */
+function dano(est,h,w,e,her){const A=est.arb;if(!A)return 1;const g=A.g,cu=!w.alc,p=est.arbP;let m=1,cr=A.crit;
+ if(cu){m*=1+.04*g("j1");if(A.rep){m*=1+.2*g("b9");A.rep=0}if(A.cad3)m*=1+.25*g("j10")}
+ else{m*=1+.04*g("v1");if(h.pwMax>0&&h.pw>=h.pwMax)m*=1+.15*g("v18");if(p&&p.mitad)m*=.5}
+ if(!e.aToc){e.aToc=1;m*=1+.15*g("j3")}
+ if(e.hp<e.hpMax/2)m*=1+.08*g("j8");
+ if(e.aSen>0)m*=1+.1*g("j11");
+ if(e.aNom>0)m*=1.25;
+ if(e.aClavo>0||RTS.tiene(e,"aturdido"))m*=1+.15*g("b17");
+ if(A.escudo>0)m*=1+.08*g("b19");
+ m*=1+.01*g("j14")*Math.min(20,A.racha);
+ if(A.sombra){cr=1;A.sombra=0}
+ if(cr>0&&est.azar()<cr){m*=g("j20")&&A.racha>=20?3:2;RTC.texto(est,e.x,e.y-e.r-16,"crítico","hab");if(g("j17"))arde(e,her*C().herida*m*.2*g("j17"),3)}
+ if(!cu&&g("v12"))arde(e,her*C().herida*m*.1*g("v12"),3);
+ A.luz=cu?0:1;return m}
+function baja(est,e,ux,uy){const A=est.arb;if(!A)return;const h=est.heroe,g=A.g,elite=e.jefe||(e.tipo&&e.tipo!=="errante");
+ A.racha++;if(g("j6")){A.sed=Math.min(5,A.sed+1);A.sedT=4}
+ if(g("b15")&&h.hp<h.hpMax/2)cura(est,.01*g("b15")*h.hpMax);
+ if(A.luz&&g("v14"))cura(est,.01*g("v14")*h.hpMax);
+ if(A.luz&&g("v17"))A.luzB++;
+ if(g("j15")&&h.todas)for(const s of h.todas)if(s.d.arb==="j5"||s.d.arb==="j7")s.cd=Math.max(0,s.cd-.5*g("j15"));
+ if(g("m11")&&h.buffs){h.buffs=h.buffs.filter(b=>b.n!=="Impulso");h.buffs.push({n:"Impulso",t:2,tono:"#3f6b66",vel:1+.1*g("m11")})}
+ if(elite&&!e.jefe&&g("j18")&&est.botin)est.botin.oro+=5;
+ if(elite&&g("t8")&&(A.cic||0)<10){A.cic=(A.cic||0)+1;const m=Math.round(A.hp0*.01*g("t8"));h.hpMax+=m;h.hp+=m}
+ if(e.jefe){A.usUlt=0;if(h.todas)for(const s of h.todas)if(ACT[s.d.arb]&&ACT[s.d.arb].una)s.cd=0}
+ /* Veredicto: el señalado estalla; si la explosión deshace a otro señalado, estalla también (con tope, por si acaso) */
+ if(e.aSen>0&&g("j21")&&A.expl<12){A.expl++;onda(est,e.x,e.y,70,"#8a2a35");for(const o of cerca(est,e.x,e.y,70))if(o!==e)puntos(est,o,2*C().herida,0);A.expl--}}
+function alAtacar(est,w){const A=est.arb;if(!A)return;const g=A.g;
+ if(!w.alc){A.cad=(A.cadT>0?A.cad:0)+1;A.cadT=1.6;A.cad3=g("j10")&&A.cad%3===0?1:0;A.seg=g("j12")&&est.azar()<(g("j12")>=2?.25:1/6)?1:0}else{A.cad3=0;A.seg=0}
+ if(g("m8")&&A.sinAtq>=4)A.sombra=1;A.sinAtq=0}
+const amplio=est=>est.arb?est.arb.g("j4"):0;
+const seguro=est=>!!(est.arb&&est.arb.seg);
+const doble=est=>!!(est.arb&&est.arb.g("j19")&&est.azar()<.1*est.arb.g("j19"));
+/* cuántos proyectiles salen y cómo: {n, abre (abanico, en radianes; 0 = ráfaga normal), pasa (atraviesa), reb (rebotes), dev (devuelve Poder)} */
+function disparo(est,n){const A=est.arb,D={n,abre:0,pasa:0,reb:0,dev:0};if(!A)return D;const g=A.g;D.pasa=g("v7");D.reb=g("v9");
+ if(g("v4")&&est.azar()<.1*g("v4"))D.n++;
+ if(A.lluvia>0){A.lluvia--;D.n+=g("v19")}
+ if(A.amanecer>0){D.n=Math.max(3,D.n);D.abre=.22;D.pasa=9;D.dev=1}
+ return D}
+/* tras acertar un proyectil a «e»: ¿sigue volando? (atraviesa). Si no, puede rebotar hacia otro */
+function trasProy(est,p,e){const A=est.arb;if(!A)return false;const h=est.heroe;
+ if(p.dev&&h.pwMax>0)h.pw=Math.min(h.pwMax,h.pw+.5);
+ (p.dio||(p.dio=[])).push(e);
+ if(p.pasa>0){p.pasa--;return true}
+ if(p.reb>0){let m=null,md=240;for(const o of est.borrados){if(!vivo(o)||p.dio.includes(o))continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<md){m=o;md=d}}
+  if(m){const a=Math.atan2(m.y-e.y,m.x-e.x),v=C().proyVel;est.proy.push({x:e.x,y:e.y,px:e.x,py:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,ang:a,vida:.5,w:p.w,ox:e.x,oy:e.y,at:p.at,pulso:0,reb:p.reb-1,mitad:1,dio:p.dio.slice()})}}
+ return false}
+/* ---------- combate: lo que le hacen al héroe ---------- */
+function toca(est,e){const A=est.arb;if(A&&A.g("b3")){e.aLen=2;e.aLenK=1-.1*A.g("b3")}}
+/* ¿para el golpe con el escudo? De frente (o por todos lados con el Juramento del centinela) */
+function para(est,e){const A=est.arb;if(!A)return false;const h=est.heroe,g=A.g;let a=Math.atan2(e.y-h.y,e.x-h.x)-h.ang;a=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
+ const frente=a<=Math.PI/2,todo=g("b11")&&h.quieto>=2;let p=A.bloq;if(A.alto>0&&frente)p=1;
+ if(!(frente||todo)||!(p>0&&est.azar()<p))return false;
+ RTC.texto(est,h.x,h.y-h.r-6,"parado","gris");if(g("b9"))A.rep=1;
+ if(A.alto>0&&h.todas)for(const s of h.todas)if(s.cd>0&&s.d.arb!=="b7")s.cd=Math.max(0,s.cd-1);
+ if(g("b20")&&est.azar()<.25){onda(est,h.x,h.y,90,"#4a6279");aturde(est,h.x,h.y,90,.5)}
+ return true}
+/* el daño que va a entrar (ya con la Piel de corteza): reducciones del árbol, escudo, «Hoy no» y lo que salta al ser herido */
+function recibe(est,e,dn){const A=est.arb;if(!A||!(dn>0))return dn;const h=est.heroe,g=A.g;let m=1;
+ m*=1-.02*g("b6")*A.costra;
+ if(g("b8")){let n=0;for(const o of est.borrados)if(vivo(o)&&Math.hypot(o.x-h.x,o.y-h.y)<=o.r+h.r+C().toque+12&&++n>=5)break;m*=1-.02*g("b8")*n}
+ if(g("b11")&&h.quieto>=2)m*=.8;
+ if(h.hp<h.hpMax/3)m*=1-.1*g("t9");
+ dn=Math.round(dn*Math.max(.2,m)*10)/10;
+ if(A.escudo>0){const a=Math.min(A.escudo,dn);A.escudo-=a;dn=Math.round((dn-a)*10)/10;if(a>0)RTC.texto(est,h.x,h.y-h.r-22,"escudo","gris")}
+ if(dn>=h.hp&&g("t12")&&!A.usHoy){A.usHoy=1;dn=Math.max(0,Math.round((h.hp-h.hpMax*.1)*10)/10);A.invT=2;letrero(est,"Hoy no")}
+ if(dn>0){A.racha=0;A.sinDano=0;if(g("b6")){A.costra=Math.min(5,A.costra+1);A.costraT=4}
+  if(e&&g("b12")&&Math.hypot(e.x-h.x,e.y-h.y)<=e.r+h.r+C().toque+20)puntos(est,e,dn*.15*g("b12"),0)}
+ return dn}
+/* un estado que le va a entrar al héroe: devuelve cuánto dura (0 = no entra) */
+function estadoHeroe(est,n,seg){const A=est.arb;if(!A)return seg;if(est.heroe.egida>0)return 0;
+ if(A.sangre>0){A.sangre--;letrero(est,"Sangre fría");return 0}
+ if(n==="aturdido")seg*=1-.25*A.g("b5");return seg}
+/* al quedarse sin vida: Último en pie */
+function cae(est){const A=est.arb,h=est.heroe;if(!A||!A.g("b21")||A.usUlt)return;A.usUlt=1;h.hp=Math.round(h.hpMax/2);A.invT=1.5;h.inv=1.5;
+ onda(est,h.x,h.y,150,"#4a6279");aturde(est,h.x,h.y,150,3);RTC.texto(est,h.x,h.y-h.r-22,"Último en pie","hab",1)}
+/* ---------- cofres, dones y recompensa ---------- */
+function cofre(est,c,f){const A=est.arb;if(!A)return;const g=A.g,h=est.heroe;if(g("t6"))cura(est,.05*g("t6")*h.hpMax);if(A.escMax)A.escudo=A.escMax;
+ if(f&&f.oro&&g("m4")&&est.botin)est.botin.oro+=Math.round(f.oro*.08*g("m4"));
+ if(f&&g("m9")&&est.botin&&est.azar()<.05*g("m9")){const K=Object.keys(est.botin.m||{});if(K.length)est.botin.m[K[Math.floor(est.azar()*K.length)]]++}}
+function don(est){const A=est.arb;if(A&&A.g("b18"))cura(est,.15*est.heroe.hpMax)}
+const masDon=est=>est.arb?est.arb.g("o11"):0;
+const raro=est=>est.arb?est.arb.g("o9"):0;
+/* Nombre recordado: cuántos Borrados trae de verdad una oleada de n */
+function oleada(est,n){const A=est.arb;if(!A||!A.g("v17")||n<2)return n;const cada=A.g("v17")>=2?3:5,q=Math.min(Math.floor(A.luzB/cada),Math.floor(n/2));A.luzB-=q*cada;return n-q}
+/* Contener el Olvido: cuánto menos crecen las oleadas por cada don */
+const olvido=est=>est.arb?.015*est.arb.g("o5"):0;
+/* consumibles: Reserva de boticario (el primero de la salida) y Morral hondo (a suertes) no lo gastan; Estómago de hierro cura y dura más */
+function noGasta(est){const A=est.arb;if(!A)return false;if(A.bot>0){A.bot=0;letrero(est,"Reserva de boticario");return true}
+ if(A.g("t5")&&est.azar()<.15*A.g("t5")){letrero(est,"Morral hondo");return true}return false}
+const pocion=est=>est.arb?est.arb.g("t7"):0,duraCons=est=>est.arb?1+.2*est.arb.g("t7"):1;
+/* Descanso del guerrero: al cumplir la misión principal */
+function principal(est){const A=est.arb;if(A&&A.g("t10"))cura(est,.25*est.heroe.hpMax)}
+/* Farol del vigía: cuánto más lejos se despeja la niebla y si un cofre cercano se ve bajo ella */
+const farol=est=>est.arb&&est.arb.g("v11")?1.4:1;
+const farolVe=(est,x,y)=>!!(est.arb&&est.arb.g("v11")>=2&&Math.hypot(x-est.heroe.x,y-est.heroe.y)<=1400);
+/* Rastreador: el cofre cerrado más cercano, [x,y] o null */
+function rastro(est){const A=est.arb;if(!A||!A.g("o4"))return null;const h=est.heroe;let m=null,md=1e9;for(const c of est.cofres||[]){if(c.abierto)continue;const d=Math.hypot(c.x-h.x,c.y-h.y);if(d<md){m=c;md=d}}return m?[m.x,m.y]:null}
+/* Don repetido: usos que quedan de «Otras opciones» (gasta uno si se pide) */
+function otras(est,gasta){const A=est.arb;if(!A||!(A.otras>0))return 0;if(gasta)A.otras--;return A.otras+(gasta?1:0)}
+const donInicial=est=>est.arb?est.arb.don0:null;
+/* para expedicion.js: lo que suben la XP y la paga de los encargos del Filo (en tanto por uno) */
+const premio=est=>({xp:est.arb?est.arb.xp:0,filo:est.arb?est.arb.filo:0,leccion:!!(est.arb&&est.arb.g("o10")),guarda:!!(est.arb&&est.arb.g("o12"))});
+/* ---------- habilidades que se lanzan ---------- */
+function usa(est,d){const A=est.arb,h=est.heroe,g=A.g,id=d.arb,K=C(),cu=K.cuerpo;
+ if(id==="p0"){onda(est,h.x,h.y,150);for(const e of cerca(est,h.x,h.y,150)){const dx=e.x-h.x,dy=e.y-h.y,q=Math.hypot(dx,dy)||1;empuja(est,e,dx/q,dy/q,60);RTS.pone(est,e,"aturdido",2)}cura(est,.25*h.hpMax)}
+ else if(id==="b4"){const ux=Math.cos(h.ang),uy=Math.sin(h.ang),T=new Set();
+  for(let i=0;i<8;i++){h.x+=ux*14;h.y+=uy*14;RTM.choca(est,h);for(const e of cerca(est,h.x,h.y,h.r+12))if(!T.has(e)){T.add(e);empuja(est,e,ux,uy,34);RTS.pone(est,e,"aturdido",1)}}
+  h.inv=Math.max(h.inv,.25);if(g("b13")){const R=80*(g("b13")>=2?2:1);onda(est,h.x,h.y,R,"#4a6279");for(const e of cerca(est,h.x,h.y,R))golpe(est,e,1,1)}}
+ else if(id==="b10"){onda(est,h.x,h.y,120,"#4a6279");for(const e of cerca(est,h.x,h.y,120))if(!e.jefe){e.aClavo=2.5;RTC.texto(est,e.x,e.y-e.r,"clavado","hab")}}
+ else if(id==="b7"){A.alto=3;onda(est,h.x,h.y,50,"#4a6279")}
+ else if(id==="b16"){h.inv=4;A.invT=4;h.egida=4;onda(est,h.x,h.y,60,"#4a6279")}
+ else if(id==="j5"){const t=masCerca(est,cu*1.5);if(!t){nota(est,"sin blanco");return 0}h.anim={q:"tajo",t:est.t,ang:Math.atan2(t.y-h.y,t.x-h.x)};t.aSen=5;golpe(est,t,3,1)}
+ else if(id==="j7"){const t=masCerca(est,420,e=>RTC.aLaVista(est,e.x,e.y));if(!t){nota(est,"sin blanco");return 0}
+  const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1,ux=dx/q,uy=dy/q,av=Math.max(0,q-t.r-h.r-6);h.x+=ux*av;h.y+=uy*av;RTM.choca(est,h);h.px=h.x;h.py=h.y;h.ang=Math.atan2(uy,ux);
+  h.anim={q:"tajo",t:est.t,ang:h.ang};onda(est,t.x,t.y,90,"#8a2a35");golpe(est,t,2,1);
+  for(const e of cerca(est,t.x,t.y,90))if(e!==t){const ex=e.x-t.x,ey=e.y-t.y,w=Math.hypot(ex,ey)||1;empuja(est,e,ex/w,ey/w,40)}}
+ else if(id==="j13"){const R=cu*1.7;h.anim={q:"tajo",t:est.t,ang:h.ang};RTC.fx(est,{tipo:"tajo",x:h.x,y:h.y,ang:h.ang,r:R+16,v:1,dura:.3});onda(est,h.x,h.y,R,"#8a2a35");for(const e of cerca(est,h.x,h.y,R))golpe(est,e,2,1)}
+ else if(id==="j16"){const t=masCerca(est,130,e=>e.jefe||e.hp<e.hpMax*.25);if(!t){nota(est,"sin blanco");return 0}h.anim={q:"tajo",t:est.t,ang:Math.atan2(t.y-h.y,t.x-h.x)};
+  A.luz=0;const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,t,(t.jefe?t.hpMax*.25:t.hp+1)/K.herida/(h.kDan||1),dx/q,dy/q);A.ejec=t.muerto?1:0}
+ else if(id==="v5")cura(est,.2*h.hpMax);
+ else if(id==="v8"){onda(est,h.x,h.y,130);aturde(est,h.x,h.y,130,1.5)}
+ else if(id==="v13"){const t=masCerca(est,700,e=>RTC.aLaVista(est,e.x,e.y)),a=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,ux=Math.cos(a),uy=Math.sin(a),L=900;h.anim={q:"arco",t:est.t,ang:a};
+  RTC.fx(est,{tipo:"rayo",x:h.x+ux*L,y:h.y+uy*L,x0:h.x,y0:h.y,tono:"#b0832a",sem:est.n,m:L+60,v:1,dura:.45});
+  for(const e of est.borrados.slice()){if(!vivo(e))continue;const s=(e.x-h.x)*ux+(e.y-h.y)*uy;if(s<0||s>L)continue;if(Math.abs((e.x-h.x)*uy-(e.y-h.y)*ux)<=e.r+22)golpe(est,e,3,0)}}
+ else if(id==="v10")A.zonas.push({x:h.x,y:h.y,r:110,t:6,tic:0});
+ else if(id==="v16")A.faros.push({x:h.x,y:h.y,t:10,cd:.3});
+ else if(id==="v21"){A.amanecer=10;onda(est,h.x,h.y,160)}
+ else if(id==="t3"){cura(est,.15*h.hpMax);A.alT=5;A.alR=.03*h.hpMax}
+ else if(id==="m3"){let ux=h.vx,uy=h.vy;const q=Math.hypot(ux,uy);if(q>20){ux/=q;uy/=q}else{ux=Math.cos(h.ang);uy=Math.sin(h.ang)}
+  for(let i=0;i<6;i++){h.x+=ux*16;h.y+=uy*16;RTM.choca(est,h)}h.inv=Math.max(h.inv,.4)}
+ else if(id==="o3"){const t=masCerca(est,170);if(!t){nota(est,"sin blanco");return 0}t.aNom=6;RTC.texto(est,t.x,t.y-t.r,"nombrado","hab");onda(est,t.x,t.y,40,"#5b4a7a")}
+ else return 0;
+ if(ACT[id].luz&&g("v19"))A.lluvia=3;
+ return 1}
+/* la recarga que le toca tras usarla */
+function recarga(est,s){const A=est.arb,h=est.heroe,g=A.g,id=s.d.arb;let r=ACT[id].rec;
+ if(id==="j16"&&A.ejec){A.ejec=0;r=0}
+ if(id==="m3"&&g("m7")){if(!A.volt){A.volt=1;r=.3}else A.volt=0}
+ r*=1-(h.kRec||0);if(A.conc&&g("o8")&&r<9000)r*=1-.1*g("o8");A.conc=1;return r}
+/* ---------- cada paso ---------- */
+function paso(est,dt){const A=est.arb;if(!A||est.fin)return;const h=est.heroe,g=A.g,K=C();
+ A.sinDano+=dt;A.sinAtq+=dt;
+ if(A.costraT>0&&(A.costraT-=dt)<=0)A.costra=0;
+ if(A.sedT>0&&(A.sedT-=dt)<=0)A.sed=0;
+ if(A.cadT>0)A.cadT-=dt;if(A.alto>0)A.alto-=dt;if(A.amanecer>0)A.amanecer-=dt;if(A.rutaCd>0)A.rutaCd-=dt;if(h.egida>0)h.egida-=dt;
+ if(A.invT>0){A.invT-=dt;h.inv=Math.max(h.inv,A.invT)}
+ h.tAtq=1+.03*g("j6")*A.sed;
+ if(A.alT>0){A.alT-=dt;h.hp=Math.min(h.hpMax,h.hp+A.alR*dt)}
+ if(g("v20")&&A.sinDano>=10){h.hp=Math.min(h.hpMax,h.hp+h.hpMax*.01*dt);if(h.pwMax>0)h.pw=Math.min(h.pwMax,h.pw+dt/6)}
+ if(g("m12")&&A.rutaCd<=0&&h.hp>0&&h.hp<h.hpMax*.25&&h.buffs){A.rutaCd=45;h.buffs=h.buffs.filter(b=>b.n!=="Ruta de escape");h.buffs.push({n:"Ruta de escape",t:4,tono:"#3f6b66",vel:1.3});letrero(est,"Ruta de escape")}
+ if(g("b19")&&A.escudo>0&&h.kEst!=null&&h.kEst<1&&!RTS.tiene(h,"aturdido"))h.kEst=1;
+ /* lo que llevan encima los Borrados: frenados, clavados, señalados, nombrados y ardiendo (un golpe de fuego cada medio segundo) */
+ const tic=(A.tic+=dt)>=.5;if(tic)A.tic=0;
+ for(const e of est.borrados){if(e.aLen>0)e.aLen-=dt;if(e.aClavo>0)e.aClavo-=dt;if(e.aSen>0)e.aSen-=dt;if(e.aNom>0)e.aNom-=dt;
+  if(e.aQt>0){e.aQt-=dt;if(tic&&vivo(e))puntos(est,e,e.aRate*.5,1);if(e.aQt<=0)e.aRate=0}}
+ /* Suelo consagrado */
+ for(let i=A.zonas.length-1;i>=0;i--){const z=A.zonas[i];z.t-=dt;if((z.tic-=dt)<=0){z.tic=1;onda(est,z.x,z.y,z.r);for(const e of cerca(est,z.x,z.y,z.r))puntos(est,e,K.herida,1)}
+  if(Math.hypot(h.x-z.x,h.y-z.y)<=z.r)cura(est,h.hpMax*.02*dt,1);if(z.t<=0)A.zonas.splice(i,1)}
+ /* Guardián de luz: dispara con el arma a distancia del héroe (o con una Luz sagrada de serie) al Borrado más cercano */
+ for(let i=A.faros.length-1;i>=0;i--){const f=A.faros[i];f.t-=dt;if((f.cd-=dt)<=0){f.cd=.9;const w=h.dist||LUZ,al=w.alc*K.pulgada;let m=null,md=al;
+   for(const e of est.borrados){if(!vivo(e))continue;const d=Math.hypot(e.x-f.x,e.y-f.y)-e.r;if(d<md){m=e;md=d}}
+   if(m){const a=Math.atan2(m.y-f.y,m.x-f.x),v=K.proyVel;est.proy.push({x:f.x,y:f.y,px:f.x,py:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,ang:a,vida:al*1.12/v,w,ox:f.x,oy:f.y,at:{six:0},pulso:0});RTC.son(est,"disparo",f.x,f.y)}
+   onda(est,f.x,f.y,26)}
+  if(f.t<=0)A.faros.splice(i,1)}}
+const LUZ={n:"Luz sagrada",alc:12,a:1,ap:0,reglas:[],r:{},manos:1};   /* el disparo de serie del paladín que no lleva arma a distancia */
+/* para la interfaz de la salida: escudo que le queda */
+const modelo=est=>est.arb?{escudo:est.arb.escudo,escMax:est.arb.escMax}:null;
+return{RAMAS,DOTE,ID,ACT,PASO,LUZ,esPal,gastados,enRama,abre,valido,activas,inicia,paso,usa,recarga,dano,baja,alAtacar,amplio,seguro,doble,disparo,trasProy,toca,para,recibe,estadoHeroe,cae,cofre,don,masDon,raro,premio,modelo,oleada,olvido,noGasta,pocion,duraCons,principal,farol,farolVe,rastro,otras,donInicial};
 })();
 
 /* MOTOR EN TIEMPO REAL · HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA y PROVISIONAL.
@@ -14623,12 +15150,13 @@ const RTH=(()=>{
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const texto=(d)=>String(d.txt||"").replace(/\{r\}/g,RTR.HABIL.ronda).replace(/\{p\}/g,RTR.HABIL.proxima);
 /* todo lo que este héroe podría llevar: su habilidad de clase y, si es Lanzador, los hechizos de su lista */
-function lista(f){const L=[],H=RTR.HABILIDADES;
+function lista(f){if(RTB.esPal(f))return RTB.activas(f);   /* 2026-12-07 (Nacho): el paladín solo usa las de su árbol (rt-arbol.js): ni la de clase de antes ni hechizos */
+ const L=[],H=RTR.HABILIDADES;
  let n=(f.habs||[]).find(x=>H[x]),prestada=0;
  if(!n){n=Object.keys(H).find(k=>H[k].clase===f.clase);prestada=1}
  if(n)L.push(Object.assign({n,tipo:"habilidad",coste:0,rec:H[n].vida?RTR.HABIL.recVida:RTR.HABIL.rec,prestada},H[n]));
  if(f.lanz>0)for(const s of RTR.HECHIZOS[f.spk]||[])L.push(Object.assign({tipo:"hechizo",rec:RTR.HABIL.recHechizo},s));
- return L}
+ return L.concat(RTB.activas(f))}   /* los demás suman las del oficio común que hayan comprado */
 function inicia(est,f){const h=est.heroe,P=RTR.PODER;
  h.lanz=f.lanz||0;h.todas=lista(f).map(d=>({d,cd:0}));h.tanda=0;h.buffs=[];
  h.pwMax=h.todas.some(s=>s.d.coste)?P.base+(f.poder||0):0;h.pw=Math.round(h.pwMax*P.inicio);
@@ -14663,6 +15191,8 @@ function pone(h,b){h.buffs=h.buffs.filter(x=>x.n!==b.n);h.buffs.push(b)}
 function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!s)return;const d=s.d,hech=d.tipo==="hechizo";
  if(s.cd>0){nota(est,"en recarga");return}
  if(d.coste&&h.pw<d.coste){nota(est,"sin Poder");return}
+ /* las del árbol las resuelve rt-arbol.js: si no hay blanco, ni se paga ni se recarga */
+ if(d.arb){if(!RTB.usa(est,d))return;if(d.coste)h.pw-=d.coste;s.cd=RTB.recarga(est,s);h.golpe=1;est.hab.ver++;RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,"habilidad",h.x,h.y);return}
  /* lo guardado para «el próximo hechizo» solo se gasta en uno que lo aproveche: la Penetración, en uno con impactos; el alcance, en uno con alcance */
  const conImp=d.ef.some(o=>o.k==="impactos"),pr=hech?h.buffs.filter(b=>(b.hechAp&&conImp)||(b.hechAlc&&d.alc)||b.hechPoder):[];
  let t=null;if(d.alc){t=blanco(est,(d.alc+(hech&&h.eq?h.eq.spellRange||0:0)+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}
@@ -14727,6 +15257,7 @@ function pone(est,o,n,seg){if(!o||o.muerto||o.jefe||!NOM[n])return false;   /* a
 const E=RTR.ESTADOS,esH=o===est.heroe;
  if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
  if(esH&&n==="acobardado")return false;
+ if(esH){seg=RTB.estadoHeroe(est,n,seg||E[n]);if(!(seg>0))return false}   /* árbol: Sangre fría, Pie firme, Égida */
  o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;
  if(nuevo)RTC.texto(est,o.x,o.y-o.r-(esH?24:0),NOM[n],"hab");return true}
 function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
@@ -14738,8 +15269,8 @@ function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=nul
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
 /* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan estados, madeja y grasa */
-function velB(est,e){const E=RTR.ESTADOS;if(e.para||tiene(e,"aturdido"))return 0;   /* para: el jefe, mientras prepara un golpe */
- if(tiene(e,"acobardado"))return -1;let k=1;
+function velB(est,e){const E=RTR.ESTADOS;if(e.para||e.aClavo>0||tiene(e,"aturdido"))return 0;   /* aClavo: clavado por el árbol */   /* para: el jefe, mientras prepara un golpe */
+ if(tiene(e,"acobardado"))return -1;let k=1;if(e.aLen>0)k*=e.aLenK||1;
  if(tiene(e,"debilitado"))k*=E.debilitadoVel;if(e.pega>0)k*=E.madeja;
  const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
  return k}
@@ -14767,13 +15298,13 @@ function unidad(est,t,incluye){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=in
 /* el punto libre más lejano, hasta «d» unidades, desde (x,y) en la dirección (ux,uy) */
 function libre(est,x,y,ux,uy,d){for(let s=d;s>8;s-=8)if(!RTC.tapado(est,x+ux*s,y+uy*s))return[x+ux*s,y+uy*s];return[x,y]}
 const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono,m:160,v:1,dura:.6});
-function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda;
+function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda*RTB.duraCons(est);   /* árbol: Estómago de hierro */
  const t=d.alc?cerca(est,d.alc):null,ux=Math.cos(h.ang),uy=Math.sin(h.ang);
  switch(d.k){
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
   case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;
   case"cura":{if(h.eq&&h.eq.noPotion){nota(est,"no puede beber");return false}if(h.hp>=h.hpMax){nota(est,"vida completa");return false}
-   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
+   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0)+RTB.pocion(est))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
   case"poder":{if(!h.pwMax||h.pw>=h.pwMax){nota(est,h.pwMax?"Poder completo":"sin Poder que recuperar");return false}
    const g=Math.min(h.pwMax-h.pw,d.n);h.pw+=g;RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab");return true}
   case"limpia":{if(!Object.keys(h.st).some(n=>h.st[n]>0)){nota(est,"sin estados");return false}h.st={};onda(est,h.x,h.y,60,d.tono);return true}
@@ -14797,7 +15328,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
 function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
  if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
  if(!aplica(est,d))return;RTC.son(est,"consumible",est.heroe.x,est.heroe.y);
- RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;c.L[i]=null;c.ver++;gasta(c,it)}
+ RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;if(!RTB.noGasta(est)){c.L[i]=null;gasta(c,it)}c.ver++}   /* árbol: Reserva de boticario y Morral hondo */
 function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
  if(c.cd>0)c.cd-=dt;
  if(ent&&ent.hab>=10)usa(est,ent.hab-10);
@@ -14868,7 +15399,7 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */
 function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
- if(her){const dn=Math.round(her*J.dano*(1-(h.kPiel||0))*10)/10;h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
+ if(her){const dn=RTB.recibe(est,est.jefe.e||null,Math.round(her*J.dano*(1-(h.kPiel||0))*10)/10);h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
 /* ¿el héroe está dentro del aviso? */
@@ -14960,7 +15491,7 @@ function inicia(est){const m=est.mapa,s=m.salida;
  est.factorOleadas=1;est.aviso=null;
  est.cofres=(m.cofres||[]).map(p=>({x:p[0],y:p[1],abierto:0,prog:0,vuelve:0}));est.botin={oro:0,m:{ling:0,ascua:0,esq:0},cofres:0};
  /* DONES DE PRUEBA (2026-12-05): la base del héroe al empezar (los dones suman un % de ella), los que tiene, los pendientes de ofrecer y la oferta abierta */
- const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};
+ const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
   for(let i=n0;i<est.borrados.length;i++)est.borrados[i].enc=o.id;o.total=est.borrados.length-n0}}
@@ -14985,14 +15516,14 @@ function reabre(est,c){const K=RTR.COFRES,m=est.mapa,h=est.heroe;
 /* Nacho (2026-12-07): un cofre que ya se había abierto y ha vuelto solo da un don, sin oro ni materiales (para que no se pueda granjear el botín) */
 function abre(est,c){const R=RTR.COFRES,q=est.bonos||{},mas=(q.chest||0)+(q.chestBig?1:0),d=()=>1+Math.floor(est.azar()*6);
  if(c.relleno){est.botin.cofres++;c.abierto=1;c.vuelve=R.vuelve;est.obj.ver++;
-  est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: un don");if(est.dones)est.dones.cola++;return}
+  est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: un don");if(est.dones)est.dones.cola++;RTB.cofre(est,c,null);return}
  let t=d();if(q.chestRe)t=Math.max(t,d());t+=mas;let f=R.tabla[0];for(const x of R.tabla)if(t>=x.min)f=x;
  const B=est.botin;B.oro+=f.oro||0;for(const k in f.m||{})B.m[k]+=f.m[k];B.cofres++;c.abierto=1;c.vuelve=RTR.COFRES.vuelve;est.obj.ver++;
- est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: "+lista(f.oro,f.m));if(est.dones)est.dones.cola++}
+ est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: "+lista(f.oro,f.m));if(est.dones)est.dones.cola++;RTB.cofre(est,c,f)}
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
 function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est.dones.cola++;avisa(est,"Cumplido: "+o.d.texto);RTC.son(est,"cumplido",est.heroe.x,est.heroe.y);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
- if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;
+ if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;RTB.principal(est);
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
 /* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
 const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5],ac:["acierto",1],esq:["esquiva",()=>RTR.EQUIPO.esquivaTope]},
@@ -15003,11 +15534,11 @@ function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=
  const h=est.heroe,veces=id=>D.tiene.filter(x=>x===id).length,
   libres=R.L.filter(d=>veces(d.id)<(R.maxVeces||1)&&!lleno(h,d.id)&&(d.sirve!=="poder"||h.pwMax>0)&&(d.sirve!=="habil"||(h.todas||[]).some(s=>s.d.rec>0)));   /* se repiten hasta maxVeces; los de Poder y habilidad, solo a quien los usa */
  if(!libres.length){D.cola=0;return}D.cola--;
- const n=R.min+Math.floor(est.azar()*(R.max-R.min+1));D.oferta=libres.map(d=>[est.azar(),d]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1].id);D.ver++}
+ const n=R.min+Math.floor(est.azar()*(R.max-R.min+1))+RTB.masDon(est),kr=1-.15*RTB.raro(est);D.oferta=libres.map(d=>[est.azar()*(d.raro?kr:1),d])   /* árbol: Cuarta opción y Buen ojo para los dones */.sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1].id);D.ver++}
 /* aplica el don elegido: suma «pct» de la estadística BASE (no de lo que ya lleva sumado). Cada vez que se repite suma otra vez */
-function elige(est,id){const D=est.dones,R=RTR.DONES;
+function elige(est,id,libre){const D=est.dones,R=RTR.DONES;   /* libre: sin oferta (el don guardado de la salida anterior) */
  if(id==="ninguno"&&D&&D.oferta){D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Sin don");return true}   /* «No coger ninguno»: no hay don y las oleadas no crecen */
- const d=R&&R.L.find(x=>x.id===id);if(!D||!d||!D.oferta||!D.oferta.includes(id))return false;
+ const d=R&&R.L.find(x=>x.id===id);if(!D||!d||(!libre&&(!D.oferta||!D.oferta.includes(id))))return false;
  const h=est.heroe,B=D.base,k=d.raro?(R.pctRaro||R.pct):R.pct;   /* los raros suben más (Nacho, 2026-12-05) */
  if(id==="vida"){const m=Math.round(B.hp*k);h.hpMax+=m;h.hp=Math.min(h.hpMax,h.hp+m)}
  else if(id==="esq")h.esquiva=Math.min(tope("esq"),(h.esquiva||0)+B.esq*k);
@@ -15022,10 +15553,12 @@ function elige(est,id){const D=est.dones,R=RTR.DONES;
  else if(id==="saqueo")h.kSaq=(h.kSaq||1)+k;
  else if(id==="hambre")h.hambre=(h.hambre||0)+1;
  else if(id==="eco")h.eco=Math.min(tope("eco"),(h.eco||0)+(R.pctRaro||.15));   /* 15 % por vez */
- D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);return true}
+ D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);RTB.don(est);return true}
 /* oleadas: cada don elegido trae RTR.DONES.oleadas más Borrados en cada oleada (mapa y objetivos) */
-const masDones=est=>1+(est.dones&&RTR.DONES?est.dones.tiene.length*(RTR.DONES.oleadas||0):0);
-const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
+const masDones=est=>1+(est.dones&&RTR.DONES?est.dones.tiene.length*Math.max(0,(RTR.DONES.oleadas||0)-RTB.olvido(est)):0);   /* árbol: Contener el Olvido */
+/* árbol · Don repetido: cambia la oferta abierta por otra (si le quedan usos) */
+function otras(est){const D=est.dones;if(!D||!D.oferta||!RTB.otras(est,1))return false;D.oferta=null;D.cola++;ofrece(est);return!!D.oferta}
+const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,otras:RTB.otras(est,0),L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
 function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,R=RTR.OBJETIVOS;
  for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
   if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
@@ -15062,7 +15595,7 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
-return{inicia,paso,modelo,resumen,elige,oferta,masDones};
+return{inicia,paso,modelo,resumen,elige,oferta,masDones,otras};
 })();
 
 /* MOTOR EN TIEMPO REAL · DIBUJO (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
@@ -15613,10 +16146,11 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
+ {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
-  const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]?1.15:.7);
-  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:ROJO();
+  const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]===1?1.15:.7);
+  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]===1?.9:.6;c.fillStyle=q[2]===2?"#5d3f8e":q[2]?TINTA:ROJO();
   c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
   c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
 
@@ -15781,7 +16315,7 @@ function papel(m){let P=PAP.get(m);if(P)return P;const w=m.tam[0]*S,h=m.tam[1]*S
 function inicia(est,cm,cg){mini=cm;grande=cg;abierto=false;cuenta=0;const m=est.mapa,cols=Math.ceil(m.tam[0]/NB),fil=Math.ceil(m.tam[1]/NB),cv=lienzo(cols,fil),g=cv.getContext("2d");
  g.fillStyle="rgba(230,218,189,.93)";g.fillRect(0,0,cols,fil);est.niebla={cols,fil,v:new Uint8Array(cols*fil),cv,rastro:[[est.heroe.x,est.heroe.y]]};descubre(est);
  if(mini)mini.hidden=false;if(grande)grande.hidden=true}
-function descubre(est){const N=est.niebla,h=est.heroe,g=N.cv.getContext("2d"),r=REV/NB,ci=h.x/NB,cj=h.y/NB;
+function descubre(est){const N=est.niebla,h=est.heroe,g=N.cv.getContext("2d"),r=REV*RTB.farol(est)/NB,ci=h.x/NB,cj=h.y/NB;
  for(let j=Math.max(0,Math.floor(cj-r));j<=Math.min(N.fil-1,Math.ceil(cj+r));j++)for(let i=Math.max(0,Math.floor(ci-r));i<=Math.min(N.cols-1,Math.ceil(ci+r));i++){
   const k=j*N.cols+i;if(N.v[k])continue;if((i+.5-ci)**2+(j+.5-cj)**2>r*r)continue;N.v[k]=1;g.clearRect(i,j,1,1)}
  const u=N.rastro[N.rastro.length-1];if(Math.hypot(h.x-u[0],h.y-u[1])>160)N.rastro.push([h.x,h.y])}
@@ -15793,7 +16327,7 @@ function marcas(est){const L=[],O=est.obj;
   if(d.puntos){if(!tenue)d.puntos.forEach((p,i)=>{if(!o.cog[i])L.push([p[0],p[1],enc?"encargo":"punto"])})}
   else if(d.tipo==="marcados"){if(!tenue)for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)L.push([b.x,b.y,"encargo"])}
   else if(d.x!=null)L.push([d.x,d.y,enc?"encargo":d.asp==="estandarte"?"estandarte":d.tipo==="aguantar"?"templo":"punto",tenue])}
- for(const c of est.cofres||[])if(!c.abierto&&visto(est,c.x,c.y))L.push([c.x,c.y,"cofre"]);
+ for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&O.salida.activa)L.push([O.salida.x,O.salida.y,"salida"]);
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
  return L}
@@ -16033,6 +16567,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
   else if(k==="heroe")cb.alElegir&&cb.alElegir(+b.dataset.i);
+  else if(k==="guardadon"){if(cb.alGuardaDon&&cb.alGuardaDon(b.dataset.id))E.querySelectorAll('[data-rt="guardadon"]').forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.outline=on?"2px solid #8a1c12":""})}   /* árbol: Lo que no se olvida */
   else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
   else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
@@ -16107,7 +16642,7 @@ function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null)
 function dones(o){if(!E||!o)return;
  hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${o.L.length===1?"Solo hay uno":"Te ofrecen "+o.L.length}. Lo pierdes al terminar la expedición.${o.prueba?" (Dones de prueba.)":""}</p>
 <div class="rtLista">${o.L.map(d=>`<button class="rtHer" type="button" data-rt="don" data-id="${esc(d.id)}"><b>${esc(d.n)}${d.tienes?` <em>(tienes ×${d.tienes})</em>`:""}</b><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small></button>`).join("")}</div>
-<button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
+${o.otras?`<button class="rtLink rtMen" type="button" data-rt="don" data-id="otras">Otras opciones (${o.otras===1?"queda 1 vez":"quedan "+o.otras+" veces"})</button>`:""}<button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
 function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
@@ -16126,6 +16661,7 @@ function fin(d){if(!E)return;const s=Math.floor(d.t),mm=Math.floor(s/60),ss=("0"
 ${r?`<div class="rtFin"><h3>Misión principal</h3><ul>${marcas(r.principal)}</ul>${r.secundaria.length?`<h3>Secundaria</h3><ul>${marcas(r.secundaria)}</ul>`:""}${enc}</div>`:""}
 <p class="rtRes"><b>${mm}:${ss}</b> · <b>${d.bajas}</b> ${d.bajas===1?"Borrado deshecho":"Borrados deshechos"}${r&&r.cofres&&r.cofres.total?` · <b>${r.cofres.n}</b> ${r.cofres.n===1?"cofre abierto":"cofres abiertos"}`:""}</p>
 ${p?`<div class="rtPremio"><h3>Recompensa</h3><p><b>+${p.xp}</b> de experiencia · <b>+${p.oro}</b> de oro</p>${p.mat?`<p>${esc(p.mat)}</p>`:""}${p.nota?`<p><i>${esc(p.nota)}</i></p>`:""}</div>`:`<small>${gana?"":"Sin recompensa: lo recogido en los cofres se pierde y los encargos siguen pendientes."}</small>`}
+${d.dones&&d.dones.length?`<div class="rtFin rtGuarda"><h3>Lo que no se olvida</h3><p class="rtPM">Elige un don para empezar con él tu próxima salida.</p><div class="rtLista">${d.dones.map(x=>`<button class="rtHer" type="button" data-rt="guardadon" data-id="${esc(x.id)}" aria-pressed="false"><b>${esc(x.n)}</b><small>${esc(x.txt)}</small></button>`).join("")}</div></div>`:""}
 ${!gana&&d.golpes&&d.golpes.length?`<div class="rtFin"><h3>Últimos golpes recibidos</h3><ul>${d.golpes.slice().reverse().map(g=>`<li class="no">−${RTR.fmt(g.dn)} · ${esc(g.quien)} · ${g.dist<=8?"pegado":"a "+(g.dist/16).toFixed(1).replace(".",",")+"″"} · ${(d.t-g.t).toFixed(1).replace(".",",")} s antes</li>`).join("")}</ul></div>`:""}
 ${p&&p.sube?`<button class="rtLink" type="button" data-rt="tab">A la Taberna: ¡sube de nivel!</button>`:`<button class="rtLink" type="button" data-rt="sal">Volver a Varek's Hold</button>`}`,'.rtLink')}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */
@@ -16232,17 +16768,22 @@ function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada){acabada=true;RT.termina();RTU.ayuda(false);const r=RTO.resumen(est);
-  RTU.fin(Object.assign({golpes:est.golpes||[],lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):null},est.fin));cierre()}}
+  RTU.fin(Object.assign({golpes:est.golpes||[],lugar:"las "+est.mapa.nombre,resumen:r,premio:est.fin.motivo==="victoria"?premia(est,r):leccion(est,r),dones:est.fin.motivo==="victoria"&&RTB.premio(est).guarda&&real(cur&&cur.src)&&est.dones?[...new Set(est.dones.tiene)].map(id=>RTR.DONES.L.find(x=>x.id===id)).filter(Boolean):null},est.fin));cierre()}}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
+/* árbol · Lección aprendida: al caer, la mitad de la experiencia de lo cumplido (sin oro ni materiales). null si no la tiene */
+function leccion(est,r){if(!RTB.premio(est).leccion)return null;const K=RTR.RECOMPENSA,D=K.dif,h=cur&&cur.src,ok=real(h);
+ const xp=Math.ceil(Math.min(K.xpTope*D,(est.obj&&est.obj.principal?K.xpPrincipal*D:0)+Math.round(K.xpSecundaria*D*(r.parte||0))+(r.jefe?K.xpJefe*D+1:0))/2);
+ if(ok&&xp>0){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;try{hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
+ return{xp,oro:0,mat:"",enc:[],sube:false,nota:ok?"Lección aprendida: la mitad de la experiencia de lo cumplido.":"Héroe de prueba: no se guarda nada."}}
 /* FASE 8 · reparte la recompensa al héroe de la Taberna y devuelve lo cobrado, para la hoja final. r = RTO.resumen(est) */
 function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.botin,h=cur&&cur.src,ok=real(h),pct=(v,p)=>Math.ceil(v*(1+(p||0)/100));
- const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),q.xp);
+ const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),(q.xp||0)+100*RTB.premio(est).xp);   /* árbol: Buena memoria */
  let oro=pct(K.oro*D+(r.jefe?K.oroJefe:0)+B.oro,q.gold);
  /* materiales: los de la misión (misma cuenta que la Herrería da tras el tablero) más los de los cofres y los encargos */
  const base={};if(typeof HERR!=="undefined")HERR.botin(base,D,r.jefe);const m={ling:0,ascua:0,esq:0};for(const k in m)m[k]=((base.mat||{})[k]||0)+B.m[k];
- const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=e.oro||0;for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
+ const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+RTB.premio(est).filo));   /* árbol: Veterano del Filo */for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
  const nota=[B.cofres?(B.cofres===1?"un cofre":B.cofres+" cofres"):"",enc.length?(enc.length===1?"un encargo":enc.length+" encargos"):""].filter(Boolean).join(" y ");
  const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
@@ -16267,7 +16808,7 @@ function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* e
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alGuardaDon:id=>{const h=cur&&cur.src;if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},alDon:id=>{const e=RT.est();if(e&&id==="otras"){if(RTO.otras(e)){donV=e.dones.ver;RTU.dones(RTO.oferta(e))}return}   /* árbol: Don repetido */if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
  aplica();   /* una campanilla, para oír el volumen nuevo */
  /* el minimapa va el PRIMERO de la capa de interfaz (las hojas de pausa y de fin le quedan encima); el mapa grande, el último */

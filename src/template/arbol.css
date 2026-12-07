@@ -1,0 +1,68 @@
+/* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A: tres estandartes. Lo abre la ficha del héroe (arbol.js). */
+#arbol{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;padding:18px 16px 40px;background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%);color:#2b1d12;font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:17px;line-height:1.3}
+#arbol.on{display:block}
+#arbol *{box-sizing:border-box}
+#arbol .abTit{font-family:"Cinzel Decorative",var(--disp,Cinzel,serif);color:#e9d8b2;font-size:24px;letter-spacing:.06em;margin:0;text-align:center}
+#arbol .abSub{color:#b9a784;text-align:center;font-style:italic;margin:2px auto 12px;max-width:900px}
+#arbol .abMesa{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1420px;margin:0 auto;align-items:start}
+@media(max-width:1050px){#arbol .abMesa{grid-template-columns:1fr}}
+#arbol .abHoja{position:relative;background:#ead9b4;border-radius:4px;padding:14px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.28);overflow:hidden}
+#arbol .abHoja::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:radial-gradient(circle at 12% 18%,rgba(150,105,50,.35),transparent 28%),radial-gradient(circle at 88% 82%,rgba(120,70,30,.3),transparent 32%),radial-gradient(circle at 70% 10%,rgba(90,110,120,.16),transparent 30%)}
+#arbol .abHoja>*{position:relative}
+#arbol .abBarra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(90,60,30,.38);padding-bottom:10px;margin-bottom:10px}
+#arbol .abLab{font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5c4630}
+#arbol .abCifra{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:22px;color:#8a2a35;font-variant-numeric:tabular-nums;min-width:1.4em;display:inline-block;text-align:center}
+#arbol .abBtn{all:unset;cursor:pointer;font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #5c4630;padding:7px 11px;border-radius:2px;color:#2b1d12}
+#arbol .abBtn:hover{background:rgba(43,29,18,.08)}
+#arbol .abBtn[aria-pressed=true]{background:#2b1d12;color:#ead9b4}
+#arbol .abBtn.rojo{border-color:#8a2a35;color:#8a2a35}
+#arbol .abBtn.lleno{background:#8a2a35;border-color:#8a2a35;color:#f3e6c6}
+#arbol .abBtn:focus-visible,#arbol .abNodo:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
+#arbol .abX{position:fixed;top:14px;right:18px;z-index:2;all:unset;cursor:pointer;position:fixed;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e9d8b2;border:1px solid #8b7550;padding:8px 14px;border-radius:2px;background:rgba(18,13,11,.8)}
+#arbol .abX:hover{background:#2b1d12}
+#arbol .abF1{flex:1}
+#arbol .abTeclas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+#arbol .abTecla{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(90,60,30,.5);border-radius:3px;padding:4px 10px 4px 5px;font-size:15px;background:rgba(255,250,235,.35)}
+#arbol .abTecla b{font-family:var(--disp,Cinzel,serif);font-size:12px;background:#2b1d12;color:#ead9b4;border-radius:2px;min-width:20px;text-align:center;padding:1px 0}
+#arbol .abTecla.vacia{opacity:.5;font-style:italic}
+#arbol .abRamas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#arbol .abRama h3{font-family:var(--disp,Cinzel,serif);font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin:0;text-align:center}
+#arbol .abLema{font-family:"IM Fell English",Georgia,serif;font-style:italic;text-align:center;color:#5c4630;font-size:14px;margin:0 0 2px}
+#arbol .abGast{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.1em;text-align:center;color:#5c4630}
+#arbol svg{display:block;width:100%;height:auto;overflow:visible}
+#arbol .abNodo{cursor:pointer}
+#arbol .abNodo .cerco{fill:#efe2c2;stroke:#2b1d12;stroke-width:2.2}
+#arbol .abNodo .agua{opacity:0;transition:opacity .25s}
+#arbol .abNodo.on .agua{opacity:.85}
+#arbol .abNodo.on .cerco{fill:none}
+#arbol .abNodo.max .cerco{stroke-width:3.2}
+#arbol .abNodo.no{opacity:.42}
+#arbol .abNodo.puede:hover .cerco{stroke:#8a2a35}
+#arbol .abNodo .gl{fill:none;stroke:#2b1d12;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#arbol .abNodo text{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:10px;fill:#2b1d12;text-anchor:middle;font-variant-numeric:tabular-nums}
+#arbol .abNodo .nom{font-family:var(--serif,"Cormorant Garamond",serif);font-weight:600;font-size:11.5px}
+#arbol .abNodo.sel .cerco{stroke:#8a2a35;stroke-width:3.4}
+#arbol .abNodo .tecla{fill:#2b1d12}
+#arbol .abNodo .teclaT{fill:#ead9b4;font-size:9px}
+#arbol .abHilo{stroke:#5c4630;stroke-width:1.6;fill:none;opacity:.45;stroke-dasharray:5 4}
+#arbol .abHilo.on{opacity:.95;stroke:#2b1d12;stroke-dasharray:none;stroke-width:2.2}
+#arbol .abFila{font-family:var(--disp,Cinzel,serif);font-size:9px;letter-spacing:.14em;fill:#5c4630;opacity:.8}
+#arbol .abFicha{position:sticky;top:14px;background:#dcc79b;border-radius:4px;padding:16px 16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(120,80,30,.3);min-height:300px}
+#arbol .abFicha h2{font-family:var(--disp,Cinzel,serif);font-size:19px;margin:0 0 4px;letter-spacing:.06em;color:#2b1d12}
+#arbol .abTipo{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5c4630}
+#arbol .abSello{display:inline-block;font-family:var(--disp,Cinzel,serif);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;margin:8px 6px 0 0;color:#5c4630}
+#arbol .abSello.pend{color:#8a2a35}
+#arbol .abFicha p{margin:10px 0 0}
+#arbol .abPide{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:#5c4630;font-size:15px}
+#arbol .abAyuda{border-top:1px solid rgba(90,60,30,.38);margin-top:14px;padding-top:10px;font-size:14.5px;color:#5c4630}
+#arbol .abAcc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#arbol .abLey{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:#5c4630;margin-top:10px;border-top:1px solid rgba(90,60,30,.38);padding-top:10px}
+#arbol .abLey svg{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
+@media(prefers-reduced-motion:reduce){#arbol *{transition:none!important}}
+/* el botón de la ficha del héroe (taberna.js) */
+.tbArb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:8px 0 2px;padding:9px 12px;border:1px solid rgba(90,60,30,.55);border-radius:3px;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2b1d12;background:rgba(255,250,235,.35)}
+.tbArb:hover{background:rgba(43,29,18,.1)}
+.tbArb:focus-visible{outline:2px solid #8a2a35;outline-offset:2px}
+.tbArb small{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:14px;letter-spacing:0;text-transform:none;color:#5c4630}
+.tbArb.hay{border-color:#8a2a35;background:rgba(138,42,53,.1)}
+.tbArb.hay small{color:#8a2a35;font-weight:700}

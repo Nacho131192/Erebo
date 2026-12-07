@@ -56,6 +56,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
   else if(k==="heroe")cb.alElegir&&cb.alElegir(+b.dataset.i);
+  else if(k==="guardadon"){if(cb.alGuardaDon&&cb.alGuardaDon(b.dataset.id))E.querySelectorAll('[data-rt="guardadon"]').forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.outline=on?"2px solid #8a1c12":""})}   /* árbol: Lo que no se olvida */
   else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
   else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
@@ -130,7 +131,7 @@ function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null)
 function dones(o){if(!E||!o)return;
  hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${o.L.length===1?"Solo hay uno":"Te ofrecen "+o.L.length}. Lo pierdes al terminar la expedición.${o.prueba?" (Dones de prueba.)":""}</p>
 <div class="rtLista">${o.L.map(d=>`<button class="rtHer" type="button" data-rt="don" data-id="${esc(d.id)}"><b>${esc(d.n)}${d.tienes?` <em>(tienes ×${d.tienes})</em>`:""}</b><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small></button>`).join("")}</div>
-<button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
+${o.otras?`<button class="rtLink rtMen" type="button" data-rt="don" data-id="otras">Otras opciones (${o.otras===1?"queda 1 vez":"quedan "+o.otras+" veces"})</button>`:""}<button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
 function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
@@ -149,6 +150,7 @@ function fin(d){if(!E)return;const s=Math.floor(d.t),mm=Math.floor(s/60),ss=("0"
 ${r?`<div class="rtFin"><h3>Misión principal</h3><ul>${marcas(r.principal)}</ul>${r.secundaria.length?`<h3>Secundaria</h3><ul>${marcas(r.secundaria)}</ul>`:""}${enc}</div>`:""}
 <p class="rtRes"><b>${mm}:${ss}</b> · <b>${d.bajas}</b> ${d.bajas===1?"Borrado deshecho":"Borrados deshechos"}${r&&r.cofres&&r.cofres.total?` · <b>${r.cofres.n}</b> ${r.cofres.n===1?"cofre abierto":"cofres abiertos"}`:""}</p>
 ${p?`<div class="rtPremio"><h3>Recompensa</h3><p><b>+${p.xp}</b> de experiencia · <b>+${p.oro}</b> de oro</p>${p.mat?`<p>${esc(p.mat)}</p>`:""}${p.nota?`<p><i>${esc(p.nota)}</i></p>`:""}</div>`:`<small>${gana?"":"Sin recompensa: lo recogido en los cofres se pierde y los encargos siguen pendientes."}</small>`}
+${d.dones&&d.dones.length?`<div class="rtFin rtGuarda"><h3>Lo que no se olvida</h3><p class="rtPM">Elige un don para empezar con él tu próxima salida.</p><div class="rtLista">${d.dones.map(x=>`<button class="rtHer" type="button" data-rt="guardadon" data-id="${esc(x.id)}" aria-pressed="false"><b>${esc(x.n)}</b><small>${esc(x.txt)}</small></button>`).join("")}</div></div>`:""}
 ${!gana&&d.golpes&&d.golpes.length?`<div class="rtFin"><h3>Últimos golpes recibidos</h3><ul>${d.golpes.slice().reverse().map(g=>`<li class="no">−${RTR.fmt(g.dn)} · ${esc(g.quien)} · ${g.dist<=8?"pegado":"a "+(g.dist/16).toFixed(1).replace(".",",")+"″"} · ${(d.t-g.t).toFixed(1).replace(".",",")} s antes</li>`).join("")}</ul></div>`:""}
 ${p&&p.sube?`<button class="rtLink" type="button" data-rt="tab">A la Taberna: ¡sube de nivel!</button>`:`<button class="rtLink" type="button" data-rt="sal">Volver a Varek's Hold</button>`}`,'.rtLink')}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */

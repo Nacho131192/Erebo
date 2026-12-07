@@ -88,7 +88,8 @@ function sitio(est,donde,p){const A=anillo(est),h=est.heroe,m=est.mapa,az=est.az
   if(libre(est,x,y))return[x,y]}
  return null}
 function tipoDe(est,o){if(!o.mezcla)return o.enemigo||"errante";let t=0;for(const k in o.mezcla)t+=o.mezcla[k];let r=est.azar()*t;for(const k in o.mezcla){r-=o.mezcla[k];if(r<=0)return k}return"errante"}
-function suelta(est,o,n,donde,p){for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
+function suelta(est,o,n,donde,p){n=RTB.oleada(est,n);   /* árbol: Nombre recordado */
+ for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
   const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(s)crea(est,tipoDe(est,o),s[0],s[1])}}
 function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"alrededor")}
 

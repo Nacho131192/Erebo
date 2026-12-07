@@ -167,10 +167,11 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
+ {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
-  const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]?1.15:.7);
-  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]?.9:.6;c.fillStyle=q[2]?TINTA:ROJO();
+  const sx=(q[0]-ojo.x)*k,sy=(q[1]-ojo.y)*k*KY,f=Math.min((w/2-m)/Math.abs(sx||1e-6),(h/2-m)/Math.abs(sy||1e-6)),z=X.dpr*(q[2]===1?1.15:.7);
+  c.save();c.translate(w/2+sx*f,h/2+sy*f);c.rotate(Math.atan2(sy,sx));c.scale(z,z);c.globalAlpha=q[2]===1?.9:.6;c.fillStyle=q[2]===2?"#5d3f8e":q[2]?TINTA:ROJO();
   c.beginPath();c.moveTo(20,0);c.quadraticCurveTo(2,-4,-12,-14);c.quadraticCurveTo(-5,0,-12,14);c.quadraticCurveTo(2,4,20,0);c.fill();
   c.strokeStyle="rgba(232,236,240,.85)";c.lineWidth=1.5;c.stroke();c.restore()}}
 

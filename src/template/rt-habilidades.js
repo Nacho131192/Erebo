@@ -23,12 +23,13 @@ const RTH=(()=>{
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const texto=(d)=>String(d.txt||"").replace(/\{r\}/g,RTR.HABIL.ronda).replace(/\{p\}/g,RTR.HABIL.proxima);
 /* todo lo que este héroe podría llevar: su habilidad de clase y, si es Lanzador, los hechizos de su lista */
-function lista(f){const L=[],H=RTR.HABILIDADES;
+function lista(f){if(RTB.esPal(f))return RTB.activas(f);   /* 2026-12-07 (Nacho): el paladín solo usa las de su árbol (rt-arbol.js): ni la de clase de antes ni hechizos */
+ const L=[],H=RTR.HABILIDADES;
  let n=(f.habs||[]).find(x=>H[x]),prestada=0;
  if(!n){n=Object.keys(H).find(k=>H[k].clase===f.clase);prestada=1}
  if(n)L.push(Object.assign({n,tipo:"habilidad",coste:0,rec:H[n].vida?RTR.HABIL.recVida:RTR.HABIL.rec,prestada},H[n]));
  if(f.lanz>0)for(const s of RTR.HECHIZOS[f.spk]||[])L.push(Object.assign({tipo:"hechizo",rec:RTR.HABIL.recHechizo},s));
- return L}
+ return L.concat(RTB.activas(f))}   /* los demás suman las del oficio común que hayan comprado */
 function inicia(est,f){const h=est.heroe,P=RTR.PODER;
  h.lanz=f.lanz||0;h.todas=lista(f).map(d=>({d,cd:0}));h.tanda=0;h.buffs=[];
  h.pwMax=h.todas.some(s=>s.d.coste)?P.base+(f.poder||0):0;h.pw=Math.round(h.pwMax*P.inicio);
@@ -63,6 +64,8 @@ function pone(h,b){h.buffs=h.buffs.filter(x=>x.n!==b.n);h.buffs.push(b)}
 function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!s)return;const d=s.d,hech=d.tipo==="hechizo";
  if(s.cd>0){nota(est,"en recarga");return}
  if(d.coste&&h.pw<d.coste){nota(est,"sin Poder");return}
+ /* las del árbol las resuelve rt-arbol.js: si no hay blanco, ni se paga ni se recarga */
+ if(d.arb){if(!RTB.usa(est,d))return;if(d.coste)h.pw-=d.coste;s.cd=RTB.recarga(est,s);h.golpe=1;est.hab.ver++;RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,"habilidad",h.x,h.y);return}
  /* lo guardado para «el próximo hechizo» solo se gasta en uno que lo aproveche: la Penetración, en uno con impactos; el alcance, en uno con alcance */
  const conImp=d.ef.some(o=>o.k==="impactos"),pr=hech?h.buffs.filter(b=>(b.hechAp&&conImp)||(b.hechAlc&&d.alc)||b.hechPoder):[];
  let t=null;if(d.alc){t=blanco(est,(d.alc+(hech&&h.eq?h.eq.spellRange||0:0)+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}

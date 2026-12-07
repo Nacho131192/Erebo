@@ -29,7 +29,11 @@ const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
    Nivel máximo 30 (de la casa; subido de 20 a 30 el 2026-12-03, decisión de Nacho). XPT[n] = XP total que hace falta para el nivel n. En cada nivel se elige UNA opción (OPS[n]).
    La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman directamente). h.nivel solo sube aquí,
    al elegir la mejora; h.lvH guarda lo elegido en cada nivel. Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel. */
-const NMAX=30,XPT=[0,0,3,6,12,18,27,36,48,60,75,90,108,126,147,168,192,216,243,270,300,330,363,396,432,468,507,546,588,630,675];
+/* XP POR NIVEL (2026-12-07, Nacho: «se sube demasiado rápido»). Para pasar del nivel n al n+1 hacen falta XP_BASE + XP_PASO × (n − 1):
+   10, 14, 18, 22… El nivel 2 pide 10 de XP en total; el 10, 234; el 30, 1914; el 50, 5194. Antes: 3, 3, 6, 6, 9, 9… (675 en el 30).
+   Para afinarlo basta con tocar estas dos cifras. Las mejoras de los niveles 31 a 50 repiten las de diez niveles antes (más abajo). */
+const NMAX=50,XP_BASE=10,XP_PASO=4,XPT=[0,0];
+for(let n=2;n<=NMAX;n++)XPT[n]=XPT[n-1]+XP_BASE+XP_PASO*(n-2);
 /* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
    docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
 const BASEPTS=125;
@@ -42,10 +46,12 @@ const OPS=[0,0,[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV
  /* niveles 21 a 30 (2026-12-03). En los de atributo se ofrece también Vida +1, por si los tres atributos ya están en 2+ */
  [oV(1),oP(1)],oA.concat(oV(1)),[oV(2),oP(2)],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
  [oV(1),oH(1)],oA.concat(oV(1)),[oV(3),oC],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(3),oP(2)],t:"Vida +30 y Poder +2"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
+for(let n=31;n<=NMAX;n++)OPS[n]=OPS[n-10];
 const lvl=h=>Math.min(NMAX,Math.max(1,+h.nivel||1));
 const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
 /* XP del héroe. La primera vez que se mira, un héroe cuyo nivel supera su XP (los de serie) sube a la XP de ese nivel. */
-const xpOf=h=>{if(!h.xs){h.xs=1;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
+/* xs=2: marca de la tabla de XP del 2026-12-07. Un héroe de antes conserva su nivel: su XP se sube, si hace falta, a la que pide ese nivel con la tabla nueva */
+const xpOf=h=>{if(h.xs!==2){h.xs=2;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
 const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 6, 3 desde el 12: como los tiers de objetos, desde el 2026-12-03). */
@@ -251,6 +257,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
    <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} · Elegir mejora</button>`:""}
+  ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
   ${led("Vida",h.hpMax*10,"",bon.hp?`+${bon.hp*10} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
   <div class="fhSep"></div>
@@ -302,6 +309,7 @@ function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.class
 function paint(){if(!built)return;iniFixAll();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
+ if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
  if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
  if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}

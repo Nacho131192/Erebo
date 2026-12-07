@@ -217,7 +217,7 @@ const EQ=(()=>{
       return f}
     return null}
   /* Precio en la tienda para un héroe: descuento de sus anillos (el mejor), redondeado hacia abajo. */
-  function precio(h,base){const n=parseInt(base,10),d=h?mods(h).disc||0:0;return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
+  function precio(h,base){const n=parseInt(base,10),d=Math.min(60,(h?mods(h).disc||0:0)+(h&&h.arbol&&h.arbol.p?5*(h.arbol.p.m10|0):0));   /* árbol · Regateo: 5 % menos por rango */return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
   /* Explicación de cada regla que lleva un objeto: [{regla, texto}]. Las de armas salen del glosario del creador (HC.rg). */
   function reglas(n){const f=ficha(n);if(!f||D.consumibles[n])return[];
     const rg=typeof HC!=="undefined"&&HC.rg||{};

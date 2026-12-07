@@ -2,7 +2,19 @@
 
 Última actualización: 2026-12-07
 
-## HECHO (sin subir) · Paladín de Nacho en el motor y animación a 8 por segundo (7-12-2026, portátil)
+## HECHO (sin subir) · Árbol de habilidades en el juego (7-12-2026, portátil) — Nacho lo va a comprobar habilidad por habilidad
+
+- **Decisiones de Nacho:** forma A (tres estandartes); nivel máximo **50** (49 puntos, uno por nivel); todas las habilidades **de la casa, tipo roguelite, nada de OPR**; el paladín **solo usa las del árbol** (ni su habilidad de clase de antes ni hechizos).
+- **Decidido por Claude, a confirmar:** el punto del árbol se SUMA a la mejora de nivel de siempre (no la sustituye); oficio común en pergamino aparte; recuperar puntos es gratis de momento; la barra (teclas 1 a 4) se elige en el árbol («Llevar en la barra»).
+- **Archivos nuevos:** `src/template/rt-arbol.js` (RTB: datos de las 100 habilidades y sus efectos en el motor), `arbol.js` + `arbol.css` (ARB: pantalla en la Taberna), `tools/prueba-arbol.mjs`. Maqueta: `docs/maquetas/arbol-habilidades.html`.
+- **Tocados:** `rt-combate.js`, `rt-habilidades.js`, `rt-estados.js`, `rt-objetivos.js`, `rt-mundo.js`, `rt-jefe.js`, `rt-reglas.js` (NIVEL.max 50), `expedicion.js`, `taberna.js` (NMAX 50, XP y mejoras 31-50, botón «Árbol de habilidades» en la ficha), `build.py`, `final-tpl.html`, `tools/motor-node.mjs`.
+- **Comprobado:** 99 pruebas del motor + la del árbol (paladín con todo al máximo, 17 de 18 habilidades de combate usadas en partidas simuladas); en el navegador, la pantalla del árbol (gastar, barra) y una salida con el paladín (barra con sus habilidades, recargas, bajas, sin errores).
+- **XP por nivel subida (7-12-2026, Nacho):** 10 + 4 × (n − 1) por nivel (nivel 2 = 10 de XP, 10 = 234, 30 = 1914, 50 = 5194); `XP_BASE`/`XP_PASO` en `taberna.js`; los héroes de antes conservan nivel. Nacho tiene en el chat la lista de las 12 sin efecto con una propuesta para cada una: esperar su decisión antes de programarlas.
+- **Las 12 que faltaban, APLICADAS (7-12-2026, Nacho: «aplica las doce»)** con las propuestas del chat: Farol del vigía (niebla +40 %, cofres cercanos en el mapa), Rastreador (flecha violeta al cofre cerrado más cercano), Nombre recordado (oleadas con menos Borrados por los deshechos con luz), Contener el Olvido (las oleadas crecen menos por don), Morral hondo y Reserva de boticario (no gastar el consumible), Estómago de hierro, Descanso del guerrero (cura al cumplir la principal), Regateo (`EQ.precio`), Don repetido (botón «Otras opciones»), Lección aprendida (media XP al caer) y Lo que no se olvida (elegir un don en la hoja final; `h.arbol.don`). `PEND` queda vacío. Pruebas: `node tools/prueba-arbol.mjs` (24 comprobaciones).
+- **En el navegador de vista previa** hay un héroe «Paladín de prueba» (nivel 50, 49 puntos gastados) creado para probar; se puede borrar.
+- **Pendiente:** que Nacho pruebe una a una; cifras de equilibrio; escudo de Hierro viejo sin dibujo en la barra de vida; zonas y farol solo se ven como ondas; `docs/niveles-heroes.md` (tabla 31-50); el árbol no comprueba que los puntos gastados no pasen del nivel si el héroe baja de nivel.
+
+## HECHO (SUBIDO, 62a010d) · Paladín de Nacho en el motor y animación a 8 por segundo (7-12-2026, portátil)
 
 - Nacho dibujó un paladín (`sprites.zip`: correr 4, tajo 6, luz sagrada 5 + brillo, proyectil 4, impacto 5; solo vista de lado). Originales en `assets/pruebas/paladin/` (bocetos, no se suben).
 - `tools/paladin-hoja.py` (sin Pillow) monta `src/img/rt/paladin-hoja.png` (16 × 2 celdas de 370 × 264, apoyo en x=145), y copia `luz-proyectil.png` y `luz-impacto.png`. Quita la sombra dibujada, centra las tres animaciones en el mismo apoyo y baja 9 px el fotograma 1 de correr (no pisaba el suelo).

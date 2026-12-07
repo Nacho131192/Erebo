@@ -44,7 +44,7 @@ function papel(m){let P=PAP.get(m);if(P)return P;const w=m.tam[0]*S,h=m.tam[1]*S
 function inicia(est,cm,cg){mini=cm;grande=cg;abierto=false;cuenta=0;const m=est.mapa,cols=Math.ceil(m.tam[0]/NB),fil=Math.ceil(m.tam[1]/NB),cv=lienzo(cols,fil),g=cv.getContext("2d");
  g.fillStyle="rgba(230,218,189,.93)";g.fillRect(0,0,cols,fil);est.niebla={cols,fil,v:new Uint8Array(cols*fil),cv,rastro:[[est.heroe.x,est.heroe.y]]};descubre(est);
  if(mini)mini.hidden=false;if(grande)grande.hidden=true}
-function descubre(est){const N=est.niebla,h=est.heroe,g=N.cv.getContext("2d"),r=REV/NB,ci=h.x/NB,cj=h.y/NB;
+function descubre(est){const N=est.niebla,h=est.heroe,g=N.cv.getContext("2d"),r=REV*RTB.farol(est)/NB,ci=h.x/NB,cj=h.y/NB;
  for(let j=Math.max(0,Math.floor(cj-r));j<=Math.min(N.fil-1,Math.ceil(cj+r));j++)for(let i=Math.max(0,Math.floor(ci-r));i<=Math.min(N.cols-1,Math.ceil(ci+r));i++){
   const k=j*N.cols+i;if(N.v[k])continue;if((i+.5-ci)**2+(j+.5-cj)**2>r*r)continue;N.v[k]=1;g.clearRect(i,j,1,1)}
  const u=N.rastro[N.rastro.length-1];if(Math.hypot(h.x-u[0],h.y-u[1])>160)N.rastro.push([h.x,h.y])}
@@ -56,7 +56,7 @@ function marcas(est){const L=[],O=est.obj;
   if(d.puntos){if(!tenue)d.puntos.forEach((p,i)=>{if(!o.cog[i])L.push([p[0],p[1],enc?"encargo":"punto"])})}
   else if(d.tipo==="marcados"){if(!tenue)for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)L.push([b.x,b.y,"encargo"])}
   else if(d.x!=null)L.push([d.x,d.y,enc?"encargo":d.asp==="estandarte"?"estandarte":d.tipo==="aguantar"?"templo":"punto",tenue])}
- for(const c of est.cofres||[])if(!c.abierto&&visto(est,c.x,c.y))L.push([c.x,c.y,"cofre"]);
+ for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&O.salida.activa)L.push([O.salida.x,O.salida.y,"salida"]);
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
  return L}

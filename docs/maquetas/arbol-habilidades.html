@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maqueta · Árbol de habilidades del paladín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<!-- MAQUETA (2026-12-07). Árbol de habilidades del paladín + oficio común a todos los héroes. Tres formas para que Nacho elija.
+     Segunda versión (misma fecha): nivel máximo 50 (49 puntos), 100 habilidades y TODAS de la casa, pensadas para el motor en tiempo real
+     y las salidas tipo roguelite; nada de OPR. Todo provisional: nombres, cifras y reparto. Nada de esto está en el juego todavía. -->
+<style>
+:root{--desk:#120d0b;--paper:#ead9b4;--paper2:#dcc79b;--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--gold:#8f6a1f;--rule:rgba(90,60,30,.38);
+ --disp:Cinzel,Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--fell:"IM Fell English",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:17px}
+body{background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%) fixed;min-height:100vh;padding:22px 18px 60px}
+h1{font-family:"Cinzel Decorative",var(--disp);color:#e9d8b2;font-size:26px;letter-spacing:.06em;margin:0;text-align:center;text-wrap:balance}
+.sub{color:#b9a784;text-align:center;font-style:italic;margin:4px auto 16px;max-width:820px;text-wrap:pretty}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tab{all:unset;cursor:pointer;font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#cbb88f;padding:9px 16px;border:1px solid #5c4630;border-radius:3px;background:rgba(234,217,180,.05)}
+.tab b{display:block;font-family:var(--fell);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:14px;color:#9c8a68}
+.tab[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tab[aria-pressed=true] b{color:var(--ink2)}
+.tab:focus-visible,.btn:focus-visible,.nodo:focus-visible,.carta:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;max-width:1420px;margin:0 auto;align-items:start}
+@media(max-width:1050px){.mesa{grid-template-columns:1fr}}
+.hoja{position:relative;background:var(--paper);border-radius:4px;padding:16px 18px 20px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.28);overflow:hidden}
+.hoja::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+ background:radial-gradient(circle at 12% 18%,rgba(150,105,50,.35),transparent 28%),radial-gradient(circle at 88% 82%,rgba(120,70,30,.3),transparent 32%),radial-gradient(circle at 70% 10%,rgba(90,110,120,.16),transparent 30%);filter:url(#papel)}
+.hoja>*{position:relative}
+.barra{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:12px}
+.barra label{font-family:var(--disp);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.barra input[type=range]{accent-color:var(--red);width:190px}
+.cifra{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--red);font-variant-numeric:tabular-nums;min-width:1.4em;display:inline-block;text-align:center}
+.btn{all:unset;cursor:pointer;font-family:var(--disp);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink2);padding:6px 10px;border-radius:2px;color:var(--ink)}
+.btn:hover{background:rgba(43,29,18,.08)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.flex1{flex:1}
+.ramas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.ramas{grid-template-columns:1fr}}
+.rama h3{font-family:var(--disp);font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin:0;text-align:center}
+.rama .lema{font-family:var(--fell);font-style:italic;text-align:center;color:var(--ink2);font-size:14px;margin:0 0 2px}
+.rama .gast{font-family:var(--disp);font-size:11px;letter-spacing:.1em;text-align:center;color:var(--ink2)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.nodo{cursor:pointer;outline-offset:3px}
+.nodo .cerco{fill:#efe2c2;stroke:var(--ink);stroke-width:2.2}
+.nodo .agua{opacity:0;transition:opacity .25s}
+.nodo.on .agua{opacity:.85}
+.nodo.on .cerco{fill:none}.nodo.max .cerco{stroke-width:3.2}
+.nodo.no{opacity:.42}
+.nodo.puede .cerco{stroke-dasharray:none}
+.nodo.puede:hover .cerco{stroke:var(--red)}
+.nodo .gl{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nodo.on .gl{stroke:#1a100a}
+.nodo text{font-family:var(--disp);font-weight:700;font-size:10px;fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}
+.nodo .nom{font-family:var(--serif);font-weight:600;font-size:11.5px;fill:var(--ink)}
+.nodo.sel .cerco{stroke:var(--red);stroke-width:3.4}
+.hilo{stroke:var(--ink2);stroke-width:1.6;fill:none;opacity:.45;stroke-dasharray:5 4}
+.hilo.on{opacity:.95;stroke:var(--ink);stroke-dasharray:none;stroke-width:2.2}
+.fila{font-family:var(--disp);font-size:9px;letter-spacing:.14em;fill:var(--ink2);opacity:.8}
+.ficha{position:sticky;top:14px;background:var(--paper2);border-radius:4px;padding:16px 16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(120,80,30,.3);min-height:300px}
+.ficha h2{font-family:var(--disp);font-size:19px;margin:0 0 4px;letter-spacing:.06em;text-wrap:balance}
+.ficha .tipo{font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.sello{display:inline-block;font-family:var(--disp);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;margin:8px 6px 0 0}
+.sello.opr{color:#28506b}.sello.casa{color:var(--red)}
+.ficha p{margin:10px 0 0;line-height:1.35;text-wrap:pretty}
+.ficha .pide{font-family:var(--fell);font-style:italic;color:var(--ink2);font-size:15px}
+.ficha .ayuda{border-top:1px solid var(--rule);margin-top:14px;padding-top:10px;font-size:14.5px;color:var(--ink2)}
+.ley{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.ley svg{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
+.votos{display:grid;gap:9px}
+.voto{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+.voto .niv{font-family:var(--disp);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;flex-direction:column;justify-content:center;text-align:center;border-right:1px solid var(--rule)}
+.voto .niv b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.voto.cerr{opacity:.45}
+.carta{all:unset;cursor:pointer;display:block;border:1.5px solid var(--ink2);border-radius:3px;padding:7px 9px 8px;background:rgba(255,250,235,.35);border-left-width:6px}
+.carta strong{font-family:var(--disp);font-size:13px;letter-spacing:.05em;display:block}
+.carta span{font-size:13.5px;line-height:1.2;color:var(--ink2);display:block;margin-top:2px}
+.carta.on{background:var(--ink);border-color:var(--ink)}
+.carta.on strong{color:var(--paper)}.carta.on span{color:#cdbb95}
+.voto.cerr .carta{cursor:default}
+@media(max-width:820px){.voto{grid-template-columns:1fr}.voto .niv{border:0;flex-direction:row;gap:8px;justify-content:flex-start}}
+.decide{max-width:1420px;margin:18px auto 0;background:var(--paper);border-radius:4px;padding:16px 20px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.28)}
+.decide h2{font-family:var(--disp);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.decide ol{margin:0;padding-left:22px;display:grid;gap:6px;line-height:1.3}
+.nota{font-family:var(--fell);font-style:italic;color:var(--ink2);font-size:15px;margin:0 0 10px;text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter>
+ <filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+ <filter id="agua" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter>
+</defs></svg>
+
+<h1>El juramento del paladín</h1>
+<p class="sub">Maqueta del árbol de habilidades: 100 habilidades, un punto por cada nivel (49 en total, del 2 al 50). Todas son de la casa, hechas para el juego en tiempo real y las salidas. Tres formas de presentarlo; pulsa para gastar puntos y clic derecho para recuperarlos. Nada de esto está aún en el juego.</p>
+
+<div class="tabs" role="group" aria-label="Forma del árbol">
+ <button class="tab" data-v="A" aria-pressed="true">A · Tres estandartes<b>columnas por rama, como en WoW clásico</b></button>
+ <button class="tab" data-v="B" aria-pressed="false">B · La rosa de tinta<b>todo en un mapa circular, como el tablero de Albion</b></button>
+ <button class="tab" data-v="C" aria-pressed="false">C · Los diez votos<b>pocas elecciones grandes, una de tres cada cinco niveles</b></button>
+</div>
+
+<div class="mesa">
+ <div class="hoja">
+  <div class="barra">
+   <label for="niv">Nivel del héroe</label><input id="niv" type="range" min="1" max="50" value="20"><span class="cifra" id="nivN">20</span>
+   <span class="flex1"></span>
+   <label>Puntos libres</label><span class="cifra" id="pts">19</span>
+   <span id="conmuta"><button class="btn" data-arbol="pal" aria-pressed="true">Paladín</button> <button class="btn" data-arbol="com" aria-pressed="false">Oficio común</button></span>
+   <button class="btn" id="borra">Empezar de cero</button>
+  </div>
+  <p class="nota" id="nota"></p>
+  <div id="vista"></div>
+  <div class="ley" id="ley"></div>
+ </div>
+ <aside class="ficha" id="ficha" aria-live="polite"></aside>
+</div>
+
+<section class="decide">
+ <h2>Lo que tienes que decidir</h2>
+ <ol>
+  <li><strong>La forma:</strong> A (tres estandartes), B (la rosa de tinta) o C (los diez votos). A y B son el mismo sistema con distinto dibujo; C es otro sistema, con menos habilidades y elecciones más gordas.</li>
+  <li><strong>El estilo de las habilidades:</strong> ahora mezclan mejoras fijas (+4 % de daño) con efectos que se disparan solos (al deshacer a un enemigo, al parar, al abrir un cofre, al elegir un don). ¿Más de unas o de otras?</li>
+  <li><strong>Qué pasa con la mejora de nivel de ahora</strong> (Vida, Calidad, atributos, Poder…): ¿el punto del árbol se suma a esa mejora, o el árbol la sustituye y esas mejoras pasan a ser nudos del árbol?</li>
+  <li><strong>El oficio común:</strong> ¿un pergamino aparte que comparten todos los héroes (como aquí en A), o mezclado en el mismo dibujo que la clase (como en B)?</li>
+  <li><strong>Arrepentirse:</strong> ¿se pueden recuperar los puntos? Propuesta: sí, en la Taberna y pagando monedas.</li>
+  <li><strong>Cuántas habilidades de combate se llevan a la vez:</strong> el motor tiene 4 teclas (1 a 4). El árbol da más de 4; habría que elegir cuáles van a la barra.</li>
+ </ol>
+</section>
+
+<script>
+/* ---------- DATOS. [id, nombre, tipo, rangos, glifo, fila, columna, pide, texto]. TODO DE LA CASA (nada de OPR). tipo: P pasiva · A de combate · R remate · D dote ---------- */
+const RAMAS=[
+{id:"b",arbol:"pal",n:"Baluarte",lema:"El escudo. Aguantar donde otros ceden.",tono:"#4a6279",N:[
+ ["b1","Guardia alta","P",3,"escudo",1,0,"","Paras un 4 % más de los golpes que te llegan de frente, por rango."],
+ ["b2","Curtido en el Muro","P",3,"corazon",1,1,"","+5 % de Vida máxima por rango."],
+ ["b3","Peso del acero","P",2,"torre",1,2,"","Los enemigos que te tocan se mueven un 10 % más despacio durante 2 s, por rango."],
+ ["b4","Embestida de escudo","A",1,"escudo",2,0,"b1","Cargas tres pasos con el escudo por delante: empujas a todo lo que encuentres y lo dejas Aturdido 1 s. Recarga: 8 s."],
+ ["b5","Pie firme","P",2,"bota",2,1,"","Nadie te empuja. El estado Aturdido te dura un 25 % menos por rango."],
+ ["b6","Costra de batalla","P",3,"gota",2,2,"","Cada golpe que recibes te da un 2 % de reducción de daño durante 4 s, por rango. Se acumula hasta 5 veces."],
+ ["b13","Onda de choque","P",2,"circulo",3,0,"b4","La Embestida de escudo acaba en una onda que daña a los enemigos cercanos. Rango 2: la onda es el doble de ancha."],
+ ["b8","Muro de uno","P",3,"torre",3,1,"","Por cada enemigo pegado a ti (hasta 5) recibes un 2 % menos de daño, por rango."],
+ ["b9","Represalia","P",2,"espada",3,2,"b5","Después de parar un golpe, tu siguiente tajo hace un 20 % más de daño por rango."],
+ ["b10","Clavar la línea","A",1,"cadena",4,0,"","Golpeas el suelo con el escudo: los enemigos que te rodean quedan clavados en el sitio 2,5 s. Recarga: 16 s."],
+ ["b11","Juramento del centinela","P",1,"torre",4,1,"b8","Si llevas 2 s sin moverte: un 20 % menos de daño y paras también los golpes por la espalda, hasta que des un paso."],
+ ["b12","Espinas de hierro","P",3,"estrella",4,2,"","Quien te golpea cuerpo a cuerpo recibe un 15 % de ese daño, por rango."],
+ ["b7","Escudo en alto","A",1,"escudo",5,0,"","Mantienes el escudo levantado 3 s: paras todos los golpes de frente y cada golpe parado recorta 1 s la recarga de tus otras habilidades. Recarga: 12 s."],
+ ["b14","Hierro viejo","P",3,"escudo",5,1,"","Empiezas cada salida con un escudo que absorbe un 6 % de tu Vida por rango. Se rehace al abrir un cofre."],
+ ["b15","Deuda de sangre","P",2,"gota",5,2,"","Por debajo de media Vida, recuperas un 1 % de Vida por cada enemigo que deshaces, por rango."],
+ ["b16","Égida","A",1,"escudo",6,0,"b7","Te cubres 4 s: no recibes daño ni estados, pero tampoco atacas. Recarga: 60 s."],
+ ["b17","Ancla","P",2,"cadena",6,1,"","Los enemigos clavados o Aturdidos reciben un 15 % más de daño por rango."],
+ ["b18","Relevo","P",1,"sol",6,2,"","Cada don que eliges durante la salida te devuelve un 15 % de la Vida."],
+ ["b19","Bastión andante","P",2,"torre",7,0,"b14","Mientras te quede escudo de Hierro viejo, nada te frena y haces un 8 % más de daño por rango."],
+ ["b20","Eco del escudo","P",1,"circulo",7,2,"","Uno de cada cuatro golpes parados devuelve una onda que Aturde 0,5 s a los de alrededor."],
+ ["b21","Último en pie","R",1,"torre",8,1,"b16","Una vez por salida, al caer te levantas con media Vida y dejas Aturdidos 3 s a todos los que te rodean. Cada jefe vencido lo recarga."]]},
+{id:"j",arbol:"pal",n:"Juicio",lema:"La espada. Que ningún golpe quede sin respuesta.",tono:"#8a2a35",N:[
+ ["j1","Filo consagrado","P",3,"espada",1,0,"","+4 % de daño con el tajo por rango."],
+ ["j2","Pulso firme","P",3,"mano",1,1,"","+3 % de ritmo de ataque por rango."],
+ ["j3","Primera sangre","P",2,"gota",1,2,"","El primer golpe contra cada enemigo hace un 15 % más de daño por rango."],
+ ["j4","Tajo amplio","P",2,"viento",2,0,"j1","El tajo alcanza a 1 enemigo más por rango."],
+ ["j5","Sentencia","A",1,"espada",2,1,"","Golpe de arriba abajo que hace el triple de daño al enemigo de delante y lo deja señalado 5 s. Recarga: 6 s."],
+ ["j6","Sed de justicia","P",3,"llama",2,2,"","Cada enemigo que deshaces te da un 3 % más de ritmo de ataque durante 4 s, por rango. Se acumula 5 veces."],
+ ["j10","Cadena de tajos","P",2,"cadena",3,0,"j4","El tercer tajo seguido hace un 25 % más de daño por rango y llega más lejos."],
+ ["j11","Marca del reo","P",2,"ojo",3,1,"j5","Los enemigos señalados reciben un 10 % más de daño de todo, por rango."],
+ ["j9","Golpe certero","P",3,"ojo",3,2,"","+3 % de probabilidad de golpe crítico por rango. Un crítico hace el doble de daño."],
+ ["j7","Carga justiciera","A",1,"bota",4,0,"","Saltas hasta un enemigo a media pantalla y lo golpeas; los de alrededor salen empujados. Recarga: 9 s."],
+ ["j8","Verdugo","P",3,"estrella",4,1,"","+8 % de daño por rango contra enemigos con menos de media Vida."],
+ ["j12","Hoja que no se mella","P",2,"espada",4,2,"","Uno de cada seis tajos no se puede evitar. Con el rango 2, uno de cada cuatro."],
+ ["j13","Torbellino de acero","A",1,"viento",5,0,"","Giras con la espada tendida y golpeas dos veces a todos los que te rodean. Recarga: 14 s."],
+ ["j14","Racha","P",3,"llama",5,1,"","Cada enemigo deshecho sin que te toquen suma un 1 % de daño por rango, hasta 20 enemigos. Se pierde cuando te golpean."],
+ ["j15","Sin cuartel","P",2,"bota",5,2,"","Deshacer a un enemigo recorta 0,5 s la recarga de la Sentencia y de la Carga justiciera, por rango."],
+ ["j16","Ejecución","A",1,"estrella",6,0,"j8","Rematas al instante a un enemigo con menos de un cuarto de Vida; a un jefe le quitas ese cuarto. Recarga: 20 s, y se recarga sola si remata."],
+ ["j17","Críticos que arden","P",2,"llama",6,1,"j9","Los críticos dejan al enemigo ardiendo en luz 3 s: un 20 % del daño del golpe por rango."],
+ ["j18","Botín del vencedor","P",1,"llave",6,2,"","Los enemigos de élite que deshaces sueltan siempre monedas."],
+ ["j19","Filo doble","P",2,"espada",7,0,"","10 % de probabilidad, por rango, de que el tajo golpee dos veces."],
+ ["j20","Furia fría","P",1,"reloj",7,2,"j14","Con la Racha al máximo, tus críticos hacen el triple de daño en vez del doble."],
+ ["j21","Veredicto","R",1,"sol",8,1,"j16","Los enemigos señalados estallan en luz al deshacerse y dañan a los de alrededor; si la explosión deshace a otro señalado, estalla también."]]},
+{id:"v",arbol:"pal",n:"Vigilia",lema:"La luz. Recordar lo que el Olvido quiere borrar.",tono:"#b0832a",N:[
+ ["v1","Luz certera","P",3,"sol",1,0,"","+4 % de daño con la Luz sagrada por rango."],
+ ["v2","Llama pequeña","P",3,"llama",1,1,"","Poder máximo +1 por rango."],
+ ["v3","Mano tendida","P",2,"mano",1,2,"","Toda la Vida que recuperas aumenta un 10 % por rango."],
+ ["v4","Segunda centella","P",3,"estrella",2,0,"v1","10 % de probabilidad, por rango, de que la Luz sagrada dispare un segundo proyectil."],
+ ["v5","Imposición de manos","A",1,"mano",2,1,"","Recuperas un 20 % de tu Vida. Recarga: 20 s."],
+ ["v6","Vela encendida","P",3,"llama",2,2,"v2","Recuperas Poder un 10 % más deprisa por rango."],
+ ["v7","Luz que atraviesa","P",2,"sol",3,0,"v4","El proyectil atraviesa a 1 enemigo por rango y sigue su camino."],
+ ["v8","Destello","A",1,"ojo",3,1,"","Fogonazo: los enemigos cercanos quedan Aturdidos 1,5 s. Recarga: 16 s."],
+ ["v9","Centella que rebota","P",2,"cadena",3,2,"","El proyectil salta a 1 enemigo cercano más por rango, con la mitad de daño."],
+ ["v13","Lanza de luz","A",1,"sol",4,0,"v7","Un rayo que cruza la pantalla y daña a todo lo que toca. Gasta 3 de Poder."],
+ ["v11","Farol del vigía","P",2,"ojo",4,1,"","Despejas más niebla en el mapa. Rango 2: los cofres y fragmentos cercanos quedan señalados."],
+ ["v12","Quemadura de luz","P",3,"llama",4,2,"","La Luz sagrada deja al enemigo ardiendo 3 s: un 10 % del daño del golpe por rango."],
+ ["v10","Suelo consagrado","A",1,"circulo",5,0,"","Marcas un círculo 6 s: los enemigos de dentro arden en luz y tú recuperas Vida poco a poco. Gasta 2 de Poder."],
+ ["v14","Luz que cura","P",2,"gota",5,1,"","Cada enemigo deshecho con luz te devuelve un 1 % de Vida por rango."],
+ ["v15","Luz sobrante","P",2,"estrella",5,2,"","Curarte con la Vida llena te da un escudo por la mitad de lo que sobra. Rango 2: por todo."],
+ ["v16","Guardián de luz","A",1,"torre",6,0,"","Dejas un farol en el suelo 10 s que dispara Luz sagrada al enemigo más cercano. Gasta 2 de Poder."],
+ ["v17","Nombre recordado","P",2,"pluma",6,1,"","Los Borrados deshechos con luz no vuelven a levantarse. Rango 2: el Olvido avanza más despacio mientras te quede Poder."],
+ ["v18","Poder desbordado","P",2,"llama",6,2,"","Con el Poder lleno, la Luz sagrada hace un 15 % más de daño por rango."],
+ ["v19","Lluvia de centellas","P",2,"estrella",7,0,"","Al usar cualquier habilidad de luz, tus 3 siguientes Luz sagrada salen de dos en dos. Rango 2: de tres en tres."],
+ ["v20","Vigilia eterna","P",1,"reloj",7,2,"","Si pasas 10 s sin recibir daño, recuperas Vida y Poder despacio."],
+ ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada acierto te devuelve Poder. Cada jefe vencido lo recarga."]]},
+{id:"t",arbol:"com",n:"Temple",lema:"El cuerpo. Volver entero a Varek's Hold.",tono:"#5d6b3a",N:[
+ ["t1","Curtido","P",3,"corazon",1,0,"","+4 % de Vida máxima por rango."],
+ ["t2","Piel dura","P",3,"escudo",1,2,"","Recibes un 2 % menos de daño por rango."],
+ ["t3","Segundo aliento","A",1,"gota",2,1,"","Recuperas un 15 % de la Vida ahora y otro 15 % a lo largo de 5 s. Recarga: 25 s."],
+ ["t4","Sangre fría","P",2,"mano",3,0,"t1","El primer estado (Aturdido, Enfermo o Debilitado) que te pongan en cada salida no te afecta. Rango 2: los dos primeros."],
+ ["t5","Morral hondo","P",2,"bolsa",3,2,"","Una ranura más en el cinturón por rango."],
+ ["t6","Costurón","P",2,"corazon",4,1,"","Al abrir un cofre recuperas un 5 % de la Vida por rango."],
+ ["t7","Estómago de hierro","P",2,"gota",5,0,"","Los consumibles hacen un 20 % más de efecto por rango."],
+ ["t8","Cicatrices","P",3,"estrella",5,2,"","Cada jefe o élite que vences te da un 2 % de Vida máxima por rango hasta el final de esa salida."],
+ ["t9","Tozudo","P",2,"torre",6,1,"","Por debajo de un tercio de Vida recibes un 10 % menos de daño por rango."],
+ ["t10","Descanso del guerrero","P",1,"reloj",7,0,"","Entre zona y zona recuperas un 25 % de la Vida."],
+ ["t11","Reserva de boticario","P",1,"bolsa",7,2,"","Empiezas cada salida con una poción de más."],
+ ["t12","Hoy no","R",1,"reloj",8,1,"t9","Una vez por salida, el golpe que te tumbaría te deja con un 10 % de Vida y 2 s sin poder recibir daño."]]},
+{id:"m",arbol:"com",n:"Maña",lema:"Pies y manos. Llegar antes, salir antes.",tono:"#3f6b66",N:[
+ ["m1","Pies ligeros","P",3,"bota",1,0,"","+2 % de velocidad por rango."],
+ ["m2","Manos rápidas","P",3,"mano",1,2,"","Las recargas duran un 3 % menos por rango."],
+ ["m3","Voltereta","A",1,"viento",2,1,"","Ruedas dos pasos; mientras ruedas no pueden golpearte. Recarga: 5 s."],
+ ["m4","Ojo para el botín","P",3,"ojo",3,0,"","Los cofres dan un 8 % más de monedas por rango."],
+ ["m5","Cerrajero","P",1,"llave",3,2,"","Abres los cofres al instante."],
+ ["m6","Golpe de suerte","P",3,"estrella",4,1,"","+2 % de probabilidad de golpe crítico por rango."],
+ ["m7","Doble voltereta","P",1,"viento",5,0,"m3","La Voltereta guarda dos cargas."],
+ ["m8","Sombra entre ruinas","P",2,"ojo",5,2,"","Los enemigos tardan más en verte mientras no hayas atacado. Rango 2: tu primer golpe desde la sombra es crítico."],
+ ["m9","Buena estrella","P",2,"estrella",6,1,"","5 % de probabilidad, por rango, de que un cofre suelte un objeto de más."],
+ ["m10","Regateo","P",2,"llave",7,0,"","Los precios de Varek's Hold bajan un 5 % por rango."],
+ ["m11","Impulso","P",2,"bota",7,2,"","Deshacer a un enemigo te da un 10 % de velocidad durante 2 s, por rango."],
+ ["m12","Ruta de escape","R",1,"bota",8,1,"m9","Al bajar de un cuarto de Vida: +30 % de velocidad y nadie te frena durante 4 s. Recarga: 45 s."]]},
+{id:"o",arbol:"com",n:"Memoria",lema:"La cabeza. Lo que se recuerda no se borra.",tono:"#5b4a7a",N:[
+ ["o1","Buena memoria","P",3,"pluma",1,0,"","+3 % de XP por rango."],
+ ["o2","Reserva","P",3,"llama",1,2,"","Poder máximo +1 por rango."],
+ ["o3","Nombrar al Borrado","A",1,"pluma",2,1,"","Le devuelves el nombre un instante: el enemigo señalado recibe un 25 % más de daño durante 6 s. Recarga: 12 s."],
+ ["o4","Rastreador","P",1,"ojo",3,0,"","Una flecha te señala el rastro o el fragmento más cercano."],
+ ["o5","Contener el Olvido","P",3,"reloj",3,2,"","El Olvido avanza un 4 % más despacio por rango."],
+ ["o6","Don repetido","P",2,"estrella",4,1,"","Al elegir un don puedes pedir otras tres opciones una vez por salida. Rango 2: dos veces."],
+ ["o7","Veterano del Filo","P",2,"llave",5,0,"","Los encargos del Filo pagan un 10 % más por rango."],
+ ["o8","Concentración","P",2,"llama",5,2,"","Tras usar una habilidad, la siguiente se recarga un 10 % antes por rango."],
+ ["o9","Buen ojo para los dones","P",2,"sol",6,1,"o6","La probabilidad de que salga un don raro sube 3 puntos por rango."],
+ ["o10","Lección aprendida","P",1,"pluma",7,0,"","Si caes, conservas la mitad de la XP ganada en la salida."],
+ ["o11","Cuarta opción","P",1,"estrella",7,2,"","Al elegir un don se te ofrecen cuatro en vez de tres."],
+ ["o12","Lo que no se olvida","R",1,"estrella",8,1,"o9","Al acabar una salida eliges uno de tus dones para empezar con él la siguiente."]]}];
+const DOTE={id:"p0",n:"Grito del paladín",t:"D",r:1,g:"sol",d:"Dote de clase, tuya desde el nivel 1. Una vez por salida: un grito que empuja a los enemigos cercanos, los deja Aturdidos 2 s y te devuelve un cuarto de la Vida."};
+const G={escudo:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",espada:"M4 20l3-3M6 14l4 4M8 16L19 5l1-2-2 1L7 15",
+ sol:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2",
+ corazon:"M12 20C5 15 3 11 5 8c2-3 6-2 7 1 1-3 5-4 7-1 2 3 0 7-7 12z",mano:"M8 20v-9M8 12V6M11 11V4M14 11V5M17 12V8M8 20h6c3 0 3-4 3-8",
+ bota:"M8 3v10l-3 4v3h13v-2c0-2-3-3-5-3V3z",torre:"M6 21V8H5V4h3v2h2V4h4v2h2V4h3v4h-1v13zM10 21v-5h4v5",
+ cadena:"M11 8H8a3 3 0 0 0 0 6h1M13 16h3a3 3 0 0 0 0-6h-1M9 12h6",estrella:"M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.500 6.400 20l1.600-6.300-5-4.200 6.500-.5z",
+ gota:"M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",llama:"M12 21c-4 0-6-3-6-6 0-4 4-5 4-11 4 2 8 6 8 11 0 3-2 6-6 6zM12 20c-1.500 0-2.500-1-2.500-2.500 0-2 2-2.500 2.500-4.500 1 2 2.500 2.500 2.500 4.500 0 1.500-1 2.500-2.500 2.500z",
+ ojo:"M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",viento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",
+ pluma:"M20 4c-8 0-13 5-14 13l-2 3M6 17c5 0 9-3 11-7M9 13h5",llave:"M7 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12h10M18 12v4M21 12v3",
+ reloj:"M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9",bolsa:"M8 8c-3 3-4 6-4 9 0 3 3 4 8 4s8-1 8-4c0-3-1-6-4-9zM9 8l-1-4h8l-1 4M8 8h8",
+ circulo:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"};
+const ID={};for(const R of RAMAS){R.N=R.N.map(a=>({id:a[0],n:a[1],t:a[2],r:a[3],g:a[4],f:a[5],c:a[6],req:a[7]?a[7].split(","):[],d:a[8],rama:R}));for(const n of R.N)ID[n.id]=n}
+const PASO=r=>r.arbol==="pal"?3:2;   /* puntos que pide cada fila en su rama */
+const TIPO={P:"Pasiva",A:"De combate · va a la barra (teclas 1 a 4)",R:"Remate de rama",D:"Dote de clase"};
+
+/* ---------- ESTADO ---------- */
+const E={v:"A",arbol:"pal",niv:20,P:{},V:{},sel:null};   /* P: rangos comprados (A y B comparten); V: voto elegido por fila (C) */
+const $=s=>document.querySelector(s),gast=r=>r.N.reduce((s,n)=>s+(E.P[n.id]||0),0),total=()=>Object.values(E.P).reduce((a,b)=>a+b,0);
+const libres=()=>E.niv-1-(E.v==="C"?0:total());
+const abre=n=>gast(n.rama)>=PASO(n.rama)*(n.f-1)&&n.req.every(q=>E.P[q]>0);
+const puede=n=>(E.P[n.id]||0)<n.r&&libres()>0&&abre(n);
+function valido(){for(const R of RAMAS){for(const n of R.N){if(!(E.P[n.id]>0))continue;if(!n.req.every(q=>E.P[q]>0))return false;
+  const antes=R.N.filter(m=>m.f<n.f).reduce((s,m)=>s+(E.P[m.id]||0),0);if(antes<PASO(R)*(n.f-1))return false}}return true}
+function gasta(id){const n=ID[id];if(!n)return;E.sel=id;if(puede(n))E.P[id]=(E.P[id]||0)+1;pinta()}
+function quita(id){const n=ID[id];if(!n||!(E.P[id]>0))return;E.P[id]--;if(!valido())E.P[id]++;E.sel=id;pinta()}
+
+/* ---------- DIBUJO DE UN NUDO ---------- */
+function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
+ if(t==="R"){let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?R*.9:R*1.22;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"}
+ return`M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0Z`}
+function nudo(n,x,y,R,nombre){const k=E.P[n.id]||0,d=forma(n.t,R),tono=n.rama?n.rama.tono:"#b0832a",dote=n.t==="D";
+ const cl=["nodo",(k>0||dote)?"on":"",k>=n.r?"max":"",!dote&&!k&&!abre(n)?"no":"",!dote&&puede(n)?"puede":"",E.sel===n.id?"sel":""].join(" ");
+ const s=R/13,et=dote?"":(n.r>1?`<text y="${R+12}">${k}/${n.r}</text>`:"");
+ const nm=nombre?`<text class="nom" y="${R+(n.r>1?24:13)}">${n.n}</text>`:"";
+ return`<g class="${cl}" data-id="${n.id}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${n.n}, ${TIPO[n.t]}, ${k} de ${n.r}">
+  <path class="agua" d="${d}" fill="${tono}" filter="url(#agua)"/><path class="cerco" d="${d}" filter="url(#tinta)" ${k>0||dote?'fill="none"':""}/>
+  <path class="gl" d="${G[n.g]}" transform="translate(${-12*s},${-12*s}) scale(${s})"/>${et}${nm}</g>`}
+
+/* ---------- A · TRES ESTANDARTES ---------- */
+function vistaA(){const X=c=>62+c*98,Y=f=>56+(f-1)*94;
+ return`<div class="ramas">`+RAMAS.filter(r=>r.arbol===E.arbol).map(R=>{let h="",l="";
+  for(let f=1;f<=8;f++)l+=`<text class="fila" x="2" y="${Y(f)-30}">${f>1?"PIDE "+PASO(R)*(f-1):"INICIO"}</text><path d="M2 ${Y(f)-26}H318" stroke="rgba(90,60,30,.18)" stroke-width="1"/>`;
+  for(const n of R.N)for(const q of n.req){const a=ID[q];l+=`<path class="hilo ${E.P[q]>0?"on":""}" d="M${X(a.c)} ${Y(a.f)}L${X(n.c)} ${Y(n.f)}" filter="url(#tinta)"/>`}
+  for(const n of R.N)h+=nudo(n,X(n.c),Y(n.f),n.t==="R"?22:19,true);
+  return`<div class="rama"><h3 style="color:${R.tono}">${R.n}</h3><p class="lema">${R.lema}</p><div class="gast">${gast(R)} puntos en esta rama</div>
+   <svg viewBox="0 0 320 790" role="group" aria-label="${R.n}">${l}${h}</svg></div>`}).join("")+`</div>`}
+
+/* ---------- B · LA ROSA DE TINTA ---------- */
+function vistaB(){const C=505,pos=(i,n)=>{const r=98+n.f*43+(n.c===1?9:0),a=(-90+i*60+(n.c-1)*(24-n.f*1.5))*Math.PI/180;return[C+Math.cos(a)*r,C+Math.sin(a)*r]};
+ let fondo="",l="",h="";
+ [0,3,1,4,2,5].map(k=>RAMAS[k]).forEach((R,i)=>{const a0=(-120+i*60)*Math.PI/180,a1=(-60+i*60)*Math.PI/180,r=466,am=(-90+i*60)*Math.PI/180;
+  fondo+=`<path d="M${C} ${C}L${C+Math.cos(a0)*r} ${C+Math.sin(a0)*r}A${r} ${r} 0 0 1 ${C+Math.cos(a1)*r} ${C+Math.sin(a1)*r}Z" fill="${R.tono}" opacity="${R.arbol==="pal"?.2:.11}" filter="url(#tinta)"/>`;
+  const tx=C+Math.cos(am)*488,ty=C+Math.sin(am)*488,rot=i*60+(i>=2&&i<=4?180:0);
+  fondo+=`<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" style="font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.2em;fill:${R.tono}">${R.n.toUpperCase()}${R.arbol==="com"?" · COMÚN":""}</text>`;
+  for(const n of R.N){const[x,y]=pos(i,n);if(n.req.length)for(const q of n.req){const[ax,ay]=pos(i,ID[q]);l+=`<path class="hilo ${E.P[q]>0?"on":""}" d="M${ax} ${ay}L${x} ${y}" filter="url(#tinta)"/>`}
+   else if(n.f===1)l+=`<path class="hilo on" style="opacity:.3" d="M${C} ${C}L${x} ${y}"/>`;
+   h+=nudo(n,x,y,n.t==="R"?17:13.5,false)}});
+ for(let f=1;f<=8;f++)fondo+=`<circle cx="${C}" cy="${C}" r="${98+f*43}" fill="none" stroke="rgba(90,60,30,.16)" stroke-dasharray="2 6"/>`;
+ h+=nudo(Object.assign({},DOTE,{rama:null,req:[],f:0}),C,C,30,false);
+ return`<svg viewBox="0 0 1010 1010" style="max-width:900px;margin:0 auto" role="group" aria-label="Rosa de tinta">${fondo}${l}${h}</svg>`}
+
+/* ---------- C · LOS DIEZ VOTOS ---------- */
+const VOTOS={b:["b4","b8","b10","b12","b7","b14","b16","b17","b19","b21"],j:["j5","j10","j7","j8","j13","j14","j16","j17","j19","j21"],v:["v5","v4","v8","v13","v10","v12","v16","v17","v19","v21"]},CADA=5;
+function vistaC(){let h=`<div class="votos">`;for(let i=0;i<10;i++){const nv=(i+1)*CADA,ab=E.niv>=nv;
+  h+=`<div class="voto ${ab?"":"cerr"}"><div class="niv">Nivel<b>${nv}</b></div>`+["b","j","v"].map(r=>{const n=ID[VOTOS[r][i]];
+   return`<button class="carta ${E.V[i]===n.id?"on":""}" data-voto="${i}" data-id="${n.id}" style="border-left-color:${n.rama.tono}" aria-pressed="${E.V[i]===n.id}" ${ab?"":"aria-disabled=true"}><strong>${n.n}</strong><span>${n.rama.n} · ${n.t==="P"?"pasiva":n.t==="R"?"remate":"de combate"}</span></button>`}).join("")+`</div>`}
+ return h+`</div>`}
+
+/* ---------- FICHA Y MARCO ---------- */
+function ficha(){const n=E.sel==="p0"?DOTE:ID[E.sel],F=$("#ficha");
+ if(!n){F.innerHTML=`<h2>Elige un nudo</h2><p class="pide">Pasa el ratón o pulsa sobre una habilidad para leerla.</p><div class="ayuda"><strong>Clic:</strong> gastar un punto.<br><strong>Clic derecho:</strong> recuperarlo.<br>Cada fila pide puntos gastados antes en su misma rama, y algunos nudos piden el de encima.</div>`;return}
+ const k=E.P[n.id]||0,R=n.rama,pide=[];if(R&&n.f>1)pide.push(`${PASO(R)*(n.f-1)} puntos en ${R.n} (llevas ${gast(R)})`);if(n.req)for(const q of n.req)pide.push(ID[q].n);
+ F.innerHTML=`<div class="tipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:"Paladín"}</div><h2>${n.n}</h2><div class="tipo">${TIPO[n.t]}</div>
+  ${n.t!=="D"&&E.v!=="C"?`<span class="sello" style="color:var(--ink2)">Rango ${k} de ${n.r}</span>`:""}
+  <p>${n.d}</p>${pide.length&&E.v!=="C"?`<p class="pide">Pide: ${pide.join(" y ")}.</p>`:""}
+  <div class="ayuda">Regla de la casa, pensada para el juego en tiempo real. Cifras provisionales.</div>`}
+const NOTA={A:"Tres ramas de clase y, aparte, tres de oficio común que vale para cualquier héroe. Cada fila pide 3 puntos más en su rama (2 en el oficio común): con 49 puntos se puede cerrar una rama entera y buena parte de otra, o repartir entre clase y oficio, pero no todo (hay 190 rangos).",
+ B:"Lo mismo que en A, dibujado como una rosa: el paladín en el centro, sus tres ramas y las tres comunes saliendo hacia fuera. Se ve todo de un golpe y las ramas comunes quedan a la vista, entre las de clase.",
+ C:"Otro sistema: cada cinco niveles haces un voto y eliges una de tres habilidades (una por rama). Diez elecciones en total. Los otros 39 niveles darían un punto para pasivas pequeñas del oficio común."};
+function leyenda(){const m=(t,txt)=>`<span><svg viewBox="-16 -16 32 32"><path d="${forma(t,10)}" fill="#efe2c2" stroke="#2b1d12" stroke-width="2"/></svg>${txt}</span>`;
+ $("#ley").innerHTML=m("P","Pasiva")+m("A","De combate")+m("R","Remate de rama")+`<span><span class="sello casa" style="margin:0">Casa</span> todas las habilidades son de la casa</span>`}
+function pinta(){$("#nivN").textContent=E.niv;$("#pts").textContent=E.v==="C"?Object.keys(E.V).length+"/10":Math.max(0,libres());
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===E.v));
+ document.querySelectorAll("[data-arbol]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.arbol===E.arbol));
+ $("#conmuta").style.display=E.v==="A"?"":"none";$("#pts").previousElementSibling.textContent=E.v==="C"?"Votos hechos":"Puntos libres";
+ $("#nota").textContent=NOTA[E.v];$("#vista").innerHTML=E.v==="A"?vistaA():E.v==="B"?vistaB():vistaC();ficha()}
+
+document.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t){E.v=t.dataset.v;E.sel=null;return pinta()}
+ const a=e.target.closest("[data-arbol]");if(a){E.arbol=a.dataset.arbol;return pinta()}
+ const c=e.target.closest(".carta");if(c){const i=+c.dataset.voto;E.sel=c.dataset.id;if(E.niv>=(i+1)*CADA){if(E.V[i]===c.dataset.id)delete E.V[i];else E.V[i]=c.dataset.id}return pinta()}
+ const n=e.target.closest(".nodo");if(n){if(n.dataset.id==="p0"){E.sel="p0";return pinta()}gasta(n.dataset.id)}});
+document.addEventListener("contextmenu",e=>{const n=e.target.closest(".nodo");if(n){e.preventDefault();quita(n.dataset.id)}});
+document.addEventListener("keydown",e=>{const n=e.target.closest&&e.target.closest(".nodo");if(!n)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();n.dataset.id==="p0"?(E.sel="p0",pinta()):gasta(n.dataset.id)}if(e.key==="Backspace"||e.key==="Delete")quita(n.dataset.id)});
+document.addEventListener("mouseover",e=>{const n=e.target.closest(".nodo,.carta");if(n&&E.sel!==n.dataset.id){E.sel=n.dataset.id;ficha();document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));if(n.classList.contains("nodo"))n.classList.add("sel")}});
+$("#niv").addEventListener("input",e=>{E.niv=+e.target.value;while(libres()<0){const k=Object.keys(E.P).filter(i=>E.P[i]>0).sort((a,b)=>ID[b].f-ID[a].f)[0];E.P[k]--}
+ for(const i in E.V)if(E.niv<(+i+1)*CADA)delete E.V[i];pinta()});
+$("#borra").addEventListener("click",()=>{E.P={};E.V={};E.sel=null;pinta()});
+/* de muestra: unos puntos ya gastados para que se vea cómo queda */
+Object.assign(E.P,{b1:3,b2:2,b3:1,b4:1,b5:1,b6:1,b13:1,b8:2,j1:3,j2:1,j4:1,t1:1});
+leyenda();pinta();
+</script></body></html>
