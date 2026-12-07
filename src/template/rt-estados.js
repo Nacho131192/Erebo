@@ -71,7 +71,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
   case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;
   case"cura":{if(h.eq&&h.eq.noPotion){nota(est,"no puede beber");return false}if(h.hp>=h.hpMax){nota(est,"vida completa");return false}
-   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0)+RTB.pocion(est))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
+   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0)+RTB.pocion(est))*C.herida*RTB.kCura(est));   /* árbol: Mano tendida */h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
   case"poder":{if(!h.pwMax||h.pw>=h.pwMax){nota(est,h.pwMax?"Poder completo":"sin Poder que recuperar");return false}
    const g=Math.min(h.pwMax-h.pw,d.n);h.pw+=g;RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab");return true}
   case"limpia":{if(!Object.keys(h.st).some(n=>h.st[n]>0)){nota(est,"sin estados");return false}h.st={};onda(est,h.x,h.y,60,d.tono);return true}

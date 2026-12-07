@@ -80,7 +80,7 @@ function paso(est,dt,ent){
  h.px=h.x;h.py=h.y;h.pang=h.ang;cam.px=cam.x;cam.py=cam.y;
  /* entrada: en diagonal no se corre más */
  let ix=ent?ent.x:0,iy=ent?ent.y:0;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
- const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kEst==null?1:h.kEst);h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
+ const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst);   /* kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */

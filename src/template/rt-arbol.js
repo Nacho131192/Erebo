@@ -19,7 +19,7 @@ const RAMAS=[
  ["b2","Curtido en el Muro","P",3,"corazon",1,1,"","+5 % de Vida máxima por rango."],
  ["b3","Peso del acero","P",2,"torre",1,2,"","Los enemigos que te tocan se mueven un 10 % más despacio durante 2 s, por rango."],
  ["b4","Embestida de escudo","A",1,"escudo",2,0,"b1","Cargas tres pasos con el escudo por delante: empujas a todo lo que encuentres y lo dejas Aturdido 1 s. Recarga: 8 s."],
- ["b5","Pie firme","P",2,"bota",2,1,"","El estado Aturdido te dura un 25 % menos por rango."],
+ ["b5","Pie firme","P",2,"bota",2,1,"","Tras recibir un golpe, el tiempo en que no pueden volver a herirte dura un 25 % más por rango. Además, el estado Aturdido te dura un 25 % menos por rango."],
  ["b6","Costra de batalla","P",3,"gota",2,2,"","Cada golpe que recibes te da un 2 % de reducción de daño durante 4 s, por rango. Se acumula hasta 5 veces."],
  ["b13","Onda de choque","P",2,"circulo",3,0,"b4","La Embestida de escudo acaba en una onda que daña a los enemigos cercanos. Rango 2: la onda es el doble de ancha."],
  ["b8","Muro de uno","P",3,"torre",3,1,"","Por cada enemigo pegado a ti (hasta 5) recibes un 2 % menos de daño, por rango."],
@@ -33,9 +33,9 @@ const RAMAS=[
  ["b16","Égida","A",1,"escudo",6,0,"b7","Te cubres 4 s: no recibes daño ni estados, pero tampoco atacas. Recarga: 60 s."],
  ["b17","Ancla","P",2,"cadena",6,1,"","Los enemigos clavados o Aturdidos reciben un 15 % más de daño por rango."],
  ["b18","Relevo","P",1,"sol",6,2,"","Cada don que eliges durante la salida te devuelve un 15 % de la Vida."],
- ["b19","Bastión andante","P",2,"torre",7,0,"b14","Mientras te quede escudo de Hierro viejo, los estados no te frenan y haces un 8 % más de daño por rango."],
+ ["b19","Bastión andante","P",2,"torre",7,0,"b14","Mientras te quede escudo, haces un 8 % más de daño y te mueves un 5 % más deprisa, por rango."],
  ["b20","Eco del escudo","P",1,"circulo",7,2,"","Uno de cada cuatro golpes parados devuelve una onda que Aturde 0,5 s a los de alrededor."],
- ["b21","Último en pie","R",1,"torre",8,1,"b16","Una vez por salida, al caer te levantas con media Vida y dejas Aturdidos 3 s a todos los que te rodean. Cada jefe vencido lo recarga."]]},
+ ["b21","Último en pie","R",1,"torre",8,1,"b16","Una vez por salida, al caer te levantas con media Vida y dejas Aturdidos 3 s a todos los que te rodean. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"j",arbol:"pal",n:"Juicio",lema:"La espada. Que ningún golpe quede sin respuesta.",tono:"#8a2a35",N:[
  ["j1","Filo consagrado","P",3,"espada",1,0,"","+4 % de daño con el tajo por rango."],
  ["j2","Pulso firme","P",3,"mano",1,1,"","+3 % de ritmo de ataque por rango."],
@@ -61,12 +61,12 @@ const RAMAS=[
 {id:"v",arbol:"pal",n:"Vigilia",lema:"La luz. Recordar lo que el Olvido quiere borrar.",tono:"#b0832a",N:[
  ["v1","Luz certera","P",3,"sol",1,0,"","+4 % de daño con la Luz sagrada por rango."],
  ["v2","Llama pequeña","P",3,"llama",1,1,"","Poder máximo +1 por rango."],
- ["v3","Mano tendida","P",2,"mano",1,2,"","Toda la Vida que recuperas aumenta un 10 % por rango."],
+ ["v3","Mano tendida","P",2,"mano",1,2,"","Toda la Vida que recuperas, venga de donde venga (habilidades, pociones, dones o equipo), aumenta un 10 % por rango."],
  ["v4","Segunda centella","P",3,"estrella",2,0,"v1","10 % de probabilidad, por rango, de que la Luz sagrada dispare un segundo proyectil."],
- ["v5","Imposición de manos","A",1,"mano",2,1,"","Recuperas un 20 % de tu Vida. Recarga: 20 s."],
+ ["v5","Imposición de manos","A",1,"mano",2,1,"","Recuperas un 20 % de tu Vida. Gasta 2 de Poder. Recarga: 8 s."],
  ["v6","Vela encendida","P",3,"llama",2,2,"v2","Recuperas Poder un 10 % más deprisa por rango."],
  ["v7","Luz que atraviesa","P",2,"sol",3,0,"v4","El proyectil atraviesa a 1 enemigo por rango y sigue su camino."],
- ["v8","Destello","A",1,"ojo",3,1,"","Fogonazo: los enemigos cercanos quedan Aturdidos 1,5 s. Recarga: 16 s."],
+ ["v8","Destello","A",1,"ojo",3,1,"","Fogonazo: los enemigos cercanos quedan Aturdidos 1,5 s. Gasta 1 de Poder. Recarga: 8 s."],
  ["v9","Centella que rebota","P",2,"cadena",3,2,"","El proyectil salta a 1 enemigo cercano más por rango, con la mitad de daño."],
  ["v13","Lanza de luz","A",1,"sol",4,0,"v7","Un rayo que cruza la pantalla y daña a todo lo que toca. Gasta 3 de Poder."],
  ["v11","Farol del vigía","P",2,"ojo",4,1,"","La niebla del mapa se despeja un 40 % más lejos. Rango 2: los cofres cercanos salen en el mapa aunque estén bajo la niebla."],
@@ -79,12 +79,12 @@ const RAMAS=[
  ["v18","Poder desbordado","P",2,"llama",6,2,"","Con el Poder lleno, la Luz sagrada hace un 15 % más de daño por rango."],
  ["v19","Lluvia de centellas","P",2,"estrella",7,0,"","Al usar cualquier habilidad de luz, tus 3 siguientes Luz sagrada salen de dos en dos. Rango 2: de tres en tres."],
  ["v20","Vigilia eterna","P",1,"reloj",7,2,"","Si pasas 10 s sin recibir daño, recuperas Vida y Poder despacio."],
- ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada acierto te devuelve Poder. Cada jefe vencido lo recarga."]]},
+ ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada acierto te devuelve Poder. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"t",arbol:"com",n:"Temple",lema:"El cuerpo. Volver entero a Varek's Hold.",tono:"#5d6b3a",N:[
  ["t1","Curtido","P",3,"corazon",1,0,"","+4 % de Vida máxima por rango."],
  ["t2","Piel dura","P",3,"escudo",1,2,"","Recibes un 2 % menos de daño por rango."],
  ["t3","Segundo aliento","A",1,"gota",2,1,"","Recuperas un 15 % de la Vida ahora y otro 15 % a lo largo de 5 s. Recarga: 25 s."],
- ["t4","Sangre fría","P",2,"mano",3,0,"t1","El primer estado (Aturdido, Enfermo o Debilitado) que te pongan en cada salida no te afecta. Rango 2: los dos primeros."],
+ ["t4","Sangre fría","P",2,"mano",3,0,"t1","Cada 30 s, el primer golpe que recibes te hace la mitad de daño (cada 20 s con el rango 2). Además, el primer estado que te pongan en cada salida no te afecta (los dos primeros con el rango 2)."],
  ["t5","Morral hondo","P",2,"bolsa",3,2,"","15 % de probabilidad, por rango, de no gastar el consumible al usarlo."],
  ["t6","Costurón","P",2,"corazon",4,1,"","Al abrir un cofre recuperas un 5 % de la Vida por rango."],
  ["t7","Estómago de hierro","P",2,"gota",5,0,"","Las pociones curan 10 de vida más por rango y los consumibles con duración duran un 20 % más por rango."],
@@ -108,7 +108,7 @@ const RAMAS=[
  ["m12","Ruta de escape","R",1,"bota",8,1,"m9","Al bajar de un cuarto de Vida: +30 % de velocidad y nadie te frena durante 4 s. Recarga: 45 s."]]},
 {id:"o",arbol:"com",n:"Memoria",lema:"La cabeza. Lo que se recuerda no se borra.",tono:"#5b4a7a",N:[
  ["o1","Buena memoria","P",3,"pluma",1,0,"","+3 % de XP por rango."],
- ["o2","Reserva","P",3,"llama",1,2,"","Poder máximo +1 por rango."],
+ ["o2","Reserva","P",3,"llama",1,2,"","Poder máximo +1 por rango. Si tu héroe no usa Poder, en su lugar las recargas duran un 2 % menos por rango."],
  ["o3","Nombrar al Borrado","A",1,"pluma",2,1,"","Le devuelves el nombre un instante: el enemigo señalado recibe un 25 % más de daño durante 6 s. Recarga: 12 s."],
  ["o4","Rastreador","P",1,"ojo",3,0,"","Una flecha violeta en el borde de la pantalla te señala el cofre cerrado más cercano."],
  ["o5","Contener el Olvido","P",3,"reloj",3,2,"","Cada don hace crecer las oleadas un 15 %: con esto crecen 1,5 puntos menos por rango."],
@@ -119,7 +119,7 @@ const RAMAS=[
  ["o10","Lección aprendida","P",1,"pluma",7,0,"","Si caes, cobras la mitad de la experiencia de lo que llevabas cumplido (sin oro ni materiales)."],
  ["o11","Cuarta opción","P",1,"estrella",7,2,"","Al elegir un don se te ofrece una opción más."],
  ["o12","Lo que no se olvida","R",1,"estrella",8,1,"o9","Al ganar una salida eliges uno de tus dones para empezar con él la siguiente. No se acumulan."]]}];
-const DOTE={id:"p0",n:"Grito del paladín",t:"D",r:1,g:"sol",f:0,c:1,req:[],d:"Dote de clase, tuya desde el nivel 1. Una vez por salida: un grito que empuja a los enemigos cercanos, los deja Aturdidos 2 s y te devuelve un cuarto de la Vida."};
+const DOTE={id:"p0",n:"Grito del paladín",t:"D",r:1,g:"sol",f:0,c:1,req:[],d:"Dote de clase, tuya desde el nivel 1. Una vez por salida: un grito que empuja a los enemigos cercanos, los deja Aturdidos 2 s y te devuelve un cuarto de la Vida. Se recarga al vencer a un jefe o cada 3 dones que elijas."};
 /* nudos que todavía no hacen nada en el motor (se compran, pero la Taberna avisa) */
 const PEND=new Set([]);   /* las doce que faltaban se aplicaron el 2026-12-07 */
 const ID={p0:DOTE};
@@ -127,7 +127,7 @@ for(const R of RAMAS){R.N=R.N.map(a=>({id:a[0],n:a[1],t:a[2],r:a[3],g:a[4],f:a[5
 const PASO=r=>r.arbol==="pal"?3:2;   /* puntos que pide cada fila en su rama */
 /* las que se lanzan: recarga (s), coste de Poder, luz (cuenta como habilidad de luz), una (una vez por salida; un jefe vencido la recarga) */
 const ACT={p0:{rec:9999,una:1},b4:{rec:8},b10:{rec:16},b7:{rec:12},b16:{rec:60},j5:{rec:6},j7:{rec:9},j13:{rec:14},j16:{rec:20},
- v5:{rec:20,luz:1},v8:{rec:16,luz:1},v13:{rec:1.5,coste:3,luz:1},v10:{rec:1.5,coste:2,luz:1},v16:{rec:1.5,coste:2,luz:1},v21:{rec:9999,una:1,luz:1},
+ v5:{rec:8,coste:2,luz:1},v8:{rec:8,coste:1,luz:1},v13:{rec:1.5,coste:3,luz:1},v10:{rec:1.5,coste:2,luz:1},v16:{rec:1.5,coste:2,luz:1},v21:{rec:9999,una:1,luz:1},
  t3:{rec:25},m3:{rec:5},o3:{rec:12}};
 const ICO={escudo:"aro",espada:"filo",sol:"rayo",mano:"gota",ojo:"ojo",viento:"aro",cadena:"zarza",torre:"aro",estrella:"filo",circulo:"aro",bota:"garra",gota:"gota",pluma:"ojo",llama:"rayo"};
 const esPal=f=>/palad/i.test(String(f&&(f.clase||f.prof)||""));
@@ -146,13 +146,15 @@ function activas(f){const P=f.arbol||{},pal=esPal(f),L=[];if(pal)L.push(def(DOTE
 function inicia(est,f){const h=est.heroe,r=Object.assign({},(f&&f.arbol)||{}),pal=esPal(f);
  for(const id in r)if(!ID[id]||(!pal&&ID[id].rama&&ID[id].rama.arbol==="pal"))delete r[id];
  const g=id=>r[id]|0,A=est.arb={r,g,pal,bloq:.04*g("b1"),crit:.03*g("j9")+.02*g("m6"),escudo:0,escMax:0,costra:0,costraT:0,sed:0,sedT:0,racha:0,cad:0,cadT:0,cad3:0,seg:0,
-  sinDano:0,sinAtq:9,sombra:0,rep:0,zonas:[],faros:[],lluvia:0,amanecer:0,alto:0,invT:0,usUlt:0,usHoy:0,rutaCd:0,sangre:g("t4"),alT:0,alR:0,volt:0,conc:0,luz:0,expl:0,cic:0,tic:0,hp0:0,xp:.03*g("o1"),filo:.1*g("o7"),luzB:0,bot:g("t11"),otras:g("o6"),don0:null};
+  sinDano:0,sinAtq:9,sombra:0,rep:0,zonas:[],faros:[],lluvia:0,amanecer:0,alto:0,invT:0,usUlt:0,usHoy:0,rutaCd:0,sangre:g("t4"),alT:0,alR:0,volt:0,conc:0,luz:0,expl:0,cic:0,tic:0,hp0:0,xp:.03*g("o1"),filo:.1*g("o7"),sfCd:0,donN:0,luzB:0,bot:g("t11"),otras:g("o6"),don0:null};
  /* Lo que no se olvida: el don guardado al ganar la salida anterior se gasta ahora (lo aplica rt-objetivos.js al arrancar) */
  const src=f&&f.src;if(src&&src.arbol&&src.arbol.don){if(g("o12"))A.don0=src.arbol.don;delete src.arbol.don;try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(src))hfSave()}catch(e){}}
  const falta=h.hpMax-h.hp;h.hpMax=Math.round(h.hpMax*(1+.05*g("b2")+.04*g("t1")));h.hp=Math.max(1,h.hpMax-falta);A.hp0=h.hpMax;
  h.kAtq=(h.kAtq||1)*(1+.03*g("j2"));h.kEq=(h.kEq||1)*(1+.02*g("m1"));h.kPiel=Math.min(.5,(h.kPiel||0)+.02*g("t2"));h.kRec=Math.min(.5,(h.kRec||0)+.03*g("m2"));if(g("m5"))h.kSaq=99;
+ if(pal&&!(h.pwMax>0))h.pwMax=RTR.PODER.base+((f&&f.poder)||0);   /* el paladín siempre tiene Poder (2026-12-07) */
+ if(!(h.pwMax>0))h.kRec=Math.min(.5,(h.kRec||0)+.02*g("o2"));   /* Reserva, para quien no usa Poder */
  if(h.pwMax>0){h.pwMax+=g("v2")+g("o2");h.pw=h.pwMax;h.kPod=(h.kPod||1)*(1+.1*g("v6"));if(!h.lanz)h.lanz=1}
- A.escMax=A.escudo=Math.round(h.hpMax*.06*g("b14"));h.tAtq=1;h.egida=0}
+ A.escMax=A.escudo=Math.round(h.hpMax*.06*g("b14"));h.tAtq=1;h.egida=0;h.kArb=1;h.aEsc=A.escudo}
 /* ---------- utilidades ---------- */
 const C=()=>RTR.COMBATE,vivo=e=>!(e.nace>0||e.muerto);
 const cerca=(est,x,y,R)=>est.borrados.filter(e=>vivo(e)&&Math.hypot(e.x-x,e.y-y)-e.r<=R);
@@ -195,7 +197,7 @@ function baja(est,e,ux,uy){const A=est.arb;if(!A)return;const h=est.heroe,g=A.g,
  if(g("m11")&&h.buffs){h.buffs=h.buffs.filter(b=>b.n!=="Impulso");h.buffs.push({n:"Impulso",t:2,tono:"#3f6b66",vel:1+.1*g("m11")})}
  if(elite&&!e.jefe&&g("j18")&&est.botin)est.botin.oro+=5;
  if(elite&&g("t8")&&(A.cic||0)<10){A.cic=(A.cic||0)+1;const m=Math.round(A.hp0*.01*g("t8"));h.hpMax+=m;h.hp+=m}
- if(e.jefe){A.usUlt=0;if(h.todas)for(const s of h.todas)if(ACT[s.d.arb]&&ACT[s.d.arb].una)s.cd=0}
+ if(e.jefe)reponUna(est);
  /* Veredicto: el señalado estalla; si la explosión deshace a otro señalado, estalla también (con tope, por si acaso) */
  if(e.aSen>0&&g("j21")&&A.expl<12){A.expl++;onda(est,e.x,e.y,70,"#8a2a35");for(const o of cerca(est,e.x,e.y,70))if(o!==e)puntos(est,o,2*C().herida,0);A.expl--}}
 function alAtacar(est,w){const A=est.arb;if(!A)return;const g=A.g;
@@ -234,10 +236,11 @@ function recibe(est,e,dn){const A=est.arb;if(!A||!(dn>0))return dn;const h=est.h
  if(g("b8")){let n=0;for(const o of est.borrados)if(vivo(o)&&Math.hypot(o.x-h.x,o.y-h.y)<=o.r+h.r+C().toque+12&&++n>=5)break;m*=1-.02*g("b8")*n}
  if(g("b11")&&h.quieto>=2)m*=.8;
  if(h.hp<h.hpMax/3)m*=1-.1*g("t9");
+ if(g("t4")&&A.sfCd<=0){m*=.5;A.sfCd=g("t4")>=2?20:30;letrero(est,"Sangre fría")}
  dn=Math.round(dn*Math.max(.2,m)*10)/10;
  if(A.escudo>0){const a=Math.min(A.escudo,dn);A.escudo-=a;dn=Math.round((dn-a)*10)/10;if(a>0)RTC.texto(est,h.x,h.y-h.r-22,"escudo","gris")}
  if(dn>=h.hp&&g("t12")&&!A.usHoy){A.usHoy=1;dn=Math.max(0,Math.round((h.hp-h.hpMax*.1)*10)/10);A.invT=2;letrero(est,"Hoy no")}
- if(dn>0){A.racha=0;A.sinDano=0;if(g("b6")){A.costra=Math.min(5,A.costra+1);A.costraT=4}
+ if(dn>0){A.racha=0;A.sinDano=0;if(g("b5"))A.invT=Math.max(A.invT,C().respiro*(1+.25*g("b5")));if(g("b6")){A.costra=Math.min(5,A.costra+1);A.costraT=4}
   if(e&&g("b12")&&Math.hypot(e.x-h.x,e.y-h.y)<=e.r+h.r+C().toque+20)puntos(est,e,dn*.15*g("b12"),0)}
  return dn}
 /* un estado que le va a entrar al héroe: devuelve cuánto dura (0 = no entra) */
@@ -251,7 +254,10 @@ function cae(est){const A=est.arb,h=est.heroe;if(!A||!A.g("b21")||A.usUlt)return
 function cofre(est,c,f){const A=est.arb;if(!A)return;const g=A.g,h=est.heroe;if(g("t6"))cura(est,.05*g("t6")*h.hpMax);if(A.escMax)A.escudo=A.escMax;
  if(f&&f.oro&&g("m4")&&est.botin)est.botin.oro+=Math.round(f.oro*.08*g("m4"));
  if(f&&g("m9")&&est.botin&&est.azar()<.05*g("m9")){const K=Object.keys(est.botin.m||{});if(K.length)est.botin.m[K[Math.floor(est.azar()*K.length)]]++}}
-function don(est){const A=est.arb;if(A&&A.g("b18"))cura(est,.15*est.heroe.hpMax)}
+function reponUna(est){const A=est.arb,h=est.heroe;A.usUlt=0;if(h.todas)for(const s of h.todas)if(ACT[s.d.arb]&&ACT[s.d.arb].una)s.cd=0}
+function don(est){const A=est.arb;if(!A)return;if(A.g("b18"))cura(est,.15*est.heroe.hpMax);if(++A.donN%3===0){reponUna(est);if(est.hab)est.hab.ver++}}
+/* Mano tendida: por cuánto se multiplica cualquier cura que no pase por cura() */
+const kCura=est=>est.arb?1+.1*est.arb.g("v3"):1;
 const masDon=est=>est.arb?est.arb.g("o11"):0;
 const raro=est=>est.arb?est.arb.g("o9"):0;
 /* Nombre recordado: cuántos Borrados trae de verdad una oleada de n */
@@ -322,7 +328,7 @@ function paso(est,dt){const A=est.arb;if(!A||est.fin)return;const h=est.heroe,g=
  if(A.alT>0){A.alT-=dt;h.hp=Math.min(h.hpMax,h.hp+A.alR*dt)}
  if(g("v20")&&A.sinDano>=10){h.hp=Math.min(h.hpMax,h.hp+h.hpMax*.01*dt);if(h.pwMax>0)h.pw=Math.min(h.pwMax,h.pw+dt/6)}
  if(g("m12")&&A.rutaCd<=0&&h.hp>0&&h.hp<h.hpMax*.25&&h.buffs){A.rutaCd=45;h.buffs=h.buffs.filter(b=>b.n!=="Ruta de escape");h.buffs.push({n:"Ruta de escape",t:4,tono:"#3f6b66",vel:1.3});letrero(est,"Ruta de escape")}
- if(g("b19")&&A.escudo>0&&h.kEst!=null&&h.kEst<1&&!RTS.tiene(h,"aturdido"))h.kEst=1;
+ h.kArb=A.escudo>0?1+.05*g("b19"):1;h.aEsc=A.escudo;if(A.sfCd>0)A.sfCd-=dt;
  /* lo que llevan encima los Borrados: frenados, clavados, señalados, nombrados y ardiendo (un golpe de fuego cada medio segundo) */
  const tic=(A.tic+=dt)>=.5;if(tic)A.tic=0;
  for(const e of est.borrados){if(e.aLen>0)e.aLen-=dt;if(e.aClavo>0)e.aClavo-=dt;if(e.aSen>0)e.aSen-=dt;if(e.aNom>0)e.aNom-=dt;
@@ -339,5 +345,5 @@ function paso(est,dt){const A=est.arb;if(!A||est.fin)return;const h=est.heroe,g=
 const LUZ={n:"Luz sagrada",alc:12,a:1,ap:0,reglas:[],r:{},manos:1};   /* el disparo de serie del paladín que no lleva arma a distancia */
 /* para la interfaz de la salida: escudo que le queda */
 const modelo=est=>est.arb?{escudo:est.arb.escudo,escMax:est.arb.escMax}:null;
-return{RAMAS,DOTE,ID,ACT,PASO,LUZ,esPal,gastados,enRama,abre,valido,activas,inicia,paso,usa,recarga,dano,baja,alAtacar,amplio,seguro,doble,disparo,trasProy,toca,para,recibe,estadoHeroe,cae,cofre,don,masDon,raro,premio,modelo,oleada,olvido,noGasta,pocion,duraCons,principal,farol,farolVe,rastro,otras,donInicial};
+return{RAMAS,DOTE,ID,ACT,PASO,LUZ,esPal,gastados,enRama,abre,valido,activas,inicia,paso,usa,recarga,dano,baja,alAtacar,amplio,seguro,doble,disparo,trasProy,toca,para,recibe,estadoHeroe,cae,cofre,don,masDon,raro,premio,modelo,kCura,oleada,olvido,noGasta,pocion,duraCons,principal,farol,farolVe,rastro,otras,donInicial};
 })();

@@ -44,5 +44,18 @@ ok([...B.RAMAS].every(R => R.N.every(n => !n.pend)), "ya no queda ninguna habili
 { const f = pal({arbol: {p: todo, don: "dan"}}), est = M.partida({semilla: 4, ficha: f});
   ok(est.dones.tiene.length === 1 && est.dones.tiene[0] === "dan" && est.heroe.kDan > 1 && !f.arbol.don, "Lo que no se olvida: la salida empieza con el don guardado y se gasta"); }
 ok(M.EQ.precio({arbol: {p: {m10: 2}}}, "100").final === 90, "Regateo: 10 % menos en la Tienda con 2 rangos");
+/* alternativas para las que apenas se notaban (2026-12-07) */
+{ const est = M.partida({semilla: 5, ficha: pal({arbol: {p: {}}})});
+  ok(est.heroe.pwMax > 0 && est.heroe.lanz > 0, "el paladín siempre tiene Poder, aunque no lleve nada que lo gaste (" + est.heroe.pwMax + ")"); }
+{ const est = M.partida({semilla: 6, ficha: M.heroe({arbol: {p: {o1: 3, o2: 3}}})});
+  ok(est.heroe.pwMax === 0 && Math.abs(est.heroe.kRec - .06) < 1e-9, "Reserva sin Poder: un 6 % menos de recarga con 3 rangos"); }
+{ const est = M.partida({semilla: 8, ficha: pal({arbol: {p: todo}})}), A = est.arb, h = est.heroe;
+  ok(Math.abs(B.kCura(est) - 1.2) < 1e-9, "Mano tendida: toda cura un 20 % mayor con 2 rangos");
+  A.escudo = 0; A.costra = 0; h.quieto = 0; const d1 = B.recibe(est, null, 20); A.costra = 0; A.costraT = 0; const d2 = B.recibe(est, null, 20);
+  ok(d1 < d2 && A.sfCd > 0, "Sangre fría: el primer golpe hace la mitad (" + d1 + " frente a " + d2 + ") y entra en espera");
+  ok(A.invT >= M.RTR.COMBATE.respiro * 1.5 - 1e-9, "Pie firme: el respiro tras un golpe dura un 50 % más con 2 rangos");
+  A.escudo = 10; M.paso(est); ok(Math.abs(h.kArb - 1.1) < 1e-9 && h.aEsc > 0, "Bastión andante: un 10 % más deprisa mientras queda escudo, y el escudo llega a la interfaz");
+  A.usUlt = 1; const s = h.todas.find(x => x.d.arb === "p0"); s.cd = 9999; B.don(est); B.don(est); ok(s.cd > 0 && A.usUlt === 1, "con dos dones, el Grito sigue gastado"); B.don(est); ok(s.cd === 0 && A.usUlt === 0, "al tercer don se recargan el Grito y Último en pie");
+  ok(B.ACT.v5.coste === 2 && B.ACT.v8.coste === 1, "Imposición de manos y Destello gastan Poder"); }
 console.log("\n" + (mal ? mal + " fallos." : "todo correcto."));
 process.exit(mal ? 1 : 0);

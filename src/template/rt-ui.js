@@ -40,7 +40,7 @@ const HICO={rayo:"M37 13 23 34h10l-6 17 16-23H33z",
 const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.8-88 1.2-127 1S43 17 3 15.500C1.9 12 1.9 8.5 3 5z";
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
-<div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
+<div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><rect class="rtVE" x="0" y="3.5" width="0" height="6" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
 <p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades</span></p>
 <div class="rtTac" hidden aria-hidden="true"><div class="rtPal"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><i><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg></i></div></div>
 <button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
@@ -164,10 +164,11 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
-function vida(h){if(!E||!h)return;const k=RTR.fmt(Math.max(0,h.hp))+"/"+RTR.fmt(h.hpMax)+"/"+Math.round(260*Math.max(0,h.hp)/h.hpMax);if(k===hpV)return;hpV=k;   /* solo si cambia lo que se ve (Sangre lenta cura en fracciones) */
+function vida(h){if(!E||!h)return;const k=RTR.fmt(Math.max(0,h.hp))+"/"+RTR.fmt(h.hpMax)+"/"+Math.round(260*Math.max(0,h.hp)/h.hpMax)+"/"+Math.round(h.aEsc||0);if(k===hpV)return;hpV=k;   /* solo si cambia lo que se ve (Sangre lenta cura en fracciones) */
  const v=q(".rtVida");v.hidden=false;verTac();
  q(".rtVN").textContent=h.nombre;q(".rtVR").setAttribute("width",(260*Math.max(0,h.hp)/h.hpMax).toFixed(1));
- q(".rtVT").textContent="Vida "+RTR.fmt(Math.max(0,h.hp))+" / "+RTR.fmt(h.hpMax);v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
+ q(".rtVE").setAttribute("width",(260*Math.min(1,(h.aEsc||0)/h.hpMax)).toFixed(1));   /* árbol: el escudo (Hierro viejo, Luz sobrante), una franja azul sobre la vida */
+ q(".rtVT").textContent="Vida "+RTR.fmt(Math.max(0,h.hp))+" / "+RTR.fmt(h.hpMax)+(h.aEsc>=1?" · escudo "+Math.round(h.aEsc):"");v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
 /* fase 5: barra de habilidades y Poder. m = lo que devuelve RTH.modelo(); null la esconde */
 function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(!m||!m.L.length){B.hidden=P.hidden=true;habV=podV="";return}

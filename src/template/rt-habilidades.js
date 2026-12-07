@@ -82,7 +82,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
    fx(est,{tipo:"onda",x:t.x,y:t.y,r:HB.unidad*C.pulgada+t.r,tono:d.tono,m:160,v:1,dura:.6})}
   else if(o.k==="mejora")pone(h,{n:d.n,t:HB.ronda,tono:d.tono,acCuerpo:o.acCuerpo||0,esq:o.esq||0,ap:o.ap||0,vel:o.vel||0});
   else if(o.k==="proximo")pone(h,{n:d.n,t:HB.proxima,tono:d.tono,extra:o.extra||0,hechAp:o.hechAp||0,hechAlc:o.hechAlc||0,hechPoder:o.hechPoder||0});
-  else if(o.k==="cura"){const v=Math.min(h.hpMax-h.hp,o.n*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
+  else if(o.k==="cura"){const v=Math.min(h.hpMax-h.hp,o.n*C.herida*RTB.kCura(est));h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
  /* lo que estaba guardado para «el próximo hechizo» se gasta ahora */
  if(pr.length){if(pr.some(b=>b.hechPoder)){const g=Math.min(h.pwMax-h.pw,3+Math.floor(est.azar()*3));h.pw+=g;if(g>0)RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab")}
   h.buffs=h.buffs.filter(b=>!pr.includes(b))}}

@@ -45,6 +45,7 @@
 /* vida del héroe: una barra pintada a tinta bajo el rótulo */
 #exped .rtVida{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:calc(max(14px,env(safe-area-inset-top,0px)) + 56px);pointer-events:none;color:var(--tinta)}
 #exped .rtVida[hidden]{display:none}
+.rtVE{fill:#4a6279;opacity:.92}   /* escudo del árbol de habilidades */
 #exped .rtVN{display:block;margin-bottom:3px;font:400 17px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;opacity:.86}
 #exped .rtVida svg{display:block;width:260px;height:21px;overflow:visible}
 #exped .rtVF{fill:rgba(244,234,210,.6)}
