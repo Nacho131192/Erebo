@@ -1,5 +1,5 @@
 /* MOTOR EN TIEMPO REAL · GENERADOR DE ZONAS (2026-12-06, hoja de ruta fase 4 «Zonas»). Skill: procedural-gen. Todo DE LA CASA.
-   Hace un mapa con la MISMA FORMA que los de rt-mapas.json (muros, obstáculos, objetivos, apariciones, oleadas, cofres, encargos, jefe)
+   Hace un mapa con la MISMA FORMA que los de rt-mapas.json (muros, obstáculos, objetivos, apariciones, oleadas, cofres, encargos, jefe, guardias)
    y además «caminos» (los pinta rt-pintura.js en el suelo). El motor lo usa tal cual.
    DECISIONES DE NACHO (2026-12-06):
    - Una sola Puerta: cada salida genera una zona nueva (semilla nueva). Tamaño 30 × 20 celdas de 480 (14400 × 9600; Nacho, 2026-12-06, con el minimapa ya hecho;
@@ -20,7 +20,7 @@
    API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
    Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
 const RTG=(()=>{
-const VERSION=5;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) */
+const VERSION=6;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07) */
 const CELDA=480,COLS=30,FILAS=20,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
 const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
 const ANCHO_CAMINO=150;
@@ -271,6 +271,9 @@ function comprueba(m){
  for(const o of m.objetivos||[]){if(o.x!=null)mira(o.id,o.x,o.y,o.r,zona(o.tipo));if(o.puntos)o.puntos.forEach((p,i)=>mira(o.id+" "+(i+1),p[0],p[1]))}
  for(const k in m.encargos||{}){const e=m.encargos[k];if(e.puntos)e.puntos.forEach((p,i)=>mira("encargo "+k+" "+(i+1),p[0],p[1]));if(e.x!=null)mira("encargo "+k,e.x,e.y,e.r,zona(e.tipo))}
  (m.cofres||[]).forEach((c,i)=>mira("cofre "+(i+1),c[0],c[1]));
+ /* guardias: se llega a todos sus puntos y ninguno está a menos de 900 del inicio (despertarían nada más empezar) */
+ const lejosG=(nom,x,y)=>{mira(nom,x,y);if(Math.hypot(x-m.inicio[0],y-m.inicio[1])<900)fallos.push(nom+": a menos de 900 del inicio")};
+ (m.guardias||[]).forEach((g,i)=>{lejosG("guardia "+(i+1),g.x,g.y);if(g.ruta)g.ruta.forEach((p,k)=>lejosG("guardia "+(i+1)+" ruta "+(k+1),p[0],p[1]))});
  if(m.jefe){mira("jefe",m.jefe.x,m.jefe.y,m.jefe.r,.7);if(m.jefe.debil)fallos.push("el jefe tiene punto débil (no se quiere)")}
  for(const a of m.apariciones||[])if(Math.hypot(a.x-m.inicio[0],a.y-m.inicio[1])<900)fallos.push("aparición a menos de 900 del inicio");
  const conectado=libres?llegan/libres:0;if(conectado<.95)fallos.push("bolsas cerradas: solo se llega al "+Math.round(conectado*100)+" % del suelo libre");
@@ -278,24 +281,59 @@ function comprueba(m){
 
 /* ---------- puntos de la misión (solo donde se llega) ---------- */
 function puntos(sem,m,R,v,anc){
- const az=flujo(sem,"puntos"),pts=[];
+ const pts=[];
  /* casillas a las que se llega y con hueco alrededor (no pegadas a un muro) */
  for(let j=3;j<R.ch-3;j+=2)for(let i=3;i<R.cw-3;i+=2){let ok=1;for(let dj=-2;dj<=2&&ok;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di]){ok=0;break}if(ok)pts.push([(i+.5)*RES|0,(j+.5)*RES|0])}
  const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe],zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
  const lejos=(p,sep,ini)=>Math.hypot(p[0]-m.inicio[0],p[1]-m.inicio[1])>=ini&&usados.every(u=>Math.hypot(u[0]-p[0],u[1]-p[1])>=sep)&&zonas.every(z=>Math.hypot(z[0][0]-p[0],z[0][1]-p[1])>=z[1]);
  /* uno al azar a «sep» de todo lo usado y a «ini» del inicio; r: con un círculo despejado alrededor (zonas de tomar o aguantar) */
- const toma=(sep,ini,r,cand)=>{const L=cand||pts;for(let t=0;t<600;t++){const p=L[Math.floor(az()*L.length)];if(!lejos(p,sep,ini))continue;if(r&&abierto(R,v,p[0],p[1],r+30)<.85)continue;
+ /* con(nombre): otro «toma» con su propio flujo (los guardias), que respeta lo ya usado */
+ const hazToma=az=>(sep,ini,r,cand)=>{const L=cand||pts;for(let t=0;t<600;t++){const p=L[Math.floor(az()*L.length)];if(!lejos(p,sep,ini))continue;if(r&&abierto(R,v,p[0],p[1],r+30)<.85)continue;
   usados.push(p);if(r)zonas.push([p,r+260]);return p}
   for(let t=0;t<600;t++){const p=pts[Math.floor(az()*pts.length)];if(r&&abierto(R,v,p[0],p[1],r+30)<.75)continue;usados.push(p);return p}
-  const p=pts[Math.floor(az()*pts.length)];usados.push(p);return p};
+  const p=pts[Math.floor(az()*pts.length)];usados.push(p);return p},toma=hazToma(flujo(sem,"puntos"));
  /* para «llegar lejos»: entre el 15 % de puntos más alejados del inicio */
  const lejanos=pts.slice().sort((a,b)=>Math.hypot(b[0]-m.inicio[0],b[1]-m.inicio[1])-Math.hypot(a[0]-m.inicio[0],a[1]-m.inicio[1])).slice(0,Math.max(10,pts.length*.15|0));
- return{toma,lejanos}}
+ /* el punto con hueco (como los de pts) más cercano a (x,y), buscando en cuadros cada vez más anchos */
+ const hueco=(i,j)=>{if(i<3||j<3||i>=R.cw-3||j>=R.ch-3)return 0;for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di])return 0;return 1};
+ const cerca=(x,y)=>{const i0=Math.floor(x/RES),j0=Math.floor(y/RES);for(let k=0;k<120;k++){let mej=null,md=1e9;
+  for(let j=j0-k;j<=j0+k;j++){const borde=j===j0-k||j===j0+k;for(let i=i0-k;i<=i0+k;i+=borde?1:2*k||1){if(!hueco(i,j))continue;const q=[(i+.5)*RES|0,(j+.5)*RES|0],d=Math.hypot(q[0]-x,q[1]-y);if(d<md){md=d;mej=q}}}
+  if(mej)return mej}return pts[0]};
+ return{toma,lejanos,cerca,con:nombre=>hazToma(flujo(sem,nombre))}}
+
+/* ---------- guardias (2026-12-07) ----------
+   Grupos dormidos desde el principio (los despierta rt-ia.js al ver al héroe o al recibir un golpe). Quietos: en el estandarte, el templo
+   y dos centros de barrio lejos del inicio. Patrullas: van y vienen entre 2-3 centros de barrio por los caminos ya hechos; si no hay
+   caminos que valgan, en línea recta entre dos puntos. Todo punto es una casilla con hueco a la que se llega. Flujos propios: no mueven nada más. */
+const GUARDIAS={quietos:4,patrullas:3,n:[3,5]};   /* mismas cifras que RTR.APARICION.guardias (aquí no se carga rt-reglas.js) */
+function guardias(sem,m,P,anc){
+ const K=typeof RTR!=="undefined"&&RTR.APARICION&&RTR.APARICION.guardias||GUARDIAS,az=flujo(sem,"guardias"),G={cerca:P.cerca,toma:P.con("guardias-puntos")};
+ const mz={errante:6,acechador:3,capataz:1},L=[],ini=m.inicio,lejosIni=(p,d)=>Math.hypot(p[0]-ini[0],p[1]-ini[1])>=d;
+ const grupo=(p,ruta)=>{const g={x:p[0],y:p[1],r:90,n:entre(az,K.n[0],K.n[1]),mezcla:mz};if(ruta)g.ruta=ruta;L.push(g)};
+ const cen=m.barrios.map(b=>centro(b.celda[0],b.celda[1])),clave=p=>Math.round(p[0])+","+Math.round(p[1]),esCen=new Set(cen.map(clave));
+ /* quietos: estandarte, templo y el resto en centros de barrio lejos del inicio y de los otros guardias */
+ const ocup=new Set(),fijos=[anc.tomar,anc.aguantar].slice(0,K.quietos),usados=fijos.slice();for(const p of fijos)grupo(G.cerca(p[0],p[1]));
+ for(const p of baraja(az,cen.filter(p=>lejosIni(p,2400)))){if(L.length>=K.quietos)break;if(usados.some(u=>Math.hypot(u[0]-p[0],u[1]-p[1])<1500))continue;usados.push(p);ocup.add(clave(p));grupo(G.cerca(p[0],p[1]))}
+ while(L.length<K.quietos)grupo(G.toma(900,2400));
+ /* patrullas: un camino entre dos centros de barrio sin guardias quietos y, la mitad de las veces, el siguiente que sale de su final (tres centros) */
+ const vale=k=>esCen.has(k)&&!ocup.has(k),tramos=m.caminos.filter(c=>c.p.length>1&&vale(clave(c.p[0]))&&vale(clave(c.p[c.p.length-1]))),hechos=new Set();
+ /* puntos del camino cada ~320 u, llevados a casillas con hueco; no vale si pasa a menos de 1500 del inicio o si mide menos de 1200 */
+ const ruta=pp=>{const r=[],mete=q=>{if(!r.length||r[r.length-1][0]!==q[0]||r[r.length-1][1]!==q[1])r.push(q)};let ult=null,lar=0;
+  for(const p of pp){if(ult&&Math.hypot(p[0]-ult[0],p[1]-ult[1])<320)continue;ult=p;mete(G.cerca(p[0],p[1]))}
+  const f=pp[pp.length-1];mete(G.cerca(f[0],f[1]));
+  for(let k=1;k<r.length;k++)lar+=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);return r.every(q=>lejosIni(q,1500))&&lar>=1200?r:[]};
+ for(const i of baraja(az,[...tramos.keys()])){if(L.length>=K.quietos+K.patrullas)break;if(hechos.has(i))continue;
+  let pp=tramos[i].p.slice(),otro=-1;const fin=clave(pp[pp.length-1]);
+  if(az()<.5){const j=tramos.findIndex((c,k)=>k!==i&&!hechos.has(k)&&(clave(c.p[0])===fin||clave(c.p[c.p.length-1])===fin));
+   if(j>=0){const b=tramos[j].p,sig=clave(b[0])===fin?b.slice(1):b.slice(0,-1).reverse();pp=pp.concat(sig);otro=j}}
+  const r=ruta(pp);if(r.length<2)continue;hechos.add(i);if(otro>=0)hechos.add(otro);grupo(r[0],r)}
+ while(L.length<K.quietos+K.patrullas){const a=G.toma(900,2400),b=G.toma(900,2400);grupo(a,[a,b])}
+ return L}
 
 /* ---------- la zona entera ---------- */
 function intento(sem,id,C,F){
  const m={id,nombre:"Ruinas del Muro",lema:"Zona nueva en cada salida",ruptura:"muro",tam:[C*CELDA,F*CELDA],
-  muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[]};
+  muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[],guardias:[]};
  const{anc,lista}=planta(sem,m,C,F);m.bloques=lista;
  /* la PRINCIPAL de hoy */
  m.objetivos.push({id:"estandarte",mision:"principal",tipo:"tomar",x:anc.tomar[0],y:anc.tomar[1],r:75,seg:5,asp:"estandarte",texto:"Arranca la bandera del estandarte borrado"});
@@ -309,10 +347,7 @@ function intento(sem,id,C,F){
  const c=comprueba(m);if(!c.ok)return{m,c};
  const P=puntos(sem,m,c.R,c.v,anc);
  m.cofres=Array.from({length:Math.max(5,Math.round(C*F/75))},()=>P.toma(900,900));   /* 5 en 18 × 10, 8 en 30 × 20 */
- const ap=P.toma(600,1400);
- m.apariciones=[{t:0,x:anc.tomar[0],y:anc.tomar[1],r:130,n:5,mezcla:{errante:4,capataz:1}},
-  {t:0,x:anc.aguantar[0],y:anc.aguantar[1]-190,r:70,n:3,enemigo:"acechador"},
-  {t:0,x:ap[0],y:ap[1],r:120,n:3,enemigo:"errante"}];
+ m.apariciones=[];   /* sin puntos fijos (2026-12-07): en su lugar, los guardias (m.guardias, al final) */
  m.oleadas=[{t:6,cada:20,n:8,crece:3,donde:"alrededor",mezcla:{errante:6,acechador:3,capataz:1}}];
  /* TODOS los encargos del Filo tienen sitio en la zona; el motor solo activa los que lleve el jugador */
  for(const id of Object.keys(ENCARGOS)){const E=ENCARGOS[id],e={tipo:E.tipo,texto:E.texto};
@@ -320,6 +355,7 @@ function intento(sem,id,C,F){
   else if(E.tipo==="marcados"){const p=P.toma(800,1800);Object.assign(e,{x:p[0],y:p[1],r:E.r,n:E.n,enemigo:E.enemigo})}
   else{const p=E.lejos?P.toma(500,2000,E.r,P.lejanos):P.toma(800,1400,E.r);Object.assign(e,{x:p[0],y:p[1],r:E.r});if(E.seg)e.seg=E.seg;if(E.oleada)e.oleada=E.oleada}
   if(E.pieza)e.pieza=E.pieza;m.encargos[id]=e}
+ m.guardias=guardias(sem,m,P,anc);   /* al final y con sus flujos: no cambia nada de lo de antes */
  return{m,c:comprueba(m)}}
 
 /* Genera la zona de una semilla. Si un intento no pasa la comprobación, prueba con la semilla derivada siguiente (hasta 30). */

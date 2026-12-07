@@ -129,7 +129,7 @@ function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null)
    No se cierra con Escape: hay que elegir (expedicion.js no deja reanudar mientras esté abierta). */
 function dones(o){if(!E||!o)return;
  hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${o.L.length===1?"Solo hay uno":"Te ofrecen "+o.L.length}. Lo pierdes al terminar la expedición.${o.prueba?" (Dones de prueba.)":""}</p>
-<div class="rtLista">${o.L.map(d=>`<button class="rtHer" type="button" data-rt="don" data-id="${esc(d.id)}"><b>${esc(d.n)}</b><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small></button>`).join("")}</div>
+<div class="rtLista">${o.L.map(d=>`<button class="rtHer" type="button" data-rt="don" data-id="${esc(d.id)}"><b>${esc(d.n)}${d.tienes?` <em>(tienes ×${d.tienes})</em>`:""}</b><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small></button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
@@ -147,9 +147,9 @@ function fin(d){if(!E)return;const s=Math.floor(d.t),mm=Math.floor(s/60),ss=("0"
  hoja("fin",`<h2 id="rtPT">${gana?"Misión cumplida":"Tu héroe ha caído"}</h2>
 <p class="rtPM">${esc(d.heroe)} ${gana?"vuelve de":"ha caído en"} ${esc(d.lugar||"la expedición")}.${gana?"":" La partida ha terminado."}</p>
 ${r?`<div class="rtFin"><h3>Misión principal</h3><ul>${marcas(r.principal)}</ul>${r.secundaria.length?`<h3>Secundaria</h3><ul>${marcas(r.secundaria)}</ul>`:""}${enc}</div>`:""}
-<p class="rtRes"><b>${mm}:${ss}</b> · <b>${d.bajas}</b> ${d.bajas===1?"Borrado deshecho":"Borrados deshechos"}${r&&r.cofres&&r.cofres.total?` · <b>${r.cofres.n}</b> de ${r.cofres.total} cofres`:""}</p>
+<p class="rtRes"><b>${mm}:${ss}</b> · <b>${d.bajas}</b> ${d.bajas===1?"Borrado deshecho":"Borrados deshechos"}${r&&r.cofres&&r.cofres.total?` · <b>${r.cofres.n}</b> ${r.cofres.n===1?"cofre abierto":"cofres abiertos"}`:""}</p>
 ${p?`<div class="rtPremio"><h3>Recompensa</h3><p><b>+${p.xp}</b> de experiencia · <b>+${p.oro}</b> de oro</p>${p.mat?`<p>${esc(p.mat)}</p>`:""}${p.nota?`<p><i>${esc(p.nota)}</i></p>`:""}</div>`:`<small>${gana?"":"Sin recompensa: lo recogido en los cofres se pierde y los encargos siguen pendientes."}</small>`}
-${!gana&&d.golpes&&d.golpes.length?`<div class="rtFin"><h3>Últimos golpes recibidos</h3><ul>${d.golpes.slice().reverse().map(g=>`<li class="no">−${g.dn} · ${esc(g.quien)} · ${g.dist<=8?"pegado":"a "+(g.dist/16).toFixed(1).replace(".",",")+"″"} · ${(d.t-g.t).toFixed(1).replace(".",",")} s antes</li>`).join("")}</ul></div>`:""}
+${!gana&&d.golpes&&d.golpes.length?`<div class="rtFin"><h3>Últimos golpes recibidos</h3><ul>${d.golpes.slice().reverse().map(g=>`<li class="no">−${RTR.fmt(g.dn)} · ${esc(g.quien)} · ${g.dist<=8?"pegado":"a "+(g.dist/16).toFixed(1).replace(".",",")+"″"} · ${(d.t-g.t).toFixed(1).replace(".",",")} s antes</li>`).join("")}</ul></div>`:""}
 ${p&&p.sube?`<button class="rtLink" type="button" data-rt="tab">A la Taberna: ¡sube de nivel!</button>`:`<button class="rtLink" type="button" data-rt="sal">Volver a Varek's Hold</button>`}`,'.rtLink')}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */
 function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.innerHTML="";objV="";return}
@@ -157,22 +157,23 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
   h=`<h3>Misión principal</h3><ul>${f(m.principal)}</ul>${m.secundaria.length?`<h3>Secundaria</h3><ul>${f(m.secundaria)}</ul>`:""}`
    +(m.encargos&&m.encargos.length?`<h3>Encargos</h3><ul>${m.encargos.map(x=>`<li class="${x.estado}${x.gr?" g-"+esc(x.gr):""}">${esc(x.texto)}${x.cuenta?` <b>${esc(x.cuenta)}</b>`:""}</li>`).join("")}</ul>`:"")
    +(m.dones&&m.dones.length?`<h3>Dones</h3><ul>${m.dones.map(n=>`<li class="activo">${esc(n)}</li>`).join("")}</ul>`:"")
-   +(m.cofres?`<h3>Cofres</h3><ul><li class="${m.cofres.n>=m.cofres.total?"hecho":"activo"}">Abiertos <b>${m.cofres.n} de ${m.cofres.total}</b></li></ul>`:"");
+   +(m.cofres?`<h3>Cofres</h3><ul><li class="activo">Abiertos <b>${m.cofres.n}</b></li></ul>`:"");
  if(h!==objV){objV=h;o.innerHTML=h}o.hidden=false}
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
-function vida(h){if(!E||!h||h.hp===hpV)return;hpV=h.hp;const v=q(".rtVida");v.hidden=false;verTac();
+function vida(h){if(!E||!h)return;const k=RTR.fmt(Math.max(0,h.hp))+"/"+RTR.fmt(h.hpMax)+"/"+Math.round(260*Math.max(0,h.hp)/h.hpMax);if(k===hpV)return;hpV=k;   /* solo si cambia lo que se ve (Sangre lenta cura en fracciones) */
+ const v=q(".rtVida");v.hidden=false;verTac();
  q(".rtVN").textContent=h.nombre;q(".rtVR").setAttribute("width",(260*Math.max(0,h.hp)/h.hpMax).toFixed(1));
- q(".rtVT").textContent="Vida "+Math.max(0,h.hp)+" / "+h.hpMax;v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
+ q(".rtVT").textContent="Vida "+RTR.fmt(Math.max(0,h.hp))+" / "+RTR.fmt(h.hpMax);v.classList.toggle("poca",h.hp<=h.hpMax*.34)}
 /* fase 5: barra de habilidades y Poder. m = lo que devuelve RTH.modelo(); null la esconde */
 function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(!m||!m.L.length){B.hidden=P.hidden=true;habV=podV="";return}
- const cl=m.L.map(x=>x.n).join("|")+"#"+m.pwMax;
+ const cl=m.L.map(x=>x.n+"@"+x.rec).join("|")+"#"+m.pwMax;   /* la recarga cambia con Memoria viva */
  if(cl!==habV){habV=cl;podV="";
   B.innerHTML=m.L.map((x,i)=>`<button class="rtHb" type="button" data-rt="hab" data-i="${i}" style="--tono:${esc(x.tono||"#1d150e")}" aria-label="${esc(x.n+", tecla "+(i+1)+". "+x.txt)}">
 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="rtHc${i}"><path d="${BLOT}"/></clipPath></defs><path class="rtHbF" d="${BLOT}"/><path class="rtHbI" d="${HICO[x.ico]||HICO.aro}"/><rect class="rtHbR" x="0" y="0" width="64" height="0" clip-path="url(#rtHc${i})"/><path class="rtHbM" d="${BLOT}"/></svg>
-<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${x.tipo==="hechizo"?"Hechizo · "+x.coste+" de Poder":"Habilidad · recarga de "+x.rec+" s"}</u>${esc(x.txt)}</span></button>`).join("");
+<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${x.tipo==="hechizo"?"Hechizo · "+x.coste+" de Poder":"Habilidad · recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
   P.innerHTML=m.pwMax?"<span>Poder</span>"+GOTA.repeat(m.pwMax):""}
  B.hidden=false;P.hidden=!m.pwMax;
  m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=1?String(Math.ceil(x.cd)):"",st=x.estado+(x.activa>0?" act":"");

@@ -110,13 +110,75 @@ console.log("\n7 · Dones de prueba (provisionales, 2026-12-05)");
   prueba("Velo del Olvido: +10 % de la Esquiva base (50 % → 55 %)", cerca(h.esquiva, B.esq * 1.1, 1e-9), pct(h.esquiva));
   D.cola = 1; M.paso(e, {});
   const o2 = M.RTO.oferta(e);
-  prueba("No vuelven a ofrecerse los dones que ya tiene", o2 && o2.L.every(d => !["vida", "ac", "esq"].includes(d.id)), o2 ? o2.L.map(d => d.id).join(", ") : "sin oferta");
-  prueba("No se puede elegir un don que no está en la oferta", M.RTO.elige(e, "vida") === false);
+  /* 2026-12-07: los dones se repiten (hasta RTR.DONES.maxVeces) */
+  let vuelve = false; for (let s = 0; s < 200 && !vuelve; s++) { const x = arena(300 + s); x.dones.tiene.push("vida", "ac", "esq"); x.dones.cola = 1; M.paso(x, {}); vuelve = M.RTO.oferta(x).L.some(d => ["vida", "ac", "esq"].includes(d.id)); }
+  prueba("Un don que ya tienes puede volver a ofrecerse", vuelve);
+  let cinco = false; for (let s = 0; s < 200; s++) { const x = arena(500 + s); x.dones.tiene.push("vida", "vida", "vida", "vida", "vida"); x.dones.cola = 1; M.paso(x, {}); if (M.RTO.oferta(x).L.some(d => d.id === "vida")) cinco = true; }
+  prueba("Un don con 5 veces ya no se ofrece", R.DONES.maxVeces === 5 && !cinco);
+  { const x = arena(700); for (const d of R.DONES.L) for (let i = 0; i < 5; i++) x.dones.tiene.push(d.id); x.dones.cola = 3; M.paso(x, {});
+    prueba("Con todos al máximo no hay oferta y la cola se vacía", M.RTO.oferta(x) === null && x.dones.cola === 0 && !x.dones.oferta); }
+  const fuera = R.DONES.L.map(d => d.id).find(id => !(o2 && o2.L.some(d => d.id === id))) || "no-existe";
+  prueba("No se puede elegir un don que no está en la oferta", M.RTO.elige(e, fuera) === false);
   { /* dones raros: 15 % (Nacho, 2026-12-05). Los de prueba son normales: se marca uno como raro solo para esta prueba */
     const x = arena(21), dv = M.RTR.DONES.L.find(d => d.id === "vel"), b = x.dones.base.vel, k0 = x.heroe.kEq || 1;
     dv.raro = 1; x.dones.oferta = ["vel"]; M.RTO.elige(x, "vel"); delete dv.raro;
     prueba("Un don raro suma el 15 % de la base (los normales, el 10 %)", cerca(x.heroe.kEq - k0, b * .15, 1e-9), pct((x.heroe.kEq - k0) / b));
   }
+}
+
+console.log("\n7b · Dones repetibles y ocho dones nuevos (2026-12-07)");
+{
+  const da = (e, id, n = 1) => { for (let i = 0; i < n; i++) { e.dones.oferta = [id]; M.RTO.elige(e, id); } };
+  const ofrecidos = (mk, id) => { let n = 0; for (let s = 0; s < 150; s++) { const x = mk(900 + s); x.dones.cola = 1; M.paso(x, {}); if (M.RTO.oferta(x).L.some(d => d.id === id)) n++; } return n; };
+  const guerrero = s => arena(s), bardo = s => arena(s, M.heroe({prof: "Bardo"})),
+    brujo = s => arena(s, M.heroe({prof: "Brujo", spk: "Acechadores de las sombras", sk: [{g: "equipo", n: "Espada", k: "A3"}, {n: "Lanzador(2)"}]}));
+  { const e = arena(40), h = e.heroe, B = e.dones.base; da(e, "vel", 2);
+    prueba("Dos veces Paso ligero suman 20 % de la base", cerca(h.kEq, 1 + B.vel * .2, 1e-9), h.kEq.toFixed(3)); }
+  const sinHab = s => { const x = arena(s); x.heroe.todas = []; return x; };   /* el Guerrero ya trae una habilidad de clase: se la quitamos */
+  { let n = 0; for (let s = 0; s < 150; s++) { const x = arena(950 + s); da(x, "eco", 4); x.dones.cola = 1; M.paso(x, {}); if (M.RTO.oferta(x).L.some(d => d.id === "eco")) n++; }
+    prueba("Eco del golpe no se ofrece cuando ya está en su tope (4 veces = 60 %)", n === 0, n + " ofertas con Eco"); }
+  { const x = arena(951), h = x.heroe; h.hp = h.hpMax = 1000; da(x, "piel"); const hp0 = h.hp; M.RTS.pone(x, h, "enfermo", 99); for (let i = 0; i < 30 * 15 && h.hp === hp0; i++) M.paso(x, {});
+    prueba("Piel de corteza rebaja también el daño de Enfermo (5 → 4,5)", cerca(hp0 - h.hp, R.COMBATE.danoEnemigo * .9, 1e-9), String(hp0 - h.hp)); }
+  { const x = arena(952, M.heroe({prof: "Bardo"})); da(x, "rec"); const m = M.RTH.modelo(x), hb = m && m.L.find(q => q.tipo === "habilidad");
+    prueba("La ficha de la habilidad enseña la recarga con Memoria viva (20 → 18)", hb && cerca(hb.rec, 18, 1e-9), hb && String(hb.rec)); }
+  prueba("Pozo hondo no se ofrece a un héroe sin Poder", ofrecidos(guerrero, "pozo") === 0 && ofrecidos(brujo, "pozo") > 0);
+  prueba("Memoria viva no se ofrece sin habilidades", ofrecidos(sinHab, "rec") === 0 && ofrecidos(bardo, "rec") > 0);
+  { const e = arena(41), b = pon(e, "errante"); da(e, "dan"); const hp0 = b.hp; M.RTC.hiere(e, b, 1, 1, 0);
+    prueba("Filo del recuerdo: +10 % de daño por golpe (10 → 11)", cerca(hp0 - b.hp, 11, 1e-9), String(hp0 - b.hp)); }
+  { const e = arena(42, M.heroe({def: 7})); e.opc.auto = false; const h = e.heroe; h.hp = h.hpMax = 1e9; h.esquiva = 0; da(e, "piel");
+    const b = pon(e, "errante"); let hp = h.hp; const d = new Set();
+    for (let i = 0; i < 30 * 200; i++) { b.x = h.x + 30; b.y = h.y; b.fuera = 0; M.paso(e, {}); if (h.hp < hp) { d.add(hp - h.hp); hp = h.hp; } }
+    prueba("Piel de corteza: un golpe de Errante quita 4,5 en vez de 5", d.size === 1 && d.has(4.5), [...d].join(", ")); }
+  { const e = arena(43), h = e.heroe; da(e, "regen"); h.hp = h.hpMax - 50; const hp0 = h.hp;
+    for (let i = 0; i < 30 * 60; i++) M.paso(e, {});
+    prueba("Sangre lenta: vida base 90 → +9 en 60 s", Math.abs(h.hp - hp0 - 9) < .1, (h.hp - hp0).toFixed(2));
+    h.hp = h.hpMax; for (let i = 0; i < 90; i++) M.paso(e, {});
+    prueba("Sangre lenta nunca pasa de la vida máxima", h.hp === h.hpMax); }
+  { const e = arena(44, M.heroe({prof: "Bardo"})), h = e.heroe; da(e, "rec"); pon(e, "errante", 60, 0); M.paso(e, {hab: 0});
+    prueba("Memoria viva: recarga 20 → 18", cerca(h.todas[0].cd, 18, 1e-9), String(h.todas[0].cd)); }
+  { const e = brujo(45), h = e.heroe, p0 = h.pwMax; da(e, "pozo");
+    prueba("Pozo hondo: +10 % del Poder máximo, en enteros (5 → 6, al menos +1)", p0 > 0 && h.pwMax === p0 + 1 && Number.isInteger(h.pw), p0 + " → " + h.pwMax); }
+  { const e = brujo(49), h = e.heroe, b = pon(e, "errante", 60, 0); da(e, "rec"); const hs = h.todas.filter(s => s.d.tipo === "hechizo"); h.pw = h.pwMax = 20;
+    const i = h.hab.findIndex(s => s.d.tipo === "hechizo" && !s.d.alc ? true : (s.d.tipo === "hechizo")); const u = h.hab[i];
+    M.paso(e, {hab: i}); const otro = hs.find(s => s !== u);
+    prueba("Memoria viva acorta también un hechizo (recarga común 1,5 → 1,35) y la comparte", hs.length > 1 && u.cd > 0 && cerca(u.cd, u.d.rec * .9, 1e-9) && cerca(otro.cd, u.d.rec * .9, 1e-9), u.cd + " / " + (otro && otro.cd)); }
+  prueba("Números del jugador con coma y un decimal", R.fmt(4.5) === "4,5" && R.fmt(5) === "5" && R.fmt(4.4999) === "4,5");
+  { const t = k => { const e = arena(46), h = e.heroe; if (k) da(e, "saqueo"); e.cofres = [{x: h.x, y: h.y, abierto: 0, prog: 0, vuelve: 0}]; e.dones.cola = 0; let n = 0; while (!e.cofres[0].abierto && n < 200) { M.paso(e, {}); n++; } return n / 30; };
+    const t0 = t(0), t1 = t(1);
+    prueba("Manos de saqueador: el cofre se abre en 1,8 s en vez de 2", Math.abs(t0 - 2) < .1 && Math.abs(t1 - 1.82) < .1, t0.toFixed(2) + " → " + t1.toFixed(2)); }
+  { const e = arena(47), h = e.heroe; da(e, "hambre"); h.hp = h.hpMax - 80; const hp0 = h.hp, b = pon(e, "errante"); M.RTC.hiere(e, b, 2, 1, 0);
+    prueba("Hambre de ceniza: una baja cura 2", b.muerto && cerca(h.hp - hp0, 2, 1e-9), String(h.hp - hp0));
+    for (let i = 0; i < 20; i++) M.RTC.hiere(e, pon(e, "errante"), 2, 1, 0);
+    prueba("Hambre de ceniza: tope de 20 por ronda", cerca(h.hp - hp0, 20, 1e-9), String(h.hp - hp0));
+    for (let i = 0; i < 30 * 9; i++) M.paso(e, {}); const hp1 = h.hp; M.RTC.hiere(e, pon(e, "errante"), 2, 1, 0);
+    prueba("Hambre de ceniza: el tope se renueva cada ronda", cerca(h.hp - hp1, 2, 1e-9), String(h.hp - hp1)); }
+  { const e = arena(48), h = e.heroe; h.hp = h.hpMax = 1e9; da(e, "eco"); const b = pon(e, "capataz"); b.hp = b.hpMax = 1e12;
+    let at = 0, dos = 0;   /* un paso con 2 sonidos de tajo = un ataque repetido */
+    for (let i = 0; i < 30 * 3000 && at < 1000; i++) {
+      b.x = h.x + 30; b.y = h.y; e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1});
+      const k = (e.son || []).filter(s => s[0] === "tajo").length; if (k) { at++; if (k > 1) dos++; } e.son = [];
+    }
+    prueba("Eco del golpe: de 1000 ataques, entre 12 % y 18 % se repiten", at >= 1000 && dos >= 120 && dos <= 180, dos + " de " + at); }
 }
 
 console.log("\n8 · Reglas apartadas");
@@ -134,9 +196,9 @@ console.log("\n9 · El Heraldo (2026-12-05)");
   /* partida real: se dejan llegar Borrados, se da la principal por cumplida y el héroe entra en el círculo que llama al Heraldo */
   const e = M.partida({semilla: 31}), h = e.heroe; h.hp = h.hpMax = 1e9;
   for (let i = 0; i < 30 * 40; i++) M.paso(e, {});
-  const antes = e.borrados.filter(b => !b.muerto).length, bajas0 = e.bajas;
+  const antes = e.borrados.filter(b => !b.muerto).length; let bajas0 = e.bajas;
   e.obj.principal = true; M.paso(e, {});
-  const d = e.jefe.d; h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {});
+  const d = e.jefe.d; bajas0 = e.bajas;   /* tras ese paso: una baja natural del héroe antes no es del jefe */ h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {});
   const vivos = e.borrados.filter(b => !b.muerto && !b.jefe).length;
   prueba("Al aparecer el Heraldo, los demás Borrados desaparecen (sin contar como bajas)", e.jefe.estado === "lucha" && antes > 0 && vivos === 0 && e.bajas === bajas0, `${antes} antes → ${vivos} después`);
   /* 40 s peleando sin tocarle: solo puede haber Borrados llamados por él (6 cada 14 s), no oleadas del mapa (8 cada 20 s, y creciendo) */
@@ -186,11 +248,182 @@ console.log("\n10 · Disparo automático solo a la vista (2026-12-05)");
   prueba("Si el único Borrado a tiro está detrás de un muro, no dispara", disparos === 0, disparos + " pasos con virotes en el aire");
 }
 
+console.log("\n12 · Aparición alrededor del héroe (2026-12-07)");
+{
+  const A = R.APARICION, an = M.RTI.anillo({}), d0 = Math.hypot(1280, 720 / .62) / 2;
+  prueba("Tope de 400 vivos", A.tope === 400, "tope " + A.tope);
+  /* 2026-12-07 (revisión): la vista inclinada enseña 720 / 0,62 = 1161 de alto; «una pantalla» = media diagonal de 1280 × 1161 */
+  prueba("Con pantalla 1280 × 720 (vista inclinada 1280 × 1161), el anillo va de 924 a 1788", cerca(an.cerca, d0 + A.margen, 1e-6) && cerca(an.lejos, an.cerca + d0, 1e-6) && Math.abs(an.cerca - 924) < 1 && Math.abs(an.lejos - 1788) < 1, `de ${an.cerca.toFixed(1)} a ${an.lejos.toFixed(1)}`);
+  const z = M.RTG.genera(7); M.RTM.MAPAS.push(z);
+  prueba("Las zonas generadas no tienen puntos fijos", z.apariciones.length === 0, z.apariciones.length + " puntos");
+  const e = M.partida({semilla: 71, mapa: z.id}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0;
+  const h = e.heroe, vistos = new Set(); let nuevos = 0, mal2 = 0, minD = 1e9, maxD = 0, enVista = 0;
+  for (let i = 0; i < 30 * 40; i++) {
+    M.paso(e, {});
+    for (const b of e.borrados) if (!vistos.has(b)) {
+      vistos.add(b);
+      if (M.RTI.aLaVista(e, b.x, b.y)) enVista++;
+      if (b.x < 45 || b.y < 45 || b.x > z.tam[0] - 45 || b.y > z.tam[1] - 45) continue;   /* los de «bordes» van aparte */
+      const d = Math.hypot(b.x - h.x, b.y - h.y); nuevos++; minD = Math.min(minD, d); maxD = Math.max(maxD, d);
+      if (d < an.cerca - 1 || d > an.lejos + 1) mal2++;
+    }
+  }
+  prueba("Las oleadas salen fuera de pantalla y a menos de 2 pantallas", nuevos > 0 && mal2 === 0 && enVista === 0, `${nuevos} nuevos, entre ${minD.toFixed(0)} y ${maxD.toFixed(0)}, ${mal2} fuera del anillo, ${enVista} a la vista`);
+  /* REVISIÓN (2026-12-07): con el héroe en el borde izquierdo la cámara se queda recortada (la vista no está centrada en él). Se simula est.vista como la pondría expedicion.js */
+  M.RTM.MAPAS.push({id: "arena-ancha", nombre: "Arena ancha", tam: [6000, 3000], inicio: [264, 1500], muros: [], obstaculos: [], objetivos: []});
+  { const e2 = M.partida({semilla: 72, mapa: "arena-ancha"}); e2.heroe.hp = e2.heroe.hpMax = 1e9; e2.borrados.length = 0; e2.ia.ol.length = 0;
+    const V = {x0: 0, y0: 1500 - 1161 / 2, vw: 1280, vh: 1161}; e2.vista = V;
+    const dentroV = b => b.x > V.x0 && b.x < V.x0 + V.vw && b.y > V.y0 && b.y < V.y0 + V.vh;
+    let n = 0, dentro = 0; for (let k = 0; k < 20; k++) { const n0 = e2.borrados.length; M.RTI.horda(e2, 10); for (let i = n0; i < e2.borrados.length; i++) { n++; if (dentroV(e2.borrados[i])) dentro++; } }
+    prueba("Héroe en el borde izquierdo (cámara recortada): 200 Borrados, ninguno dentro de la vista", n === 200 && dentro === 0, `${n} nuevos, ${dentro} a la vista`); }
+  const c = arena(81); c.heroe.x = c.heroe.px = 60; c.heroe.y = c.heroe.py = 60; M.RTI.horda(c, 20);
+  prueba("En una esquina siguen saliendo", c.borrados.length >= 15, c.borrados.length + " de 20");
+}
+
+console.log("\n10c · Rezagados (2026-12-07)");
+{
+  M.RTM.MAPAS.push({id: "arena-grande", nombre: "Arena grande", tam: [12000, 12000], inicio: [6000, 6000], muros: [], obstaculos: [], objetivos: []});
+  const gr = s => { const e = M.partida({semilla: s, mapa: "arena-grande"}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0; return e; };
+  const quieto = (e, tipo, dx, dy) => { const b = pon(e, tipo, dx, dy); b.vel = 0; return b; };
+  const corre = (e, s) => { for (let i = 0; i < 30 * s; i++) M.paso(e, {}); };
+  const an = M.RTI.anillo({});
+  let e = gr(201), b = quieto(e, "acechador", 5000, 0); corre(e, 2);
+  const nuevo = e.borrados.find(x => !x.muerto && x.tipo === "acechador" && x !== b), dn = nuevo ? Math.hypot(nuevo.x - e.heroe.x, nuevo.y - e.heroe.y) : 1e9;
+  prueba("Un Borrado a más de 3 pantallas se retira y sale otro cerca", b.ido === 1 && e.bajas === 0 && nuevo && dn <= an.lejos + 1, `ido ${b.ido}, bajas ${e.bajas}, el nuevo a ${dn.toFixed(0)}`);
+  M.RTM.MAPAS.push({id: "arena-celda", nombre: "Arena con celda", tam: [3000, 3000], inicio: [1500, 1500], muros: [[2640, 1440, 120, 20], [2640, 1540, 120, 20], [2640, 1440, 20, 120], [2740, 1440, 20, 120]], obstaculos: [], objetivos: []});
+  e = M.partida({semilla: 202, mapa: "arena-celda"}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0;
+  b = pon(e, "errante", 1200, 0); corre(e, 9);
+  prueba("Un Borrado atascado fuera de pantalla 8 s se retira", b.ido === 1 && e.bajas === 0, `ido ${b.ido}, bajas ${e.bajas}`);
+  e = M.partida({semilla: 203, mapa: "arena-celda"}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0;
+  b = pon(e, "errante", 1200, 0); b.x = b.px = 2700; b.y = b.py = 1500; e.heroe.x = e.heroe.px = 2400; e.heroe.y = e.heroe.py = 1500; corre(e, 10);
+  prueba("A la vista no se retira aunque no avance", !b.ido && !b.muerto, `ido ${b.ido}`);
+  /* REVISIÓN (2026-12-07): uno quieto dentro de la vista recortada, pero más lejos que la vieja media diagonal (734): no se retira */
+  e = M.partida({semilla: 207, mapa: "arena-ancha"}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0; e.ia.ol.length = 0;
+  e.vista = {x0: 0, y0: 1500 - 1161 / 2, vw: 1280, vh: 1161}; b = quieto(e, "errante", 886, 450); corre(e, 10);
+  prueba("Quieto dentro de la vista recortada (a 994 u, fuera del viejo círculo) no se retira", !b.ido && !b.muerto && Math.hypot(b.x - e.heroe.x, b.y - e.heroe.y) > 734, `ido ${b.ido || 0}, a ${Math.hypot(b.x - e.heroe.x, b.y - e.heroe.y).toFixed(0)} u`);
+  /* sin el jefe, los que llamó ya pueden retirarse */
+  e = gr(208); b = quieto(e, "errante", 5000, 0); b.llamado = 1; e.jefe = {estado: "lucha", e: {muerto: 1, hp: 0, x: 0, y: 0}, J: {}, d: {}}; e.avisos = [];
+  M.RTJ.paso(e, 1 / 30);
+  prueba("Cuando el Heraldo desaparece, sus llamados dejan de estar protegidos", e.jefe.estado === "ido" && !b.llamado, `estado ${e.jefe.estado}, llamado ${b.llamado}`);
+  e = gr(204); const ex = [quieto(e, "errante", 5000, 0), quieto(e, "errante", 0, 5000), quieto(e, "errante", -5000, 0)];
+  ex[0].jefe = 1; ex[1].llamado = 1; ex[2].enc = 99; ex[2].dormido = 0; corre(e, 3);
+  prueba("No se retira al jefe, a sus llamados ni a los señalados de un encargo", ex.every(x => !x.ido && !x.muerto), ex.map(x => x.ido || 0).join(","));
+  e = gr(205); b = quieto(e, "errante", 5000, 0); e.jefe = {estado: "lucha"}; for (let i = 0; i < 90; i++) { e.t += 1 / 30; M.RTI.paso(e, 1 / 30); }   /* solo la IA: el jefe es de mentira */
+  prueba("Con el jefe en lucha no se retira a nadie", !b.ido && !b.muerto);
+  e = gr(206); b = quieto(e, "errante", 5000, 0); b.dormido = 1; corre(e, 3);
+  prueba("Un Borrado dormido no se retira", !b.ido && !b.muerto);
+}
+
+console.log("\n10d · Guardias y patrullas (2026-12-07)");
+{
+  let bienG = 0, malG = [];
+  for (let s = 1; s <= 20; s++) {
+    const z = M.RTG.genera(s), G = z.guardias || [], c = M.RTG.comprueba(z);
+    const q = G.filter(g => !g.ruta).length, p = G.filter(g => g.ruta && g.ruta.length >= 2).length;
+    if (q === 4 && p === 3 && c.ok) bienG++; else malG.push(`${s}: ${q} quietos, ${p} patrullas${c.ok ? "" : ", " + c.fallos.join("; ")}`);
+  }
+  prueba("Cada zona trae 4 grupos quietos y 3 patrullas, en sitios a los que se llega", bienG === 20, malG.slice(0, 3).join(" · ") || "20 de 20");
+  const G = R.APARICION.guardias || {};
+  prueba("Cifras de los guardias: 4 quietos, 3 patrullas, de 3 a 5, patrulla a media velocidad", G.quietos === 4 && G.patrullas === 3 && G.n && G.n[0] === 3 && G.n[1] === 5 && G.velPatrulla === .5);
+  /* arena de 6000 con un grupo quieto a 1500 u del héroe y una patrulla lejos */
+  M.RTM.MAPAS.push({id: "arena-guardias", nombre: "Arena con guardias", tam: [6000, 6000], inicio: [1500, 3000], muros: [], obstaculos: [], objetivos: [],
+    guardias: [{x: 3000, y: 3000, r: 90, n: 4, mezcla: {errante: 1}}, {x: 1500, y: 5200, r: 90, n: 3, mezcla: {errante: 1}, ruta: [[1500, 5200], [4500, 5200]]}]});
+  const ga = s => { const e = M.partida({semilla: s, mapa: "arena-guardias"}); e.heroe.hp = e.heroe.hpMax = 1e9; e.ia.ol.length = 0; return e; };
+  const corre = (e, s) => { for (let i = 0; i < 30 * s; i++) M.paso(e, {}); };
+  let e = ga(301);
+  const quietos = e.borrados.filter(b => b.grupo === 0), patrulla = e.borrados.filter(b => b.grupo === 1);
+  prueba("Los guardias salen al empezar, dormidos y por grupos", quietos.length === 4 && patrulla.length === 3 && e.borrados.every(b => b.dormido === 1), `${quietos.length} + ${patrulla.length}`);
+  corre(e, 1.5); const p0 = quietos.map(b => [b.x, b.y]); corre(e, 5);
+  const mov = Math.max(...quietos.map((b, i) => Math.hypot(b.x - p0[i][0], b.y - p0[i][1])));
+  prueba("Un guardia no persigue si no ve al héroe", quietos.length === 4 && mov <= 5 && quietos.every(b => b.dormido === 1), `se mueve ${mov.toFixed(1)} u`);
+  const d0 = Math.min(...patrulla.map(b => Math.hypot(b.x - 1500, b.y - 5200)));
+  corre(e, 3.5);
+  const d1 = Math.min(...patrulla.map(b => Math.hypot(b.x - 1500, b.y - 5200)));
+  prueba("Una patrulla avanza por su ruta sin despertar", d1 > 100 && d1 > d0 && patrulla.every(b => b.dormido === 1), `a ${d1.toFixed(0)} u del primer punto, dormidos ${patrulla.filter(b => b.dormido === 1).length}`);
+  e = ga(302); e.heroe.x = e.heroe.px = 2400; corre(e, 1);
+  const g0 = e.borrados.filter(b => b.grupo === 0), dm = () => g0.reduce((t, b) => t + Math.hypot(b.x - e.heroe.x, b.y - e.heroe.y), 0) / (g0.length || 1), da = dm(); corre(e, 1); const db = dm();
+  prueba("Al verle, el grupo entero despierta y persigue", g0.length === 4 && g0.every(b => b.dormido === 0) && db < da - 50, `${g0.map(b => b.dormido).join(",")}; de ${da.toFixed(0)} a ${db.toFixed(0)} u`);
+  const g1 = e.borrados.filter(b => b.grupo === 1);
+  prueba("…y los otros grupos siguen dormidos", g1.length === 3 && g1.every(b => b.dormido === 1));
+  e = ga(303); corre(e, 1); const gq = e.borrados.filter(b => b.grupo === 0);
+  if (gq.length) M.RTC.hiere(e, gq[0], 1, 1, 0);
+  prueba("Al recibir un golpe despierta su grupo", gq.length === 4 && gq.every(b => b.dormido === 0) && e.borrados.filter(b => b.grupo === 1).every(b => b.dormido === 1), gq.map(b => b.dormido).join(","));
+  /* un guardia dormido que toca al héroe no le pega: despierta con su grupo */
+  e = ga(305); e.ia.gu[0].t = 99; const gt = e.borrados.filter(b => b.grupo === 0), hp0 = e.heroe.hp; e.heroe.inv = 0;
+  gt[0].x = gt[0].px = e.heroe.x + gt[0].r + e.heroe.r; gt[0].y = gt[0].py = e.heroe.y; gt[0].cd = 0; M.paso(e, {});
+  prueba("Un guardia dormido que toca al héroe no le pega y despierta a su grupo", gt.length === 4 && e.heroe.hp === hp0 && !(gt[0].emb > 0) && gt.every(b => b.dormido === 0), `vida ${hp0} → ${e.heroe.hp}, zarpazo ${gt[0].emb > 0 ? "sí" : "no"}, dormidos ${gt.map(b => b.dormido).join(",")}`);
+  /* uno que despierta no arrastra la cuenta vieja de «sin avanzar»: no se retira en los primeros segundos */
+  e = ga(304); corre(e, 1); const gs = e.borrados.filter(b => b.grupo === 0);
+  gs.forEach(b => { b.vel = 0; b.ref = {x: b.x, y: b.y, t: -100}; });
+  if (M.RTI.despierta) M.RTI.despierta(e, 0); corre(e, 5);
+  prueba("Al despertar no se retira enseguida por la cuenta vieja", gs.length === 4 && gs.every(b => b.dormido === 0) && gs.every(b => !b.ido), gs.map(b => b.ido || 0).join(","));
+}
+
 console.log("\n11 · Determinismo");
 {
   const corre = () => { const e = M.partida({semilla: 99}); for (let i = 0; i < 30 * 40 && !e.fin; i++) M.paso(e, {}); return [e.bajas, e.heroe.hp, e.borrados.length, e.t.toFixed(2)].join("|"); };
   const a = corre(), b = corre();
   prueba("La misma semilla repite exactamente la misma partida", a === b, a);
+}
+
+console.log("\nCofres que vuelven (2026-12-07)");
+{
+  const K = R.COFRES;
+  M.RTM.MAPAS.push({id: "arena-cofres", nombre: "Arena con cofres", tam: [3000, 3000], inicio: [1500, 1500], muros: [[1000, 2000, 400, 40]], obstaculos: [], objetivos: [], cofres: [[200, 200], [2800, 200], [200, 2800]]});
+  M.RTM.MAPAS.push({id: "arena-chica", nombre: "Arena chica", tam: [1200, 1200], inicio: [600, 600], muros: [], obstaculos: [], objetivos: [], cofres: [[100, 100]]});
+  const cof = (s, id = "arena-cofres") => { const e = M.partida({semilla: s, mapa: id}); e.heroe.hp = e.heroe.hpMax = 1e9; e.borrados.length = 0; return e; };
+  const corre = (e, s) => { for (let i = 0; i < Math.round(30 * s); i++) M.paso(e, {}); };
+  let e = cof(1); const c0 = e.cofres[0]; c0.abierto = 1; c0.vuelve = K.vuelve;
+  corre(e, 59); const a59 = c0.abierto; corre(e, 2);
+  prueba("Un cofre abierto se cierra otra vez a los 60 s", a59 === 1 && c0.abierto === 0 && c0.prog === 0, `a 59 s: ${a59}, a 61 s: ${c0.abierto}`);
+  let mov = 0, mal = 0, n = 0, cnt = 0;
+  for (let s = 1; s <= 200; s++) {
+    e = cof(s); const h = e.heroe, an = M.RTI.anillo(e);
+    for (const c of e.cofres) { c.abierto = 1; c.vuelve = .5; }
+    const ant = e.cofres.map(c => [c.x, c.y]); corre(e, 1);
+    if (e.cofres.length === 3) cnt++;
+    e.cofres.forEach((c, i) => {
+      if (c.x === ant[i][0] && c.y === ant[i][1]) return;
+      mov++;
+      const ok = M.RTI.libre(e, c.x, c.y) && Math.hypot(c.x - h.x, c.y - h.y) > an.cerca && !M.RTI.aLaVista(e, c.x, c.y) && e.cofres.every(o => o === c || Math.hypot(c.x - o.x, c.y - o.y) > K.separa);
+      if (!ok) mal++;
+    });
+    n += 3;
+  }
+  prueba("Unos vuelven en su sitio y otros cambian (35-65 %)", mov / n > .35 && mov / n < .65, `${(100 * mov / n).toFixed(1)} % de ${n}`);
+  prueba("Nunca vuelve a la vista, en un muro ni a menos de 900 u de otro cofre", mov > 0 && mal === 0, `${mal} malos de ${mov}`);
+  prueba("El número de cofres nunca cambia", cnt === 200, cnt + " de 200 con 3 cofres");
+  M.RTM.MAPAS.push({id: "arena-mil", nombre: "Arena mil", tam: [1000, 1000], inicio: [500, 500], muros: [], obstaculos: [], objetivos: [], cofres: [[100, 100]]});
+  const m0 = K.mueve; K.mueve = 1;
+  e = cof(3, "arena-mil"); const cc = e.cofres[0]; const px = cc.x, py = cc.y; let sitio = true;
+  for (let r = 0; r < 20; r++) { cc.abierto = 1; cc.vuelve = .1; corre(e, .2); if (cc.abierto || cc.x !== px || cc.y !== py) sitio = false; }
+  K.mueve = m0;
+  prueba("Si no hay sitio lejos, vuelve en el suyo (arena 1000 × 1000, mueve=1)", sitio, `en ${cc.x.toFixed(0)},${cc.y.toFixed(0)}`);
+  e = cof(7); const c2 = e.cofres[0]; e.heroe.x = e.heroe.px = c2.x; e.heroe.y = e.heroe.py = c2.y; c2.abierto = 1; c2.vuelve = K.vuelve;
+  K.mueve = 0; corre(e, 61); const encima = c2.abierto; e.heroe.x = e.heroe.px = c2.x + 600; corre(e, 1.2); K.mueve = m0;
+  prueba("Un cofre no reaparece encima del héroe; se cierra al apartarse", encima === 1 && c2.abierto === 0, `encima ${encima}, después ${c2.abierto}`);
+  /* REVISIÓN (2026-12-07): si su sitio se ve, se llena ahí aunque toque moverse */
+  K.mueve = 1; e = cof(8); const cv = e.cofres[0]; cv.x = e.heroe.x + 400; cv.y = e.heroe.y; cv.abierto = 1; cv.vuelve = .1; corre(e, .5); K.mueve = m0;
+  prueba("Un cofre que se ve no desaparece: vuelve en su sitio", cv.abierto === 0 && cv.x === e.heroe.x + 400 && cv.y === e.heroe.y, `en ${cv.x.toFixed(0)},${cv.y.toFixed(0)}`);
+  /* …y al moverse nunca cae en la salida, el círculo del jefe ni la zona de un objetivo */
+  M.RTM.MAPAS.push({id: "arena-zonas", nombre: "Arena con zonas", tam: [3000, 3000], inicio: [1500, 1500], muros: [], obstaculos: [], cofres: [[150, 1500]],
+    salida: {x: 500, y: 500, r: 450}, jefe: {tipo: "heraldo", x: 2500, y: 500, r: 450},
+    objetivos: [{id: "t", mision: "principal", tipo: "tomar", texto: "Toma", x: 2500, y: 2500, r: 450, seg: 999}, {id: "r", mision: "secundaria", tipo: "recoger", texto: "Recoge", puntos: [[500, 2500]], r: 450}]});
+  { K.mueve = 1; let movZ = 0, malZ = 0;
+    for (let s = 1; s <= 200; s++) { const ez = cof(s, "arena-zonas"), c = ez.cofres[0], x0 = c.x, y0 = c.y; c.abierto = 1; c.vuelve = .1; corre(ez, .3);
+      if (c.x === x0 && c.y === y0) continue; movZ++;
+      const enZ = (x, y, r) => Math.hypot(c.x - x, c.y - y) <= r + K.radio;
+      if (enZ(500, 500, 450) || enZ(2500, 500, 450) || enZ(2500, 2500, 450) || enZ(500, 2500, 450)) malZ++; }
+    K.mueve = m0;
+    prueba("Un cofre que se mueve no cae en la salida, el círculo del jefe ni un objetivo", movZ > 50 && malZ === 0, `${malZ} malos de ${movZ}`); }
+  e = cof(5); const c1 = e.cofres[0]; e.heroe.x = e.heroe.px = c1.x; e.heroe.y = e.heroe.py = c1.y;
+  corre(e, K.seg + .5); const d1 = e.dones.cola + (e.dones.oferta ? 1 : 0) + e.dones.tiene.length;
+  const ab1 = c1.abierto, oro1 = e.botin.oro, mat1 = JSON.stringify(e.botin.m); c1.vuelve = .1; e.dones.oferta = null; e.dones.cola = 0; e.heroe.x = e.heroe.px = c1.x + 600; corre(e, 1.2);   /* se aparta: encima no se vuelve a llenar */
+  e.heroe.x = e.heroe.px = c1.x; e.heroe.y = e.heroe.py = c1.y;
+  corre(e, K.seg + .5); const d2 = e.dones.cola + (e.dones.oferta ? 1 : 0);
+  prueba("Al reabrirse da otro don", ab1 === 1 && d1 >= 1 && d2 >= 1 && e.botin.cofres === 2, `aperturas ${e.botin.cofres}, pendiente ${d2}`);
+  prueba("La primera apertura da botín y la de un cofre rellenado, solo el don (Nacho, 7-12-2026)", oro1 + Object.values(JSON.parse(mat1)).reduce((a, b) => a + b, 0) > 0 && e.botin.oro === oro1 && JSON.stringify(e.botin.m) === mat1,
+    `oro ${oro1} → ${e.botin.oro}, materiales ${mat1} → ${JSON.stringify(e.botin.m)}`);
 }
 
 console.log(`\n${bien} correctas, ${mal} fallos.\n`);

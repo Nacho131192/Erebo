@@ -206,6 +206,9 @@ const RTR={
  COFRES:{
   radio:46,   /* a esta distancia del cofre (más el radio del héroe) se va abriendo */
   seg:2,      /* segundos seguidos al lado para abrirlo; sin tirada de Voluntad */
+  /* COFRES QUE VUELVEN (DE LA CASA y PROVISIONAL, Nacho, 2026-12-07): un cofre abierto se cierra a los «vuelve» s, con probabilidad «mueve» en otro sitio
+     (fuera de pantalla, sin muro y a más de «separa» de los demás cofres; si no hay sitio, en el mismo) */
+  vuelve:60, mueve:.5, separa:900,
   /* 1d6 + los bonos de cofre del equipo (runas del Saqueador y del Tesoro, anillos). Vale la fila más alta que se alcance. */
   tabla:[{min:1,oro:10},{min:3,m:{ling:2}},{min:4,m:{ling:1,ascua:1}},{min:5,oro:20,m:{ling:1}},{min:6,oro:15,m:{esq:1}},{min:7,oro:25,m:{ascua:1,esq:1}}]
  },
@@ -226,13 +229,27 @@ const RTR={
     Se puede no coger ninguno (botón «No coger ninguno»); entonces no crecen. Esto NO se le dice al jugador.
     Decidido por Nacho (2026-12-05): los dones normales suman «pct» (10 %) y los RAROS «pctRaro» (15 %). Un don es raro si lleva raro:1;
     los cinco de prueba son normales: los raros llegan con la lista definitiva (fase 3).
+    2026-12-07 (Nacho): los dones se REPITEN hasta «maxVeces» y suman cada vez. Ocho nuevos: dan (+10 % daño), piel (−10 % daño recibido, tope 50 %),
+    regen (10 % de la vida base por minuto), rec (−10 % recarga, tope 50 %), pozo (+10 % Poder base), saqueo (+10 % de velocidad al abrir cofres),
+    hambre (2 de vida por baja, 20 por ronda y por vez; raro) y eco (15 % de repetir el ataque, tope 60 %; raro). «sirve»: poder / habil = solo se ofrece
+    a quien tiene Poder / habilidades. Cifras DE LA CASA y PROVISIONALES (Nacho, 2026-12-07).
     Lógica: rt-objetivos.js (RTO.elige); hoja: rt-ui.js (RTU.dones). Simulados al 10 y al 15 %: docs/informe-pruebas-y-simulacion.md. */
- DONES:{prueba:1,pct:.10,pctRaro:.15,min:2,max:5,oleadas:.15,L:[
+ /* cómo se escribe un número que ve el jugador: un decimal como mucho y con coma (4,5; 5) */
+ fmt:n=>String(Math.round(n*10)/10).replace(".",","),
+ DONES:{prueba:1,pct:.10,pctRaro:.15,min:2,max:5,oleadas:.15,maxVeces:5,L:[
   {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
   {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+10 % de tu Esquiva base."},
   {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
   {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+10 % de tu Acierto base."},
-  {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."}]},
+  {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
+  {id:"dan",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
+  {id:"piel",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
+  {id:"regen",n:"Sangre lenta",desc:"Tu cuerpo recuerda cómo cerrarse.",txt:"Recuperas cada minuto un 10 % de tu vida base."},
+  {id:"rec",n:"Memoria viva",desc:"Lo aprendido vuelve antes a la mano.",txt:"−10 % de recarga en tus habilidades y hechizos (hasta −50 %).",sirve:"habil"},
+  {id:"pozo",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
+  {id:"saqueo",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
+  {id:"hambre",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
+  {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1}]},
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
@@ -283,10 +300,23 @@ const RTR={
  /* Si la compañía está vacía, se juega con este (misma forma que un héroe de la Taberna). */
  HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,cal:4,def:4,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
  APARICION:{
-  tope:200,       /* nunca hay más Borrados vivos que estos */
+  tope:400,       /* nunca hay más Borrados vivos que estos. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
   dura:.9,        /* segundos que tarda en formarse la mancha antes de moverse */
-  cerca:780,      /* las oleadas «alrededor» salen en un anillo entre cerca y lejos del héroe: justo fuera de la pantalla */
-  lejos:1000
+  margen:60,      /* las oleadas «alrededor» salen a media diagonal de pantalla + este margen del héroe (fuera de la vista). DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+  pantallas:2,    /* …y hasta esa distancia más una pantalla (media diagonal) más: el anillo llega a 2 pantallas. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+  figura:120,     /* holgura alrededor de la vista: a menos de esto del borde un Borrado o un cofre ya asoma. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+  retira:{        /* REZAGADOS: se retiran y sale otro del mismo tipo en el anillo. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+   quieto:8,      /* segundos fuera de pantalla sin avanzar… */
+   avance:60,     /* …se cuenta como avanzar si se aleja al menos esto (unidades) del punto de referencia */
+   pantallas:3,   /* a más de estas pantallas (media diagonal) del héroe se retira sin esperar */
+   cada:1         /* se comprueba una vez cada tantos segundos */
+  },
+  guardias:{      /* GUARDIAS dormidos desde el principio: solo persiguen si ven al héroe (IA.vista, sin muros) o les golpean. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+   quietos:4,     /* grupos quietos por zona: estandarte, templo y dos centros de barrio */
+   patrullas:3,   /* grupos que van y vienen entre 2-3 centros de barrio por los caminos */
+   n:[3,5],       /* Borrados por grupo, entre estos dos */
+   velPatrulla:.5 /* la patrulla anda a esta parte de su velocidad */
+  }
  },
  IA:{
   cadaRuta:6,     /* cada cuántos pasos se recalcula el mapa de rutas (6 pasos = 5 veces por segundo) */

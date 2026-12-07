@@ -37,7 +37,11 @@ function cierraMapa(){if(!RTMA.abierto())return;RTMA.cierra();RT.sigue()}
 /* la lógica es de rt-mundo.js; aquí solo se pone al día la interfaz */
 /* DONES DE PRUEBA: si la lógica ha preparado una oferta, se pausa y se enseña la hoja (una sola vez por oferta) */
 let donV=-1;
-function paso(est,dt,ent){RTM.paso(est,dt,ent);
+/* lo que se ve, en unidades de mundo: de ahí sale el anillo de aparición (RTI.anillo) */
+/* el tamaño de la pantalla y el trozo del mundo que se pinta de verdad (cámara inclinada, adelantada y recortada en los bordes): para que nada aparezca a la vista */
+function pantalla(est){const v=typeof RTD!=="undefined"&&RTD.vista&&RTD.vista();if(v&&v.W>0&&v.H>0&&v.esc>0)est.pantalla={w:v.W/v.esc,h:v.H/v.esc};
+ const o=v&&v.ojo;if(o&&o.vw>0&&o.vh>0)est.vista={x0:o.x0,y0:o.y0,vw:o.vw,vh:o.vh}}
+function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
  if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTA.oye(est);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}

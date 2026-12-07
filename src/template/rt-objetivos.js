@@ -24,46 +24,77 @@ function inicia(est){const m=est.mapa,s=m.salida;
  est.obj={L:D.map(d=>({d,id:d.id,mis:d.mision||"principal",estado:d.tras?"espera":"activo",prog:0,dentro:false,cog:d.puntos?d.puntos.map(()=>0):null,tOl:0})),
   principal:false,salida:s?{x:s.x,y:s.y,r:s.r,texto:s.texto||"Vuelve a la salida",activa:false}:null,ver:0};
  est.factorOleadas=1;est.aviso=null;
- est.cofres=(m.cofres||[]).map(p=>({x:p[0],y:p[1],abierto:0,prog:0}));est.botin={oro:0,m:{ling:0,ascua:0,esq:0},cofres:0};
+ est.cofres=(m.cofres||[]).map(p=>({x:p[0],y:p[1],abierto:0,prog:0,vuelve:0}));est.botin={oro:0,m:{ling:0,ascua:0,esq:0},cofres:0};
  /* DONES DE PRUEBA (2026-12-05): la base del héroe al empezar (los dones suman un % de ella), los que tiene, los pendientes de ofrecer y la oferta abierta */
- const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1},tiene:[],cola:0,oferta:null,ver:0};
+ const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
   for(let i=n0;i<est.borrados.length;i++)est.borrados[i].enc=o.id;o.total=est.borrados.length-n0}}
 /* fase 8: lo que guarda un cofre. Devuelve el texto del aviso */
 const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
 const lista=(oro,m)=>(oro?[oro+" de oro"]:[]).concat(["ling","ascua","esq"].filter(k=>m&&m[k]).map(k=>m[k]+" "+MAT[k][m[k]===1?0:1])).join(", ");
+/* ¿(x,y) cae en un círculo que no es para cofres? salida, círculo que llama al jefe y zonas de objetivos y encargos (su radio + el del cofre) */
+function vetado(est,x,y){const K=RTR.COFRES.radio,O=est.obj,s=O.salida,j=est.mapa.jefe,en=(p,r)=>p&&p.x!=null&&r>0&&Math.hypot(x-p.x,y-p.y)<=r+K;
+ if(en(s,s&&s.r)||en(j,j&&j.r))return true;
+ for(const o of O.L){const d=o.d;if(en(d,d.r))return true;if(d.puntos&&d.puntos.some(p=>Math.hypot(x-p[0],y-p[1])<=(d.r||30)+K))return true}
+ return false}
+/* un cofre abierto se vuelve a llenar; con probabilidad «mueve» (se tira una vez por vuelta) cambia de sitio si el suyo no se ve:
+   a otro fuera de la vista, libre, lejos de los otros cofres y fuera de salida, jefe y objetivos. Si su sitio se ve, se llena ahí mismo */
+function reabre(est,c){const K=RTR.COFRES,m=est.mapa,h=est.heroe;
+ if(c.mueve==null)c.mueve=est.azar()<K.mueve?1:0;
+ if(c.mueve&&!RTI.aLaVista(est,c.x,c.y)){const cerca=RTI.anillo(est).cerca;
+  for(let i=0;i<60;i++){const x=30+est.azar()*(m.tam[0]-60),y=30+est.azar()*(m.tam[1]-60);
+   if(Math.hypot(x-h.x,y-h.y)>cerca&&!RTI.aLaVista(est,x,y)&&RTI.libre(est,x,y)&&!vetado(est,x,y)&&est.cofres.every(o=>o===c||Math.hypot(x-o.x,y-o.y)>K.separa)){c.x=x;c.y=y;break}}}
+ /* nunca reaparece encima del héroe: si sigue ahí, se aplaza y se reintenta cada segundo (sin volver a tirar «mueve») */
+ if(Math.hypot(h.x-c.x,h.y-c.y)<=K.radio+h.r){c.vuelve=1;return}
+ c.abierto=0;c.prog=0;c.vuelve=0;c.mueve=null;c.relleno=1;est.obj.ver++}
+/* Nacho (2026-12-07): un cofre que ya se había abierto y ha vuelto solo da un don, sin oro ni materiales (para que no se pueda granjear el botín) */
 function abre(est,c){const R=RTR.COFRES,q=est.bonos||{},mas=(q.chest||0)+(q.chestBig?1:0),d=()=>1+Math.floor(est.azar()*6);
+ if(c.relleno){est.botin.cofres++;c.abierto=1;c.vuelve=R.vuelve;est.obj.ver++;
+  est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: un don");if(est.dones)est.dones.cola++;return}
  let t=d();if(q.chestRe)t=Math.max(t,d());t+=mas;let f=R.tabla[0];for(const x of R.tabla)if(t>=x.min)f=x;
- const B=est.botin;B.oro+=f.oro||0;for(const k in f.m||{})B.m[k]+=f.m[k];B.cofres++;c.abierto=1;est.obj.ver++;
+ const B=est.botin;B.oro+=f.oro||0;for(const k in f.m||{})B.m[k]+=f.m[k];B.cofres++;c.abierto=1;c.vuelve=RTR.COFRES.vuelve;est.obj.ver++;
  est.fx.push({tipo:"salpica",x:c.x,y:c.y,sem:est.n,v:1,dura:.5});RTC.son(est,"cofre",c.x,c.y);avisa(est,"Cofre: "+lista(f.oro,f.m));if(est.dones)est.dones.cola++}
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
 function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est.dones.cola++;avisa(est,"Cumplido: "+o.d.texto);RTC.son(est,"cumplido",est.heroe.x,est.heroe.y);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
+/* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
+const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5],ac:["acierto",1],esq:["esquiva",()=>RTR.EQUIPO.esquivaTope]},
+ tope=id=>{const t=TOPE[id][1];return typeof t==="function"?t():t},lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
 /* DONES DE PRUEBA: si hay alguno pendiente y no hay oferta abierta, se preparan entre min y max de los que aún no tiene.
    La vista (expedicion.js) ve est.dones.oferta, pausa y enseña la hoja; al elegir llama a RTO.elige. */
 function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=0)return;
- const libres=R.L.filter(d=>!D.tiene.includes(d.id));if(!libres.length){D.cola=0;return}D.cola--;
+ const h=est.heroe,veces=id=>D.tiene.filter(x=>x===id).length,
+  libres=R.L.filter(d=>veces(d.id)<(R.maxVeces||1)&&!lleno(h,d.id)&&(d.sirve!=="poder"||h.pwMax>0)&&(d.sirve!=="habil"||(h.todas||[]).some(s=>s.d.rec>0)));   /* se repiten hasta maxVeces; los de Poder y habilidad, solo a quien los usa */
+ if(!libres.length){D.cola=0;return}D.cola--;
  const n=R.min+Math.floor(est.azar()*(R.max-R.min+1));D.oferta=libres.map(d=>[est.azar(),d]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1].id);D.ver++}
-/* aplica el don elegido: suma «pct» de la estadística BASE (no de lo que ya lleva sumado) */
+/* aplica el don elegido: suma «pct» de la estadística BASE (no de lo que ya lleva sumado). Cada vez que se repite suma otra vez */
 function elige(est,id){const D=est.dones,R=RTR.DONES;
  if(id==="ninguno"&&D&&D.oferta){D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Sin don");return true}   /* «No coger ninguno»: no hay don y las oleadas no crecen */
  const d=R&&R.L.find(x=>x.id===id);if(!D||!d||!D.oferta||!D.oferta.includes(id))return false;
  const h=est.heroe,B=D.base,k=d.raro?(R.pctRaro||R.pct):R.pct;   /* los raros suben más (Nacho, 2026-12-05) */
  if(id==="vida"){const m=Math.round(B.hp*k);h.hpMax+=m;h.hp=Math.min(h.hpMax,h.hp+m)}
- else if(id==="esq")h.esquiva=Math.min(RTR.EQUIPO.esquivaTope,(h.esquiva||0)+B.esq*k);
+ else if(id==="esq")h.esquiva=Math.min(tope("esq"),(h.esquiva||0)+B.esq*k);
  else if(id==="atq")h.kAtq=(h.kAtq||1)+B.atq*k;
- else if(id==="ac")h.acierto=Math.min(1,(h.acierto||0)+B.ac*k);
+ else if(id==="ac")h.acierto=Math.min(tope("ac"),(h.acierto||0)+B.ac*k);
  else if(id==="vel")h.kEq=(h.kEq||1)+B.vel*k;
+ else if(id==="dan")h.kDan=(h.kDan||1)+k;
+ else if(id==="piel")h.kPiel=Math.min(tope("piel"),(h.kPiel||0)+k);
+ else if(id==="regen")h.regen=(h.regen||0)+B.hp*k/60;
+ else if(id==="rec")h.kRec=Math.min(tope("rec"),(h.kRec||0)+k);
+ else if(id==="pozo"){const m=Math.max(1,Math.round(B.pw*k));h.pwMax+=m;h.pw+=m}   /* siempre enteros: el Poder se pinta en gotas */
+ else if(id==="saqueo")h.kSaq=(h.kSaq||1)+k;
+ else if(id==="hambre")h.hambre=(h.hambre||0)+1;
+ else if(id==="eco")h.eco=Math.min(tope("eco"),(h.eco||0)+(R.pctRaro||.15));   /* 15 % por vez */
  D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);return true}
 /* oleadas: cada don elegido trae RTR.DONES.oleadas más Borrados en cada oleada (mapa y objetivos) */
 const masDones=est=>1+(est.dones&&RTR.DONES?est.dones.tiene.length*(RTR.DONES.oleadas||0):0);
-const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,L:D.oferta.map(id=>R.L.find(x=>x.id===id))}};
+const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
 function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,R=RTR.OBJETIVOS;
- for(const c of est.cofres){if(c.abierto)continue;const K=RTR.COFRES;
-  if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt;if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
+ for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
+  if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
  for(const o of O.L){if(o.estado!=="activo")continue;const d=o.d;
   if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro;o.dentro=dentro(h,d.x,d.y,d.r);
    if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
@@ -86,14 +117,16 @@ function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({text
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
  const s=f("secundaria"),j=RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
  const C=est.cofres||[];
- return{principal:p,secundaria:s,encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o),gr:o.d.gr})),cofres:C.length?{n:C.filter(c=>c.abierto).length,total:C.length}:null,
-  dones:est.dones&&RTR.DONES?est.dones.tiene.map(id=>(RTR.DONES.L.find(x=>x.id===id)||{}).n):[]}}
+ return{principal:p,secundaria:s,encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o),gr:o.d.gr})),cofres:C.length?{n:est.botin.cofres,total:C.length}:null,
+  dones:est.dones&&RTR.DONES?agrupa(est.dones.tiene):[]}}
+/* los dones que tiene, juntos: «Paso ligero ×2» */
+function agrupa(L){const c=new Map;for(const id of L)c.set(id,(c.get(id)||0)+1);return[...c].map(([id,n])=>((RTR.DONES.L.find(x=>x.id===id)||{}).n||id)+(n>1?" ×"+n:""))}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
  const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada")s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
  /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
  const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
-  cofres:{n:C.filter(c=>c.abierto).length,total:C.length},botin:est.botin,lista}}
+  cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
 return{inicia,paso,modelo,resumen,elige,oferta,masDones};
 })();

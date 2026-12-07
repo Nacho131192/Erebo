@@ -67,7 +67,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
  const conImp=d.ef.some(o=>o.k==="impactos"),pr=hech?h.buffs.filter(b=>(b.hechAp&&conImp)||(b.hechAlc&&d.alc)||b.hechPoder):[];
  let t=null;if(d.alc){t=blanco(est,(d.alc+(hech&&h.eq?h.eq.spellRange||0:0)+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}
  /* se paga y empieza la recarga */
- if(d.coste)h.pw-=d.coste;s.cd=d.rec;if(hech)for(const o of h.todas)if(o.d.tipo==="hechizo"&&o.cd<d.rec)o.cd=d.rec;
+ if(d.coste)h.pw-=d.coste;const rec=d.rec*(1-(h.kRec||0));s.cd=rec;if(hech)for(const o of h.todas)if(o.d.tipo==="hechizo"&&o.cd<rec)o.cd=rec;   /* Memoria viva: kRec acorta también la recarga común de hechizos */
  const ap=pr.reduce((a,b)=>a+(b.hechAp||0),0);h.golpe=1;est.hab.ver++;
  RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,hech?"hechizo":"habilidad",h.x,h.y);
  if(t)fx(est,{tipo:"rayo",x:t.x,y:t.y,x0:h.x,y0:h.y,tono:d.tono,sem:est.n,m:420,v:1,dura:.45});
@@ -79,7 +79,7 @@ function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!
    fx(est,{tipo:"onda",x:t.x,y:t.y,r:HB.unidad*C.pulgada+t.r,tono:d.tono,m:160,v:1,dura:.6})}
   else if(o.k==="mejora")pone(h,{n:d.n,t:HB.ronda,tono:d.tono,acCuerpo:o.acCuerpo||0,esq:o.esq||0,ap:o.ap||0,vel:o.vel||0});
   else if(o.k==="proximo")pone(h,{n:d.n,t:HB.proxima,tono:d.tono,extra:o.extra||0,hechAp:o.hechAp||0,hechAlc:o.hechAlc||0,hechPoder:o.hechPoder||0});
-  else if(o.k==="cura"){const v=Math.min(h.hpMax-h.hp,o.n*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+v,"cura")}}
+  else if(o.k==="cura"){const v=Math.min(h.hpMax-h.hp,o.n*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
  /* lo que estaba guardado para «el próximo hechizo» se gasta ahora */
  if(pr.length){if(pr.some(b=>b.hechPoder)){const g=Math.min(h.pwMax-h.pw,3+Math.floor(est.azar()*3));h.pw+=g;if(g>0)RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab")}
   h.buffs=h.buffs.filter(b=>!pr.includes(b))}}
@@ -96,7 +96,7 @@ function paso(est,dt,ent){const h=est.heroe;if(!h.todas)return;
 /* para la interfaz: Poder y estado de cada hueco */
 function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
  return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,L:h.hab.map(s=>{const d=s.d,act=h.buffs.find(b=>b.n===d.n);
-  return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec,
+  return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
 return{inicia,paso,modelo,rota,lista,texto};
 })();

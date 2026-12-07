@@ -29,7 +29,8 @@ const E=RTR.ESTADOS,esH=o===est.heroe;
 function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
  for(const n in st)if(st[n]>0){st[n]-=dt;if(st[n]>0)col=TONO[n]}
  if(st.enfermo>0&&(o.tEnf-=dt)<=0){
-  if(esH){o.tEnf=E.enfermoCada;o.hp-=C.danoEnemigo;RTC.registra(est,C.danoEnemigo,"Estado Enfermo",0);o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+C.danoEnemigo,"sangre")}
+  if(esH){o.tEnf=E.enfermoCada;const dn=Math.round(C.danoEnemigo*(1-(o.kPiel||0))*10)/10;   /* lo ponen los Borrados: Piel de corteza lo rebaja */
+   o.hp-=dn;RTC.registra(est,dn,"Estado Enfermo",0);o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+RTR.fmt(dn),"sangre")}
   else{o.tEnf=E.venenoCada;if(est.azar()<.5)RTC.hiere(est,o,1,0,0);else st.enfermo=0}}
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
@@ -69,7 +70,7 @@ function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
   case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;
   case"cura":{if(h.eq&&h.eq.noPotion){nota(est,"no puede beber");return false}if(h.hp>=h.hpMax){nota(est,"vida completa");return false}
-   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+v,"cura");return true}
+   const v=Math.min(h.hpMax-h.hp,(d.n+((h.eq||{}).potHeal||0))*C.herida);h.hp+=v;RTC.texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura");return true}
   case"poder":{if(!h.pwMax||h.pw>=h.pwMax){nota(est,h.pwMax?"Poder completo":"sin Poder que recuperar");return false}
    const g=Math.min(h.pwMax-h.pw,d.n);h.pw+=g;RTC.texto(est,h.x,h.y-h.r-40,"+"+g+" Poder","hab");return true}
   case"limpia":{if(!Object.keys(h.st).some(n=>h.st[n]>0)){nota(est,"sin estados");return false}h.st={};onda(est,h.x,h.y,60,d.tono);return true}

@@ -14,10 +14,13 @@
                     donde: "alrededor" (en un anillo fuera de la pantalla, alrededor del héroe) o "bordes" (en el borde del mapa)
                     mezcla: {tipo:peso,…} reparte los tipos al azar
      Nunca hay más de RTR.APARICION.tope vivos. El azar es el de la partida (est.azar), con semilla.
-   - En esta fase persiguen siempre, desde que aparecen (decisión de Nacho). No hacen daño: el combate es la fase 3.
-   API: RTI.inicia(est) · RTI.paso(est,dt) · RTI.crea(est,tipo,x,y) · RTI.horda(est,n). */
+       guardias:    [{x,y,r,n,mezcla,ruta?}]   (2026-12-07) grupos que salen al empezar, DORMIDOS (b.dormido=1, b.grupo). Sin ruta se quedan
+                    quietos; con ruta van y vienen por ella a RTR.APARICION.guardias.velPatrulla de su velocidad. No siguen el mapa de rutas.
+                    Despiertan todos los del grupo (RTI.despierta) si uno ve al héroe (IA.vista, sin muros) o recibe un golpe (rt-combate.js).
+   - Persiguen siempre, desde que aparecen (decisión de Nacho), salvo los guardias dormidos (2026-12-07).
+   API: RTI.inicia(est) · RTI.paso(est,dt) · RTI.crea(est,tipo,x,y) · RTI.horda(est,n) · RTI.despierta(est,grupo). */
 const RTI=(()=>{
-const CASILLA=40,LEJOS=1e9,TAU=Math.PI*2;
+const CASILLA=40,LEJOS=1e9,TAU=Math.PI*2,VISTA_CADA=.25,LLEGA=110,ATASCO=5;   /* guardias: cada cuánto miran si ven al héroe; a qué distancia del punto de ruta pasan al siguiente; segundos sin acercarse a él para darlo por hecho */
 const DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1];
 const REJ=new WeakMap();
 /* Casillas por las que no se puede pasar: las que tocan un muro o una roca, con la holgura de un Borrado. Una vez por mapa. */
@@ -62,11 +65,26 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
  return b}
 const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
-function sitio(est,donde,p){const A=RTR.APARICION,h=est.heroe,m=est.mapa,az=est.azar;
+/* LO QUE SE VE (2026-12-07): el trozo del mundo que pinta la cámara (est.vista {x0,y0,vw,vh}, lo pone expedicion.js en cada paso: ya recortado en
+   los bordes del mapa, con la cámara inclinada y su adelanto). Sin él (Node): est.pantalla (o 1280 × 720) centrada en el héroe, con el alto
+   estirado como la cámara inclinada (KY de rt-pintura.js) y agrandada por el adelanto de la cámara. w,h = tamaño de la vista sin ese agrandado */
+const KY=.62;
+function vista(est){const v=est&&est.vista,H=est&&est.heroe||{x:0,y:0};
+ /* la de la cámara vale si el héroe está dentro (si no, es de un cuadro viejo: de antes de pintar o de otro mapa) */
+ if(v&&v.vw>0&&v.vh>0&&H.x>=v.x0&&H.x<=v.x0+v.vw&&H.y>=v.y0&&H.y<=v.y0+v.vh)return{x0:v.x0,y0:v.y0,vw:v.vw,vh:v.vh,w:v.vw,h:v.vh};
+ const P=est&&est.pantalla,w=P&&P.w>0?P.w:1280,h=(P&&P.h>0?P.h:720)/KY,a=RTR.CAMARA.adelanto;
+ return{x0:H.x-w/2-a,y0:H.y-h/2-a,vw:w+2*a,vh:h+2*a,w,h}}
+/* ¿se ve (x,y)? con «marg» de holgura para que no asome ni media figura (por defecto RTR.APARICION.figura) */
+function aLaVista(est,x,y,marg){const v=vista(est),m=marg==null?RTR.APARICION.figura:marg;return x>v.x0-m&&x<v.x0+v.vw+m&&y>v.y0-m&&y<v.y0+v.vh+m}
+/* ANILLO DE APARICIÓN (de la casa, 2026-12-07): una «pantalla» (u) = media diagonal de la vista. Sale a una pantalla (más el margen) del héroe y hasta 1-2 pantallas;
+   además, nunca en un punto a la vista (sitio lo descarta) */
+function anillo(est){const v=vista(est),u=Math.hypot(v.w,v.h)/2,cerca=u+RTR.APARICION.margen;return{u,cerca,lejos:cerca+u*(RTR.APARICION.pantallas-1)}}
+function sitio(est,donde,p){const A=anillo(est),h=est.heroe,m=est.mapa,az=est.azar;
  for(let k=0;k<40;k++){let x,y;
   if(donde==="punto"){const a=az()*TAU,d=Math.sqrt(az())*(p.r||60);x=p.x+Math.cos(a)*d;y=p.y+Math.sin(a)*d}
   else if(donde==="bordes"){const l=az()*4|0,u=az();x=l===0?40:l===1?m.tam[0]-40:40+u*(m.tam[0]-80);y=l===2?40:l===3?m.tam[1]-40:40+u*(m.tam[1]-80)}
   else{const a=az()*TAU,d=A.cerca+az()*(A.lejos-A.cerca);x=h.x+Math.cos(a)*d;y=h.y+Math.sin(a)*d}
+  if(donde!=="punto"&&aLaVista(est,x,y))continue;   /* «alrededor» y «bordes»: nunca dentro de la pantalla */
   if(libre(est,x,y))return[x,y]}
  return null}
 function tipoDe(est,o){if(!o.mezcla)return o.enemigo||"errante";let t=0;for(const k in o.mezcla)t+=o.mezcla[k];let r=est.azar()*t;for(const k in o.mezcla){r-=o.mezcla[k];if(r<=0)return k}return"errante"}
@@ -76,9 +94,46 @@ function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"a
 
 function inicia(est){const m=est.mapa;
  est.ia={rj:rejilla(m),tRuta:0,cuenta:0,ol:(m.oleadas||[]).map(o=>({o,prox:o.t||0,k:0})),ap:(m.apariciones||[]).map(a=>({a,hecho:false}))};
+ /* GUARDIAS (ya formados): en corro alrededor de su punto (si el hueco no vale, al azar dentro de su radio); cuentan para el tope */
+ est.ia.gu=(m.guardias||[]).map((G,i)=>{const L=[],n=G.n||1,rr=(G.r||60)*.7;
+  for(let k=0;k<n;k++){const a=k/n*TAU;let x=G.x+Math.cos(a)*rr,y=G.y+Math.sin(a)*rr;
+   if(!libre(est,x,y)){const s=sitio(est,"punto",G);if(s){x=s[0];y=s[1]}else{x=G.x;y=G.y}}
+   const b=crea(est,tipoDe(est,G),x,y);if(!b)break;b.nace=b.brote=0;b.dormido=1;b.grupo=i;   /* ya formados: estaban ahí antes de llegar el héroe */
+   if(G.ruta&&G.ruta.length>1){b.ruta=G.ruta;b.tramo=1;b.ox=x-G.x;b.oy=y-G.y;b.tt=0;b.mej=LEJOS}L.push(b)}
+  return{L,dormido:1,t:(i%5)*VISTA_CADA/5}});
  rutas(est)}
+/* despierta a todo un grupo de guardias: desde ahora persiguen como los demás. La cuenta de rezagados empieza de cero (no arrastra la de antes) */
+function despierta(est,grupo){const G=est.ia&&est.ia.gu&&est.ia.gu[grupo];if(!G||!G.dormido)return;G.dormido=0;
+ for(const b of G.L){b.dormido=0;b.ref=null}}
+/* ¿algún guardia de un grupo dormido ve al héroe? Cada grupo mira unas pocas veces por segundo, no cada paso */
+function vigila(est,dt){const ia=est.ia,h=est.heroe,V=RTR.IA.vista;
+ for(let i=0;i<ia.gu.length;i++){const G=ia.gu[i];if(!G.dormido||(G.t-=dt)>0)continue;G.t+=VISTA_CADA;
+  for(const b of G.L){if(b.muerto||b.nace>0)continue;const d=Math.hypot(h.x-b.x,h.y-b.y);if(d<V&&despejado(ia.rj,b.x,b.y,h.x,h.y,d)){despierta(est,i);break}}}}
+/* un guardia dormido: quieto, o (patrulla) hacia el punto de su ruta que toca, con su sitio en el grupo; va y vuelve por la ruta */
+function ronda(est,e,dt,gi){let ux=0,uy=0,v=0;
+ if(e.ruta){const R=e.ruta,n=R.length,c=2*n-2,k=e.tramo%c,p=R[k<n?k:c-k],tx=p[0]+e.ox-e.x,ty=p[1]+e.oy-e.y,tl=Math.hypot(tx,ty)||1e-6,dp=Math.hypot(p[0]-e.x,p[1]-e.y);
+  if(dp<e.mej-20){e.mej=dp;e.tt=0}else e.tt+=dt;   /* atascado contra un muro: pasa al siguiente punto */
+  if(dp<LLEGA||e.tt>ATASCO){e.tramo=(e.tramo+1)%c;e.tt=0;e.mej=LEJOS}
+  else{ux=tx/tl;uy=ty/tl;v=e.vel*RTR.APARICION.guardias.velPatrulla*Math.max(0,RTS.velB(est,e))}}
+ e.ux=ux;e.uy=uy;e.tap=0;e.fren=v?0:1;
+ e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
+ if(Math.hypot(e.vx,e.vy)>12){let d=Math.atan2(e.vy,e.vx)-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
+/* REZAGADOS (de la casa, 2026-12-07): uno que queda a más de 3 pantallas, o 8 s fuera de pantalla sin avanzar 60 u, se retira sin contar como baja
+   (muerto+ido: lo barre rt-combate como a cualquier muerto, pero sin sonido ni efecto) y sale otro igual en el anillo. No se toca al jefe, a sus llamados,
+   a los señalados de un encargo ni a los dormidos (guardias); con el jefe en lucha, a nadie. */
+function retira(est,dt){const ia=est.ia,K=RTR.APARICION.retira;ia.tRet=(ia.tRet||0)+dt;if(ia.tRet<K.cada)return;ia.tRet=0;
+ if(est.jefe&&est.jefe.estado==="lucha")return;
+ const h=est.heroe,lejos=K.pantallas*anillo(est).u,R=[];
+ for(const b of est.borrados){if(b.muerto||b.jefe||b.llamado||b.enc||b.dormido||b.nace>0)continue;
+  const d=Math.hypot(b.x-h.x,b.y-h.y);
+  if(d>lejos){R.push(b);continue}
+  if(aLaVista(est,b.x,b.y)){b.ref=null;continue}   /* a la vista: se reinicia la cuenta */
+  if(!b.ref||Math.hypot(b.x-b.ref.x,b.y-b.ref.y)>=K.avance)b.ref={x:b.x,y:b.y,t:est.t-K.cada};
+  else if(est.t-b.ref.t>=K.quieto)R.push(b)}
+ for(const b of R){b.muerto=1;b.ido=1;const s=sitio(est,"alrededor")||sitio(est,"bordes");if(s)crea(est,b.tipo,s[0],s[1])}}
 function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /* h: a quién persiguen (el héroe o un señuelo, fase 6c) */
  if(--ia.tRuta<=0){ia.tRuta=I.cadaRuta;rutas(est)}
+ retira(est,dt);vigila(est,dt);
  /* quién aparece ahora */
  for(const x of ia.ap)if(!x.hecho&&est.t>=(x.a.t||0)){x.hecho=true;suelta(est,x.a,x.a.n||1,"punto",x.a)}
  /* mientras pelea un jefe, las oleadas del mapa se paran (su reloj también) y solo llegan los Borrados que llama él */
@@ -89,6 +144,7 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
  const gi=1-Math.exp(-I.giro*dt),{cols,fil,bloq,dist}=g;
  for(const e of est.borrados){e.px=e.x;e.py=e.y;e.pang=e.ang;
   if(e.nace>0){e.nace-=dt;e.brote=Math.max(0,e.nace/RTR.APARICION.dura);continue}
+  if(e.dormido){ronda(est,e,dt,gi);continue}   /* guardias que aún no han visto al héroe */
   const hx=h.x-e.x,hy=h.y-e.y,dh=Math.hypot(hx,hy)||1e-6;let ux=hx/dh,uy=hy/dh,v=e.vel;
   /* fase 6a · Etéreo (de la casa): cada cierto tiempo se desvanece y reaparece unas pulgadas más cerca del héroe; después anda más despacio un momento */
   if(e.lento>0){e.lento-=dt;v*=RTR.REGLAS.etereoLento}
@@ -113,5 +169,5 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
-return{CASILLA,inicia,paso,crea,suelta,horda,rejilla};
+return{CASILLA,inicia,paso,crea,suelta,horda,rejilla,anillo,vista,aLaVista,retira,despierta,libre};
 })();

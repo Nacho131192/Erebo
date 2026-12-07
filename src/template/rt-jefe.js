@@ -35,7 +35,7 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */
 function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
- if(her){h.hp-=her*J.dano;RTC.registra(est,her*J.dano,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+her*J.dano,"sangre",1)}
+ if(her){const dn=Math.round(her*J.dano*(1-(h.kPiel||0))*10)/10;h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
 /* ¿el héroe está dentro del aviso? */
@@ -63,7 +63,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  if(B.estado!=="lucha")return;
  const e=B.e;B.t+=dt;
  /* ha caído: se deshace en tinta y desaparece */
- if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;RTC.son(est,"jefeIdo",e.x,e.y);
+ if(e.muerto||e.hp<=0){B.estado="ido";B.e=null;est.avisos.length=0;for(const b of est.borrados)b.llamado=0;   /* sin él, los que llamó ya pueden retirarse como rezagados */est.aviso={txt:"El Heraldo del Umbral desaparece.",n:est.n};est.obj.ver++;RTC.son(est,"jefeIdo",e.x,e.y);
   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
  if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
  if(e.nace>0)return;
@@ -76,7 +76,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  e.para=0;
  const dx=h.x-e.x,dy=h.y-e.y,dist=Math.hypot(dx,dy)||1,ang=Math.atan2(dy,dx);
  /* fase 2: llama Borrados */
- if(f>=2&&B.cdLlama<=0){B.cdLlama=J.llama.cada;RTI.suelta(est,{mezcla:J.llama.mezcla},J.llama.n,"alrededor")}
+ if(f>=2&&B.cdLlama<=0){B.cdLlama=J.llama.cada;{const n0=est.borrados.length;RTI.suelta(est,{mezcla:J.llama.mezcla},J.llama.n,"alrededor");for(let i=n0;i<est.borrados.length;i++)est.borrados[i].llamado=1}}   /* llamado: los que trae él no se retiran como rezagados */
  /* fase 3: se desvanece y reaparece a unos pasos del héroe */
  if(f>=3&&B.cdSalto<=0&&dist>J.hoz.r){B.cdSalto=J.salto.cada;for(let i=0;i<10;i++){const a=est.azar()*Math.PI*2,x=h.x+Math.cos(a)*J.salto.dist*P,y=h.y+Math.sin(a)*J.salto.dist*P;
    if([[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,x+o[0],y+o[1])))continue;
