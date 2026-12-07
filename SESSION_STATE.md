@@ -1,6 +1,13 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-12-05
+Última actualización: 2026-12-07
+
+## HECHO (sin subir) · Paladín de Nacho en el motor y animación a 8 por segundo (7-12-2026, portátil)
+
+- Nacho dibujó un paladín (`sprites.zip`: correr 4, tajo 6, luz sagrada 5 + brillo, proyectil 4, impacto 5; solo vista de lado). Originales en `assets/pruebas/paladin/` (bocetos, no se suben).
+- `tools/paladin-hoja.py` (sin Pillow) monta `src/img/rt/paladin-hoja.png` (16 × 2 celdas de 370 × 264, apoyo en x=145), y copia `luz-proyectil.png` y `luz-impacto.png`. Quita la sombra dibujada, centra las tres animaciones en el mismo apoyo y baja 9 px el fotograma 1 de correr (no pisaba el suelo).
+- `rt-pintura.js`: `FPS=8`; `OPC.figura` («paladin» por defecto; `RTP.opciones({figura:"brujo"})` vuelve al brujo); `paladin()` y `luces()` (proyectil de luz desde la punta de la espada y estallido donde acierta). La lógica del juego no cambia. 44/44 pruebas; probado en el navegador (reposo, carrera, tajo a ambos lados, luz sagrada, proyectiles).
+- **Pendiente / por decidir con Nacho:** todos los héroes salen ahora como el paladín (antes, como el brujo): falta elegir figura según la clase. El paladín no tiene vistas de frente, espalda ni diagonales, ni disparo en carrera (corriendo dispara sin gesto). Detalle en `docs/motor-tiempo-real-estado.md` (final).
 
 ## HECHO · Terreno nuevo METIDO en el generador; personajes guardados para más adelante (7-12-2026, PC grande)
 

@@ -480,3 +480,14 @@ Regenerado sin placeholders pendientes; sintaxis correcta de todos los archivos 
 - **Consumibles:** Café de centinela, Elixir del temple, Bomba de silencio, Aliento de vuelta.
 - **Estados:** Acobardado existe pero nada lo causa todavía. Ningún Borrado causa estados: hay cinco habilidades archivadas en `RTR.ARCHIVO_ENEMIGOS` para asignarlas cuando Nacho lo diga.
 - **A comprobar jugando:** Vampiro (20 puntos cada 8 s); el Etéreo del Acechador; el héroe Aturdido (se arrastra al 35 %).
+
+## Paladín dibujado por Nacho y 8 fotogramas por segundo (2026-12-07)
+
+- **Decisión de Nacho: la animación va a 8 por segundo** (`FPS=8` en `rt-pintura.js`), que es como dibujó al paladín. Antes: 12, después 6.
+- **Figura nueva: el paladín**, dibujada por Nacho (no sale de Pollinations). Solo vista de lado: se refleja según hacia dónde apunte; recto arriba o abajo conserva el lado que traía.
+- Hoja `src/img/rt/paladin-hoja.png`: 16 columnas × 2 filas de **370 × 264**, punto de apoyo en **x=145**, pies en y=240. Fila 0: 0 reposo (la guardia del tajo) · 1-4 correr · 5-10 tajo · 11-15 luz sagrada. Fila 1: el brillo de la luz (encima de la figura, sin sombra). `luz-proyectil.png` (4 de 112 × 48) y `luz-impacto.png` (5 de 112 × 112).
+- La monta `py tools/paladin-hoja.py` desde `assets/pruebas/paladin/` (los originales del zip; bocetos, solo en local). Sobre los originales: fuera la sombra de suelo dibujada (el motor echa la suya), mismo apoyo para las tres animaciones (la guardia del tajo y la de la luz estaban a 8 px una de otra) y el fotograma 1 de correr baja 9 px para que pise.
+- En el motor (`paladin()`, `luces()`): del tajo se salta la guardia (5 dibujos, 0,62 s, cabe en el ritmo de ataque de 0,7 s); la luz sagrada (4 dibujos: carga, disparo, retroceso, recuperación) solo se ve si dispara parado; el proyectil no se pinta hasta que sale de la punta de la espada, y donde desaparece con vida por delante estalla el impacto (a vez y media de velocidad). Todo es de pintura: no toca el estado del juego.
+- `OPC.figura`: «paladin» por defecto; `RTP.opciones({figura:"brujo"})` vuelve al brujo. **Por decidir:** qué héroes llevan cada figura (ahora todos salen como el paladín).
+- **Le falta al paladín** para igualar al brujo: vistas de frente, de espaldas y diagonales, y 4 dibujos de disparo en carrera.
+

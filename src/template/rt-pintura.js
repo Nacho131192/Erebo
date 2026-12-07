@@ -11,6 +11,9 @@
    HOJAS DE FOTOGRAMAS (celdas de 150 x 264; filas: lado, frente, espalda, diagonal de frente, diagonal de espaldas; las que miran a la izquierda se reflejan):
      brujo-hoja.png   24 columnas: 0 reposo · 1-8 correr · 9-14 tajo (las diagonales usan el de lado) · 15-19 disparo parado · 20-23 disparo corriendo.
                       De momento TODOS los héroes usan esta figura (solo está pintado el brujo de los Elfos oscuros).
+     paladin-hoja.png (2026-12-07, dibujado por Nacho; la monta tools/paladin-hoja.py) 16 columnas x 2 filas de 370 x 264, punto de apoyo en x=145,
+                      solo de lado: 0 reposo · 1-4 correr · 5-10 tajo · 11-15 luz sagrada; la fila 1 es el brillo de la luz, que va encima y sin sombra.
+                      luz-proyectil.png (4 de 112 x 48) y luz-impacto.png (5 de 112 x 112): su disparo y el estallido donde acierta.
      borrado-hoja.png  8 columnas: 0 reposo · 1-4 avanzar · 5-7 zarpazo. Es el Errante; el Acechador y el Capataz usan la misma figura a otro tamaño.
      borrado-fin.png   8 celdas en una fila: el Borrado se ennegrece, se encoge en una bola y se funde en el suelo.
    mancha.png: 5 pasos de 300 x 300 de la mancha de tinta de los avisos del Heraldo. suelo-a…a4.jpg: las cuatro baldosas de papel frío.
@@ -18,11 +21,11 @@
    El Heraldo sigue con su figura por código (rt-dibujo.js) hasta que se pinte.
    API: RTP.listo() · RTP.pinta(est,alfa,X), con X = lo que le presta rt-dibujo.js (lienzo, medidas y sus funciones de marcas y números). */
 const RTP=(()=>{
-const KY=.62,FPS=6,   /* fotogramas por segundo de todas las animaciones (Nacho, 2026-12-05: 12 de siempre; se probó con 8; ahora prueba con 6) */TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
+const KY=.62,FPS=8,   /* fotogramas por segundo de todas las animaciones (Nacho, 2026-12-07: 8, que es como dibujó al paladín; antes 12 y después 6) */TAU=Math.PI*2,DIR="img/rt/",CW=150,CH=264,TINTA="#1d150e";
 const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34}
 /* 9d · ACCESIBILIDAD (2026-12-05). dalt: el rojo de las marcas importantes pasa a azul intenso y llevan doble cerco.
    contraste: cercos más gruesos y opacos. quieto: sin latidos ni destello de daño. Lo pone expedicion.js con RTP.opciones(). */
-const OPC={dalt:0,contraste:0,quieto:0};
+const OPC={dalt:0,contraste:0,quieto:0,figura:"paladin"};   /* figura: "paladin" (2026-12-07) o "brujo": con qué hoja se pinta al héroe */
 const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
@@ -51,7 +54,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
-function pide(){estado=1;const L={brujo:"brujo-hoja.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
+function pide(){estado=1;const L={brujo:"brujo-hoja.png",paladin:"paladin-hoja.png",luzp:"luz-proyectil.png",luzi:"luz-impacto.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
  for(const p of PIEZAS)L[p]="piezas/"+p+".png";for(const n of SUELOS)for(const i of[1,2])L["su-"+n+"-"+i]="suelos/"+n+"-"+i+".jpg";faltan=Object.keys(L).length;
  /* de una en una y con reintentos: un servidor sencillo corta la conexión si se le piden treinta imágenes a la vez */
  const K=Object.keys(L);let i=0;const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
@@ -59,7 +62,7 @@ function pide(){estado=1;const L={brujo:"brujo-hoja.png",borrado:"borrado-hoja.p
    im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
    im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
  for(let q=0;q<3;q++)sig()}
-function prepara(){try{for(const k of["brujo","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
+function prepara(){try{for(const k of["brujo","paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
 function listo(){if(estado===0)pide();return estado===2}
 
 /* ---------- suelo: cuatro baldosas de papel frío, mezcladas ---------- */
@@ -95,6 +98,27 @@ function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.
  else if(an&&an.q==="arco"&&da<5/FPS)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
  else if(anda)col=ZAN[((paso%ZAN.length)+ZAN.length)%ZAN.length];
  celda("brujo",col,fila,x,y,TAM.heroe,ESP[d],null,0)}
+/* EL PALADÍN (2026-12-07). Solo tiene vista de lado: mira a la derecha o a la izquierda según hacia dónde apunte (recto arriba o abajo conserva el lado que traía).
+   A 8 por segundo: 4 de zancada; del tajo se salta la guardia (es el reposo) para que el golpe caiga antes y quepa en el ritmo de ataque (5 dibujos, 0,62 s);
+   la luz sagrada (carga, disparo, retroceso, recuperación) solo si dispara parado: corriendo sigue con la zancada (no hay dibujos de disparo en carrera). */
+const PAL={cw:370,ax:145,k:1.16,tajo:[6,7,8,9,10],luz:[12,13,14,15],boca:[166,123]};   /* k: más alto que el brujo en su celda; boca: punta de la espada desde el apoyo */
+function paladin(h,x,y,t){const an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
+ const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12);let col=0,luz=0;
+ if(an&&an.q==="tajo"&&da<PAL.tajo.length/FPS)col=PAL.tajo[Math.floor(da*FPS)];
+ else if(an&&an.q==="arco"&&!anda&&da<PAL.luz.length/FPS){col=PAL.luz[Math.floor(da*FPS)];luz=1}
+ else if(anda)col=1+((paso%4)+4)%4;
+ const k=TAM.heroe*PAL.k/(CH*.8),w=PAL.cw*k,al=CH*k,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D.paladin,col*PAL.cw,(f||0)*CH,PAL.cw,CH,-PAL.ax*k,-al*.93,w,al);c.restore()};
+ conSombra(x,y,pon,null);if(luz)pon(I,1)}
+/* el disparo del paladín: 4 dibujos en bucle; no se ve hasta que sale de la punta de la espada. Donde acierta (desaparece con vida por delante) estalla el impacto.
+   Solo de pintura: los que se van se apuntan aquí, sin tocar el estado del juego. */
+const LUZ_V=new Set(),LUZ_I=[];let luzEst=null;
+function luces(est,alfa,t,py){const k=TAM.heroe*PAL.k/(CH*.8),alto=PAL.boca[1]*k,P=est.proy||[];if(luzEst!==est){luzEst=est;LUZ_V.clear();LUZ_I.length=0}
+ for(const q of LUZ_V)if(P.indexOf(q)<0){LUZ_V.delete(q);if(q.vida>0)LUZ_I.push({x:q.x,y:q.y,t})}
+ for(const q of P){LUZ_V.add(q);const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,80)||Math.hypot(x-q.ox,y-q.oy)<PAL.boca[0]*k*.7)continue;
+  const a=Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)),f=Math.floor(t*FPS)&3;c.save();c.translate(x,py(y)-alto);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);
+  c.drawImage(I.luzp,f*112,0,112,48,-88*k,-24*k,112*k,48*k);c.restore()}
+ for(let i=LUZ_I.length-1;i>=0;i--){const o=LUZ_I[i],f=Math.floor((t-o.t)*FPS*1.5);if(f>4||f<0){LUZ_I.splice(i,1);continue}   /* el estallido va vez y media más deprisa: 5 dibujos en 0,4 s */
+  if(seVe(o.x,o.y,90)){const s=112*k*1.15;c.drawImage(I.luzi,f*112,0,112,112,o.x-s/2,py(o.y)-alto-s/2,s,s)}}}
 /* BORRADOS (2026-12-05: «parecen convulsionar»). Tres arreglos, solo de dibujo (no cambian la lógica):
    1) andar o estar quieto con margen: la velocidad se suaviza y hace falta pasar de 30 para echar a andar y bajar de 12 para pararse;
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
@@ -250,11 +274,11 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
- L.push({y:hy,f:()=>heroe(h,hx,py(hy),t)});
+ L.push({y:hy,f:()=>(OPC.figura==="paladin"?paladin:heroe)(h,hx,py(hy),t)});
  for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
- if(est.proy)for(const q of est.proy){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,60))continue;
+ if(OPC.figura==="paladin")luces(est,alfa,t,py);else if(est.proy)for(const q of est.proy){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,60))continue;
   c.save();c.translate(x,py(y)-40);c.rotate(Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)));c.strokeStyle=TINTA;c.lineCap="round";
   c.globalAlpha=.3;c.lineWidth=2;c.beginPath();c.moveTo(-34,0);c.lineTo(-9,0);c.stroke();c.globalAlpha=1;c.lineWidth=2.6;c.beginPath();c.moveTo(-11,0);c.lineTo(4,0);c.stroke();
   c.fillStyle=TINTA;c.beginPath();c.moveTo(10,0);c.lineTo(2,-3.4);c.lineTo(2,3.4);c.closePath();c.fill();c.restore()}
