@@ -41,7 +41,11 @@ const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tum
  /* 2026-12-06: entorno con color para los barrios (Nacho). Los árboles chocan solo por el tronco: la copa se pinta mucho más ancha que su radio */
  "arbol-seco":[8.5,.9],"arbol-otono":[8.5,.92],pino:[8,.95],arbusto:[3.6,.8],matorral:[3.8,.78],tocon:[3.4,.75],juncos:[4.2,.85],
  puesto:[4.2,.82],heno:[3.4,.8],lena:[3.8,.72],tinajas:[3.6,.78],abrevadero:[3.8,.75],espantapajaros:[4.6,.93],tienda:[4.4,.85],armero:[3.4,.9],
- catapulta:[4.2,.82],cripta:[4,.85],fuente:[3.4,.75],"farol-piedra":[3.4,.92],cristales:[3.8,.78],carreta:[4.2,.8]};
+ catapulta:[4.2,.82],cripta:[4,.85],fuente:[3.4,.75],"farol-piedra":[3.4,.92],cristales:[3.8,.78],carreta:[4.2,.8],
+ /* 2026-12-07: piezas grandes, cada una casi un bloque entero (Nacho las aprobó todas en la maqueta assets/borradores/maqueta-terreno/) */
+ molino:[3.5,.9],herreria:[4.4,.86],capilla:[3.5,.9],"carro-volcado":[4.2,.84],"arbol-retorcido":[9.3,.93],sauce:[5.8,.9],mausoleo:[3.9,.9],
+ atalaya:[4.3,.95],obelisco:[5,.93],"arco-hiedra":[4.6,.9],santuario:[4.4,.88],alquimista:[4.4,.9],barricada:[4.3,.86],noria:[3.9,.88],
+ "cabeza-gigante":[4.3,.84],sarcofago:[4.4,.86],granero:[3.8,.88],campamento:[4,.84]};
 const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
  "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO);
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
@@ -150,7 +154,8 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
    Cada suelo tiene dos baldosas (img/rt/suelos/<suelo>-1.jpg y -2.jpg) que se mezclan como las del papel frío, giradas y con el borde difuminado,
    en un bloque de SN2 × SN2 que se repite. El mapa trae qué suelo lleva cada celda (mapa.suelo, de rt-generador.js); de cada suelo se hace una
    MÁSCARA a 24 px por celda, difuminada, para que los barrios se fundan unos con otros. En cada fotograma solo se pintan los suelos que se ven. */
-const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
+const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",   /* 2026-12-07: diez más */
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
 function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+"-2"]];if(!L[0]||!L[1])return null;
  const m=Math.round(ST2*.22),S=ST2+m*2,o=lienzo(ST2*SN2,ST2*SN2),g=o.getContext("2d");
  const B=L.map(im=>{const b=lienzo(S,S),q=b.getContext("2d");q.drawImage(im,0,0,S,S);q.globalCompositeOperation="destination-in";

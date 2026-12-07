@@ -20,7 +20,8 @@
    API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
    Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
 const RTG=(()=>{
-const VERSION=6;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07) */
+const VERSION=7;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
+                      7: 18 piezas grandes y 10 suelos más; cada barrio elige su suelo entre los de su tema (2026-12-07) */
 const CELDA=480,COLS=30,FILAS=20,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
 const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
 const ANCHO_CAMINO=150;
@@ -109,6 +110,23 @@ const BLOQUES=[
  B("ruptura",1,1,[],[[190,190,28,"cristales"],[330,320,28,"cristales"],[120,370,28,"escombros"],[360,120,22,"arbol-seco"]]),
  B("mercado",2,1,[],[[180,190,44,"puesto"],[470,170,44,"puesto"],[730,200,30,"tinajas"],[720,370,44,"carreta"],[360,370,30,"lena"],[150,380,24,"barriles"]]),
  B("cuartel",2,1,[],[[170,170,44,"tienda"],[440,160,44,"tienda"],[730,180,26,"armero"],[290,360,30,"lena"],[600,350,40,"catapulta"],[830,380,26,"hoguera"]]),
+ /* 2026-12-07: con las piezas grandes (cada una casi llena la celda; aprobadas por Nacho en assets/borradores/maqueta-terreno/) */
+ B("molino",1,1,[],[[240,225,70,"molino"],[105,385,30,"heno"],[385,375,24,"barriles"]]),
+ B("noria",1,1,[],[[240,225,70,"noria"],[105,390,20,"juncos"],[390,105,24,"barriles"]]),
+ B("granero",1,1,[],[[240,220,80,"granero"],[100,395,30,"heno"],[395,395,18,"espantapajaros"]]),
+ B("fragua",1,1,[],[[240,235,60,"herreria"],[105,105,24,"barriles"],[385,390,30,"lena"]]),
+ B("botica",1,1,[],[[240,230,50,"alquimista"],[105,385,30,"tinajas"],[385,385,24,"barriles"]]),
+ B("capilla",1,1,[],[[240,215,75,"capilla"],[105,395,30,"lapidas"],[390,395,18,"farol-piedra"]]),
+ B("mausoleo",1,1,[],[[240,215,65,"mausoleo"],[100,395,18,"farol-piedra"],[385,390,30,"lapidas"]]),
+ B("cuervos",1,1,[],[[240,240,28,"arbol-retorcido"],[110,385,26,"lapidas"],[385,115,22,"tocon"]]),
+ B("sepulcro",1,1,[],[[240,240,50,"sarcofago"],[100,110,18,"farol-piedra"],[385,385,24,"menhir"]]),
+ B("charca",1,1,[],[[240,240,45,"sauce"],[110,115,20,"juncos"],[385,385,28,"roca-musgo"]]),
+ B("vigia",1,1,[],[[240,225,40,"atalaya"],[115,385,34,"empalizada"],[375,385,30,"lena"]]),
+ B("barricada",1,1,[],[[240,240,60,"barricada"],[110,110,34,"empalizada"],[380,385,28,"escombros"]]),
+ B("vivac",1,1,[],[[240,240,55,"campamento"],[105,110,24,"barriles"],[390,385,24,"tocon"]]),
+ B("obelisco",1,1,[],[[240,240,30,"obelisco"],[125,145,28,"cristales"],[360,365,28,"escombros"]]),
+ B("arco",1,1,[],[[240,235,50,"arco-hiedra"],[110,390,32,"columna-tumbada"],[385,110,26,"arbusto"]]),
+ B("coloso",1,1,[],[[240,245,60,"cabeza-gigante"],[110,110,30,"roca-musgo"],[385,390,26,"matorral"]]),
  B("nave",2,1,[[100,120,760,40],[100,320,300,40],[560,320,300,40],[100,120,40,240],[820,120,40,80],[820,280,40,80]],
   [[300,240,22,"columna-estriada","columna"],[660,240,22,"columna-hiedra","columna"]]),
  B("aldea",2,1,[[110,140,160,110,"CASA"],[650,200,160,110,"CASA"]],[[470,250,34,"pozo"],[330,380,24,"barriles"],[820,110,30,"lapidas"]]),
@@ -129,27 +147,33 @@ const MISION={plaza:1,templo:1};
 /* temas de barrio: peso de cada bloque y cuántas celdas se quedan de campo abierto */
 /* s: piezas sueltas que se esparcen por el campo abierto de ese barrio */
 const TEMAS={
- aldea:{campo:.14,b:{casa:3,pozo:2,aldea:3,"casas-v":2,huerto:2,mercadillo:2,campamento:1,granja:3,mercado:2,fuente:1,arboleda:1},
-  s:[["arbusto",28],["matorral",26],["heno",32],["tinajas",30],["arbol-otono",24],["lena",30]]},
- camposanto:{campo:.22,b:{camposanto:4,tumbas:3,santuario:2,columnata:1,esquina:1,cripta:3,arboleda:1},
-  s:[["arbol-seco",22],["lapidas",30],["farol-piedra",18],["matorral",26],["menhir",24]]},
- murallas:{campo:.18,b:{muralla:3,"muralla-v":3,"muro-roto":2,esquina:2,atalaya:2,fortin:2,cuartel:1},
+ aldea:{campo:.14,b:{casa:3,pozo:2,aldea:3,"casas-v":2,huerto:2,mercadillo:2,campamento:1,granja:3,mercado:2,fuente:1,arboleda:1,molino:1.5,noria:1.5,granero:2,fragua:2,botica:1.5,capilla:1,charca:.8},
+  s:[["arbusto",28],["matorral",26],["heno",32],["tinajas",30],["arbol-otono",24],["lena",30],["carro-volcado",55]]},
+ camposanto:{campo:.22,b:{camposanto:4,tumbas:3,santuario:2,columnata:1,esquina:1,cripta:3,arboleda:1,capilla:2,mausoleo:3,cuervos:2.5,sepulcro:2.5},
+  s:[["arbol-seco",22],["lapidas",30],["farol-piedra",18],["matorral",26],["menhir",24],["arbol-retorcido",28],["santuario",45]]},
+ murallas:{campo:.18,b:{muralla:3,"muralla-v":3,"muro-roto":2,esquina:2,atalaya:2,fortin:2,cuartel:1,vigia:2,barricada:2.5,fragua:1},
   s:[["escombros",28],["penasco",30],["lena",30],["arbusto",28],["carreta",44]]},
- templos:{campo:.2,b:{columnata:3,santuario:2,nave:3,atalaya:1,tumbas:1,fuente:2,cripta:1},
-  s:[["farol-piedra",18],["columna-tumbada",32],["arbusto",28],["arbol-otono",24],["pedestal",30]]},
- campamento:{campo:.25,b:{campamento:4,huerto:2,mercadillo:1,pozo:1,"muro-roto":1,cuartel:3,granja:1,pinar:1},
-  s:[["lena",30],["tocon",24],["pino",20],["carreta",44],["barriles",24]]},
- campo:{campo:.6,b:{atalaya:1,"muro-roto":1,campamento:1,huerto:1,arboleda:3,pinar:3,granja:1},
-  s:[["arbol-otono",24],["arbol-seco",22],["pino",20],["arbusto",28],["matorral",26],["juncos",20],["tocon",24],["roca-musgo",30],["penasco",30]]},
- ruinas:{campo:.2,b:{casa:1,esquina:2,"muro-roto":2,columnata:1,nave:1,muralla:1,atalaya:1,santuario:1,fortin:1,ruptura:2,arboleda:1},
-  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26]]}};
+ templos:{campo:.2,b:{columnata:3,santuario:2,nave:3,atalaya:1,tumbas:1,fuente:2,cripta:1,capilla:2.5,arco:2.5,sepulcro:1.5,mausoleo:1},
+  s:[["farol-piedra",18],["columna-tumbada",32],["arbusto",28],["arbol-otono",24],["pedestal",30],["santuario",45],["arco-hiedra",50]]},
+ campamento:{campo:.25,b:{campamento:4,huerto:2,mercadillo:1,pozo:1,"muro-roto":1,cuartel:3,granja:1,pinar:1,vivac:3,barricada:2,vigia:2,fragua:1.5},
+  s:[["lena",30],["tocon",24],["pino",20],["carreta",44],["barriles",24],["carro-volcado",55],["campamento",55]]},
+ campo:{campo:.6,b:{atalaya:1,"muro-roto":1,campamento:1,huerto:1,arboleda:3,pinar:3,granja:1,molino:1.5,noria:1,granero:1,charca:2.5,vigia:1,coloso:1,vivac:1},
+  s:[["arbol-otono",24],["arbol-seco",22],["pino",20],["arbusto",28],["matorral",26],["juncos",20],["tocon",24],["roca-musgo",30],["penasco",30],["sauce",45],["arbol-retorcido",28]]},
+ ruinas:{campo:.2,b:{casa:1,esquina:2,"muro-roto":2,columnata:1,nave:1,muralla:1,atalaya:1,santuario:1,fortin:1,ruptura:2,arboleda:1,obelisco:2.5,arco:2,coloso:2.5,cuervos:1},
+  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26],["obelisco",30],["cabeza-gigante",60],["arco-hiedra",50]]}};
 /* SUELO por barrio (2026-12-06, Nacho: «que no sea todo tan gris»). Baldosas en src/img/rt/suelos/<suelo>-1.jpg y -2.jpg; los pinta rt-pintura.js
    encima del papel frío, con los bordes difuminados. La plaza va empedrada y el templo enlosado; alguna celda suelta se queda en papel frío. */
-const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura"];
-const SUELO_DE={aldea:"tierra",camposanto:"musgo",murallas:"losas",templos:"adoquin",campamento:"barro",campo:"hierba",ruinas:"ruptura"};
+const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"];   /* 2026-12-07: diez más */
+/* cada barrio elige UNO de los suelos de su tema, por peso (2026-12-07; antes, un suelo fijo por tema): así dos barrios del mismo tema no son iguales */
+const SUELO_DE={aldea:[["tierra",4],["charcos",2],["rastrojo",1.5],["grava",1]],camposanto:[["musgo",4],["hojarasca",3],["cienaga",1]],
+ murallas:[["losas",3],["sillar-runas",3],["nieve",1.2],["grava",1]],templos:[["adoquin",3],["mosaico",3],["losas",1]],
+ campamento:[["barro",3],["ceniza",2],["tablas",1.2],["grava",1.5]],campo:[["hierba",4],["rastrojo",2],["hojarasca",1.5],["cienaga",1.5],["nieve",.6]],
+ ruinas:[["ruptura",3],["ceniza",2],["sillar-runas",1.5],["hojarasca",1]]};
 const CASAS=["casa-piedra","casa-madera","casa-teja","casa-entramado","cobertizo"];
 const SUELTAS=[["penasco",30],["roca-musgo",30],["escombros",28],["losa",34],[null,22],[null,34],["menhir",24],["columna-tumbada",32]];
-const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44]];
+const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44],
+ ["carro-volcado",55],["santuario",45]];
 
 /* ---------- planta ---------- */
 function libre(P,cx,cy,w,h){if(cx<0||cy<0||cx+w>P.C||cy+h>P.F)return false;for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)if(P.oc[y*P.C+x])return false;return true}
@@ -232,8 +256,8 @@ function planta(sem,m,C,F){
  m.obstaculos=m.obstaculos.filter(o=>Math.hypot(o.x-anc.jefe[0],o.y-anc.jefe[1])>o.r+130);
  m.barrios=P.semillas.map((s,i)=>({tema:P.temas[i],celda:s}));
  /* suelo de cada celda: índice en m.suelo.tipos, o -1 = papel frío (flujo propio: no cambia la planta) */
- const az2=flujo(sem,"suelo"),c=new Array(C*F);
- for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=o==="plaza"?SUELOS.indexOf("adoquin"):o==="templo"?SUELOS.indexOf("losas"):o==="inicio"||o==="salida"?-1:az2()<.08?-1:SUELOS.indexOf(SUELO_DE[P.temas[P.barrio[k]]])}
+ const az2=flujo(sem,"suelo"),c=new Array(C*F),sb=P.temas.map(t=>SUELOS.indexOf(porPeso(az2,SUELO_DE[t],x=>x[1])[0]));
+ for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=o==="plaza"?SUELOS.indexOf("adoquin"):o==="templo"?SUELOS.indexOf("losas"):o==="inicio"||o==="salida"?-1:az2()<.08?-1:sb[P.barrio[k]]}
  m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c};
  return{anc,lista}}
 

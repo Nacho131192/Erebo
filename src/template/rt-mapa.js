@@ -13,9 +13,13 @@
    API: RTMA.inicia(est,cvMini,cvGrande) · RTMA.cuadro(est) (cada fotograma) · RTMA.abre(est) · RTMA.cierra() · RTMA.abierto() · RTMA.oculta(). */
 const RTMA=(()=>{
 const S=.1,NB=120,REV=760,RADIO_MINI=2600,TINTA="#1d150e",ROJO="#8a1c12",VIOLETA="#5d3f8e",ORO="#a8781e",PAPEL="#e6dabd";
-const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc"};
+const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc",
+ hojarasca:"#c98a52",nieve:"#e6e8ea",grava:"#c9bfa8",tablas:"#9c9384",ceniza:"#5e5650",rastrojo:"#b79a6c",mosaico:"#c99a6e",cienaga:"#6f7458",
+ "sillar-runas":"#a9a8ab",charcos:"#6e737a"};
 const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas"};
-const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura"};
+const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura",
+ hojarasca:"Hojarasca",nieve:"Nieve",grava:"Grava",tablas:"Tablas",ceniza:"Tierra quemada",rastrojo:"Rastrojo",mosaico:"Mosaico",cienaga:"Ciénaga",
+ "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado"};
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=Math.max(1,Math.round(w));o.height=Math.max(1,Math.round(h));return o};
 const hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);n^=n>>>16;return(n>>>0)/4294967296};
 let mini=null,grande=null,abierto=false,cuenta=0,ultimo=null;
@@ -31,7 +35,7 @@ function papel(m){let P=PAP.get(m);if(P)return P;const w=m.tam[0]*S,h=m.tam[1]*S
  for(const cm of m.caminos||[]){q.beginPath();cm.p.forEach((p,i)=>i?q.lineTo(p[0]*S,p[1]*S):q.moveTo(p[0]*S,p[1]*S));q.strokeStyle="rgba(120,90,55,.45)";q.lineWidth=(cm.w||150)*S;q.stroke();
   q.setLineDash([5,4]);q.strokeStyle="rgba(60,40,22,.7)";q.lineWidth=1.3;q.stroke();q.setLineDash([])}
  for(const w of m.muros){q.fillStyle=w[4]?"rgba(110,70,40,.85)":"rgba(29,21,14,.82)";q.fillRect(w[0]*S,w[1]*S,Math.max(1.6,w[2]*S),Math.max(1.6,w[3]*S))}
- for(const b of m.obstaculos||[]){const arbol=/arbol|pino|arbusto|matorral/.test(b.pieza||"");q.beginPath();q.arc(b.x*S,b.y*S,Math.max(1.3,b.r*S*(arbol?1.6:.9)),0,7);
+ for(const b of m.obstaculos||[]){const arbol=/arbol|pino|arbusto|matorral|sauce/.test(b.pieza||"");q.beginPath();q.arc(b.x*S,b.y*S,Math.max(1.3,b.r*S*(arbol?1.6:.9)),0,7);
   q.fillStyle=arbol?"rgba(70,95,55,.55)":"rgba(29,21,14,.42)";q.fill()}
  for(let i=0;i<70;i++){const a=hz(i*7+3),b=hz(i*13+5);q.fillStyle=i%3?"rgba(120,90,50,.05)":"rgba(255,250,235,.12)";q.beginPath();q.ellipse(a*w,b*h,20+hz(i)*40,12+hz(i+9)*25,i,0,7);q.fill()}
  PAP.set(m,P=o);return P}
