@@ -25,12 +25,12 @@ const lanza=n=>!!RTB.ACT[n.id];
 const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
 const puede=n=>(P()[n.id]|0)<n.r&&lib()>0&&RTB.abre(P(),n);
 /* lo que el motor pondrá en las teclas 1 a 4 (solo se sabe del todo para el paladín: los demás llevan delante su habilidad de clase y sus hechizos) */
-const teclas=()=>RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}).slice(0,4);
-function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():P()[id]>0);for(const k in P())if(!(P()[k]>0))delete P()[k];
+const teclas=()=>RTH.barra({prof:H.prof,arbol:P(),barra:H.arbol.barra,man:!!H.arbol.man},RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}));   /* solo las del árbol: aquí no se ven las de clase ni los hechizos */
+function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():RTB.ID[id]?P()[id]>0:true);   /* las que no son del árbol (de clase, hechizos) se quedan */for(const k in P())if(!(P()[k]>0))delete P()[k];
  try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
 function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(id!=="p0"&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
 function quita(id){const n=RTB.ID[id];if(!n||id==="p0"||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
-function barra(id){const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
+function barra(id){if(!H.arbol.man){H.arbol.barra=RTH.barra(RTC.ficha(H)).map(RTH.clave);H.arbol.man=1}   /* primera vez: parte de lo que llevaba */const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
 /* ---------- dibujo ---------- */
 function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
  if(t==="R"){let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?R*.9:R*1.22;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"}
@@ -81,7 +81,7 @@ function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scro
 function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="arbol";E.setAttribute("role","dialog");E.setAttribute("aria-modal","true");E.setAttribute("aria-label","Árbol de habilidades");document.body.appendChild(E);
  E.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
    if(a==="cierra")return cierra();if(a==="pal"||a==="com"){arbol=a;borra=0;return pinta()}
-   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=[];borra=0;sel=null;guarda();return pinta()}
+   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=H.arbol.barra.filter(id=>id!=="p0"&&!RTB.ID[id]);borra=0;sel=null;guarda();return pinta()}
    if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);return}
   const n=e.target.closest("[data-ab]");if(n)gasta(n.dataset.ab)});
  E.addEventListener("contextmenu",e=>{const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});

@@ -2,6 +2,14 @@
 
 Última actualización: 2026-12-08
 
+## HECHO (SUBIDO) · Habilidades equipables en la ficha y subida de nivel automática (8-12-2026, portátil)
+
+- **Decisiones de Nacho:** en la ficha de la Taberna se equipan y desequipan las habilidades de combate, solo las desbloqueadas; al subir de nivel no se elige nada: un poco más de Vida y un punto de habilidad.
+- **Subida automática:** `TAB.sube(h)` (taberna.js) sube todos los niveles pendientes; cada uno suma `h.nvA` (+2 % de la Vida base por nivel, `RTR.NIVEL.vida`, solo en el motor en tiempo real) y deja un punto libre en el árbol (nivel − 1 − gastados, como antes). Se llama al cobrar una expedición y al pintar la Taberna. La ventana de «Elegir mejora» (lvOpen, OPS) sigue en el código pero ya no se abre; las mejoras elegidas antes se conservan.
+- **Pestaña «Combate» de la ficha:** lista lo que el héroe tiene (habilidad de clase, hechizos, las del árbol con puntos) con Equipar / Desequipar; máximo 4, en orden de teclas. Se guarda en `h.arbol.barra` (clave = id del árbol o nombre) con `h.arbol.man=1`; mientras no se toque nada, lleva las cuatro primeras como antes. `RTH.barra(f)` es la única fuente (la usa también el árbol).
+- **Decidido por Claude, a confirmar:** el 2 % por nivel; que la Vida extra no se aplique al tablero virtual por turnos; que con la barra elegida la tecla T de pruebas no rote.
+- **Pendiente:** `docs/niveles-heroes.md` sigue describiendo las mejoras a elegir; quitar el código muerto de la ventana de mejoras cuando Nacho lo confirme.
+
 ## HECHO (SUBIDO) · Expedición por zonas y mapa de ruta, fase 4 (8-12-2026, portátil) — falta que Nacho la juegue
 
 - **Minimapa en táctil (8-12-2026, Nacho):** en el móvil no se podía abrir el mapa grande (el minimapa se ocultaba en táctil). Ahora sale pequeño arriba, en el centro (`rt-ui.css`); tocarlo abre el mapa y tocar el mapa lo cierra. Probado a 812 × 375 con clics de verdad; falta un teléfono real.

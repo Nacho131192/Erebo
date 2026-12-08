@@ -57,5 +57,16 @@ ok(M.EQ.precio({arbol: {p: {m10: 2}}}, "100").final === 90, "Regateo: 10 % menos
   A.escudo = 10; M.paso(est); ok(Math.abs(h.kArb - 1.1) < 1e-9 && h.aEsc > 0, "Bastión andante: un 10 % más deprisa mientras queda escudo, y el escudo llega a la interfaz");
   A.usUlt = 1; const s = h.todas.find(x => x.d.arb === "p0"); s.cd = 9999; B.don(est); B.don(est); ok(s.cd > 0 && A.usUlt === 1, "con dos dones, el Grito sigue gastado"); B.don(est); ok(s.cd === 0 && A.usUlt === 0, "al tercer don se recargan el Grito y Último en pie");
   ok(B.ACT.v5.coste === 2 && B.ACT.v8.coste === 1, "Imposición de manos y Destello gastan Poder"); }
+/* 2026-12-08 · la barra elegida en la Taberna y la Vida de los niveles */
+{ const auto = M.partida({semilla: 3, ficha: pal({arbol: {p: todo}})}).heroe;
+  ok(auto.hab.length === 4 && auto.nBar === -1, "sin elegir nada, la barra lleva las cuatro primeras");
+  const k2 = [act[5], act[2]], h2 = M.partida({semilla: 3, ficha: pal({arbol: {p: todo, barra: k2, man: 1}})}).heroe;
+  ok(h2.hab.length === 2 && h2.hab[0].d.arb === k2[0] && h2.hab[1].d.arb === k2[1] && h2.todas.length === auto.todas.length, "elegidas dos: la barra lleva esas dos y en ese orden");
+  const h0 = M.partida({semilla: 3, ficha: pal({arbol: {p: todo, barra: [], man: 1}})}).heroe;
+  ok(h0.hab.length === 0, "desequipadas todas: la barra va vacía");
+  const hx = M.partida({semilla: 3, ficha: pal({arbol: {p: {}, barra: [act[1], "No existe"], man: 1}})}).heroe;
+  ok(hx.hab.length === 0, "una habilidad sin puntos en el árbol no se puede llevar aunque esté en la lista");
+  const g0 = M.partida({semilla: 3, ficha: M.heroe({hp: 10, hpMax: 10})}).heroe, g5 = M.partida({semilla: 3, ficha: M.heroe({hp: 10, hpMax: 10, nvA: 5})}).heroe;
+  ok(g0.hpMax === 100 && g5.hpMax === Math.round(100 * (1 + 5 * M.RTR.NIVEL.vida)), "cinco niveles subidos dan un " + Math.round(500 * M.RTR.NIVEL.vida) + " % más de Vida (" + g0.hpMax + " → " + g5.hpMax + ")"); }
 console.log("\n" + (mal ? mal + " fallos." : "todo correcto."));
 process.exit(mal ? 1 : 0);

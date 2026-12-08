@@ -30,15 +30,20 @@ function lista(f){if(RTB.esPal(f))return RTB.activas(f);   /* 2026-12-07 (Nacho)
  if(n)L.push(Object.assign({n,tipo:"habilidad",coste:0,rec:H[n].vida?RTR.HABIL.recVida:RTR.HABIL.rec,prestada},H[n]));
  if(f.lanz>0)for(const s of RTR.HECHIZOS[f.spk]||[])L.push(Object.assign({tipo:"hechizo",rec:RTR.HABIL.recHechizo},s));
  return L.concat(RTB.activas(f))}   /* los demás suman las del oficio común que hayan comprado */
-function inicia(est,f){const h=est.heroe,P=RTR.PODER;
- h.lanz=f.lanz||0;h.todas=lista(f).map(d=>({d,cd:0}));h.tanda=0;h.buffs=[];
+/* LA BARRA (2026-12-08, Nacho): las habilidades se equipan y desequipan en la ficha de la Taberna (pestaña «Combate») o en el árbol.
+   Clave de cada una: su id del árbol o, si no es del árbol, su nombre. Se guardan en h.arbol.barra, en orden (teclas 1 a 4).
+   Mientras el jugador no haya tocado nada (f.man falso) se llevan las cuatro primeras, como antes; después, exactamente las que elija (pueden ser menos). */
+const clave=d=>d.arb||d.n;
+function barra(f,L){L=L||lista(f);const R=RTR.HABIL.ranuras;if(!f.man)return L.slice(0,R);return(f.barra||[]).map(k=>L.find(d=>clave(d)===k)).filter(Boolean).slice(0,R)}
+function inicia(est,f){const h=est.heroe,P=RTR.PODER,L=lista(f),B=barra(f,L);
+ h.lanz=f.lanz||0;h.todas=B.concat(L.filter(d=>!B.includes(d))).map(d=>({d,cd:0}));h.nBar=f.man?B.length:-1;h.tanda=0;h.buffs=[];
  h.pwMax=h.todas.some(s=>s.d.coste)?P.base+(f.poder||0):0;h.pw=Math.round(h.pwMax*P.inicio);
  h.bAcC=h.bEsq=h.bAp=h.bExtra=0;h.kVel=1;h.aura=null;h.gastaExtra=0;
  est.hab={ver:0};ranuras(est)}
-function ranuras(est){const h=est.heroe,n=h.todas.length,k=Math.min(RTR.HABIL.ranuras,n);h.hab=[];
+function ranuras(est){const h=est.heroe,n=h.todas.length,k=h.nBar>=0?h.nBar:Math.min(RTR.HABIL.ranuras,n);h.hab=[];
  for(let i=0;i<k;i++)h.hab.push(h.todas[(h.tanda+i)%n]);est.hab.ver++}
 /* solo pruebas: enseña la tanda siguiente de habilidades (hasta que se elijan en la Taberna) */
-function rota(est){const h=est.heroe,n=h.todas.length;if(n<=RTR.HABIL.ranuras)return;h.tanda=(h.tanda+RTR.HABIL.ranuras)%n;ranuras(est)}
+function rota(est){const h=est.heroe,n=h.todas.length;if(n<=RTR.HABIL.ranuras||h.nBar>=0)return;h.tanda=(h.tanda+RTR.HABIL.ranuras)%n;ranuras(est)}
 
 const fx=(est,o)=>RTC.fx(est,o);
 const nota=(est,txt)=>RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-22,txt,"gris");
@@ -101,5 +106,5 @@ function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
  return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,L:h.hab.map(s=>{const d=s.d,act=h.buffs.find(b=>b.n===d.n);
   return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
-return{inicia,paso,modelo,rota,lista,texto};
+return{inicia,paso,modelo,rota,lista,texto,barra,clave,texto};
 })();

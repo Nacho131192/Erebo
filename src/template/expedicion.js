@@ -74,7 +74,7 @@ function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.boti
  const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
   const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;
-  try{if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined"){TAB.paint();p.sube=!!TAB.pend(h)}}catch(e){}}
+  try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 /* qué mapas hay y cuántos encargos arrancados se pueden cumplir en cada uno.
    2026-12-06 (Nacho): una sola Puerta. «Ruinas del Muro» genera una ZONA NUEVA en cada salida (rt-generador.js, semilla nueva), con todos los
@@ -125,7 +125,7 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
  if(pct===0&&A.leccion&&xp0>0){xp=Math.ceil(xp0/2);nota="Lección aprendida: la mitad de la experiencia."}   /* árbol */
  const p={xp,oro,m,enc,sube:false,nota:ok?nota:"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];
-  h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined"){TAB.paint();p.sube=!!TAB.pend(h)}}catch(e){}}
+  h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;RUTA.tira(null);
  RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),

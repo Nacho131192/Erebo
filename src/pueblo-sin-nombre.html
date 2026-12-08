@@ -3670,6 +3670,12 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab .tbCtaN{padding:8px 12px;border-radius:10px;font:500 14.5px/1.35 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;text-align:right}
 @media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}
 
+/* pestaña «Combate» de la ficha (2026-12-08): botón de equipar o desequipar una habilidad */
+#tab .fhIt .tbEqH{all:unset;box-sizing:border-box;margin-top:5px;padding:4px 12px;border-radius:5px;cursor:pointer;font:600 12px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#f8ecd2;background:var(--frub)}
+#tab .fhIt .tbEqH[aria-pressed=true]{background:none;color:var(--fi2);border:1px solid var(--fi3)}
+#tab .fhIt .tbEqH[disabled]{opacity:.45;cursor:default}
+#tab .fhIt .tbEqH:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
+
 /* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A: tres estandartes. Lo abre la ficha del héroe (arbol.js). */
 #arbol{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;padding:18px 16px 40px;background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%);color:#2b1d12;font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:17px;line-height:1.3}
 #arbol.on{display:block}
@@ -12176,6 +12182,14 @@ const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
 /* xs=2: marca de la tabla de XP del 2026-12-07. Un héroe de antes conserva su nivel: su XP se sube, si hace falta, a la que pide ese nivel con la tabla nueva */
 const xpOf=h=>{if(h.xs!==2){h.xs=2;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}return +h.xpx||0};
 const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
+/* SUBIDA AUTOMÁTICA (2026-12-08, Nacho): al subir de nivel ya no se elige mejora. Cada nivel da un poco más de Vida (RTR.NIVEL.vida de la Vida
+   base, en el motor en tiempo real; h.nvA cuenta los niveles subidos así) y un punto para el árbol de habilidades (ARB: nivel − 1 − gastados).
+   Las mejoras elegidas antes (h.lvH) se conservan. La ventana de elegir mejora (lvOpen…) ya no se abre desde ningún sitio. Devuelve los niveles subidos. */
+const VN=()=>(typeof RTR!=="undefined"&&RTR.NIVEL&&RTR.NIVEL.vida)||0;
+const vidaDe=h=>Math.round((+h.hpMax||0)*10*(1+VN()*Math.max(0,+h.nvA||0)));
+function sube(h){let n=0;while(pend(h)>0&&lvl(h)<NMAX){h.nivel=lvl(h)+1;h.nvA=(+h.nvA||0)+1;h.lvH=(h.lvH||[]).concat({n:h.nivel,t:"Vida +"+Math.round(VN()*100)+" % · 1 punto de habilidad"});n++}return n}
+function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length)try{hfSave()}catch(e){}return L}
+const libres=h=>{try{return ARB.libres(h)}catch(e){return 0}};
 const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 /* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 6, 3 desde el 12: como los tiers de objetos, desde el 2026-12-03). */
 /* Habilidades en desuso (sin efecto en el tablero hasta que se implementen): no se ofrecen al subir de nivel. */
@@ -12230,7 +12244,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;
    return`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)}">
     <button type="button" class="tbFig" data-tb="open" data-i="${i}" style="width:${w}px;height:${ht}px" aria-label="${esc(h.name)}: abrir su ficha"><img src="img/taberna/${k}.png" alt=""></button>
     <i class="tbRim" style="width:${Math.round(ht*.9)}px;height:${Math.round(ht*.9)}px;bottom:${Math.round(ht*.05)}px"></i>
-    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i>${pend(h)?`<em class="tbUpB">¡Sube de nivel!</em>`:""}<span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
+    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i>${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
   return`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${y}">
    <button type="button" class="tbFree" data-tb="new" style="width:${Math.round(hh*.62)}px;height:${hh}px" aria-label="Asiento libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span><span class="tbLbl">Asiento libre</span></button></div>`}).join("");
  E.querySelector(".tbPc").textContent=`${n} / ${HF_MAX}`;
@@ -12251,7 +12265,7 @@ const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"]
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
 const ROM=["","I","II","III","IV","V"];
-const LTABS=[["regla","Reglas"],["hab","Habilidades"]];
+const LTABS=[["regla","Reglas"],["hab","Habilidades"],["comb","Combate"]];
 let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
@@ -12357,6 +12371,18 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
  <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhDelI${delIt?" arm":""}" data-tb="fdel">${delIt?"¿Seguro? Pulsa otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Eliminar uno":"Eliminar"}</button><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
 
 /* Reglas, habilidades y equipo inicial con su explicación (y el perfil de cada arma). */
+/* PESTAÑA «COMBATE» (2026-12-08, Nacho): equipar y desequipar las habilidades que se llevan a las teclas 1 a 4 del motor en tiempo real.
+   Solo salen las que el héroe tiene de verdad: su habilidad de clase, sus hechizos y las del árbol con puntos (RTH.lista). Se guarda en h.arbol.barra. */
+function barraDe(h){try{const f=RTC.ficha(h),L=RTH.lista(f),B=RTH.barra(f,L);return{L,B}}catch(e){return{L:[],B:[]}}}
+function combate(h){const{L,B}=barraDe(h),man=!!(h.arbol&&h.arbol.man);
+ if(!L.length)return`<p class="fhNone">Todavía no tiene habilidades de combate. Gasta puntos en el árbol de habilidades.</p>`;
+ return`<p class="fhNote" style="margin:0 0 6px">${man?"Llevas las que tú has elegido":"Sin elegir: lleva las cuatro primeras"}. Máximo 4; van a las teclas 1 a 4 en este orden.</p>`+L.map(d=>{const i=B.indexOf(d),on=i>=0,k=RTH.clave(d);
+  return`<div class="fhIt"><b>${on?`<span style="color:#8a2a35">${i+1} · </span>`:""}${esc(d.n)} <span>${d.tipo==="hechizo"?"Hechizo":d.arb?"Árbol":"Clase"}${d.coste?" · Poder "+d.coste:""}</span></b><p>${esc(RTH.texto(d))}</p>
+<button class="tbEqH" type="button" data-tb="hab" data-k="${esc(k)}" aria-pressed="${on}" ${!on&&B.length>=4?"disabled":""}>${on?"Desequipar":B.length>=4?"Barra llena":"Equipar"}</button></div>`}).join("")}
+function equipa(h,k){if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};
+ if(!h.arbol.man){h.arbol.barra=barraDe(h).B.map(RTH.clave);h.arbol.man=1}   /* primera vez: parte de lo que llevaba */
+ const B=Array.isArray(h.arbol.barra)?h.arbol.barra:(h.arbol.barra=[]),i=B.indexOf(k);if(i>=0)B.splice(i,1);else if(barraDe(h).B.length<4)B.push(k);
+ const ok=new Set(barraDe(h).L.map(RTH.clave));h.arbol.barra=B.filter(x=>ok.has(x));try{hfSave()}catch(e){}}
 function lista(h,k){const L=(h.sk||[]).filter(s=>s.g===k);
  if(!L.length)return`<p class="fhNone">Nada anotado todavía.</p>`;
  return L.map(s=>{const w=s.g==="equipo"&&s.k&&s.k!=="Consumible",t=hfExplain(s),nm=s.g==="regla"?esN(s.n):s.n;
@@ -12379,17 +12405,16 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <header class="fhHd"><div class="fhPor"><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
    <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
-  ${pd?`<button class="tbUp" type="button" data-tb="lvl" data-i="${i}">${pd>1?`Puede subir ${pd} niveles`:`¡Sube a nivel ${L+1}!`} · Elegir mejora</button>`:""}
   ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
-  ${led("Vida",h.hpMax*10,"",bon.hp?`+${bon.hp*10} equipo`:"")}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
+  ${led("Vida",vidaDe(h),"",[h.nvA?`+${Math.round(VN()*h.nvA*100)} % niveles`:"",bon.hp?`+${bon.hp*10} equipo`:""].filter(Boolean).join(" · "))}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
   <div class="fhSep"></div>
   ${HF_STAT.map(([c,nm])=>{const d=mod[c]||0,base=+h[c],v=d?Math.max(2,Math.min(6,base-d)):base;
    return led(nm,v+"+",hfDebuff(h,c)||v>base?"dn":v<base?"up":"",d?`${d>0?"+":"−"}${Math.abs(d)} equipo (base ${base}+)`:"")}).join("")}
-  <p class="fhNote">Vida y Poder vuelven al máximo al acabar cada misión.</p>
+  <p class="fhNote">Vida y Poder vuelven al máximo al acabar cada misión. Cada nivel da un poco más de Vida y un punto para el árbol.</p>
   ${h.st.length?`<div class="fhChips">${HF_ST.filter(([c])=>h.st.includes(c)).map(([c,n])=>`<span class="fhChip on" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>`:""}
-  <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
-  <div class="fhList" role="tabpanel">${lista(h,tabK)}</div>
+  <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${c==="comb"?barraDe(h).B.length+" / 4":(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
+  <div class="fhList" role="tabpanel">${tabK==="comb"?combate(h):lista(h,tabK)}</div>
   <footer class="fhFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
    <button class="tbDel${delArm?" arm":""}" type="button" data-tb="del">${IC.del}${delArm?`Pulsa otra vez para eliminar a ${esc(h.name)}`:"Eliminar héroe"}</button></footer>
  </section>
@@ -12429,11 +12454,12 @@ function close(){if(cur<0)return;const E=el(),M=E.querySelector(".tbModal"),was=
  M.classList.remove("on");M.setAttribute("aria-hidden","true");E.classList.remove("sel");E.querySelectorAll(".tbSeat.on").forEach(s=>s.classList.remove("on"));
  const f=E.querySelector(`.tbFig[data-i="${was}"]`)||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}
 function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
-function paint(){if(!built)return;iniFixAll();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
+function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
  if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
  if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
+ if(a==="hab"){equipa(h,b.dataset.k);repaint();return}
  if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
  if(a==="fdo"){doIt(h);return}
@@ -12485,7 +12511,7 @@ function lvAct(b){const a=b.dataset.tb,h=LV&&heroes()[LV.i];if(!h){lvClose();ret
   if(pend(h)){LV={i,o:-1,sel:[]};lvPaint();toast(`${h.name} sube a nivel ${L}: ${txt}. Aún puede subir más.`)}else{lvClose();toast(`${h.name} sube a nivel ${L}: ${txt}.`)}return}
  lvPaint()}
 /* Abre la ficha del primer héroe que puede subir y su ventana de mejora (al volver de una misión). */
-function levelUps(){const i=heroes().findIndex(h=>pend(h));if(i<0)return false;open(i);lvOpen(i);return true}
+function levelUps(){subeTodos();const i=heroes().findIndex(h=>libres(h)>0);if(i<0)return false;open(i);return true}
 
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
@@ -12523,7 +12549,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,pend,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0||!!LV,show(){build();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){const n=heroes().filter(h=>pend(h)).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} puede subir de nivel: abre su ficha.`:`${n.join(", ")} pueden subir de nivel: abre sus fichas.`)}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+return{ico,iniFix,build,fit,paint,leave,levelUps,pend,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0||!!LV,show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
 
 /* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A (tres estandartes), elegida por Nacho. Datos y reglas: rt-arbol.js (RTB).
@@ -12553,12 +12579,12 @@ const lanza=n=>!!RTB.ACT[n.id];
 const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
 const puede=n=>(P()[n.id]|0)<n.r&&lib()>0&&RTB.abre(P(),n);
 /* lo que el motor pondrá en las teclas 1 a 4 (solo se sabe del todo para el paladín: los demás llevan delante su habilidad de clase y sus hechizos) */
-const teclas=()=>RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}).slice(0,4);
-function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():P()[id]>0);for(const k in P())if(!(P()[k]>0))delete P()[k];
+const teclas=()=>RTH.barra({prof:H.prof,arbol:P(),barra:H.arbol.barra,man:!!H.arbol.man},RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}));   /* solo las del árbol: aquí no se ven las de clase ni los hechizos */
+function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():RTB.ID[id]?P()[id]>0:true);   /* las que no son del árbol (de clase, hechizos) se quedan */for(const k in P())if(!(P()[k]>0))delete P()[k];
  try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
 function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(id!=="p0"&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
 function quita(id){const n=RTB.ID[id];if(!n||id==="p0"||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
-function barra(id){const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
+function barra(id){if(!H.arbol.man){H.arbol.barra=RTH.barra(RTC.ficha(H)).map(RTH.clave);H.arbol.man=1}   /* primera vez: parte de lo que llevaba */const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
 /* ---------- dibujo ---------- */
 function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
  if(t==="R"){let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?R*.9:R*1.22;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"}
@@ -12609,7 +12635,7 @@ function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scro
 function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="arbol";E.setAttribute("role","dialog");E.setAttribute("aria-modal","true");E.setAttribute("aria-label","Árbol de habilidades");document.body.appendChild(E);
  E.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
    if(a==="cierra")return cierra();if(a==="pal"||a==="com"){arbol=a;borra=0;return pinta()}
-   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=[];borra=0;sel=null;guarda();return pinta()}
+   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=H.arbol.barra.filter(id=>id!=="p0"&&!RTB.ID[id]);borra=0;sel=null;guarda();return pinta()}
    if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);return}
   const n=e.target.closest("[data-ab]");if(n)gasta(n.dataset.ab)});
  E.addEventListener("contextmenu",e=>{const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});
@@ -13550,6 +13576,7 @@ const RTR={
  /* FASE 6a (2026-12-03). Todo DE LA CASA y PROVISIONAL. */
  /* NIVEL (decisión de Nacho): con cada nivel sube el Acierto y, un poco, la velocidad de ataque. La Esquiva solo sube con el equipo. Nivel máximo: 30. */
  NIVEL:{
+  vida:.02,   /* 2026-12-08 (Nacho): cada nivel que se sube da un 2 % más de la Vida base, sin elegir nada (h.nvA = niveles subidos así) */
   max:50,   /* subido de 30 a 50 el 2026-12-07 (Nacho) */
   acierto:.005,   /* Acierto que gana por nivel por encima del 1 (medio punto: 75 % en el nivel 1, 89,5 % en el 30) */
   ataque:.01      /* velocidad de ataque que gana por nivel por encima del 1 (un 1 %: en el nivel 30 ataca un 29 % más deprisa) */
@@ -14700,8 +14727,8 @@ function ficha(h){const A=armasDe(h),q=equipo(h,A),N=RTR.NIVEL,niv=lim(Math.roun
   poder:+h.pwMax||0,lanz:+((((h.sk||[]).find(s=>/^Lanzador\(\d+\)/.test(s.n||""))||{}).n||"").match(/\d+/)||[0])[0],spk:h.spk||"",habs:(h.sk||[]).filter(s=>s.g==="hab").map(s=>s.n),
   cal:+h.cal||4,def:+h.def||4,acierto:Math.min(.95,RTR.COMBATE.aciertoHeroe+N.acierto*(niv-1)),kAtq:1+N.ataque*(niv-1),
   esquiva:Math.min(RTR.EQUIPO.esquivaTope,pEvi(Math.max(2,(+h.def||4)-q.def),0)),eq:q,
-  vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:cu,dist:di,src:h,arbol:(h.arbol&&h.arbol.p)||{},barra:(h.arbol&&h.arbol.barra)||[]}}   /* src: el héroe de la Taberna, para gastarle los consumibles */
-function creaHeroe(f,x,y){const H=RTR.HEROE,v=f.vida*RTR.COMBATE.herida,q=f.eq||{},v0=Math.max(RTR.COMBATE.herida,v-(q.startWounds||0)*RTR.COMBATE.herida);
+  vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:cu,dist:di,src:h,arbol:(h.arbol&&h.arbol.p)||{},barra:(h.arbol&&h.arbol.barra)||[],man:!!(h.arbol&&h.arbol.man),kNv:1+(N.vida||0)*Math.max(0,+h.nvA||0)}}   /* src: el héroe de la Taberna, para gastarle los consumibles */
+function creaHeroe(f,x,y){const H=RTR.HEROE,v=Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1)),   /* kNv: la Vida que dan los niveles */q=f.eq||{},v0=Math.max(RTR.COMBATE.herida,v-(q.startWounds||0)*RTR.COMBATE.herida);
  return{asp:"heroe:prueba",sem:5,x,y,px:x,py:y,r:H.radio,vx:0,vy:0,ang:0,pang:0,fase:0,mov:0,
   nombre:f.nombre,cal:f.cal,def:f.def,acierto:f.acierto,esquiva:f.esquiva,hp:v0,hpMax:v,cuerpo:f.cuerpo,dist:f.dist,cd:0,inv:0,golpe:0,dol:0,
   eq:q,kAtq:f.kAtq||1,kEq:q.kVel||1,kPod:q.kPod||1,sinCu:9,usLast:0,usBloq:0,usRise:0,usDie:0,usImp:0,quieto:0,tRonda:0,vamp:0,reUs:0,scUs:0}}
@@ -15268,15 +15295,20 @@ function lista(f){if(RTB.esPal(f))return RTB.activas(f);   /* 2026-12-07 (Nacho)
  if(n)L.push(Object.assign({n,tipo:"habilidad",coste:0,rec:H[n].vida?RTR.HABIL.recVida:RTR.HABIL.rec,prestada},H[n]));
  if(f.lanz>0)for(const s of RTR.HECHIZOS[f.spk]||[])L.push(Object.assign({tipo:"hechizo",rec:RTR.HABIL.recHechizo},s));
  return L.concat(RTB.activas(f))}   /* los demás suman las del oficio común que hayan comprado */
-function inicia(est,f){const h=est.heroe,P=RTR.PODER;
- h.lanz=f.lanz||0;h.todas=lista(f).map(d=>({d,cd:0}));h.tanda=0;h.buffs=[];
+/* LA BARRA (2026-12-08, Nacho): las habilidades se equipan y desequipan en la ficha de la Taberna (pestaña «Combate») o en el árbol.
+   Clave de cada una: su id del árbol o, si no es del árbol, su nombre. Se guardan en h.arbol.barra, en orden (teclas 1 a 4).
+   Mientras el jugador no haya tocado nada (f.man falso) se llevan las cuatro primeras, como antes; después, exactamente las que elija (pueden ser menos). */
+const clave=d=>d.arb||d.n;
+function barra(f,L){L=L||lista(f);const R=RTR.HABIL.ranuras;if(!f.man)return L.slice(0,R);return(f.barra||[]).map(k=>L.find(d=>clave(d)===k)).filter(Boolean).slice(0,R)}
+function inicia(est,f){const h=est.heroe,P=RTR.PODER,L=lista(f),B=barra(f,L);
+ h.lanz=f.lanz||0;h.todas=B.concat(L.filter(d=>!B.includes(d))).map(d=>({d,cd:0}));h.nBar=f.man?B.length:-1;h.tanda=0;h.buffs=[];
  h.pwMax=h.todas.some(s=>s.d.coste)?P.base+(f.poder||0):0;h.pw=Math.round(h.pwMax*P.inicio);
  h.bAcC=h.bEsq=h.bAp=h.bExtra=0;h.kVel=1;h.aura=null;h.gastaExtra=0;
  est.hab={ver:0};ranuras(est)}
-function ranuras(est){const h=est.heroe,n=h.todas.length,k=Math.min(RTR.HABIL.ranuras,n);h.hab=[];
+function ranuras(est){const h=est.heroe,n=h.todas.length,k=h.nBar>=0?h.nBar:Math.min(RTR.HABIL.ranuras,n);h.hab=[];
  for(let i=0;i<k;i++)h.hab.push(h.todas[(h.tanda+i)%n]);est.hab.ver++}
 /* solo pruebas: enseña la tanda siguiente de habilidades (hasta que se elijan en la Taberna) */
-function rota(est){const h=est.heroe,n=h.todas.length;if(n<=RTR.HABIL.ranuras)return;h.tanda=(h.tanda+RTR.HABIL.ranuras)%n;ranuras(est)}
+function rota(est){const h=est.heroe,n=h.todas.length;if(n<=RTR.HABIL.ranuras||h.nBar>=0)return;h.tanda=(h.tanda+RTR.HABIL.ranuras)%n;ranuras(est)}
 
 const fx=(est,o)=>RTC.fx(est,o);
 const nota=(est,txt)=>RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-22,txt,"gris");
@@ -15339,7 +15371,7 @@ function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
  return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,L:h.hab.map(s=>{const d=s.d,act=h.buffs.find(b=>b.n===d.n);
   return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
-return{inicia,paso,modelo,rota,lista,texto};
+return{inicia,paso,modelo,rota,lista,texto,barra,clave,texto};
 })();
 
 /* MOTOR EN TIEMPO REAL · ESTADOS Y CONSUMIBLES (fase 6c, 2026-12-03). Encargo: docs/motor-tiempo-real.md, 4.4 y 4.5. Todo DE LA CASA y PROVISIONAL.
@@ -17211,7 +17243,7 @@ function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.boti
  const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
   const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;
-  try{if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined"){TAB.paint();p.sube=!!TAB.pend(h)}}catch(e){}}
+  try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 /* qué mapas hay y cuántos encargos arrancados se pueden cumplir en cada uno.
    2026-12-06 (Nacho): una sola Puerta. «Ruinas del Muro» genera una ZONA NUEVA en cada salida (rt-generador.js, semilla nueva), con todos los
@@ -17262,7 +17294,7 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
  if(pct===0&&A.leccion&&xp0>0){xp=Math.ceil(xp0/2);nota="Lección aprendida: la mitad de la experiencia."}   /* árbol */
  const p={xp,oro,m,enc,sube:false,nota:ok?nota:"Héroe de prueba: no se guarda nada."};
  if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];
-  h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined"){TAB.paint();p.sube=!!TAB.pend(h)}}catch(e){}}
+  h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;RUTA.tira(null);
  RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),

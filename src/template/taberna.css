@@ -280,3 +280,9 @@
 #tab .tbCtaF .tbCtaN{background:none;box-shadow:none;padding:0}
 #tab .tbCtaN{padding:8px 12px;border-radius:10px;font:500 14.5px/1.35 "Cormorant Garamond",Georgia,serif;color:#e8dcbc;text-align:right}
 @media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}
+
+/* pestaña «Combate» de la ficha (2026-12-08): botón de equipar o desequipar una habilidad */
+#tab .fhIt .tbEqH{all:unset;box-sizing:border-box;margin-top:5px;padding:4px 12px;border-radius:5px;cursor:pointer;font:600 12px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#f8ecd2;background:var(--frub)}
+#tab .fhIt .tbEqH[aria-pressed=true]{background:none;color:var(--fi2);border:1px solid var(--fi3)}
+#tab .fhIt .tbEqH[disabled]{opacity:.45;cursor:default}
+#tab .fhIt .tbEqH:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
