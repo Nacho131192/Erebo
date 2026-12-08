@@ -26,27 +26,18 @@ const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:/^huestes
 const esN=n=>{const r=(typeof TRAD!=="undefined"&&TRAD.reglas&&TRAD.reglas[TRB(n)])||null,v=(String(n).match(/\((.+)\)/)||[])[1];return r&&r.es?r.es+(v?` (${v})`:""):n};
 const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
 /* ---------- Niveles de los héroes (2026-12-01, petición de Nacho; tabla en docs/niveles-heroes.md) ----------
-   Nivel máximo 30 (de la casa; subido de 20 a 30 el 2026-12-03, decisión de Nacho). XPT[n] = XP total que hace falta para el nivel n. En cada nivel se elige UNA opción (OPS[n]).
-   La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman directamente). h.nivel solo sube aquí,
-   al elegir la mejora; h.lvH guarda lo elegido en cada nivel. Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel. */
+   Nivel máximo 50. XPT[n] = XP total que hace falta para el nivel n. La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman
+   directamente). Un héroe con nivel mayor que su XP (los de serie) parte de la XP de su nivel.
+   2026-12-08 (Nacho): al subir de nivel YA NO SE ELIGE MEJORA; se quitó la ventana «Elegir mejora» y su tabla de opciones. Ver sube(), más abajo.
+   h.lvH guarda lo recibido en cada nivel (y lo que se eligió con el sistema anterior, que se conserva). */
 /* XP POR NIVEL (2026-12-07, Nacho: «se sube demasiado rápido»). Para pasar del nivel n al n+1 hacen falta XP_BASE + XP_PASO × (n − 1):
    10, 14, 18, 22… El nivel 2 pide 10 de XP en total; el 10, 234; el 30, 1914; el 50, 5194. Antes: 3, 3, 6, 6, 9, 9… (675 en el 30).
    Para afinarlo basta con tocar estas dos cifras. Las mejoras de los niveles 31 a 50 repiten las de diez niveles antes (más abajo). */
 const NMAX=50,XP_BASE=10,XP_PASO=4,XPT=[0,0];
 for(let n=2;n<=NMAX;n++)XPT[n]=XPT[n-1]+XP_BASE+XP_PASO*(n-2);
 /* Puntos del héroe (2026-12-01): dato interno, no se enseña en ninguna pantalla. Todos parten de 125 y suben con cada mejora según
-   docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. */
+   docs/coste-heroes-creador.md. Con ellos se calcula el tamaño de las oleadas. (Desde el 2026-12-08 ya no suben con el nivel.) */
 const BASEPTS=125;
-const costCal=n=>n<=2?20:n===3?10:0,costVida=(n,hp)=>Math.round(n*(hp>22?15:hp>=18?8:5)/5)*5,costAt=h=>5*(21-Math.min(16,(+h.fue)+(+h.des)+(+h.vol)));
-const NAT={fue:"Fuerza",des:"Destreza",vol:"Voluntad"};
-const oV=n=>({k:"vida",n,t:`Vida +${n*10}`})   /* la vida se enseña en puntos (×10, como en el juego; Nacho, 2026-12-05) */,oP=n=>({k:"pod",n,t:`Poder +${n}`}),oC={k:"cal",t:"Calidad +1"},oH=n=>({k:"hab",n,t:n===1?"1 habilidad":"2 habilidades"}),oL={k:"lanz",t:"Lanzador +1"};
-const oA=["fue","des","vol"].map(a=>({k:"attr",a,t:`+1 ${NAT[a]}`}));
-const OPS=[0,0,[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],[oP(2),oH(2),oL],[oV(1),oH(1)],oA,[oV(2),oC],[oP(2),oH(2),oL],[oV(1),oP(1)],oA,[oV(2),oP(2)],oA,[oV(3),oC],[oP(2),oH(2),oL],
- [{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
- /* niveles 21 a 30 (2026-12-03). En los de atributo se ofrece también Vida +1, por si los tres atributos ya están en 2+ */
- [oV(1),oP(1)],oA.concat(oV(1)),[oV(2),oP(2)],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(2),oP(1)],t:"Vida +20 y Poder +1"},{k:"attr2",t:"+1 a dos atributos distintos"}],
- [oV(1),oH(1)],oA.concat(oV(1)),[oV(3),oC],[oP(2),oH(2),oL],[{k:"multi",parts:[oV(3),oP(2)],t:"Vida +30 y Poder +2"},{k:"attr2",t:"+1 a dos atributos distintos"}]];
-for(let n=31;n<=NMAX;n++)OPS[n]=OPS[n-10];
 const lvl=h=>Math.min(NMAX,Math.max(1,+h.nivel||1));
 const lvOf=xp=>{let l=1;for(let i=2;i<=NMAX;i++)if(xp>=XPT[i])l=i;return l};
 /* XP del héroe. La primera vez que se mira, un héroe cuyo nivel supera su XP (los de serie) sube a la XP de ese nivel. */
@@ -55,38 +46,12 @@ const xpOf=h=>{if(h.xs!==2){h.xs=2;if((+h.xpx||0)<XPT[lvl(h)])h.xpx=XPT[lvl(h)]}
 const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
 /* SUBIDA AUTOMÁTICA (2026-12-08, Nacho): al subir de nivel ya no se elige mejora. Cada nivel da un poco más de Vida (RTR.NIVEL.vida de la Vida
    base, en el motor en tiempo real; h.nvA cuenta los niveles subidos así) y un punto para el árbol de habilidades (ARB: nivel − 1 − gastados).
-   Las mejoras elegidas antes (h.lvH) se conservan. La ventana de elegir mejora (lvOpen…) ya no se abre desde ningún sitio. Devuelve los niveles subidos. */
+   Las mejoras elegidas antes (h.lvH) se conservan. Los «puntos del héroe» (h.pts, para las oleadas del tablero) ya no suben con el nivel. Devuelve los niveles subidos. */
 const VN=()=>(typeof RTR!=="undefined"&&RTR.NIVEL&&RTR.NIVEL.vida)||0;
 const vidaDe=h=>Math.round((+h.hpMax||0)*10*(1+VN()*Math.max(0,+h.nvA||0)));
 function sube(h){let n=0;while(pend(h)>0&&lvl(h)<NMAX){h.nivel=lvl(h)+1;h.nvA=(+h.nvA||0)+1;h.lvH=(h.lvH||[]).concat({n:h.nivel,t:"Vida +"+Math.round(VN()*100)+" % · 1 punto de habilidad"});n++}return n}
 function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length)try{hfSave()}catch(e){}return L}
 const libres=h=>{try{return ARB.libres(h)}catch(e){return 0}};
-const nrmS=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
-/* Habilidades que puede coger al llegar al nivel L: las de su clase y las comunes de los tiers abiertos (1 desde el nivel 2, 2 desde el 6, 3 desde el 12: como los tiers de objetos, desde el 2026-12-03). */
-/* Habilidades en desuso (sin efecto en el tablero hasta que se implementen): no se ofrecen al subir de nivel. */
-const DESUSO=[];
-function pool(h,L){if(typeof TV==="undefined")return[];const tm=L>=12?3:L>=6?2:1,own=new Set((h.sk||[]).map(s=>nrmS(s.n))),pc=nrmS(h.prof);
- return TV.skills().filter(s=>!DESUSO.includes(s.n)&&s.tier<=tm&&(s.cls==="Comunes"||nrmS(s.cls)===pc)&&!own.has(nrmS(s.n))).sort((a,b)=>a.tier-b.tier||a.n.localeCompare(b.n,"es"))}
-const casterIdx=h=>(h.sk||[]).findIndex(s=>s.g==="regla"&&/^(Lanzador|Caster)\(\d+\)/i.test(s.n));
-/* Por qué una opción no se puede elegir (cadena vacía si se puede). */
-function bad(h,o,L){if(o.k==="cal")return+h.cal<=2?"Ya es 2+":"";if(o.k==="attr")return+h[o.a]<=2?"Ya es 2+":"";
- if(o.k==="attr2")return Object.keys(NAT).filter(a=>+h[a]>2).length<2?"Faltan atributos que mejorar":"";
- if(o.k==="hab")return pool(h,L).length?"":"No quedan habilidades";return""}
-const need=(h,o,L)=>o.k==="hab"?Math.min(o.n,pool(h,L).length):o.k==="attr2"?2:0;
-/* Antes → después de cada parte de la mejora. */
-function eff(h,o){return(o.k==="multi"?o.parts:[o]).map(p=>p.k==="vida"?`Vida ${h.hpMax*10} → ${(h.hpMax+p.n)*10}`:p.k==="pod"?`Poder ${h.pwMax} → ${h.pwMax+p.n}`:p.k==="cal"?`Calidad ${h.cal}+ → ${Math.max(2,h.cal-1)}+`:
- p.k==="attr"?`${NAT[p.a]} ${h[p.a]}+ → ${Math.max(2,h[p.a]-1)}+`:p.k==="lanz"?(()=>{const i=casterIdx(h),v=i>=0?+(h.sk[i].n.match(/\((\d+)\)/)||[0,0])[1]:0;return`Lanzador ${v?"("+v+")":"(ninguno)"} → (${v+1})`})():"").filter(Boolean).join(" · ")}
-function applyUp(h,o,sel,L){const out=[];h.pts=+h.pts||BASEPTS;
- (o.k==="multi"?o.parts:[o]).forEach(p=>{
-  if(p.k==="vida"){h.pts+=costVida(p.n,+h.hpMax);h.hpMax=(+h.hpMax||1)+p.n;h.hp=(+h.hp||0)+p.n;out.push(`Vida +${p.n*10}`)}
-  else if(p.k==="pod"){h.pts+=15*p.n;h.pwMax=(+h.pwMax||0)+p.n;h.pw=(+h.pw||0)+p.n;out.push(`Poder +${p.n}`)}
-  else if(p.k==="cal"){const n=Math.max(2,+h.cal-1);if(n<+h.cal)h.pts+=costCal(n);h.cal=n;out.push("Calidad +1")}
-  else if(p.k==="attr"){const c0=costAt(h);h[p.a]=Math.max(2,+h[p.a]-1);h.pts+=costAt(h)-c0;out.push(`+1 ${NAT[p.a]}`)}
-  else if(p.k==="attr2"){sel.forEach(a=>{const c0=costAt(h);h[a]=Math.max(2,+h[a]-1);h.pts+=costAt(h)-c0;out.push(`+1 ${NAT[a]}`)})}
-  else if(p.k==="lanz"){const i=casterIdx(h);if(i>=0){h.pts+=10;const v=+h.sk[i].n.match(/\((\d+)\)/)[1]+1;h.sk[i].n=h.sk[i].n.replace(/\(\d+\)/,`(${v})`);out.push(`Lanzador(${v})`)}
-   else{h.pts+=10;let d="";try{d=HC.rule("Lanzador(1)").t||""}catch(e){}h.sk=(h.sk||[]).concat({g:"regla",n:"Lanzador(1)",k:"",d});out.push("Lanzador(1)")}}
-  else if(p.k==="hab"){const P=pool(h,L);sel.forEach(n=>{const s=P.find(x=>x.n===n);if(s){h.pts+=5;h.sk=(h.sk||[]).concat({g:"hab",n:s.n,k:s.a,d:s.e});out.push(s.n)}})}});
- h.nivel=L;h.pts=Math.round(h.pts/5)*5;h.lvH=(h.lvH||[]).concat({n:L,t:out.join(" · ")});hfClamp(h);return out.join(" · ")}
 
 const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 12.5h5"/></svg>',
  coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path d="M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg>',
@@ -105,7 +70,6 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
-<div class="tbLvM" aria-hidden="true"><div class="tbScr"></div><div class="tbLvC" role="dialog" aria-modal="true" aria-label="Subida de nivel"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
 function seats(){const L=heroes(),E=el(),n=L.length;
@@ -357,31 +321,8 @@ function doIt(h){if(!fsel)return;const E=eqOf(h);let msg="";
    bagOf(h)[fsel.i]=null;EQ.equip(h,r.N);r.out.forEach(o=>putBag(h,o));const E2=eqOf(h),sl=SLOTS.find(([s])=>slotOf(h,E2,s).n===c.n);fsel=sl?{src:"eq",s:sl[0]}:null;
    msg=`${h.name} lleva ahora ${c.n}${r.out.length?"; "+r.out.join(" y ")+" vuelve"+(r.out.length>1?"n":"")+" a la mochila":""}.`}}
  hfSave();seats();repaint();toast(msg)}
-function leave(){lvClose();close()}
-/* ---------- Ventana de subida de nivel ---------- */
-let LV=null;
-const lvEl=()=>el().querySelector(".tbLvM");
-function lvHTML(){const h=heroes()[LV.i];if(!h)return"";const L=lvl(h)+1,ops=OPS[L],o=ops[LV.o],n=o?need(h,o,L):0,P=o&&o.k==="hab"?pool(h,L):[],tier=L>=12?3:L>=6?2:1;
- const ok=o&&!bad(h,o,L)&&LV.sel.length===n;
- let pick="";
- if(o&&o.k==="hab")pick=`<div class="tbLvPk"><p class="tbLab">Elige ${n===1?"una habilidad":n+" habilidades"} · ${LV.sel.length} de ${n}</p><div class="tbLvSk">${P.map(s=>`<button type="button" class="tbLvS${LV.sel.includes(s.n)?" on":""}" data-tb="lvsk" data-n="${esc(s.n)}" aria-pressed="${LV.sel.includes(s.n)}"><b>${esc(s.n)}</b><small>${esc(s.cls==="Comunes"?"Común":s.cls)} · Tier ${s.tier||"inicial"} · ${esc(s.a)}</small><span>${esc(s.e)}</span></button>`).join("")}</div></div>`;
- else if(o&&o.k==="attr2")pick=`<div class="tbLvPk"><p class="tbLab">Elige dos atributos · ${LV.sel.length} de 2</p><div class="tbLvAt">${Object.keys(NAT).map(a=>`<button type="button" class="tbLvS${LV.sel.includes(a)?" on":""}" data-tb="lvat" data-a="${a}" ${+h[a]<=2?"disabled":""} aria-pressed="${LV.sel.includes(a)}"><b>${NAT[a]}</b><small>${h[a]}+ → ${Math.max(2,h[a]-1)}+</small></button>`).join("")}</div></div>`;
- return`<header class="tbLvH"><span class="tbLvN"><small>NIVEL</small><b>${L}</b></span><div><p class="tbLab">${esc(h.name)} · ${esc(h.prof||"Héroe")}</p><h3>Sube de nivel</h3><p class="tbLvP">Elige <strong>una</strong> mejora.${L===2||L===5||L===9?` Se abren las habilidades de Tier ${tier}.`:""}</p></div></header>
- <div class="tbLvO" role="radiogroup" aria-label="Mejoras del nivel ${L}">${ops.map((x,j)=>{const b=bad(h,x,L);return`<button type="button" class="tbLvOp${LV.o===j?" on":""}" role="radio" aria-checked="${LV.o===j}" data-tb="lvopt" data-j="${j}" ${b?"disabled":""}><b>${esc(x.t)}</b><small>${b?esc(b):esc(eff(h,x)||(x.k==="hab"?"Una habilidad de tu clase o común":x.k==="attr2"?"Dos de Fuerza, Destreza y Voluntad":""))}</small></button>`}).join("")}</div>${pick}
- <footer class="tbLvF"><button type="button" class="tbLvLater" data-tb="lvno">Más tarde</button><button type="button" class="tbLvOk" data-tb="lvok" ${ok?"":"disabled"}>Confirmar nivel ${L}</button></footer>`}
-function lvPaint(){const C=lvEl().querySelector(".tbLvC"),y=C.scrollTop;C.innerHTML=lvHTML();C.scrollTop=y}
-function lvOpen(i){const h=heroes()[i];if(!h||!pend(h))return;LV={i,o:-1,sel:[]};const M=lvEl();lvPaint();M.classList.add("on");M.setAttribute("aria-hidden","false");
- requestAnimationFrame(()=>{const b=M.querySelector(".tbLvOp:not([disabled])");if(b)b.focus({preventScroll:true})})}
-function lvClose(){if(!LV)return;const M=lvEl();LV=null;M.classList.remove("on");M.setAttribute("aria-hidden","true")}
-function lvAct(b){const a=b.dataset.tb,h=LV&&heroes()[LV.i];if(!h){lvClose();return}const L=lvl(h)+1,o=OPS[L][LV.o];
- if(a==="lvno"){lvClose();return}
- if(a==="lvopt"){const j=+b.dataset.j;if(!bad(h,OPS[L][j],L)){LV.o=j;LV.sel=[]}}
- else if(a==="lvsk"&&o){const n=b.dataset.n,k=LV.sel.indexOf(n),m=need(h,o,L);if(k>=0)LV.sel.splice(k,1);else{LV.sel.push(n);if(LV.sel.length>m)LV.sel.shift()}}
- else if(a==="lvat"&&o){const n=b.dataset.a,k=LV.sel.indexOf(n);if(k>=0)LV.sel.splice(k,1);else{LV.sel.push(n);if(LV.sel.length>2)LV.sel.shift()}}
- else if(a==="lvok"&&o&&!bad(h,o,L)&&LV.sel.length===need(h,o,L)){const txt=applyUp(h,o,LV.sel.slice(),L),i=LV.i;hfSave();seats();if(cur>=0)repaint();
-  if(pend(h)){LV={i,o:-1,sel:[]};lvPaint();toast(`${h.name} sube a nivel ${L}: ${txt}. Aún puede subir más.`)}else{lvClose();toast(`${h.name} sube a nivel ${L}: ${txt}.`)}return}
- lvPaint()}
-/* Abre la ficha del primer héroe que puede subir y su ventana de mejora (al volver de una misión). */
+function leave(){close()}
+/* Sube a quien le toque y abre la ficha del primer héroe con puntos de habilidad sin gastar (al volver de una misión). */
 function levelUps(){subeTodos();const i=heroes().findIndex(h=>libres(h)>0);if(i<0)return false;open(i);return true}
 
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
@@ -412,13 +353,11 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbMail");if(i)i.focus()}
   else if(a==="ctax"){ctaOpen=false;ctaNote="";cta()}
   else if(a==="ctaout")NUBE.salir();
-  else if(a==="lvl")lvOpen(+b.dataset.i);
-  else if(/^lv(opt|sk|at|ok|no)$/.test(a))lvAct(b);
   else act(b)});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW==="tab"&&LV){e.preventDefault();lvClose();return}if(e.key==="Escape"&&VIEW==="tab"&&cur>=0&&!(typeof HC!=="undefined"&&HC.isOpen())){e.preventDefault();close()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW==="tab"&&cur>=0&&!(typeof HC!=="undefined"&&HC.isOpen())){e.preventDefault();close()}});
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,pend,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0||!!LV,show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!LV){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+return{ico,iniFix,build,fit,paint,leave,levelUps,pend,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0,show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

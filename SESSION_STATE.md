@@ -8,7 +8,7 @@
 - **Subida automática:** `TAB.sube(h)` (taberna.js) sube todos los niveles pendientes; cada uno suma `h.nvA` (+2 % de la Vida base por nivel, `RTR.NIVEL.vida`, solo en el motor en tiempo real) y deja un punto libre en el árbol (nivel − 1 − gastados, como antes). Se llama al cobrar una expedición y al pintar la Taberna. La ventana de «Elegir mejora» (lvOpen, OPS) sigue en el código pero ya no se abre; las mejoras elegidas antes se conservan.
 - **Pestaña «Combate» de la ficha:** lista lo que el héroe tiene (habilidad de clase, hechizos, las del árbol con puntos) con Equipar / Desequipar; máximo 4, en orden de teclas. Se guarda en `h.arbol.barra` (clave = id del árbol o nombre) con `h.arbol.man=1`; mientras no se toque nada, lleva las cuatro primeras como antes. `RTH.barra(f)` es la única fuente (la usa también el árbol).
 - **Decidido por Claude, a confirmar:** el 2 % por nivel; que la Vida extra no se aplique al tablero virtual por turnos; que con la barra elegida la tecla T de pruebas no rote.
-- **Pendiente:** `docs/niveles-heroes.md` sigue describiendo las mejoras a elegir; quitar el código muerto de la ventana de mejoras cuando Nacho lo confirme.
+- **Limpieza (8-12-2026, Nacho: «elimina lo de elegir mejora»):** fuera de `taberna.js` la ventana de mejoras, su tabla `OPS` y sus ayudas (pool, applyUp…), y sus estilos de `taberna.css`; `docs/niveles-heroes.md` reescrito con el sistema nuevo. Los puntos del héroe (`h.pts`, oleadas del tablero virtual) ya no suben con el nivel: decidir regla si se quiere que crezcan.
 
 ## HECHO (SUBIDO) · Expedición por zonas y mapa de ruta, fase 4 (8-12-2026, portátil) — falta que Nacho la juegue
 
