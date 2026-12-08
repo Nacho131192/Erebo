@@ -213,6 +213,23 @@ const RTR={
   tabla:[{min:1,oro:10},{min:3,m:{ling:2}},{min:4,m:{ling:1,ascua:1}},{min:5,oro:20,m:{ling:1}},{min:6,oro:15,m:{esq:1}},{min:7,oro:25,m:{ascua:1,esq:1}}]
  },
  /* Mismas fórmulas que el tablero (missionRewards): D = dificultad 1-5. Los materiales los da HERR.botin(h,D,jefe). */
+/* FASE 4 (2026-12-08) · EXPEDICIÓN POR ZONAS Y MAPA DE RUTA. Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho (5 y 8-12-2026):
+    entrada + «pasos» columnas + final (tres finales); por cualquier camino, 3 o 4 zonas que se juegan (contando la entrada) y el resto paradas.
+    Todo el mapa a la vista. AMENAZA: cada zona jugada (nueva o repetida) sube un grado; cada grado da «vida» más de Vida a los Borrados y «oleada»
+    más de Borrados por oleada. PENDIENTE (Nacho): cuando haya Borrados nuevos, la amenaza los irá metiendo en vez de solo subir cifras.
+    REPETIR: solo zonas jugadas del propio camino; dan experiencia y nada más (ni oro, ni materiales, ni cofres, ni dones).
+    COBRO: volver o terminar = 1; caer con la principal de la zona cumplida, o en una repetición = «caePrincipal»; caer sin cumplirla = 0. */
+ RUTA:{
+  pasos:4, zona:{cols:18,filas:10}, bajas:80,
+  amenaza:{vida:.15,oleada:.12},
+  difCada:2,       /* la D de las recompensas (1-5) sube uno cada «difCada» grados de amenaza */
+  cobro:{vuelve:1,caePrincipal:.5,cae:0},
+  elite:{n:2,vida:2.5,oro:15,dones:1}, mayor:{n:3,vida:3},
+  cofre:{seg:25,oro:40,m:{ling:2,ascua:1}},
+  oleada:{seg:45,n:9,cada:7},
+  refugio:{cura:.4,escudo:.25},
+  buhonero:{cura:[30,.3],don:80,poder:20}
+ },
  RECOMPENSA:{
   dif:3,           /* Experto, la ficha del Heraldo: todavía no hay selector de dificultad */
   xpPrincipal:2,   /* × D por la misión principal */

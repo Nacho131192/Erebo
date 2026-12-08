@@ -311,8 +311,12 @@
 #exped .exUi[data-tactil] .rtAyuda{bottom:calc(var(--mb) + var(--b)*3.4)}
 @media (prefers-reduced-motion:reduce){#exped .rtPal,#exped .rtAtq{transition:none}}
 
-/* ORIENTACIÓN (2026-12-06): minimapa de pergamino abajo a la derecha y mapa grande (rt-mapa.js). En táctil no hay minimapa (chocaría con los botones) */
+/* ORIENTACIÓN (2026-12-06): minimapa de pergamino abajo a la derecha y mapa grande (rt-mapa.js). En táctil va pequeño y arriba (abajo chocaría con los botones) */
 #exped .rtMini{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(270px,34vh);height:min(270px,34vh);
  pointer-events:auto;cursor:pointer;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
 #exped .rtMapa{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer}
-#exped .rtMini[hidden],#exped .rtMapa[hidden],#exped .exUi[data-tactil] .rtMini{display:none}
+#exped .rtMini[hidden],#exped .rtMapa[hidden]{display:none}
+/* 2026-12-08 (Nacho): en táctil no se podía abrir el mapa grande (el minimapa estaba oculto y no hay tecla M). Ahora sale pequeño arriba, en el centro,
+   lejos de la palanca (abajo a la izquierda) y de los botones (abajo a la derecha); tocarlo abre el mapa grande y tocar este lo cierra */
+#exped .exUi[data-tactil] .rtMini{right:auto;bottom:auto;left:50%;top:max(6px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(96px,25vh);height:min(96px,25vh);touch-action:manipulation}
+#exped .exUi[data-tactil]~.ruTira{display:none}

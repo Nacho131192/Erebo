@@ -29,7 +29,8 @@ function inicia(est){const m=est.mapa,s=m.salida;
  const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
-  for(let i=n0;i<est.borrados.length;i++)est.borrados[i].enc=o.id;o.total=est.borrados.length-n0}}
+  for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
+  o.total=est.borrados.length-n0}}
 /* fase 8: lo que guarda un cofre. Devuelve el texto del aviso */
 const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
 const lista=(oro,m)=>(oro?[oro+" de oro"]:[]).concat(["ling","ascua","esq"].filter(k=>m&&m[k]).map(k=>m[k]+" "+MAT[k][m[k]===1?0:1])).join(", ");
@@ -65,7 +66,7 @@ const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5],ac:["acierto",1],es
  tope=id=>{const t=TOPE[id][1];return typeof t==="function"?t():t},lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
 /* DONES DE PRUEBA: si hay alguno pendiente y no hay oferta abierta, se preparan entre min y max de los que aún no tiene.
    La vista (expedicion.js) ve est.dones.oferta, pausa y enseña la hoja; al elegir llama a RTO.elige. */
-function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=0)return;
+function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=0)return;if(est.sinDones){D.cola=0;return}   /* ruta: zona repetida, sin dones */
  const h=est.heroe,veces=id=>D.tiene.filter(x=>x===id).length,
   libres=R.L.filter(d=>veces(d.id)<(R.maxVeces||1)&&!lleno(h,d.id)&&(d.sirve!=="poder"||h.pwMax>0)&&(d.sirve!=="habil"||(h.todas||[]).some(s=>s.d.rec>0)));   /* se repiten hasta maxVeces; los de Poder y habilidad, solo a quien los usa */
  if(!libres.length){D.cola=0;return}D.cola--;
@@ -90,7 +91,7 @@ function elige(est,id,libre){const D=est.dones,R=RTR.DONES;   /* libre: sin ofer
  else if(id==="eco")h.eco=Math.min(tope("eco"),(h.eco||0)+(R.pctRaro||.15));   /* 15 % por vez */
  D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);RTB.don(est);return true}
 /* oleadas: cada don elegido trae RTR.DONES.oleadas más Borrados en cada oleada (mapa y objetivos) */
-const masDones=est=>1+(est.dones&&RTR.DONES?est.dones.tiene.length*Math.max(0,(RTR.DONES.oleadas||0)-RTB.olvido(est)):0);   /* árbol: Contener el Olvido */
+const masDones=est=>(est.kOleada||1)*(1+(est.dones&&RTR.DONES?est.dones.tiene.length*Math.max(0,(RTR.DONES.oleadas||0)-RTB.olvido(est)):0));   /* árbol: Contener el Olvido · kOleada: amenaza de la ruta */
 /* árbol · Don repetido: cambia la oferta abierta por otra (si le quedan usos) */
 function otras(est){const D=est.dones;if(!D||!D.oferta||!RTB.otras(est,1))return false;D.oferta=null;D.cola++;ofrece(est);return!!D.oferta}
 const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,otras:RTB.otras(est,0),L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
@@ -107,6 +108,7 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
   else if(d.tipo==="recoger"){d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
     est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
+  else if(d.tipo==="jefe"){const j=est.jefe;if(j&&j.estado==="ido")cumple(est,o)}   /* ruta: final del Heraldo */
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
   else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
@@ -117,14 +119,14 @@ function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
- const s=f("secundaria"),j=RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
+ const s=f("secundaria"),j=O.L.some(o=>o.d.tipo==="jefe")?null:RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
  const C=est.cofres||[];
  return{principal:p,secundaria:s,encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o),gr:o.d.gr})),cofres:C.length?{n:est.botin.cofres,total:C.length}:null,
   dones:est.dones&&RTR.DONES?agrupa(est.dones.tiene):[]}}
 /* los dones que tiene, juntos: «Paso ligero ×2» */
 function agrupa(L){const c=new Map;for(const id of L)c.set(id,(c.get(id)||0)+1);return[...c].map(([id,n])=>((RTR.DONES.L.find(x=>x.id===id)||{}).n||id)+(n>1?" ×"+n:""))}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
- const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada")s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada"&&!O.L.some(o=>o.d.tipo==="jefe"))s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
  /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
  const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),

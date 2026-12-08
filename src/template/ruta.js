@@ -1,0 +1,105 @@
+/* MAPA DE RUTA Y PANTALLAS DE LA EXPEDICIÓN (fase 4, 2026-12-08). Solo PANTALLAS: la lógica es de rt-ruta.js (RTRU) y quien manda es expedicion.js.
+   Maqueta elegida por Nacho (8-12-2026): forma A, «la carta del explorador»: todo el camino a la vista, sellos de tinta (provisionales: se verán más
+   propuestas). Láminas en src/img/ruta/ (Pollinations, flux.2-klein-4b; no van incrustadas).
+   Pantallas: preparar (antes de cruzar la Puerta) · carta (el mapa de ruta con la ficha de cada nodo) · decide (avanzar o volver) ·
+   parada (refugio, buhonero, encuentro) · resumen (fin de la expedición) · tira (por dónde vas, durante la zona).
+   API: RUTA.monta(el) · preparar(d) · carta(d) · decide(d) · parada(d) · resumen(d) · tira(d|null) · cierra() · abierta() */
+const RUTA=(()=>{
+const DIR="img/ruta/";let E=null,T=null;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sello=t=>`<img src="${DIR}s-${RTRU.TIPOS[t].sello}.jpg" alt="">`;
+const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
+const mats=m=>["ling","ascua","esq"].filter(k=>m&&m[k]).map(k=>m[k]+" "+MAT[k][m[k]===1?0:1]).join(", ");
+const don=id=>((RTR.DONES.L.find(x=>x.id===id)||{}).n||id);
+const dones=L=>{const c=new Map;for(const id of L)c.set(id,(c.get(id)||0)+1);return[...c].map(([id,n])=>don(id)+(n>1?" ×"+n:"")).join(", ")};
+const tiempo=t=>{const s=Math.floor(t);return Math.floor(s/60)+" min "+("0"+s%60).slice(-2)+" s"};
+function monta(el){if(E&&E.isConnected)return;el.insertAdjacentHTML("beforeend",'<div class="ru" hidden><div class="ruP"></div></div><div class="ruTira" hidden aria-hidden="true"></div>');E=el.querySelector(".ru");T=el.querySelector(".ruTira")}
+function pon(html,foco){if(!E)return null;const P=E.firstElementChild;P.innerHTML=html;E.hidden=false;const f=foco&&P.querySelector(foco);if(f)try{f.focus({preventScroll:true})}catch(e){}return P}
+function cierra(){if(E){E.hidden=true;E.firstElementChild.innerHTML=""}}
+const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.nivel)}</i></span>${X.hp!=null?`<span>Vida <i>${Math.ceil(X.hp)} / ${Math.round(X.hpMax)}</i></span>`:""}<span>Oro <i>${X.total.oro}</i></span><span>Dones <i>${X.dones.length}</i></span><span>Amenaza <i>${X.amenaza}</i></span></div><div class="ruSem">Semilla ${X.ruta.semilla}</div>`;
+
+/* ANTES DE SALIR. d = {heroe:{nombre,nivel,clase}, encargos:[texto], cinto:[texto], don, semilla, alCruzar(semilla), alAtras()} */
+function preparar(d){let sem=d.semilla>>>0;const pinta=()=>{const P=pon(`<img class="ruFondo" src="img/hub/pie-del-muro.jpg" alt=""><div class="ruVelo" style="background:linear-gradient(90deg,rgba(8,7,14,.2),rgba(8,7,14,.75) 60%)"></div>
+<div class="ruTit" style="text-align:left;left:2em">La Puerta<small>Antes de salir</small></div>
+<div class="ruHoja" style="right:4%;top:12%;bottom:8%;width:34em"><h4>Expedición</h4><div class="ruFell">Más allá del Muro</div>
+ <div style="margin-top:.8em">
+  <div class="ruFila"><b>Héroe</b><span>${esc(d.heroe.nombre)} · ${esc([d.heroe.clase,"nivel "+d.heroe.nivel].filter(Boolean).join(" · "))}</span></div>
+  <div class="ruFila"><b>Encargos del Filo</b><span>${d.encargos.length?esc(d.encargos.join(" · ")):"Ninguno"}</span></div>
+  <div class="ruFila"><b>Cinturón</b><span>${d.cinto.length?esc(d.cinto.join(" · ")):"Vacío"}</span></div>
+  ${d.don?`<div class="ruFila"><b>Lo que no se olvida</b><span>${esc(don(d.don))}</span></div>`:""}
+  <div class="ruFila"><b>Semilla</b><span>${sem} · <u data-ru="otra" role="button" tabindex="0">otra</u> · <u data-ru="pon" role="button" tabindex="0">escribirla</u></span></div>
+ </div>
+ <div class="ruFell" style="margin-top:.9em">Cinco zonas y un final. La primera es siempre la entrada; a partir de ahí eliges tú.<br>Al acabar cada zona puedes volver con todo. Si vuelves al pueblo a mitad de una zona, lo pierdes.</div>
+ <div class="ruBots"><button class="ruBtn claro" type="button" data-ru="atras">Elegir otro héroe</button><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button></div></div>`,'[data-ru="cruza"]');
+ P.onclick=e=>{const b=e.target.closest("[data-ru]");if(!b)return;const k=b.dataset.ru;
+  if(k==="cruza")d.alCruzar(sem);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
+  else if(k==="pon"){const v=prompt("Semilla de la expedición (un número):",sem);if(v!=null&&/^\d+$/.test(v.trim())){sem=(+v.trim())>>>0;pinta()}}}};pinta()}
+
+/* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver()} */
+function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X),y=v=>v*.5625;
+ const est=n=>n.id===X.pos?"aqui":X.camino.includes(n.id)?"hecho":O.avanzar.includes(n.id)?"libre":al.has(n.id)?"lejos":"cerrado";
+ const cam=R.aristas.map(([a,b])=>{const A=RTRU.nodo(R,a),B=RTRU.nodo(R,b),i=X.camino.indexOf(a),hecho=i>=0&&X.camino[i+1]===b,vivo=hecho||a===X.pos||al.has(a)||(!X.pos&&a==="c0n0");
+  const mx=(A.x+B.x)/2+(B.y-A.y)*.06,my=(y(A.y)+y(B.y))/2-(B.x-A.x)*.06;
+  return`<path d="M${A.x} ${y(A.y)} Q${mx} ${my} ${B.x} ${y(B.y)}" fill="none" stroke="${hecho?"#8a2a35":"#3a2718"}" stroke-width="${hecho?.42:.26}" stroke-linecap="round" stroke-dasharray="${hecho?"":".9 .8"}" opacity="${hecho?1:vivo?.75:.2}"/>`}).join("");
+ const nod=R.nodos.map(n=>{const g=n.tipo==="final"||n.tipo==="puerta",v=X.veces[n.id]||0;
+  return`<button class="ruNodo ${est(n)} ${g?"grande":""}" type="button" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%" aria-label="${esc(RTRU.TIPOS[n.tipo].n+": "+n.nombre)}">${sello(n.tipo)}</button>`+
+   (n.tipo==="final"?`<span class="ruRot" style="left:${n.x}%;top:calc(${n.y}% + 3.4em)">${esc(n.nombre)}</span>`:"")+(v>1?`<span class="ruVez" style="left:${n.x}%;top:calc(${n.y}% - ${g?4.4:3.6}em)">×${v}</span>`:"")}).join("");
+ const P=pon(`<img class="ruFondo" src="${DIR}mesa.jpg" alt=""><svg class="ruCam" viewBox="0 0 100 56.25" preserveAspectRatio="none">${cam}</svg><div class="ruCapa">${nod}</div>${hud(X,d.heroe)}
+<aside class="ruFicha"></aside>${X.pos?`<button class="ruLink" type="button" data-ru="vuelve">Volver al pueblo con todo (100 %)</button>`:""}`);
+ let conf=0;
+ const ficha=id=>{const n=RTRU.nodo(R,id),f=RTRU.ficha(X,n),e=est(n),rep=O.repetir.includes(id),ir=O.avanzar.includes(id);
+  P.querySelectorAll(".ruCapa .ruNodo").forEach(b=>b.classList.toggle("sel",b.dataset.id===id));
+  P.querySelector(".ruFicha").innerHTML=`<img class="vin" src="${DIR}${n.img}.jpg" alt=""><div class="cu"><div class="ruTipo">${esc(f.tipo)}${rep?" · ya jugada":""}</div><h4>${esc(f.nombre)}</h4>
+<dl><dt>Objetivo</dt><dd>${esc(f.obj)}</dd><dt>Enemigos</dt><dd>${esc(f.ene)}</dd><dt>Recompensa</dt><dd>${rep?"Solo experiencia: ni oro, ni cofres, ni dones":esc(f.rec)}</dd>${f.juega?`<dt>Amenaza</dt><dd>${X.amenaza} ahora · sube a ${X.amenaza+1} al acabarla</dd>`:""}</dl></div>
+${ir?`<button class="ruBtn" type="button" data-ru="parte" data-id="${id}">Partir</button>`:rep?`<button class="ruBtn" type="button" data-ru="repite" data-id="${id}">Repetir</button>`:`<div class="ruNota">${e==="hecho"||e==="aqui"?"Ya has pasado por aquí.":e==="cerrado"?"Quedó atrás: ya no se puede llegar.":"Aún no se puede llegar desde aquí."}</div>`}`};
+ P.onclick=ev=>{const b=ev.target.closest(".ruCapa .ruNodo");if(b){ficha(b.dataset.id);return}const k=ev.target.closest("[data-ru]");if(!k)return;
+  if(k.dataset.ru==="parte")d.alPartir(k.dataset.id,false);else if(k.dataset.ru==="repite")d.alPartir(k.dataset.id,true);
+  else if(k.dataset.ru==="vuelve"){if(conf)d.alVolver();else{conf=1;k.textContent="¿Seguro? Pulsa otra vez y la expedición termina"}}};
+ ficha(O.avanzar[0]||X.pos);const f=P.querySelector(".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}}
+
+/* AVANZAR O VOLVER. d = {X, nombre, gana:{xp,oro}, rep, alVolver(), alSeguir()} */
+function decide(d){const X=d.X,T=X.total,m=mats(T.m);
+ const P=pon(`<img class="ruFondo" src="${DIR}cruce.jpg" alt="" style="filter:brightness(.35) blur(.2em)">
+<div class="ruTit">${d.rep?"Zona repetida":"Principal cumplida"}<small>${esc(d.nombre)} · ${d.rep?"+"+d.gana.xp+" de experiencia":"+"+d.gana.xp+" de experiencia, +"+d.gana.oro+" de oro"}</small></div>
+<div class="ruDos">
+ <button class="ruRumbo" type="button" data-ru="vuelve"><img src="${DIR}volver.jpg" alt=""><div><h4>Volver al pueblo</h4><span class="ruPc" style="color:var(--amb)">100 %</span><p>Te llevas todo lo reunido. La expedición termina aquí.</p></div></button>
+ <div class="ruHoja" style="position:relative;padding:1em 1.2em;align-self:center"><h4 style="font-size:1.1em">Llevas encima</h4>
+  <div class="ruFila"><b>Oro</b><span>${T.oro}</span></div><div class="ruFila"><b>Experiencia</b><span>${T.xp}</span></div>${m?`<div class="ruFila"><b>Materiales</b><span>${esc(m)}</span></div>`:""}
+  <div class="ruFila"><b>Dones</b><span>${X.dones.length} (se pierden)</span></div><div class="ruFila"><b>Amenaza</b><span>${X.amenaza}</span></div>
+  <div class="ruFell" style="margin-top:.6em;font-size:.9em">Si caes más adelante: la mitad con la principal de esa zona cumplida, nada sin cumplirla.</div></div>
+ <button class="ruRumbo" type="button" data-ru="sigue"><img src="${DIR}avanzar.jpg" alt=""><div><h4>Seguir adelante</h4><span class="ruPc" style="color:var(--vio)">La carta</span><p>Abre el mapa de ruta. Borrados más duros, más botín.</p></div></button>
+</div>`,'[data-ru="sigue"]');
+ P.onclick=e=>{const b=e.target.closest("[data-ru]");if(!b)return;if(b.dataset.ru==="vuelve")d.alVolver();else d.alSeguir()}}
+
+/* PARADA. d = {nodo, oferta:{n,txt,op:[{id,t,d,ok}]}, texto (lo que acaba de pasar), alElegir(id)}  ·  o, ya resuelta: {nodo, hecho:texto, alSeguir()} */
+function parada(d){const n=d.nodo,o=d.oferta;
+ const P=pon(`<img class="ruFondo" src="${DIR}${n.img}.jpg" alt=""><div class="ruVelo" style="background:linear-gradient(90deg,transparent 35%,rgba(8,7,14,.8) 75%)"></div>
+<div class="ruHoja" style="right:4%;top:12%;bottom:8%;width:32em"><div class="ruFell" style="color:var(--red)">${esc(RTRU.TIPOS[n.tipo].n)}</div>
+${d.hecho!=null?`<h4>${esc(d.titulo||n.nombre)}</h4><p style="text-align:center;font-weight:600;margin:1.2em 0">${esc(d.hecho)}</p><div class="ruBots"><button class="ruBtn" type="button" data-ru="sigue">Seguir camino</button></div>`
+ :`<h4>${esc(o.n)}</h4><div class="ruFell">${esc(o.txt)}</div>${d.texto?`<p style="text-align:center;font-weight:600;color:var(--red);margin:.6em 0 0">${esc(d.texto)}</p>`:""}
+<div style="margin-top:.8em">${o.op.map(x=>`<button class="ruOpc" type="button" data-id="${x.id}"${x.ok?"":" disabled"}>${esc(x.t)}${x.d?`<small>${esc(x.d)}</small>`:""}</button>`).join("")}</div>`}</div>`,d.hecho!=null?'[data-ru="sigue"]':".ruOpc:not([disabled])");
+ P.onclick=e=>{if(e.target.closest('[data-ru="sigue"]')){d.alSeguir();return}const b=e.target.closest(".ruOpc");if(b&&!b.disabled)d.alElegir(b.dataset.id)}}
+
+/* FIN DE LA EXPEDICIÓN. d = {motivo:"vuelve"|"final"|"cae", pct, X, lugar, premio:{xp,oro,m,enc,sube,nota}, guardaDon, alGuardaDon(id), alHub(), alOtra(), alTaberna()} */
+function resumen(d){const X=d.X,T=X.total,p=d.premio,jug=X.zonas.filter(z=>RTRU.TIPOS[z.tipo].juega),m0=mats(T.m),m1=mats(p.m);
+ const sub=d.motivo==="final"?"Has llegado al final: "+d.lugar:d.motivo==="vuelve"?"Vuelves al pueblo por tu propio pie":d.pct>0?"Caíste en "+d.lugar+(d.rep?" repitiendo la zona":" con la principal cumplida"):"Caíste en "+d.lugar+" sin cumplir la principal";
+ const nota=d.pct===1?"Cobras todo. Los dones se quedan fuera del Muro.":d.pct>0?"Cobras la mitad. Los dones se quedan fuera del Muro.":"No cobras nada. Los dones se quedan fuera del Muro.";
+ const P=pon(`<img class="ruFondo" src="${DIR}mesa.jpg" alt="" style="filter:brightness(.5)">
+<div class="ruHoja" style="left:50%;top:5%;bottom:5%;transform:translateX(-50%);width:46em;overflow:auto"><h4>Fin de la expedición</h4><div class="ruFell">${esc(sub)}</div>
+ <div class="ruSellos">${X.zonas.map(z=>`<span class="ruNodo ${z.rep?"rep":""} ${z.cae?"aqui":""}" title="${esc(z.nombre)}">${sello(z.tipo)}</span>`).join("")}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 2em">
+  <div><div class="ruFila"><b>Zonas jugadas</b><span>${jug.length}${jug.some(z=>z.rep)?" ("+jug.filter(z=>z.rep).length+" repetidas)":""}</span></div><div class="ruFila"><b>Tiempo</b><span>${tiempo(X.t)}</span></div><div class="ruFila"><b>Borrados deshechos</b><span>${X.bajas}</span></div><div class="ruFila"><b>Amenaza</b><span>${X.amenaza}</span></div></div>
+  <div><div class="ruFila"><b>Oro</b><span>${T.oro} → <strong>${p.oro}</strong></span></div><div class="ruFila"><b>Experiencia</b><span>${T.xp} → <strong>${p.xp}</strong></span></div><div class="ruFila"><b>Materiales</b><span>${m0?esc(m0)+" → ":""}<strong>${esc(m1)||"nada"}</strong></span></div><div class="ruFila"><b>Semilla</b><span>${X.ruta.semilla}</span></div></div>
+ </div>
+ ${X.dones.length?`<div class="ruFila"><b>Dones</b><span>${esc(dones(X.dones))}</span></div>`:""}${p.enc?`<div class="ruFila"><b>Encargos del Filo</b><span>${p.enc===1?"Uno cobrado":p.enc+" cobrados"}</span></div>`:""}
+ <div style="text-align:center;margin-top:.6em"><span class="ruPc" style="color:var(--red)">${Math.round(d.pct*100)} %</span><div class="ruFell">${nota}${p.nota?" "+esc(p.nota):""}</div></div>
+ ${d.guardaDon&&X.dones.length?`<div class="ruFell" style="margin-top:.6em">Lo que no se olvida: guarda un don para la próxima salida.</div><div class="ruBots" style="margin-top:.4em">${[...new Set(X.dones)].map(id=>`<button class="ruBtn claro" type="button" data-don="${esc(id)}" style="font-size:.8em">${esc(don(id))}</button>`).join("")}</div>`:""}
+ <div class="ruBots">${p.sube?`<button class="ruBtn claro" type="button" data-ru="tab">¡Sube de nivel! A la Taberna</button>`:""}<button class="ruBtn claro" type="button" data-ru="hub">Volver al pueblo</button><button class="ruBtn" type="button" data-ru="otra">Otra expedición</button></div></div>`,'[data-ru="otra"]');
+ P.onclick=e=>{const g=e.target.closest("[data-don]");if(g){if(d.alGuardaDon(g.dataset.don)){P.querySelectorAll("[data-don]").forEach(b=>{b.disabled=true;b.style.opacity=b===g?1:.35});g.textContent="Guardado: "+g.textContent}return}
+  const b=e.target.closest("[data-ru]");if(!b)return;if(b.dataset.ru==="hub")d.alHub();else if(b.dataset.ru==="tab")d.alTaberna();else d.alOtra()}}
+
+/* TIRA durante la zona. d = {tipos:[…recorridos], actual:tipo, texto} o null */
+function tira(d){if(!T)return;if(!d){T.hidden=true;T.innerHTML="";return}
+ T.innerHTML=d.tipos.map(t=>`<span class="ruNodo hecho">${sello(t)}</span>`).join("")+`<span class="ruNodo aqui">${sello(d.actual)}</span><span>${esc(d.texto)}</span>`;T.hidden=false}
+return{monta,preparar,carta,decide,parada,resumen,tira,cierra,abierta:()=>!!E&&!E.hidden};
+})();

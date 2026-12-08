@@ -1,6 +1,17 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-12-07
+Última actualización: 2026-12-08
+
+## HECHO (SUBIDO) · Expedición por zonas y mapa de ruta, fase 4 (8-12-2026, portátil) — falta que Nacho la juegue
+
+- **Minimapa en táctil (8-12-2026, Nacho):** en el móvil no se podía abrir el mapa grande (el minimapa se ocultaba en táctil). Ahora sale pequeño arriba, en el centro (`rt-ui.css`); tocarlo abre el mapa y tocar el mapa lo cierra. Probado a 812 × 375 con clics de verdad; falta un teléfono real.
+
+- **Decisiones de Nacho (8-12-2026):** forma A (carta del explorador, todo a la vista, sin niebla); sellos de tinta (provisionales, se verán más propuestas); entrada + 4 pasos + final con 3-4 zonas de combate; paradas sí (refugio, buhonero, encuentro) y cofre; **repetir** solo zonas jugadas del propio camino (lo de atrás sin jugar queda cerrado), dan solo experiencia, la amenaza sube un grado por zona jugada; caer en una repetición NO lo pierde todo (cobra el 50 %); irse al acabar un nodo = 100 %; la expedición no se guarda a medias (volver al hub la pierde).
+- **Pendiente anotado (Nacho):** cuando se amplíe el catálogo de enemigos, la amenaza y la profundidad meterán Borrados nuevos; hoy solo suben Vida y número. Solo hay un jefe (el Heraldo): los otros dos finales son retos (gran oleada, tres Capataces mayores).
+- **Archivos nuevos:** `src/template/rt-ruta.js` (RTRU, lógica), `ruta.js` + `ruta.css` (RUTA, pantallas), `src/img/ruta/` (21 láminas finales), `tools/prueba-ruta.mjs`. **Tocados:** `expedicion.js`, `rt-reglas.js` (RTR.RUTA), `rt-objetivos.js` (élites, tipo «jefe», sin dones al repetir, kOleada), `rt-ia.js` (kVida), `rt-jefe.js` (jefe como principal), `build.py`, `final-tpl.html`, `tools/motor-node.mjs`.
+- **Cómo se entra:** Puerta → «¿Adónde?» → «Más allá del Muro» → héroe → «Antes de salir» → zona de entrada → «Avanzar o volver» → carta. Las zonas sueltas siguen en la lista.
+- **Comprobado:** `node tools/prueba-ruta.mjs` (33 comprobaciones, 200 semillas), 99 del motor y las del árbol en verde; en el navegador: preparar, zona con tira y rótulo, avanzar o volver, carta, refugio, zona con escudo y amenaza, repetir, caída al 50 %, volver al 100 % y «Otra expedición», sin errores de consola. **Sin probar en el navegador:** buhonero, encuentros y los tres finales (solo en Node).
+- **Flojo / por ver:** cifras provisionales (RTR.RUTA); «¿Adónde?» tiene tres entradas y la lista se desplaza; las habilidades de «una vez por salida» del árbol se recargan en cada zona; la fuerza del Heraldo no cambia con la profundidad; hoja de ruta (f4) sin marcar hasta el visto bueno. Maqueta: `assets/borradores/maqueta-ruta/`; guion de láminas `assets/pruebas/ruta/pintar.py`. Detalle en `docs/motor-tiempo-real-estado.md`, «Expedición por zonas y mapa de ruta».
 
 ## HECHO (sin subir) · Árbol de habilidades en el juego (7-12-2026, portátil) — Nacho lo va a comprobar habilidad por habilidad
 

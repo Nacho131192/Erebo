@@ -215,7 +215,7 @@ Pedido de Nacho (decisiones en el apartado 6, «Zonas generadas y objetivos»).
 **Orientación: minimapa y mapa grande ✅ (2026-12-06; elección de Nacho sobre la maqueta `assets/borradores/maqueta-orientacion/`: «B y C juntas»).** Módulo `rt-mapa.js` (`RTMA`), metido en `build.py`/`final-tpl.html` tras `rt-pintura.js`.
 - **Papel** de la zona a 1/10 (suelo de cada barrio en aguada, caminos, muros, casas, piezas, árboles), uno por mapa.
 - **Niebla:** un píxel por casilla de 120 unidades; se destapa a 760 del héroe al andar y guarda el rastro. Los objetivos y encargos se ven aunque estén bajo la niebla; los cofres, solo descubiertos.
-- **Minimapa** (B): círculo de pergamino abajo a la derecha (`.rtMini`, el primero de `.exUi` para que las hojas le queden encima), 2600 unidades alrededor del héroe, norte arriba, muescas hacia lo que queda fuera y el barrio y suelo debajo. Se repinta un fotograma de cada dos. No sale en táctil.
+- **Minimapa** (B): círculo de pergamino abajo a la derecha (`.rtMini`, el primero de `.exUi` para que las hojas le queden encima), 2600 unidades alrededor del héroe, norte arriba, muescas hacia lo que queda fuera y el barrio y suelo debajo. Se repinta un fotograma de cada dos. En táctil sale pequeño arriba, en el centro, y tocarlo abre el mapa grande (2026-12-08; antes no salía y en el móvil no había forma de abrir el mapa).
 - **Mapa grande** (C): tecla **M** o clic en el minimapa; pausa con el motivo `"mapa"` (sin hoja de pausa) y lo cierran M, Esc, P o un clic. Hoja de borde irregular con nombres de los barrios conocidos, rastro, niebla, iconos y leyenda.
 - Enganche en `expedicion.js` (`abreMapa`, `cierraMapa`, `dibuja` envuelto, `alCambiar` que no enseña la pausa con el mapa). Capturas: `juego-minimapa.png`, `juego-mapa-grande.png` (`captura-mapa.sh`).
 **Zona de 30 × 20 ✅ (2026-12-06, noche; Nacho).** `RTG` versión 5: 30 × 20 celdas (14400 × 9600). Crecen con el tamaño los barrios (uno por ~40 celdas, entre 7 y 16: 15), los atajos de los caminos (un tercio del número de barrios) y los cofres (8). La capa de caminos de `rt-pintura.js` baja de 1/4 a la escala que quepa en 3000 px. Comprobado: 200 semillas sin fallos (≈0,5 s por zona en Node, 0,2 s en el navegador), 48 con el motor, 44 pruebas, 1,33 ms por paso con 200 Borrados, 23 ms en arrancar la partida, y en el navegador el minimapa y el mapa grande sin errores. Cruzar la zona a lo ancho, unos 63 s andando.
@@ -502,3 +502,21 @@ Regenerado sin placeholders pendientes; sintaxis correcta de todos los archivos 
 - **Aproximaciones:** «pasos» y «cerca» son radios fijos (Embestida 112 unidades, Destello 130, Clavar la línea 120…); el daño de las habilidades va en heridas de 10 puntos por los multiplicadores del árbol y no tira Acierto ni Esquiva del enemigo; Tajo amplio da un ataque más contra cada enemigo extra a tiro; Buen ojo para los dones adelanta los raros en el sorteo (no es un porcentaje exacto); Cuarta opción suma una opción a las que salgan (2 a 5); Mano tendida y Luz sobrante solo cuentan para las curas del árbol; Botín del vencedor y Cicatrices tratan como «élite» a todo lo que no es un Errante.
 - **Pruebas:** `node tools/prueba-arbol.mjs`.
 - **Retoques del mismo día (las que apenas se notaban):** solo el Heraldo pone estados al héroe, así que Pie firme suma un 25 % de respiro por rango y Sangre fría un golpe a la mitad cada 30 s (20 s con el rango 2); Bastión andante da velocidad (`h.kArb`, que multiplica en `rt-mundo.js`) en vez de inmunidad a estados; **el paladín siempre tiene Poder** (base 5 + ficha) y lo gastan Imposición de manos (2) y Destello (1), con recarga de 8 s; Reserva, sin Poder, quita un 2 % de recarga por rango; Mano tendida multiplica toda cura (`RTB.kCura` en pociones, dones, Vampiro, colgantes y habilidades); Grito, Último en pie y Amanecer se recargan al vencer a un jefe o cada 3 dones; el escudo se ve en la barra de vida (`.rtVE`).
+
+
+---
+
+## Expedición por zonas y mapa de ruta (fase 4 de la hoja de ruta, 2026-12-08)
+
+Todo **de la casa** y provisional. Lógica en `rt-ruta.js` (RTRU), pantallas en `ruta.js` (RUTA), orquesta `expedicion.js`. Cifras en `RTR.RUTA`.
+
+- **Entrada:** Puerta → «¿Adónde?» → «Más allá del Muro» → héroe → «Antes de salir» (semilla visible, se puede cambiar o escribir).
+- **Mapa:** forma A, «la carta del explorador»: entrada + 4 pasos + 3 finales, todo a la vista, de izquierda a derecha. Por cualquier camino, 3 o 4 zonas que se juegan (entrada incluida) y el resto paradas. La misma semilla da el mismo mapa.
+- **Nodos:** combate (tres variantes de misión), élite (dos Capataces mayores), cofre (aguantar junto al cofre grande), refugio (curar 40 %, repetir un don o escudo), buhonero (ungüento, don, Poder; gasta primero el oro reunido y luego el del héroe), encuentro (seis, cada opción da algo a cambio de algo) y final (el Heraldo, la gran oleada o tres Capataces mayores).
+- **Zonas:** las genera `RTG.genera` a 18 × 10 y `RTRU.zona` les cambia la misión según el nodo. El Heraldo solo sale en su final, donde es la misión principal.
+- **Entre zonas se arrastra:** Vida, Poder, dones y lo reunido. Los dones y escudos de las paradas llegan al empezar la zona siguiente.
+- **Amenaza:** +1 por zona jugada, nueva o repetida: +15 % de Vida a los Borrados y +12 % por oleada, por grado. **Pendiente (Nacho, 8-12-2026): con el catálogo nuevo de enemigos, la amenaza meterá Borrados nuevos en vez de solo subir cifras.**
+- **Repetir:** solo zonas jugadas del propio camino; otra semilla, sin cofres ni dones; solo experiencia. Lo que quedó atrás sin jugar queda cerrado.
+- **Cobro:** volver o terminar, 100 %; caer con la principal de la zona cumplida o repitiendo, 50 %; caer sin cumplirla, 0 %. Los dones se pierden siempre. No se guarda a medias: salir al hub lo pierde todo.
+- **Pruebas:** `node tools/prueba-ruta.mjs`.
+- **Sin hacer:** más jefes para los finales, fuerza del Heraldo según la profundidad, habilidades de «una vez por salida» que duren toda la expedición, partida diaria, equilibrio de cifras.

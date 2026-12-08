@@ -1,0 +1,82 @@
+/* MAPA DE RUTA Y PANTALLAS DE LA EXPEDICIÓN (fase 4, 2026-12-08). Maqueta elegida por Nacho: forma A, «la carta del explorador».
+   Todo va dentro de #exped, encima del canvas y de la interfaz del motor. La pantalla es una caja 16:9 centrada; dentro, 1em = 1 % de su ancho. */
+#exped .ru{position:absolute;inset:0;z-index:30;background:#07060a;display:grid;place-items:center;--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--amb:#f0b860;--vio:#8f7bd0;
+ --disp:Cinzel,Georgia,serif;--fell:"IM Fell English",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif}
+#exped .ru[hidden]{display:none}
+#exped .ruP{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;overflow:hidden;font-size:min(1cqw,1.7778cqh);color:#efe3c6;line-height:1.25;font-family:var(--serif)}
+#exped .ruP *{box-sizing:border-box}
+#exped .ruP>*{font-size:1.25em}
+#exped .ruFondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;font-size:1em}
+#exped .ruVelo{position:absolute;inset:0;pointer-events:none;font-size:1em}
+#exped .ruCapa{position:absolute;inset:0;font-size:1em}
+#exped svg.ruCam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font-size:1em}
+#exped .ruTit{position:absolute;left:0;right:0;top:1.3em;text-align:center;font-family:var(--disp);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:1.5em;text-shadow:0 .1em .5em #000}
+#exped .ruTit small{display:block;font-family:var(--fell);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:.7em;color:#cdbb92}
+#exped .ruHud{position:absolute;left:1.2em;top:1em;display:flex;gap:1.2em;align-items:center;font-family:var(--disp);font-size:.95em;letter-spacing:.08em;text-shadow:0 .1em .4em #000}
+#exped .ruHud i{font-style:normal;color:var(--amb)}
+#exped .ruSem{position:absolute;right:1.2em;top:1em;font-family:var(--fell);font-style:italic;font-size:1em;color:#cdbb92;text-shadow:0 .1em .4em #000}
+/* sellos de nodo: tinta sobre un disco de papel (la lámina va sobre blanco y se multiplica) */
+#exped .ruNodo{all:unset;box-sizing:border-box;position:absolute;width:4.6em;height:4.6em;margin:-2.3em 0 0 -2.3em;border-radius:50%;cursor:pointer;background:#eadcbc;overflow:hidden;box-shadow:0 .15em .5em rgba(0,0,0,.55);transition:transform .15s}
+#exped .ruNodo img{position:absolute;left:-19%;top:-19%;width:138%;height:138%;mix-blend-mode:multiply;pointer-events:none}
+#exped .ruNodo:hover{transform:scale(1.12)}
+#exped .ruNodo:focus-visible,#exped .ruBtn:focus-visible,#exped .ruOpc:focus-visible,#exped .ruRumbo:focus-visible,#exped .ruLink:focus-visible{outline:.15em solid var(--amb);outline-offset:.15em}
+#exped .ruNodo.grande{width:6em;height:6em;margin:-3em 0 0 -3em}
+#exped .ruNodo.hecho{filter:grayscale(.6) brightness(.8)}
+#exped .ruNodo.lejos{filter:grayscale(.4) brightness(.86);opacity:.85}
+#exped .ruNodo.cerrado{filter:grayscale(1) brightness(.6);opacity:.4}
+#exped .ruNodo.aqui{box-shadow:0 0 0 .22em var(--amb),0 0 1.6em .4em rgba(240,184,96,.75)}
+#exped .ruNodo.libre{box-shadow:0 0 0 .18em #fff6dc,0 0 1em .25em rgba(255,246,220,.7);animation:ruLate 1.8s ease-in-out infinite}
+#exped .ruNodo.sel{box-shadow:0 0 0 .26em var(--red),0 0 1.2em .3em rgba(138,42,53,.8)}
+@keyframes ruLate{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#exped .ruNodo.libre{animation:none}}
+#exped .ruRot{position:absolute;transform:translate(-50%,0);font-family:var(--fell);font-style:italic;font-size:.9em;white-space:nowrap;pointer-events:none;color:var(--ink2)}
+#exped .ruVez{position:absolute;transform:translate(-50%,0);font-family:var(--disp);font-weight:700;font-size:.7em;letter-spacing:.08em;color:var(--red);pointer-events:none;white-space:nowrap}
+/* ficha de zona */
+#exped .ruFicha{position:absolute;right:1em;top:4.6em;bottom:1em;width:19.5em;background:linear-gradient(#efe0bd,#dcc79b);color:var(--ink);border-radius:.3em;box-shadow:0 .5em 2em rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;font-size:1.06em}
+#exped .ruFicha .vin{height:36%;object-fit:cover;width:100%;border-bottom:.15em solid var(--ink)}
+#exped .ruFicha .cu{padding:.7em 1em 0;flex:1}
+#exped .ruFicha h4,#exped .ruHoja h4{font-family:var(--disp);font-size:1.25em;letter-spacing:.08em;margin:0}
+#exped .ruTipo{font-family:var(--fell);font-style:italic;color:var(--red);font-size:1em}
+#exped .ruFicha dl{margin:.5em 0 0;font-size:.98em}
+#exped .ruFicha dt{font-family:var(--disp);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:.45em}
+#exped .ruFicha dd{margin:0;font-weight:600}
+#exped .ruNota{font-family:var(--fell);font-style:italic;text-align:center;padding:0 1em 1em;color:var(--ink2)}
+#exped .ruBtn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;white-space:nowrap;font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1em;color:#2b1d12;padding:.75em 1.6em;background:url(img/ui/trazo.png) center/100% 100% no-repeat;filter:drop-shadow(0 .15em .3em rgba(0,0,0,.5));transition:transform .12s}
+#exped .ruBtn:hover{transform:scale(1.04)}
+#exped .ruBtn.claro{background:none;border:.1em solid currentColor;border-radius:.2em;color:inherit;filter:none;padding:.6em 1.4em}
+#exped .ruFicha .ruBtn{margin:.6em 1em .9em}
+#exped .ruLink{all:unset;cursor:pointer;position:absolute;left:1.2em;bottom:1em;font-family:var(--fell);font-style:italic;font-size:1.05em;color:#e6d7b0;text-decoration:underline;text-shadow:0 .1em .4em #000}
+#exped .ruLink:hover{color:var(--amb)}
+/* hojas de pergamino */
+#exped .ruHoja{position:absolute;background:linear-gradient(#efe0bd,#dcc79b);color:var(--ink);border-radius:.3em;box-shadow:0 .6em 2.4em rgba(0,0,0,.75);padding:1.4em 1.8em}
+#exped .ruHoja h4{font-size:1.5em;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .2em;text-align:center}
+#exped .ruFell{font-family:var(--fell);font-style:italic;color:var(--ink2);text-align:center}
+#exped .ruFila{display:flex;justify-content:space-between;gap:1em;border-bottom:.06em dashed rgba(90,60,30,.5);padding:.34em 0}
+#exped .ruFila b{font-family:var(--disp);font-size:.8em;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:600;white-space:nowrap}
+#exped .ruFila span{text-align:right}
+#exped .ruFila u{cursor:pointer}
+#exped .ruBots{display:flex;gap:1em;justify-content:center;margin-top:1em;flex-wrap:wrap}
+/* avanzar o volver */
+#exped .ruDos{position:absolute;inset:14% 5% 7%;display:grid;grid-template-columns:1fr 17em 1fr;gap:1.6em;font-size:1em}
+#exped .ruDos>*{font-size:1.25em}
+#exped .ruRumbo{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:.4em;overflow:hidden;box-shadow:0 .6em 2em rgba(0,0,0,.75);transition:transform .15s}
+#exped .ruRumbo:hover{transform:scale(1.02)}
+#exped .ruRumbo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#exped .ruRumbo div{position:absolute;left:0;right:0;bottom:0;padding:3em 1.2em 1.1em;background:linear-gradient(transparent,rgba(6,5,10,.95) 55%);text-align:center}
+#exped .ruRumbo h4{font-family:var(--disp);font-size:1.5em;letter-spacing:.16em;text-transform:uppercase;margin:0}
+#exped .ruPc{font-family:"Cinzel Decorative",var(--disp);font-size:2.2em;line-height:1.1}
+#exped .ruRumbo p{font-family:var(--fell);font-style:italic;font-size:.95em;color:#d9cba8;margin:.2em 0 0}
+#exped .ruOpc{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:.08em solid var(--ink2);border-radius:.2em;padding:.5em .8em;margin-top:.5em;font-weight:600}
+#exped .ruOpc:hover{background:rgba(138,42,53,.12)}
+#exped .ruOpc small{display:block;font-family:var(--fell);font-style:italic;font-weight:400;color:var(--red)}
+#exped .ruOpc[disabled]{opacity:.45;cursor:default;background:none}
+#exped .ruSellos{display:flex;gap:.5em;justify-content:center;margin:.6em 0;flex-wrap:wrap}
+#exped .ruSellos .ruNodo{position:relative;margin:0;width:3.2em;height:3.2em;cursor:default}
+#exped .ruSellos .ruNodo:hover{transform:none}
+#exped .ruSellos .ruNodo.rep{outline:.12em dashed var(--red);outline-offset:.1em}
+/* tira de la ruta durante la zona (arriba, en el centro) */
+#exped .ruTira{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:4;display:flex;gap:6px;align-items:center;padding:5px 14px;border-radius:30px;background:rgba(236,223,194,.72);pointer-events:none;color:#1d150e;font:italic 15px/1 "IM Fell English",Georgia,serif}
+#exped .ruTira[hidden]{display:none}
+#exped .ruTira .ruNodo{position:relative;margin:0;width:30px;height:30px;box-shadow:none}
+#exped .ruTira .ruNodo.aqui{box-shadow:0 0 0 2px #8a2a35}
+@media (max-height:500px){#exped .ruTira{display:none}}

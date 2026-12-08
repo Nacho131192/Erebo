@@ -58,7 +58,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  /* los avisos se llenan aunque el Heraldo ya no esté */
  for(let i=A.length-1;i>=0;i--){const a=A[i];a.t-=dt;if(a.t<=0){A.splice(i,1);if(B&&B.estado==="lucha")estalla(est,a)}}
  if(!B||est.fin)return;const h=est.heroe,J=B.J,d=B.d,P=RTR.COMBATE.pulgada;
- if(B.estado==="oculto"){if(est.obj.principal){B.estado="llamada";est.obj.ver++}return}
+ if(B.estado==="oculto"){if(est.obj.principal||(d.ya&&est.obj.L.every(o=>o.mis!=="principal"||o.d.tipo==="jefe"||o.estado==="hecho"))){   /* d.ya (ruta, final del Heraldo): el jefe ES la principal */B.estado="llamada";est.obj.ver++}return}
  if(B.estado==="llamada"){if((h.x-d.x)*(h.x-d.x)+(h.y-d.y)*(h.y-d.y)<=d.r*d.r)llama(est);return}
  if(B.estado!=="lucha")return;
  const e=B.e;B.t+=dt;
