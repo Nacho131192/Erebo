@@ -1,5 +1,10 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## HECHO (SIN SUBIR) · Cuenta del jugador con usuario y contraseña (9-12-2026, portátil)
+- **Decisión de Nacho:** la cuenta de Supabase pasa de correo (enlace mágico) a usuario y contraseña.
+- Tocados: `src/template/nube.js` (`NUBE.entrar(usuario,clave,nuevo)`, `NUBE.usuario` en vez de `NUBE.correo`), `taberna.js` (formulario Usuario/Contraseña con «Entrar» y «Crear cuenta»), `taberna.css`, y nueva Edge Function `supabase/functions/registro/index.ts` (**ya desplegada** en el proyecto). Detalle en `docs/notas/web-diseno.md` §14.
+- **Comprobado en local:** crear cuenta, entrar, contraseña mala y usuario repetido; la cuenta de prueba se borró. Falta: subir a GitHub cuando Nacho lo pida; no hay recuperación de contraseña.
+
 ## HECHO Y SUBIDO (7b5c35f) · Reajuste completo del equipo (9-12-2026)
 - Plan de Nacho: rehacer las estadísticas de todo el equipo (armas, armaduras, escudos, amuletos y accesorios) conservando los nombres. Empieza por las armas.
 - **Hecho (sin subir):** las 24 armas iniciales de los doce (`DIEZ` en `creador.js`): cuerpo a cuerpo «A1», a distancia «18″, A1», sin Penetración ni reglas; nombres y tipo de arma iguales. Catálogo: «Espada del coro» y «Hacha del clan» (`iniciales` de `equipo-data.json`) a «A1». Las «Dagas gemelas» de la rata cuentan como dobles (`RTR.EQUIPO.dobles`, `rt-combate.js`): 15 % menos entre golpes (1,7 golpes/s frente a 1,4). Los héroes guardados se corrigen solos al cargar (`taberna.js`). Luz sagrada del paladín ya era A1 (12″). Pruebas en verde.

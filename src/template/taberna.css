@@ -249,7 +249,8 @@
 #tab .tbCtaF p{margin:0;font:500 15px/1.35 "Cormorant Garamond",Georgia,serif;color:#cfc2a0}
 #tab .tbCtaF input{box-sizing:border-box;width:100%;padding:9px 11px;border:0;border-radius:8px;background:#ead9b4;color:#2b1d12;font:600 16px/1.2 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 1px 3px rgba(43,29,18,.35)}
 #tab .tbCtaF input:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
-#tab .tbCtaF span{display:flex;gap:8px}
+#tab .tbCtaF span{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#tab .tbCtaF label{margin-top:2px}
 #tab .tbCtaF button[type=submit]{background:rgba(201,166,94,.16)}
 #tab .tbCtaF button[disabled]{opacity:.6;cursor:wait}
 #tab .tbCtaF .tbCtaN{background:none;box-shadow:none;padding:0}

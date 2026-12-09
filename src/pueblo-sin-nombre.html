@@ -3544,7 +3544,8 @@ body:is(:has(#camp:not([hidden])),:has(#home:not([hidden]))) .tvf-tx small{displ
 #tab .tbCtaF p{margin:0;font:500 15px/1.35 "Cormorant Garamond",Georgia,serif;color:#cfc2a0}
 #tab .tbCtaF input{box-sizing:border-box;width:100%;padding:9px 11px;border:0;border-radius:8px;background:#ead9b4;color:#2b1d12;font:600 16px/1.2 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 1px 3px rgba(43,29,18,.35)}
 #tab .tbCtaF input:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
-#tab .tbCtaF span{display:flex;gap:8px}
+#tab .tbCtaF span{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#tab .tbCtaF label{margin-top:2px}
 #tab .tbCtaF button[type=submit]{background:rgba(201,166,94,.16)}
 #tab .tbCtaF button[disabled]{opacity:.6;cursor:wait}
 #tab .tbCtaF .tbCtaN{background:none;box-shadow:none;padding:0}
@@ -7406,12 +7407,17 @@ addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilityc
 /* ---------- Héroes en la nube: Supabase (2026-12-02, petición de Nacho) ----------
    Proyecto «Nacho131192's Project» (lucacqqxvkioobypyjge). Tabla public.heroes: una fila por héroe (orden 0-4 = asiento de la Taberna,
    datos = la ficha entera de HS: nivel, XP, oro, equipo, mochila…). Cada jugador solo ve y cambia los suyos (RLS). Máximo 5.
-   Entrada con el correo (enlace mágico, flujo implícito para que el enlace funcione aunque se abra en otro navegador).
+   Entrada con USUARIO y CONTRASEÑA (2026-12-09, antes era con el correo y enlace mágico). Supabase solo admite correo + contraseña,
+   así que el usuario se convierte en un correo interno que nadie recibe (usuario@DOM_); el jugador nunca lo ve. El alta normal
+   (signUp) rechaza ese dominio inventado, por eso «Crear cuenta» pasa por la función de servidor «registro»
+   (supabase/functions/registro/index.ts, desplegada en el proyecto) y luego se entra con signInWithPassword.
+   No hay recuperación de contraseña (no hay correo real al que mandarla).
    Al entrar: si la cuenta ya tiene héroes, sustituyen a los del navegador; si está vacía, se suben los del navegador.
    Después, cada hfSave() sube la compañía (con 1,5 s de espera para juntar cambios). Sin entrar, todo sigue solo en el navegador.
    Las partidas a medias NO se guardan aquí (decisión de Nacho). La librería (supabase-js, MIT) se carga de jsDelivr con versión fija
    e integridad comprobada; si no carga (sin internet), el juego sigue en local. La clave es la publicable: va a la vista a propósito. */
 const NUBE=(()=>{
+const DOM_="jugadores.erebo.invalid";
 const URL_="https://lucacqqxvkioobypyjge.supabase.co",KEY_="sb_publishable_04HC_5dzlGgmyEqDYSFgvA_rwRa6pZe";
 const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js",SRI="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5";
 let sb=null,user=null,listo=false,ultimo="",tPush=0,subiendo=false,otraVez=false,estado="",fallo=false;
@@ -7442,23 +7448,34 @@ function ahora(){clearTimeout(tPush);subir()}
 async function sesion(s){const u=s&&s.user||null;if((u&&u.id)===(user&&user.id))return;user=u;ultimo="";listo=false;
  if(user)await bajar();else msg("");avisa()}
 function init(){if(!window.supabase||sb)return;
- sb=window.supabase.createClient(URL_,KEY_,{auth:{flowType:"implicit",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ sb=window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>sesion(s),0)});
- sb.auth.getSession().then(({data,error})=>{
-  if(/access_token=|error_description=/.test(location.hash)){if(/error_description=/.test(location.hash))msg("El enlace ya no vale o ha caducado. Pide otro.");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-  sesion(data&&data.session)});
+ sb.auth.getSession().then(({data})=>sesion(data&&data.session));
  avisa()}
 (function cargar(){if(!/^https?:$/.test(location.protocol))return;if(window.supabase){init();return}
  const s=document.createElement("script");s.src=LIB;s.integrity=SRI;s.crossOrigin="anonymous";s.async=true;s.onload=init;
  s.onerror=()=>{msg("Sin conexión con el servidor: los héroes se guardan solo en este navegador.");avisa()};document.head.appendChild(s)})();
 addEventListener("visibilitychange",()=>{if(document.hidden)ahora()});
-async function entrar(correo){if(!sb)return{error:"Todavía no hay conexión con el servidor. Prueba en unos segundos."};
- const destino=location.origin+location.pathname;
- const{error}=await sb.auth.signInWithOtp({email:correo,options:{emailRedirectTo:destino,shouldCreateUser:true}});
- if(error)return{error:/rate|limit|seconds/i.test(error.message)?"Has pedido demasiados enlaces seguidos. Espera un poco y vuelve a probar.":"No se pudo enviar el enlace: "+error.message};
+/* Usuario: 3-20 letras sin tilde, números, punto, guion o guion bajo; sin distinguir mayúsculas. */
+const USU=/^[a-z0-9._-]{3,20}$/;
+const norm=u=>String(u||"").trim().toLowerCase();
+const correoDe=u=>u+"@"+DOM_;
+/* nuevo=true → crea la cuenta y entra; nuevo=false → entra en una cuenta que ya existe. */
+async function entrar(usuario,clave,nuevo){if(!sb)return{error:"Todavía no hay conexión con el servidor. Prueba en unos segundos."};
+ const u=norm(usuario);
+ if(!USU.test(u))return{error:"El usuario debe tener de 3 a 20 caracteres: letras sin tilde, números, punto, guion o guion bajo."};
+ if(String(clave||"").length<6)return{error:"La contraseña debe tener al menos 6 caracteres."};
+ /* Alta: la función «registro» (supabase/functions/registro) crea la cuenta ya confirmada; después se entra como siempre. */
+ if(nuevo){let r;try{r=await fetch(URL_+"/functions/v1/registro",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY_},body:JSON.stringify({usuario:u,clave})})}
+  catch(e){return{error:"No se pudo conectar con el servidor. Prueba otra vez."}}
+  if(r.status===409)return{error:"Ese usuario ya existe. Elige otro o pulsa «Entrar»."};
+  if(!r.ok)return{error:"No se pudo crear la cuenta. Prueba otra vez en un rato."}}
+ const{error}=await sb.auth.signInWithPassword({email:correoDe(u),password:clave});
+ if(error)return{error:/invalid.*credentials|invalid login/i.test(error.message)?"Usuario o contraseña incorrectos.":/rate|limit|seconds/i.test(error.message)?"Demasiados intentos seguidos. Espera un poco y vuelve a probar.":"No se pudo entrar: "+error.message};
  return{ok:true}}
+const nombre=()=>user?((user.user_metadata&&user.user_metadata.usuario)||String(user.email||"").split("@")[0]):"";
 async function salir(){if(!sb)return;await ahora();await sb.auth.signOut();user=null;listo=false;msg("Has salido. Los héroes siguen en este navegador.");avisa()}
-return{push,entrar,salir,on:f=>subs.push(f),get correo(){return user&&user.email||""},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
+return{push,entrar,salir,on:f=>subs.push(f),get usuario(){return nombre()},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
 })();
 
 const hfKo=h=>h.hp<=0;
@@ -12322,18 +12339,22 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
  E.querySelector(".tbStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));
  if(cur>=0)size()}
-/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo (enlace mágico) para guardar los héroes en su cuenta. */
-let ctaOpen=false,ctaNote="",ctaBusy=false;
+/* Cuenta del jugador (nube.js): desde 2026-12-09 con usuario y contraseña (antes, correo y enlace mágico).
+   Un solo formulario: «Entrar» para una cuenta que ya existe, «Crear cuenta» para una nueva. */
+let ctaOpen=false,ctaNote="",ctaBusy=false,ctaU="";
 function cta(){const C=el()&&el().querySelector(".tbCta");if(!C)return;const N=NUBE,note=ctaNote||N.estado;
- if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.correo)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
- else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><label for="tbMail">Tu correo</label><p>Te enviaremos un enlace para entrar. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
-  <input id="tbMail" type="email" required autocomplete="email" placeholder="nombre@correo.com"><span><button type="submit"${ctaBusy?" disabled":""}>${ctaBusy?"Enviando…":"Enviar enlace"}</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
- else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
-async function ctaSend(f){const v=f.querySelector("input").value.trim();if(!v)return;ctaBusy=true;ctaNote="";cta();
- const r=await NUBE.entrar(v);ctaBusy=false;ctaNote=r.error||`Enlace enviado a ${v}. Ábrelo desde tu correo para entrar.`;if(r.ok)ctaOpen=false;cta()}
+ if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.usuario)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
+ else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><p>Entra con tu usuario y contraseña. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
+  <label for="tbUsu">Usuario</label><input id="tbUsu" name="usu" type="text" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tu_nombre" value="${esc(ctaU)}">
+  <label for="tbPass">Contraseña</label><input id="tbPass" name="pass" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+  <span><button type="submit" value="entrar"${ctaBusy?" disabled":""}>${ctaBusy?"Un momento…":"Entrar"}</button><button type="submit" value="crear" class="tbCtaAlt"${ctaBusy?" disabled":""}>Crear cuenta</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
+ else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
+async function ctaSend(f,nuevo){const u=f.querySelector("[name=usu]").value.trim(),p=f.querySelector("[name=pass]").value;if(!u||!p)return;
+ ctaU=u;ctaBusy=true;ctaNote="";cta();
+ const r=await NUBE.entrar(u,p,nuevo);ctaBusy=false;ctaNote=r.error||"";if(r.ok){ctaOpen=false;ctaU=""}cta()}
 NUBE.on(()=>{ctaNote="";cta()});
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();cta();
- E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f)});
+ E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f,!!(e.submitter&&e.submitter.value==="crear"))});
  E.addEventListener("click",e=>{if(popK&&e.target.closest(".fhPop")){popCierra();return}
   const b=e.target.closest("[data-tb]");if(popK&&!(b&&(b.dataset.tb==="habi"||b.dataset.tb==="rg")))popCierra();if(!b)return;const a=b.dataset.tb;
   if(a==="open")open(+b.dataset.i);
@@ -12342,7 +12363,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
-  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbMail");if(i)i.focus()}
+  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbUsu");if(i)i.focus()}
   else if(a==="ctax"){ctaOpen=false;ctaNote="";cta()}
   else if(a==="ctaout")NUBE.salir();
   else act(b)});

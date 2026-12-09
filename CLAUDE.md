@@ -68,7 +68,7 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 - Objetivo principal: **dos rastros** (no tres). Secundario: **Contener el Olvido**.
 - Dificultades: Principiante, Intermedio, Experto, Legendario, Abisal (bloqueada).
 - `localStorage`: `psn-m1-v2` (mesa), `psn-tv-v1` (tablero), `psn-heroes-v1`, `psn-army-v1`, `psn-m1-read`, `psn-map-seen2`, `psn-all-open`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real).
-- Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con correo en la Taberna); detalle en `docs/notas/web-diseno.md` §14.
+- Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con usuario y contraseña en la Taberna; alta por la Edge Function `registro`); detalle en `docs/notas/web-diseno.md` §14.
 
 ## 6. Estado de la sesión y contexto
 

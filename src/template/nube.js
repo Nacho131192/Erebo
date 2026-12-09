@@ -1,12 +1,17 @@
 /* ---------- Héroes en la nube: Supabase (2026-12-02, petición de Nacho) ----------
    Proyecto «Nacho131192's Project» (lucacqqxvkioobypyjge). Tabla public.heroes: una fila por héroe (orden 0-4 = asiento de la Taberna,
    datos = la ficha entera de HS: nivel, XP, oro, equipo, mochila…). Cada jugador solo ve y cambia los suyos (RLS). Máximo 5.
-   Entrada con el correo (enlace mágico, flujo implícito para que el enlace funcione aunque se abra en otro navegador).
+   Entrada con USUARIO y CONTRASEÑA (2026-12-09, antes era con el correo y enlace mágico). Supabase solo admite correo + contraseña,
+   así que el usuario se convierte en un correo interno que nadie recibe (usuario@DOM_); el jugador nunca lo ve. El alta normal
+   (signUp) rechaza ese dominio inventado, por eso «Crear cuenta» pasa por la función de servidor «registro»
+   (supabase/functions/registro/index.ts, desplegada en el proyecto) y luego se entra con signInWithPassword.
+   No hay recuperación de contraseña (no hay correo real al que mandarla).
    Al entrar: si la cuenta ya tiene héroes, sustituyen a los del navegador; si está vacía, se suben los del navegador.
    Después, cada hfSave() sube la compañía (con 1,5 s de espera para juntar cambios). Sin entrar, todo sigue solo en el navegador.
    Las partidas a medias NO se guardan aquí (decisión de Nacho). La librería (supabase-js, MIT) se carga de jsDelivr con versión fija
    e integridad comprobada; si no carga (sin internet), el juego sigue en local. La clave es la publicable: va a la vista a propósito. */
 const NUBE=(()=>{
+const DOM_="jugadores.erebo.invalid";
 const URL_="https://lucacqqxvkioobypyjge.supabase.co",KEY_="sb_publishable_04HC_5dzlGgmyEqDYSFgvA_rwRa6pZe";
 const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js",SRI="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5";
 let sb=null,user=null,listo=false,ultimo="",tPush=0,subiendo=false,otraVez=false,estado="",fallo=false;
@@ -37,21 +42,32 @@ function ahora(){clearTimeout(tPush);subir()}
 async function sesion(s){const u=s&&s.user||null;if((u&&u.id)===(user&&user.id))return;user=u;ultimo="";listo=false;
  if(user)await bajar();else msg("");avisa()}
 function init(){if(!window.supabase||sb)return;
- sb=window.supabase.createClient(URL_,KEY_,{auth:{flowType:"implicit",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ sb=window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>sesion(s),0)});
- sb.auth.getSession().then(({data,error})=>{
-  if(/access_token=|error_description=/.test(location.hash)){if(/error_description=/.test(location.hash))msg("El enlace ya no vale o ha caducado. Pide otro.");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-  sesion(data&&data.session)});
+ sb.auth.getSession().then(({data})=>sesion(data&&data.session));
  avisa()}
 (function cargar(){if(!/^https?:$/.test(location.protocol))return;if(window.supabase){init();return}
  const s=document.createElement("script");s.src=LIB;s.integrity=SRI;s.crossOrigin="anonymous";s.async=true;s.onload=init;
  s.onerror=()=>{msg("Sin conexión con el servidor: los héroes se guardan solo en este navegador.");avisa()};document.head.appendChild(s)})();
 addEventListener("visibilitychange",()=>{if(document.hidden)ahora()});
-async function entrar(correo){if(!sb)return{error:"Todavía no hay conexión con el servidor. Prueba en unos segundos."};
- const destino=location.origin+location.pathname;
- const{error}=await sb.auth.signInWithOtp({email:correo,options:{emailRedirectTo:destino,shouldCreateUser:true}});
- if(error)return{error:/rate|limit|seconds/i.test(error.message)?"Has pedido demasiados enlaces seguidos. Espera un poco y vuelve a probar.":"No se pudo enviar el enlace: "+error.message};
+/* Usuario: 3-20 letras sin tilde, números, punto, guion o guion bajo; sin distinguir mayúsculas. */
+const USU=/^[a-z0-9._-]{3,20}$/;
+const norm=u=>String(u||"").trim().toLowerCase();
+const correoDe=u=>u+"@"+DOM_;
+/* nuevo=true → crea la cuenta y entra; nuevo=false → entra en una cuenta que ya existe. */
+async function entrar(usuario,clave,nuevo){if(!sb)return{error:"Todavía no hay conexión con el servidor. Prueba en unos segundos."};
+ const u=norm(usuario);
+ if(!USU.test(u))return{error:"El usuario debe tener de 3 a 20 caracteres: letras sin tilde, números, punto, guion o guion bajo."};
+ if(String(clave||"").length<6)return{error:"La contraseña debe tener al menos 6 caracteres."};
+ /* Alta: la función «registro» (supabase/functions/registro) crea la cuenta ya confirmada; después se entra como siempre. */
+ if(nuevo){let r;try{r=await fetch(URL_+"/functions/v1/registro",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY_},body:JSON.stringify({usuario:u,clave})})}
+  catch(e){return{error:"No se pudo conectar con el servidor. Prueba otra vez."}}
+  if(r.status===409)return{error:"Ese usuario ya existe. Elige otro o pulsa «Entrar»."};
+  if(!r.ok)return{error:"No se pudo crear la cuenta. Prueba otra vez en un rato."}}
+ const{error}=await sb.auth.signInWithPassword({email:correoDe(u),password:clave});
+ if(error)return{error:/invalid.*credentials|invalid login/i.test(error.message)?"Usuario o contraseña incorrectos.":/rate|limit|seconds/i.test(error.message)?"Demasiados intentos seguidos. Espera un poco y vuelve a probar.":"No se pudo entrar: "+error.message};
  return{ok:true}}
+const nombre=()=>user?((user.user_metadata&&user.user_metadata.usuario)||String(user.email||"").split("@")[0]):"";
 async function salir(){if(!sb)return;await ahora();await sb.auth.signOut();user=null;listo=false;msg("Has salido. Los héroes siguen en este navegador.");avisa()}
-return{push,entrar,salir,on:f=>subs.push(f),get correo(){return user&&user.email||""},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
+return{push,entrar,salir,on:f=>subs.push(f),get usuario(){return nombre()},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
 })();

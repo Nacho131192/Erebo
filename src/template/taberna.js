@@ -391,18 +391,22 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
  E.querySelector(".tbStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));
  if(cur>=0)size()}
-/* Cuenta del jugador (nube.js, 2026-12-02): «Entrar» con el correo (enlace mágico) para guardar los héroes en su cuenta. */
-let ctaOpen=false,ctaNote="",ctaBusy=false;
+/* Cuenta del jugador (nube.js): desde 2026-12-09 con usuario y contraseña (antes, correo y enlace mágico).
+   Un solo formulario: «Entrar» para una cuenta que ya existe, «Crear cuenta» para una nueva. */
+let ctaOpen=false,ctaNote="",ctaBusy=false,ctaU="";
 function cta(){const C=el()&&el().querySelector(".tbCta");if(!C)return;const N=NUBE,note=ctaNote||N.estado;
- if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.correo)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
- else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><label for="tbMail">Tu correo</label><p>Te enviaremos un enlace para entrar. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
-  <input id="tbMail" type="email" required autocomplete="email" placeholder="nombre@correo.com"><span><button type="submit"${ctaBusy?" disabled":""}>${ctaBusy?"Enviando…":"Enviar enlace"}</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
- else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
-async function ctaSend(f){const v=f.querySelector("input").value.trim();if(!v)return;ctaBusy=true;ctaNote="";cta();
- const r=await NUBE.entrar(v);ctaBusy=false;ctaNote=r.error||`Enlace enviado a ${v}. Ábrelo desde tu correo para entrar.`;if(r.ok)ctaOpen=false;cta()}
+ if(N.dentro)C.innerHTML=`<p class="tbCtaIn"><span class="tbCtaDot${N.fallo?" bad":""}" aria-hidden="true"></span><span><small>Héroes guardados en tu cuenta</small><b>${esc(N.usuario)}</b></span><button type="button" data-tb="ctaout">Salir</button></p>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`;
+ else if(ctaOpen)C.innerHTML=`<form class="tbCtaF" data-tb-form="cta"><p>Entra con tu usuario y contraseña. Así tus héroes se guardan en tu cuenta y los tendrás en cualquier ordenador.</p>
+  <label for="tbUsu">Usuario</label><input id="tbUsu" name="usu" type="text" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tu_nombre" value="${esc(ctaU)}">
+  <label for="tbPass">Contraseña</label><input id="tbPass" name="pass" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+  <span><button type="submit" value="entrar"${ctaBusy?" disabled":""}>${ctaBusy?"Un momento…":"Entrar"}</button><button type="submit" value="crear" class="tbCtaAlt"${ctaBusy?" disabled":""}>Crear cuenta</button><button type="button" data-tb="ctax">Cancelar</button></span>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}</form>`;
+ else C.innerHTML=`<button type="button" class="tbCtaB" data-tb="ctain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Entrar</button>${note?`<p class="tbCtaN" role="status">${esc(note)}</p>`:""}`}
+async function ctaSend(f,nuevo){const u=f.querySelector("[name=usu]").value.trim(),p=f.querySelector("[name=pass]").value;if(!u||!p)return;
+ ctaU=u;ctaBusy=true;ctaNote="";cta();
+ const r=await NUBE.entrar(u,p,nuevo);ctaBusy=false;ctaNote=r.error||"";if(r.ok){ctaOpen=false;ctaU=""}cta()}
 NUBE.on(()=>{ctaNote="";cta()});
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();seats();cta();
- E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f)});
+ E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f,!!(e.submitter&&e.submitter.value==="crear"))});
  E.addEventListener("click",e=>{if(popK&&e.target.closest(".fhPop")){popCierra();return}
   const b=e.target.closest("[data-tb]");if(popK&&!(b&&(b.dataset.tb==="habi"||b.dataset.tb==="rg")))popCierra();if(!b)return;const a=b.dataset.tb;
   if(a==="open")open(+b.dataset.i);
@@ -411,7 +415,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
-  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbMail");if(i)i.focus()}
+  else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbUsu");if(i)i.focus()}
   else if(a==="ctax"){ctaOpen=false;ctaNote="";cta()}
   else if(a==="ctaout")NUBE.salir();
   else act(b)});
