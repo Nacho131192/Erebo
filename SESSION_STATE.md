@@ -1,6 +1,9 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-Última actualización: 2026-12-08
+## HECHO Y SUBIDO · Ambientación de suelos por zona (9-12-2026)
+Generador versión 8: una ambientación por zona (Tierra seca, Otoño, Helada, Ciénaga sombría) con 3-6 suelos de claridad parecida, sin papel frío suelto, fronteras más difuminadas. Detalle en `docs/motor-tiempo-real-estado.md`, «Ambientación por zona». Archivos: `rt-generador.js`, `rt-pintura.js`, página regenerada. Nacho lo aprobó y pidió subirlo.
+
+Última actualización: 2026-12-09
 
 ## HECHO (SUBIDO) · Habilidades equipables en la ficha y subida de nivel automática (8-12-2026, portátil)
 

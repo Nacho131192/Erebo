@@ -20,8 +20,9 @@
    API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
    Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
 const RTG=(()=>{
-const VERSION=7;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
-                      7: 18 piezas grandes y 10 suelos más; cada barrio elige su suelo entre los de su tema (2026-12-07) */
+const VERSION=8;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
+                      7: 18 piezas grandes y 10 suelos más; cada barrio elige su suelo entre los de su tema (2026-12-07)
+                      8: una AMBIENTACIÓN por zona con pocos suelos de claridad parecida; sin manchas de papel frío sueltas (2026-12-09) */
 const CELDA=480,COLS=30,FILAS=20,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
 const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
 const ANCHO_CAMINO=150;
@@ -165,11 +166,21 @@ const TEMAS={
    encima del papel frío, con los bordes difuminados. La plaza va empedrada y el templo enlosado; alguna celda suelta se queda en papel frío. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",
  "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"];   /* 2026-12-07: diez más */
-/* cada barrio elige UNO de los suelos de su tema, por peso (2026-12-07; antes, un suelo fijo por tema): así dos barrios del mismo tema no son iguales */
-const SUELO_DE={aldea:[["tierra",4],["charcos",2],["rastrojo",1.5],["grava",1]],camposanto:[["musgo",4],["hojarasca",3],["cienaga",1]],
- murallas:[["losas",3],["sillar-runas",3],["nieve",1.2],["grava",1]],templos:[["adoquin",3],["mosaico",3],["losas",1]],
- campamento:[["barro",3],["ceniza",2],["tablas",1.2],["grava",1.5]],campo:[["hierba",4],["rastrojo",2],["hojarasca",1.5],["cienaga",1.5],["nieve",.6]],
- ruinas:[["ruptura",3],["ceniza",2],["sillar-runas",1.5],["hojarasca",1]]};
+/* AMBIENTACIÓN (2026-12-09; Nacho: «demasiados cambios de color bruscos… que todos tengan una ambientación similar»).
+   Cada zona sortea UNA ambientación; dentro de ella cada tema tiene uno o dos suelos y la zona fija UNO por tema (todos los barrios de ese tema igual).
+   Los suelos de cada ambientación tienen una claridad parecida (medida en las baldosas: ceniza 86, musgo 88, ciénaga 90, charcos 100, barro 129,
+   rastrojo 130, hojarasca 139, sillares 143, tablas 148, mosaico 155, grava 165, nieve 184, hierba 185, adoquín 191, losas 200, tierra 202, ruptura 213),
+   así que de una zona a otra se alternan zonas claras, medias y oscuras, pero dentro de una no hay saltos de negro a blanco.
+   p: plaza · t: templo · i: inicio y salida (antes papel frío) · peso: lo a menudo que sale. */
+const AMBIENTES={
+ seca:   {nombre:"Tierra seca",peso:3,p:"adoquin",t:"losas",i:"tierra",
+          aldea:["tierra"],campo:["hierba","grava"],camposanto:["grava","hierba"],murallas:["losas"],templos:["adoquin","losas"],campamento:["tierra","grava"],ruinas:["ruptura"]},
+ otono:  {nombre:"Otoño",peso:3,p:"grava",t:"mosaico",i:"rastrojo",
+          aldea:["rastrojo","barro"],campo:["hojarasca","rastrojo"],camposanto:["hojarasca"],murallas:["grava","tablas"],templos:["mosaico"],campamento:["barro","tablas"],ruinas:["barro","grava"]},
+ helada: {nombre:"Helada",peso:1.5,p:"grava",t:"sillar-runas",i:"nieve",
+          aldea:["nieve","grava"],campo:["nieve"],camposanto:["nieve","sillar-runas"],murallas:["sillar-runas"],templos:["grava","sillar-runas"],campamento:["grava","tablas"],ruinas:["ruptura","sillar-runas"]},
+ sombria:{nombre:"Ciénaga sombría",peso:2,p:"charcos",t:"sillar-runas",i:"barro",
+          aldea:["charcos","barro"],campo:["musgo","cienaga"],camposanto:["musgo","cienaga"],murallas:["sillar-runas","charcos"],templos:["charcos","sillar-runas"],campamento:["barro","ceniza"],ruinas:["ceniza"]}};
 const CASAS=["casa-piedra","casa-madera","casa-teja","casa-entramado","cobertizo"];
 const SUELTAS=[["penasco",30],["roca-musgo",30],["escombros",28],["losa",34],[null,22],[null,34],["menhir",24],["columna-tumbada",32]];
 const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44],
@@ -256,9 +267,10 @@ function planta(sem,m,C,F){
  m.obstaculos=m.obstaculos.filter(o=>Math.hypot(o.x-anc.jefe[0],o.y-anc.jefe[1])>o.r+130);
  m.barrios=P.semillas.map((s,i)=>({tema:P.temas[i],celda:s}));
  /* suelo de cada celda: índice en m.suelo.tipos, o -1 = papel frío (flujo propio: no cambia la planta) */
- const az2=flujo(sem,"suelo"),c=new Array(C*F),sb=P.temas.map(t=>SUELOS.indexOf(porPeso(az2,SUELO_DE[t],x=>x[1])[0]));
- for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=o==="plaza"?SUELOS.indexOf("adoquin"):o==="templo"?SUELOS.indexOf("losas"):o==="inicio"||o==="salida"?-1:az2()<.08?-1:sb[P.barrio[k]]}
- m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c};
+ const az2=flujo(sem,"suelo"),c=new Array(C*F),amb=porPeso(az2,Object.keys(AMBIENTES),k=>AMBIENTES[k].peso),A=AMBIENTES[amb],de={};
+ for(const t of Object.keys(TEMAS))de[t]=SUELOS.indexOf(elige(az2,A[t]));
+ for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=SUELOS.indexOf(o==="plaza"?A.p:o==="templo"?A.t:o==="inicio"||o==="salida"?A.i:null);if(c[k]<0)c[k]=de[P.temas[P.barrio[k]]]}
+ m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c,ambiente:A.nombre};
  return{anc,lista}}
 
 /* ---------- comprobación ---------- */
@@ -388,6 +400,6 @@ function genera(semilla,op){
  for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
  r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:30,fallos:r.c.fallos};return r.m}
 
-return{VERSION,CELDA,COLS,FILAS,RES,BLOQUES,TEMAS,SUELOS,SUELO_DE,ENCARGOS,INCOMPATIBLES,PRINCIPAL,genera,choque,compatibles,
+return{VERSION,CELDA,COLS,FILAS,RES,BLOQUES,TEMAS,SUELOS,AMBIENTES,ENCARGOS,INCOMPATIBLES,PRINCIPAL,genera,choque,compatibles,
  /* detalle: devuelve también la rejilla (R) y lo que se alcanza desde el inicio (v), para el visor de semillas */
  comprueba:(m,detalle)=>{const c=comprueba(m);return detalle?c:{ok:c.ok,fallos:c.fallos,suelo:c.suelo,conectado:c.conectado}},azarDe,mezcla}})();

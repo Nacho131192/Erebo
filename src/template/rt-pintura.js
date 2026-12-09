@@ -178,7 +178,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
 /* ---------- suelos por barrio de las zonas generadas (2026-12-06; Nacho: «que no sea todo tan gris») ----------
    Cada suelo tiene dos baldosas (img/rt/suelos/<suelo>-1.jpg y -2.jpg) que se mezclan como las del papel frío, giradas y con el borde difuminado,
    en un bloque de SN2 × SN2 que se repite. El mapa trae qué suelo lleva cada celda (mapa.suelo, de rt-generador.js); de cada suelo se hace una
-   MÁSCARA a 24 px por celda, difuminada, para que los barrios se fundan unos con otros. En cada fotograma solo se pintan los suelos que se ven. */
+   MÁSCARA a 24 px por celda, difuminada 10 px, para que los barrios se fundan unos con otros. Desde la versión 8 del generador cada zona tiene una sola ambientación (pocos suelos de claridad parecida). En cada fotograma solo se pintan los suelos que se ven. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",   /* 2026-12-07: diez más */
  "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
 function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+"-2"]];if(!L[0]||!L[1])return null;
@@ -194,7 +194,7 @@ function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+
 function mascaras(m){let R=MSK.get(m);if(R)return R;const S=m.suelo,px=24,w=S.cols*px,h=S.filas*px;R={};
  S.tipos.forEach((n,t)=>{if(!S.c.includes(t))return;const a=lienzo(w,h),g=a.getContext("2d");g.fillStyle="#fff";
   S.c.forEach((v,q)=>{if(v===t)g.fillRect((q%S.cols)*px-1,((q/S.cols)|0)*px-1,px+2,px+2)});
-  const b=lienzo(w,h),q=b.getContext("2d");q.filter="blur(6px)";q.drawImage(a,0,0);R[n]=b});
+  const b=lienzo(w,h),q=b.getContext("2d");q.filter="blur(10px)";   /* 10 (antes 6, 2026-12-09): fronteras entre barrios más suaves */q.drawImage(a,0,0);R[n]=b});
  MSK.set(m,R);return R}
 function suelos(m,k,ox,oy,vw,vh,cv){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda;
  const c0=Math.max(0,Math.floor(ojo.x0/C)-1),c1=Math.min(S.cols-1,Math.floor((ojo.x0+vw)/C)+1),f0=Math.max(0,Math.floor(ojo.y0/C)-1),f1=Math.min(S.filas-1,Math.floor((ojo.y0+vh)/C)+1);
