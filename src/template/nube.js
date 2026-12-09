@@ -19,8 +19,10 @@ async function bajar(){listo=false;msg("Cargando tus héroes…");
  if(error){fallo=true;msg("No se pudieron cargar tus héroes. Siguen los del navegador.");return}
  if(data.length){HS.splice(0,HS.length,...data.map(r=>r.datos));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
   ultimo=JSON.stringify(HS.slice(0,HF_MAX));listo=true;fallo=false;
+  /* 2026-12-09: los héroes de antes (no son ninguno de los diez) se retiran también de la cuenta; quedan guardados en el navegador (hfRetira) */
+  const ret=typeof hfRetira==="function"?hfRetira():0;if(ret)push();
   try{if(typeof TAB!=="undefined"){HS.forEach(h=>TAB.iniFix(h));TAB.paint()}}catch(e){}
-  msg(data.length===1?"1 héroe cargado de tu cuenta.":`${data.length} héroes cargados de tu cuenta.`)}
+  const n=HS.length;msg((n===1?"1 héroe cargado de tu cuenta.":`${n} héroes cargados de tu cuenta.`)+(ret?` ${ret===1?"Se ha retirado 1 héroe":`Se han retirado ${ret} héroes`} de antes (solo quedan los diez héroes nuevos).`:""))}
  else{listo=true;await subir();if(!fallo)msg(HS.length?"Tus héroes ya están guardados en tu cuenta.":"Cuenta lista.")}}
 /* Sube la compañía: upsert por asiento y borra los asientos que han quedado vacíos. */
 async function subir(){if(!sb||!user||!listo)return;const snap=JSON.stringify(HS.slice(0,HF_MAX));if(snap===ultimo)return;

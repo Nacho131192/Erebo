@@ -92,7 +92,8 @@ function mapa(id){modo="";
 function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */
  if(modo==="exped"){RTU.cierra();prepara();return}arranca(f,null,null,true)}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
-function arranca(f,antes,despues,ayuda){movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
+function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
+ movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);RTMA.inicia(e,mini,grande)},paso,
   dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&m==="mapa")return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}

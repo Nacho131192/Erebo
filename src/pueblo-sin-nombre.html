@@ -1223,9 +1223,9 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 }
 @media (prefers-reduced-motion:reduce){.psky i{animation:none;opacity:0}.bdrw,.bscrim,.btab{transition:none}.dice2 .bone{animation:none!important}}
 /* ---------- creador de héroes ---------- */
-/* Creador de héroes · «Hoja de alistamiento» (2026-12-01, elección de Nacho: maqueta B del manuscrito).
-   Mesa de noche a tinta azul; pliego de linajes a la izquierda y hoja del héroe sobre el papel del contrato a la derecha.
-   Escenario fijo de 1360×800 (#win) que creador.js escala a la ventana. El CSS anterior está en el historial de git (commit 7c89cdd). */
+/* Creador de héroes · «Hoja de alistamiento». Mesa de noche a tinta azul; pliego a la izquierda y hoja del héroe sobre el papel del contrato a la derecha.
+   Escenario fijo de 1360×800 (#win) que creador.js escala a la ventana. 2026-12-09: solo los diez héroes de Nacho (forma A de la maqueta);
+   el CSS del creador de razas y sendas (2026-12-01) está en el historial de git. */
 #hc{--ink:#2a1d10;--ink2:#4b3a24;--ink3:#7a6448;--rule:rgba(90,62,28,.38);--rub:#8e2a1a;--rub2:#b5432c;--gold:#b38a3c;--wash:#3f5b7a;--verd:#4d6b3a;
   --body:"IM Fell English",Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif;--num:"Cormorant Garamond",Georgia,serif;--sig:"Pinyon Script","IM Fell English",cursive;
   --lacre:radial-gradient(circle at 38% 34%,#d36a4a,#8e2a1a 55%,#5a160c);
@@ -1242,91 +1242,28 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 #hc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- escenario ---------- */
-#hc .stage{position:absolute;left:0;top:0;width:1360px;height:800px;transform-origin:0 0;display:grid;isolation:isolate;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);
-  grid-template-columns:96px 424px 106px minmax(0,1fr) 92px;grid-template-rows:54px 90px minmax(0,1fr) 100px 42px;
-  grid-template-areas:". . . . ." ". head head head ." ". ch . sh ." ". foot foot foot ." ". . . . ."}
+#hc .stage{position:absolute;left:0;top:0;width:1360px;height:800px;transform-origin:0 0;display:grid;isolation:isolate;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);}
 #hc .deco{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 55% at 85% 8%,rgba(255,196,120,.16),transparent 62%),var(--hc-desk,#0e1322) center/cover}
 #hc .pl{position:absolute;left:52px;top:42px;width:536px;bottom:36px;transform:rotate(-1.1deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
 #hc .pl::before{content:"";position:absolute;inset:0;background:var(--hc-paper2,#e4cfa4) center/cover;filter:url(#hcDeckle)}
 #hc .pl::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 80%,rgba(150,95,40,.16),transparent 70%)}
 #hc .main{position:absolute;left:556px;top:26px;right:44px;bottom:22px;transform:rotate(.35deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
 #hc .main::after{content:"";position:absolute;inset:12px;background:rgba(239,225,196,.45);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%}
-#hc .pin{position:absolute;left:300px;top:30px;width:30px;height:30px;border-radius:50%;background:var(--lacre);box-shadow:0 3px 5px rgba(0,0,0,.45)}
 #hc .quill{position:absolute;left:70px;bottom:-8px;width:200px;opacity:.85;transform:rotate(-24deg)}
 #hc .ink{position:absolute;left:14px;bottom:12px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#05070c 38%,#232838 40%,#11141f 66%,transparent 68%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
 #hc .hdr{position:absolute;left:900px;right:120px;top:96px;display:flex;justify-content:center;gap:14px;font:12.5px var(--sc);letter-spacing:.24em;color:var(--ink3);border-bottom:1px solid var(--rule);padding-bottom:6px}
 
-#hc .slot-head{grid-area:head;position:relative;display:flex;align-items:flex-end;gap:20px;padding-bottom:16px;min-width:0}
-#hc .slot-ch{grid-area:ch;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 8px 18px 4px;scrollbar-width:thin;scrollbar-color:rgba(70,46,20,.45) transparent}
-#hc .slot-sh{grid-area:sh;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 26px 4px;scrollbar-width:thin;scrollbar-color:rgba(70,46,20,.45) transparent;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
-#hc .slot-foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:0}
-#hc .hsheet{display:flex;flex-direction:column;gap:22px}
 
-/* ---------- título, pasos y cerrar ---------- */
-#hc .ttl small{display:block;font:12.5px var(--sc);letter-spacing:.3em;color:var(--ink3)}
-#hc .ttl h1{margin:3px 0 0;font:400 34px/1.05 var(--sc);letter-spacing:.04em;color:var(--ink)}
-#hc .hsteps{display:flex;align-items:flex-end;margin-left:150px}
-#hc .hstp{display:flex;align-items:baseline;gap:8px;padding:9px 18px 7px;border:1.4px solid var(--ink3);border-bottom:0;border-radius:6px 9px 0 0;background:rgba(200,175,130,.35);color:var(--ink3);font:15px var(--sc);letter-spacing:.12em}
-#hc .hstp[aria-current=step]{background:rgba(248,238,214,.9);color:var(--ink);padding-top:13px;border-color:var(--ink2);box-shadow:0 -3px 8px rgba(80,50,20,.12)}
-#hc .hstp:disabled{cursor:not-allowed;opacity:.45}
-#hc .hstp i{font:600 19px var(--num);font-style:normal;color:var(--rub)}
-#hc .hstp.done i::after{content:" ✓";color:var(--verd);font-size:15px}
-#hc .hstp:hover:not(:disabled):not([aria-current]){color:var(--ink)}
-#hc .lk{align-self:center;width:46px;height:20px;margin:0 6px;background:var(--hc-arrow) center/contain no-repeat;opacity:.75}
+/* ---------- cerrar ---------- */
 #hc .xb{position:absolute;right:-8px;top:-6px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.6px solid var(--ink2);border-radius:5px 7px 4px 6px;background:none;color:var(--ink2);transform:rotate(3deg)}
 #hc .xb svg{width:18px;height:18px;overflow:visible}
 #hc .xb path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 #hc .xb:hover{color:var(--rub);border-color:var(--rub)}
 
-/* ---------- naipes de linaje ---------- */
-#hc .races{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;padding:6px 4px}
-#hc .rc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;color:var(--ink);background:linear-gradient(rgba(255,250,236,.55),rgba(232,214,176,.55));border:1px solid rgba(90,62,28,.35);border-radius:4px;box-shadow:0 2px 0 rgba(90,62,28,.12),0 6px 10px rgba(60,35,10,.16);transform:rotate(var(--rt));transition:transform .25s,box-shadow .25s}
-#hc .rc::before{content:"";position:absolute;inset:4px;border:1px solid rgba(90,62,28,.22);border-radius:2px;pointer-events:none}
-#hc .rc img{display:block;width:74px;height:74px;mix-blend-mode:multiply}
-#hc .rc .gl{display:grid;place-items:center;width:74px;height:74px;color:var(--ink3)}
-#hc .rc b{font:400 14.5px/1.1 var(--sc);letter-spacing:.06em;text-align:center}
-#hc button.rc:hover{transform:rotate(0) translateY(-3px);box-shadow:0 2px 0 rgba(90,62,28,.12),0 12px 16px rgba(60,35,10,.22)}
-#hc .rc.sel{transform:rotate(0) translateY(-4px);background:linear-gradient(#fffaf0,#efe0bd);box-shadow:0 0 0 1.6px var(--rub),0 12px 18px rgba(60,35,10,.25)}
-#hc .rc.sel b{color:var(--rub)}
-#hc .rc.sel::after{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--lacre);box-shadow:0 2px 3px rgba(0,0,0,.35)}
-#hc .rc.soon{cursor:default;opacity:.78;background:repeating-linear-gradient(-45deg,rgba(232,214,176,.5) 0 8px,rgba(222,202,160,.5) 8px 16px)}
-#hc .rc .soon-t{font:10.5px var(--sc);letter-spacing:.16em;color:var(--rub)}
+/* botones de regla (abren la ventanita) */
+#hc .htg{border:0;background:none;padding:0;cursor:help;color:inherit;font:inherit}
 
-/* ---------- sendas: libro de cuentas ---------- */
-#hc .classes{display:grid;border-top:1.6px solid var(--ink2)}
-#hc .cc{position:relative;display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:6px 8px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left}
-#hc .cc .gl{grid-row:1/3;color:var(--ink2)}
-#hc .cc .gl svg{display:block}
-#hc .cc b{font:400 18px/1.15 var(--body)}
-#hc .cc .bn{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 8px;font:italic 13px var(--body);color:var(--ink2)}
-#hc .cc .bn i{font-style:normal}
-#hc .cc .vd{grid-column:3;grid-row:1/3;font:600 20px var(--num);font-variant-numeric:lining-nums;color:var(--ink);text-align:right}
-#hc .cc .vd small{display:block;font:10.5px var(--sc);letter-spacing:.16em;color:var(--ink3)}
-#hc .cc:hover{background:rgba(255,250,236,.45)}
-#hc .cc[aria-pressed=true]{background:rgba(142,42,26,.08)}
-#hc .cc[aria-pressed=true] b{color:var(--rub)}
-#hc .cc[aria-pressed=true]::before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--lacre)}
-
-/* ---------- apartados de la hoja ---------- */
-#hc .lab{display:flex;align-items:baseline;gap:12px;margin:0 0 9px;font:400 14px var(--sc);letter-spacing:.2em;color:var(--rub)}
-#hc .lab small{margin-left:auto;font:italic 13.5px var(--body);letter-spacing:0;color:var(--ink3)}
-#hc .lab small.ok{color:var(--verd)}
-#hc .note{margin:0;font:italic 15px/1.4 var(--body);color:var(--ink2)}
-#hc .note.emp{text-align:center;padding:40px 0}
-
-/* retrato pegado, nombre a pluma y nivel en lacre */
-#hc .por-blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
-#hc .hpor{position:relative;display:block;padding:0;border:0;background:none}
-#hc button.hpor{cursor:zoom-in}
-#hc .hpor .pi{display:block;width:136px;height:166px;overflow:hidden;background:#f7efdc;padding:7px;box-shadow:0 3px 8px rgba(60,35,10,.3);transform:rotate(-2deg)}
-#hc .hpor .pi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:multiply;border:1px solid rgba(90,62,28,.3)}
-#hc .hpor .pi img.e{object-fit:contain;padding:14%}
-#hc .hpor::before,#hc .hpor::after{content:"";position:absolute;z-index:1;width:46px;height:16px;background:rgba(225,208,168,.85);box-shadow:0 1px 2px rgba(0,0,0,.15)}
-#hc .hpor::before{top:-4px;left:-12px;transform:rotate(-38deg)}
-#hc .hpor::after{bottom:0;right:-14px;transform:rotate(-38deg)}
-#hc .hpor .zm{position:absolute;z-index:2;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;font:11px var(--sc);letter-spacing:.16em;color:var(--rub);background:rgba(246,236,212,.94);padding:2px 8px;opacity:0;transition:opacity .2s}
-#hc button.hpor:hover .zm,#hc button.hpor:focus-visible .zm{opacity:1}
-#hc .nm{min-width:0}
+/* nombre a pluma con dado, sello de lacre y botón de tampón (del creador anterior) */
 #hc .nm label{display:block;font:13px var(--sc);letter-spacing:.24em;color:var(--ink3)}
 #hc .nm .hrow{display:flex;align-items:flex-end;gap:6px}
 #hc .nm input{flex:1;min-width:0;border:0;border-bottom:1.4px dotted var(--ink2);background:none;color:var(--ink);padding:2px 0 3px 6px;outline:none;font:30px/1.1 var(--sig)}
@@ -1334,92 +1271,13 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 #hc .hdice{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink3)}
 #hc .hdice:hover{color:var(--rub)}
 #hc .hdice svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#hc .nm .sub{margin:6px 0 0;font:15px var(--sc);letter-spacing:.06em;color:var(--ink2)}
-#hc .pvw{display:inline-block;margin-left:8px;font:11px var(--sc);letter-spacing:.16em;color:#f6ecd3;background:var(--wash);padding:1px 7px 0;vertical-align:2px}
-#hc .nm .cron{margin:4px 0 0;font:italic 14px/1.3 var(--body);color:var(--ink3)}
-#hc .lvl{display:grid;place-items:center;text-align:center;width:96px;height:96px;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;color:#f7dfc4;text-shadow:0 1px 1px rgba(0,0,0,.4)}
-#hc .lvl small{display:block;font:10.5px var(--sc);letter-spacing:.2em}
-#hc .lvl b{display:block;font:600 28px/1 var(--num);font-variant-numeric:lining-nums}
-
-/* características: casillas de formulario con cifras a pluma */
-#hc .sg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1.5px solid var(--ink2);border-radius:2px}
-#hc .st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7px 2px 8px;border-left:1px solid var(--rule)}
-#hc .st:first-child{border-left:0}
-#hc .st small{width:100%;margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid var(--rule);font:11px var(--sc);letter-spacing:.1em;color:var(--ink3)}
-#hc .st .sv{font:32px/1 var(--sig);color:var(--ink)}
-#hc .st.hi .sv{color:var(--rub)}
-#hc .st .up{position:absolute;top:20px;right:6px;font:italic 14px var(--body);color:var(--rub)}
-#hc .st.dim{opacity:.38}
-
-/* botones de regla (abren la ventanita) */
-#hc .htg{border:0;background:none;padding:0;cursor:help;color:inherit;font:inherit}
-
-/* arma: ficha de armería */
-#hc .wp{display:grid;gap:10px}
-#hc .wp .lab{margin-bottom:0}
-#hc .hwcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:12px 14px;border:1.4px solid var(--ink2);border-radius:3px;background:rgba(255,250,236,.35)}
-#hc .wn{font:italic 21px/1.1 var(--body)}
-#hc .wbx{display:flex;gap:6px}
-#hc .bx{display:flex;flex-direction:column;align-items:center;min-width:48px;border:1.2px solid var(--ink3);padding:3px 4px 2px}
-#hc .bx small{font:10px var(--sc);letter-spacing:.14em;color:var(--ink3)}
-#hc .bx b{font:400 30px/1 var(--sig)}
-#hc .ws{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-#hc .wp .htg{font:13px var(--sc);letter-spacing:.1em;padding:3px 10px 2px;border:1.4px solid var(--rub);color:var(--rub);border-radius:3px 5px 3px 4px;transform:rotate(-1.5deg)}
-#hc .wp .htg.pn{font:400 30px/1 var(--sig);letter-spacing:0;padding:0;border:0;transform:none;color:var(--ink);border-bottom:1px dotted var(--rub)}
-#hc .wp .htg[aria-expanded=true]{background:var(--rub);color:#f6ecd3}
-
-/* reglas: tampones y cláusula */
-#hc .rl-list{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-#hc .rules .htg{font:13.5px var(--sc);letter-spacing:.1em;padding:4px 11px 3px;border:1.5px solid var(--ink2);border-radius:3px 6px 4px 5px;color:var(--ink);transform:rotate(var(--rt,-1deg));background:rgba(255,250,236,.3)}
-#hc .rules .htg.sp{border-color:var(--wash);color:var(--wash)}
-#hc .rules .htg[aria-expanded=true]{background:var(--ink2);color:#f6ecd3}
-#hc .rbox{padding:12px 16px;border:1.4px solid var(--ink2);border-radius:2px;background:rgba(255,250,236,.35)}
-#hc .rbox b{display:block;font:400 20px var(--body)}
-#hc .rbox b::before{content:"§ ";color:var(--rub)}
-#hc .rbox em{display:block;font:italic 13.5px var(--body);color:var(--ink3)}
-#hc .rbox p{margin:3px 0 8px;font:italic 15px/1.4 var(--body);color:var(--ink2)}
-#hc .rbox .rl-list small{font:italic 13px var(--body);color:var(--ink3);margin-left:3px}
-#hc .feat{margin-top:14px;padding:12px 16px;border:1.4px dashed var(--ink3);background:rgba(255,250,236,.35)}
-#hc .feat .ft{font:11.5px var(--sc);letter-spacing:.16em;color:var(--ink3)}
-#hc .feat .ft::before{content:"§ ";color:var(--rub)}
-#hc .feat b{display:block;font:400 20px/1.2 var(--body);color:var(--ink)}
-#hc .feat b em{font-size:14px;color:var(--ink3);margin-left:8px}
-#hc .feat p{margin:4px 0 0;font:15.5px/1.4 var(--body);color:var(--ink2)}
-
-/* habilidades: renglones que se sellan con lacre */
-#hc .skh{margin:12px 0 6px;font:italic 14px var(--body);color:var(--ink3)}
-#hc .skg{display:grid;border-top:1px solid var(--rule)}
-#hc .sk{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:6px 4px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:17px var(--body);text-align:left}
-#hc .sk .at{font:12px var(--sc);letter-spacing:.14em;color:var(--ink3)}
-#hc .sk .hck{width:20px;height:20px;border:1.4px solid var(--ink3);border-radius:2px;transition:transform .2s}
-#hc .sk.on .hck{border-color:transparent;background:var(--lacre);border-radius:50% 46% 52% 48%;transform:scale(1.15);box-shadow:0 1px 2px rgba(0,0,0,.35)}
-#hc .sk.on{background:rgba(142,42,26,.05)}
-#hc .sk:hover:not(:disabled){background:rgba(255,250,236,.45)}
-#hc .sk:disabled{cursor:default}
-#hc .skills .rules,#hc .skills .wp{margin-bottom:4px}
-
-#hc .eq{display:flex;align-items:center;gap:10px;font:17px var(--body);color:var(--ink2)}
-#hc .eq .coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#f3dc98,#b38a3c 60%,#7c5a1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-#hc .eq b{font:600 22px var(--num);color:var(--ink)}
-
-/* ---------- pie: resumen, tampones y lacre ---------- */
-#hc .sum{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;font:16px var(--body);color:var(--ink2)}
-#hc .sum .fs{display:inline-flex;align-items:center;gap:7px}
-#hc .sum .fs img{width:30px;height:30px;mix-blend-mode:multiply}
-#hc .sum .fs b{font-weight:400;color:var(--ink)}
-#hc .sum .fs small{font:italic 14px var(--body);color:var(--ink3)}
-#hc .sum .sep{color:var(--ink3);font-style:normal}
-#hc .sum .hcnt{font:13px var(--sc);letter-spacing:.1em;padding:2px 9px 1px;border:1px solid var(--ink3);border-radius:12px;color:var(--ink2)}
-#hc .sum .hcnt.ok{border-color:var(--verd);color:var(--verd)}
-#hc .sum .mu{font-style:italic;color:var(--ink3)}
-#hc .btns{display:flex;align-items:center;gap:14px;flex:none}
-#hc .miss{font:italic 14px var(--body);color:var(--rub);max-width:170px;text-align:right;line-height:1.2}
+#hc .hdice circle{fill:currentColor;stroke:none}
+#hc .note{margin:0;font:italic 15px/1.4 var(--body);color:var(--ink2)}
+#hc .note.emp{text-align:center;padding:40px 0}
 #hc .btn{font:16px var(--sc);letter-spacing:.14em;padding:11px 20px 9px;border:1.8px solid var(--ink2);border-radius:4px 7px 5px 6px;transform:rotate(-.8deg);background:rgba(255,250,236,.25);color:var(--ink)}
-#hc .btn:hover:not(:disabled){background:var(--ink2);color:#f6ecd3}
-#hc .btn:disabled{cursor:not-allowed;opacity:.45}
 #hc .btn.hseal{width:90px;height:90px;display:grid;place-items:center;padding:0;border:0;transform:none;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;color:#f7dfc4;font:13px/1.05 var(--sc);letter-spacing:.06em;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.5);transition:transform .25s}
-#hc .btn.hseal:hover:not(:disabled){background:url(img/ficha/sello-lacre.png) center/contain no-repeat;color:#fff0dc;transform:rotate(-10deg) scale(1.05)}
-#hc .btn.hseal:disabled{filter:grayscale(1) brightness(1.2);opacity:.55}
+#hc .btn.hseal:hover:not(:disabled){color:#fff0dc;transform:rotate(-10deg) scale(1.05)}
+#hc .btn.hseal:disabled{cursor:not-allowed;filter:grayscale(1) brightness(1.2);opacity:.55}
 
 /* ---------- ventanita: nota clavada ---------- */
 #hc #pop{position:absolute;z-index:30;width:310px;padding:20px 16px 14px;background:#f7eed8;border:1px solid rgba(90,62,28,.35);box-shadow:0 8px 16px rgba(40,20,5,.3);transform:rotate(-1deg);animation:hc-pop .18s ease-out}
@@ -1445,6 +1303,54 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 #hc .sealed button:hover{background:var(--ink2);color:#f6ecd3}
 
 @media (prefers-reduced-motion:reduce){#hc *,#hc *::before,#hc *::after{animation:none!important;transition:none!important}}
+
+/* ================= LOS DIEZ HÉROES (2026-12-09): forma A de la maqueta, «La hoja de alistamiento» =================
+   Pliego de la izquierda: doce cartas, un héroe por clase. Contrato de la derecha: lámina, figura en movimiento y lo justo. */
+#hc .stage.dz{display:block}
+#hc .dz-pl{position:absolute;left:92px;top:72px;width:468px;bottom:62px;transform:rotate(-1.1deg)}
+#hc .dz-pl .kick{display:block;font:12.5px var(--sc);letter-spacing:.3em;color:var(--ink3)}
+#hc .dz-pl h1{margin:3px 0 0;font:400 34px/1.05 var(--sc);letter-spacing:.04em;color:var(--ink)}
+#hc .dz-rej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:84px;gap:10px 12px;margin-top:16px}
+#hc .dz-c{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:11px;align-items:center;padding:7px 10px 7px 7px;text-align:left;color:var(--ink);
+  border:0;background:linear-gradient(180deg,rgba(255,252,240,.6),rgba(250,240,215,.3));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(90,62,28,.2),0 3px 8px rgba(60,35,10,.16);transition:transform .2s,box-shadow .2s}
+#hc button.dz-c:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(90,62,28,.28),0 9px 14px rgba(60,35,10,.22)}
+#hc .dz-c .bu{width:62px;height:70px;overflow:hidden;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(90,62,28,.22)}
+#hc .dz-c .bu img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#hc .dz-c .tx{min-width:0}
+#hc .dz-c b{display:block;font:400 17.5px/1.05 var(--sc);letter-spacing:.02em}
+#hc .dz-c small{display:block;margin-top:3px;font:italic 13.5px/1.15 var(--body);color:var(--ink3)}
+#hc .dz-c i{display:block;margin-top:4px;font:normal 11.5px var(--sc);letter-spacing:.12em;color:var(--rub)}
+#hc .dz-c.sel{transform:translateY(-3px) rotate(-.6deg);background:linear-gradient(180deg,rgba(255,253,246,.92),rgba(255,248,230,.55));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1.5px var(--rub),0 12px 18px rgba(60,35,10,.28)}
+#hc .dz-c.sel::after{content:"";position:absolute;right:10px;top:-8px;width:17px;height:17px;border-radius:50%;background:var(--lacre);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+#hc .dz-c.ya .bu,#hc .dz-c.ya b,#hc .dz-c.ya small{opacity:.55}
+#hc .dz-c.ya i{color:var(--verd)}
+#hc .dz-c.pronto{cursor:default;opacity:.8;background:repeating-linear-gradient(-45deg,rgba(232,214,176,.45) 0 8px,rgba(222,202,160,.45) 8px 16px);box-shadow:0 0 0 1px rgba(90,62,28,.18)}
+#hc .dz-c.pronto .bu{display:grid;place-items:center;background:rgba(255,250,236,.3)}
+#hc .dz-c.pronto .bu::after{content:"?";font:400 34px var(--sc);color:rgba(90,62,28,.45)}
+#hc .dz-c.pronto i{color:var(--ink3)}
+
+#hc .dz-hoja{position:absolute;left:622px;top:128px;right:98px;bottom:66px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;transform:rotate(.35deg)}
+#hc .dz-lam{display:flex;flex-direction:column;min-height:0}
+#hc .dz-lam .lm{position:relative;flex:1;min-height:0;padding:0;border:0;background:none;cursor:zoom-in}
+#hc .dz-lam .lm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 40%;filter:drop-shadow(0 2px 1px rgba(60,35,10,.12))}
+#hc .dz-mov{position:relative;flex:none;height:150px;margin-top:6px;border-top:1px solid var(--rule)}
+#hc .dz-mov span{position:absolute;left:0;top:6px;font:11.5px var(--sc);letter-spacing:.2em;color:var(--ink3)}
+#hc .dz-mov canvas{display:block;width:300px;height:150px}
+#hc .dz-dat{min-width:0;display:flex;flex-direction:column}
+#hc .dz-dat .nm{margin-bottom:16px}
+#hc .dz-dat h2{margin:0;font:400 40px/1 var(--sc);letter-spacing:.02em;color:var(--ink)}
+#hc .dz-dat .sub{margin:6px 0 14px;font:italic 18px var(--body);color:var(--ink2)}
+#hc .dz-dat .lema{margin:0 0 18px;padding-left:13px;border-left:2px solid rgba(142,42,26,.45);font:italic 16.5px/1.4 var(--body);color:var(--ink2)}
+#hc .dz-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;margin:0;font:16.5px/1.3 var(--body)}
+#hc .dz-dl dt{padding-top:3px;font:12.5px var(--sc);letter-spacing:.12em;color:var(--ink3)}
+#hc .dz-dl dd{margin:0}
+#hc .dz-dl dd small{display:block;font:italic 14px var(--body);color:var(--ink3)}
+#hc .dz-dl .vd{font:600 24px/1 var(--num);font-variant-numeric:lining-nums;color:var(--rub)}
+#hc .dz-dl .htg{font:15.5px var(--sc);letter-spacing:.04em;color:var(--ink2);border-bottom:1px dotted rgba(90,62,28,.6)}
+#hc .dz-dl .htg[aria-expanded=true],#hc .dz-dl .htg:hover{color:var(--rub);border-bottom-color:var(--rub)}
+#hc .dz-dat .aviso{margin:18px 0 0;font:italic 15.5px var(--body);color:var(--rub)}
+#hc .dz-hoja .hseal{position:absolute;right:-30px;bottom:-34px;width:104px;height:104px;font-size:15px}
+#hc .dz>.xb{right:66px;top:48px;left:auto}
 
 /* ---------- tablero virtual (prototipo) ---------- */
 /* Tablero virtual (prototipo): botón flotante abajo a la izquierda (#tvFab) y ventana propia (#tv). Prefijo tv-. */
@@ -7316,9 +7222,9 @@ const TRAD={
   "great longbow": "Gran arco largo"
  }
 };
-/* Héroe de serie (2026-12-02, petición de Nacho): solo Morwen, bruja de Pueblos de Alba, tal como la genera el creador.
-   Wakiisen y Legolas se eliminaron. */
-const HF_SEED=[{"name":"Morwen","raza":"Pueblos de Alba","spk":"Acechadores de las sombras","prof":"Brujo","nivel":1,"pts":125,"pb":1,"cal":6,"def":6,"fue":6,"des":6,"vol":4,"hp":9,"hpMax":9,"pw":1,"pwMax":1,"pot":0,"gold":0,"st":[],"img":"","art":"","sk":[{"g":"regla","n":"Matagigantes","k":"","d":"Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."},{"g":"regla","n":"Lanzador(1)","k":"","d":"Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."},{"g":"regla","n":"Pacto del brujo","k":"Dote de clase","d":"Una vez por partida, al activarse, el Héroe sufre 1 herida y después causa 1 herida a una unidad enemiga a 6\" o menos."},{"g":"hab","n":"Pacto de fuerza","k":"Fuerza","d":"El Héroe sufre 1 herida, y el próximo hechizo que lance antes del final de la ronda obtiene PA(+2)."},{"g":"equipo","n":"Ballesta de la mortaja","k":"18\", A3, Certero","d":"Certero: Suma 1 a la tirada para impactar."},{"g":"equipo","n":"Zarpazo silente","k":"A1","d":""}],"c":0}];
+/* Héroes de serie: ninguno (2026-12-09). Morwen (bruja de Pueblos de Alba, 2026-12-02) se retiró con todos los héroes de antes:
+   desde ese día solo existen los diez héroes dibujados por Nacho y la compañía empieza vacía (se alista en la Taberna). */
+const HF_SEED=[];
 /* Máximo de héroes de la compañía: los cinco asientos de la Taberna (2026-11-30). */
 const HF_MAX=5;
 const HF_ST=[["at","Aturdido"],["en","Enfermo"],["de","Debilitado"]];
@@ -7409,6 +7315,15 @@ if(!Array.isArray(HS))HS=hfDefault();
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
 try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
  if(sv<5){HS=hfDefault();localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
+/* LOS HÉROES DE ANTES SE RETIRAN (2026-12-09, decisión de Nacho en la maqueta del creador: «se retiran»). Solo quedan en la compañía los
+   que son uno de los diez héroes dibujados (llevan h.fig). Los demás no se tiran: se guardan aparte, en este navegador
+   (psn-heroes-retirados-v1), por si hiciera falta recuperarlos. Lo llaman la carga de la página y nube.js al bajar los héroes de la cuenta.
+   Devuelve cuántos ha retirado. */
+const HRKEY="psn-heroes-retirados-v1";
+function hfRetira(){const fuera=HS.filter(h=>!h||!h.fig);if(!fuera.length)return 0;
+ try{const R=JSON.parse(localStorage.getItem(HRKEY)||"[]");localStorage.setItem(HRKEY,JSON.stringify(R.concat(fuera.map(h=>Object.assign({retirado:new Date().toISOString().slice(0,10)},h)))))}catch(e){return 0}
+ HS.splice(0,HS.length,...HS.filter(h=>h&&h.fig));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}return fuera.length}
+hfRetira();
 function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
@@ -7433,8 +7348,10 @@ async function bajar(){listo=false;msg("Cargando tus héroes…");
  if(error){fallo=true;msg("No se pudieron cargar tus héroes. Siguen los del navegador.");return}
  if(data.length){HS.splice(0,HS.length,...data.map(r=>r.datos));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
   ultimo=JSON.stringify(HS.slice(0,HF_MAX));listo=true;fallo=false;
+  /* 2026-12-09: los héroes de antes (no son ninguno de los diez) se retiran también de la cuenta; quedan guardados en el navegador (hfRetira) */
+  const ret=typeof hfRetira==="function"?hfRetira():0;if(ret)push();
   try{if(typeof TAB!=="undefined"){HS.forEach(h=>TAB.iniFix(h));TAB.paint()}}catch(e){}
-  msg(data.length===1?"1 héroe cargado de tu cuenta.":`${data.length} héroes cargados de tu cuenta.`)}
+  const n=HS.length;msg((n===1?"1 héroe cargado de tu cuenta.":`${n} héroes cargados de tu cuenta.`)+(ret?` ${ret===1?"Se ha retirado 1 héroe":`Se han retirado ${ret} héroes`} de antes (solo quedan los diez héroes nuevos).`:""))}
  else{listo=true;await subir();if(!fallo)msg(HS.length?"Tus héroes ya están guardados en tu cuenta.":"Cuenta lista.")}}
 /* Sube la compañía: upsert por asiento y borra los asientos que han quedado vacíos. */
 async function subir(){if(!sb||!user||!listo)return;const snap=JSON.stringify(HS.slice(0,HF_MAX));if(snap===ultimo)return;
@@ -7715,8 +7632,10 @@ const EQ=(()=>{
     expedicion:h=>{const o={};if(h&&h.eq)of(h).eq.armas.forEach(n=>runasDeArma(n).forEach(R=>{for(const k in R.exp||{})o[k]=(o[k]||0)+R.exp[k]}));return o},hands:n=>{const a=arma(n);return a?a.m:null}};
 })();
 
-/* Creador de héroes (raza y clase): ventana propia #hc. Datos reales del creador de héroes en HCDATA (heroes-data.json).
-   Se abre con el «+» de los medallones; al terminar añade el héroe a HS y abre su ficha. */
+/* Creador de héroes: ventana propia #hc. Se abre con el asiento libre de la Taberna; al alistar añade el héroe a HS.
+   Desde el 2026-12-09 solo deja alistar a los DIEZ HÉROES dibujados por Nacho (raza y clase fijas; Bardo y Guerrero, «Próximamente»).
+   El creador anterior (raza + senda, 2026-12-01) está en el historial de git. De él quedan los cálculos (clase, Calidad, Poder,
+   habilidades de salida) y las explicaciones de reglas (RG), que usan también el tablero y el equipo (HC.rg). */
 const HC=(function(){
 "use strict";
 const ROOT=document.getElementById("hc");
@@ -7726,135 +7645,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 /* ---------- datos ---------- */
 const D=HCDATA;
-/* ---------- las nueve razas (2026-12-01, petición de Nacho) ----------
-   Ya no hay perfiles ni subrazas: se elige raza y clase. La raza aporta una sola regla (la primera de su antiguo primer perfil), su aspecto y los hechizos de la raza
-   de respaldo (src). La clase decide la vida, el arma y las reglas que la raza «perdió» (EXTRA). Demonios: la clase decide el camino (CAMINOS), con la regla y los hechizos de ese camino.
-   Otras razas (Ogros, Medianos, No muertos): solo se ven, con el cartel «Próximamente»; sus datos siguen en heroes-data.json. */
 const SRC={};D.facs.forEach((f,fi)=>f.races.forEach(r=>{r.fac=f;r.fi=fi;SRC[r.n]=r}));
-const facIx=n=>Math.max(0,D.facs.findIndex(f=>f.n===n));
-const RACES=[
- {n:"Bestias",en:"Beastfolk",src:"Saurios",cam:"Bestias",f:"Bestias",robust:1},
- {n:"Demonios",en:"Daemons",src:"Demonios de la Guerra",cam:"Demonios",f:"Demonios"},
- {n:"Elfos",en:"Elves",src:"Elfos abisales",cam:"Elfos",f:"Elfos"},
- {n:"Enanos",en:"Dwarves",src:"Enanos",cam:"Enanos",f:"Enanos",robust:1},
- {n:"Pueblos de Alba",en:"Outsiders",src:"Imperio del Dragón",cam:"Pueblos de Alba",f:"Forasteros"},
- {n:"Huestes de acero",en:"Mercenaries",src:"Mercenarios",cam:"Huestes de acero",f:"Mercenarios"},
- {n:"Humanos",en:"Humans",src:"Imperio humano",cam:"Humanos",f:"Humanos"},
- {n:"Pieles verdes",en:"Greenskins",src:"Orcos",cam:"Pieles verdes",f:"Pielesverdes",robust:1},
- {n:"Otras razas",en:"Other races",f:"Forasteros",soon:["Ogros","Medianos","No muertos"]}];
-/* Ajustes de vida que esperan a las razas de «Otras razas»: Ogros nunca bajan de 12 (hpMin) y Medianos nunca pasan de 12 (hpMax); Ogros y Orcos son robustos. */
-const OTRAS_AJUSTE={"Ogros":{hpMin:12,robust:1},"Medianos":{hpMax:12}};
-RACES.forEach((r,i)=>{r.id=i;r.fi=facIx(r.f);r.ri=i;r.fac=D.facs[r.fi]});
-/* Todas las razas menos «Otras razas»: la clase decide el linaje (2026-12-01: Bestias, Enanos, Pueblos de Alba, Huestes de acero, Humanos y Pieles verdes recuperan sus subrazas por clase). Demonios y Elfos: la clase decide el camino. Los demonios llevan nombres inventados (sustituyen a Guerra, Lujuria, Plaga y Cambio); los elfos, el de su linaje.
-   Cada camino usa la regla (la primera del antiguo primer perfil), los hechizos y la ilustración de su raza. */
-const CAMINOS={
- "Demonios":{"Contienda":{src:"Demonios de la Guerra",rule:"Ligado a la Contienda"},"Ansia":{src:"Demonios de la Lujuria",rule:"Ligado al Ansia"},"Podredumbre":{src:"Demonios de la Plaga",rule:"Ligado a la Podredumbre"},"Mutación":{src:"Demonios del Cambio",rule:"Ligado a la Mutación"}},
- "Elfos":{"Altos":{src:"Altos elfos",rule:"Porte señorial"},"Abisales":{src:"Elfos abisales",rule:"Paso firme"},"Oscuros":{src:"Elfos oscuros",rule:"Acoso"},"Silvanos":{src:"Elfos silvanos",rule:"Paso firme"}},
- "Bestias":{"Hijos de la manada":{src:"Hombres bestia",rule:"Mordida cruel"},"Clan del Chirrido":{src:"Hombres rata",rule:"Escurridizo"},"Hijos de la ciénaga":{src:"Saurios",rule:"Paso firme"}},
- "Enanos":{"Casa de la montaña":{src:"Enanos",rule:"Sin miedo"},"Aeronautas de las nubes":{src:"Enanos de la ciudad celeste",rule:"Puntería de corsario"},"Hijos del magma":{src:"Enanos volcánicos",rule:"Ira desatada"}},
- "Pueblos de Alba":{"Hermandad del velo":{src:"Acechadores de las sombras",rule:"Matagigantes"},"Guardia perpetua":{src:"Celadores eternos",rule:"Piel de guardián"},"Corte dracónica":{src:"Imperio del Dragón",rule:"Estirpe de guerra"}},
- "Huestes de acero":{"Filos sin bandera":{src:"Mercenarios",rule:"Veterano de mil filos"},"Escudos de plata":{src:"Guardias a sueldo",rule:"Escudo vivo"},"Buscadores de reliquias":{src:"Cazatesoros",rule:"Pie veloz"},"Mano negra":{src:"Sindicatos ocultos",rule:"Bruma sombría"}},
- "Humanos":{"Legión del Águila":{src:"Imperio humano",rule:"Muro de escudos"},"Casa del Engranaje":{src:"Ducados de Vinci",rule:"Mecanismo adaptable"},"Corte alada":{src:"Reino de los Ángeles",rule:"Aura sagrada"},"Orden de la Lanza":{src:"Reinos caballerescos",rule:"Voto de honor"}},
- "Pieles verdes":{"Clan del Hierro":{src:"Orcos",rule:"Matagigantes"},"Horda menuda":{src:"Goblins",rule:"Mala uva"}}};
-const CAMINO_DE={
- "Demonios":{"Bárbaro":"Contienda","Guerrero":"Contienda","Paladín":"Contienda","Bardo":"Ansia","Pícaro":"Ansia","Clérigo":"Podredumbre","Druida":"Podredumbre","Explorador":"Podredumbre","Mago":"Mutación","Hechicero":"Mutación","Brujo":"Mutación","Monje":"Mutación"},
- "Elfos":{"Paladín":"Altos","Clérigo":"Altos","Bardo":"Altos","Mago":"Abisales","Hechicero":"Abisales","Pícaro":"Abisales","Monje":"Abisales","Brujo":"Oscuros","Guerrero":"Oscuros","Bárbaro":"Oscuros","Druida":"Silvanos","Explorador":"Silvanos"},
- "Bestias":{"Bárbaro":"Hijos de la manada","Guerrero":"Hijos de la manada","Paladín":"Hijos de la manada","Monje":"Hijos de la manada","Pícaro":"Clan del Chirrido","Brujo":"Clan del Chirrido","Hechicero":"Clan del Chirrido","Bardo":"Clan del Chirrido","Explorador":"Hijos de la ciénaga","Druida":"Hijos de la ciénaga","Mago":"Hijos de la ciénaga","Clérigo":"Hijos de la ciénaga"},
- "Enanos":{"Guerrero":"Casa de la montaña","Paladín":"Casa de la montaña","Clérigo":"Casa de la montaña","Druida":"Casa de la montaña","Explorador":"Aeronautas de las nubes","Pícaro":"Aeronautas de las nubes","Mago":"Aeronautas de las nubes","Bardo":"Aeronautas de las nubes","Bárbaro":"Hijos del magma","Monje":"Hijos del magma","Hechicero":"Hijos del magma","Brujo":"Hijos del magma"},
- "Pueblos de Alba":{"Pícaro":"Hermandad del velo","Explorador":"Hermandad del velo","Brujo":"Hermandad del velo","Monje":"Hermandad del velo","Paladín":"Guardia perpetua","Guerrero":"Guardia perpetua","Clérigo":"Guardia perpetua","Bardo":"Guardia perpetua","Bárbaro":"Corte dracónica","Mago":"Corte dracónica","Hechicero":"Corte dracónica","Druida":"Corte dracónica"},
- "Huestes de acero":{"Guerrero":"Filos sin bandera","Bárbaro":"Filos sin bandera","Bardo":"Filos sin bandera","Paladín":"Escudos de plata","Clérigo":"Escudos de plata","Monje":"Escudos de plata","Explorador":"Buscadores de reliquias","Pícaro":"Buscadores de reliquias","Druida":"Buscadores de reliquias","Mago":"Mano negra","Hechicero":"Mano negra","Brujo":"Mano negra"},
- "Humanos":{"Guerrero":"Legión del Águila","Bárbaro":"Legión del Águila","Explorador":"Legión del Águila","Pícaro":"Casa del Engranaje","Bardo":"Casa del Engranaje","Mago":"Casa del Engranaje","Paladín":"Corte alada","Clérigo":"Corte alada","Hechicero":"Corte alada","Monje":"Orden de la Lanza","Druida":"Orden de la Lanza","Brujo":"Orden de la Lanza"},
- "Pieles verdes":{"Bárbaro":"Clan del Hierro","Guerrero":"Clan del Hierro","Paladín":"Clan del Hierro","Monje":"Clan del Hierro","Explorador":"Clan del Hierro","Clérigo":"Clan del Hierro","Pícaro":"Horda menuda","Bardo":"Horda menuda","Brujo":"Horda menuda","Mago":"Horda menuda","Hechicero":"Horda menuda","Druida":"Horda menuda"}};
-const camDe=(r,c)=>r.cam&&c?CAMINOS[r.cam][CAMINO_DE[r.cam][c.n]]:null;
-/* Reglas que la raza ya no lleva y la clase aporta (ninguna raza tiene nada negativo: Lento ya no existe como regla de raza). */
-const EXTRA={"Bestias":{"Instinto salvaje":["Explorador","Druida"]},"Enanos":{"Piel de roca":["Guerrero","Paladín"]},"Pieles verdes":{"Furia de horda":["Bárbaro","Guerrero","Paladín"]},"Pueblos de Alba":{"Hijo de la penumbra":["Pícaro","Explorador"]},"Elfos":{"Cresta veloz":["Pícaro","Monje"],"Manto del bosque":["Druida","Explorador"]}};
-/* Vida por clase (2026-12-01): 18 Bárbaro y Paladín; 12 Guerrero y Monje; 9 el resto. En razas robustas, Explorador, Druida y Clérigo suben a 12. */
-const HPC={"Bárbaro":18,"Paladín":18,"Guerrero":12,"Monje":12};
-const HP_ROBUSTO=["Explorador","Druida","Clérigo"];
-function hpFor(r,c){let h=HPC[c.n]||9;if(r.robust&&h===9&&HP_ROBUSTO.includes(c.n))h=12;if(r.hpMin)h=Math.max(h,r.hpMin);if(r.hpMax)h=Math.min(h,r.hpMax);return h}
-const hpRange=r=>{const a=D.classes.map(c=>hpFor(r,c));return Math.min(...a)+"–"+Math.max(...a)};
-const bk=(r,c)=>r&&!r.soon?SRC[camDe(r,c)?camDe(r,c).src:r.src]:null;
-const caminoDe=(r,c)=>{const k=r&&r.cam&&c?CAMINO_DE[r.cam][c.n]:"";return k===(r&&r.n)?"":k};
-function rulesFor(r,c){const a=[];if(r.cam){if(c)a.push(camDe(r,c).rule)}else a.push(r.rule);
-  if(c){const x=EXTRA[r.n];if(x)Object.keys(x).forEach(k=>{if(x[k].includes(c.n))a.push(k)})}return a}
-/* Armas iniciales (2026-12-01). Tres papeles con los mismos dados (A3 todas): Carga A3 Embestida, Defensiva A3 Guardia(3), Distancia 18" A3 con una regla de sabor + Golpe (A1).
-   Cambia el nombre según la raza (o el camino). Los lanzadores y el Druida de Bestias llevan el Báculo del cenagal (A3, Canal de poder). */
-const ROL={"Bárbaro":"c","Paladín":"c","Guerrero":"d","Monje":"d","Clérigo":"d","Bardo":"d","Druida":"d","Pícaro":"r","Explorador":"r","Mago":"r","Hechicero":"r","Brujo":"r"};
-const ARMAS={
- "Hijos de la manada":{c:"Colmillo de toro",d:"Garrote nudoso"},
- "Clan del Chirrido":{d:"Daga de cloaca",r:["Honda de chatarra","Desgarro"],g:"Mordisco"},
- "Hijos de la ciénaga":{d:"Maza de junco",r:["Cerbatana de ranas","Desgarro"],g:"Coletazo"},
- "Contienda":{c:"Martillo del estrago",d:"Hacha de brasas",g:"Garra infernal"},
- "Ansia":{d:"Estoque del deseo",r:["Ballesta de súplicas","Ineludible"],g:"Garra infernal"},
- "Podredumbre":{d:"Hoja de la podre",r:["Honda de pústulas","Ruina"],g:"Garra infernal"},
- "Mutación":{d:"Cayado mudable",r:["Esfera de mutación","Desgarro"],g:"Garra infernal"},
- "Altos":{c:"Lanza de la aurora",d:"Espada del alba",g:"Pomo de cristal"},
- "Abisales":{d:"Arpón de bajamar",r:["Ballesta de coral","Certero"],g:"Empellón de marea"},
- "Oscuros":{c:"Lanza de sombra",d:"Alfanje de la noche",r:["Ballesta de la viuda","Tajo certero"],g:"Zarpa velada"},
- "Silvanos":{d:"Lanza de fresno",r:["Arco de savia","Desgarro"],g:"Zarcillo"},
- "Casa de la montaña":{c:"Pico de guerra",d:"Hacha de barba"},
- "Aeronautas de las nubes":{d:"Sable de cubierta",r:["Arcabuz de góndola","Ruina"],g:"Culatazo"},
- "Hijos del magma":{c:"Martillo de lava",d:"Hacha de ceniza",r:["Ballesta de obsidiana","Ruina"],g:"Puño de roca"},
- "Hermandad del velo":{d:"Hoja gemela",r:["Ballesta de la mortaja","Certero"],g:"Zarpazo silente"},
- "Guardia perpetua":{c:"Alabarda de centinela",d:"Espada del guardián"},
- "Corte dracónica":{c:"Lanza de ala",d:"Cimitarra real",r:["Arco de colmillo","Certero"],g:"Zarpa dracónica"},
- "Filos sin bandera":{c:"Chuzo de viaje",d:"Hoja de contrato"},
- "Escudos de plata":{c:"Lanza de guardia",d:"Maza de plata"},
- "Buscadores de reliquias":{d:"Pico de excavación",r:["Arcabuz de explorador","Desgarro"],g:"Pala"},
- "Mano negra":{d:"Navaja de contrato",r:["Ballestilla de manga","Desgarro"],g:"Navaja"},
- "Legión del Águila":{c:"Pilum del águila",d:"Gladio de la legión",r:["Mosquete de cohorte","Penetración(1)"],g:"Escudazo"},
- "Casa del Engranaje":{d:"Espada de resorte",r:["Rifle de relojería","Penetración(1)"],g:"Llave inglesa"},
- "Corte alada":{c:"Lanza celestial",d:"Espada del coro",r:["Arco de rayo","Penetración(1)"],g:"Puño de luz"},
- "Orden de la Lanza":{d:"Mandoble de la orden",r:["Ballesta de torneo","Penetración(1)"],g:"Guantelete"},
- "Clan del Hierro":{c:"Chuzo de hierro",d:"Hacha del clan",r:["Arco de cuerno","Tajo certero"],g:"Testarazo"},
- "Horda menuda":{d:"Cuchillo mellado",r:["Honda de trapo","Tajo certero"],g:"Mordisco de goblin"}};
-function weaponFor(r,c){
-  const A=ARMAS[r.wr?r.n:(r.cam?CAMINO_DE[r.cam][c.n]:r.n)]||{};
-  if(r.n==="Bestias"&&["Mago","Hechicero","Brujo","Druida"].includes(c.n))return "Báculo del cenagal (A3, Canal de poder)";
-  const rol=ROL[c.n];
-  if(rol==="c")return `${A.c||"Lanza de guerra"} (A3, Embestida)`;
-  if(rol==="d")return `${A.d||"Arma de mano"} (A3, Guardia(3))`;
-  const q=A.r||["Arco corto","Certero"];
-  return `${q[0]} (18", A3, ${q[1]}), ${A.g||"Golpe"} (A1)`;
-}
-/* Perfil sintético (ya no hay perfiles): Calidad, Defensa y arma de la raza de respaldo; vida y reglas, de la raza y la clase. */
-function mk(r,c){if(!r||r.soon)return null;const t0=bk(r,c).types[0];return{n:"",cal:t0.cal,def:t0.def,w:c?weaponFor(r,c):t0.w,tough:c?hpFor(r,c):hpRange(r),rules:rulesFor(r,c)}}
-const NAMES=["Aldric","Brenna","Corvin","Dahlia","Eldrin","Fenna","Garrick","Hilda","Ivor","Kaelen","Lysa","Morwen","Neris","Orsin","Pella","Quillon","Rhosyn","Soren","Talia","Ulric","Vessa","Wren","Ysolde","Zarek","Tamsin","Ilvane"];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-
-/* ---------- ilustraciones por raza y clase (src/img/heroes/, WebP, archivos aparte que se cargan al elegir) ----------
-   ART = {clave:1} con las combinaciones «raza-clase» que tienen imagen (lo rellena build.py en el marcador de abajo).
-   La imagen completa es img/heroes/<clave>.webp y el busto (del pecho hacia arriba) img/heroes/<clave>-busto.webp.
-   Para añadir una raza hay que poner sus láminas en src/img/heroes/ y registrarla en ARC (nombre en inglés de la raza → prefijo del archivo). */
+/* ilustraciones del creador anterior (raza-clase), por si algún héroe guardado aún las usa */
 const ART={"altos-elfos-bardo":1,"altos-elfos-clerigo":1,"altos-elfos-explorador":1,"altos-elfos-guerrero":1,"altos-elfos-hechicero":1,"altos-elfos-mago":1,"altos-elfos-paladin":1,"demonios-cambio-brujo":1,"demonios-cambio-hechicero":1,"demonios-cambio-mago":1,"demonios-cambio-picaro":1,"demonios-guerra-barbaro":1,"demonios-guerra-brujo":1,"demonios-guerra-guerrero":1,"demonios-lujuria-bardo":1,"demonios-lujuria-brujo":1,"demonios-lujuria-hechicero":1,"demonios-lujuria-picaro":1,"demonios-plaga-barbaro":1,"demonios-plaga-brujo":1,"demonios-plaga-druida":1,"demonios-plaga-guerrero":1,"discipulos-cambio-bardo":1,"discipulos-cambio-brujo":1,"discipulos-cambio-hechicero":1,"discipulos-cambio-mago":1,"discipulos-cambio-picaro":1,"discipulos-guerra-barbaro":1,"discipulos-guerra-brujo":1,"discipulos-guerra-clerigo":1,"discipulos-guerra-guerrero":1,"discipulos-lujuria-bardo":1,"discipulos-lujuria-brujo":1,"discipulos-lujuria-guerrero":1,"discipulos-lujuria-hechicero":1,"discipulos-lujuria-picaro":1,"discipulos-plaga-barbaro":1,"discipulos-plaga-brujo":1,"discipulos-plaga-clerigo":1,"discipulos-plaga-druida":1,"discipulos-plaga-guerrero":1,"elfos-abisales-brujo":1,"elfos-abisales-druida":1,"elfos-abisales-explorador":1,"elfos-abisales-hechicero":1,"elfos-abisales-mago":1,"elfos-abisales-picaro":1,"elfos-oscuros-brujo":1,"elfos-oscuros-explorador":1,"elfos-oscuros-guerrero":1,"elfos-oscuros-hechicero":1,"elfos-oscuros-picaro":1,"elfos-silvanos-bardo":1,"elfos-silvanos-druida":1,"elfos-silvanos-explorador":1,"elfos-silvanos-guerrero":1,"elfos-silvanos-mago":1,"elfos-silvanos-picaro":1,"guerreros-caos-barbaro":1,"guerreros-caos-brujo":1,"guerreros-caos-guerrero":1,"guerreros-caos-paladin":1,"hombres-bestia-barbaro":1,"hombres-bestia-brujo":1,"hombres-bestia-druida":1,"hombres-bestia-explorador":1,"hombres-bestia-guerrero":1,"hombres-rata-brujo":1,"hombres-rata-explorador":1,"hombres-rata-guerrero":1,"hombres-rata-hechicero":1,"hombres-rata-picaro":1,"saurios-barbaro":1,"saurios-bardo":1,"saurios-brujo":1,"saurios-clerigo":1,"saurios-druida":1,"saurios-explorador":1,"saurios-guerrero":1,"saurios-hechicero":1,"saurios-mago":1,"saurios-monje":1,"saurios-paladin":1,"saurios-picaro":1};
 const IMGD="img/heroes/";
-const ARC={"Beastmen":"hombres-bestia","Ratmen":"hombres-rata","Saurians":"saurios","Daemons of War":"demonios-guerra","Daemons of Lust":"demonios-lujuria","Daemons of Plague":"demonios-plaga","Daemons of Change":"demonios-cambio","Deep-Sea Elves":"elfos-abisales"};
-const ACL={"Barbarian":"barbaro","Bard":"bardo","Warlock":"brujo","Cleric":"clerigo","Druid":"druida","Ranger":"explorador","Fighter":"guerrero","Sorcerer":"hechicero","Wizard":"mago","Monk":"monje","Paladin":"paladin","Rogue":"picaro"};
-const art=(r,c)=>{const b=bk(r,c),k=b&&c&&ARC[b.en]&&ACL[c.en]?ARC[b.en]+"-"+ACL[c.en]:null;return k&&ART[k]?{k,f:IMGD+k+".webp",b:IMGD+k+"-busto.webp"}:null};
-
-/* Todas las clases están disponibles para todas las razas (2026-12-01; antes cada raza tenía una lista corta). */
-const okCls=()=>true;
-
-/* ---------- glifos de clase (rejilla de 48) ---------- */
-const CG={
-"Bárbaro":'<path d="M14 42L30 12"/><path d="M28 10C38 6 43 17 37 25l-8-7z"/>',
-"Bardo":'<circle cx="18" cy="31" r="9"/><circle cx="18" cy="31" r="2.6"/><path d="M25 24L38 11M36 7l5 5"/>',
-"Brujo":'<path d="M4 25c8-13 32-13 40 0-8 13-32 13-40 0z"/><circle cx="24" cy="25" r="5"/><path d="M24 6v5M13 10l2 4M35 10l-2 4"/>',
-"Clérigo":'<circle cx="24" cy="24" r="7"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',
-"Druida":'<path d="M9 38C8 19 22 8 40 8c0 19-10 32-31 30z"/><path d="M9 38l20-20"/>',
-"Explorador":'<path d="M14 7c20 6 20 28 0 34"/><path d="M14 7v34M6 24h34M34 18l6 6-6 6"/>',
-"Guerrero":'<path d="M24 4l4 5v21h-8V9z"/><path d="M13 30h22M24 30v10"/><circle cx="24" cy="43" r="2"/>',
-"Hechicero":'<path d="M24 4c6 9 14 13 12 25-2 11-22 12-24 0-2-9 8-12 12-25z"/><path d="M24 24c3 4 5 6 4 10-1 3-6 3-7 0-1-3 1-5 3-10z"/>',
-"Mago":'<path d="M13 43L29 15"/><circle cx="32" cy="11" r="5"/><path d="M9 11l1.5 3.5L14 16l-3.5 1.5L9 21l-1.5-3.5L4 16l3.5-1.5z"/>',
-"Monje":'<path d="M24 41c-8-3-12-11-8-20 3 3 6 7 8 12 2-5 5-9 8-12 4 9 0 17-8 20z"/><path d="M24 33V13M10 33c-3-5-3-10 0-13M38 33c3-5 3-10 0-13"/>',
-"Paladín":'<path d="M24 5l16 6v13c0 9-7 16-16 20-9-4-16-11-16-20V11z"/><path d="M24 14v19M16 22h16"/>',
-"Pícaro":'<path d="M40 8L19 29M14 27l7 7M18 30L9 39"/><path d="M40 8l-3 8-5-5z"/>'};
-const gsvg=(inner,s)=>`<svg class="glyph" viewBox="0 0 48 48" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-const cGl=(c,s=28)=>gsvg(CG[c.n]||CG["Guerrero"],s);
-
-/* Emblema genérico de la raza (src/img/razas/<slug>.webp, archivo aparte). EMB = {nombre de la raza: slug} (lo rellena build.py en el marcador de abajo). Si una raza aún no lo tiene, se usa el escudo dibujado. */
 const EMB={"Hombres bestia":"hombres-bestia","Hombres rata":"hombres-rata","Saurios":"saurios","Discípulos de la Guerra":"discipulos-guerra","Discípulos de la Lujuria":"discipulos-lujuria","Discípulos de la Plaga":"discipulos-plaga","Discípulos del Cambio":"discipulos-cambio","Guerreros del Caos":"guerreros-caos","Demonios de la Guerra":"demonios-guerra","Demonios de la Lujuria":"demonios-lujuria","Demonios de la Plaga":"demonios-plaga","Demonios del Cambio":"demonios-cambio","Altos elfos":"altos-elfos","Elfos abisales":"elfos-abisales","Elfos oscuros":"elfos-oscuros","Elfos silvanos":"elfos-silvanos","Enanos":"enanos","Enanos de la ciudad celeste":"enanos-ciudad-celeste","Enanos del Caos":"enanos-caos","Enanos volcánicos":"enanos-volcanicos","Acechadores de las sombras":"acechadores-sombras","Celadores eternos":"celadores-eternos","Imperio del Dragón":"imperio-dragon","Medianos":"medianos","Ogros":"ogros","Alianzas menudas":"alianzas-menudas","Cazatesoros":"cazatesoros","Clanes brutos":"clanes-brutos","Fanáticos enloquecidos":"fanaticos-enloquecidos","Federaciones comerciales":"federaciones-comerciales","Guardias a sueldo":"guardias-sueldo","Mercenarios":"mercenarios","Saqueadores de las afueras":"saqueadores-afueras","Sindicatos ocultos":"sindicatos-ocultos","Tribus furiosas":"tribus-furiosas","Uniones mercantes":"uniones-mercantes","Ducados de Vinci":"ducados-vinci","Imperio humano":"imperio-humano","Reino de los Ángeles":"reino-angeles","Reinos caballerescos":"reinos-caballerescos","No muertos fantasmales":"no-muertos-fantasmales","No muertos momificados":"no-muertos-momificados","No muertos osificados":"no-muertos-osificados","No muertos vampíricos":"no-muertos-vampiricos","Goblins":"goblins","Orcos":"orcos"};
-const emb=r=>(r&&r.src&&EMB[r.src])?"img/razas/"+EMB[r.src]+".webp":"";
 
 /* ---------- cálculo de la ficha inicial ---------- */
 function mods(c){
@@ -7986,34 +7782,8 @@ const rk=n=>n.replace(/\(.*\)/,"").trim();
 const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};
 function rtext(label){const g=RG[rk(label)];return g?{n:label,en:g[0],t:g[1].replace(/\{x\}/g,rv(label)||"X")}:{n:label,en:"",t:"Todavía sin descripción."}}
 
-/* arma: "Gran pulso mágico (A8, Imparable)" → nombre, RNG, ATK, AP, SPE */
-function splitTop(s){const o=[];let d=0,c="";for(const ch of s){if(ch==="(")d++;if(ch===")")d--;if(ch===","&&d===0){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o.filter(Boolean)}
-function parseW(str){
-  return splitTop(str).map(p=>{
-    const m=p.match(/^(?:(\d+)x\s+)?(.*?)\s*\((.*)\)$/);
-    if(!m)return{n:p,cnt:1,rng:"—",atk:"—",ap:"—",spe:[]};
-    let rng="—",atk="—",ap="—";const spe=[];
-    splitTop(m[3]).forEach(s=>{
-      if(/^\d+"$/.test(s))rng=s;
-      else if(/^A\d+$/.test(s))atk=s.slice(1);
-      else if(/^(PA|Penetración)\(\d+\)$/.test(s))ap=s.match(/\d+/)[0];
-      else spe.push(s);
-    });
-    return{n:m[2],cnt:+(m[1]||1),rng,atk,ap,spe};
-  });
-}
-const ruleItems=(t,c)=>{const a=["Vida("+String(t.tough).replace(/\d+/g,x=>x*10)+")"].concat(t.rules);if(c&&mods(c).lanz)a.push("Lanzador(1)");return a};
-/* Habilidades iniciales: las de la clase y las comunes (petición de Nacho, 2026-11-20). Se ven solo con el nombre;
-   al pasar el ratón sale una ventanita con lo que hace. */
 const COMUN_INI=[{"n": "Descanso de batalla", "en": "Battle Rest", "a": "Fuerza (Fue)", "t": "El Héroe recupera D3+1 de Poder."}, {"n": "Protector", "en": "Protector", "a": "Fuerza (Fue)", "t": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."}, {"n": "Toque curativo", "en": "Curing Touch", "a": "Destreza (Des)", "t": "El Héroe pierde un estado. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Concentración", "en": "Concentrate", "a": "Destreza (Des)", "t": "El Héroe sufre 1 herida y obtiene +2 en su próxima tirada de atributo."}, {"n": "Toque sanador", "en": "Healing Touch", "a": "Voluntad (Vol)", "t": "El Héroe recupera D3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Inspeccionar", "en": "Inspect", "a": "Voluntad (Vol)", "t": "El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 9\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."}];
 const allSkills=c=>c.skills.concat(COMUN_INI);
-
-/* ================= VISTA: «Hoja de alistamiento» (2026-12-01, elección de Nacho: maqueta B del manuscrito) =================
-   Mesa de noche con dos papeles: a la izquierda el pliego con los linajes (naipes) o las sendas (libro de cuentas);
-   a la derecha la hoja del héroe sobre el papel del contrato. Escenario fijo de 1360×800 que se escala a la ventana.
-   Maqueta: https://claude.ai/artifact/U43uxh2SSJJpp6ddUCHgod */
-const W0=1360,H0=800;
-let SCALE=1;
 
 /* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
 let TEX=false;
@@ -8039,127 +7809,135 @@ function textures(){
   S.setProperty("--hc-arrow",svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 20"><path d="M2 11 C14 8 26 12 40 9" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M33 3 L41 9 L33 16" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`));
 }
 
+/* ================= LOS DOCE HÉROES (2026-12-09, decisión de Nacho; se llamaron «los diez» hasta que llegaron el bardo y el guerrero) =================
+   El creador ya no mezcla razas y clases: se alista a uno de los diez héroes que dibujó Nacho, con raza, clase y armas fijas.
+   Bardo (Cuervo bardo) y Guerrero (Forjado guerrero) llegaron el mismo día («sprites ultimos.zip»): ya son doce, uno por clase.
+   Decisiones de la maqueta (assets/borradores/maqueta-creador/): forma A «La hoja de alistamiento»; imagen grande, la lámina;
+   el jugador solo elige el nombre (libre, con sugerencia y dado); la ficha enseña lo justo; uno de cada en la compañía.
+   Por dentro cada héroe se apoya en una raza del creador de antes (src: sus hechizos, por RTR.HECHIZOS[spk]) y en su clase de
+   heroes-data.json (bonos, dote y habilidades de salida, que se asignan solas: las primeras de la lista). Nada de eso se enseña.
+   Láminas: img/heroes/diez/<id>.png y <id>-busto.png (tools/diez-laminas.ps1). Figura en movimiento: la hoja del motor, img/rt/heroes/<id>.png.
+   cu / di = [nombre, perfil, qué hace]. El paladín no lleva arma a distancia: su Luz sagrada la pone el motor (RTB.LUZ). */
+const DIEZ=[
+ {id:"paladin",n:"Paladín",raza:"Humano",cls:"Paladín",src:"Reino de los Ángeles",rol:"Primera línea",reglas:["Aura sagrada"],
+  cu:["Espada del coro","A3, Embestida","tajo con la espada larga"],di:["Luz sagrada","","estocada que lanza un destello dorado"],
+  lema:"Escudo, espada larga y una fe que alumbra. Aguanta donde otros ceden.",nombres:["Aldric","Ysolde","Corvin","Bertrand","Elena","Garrick"]},
+ {id:"orco",n:"Orco bárbaro",raza:"Orco",cls:"Bárbaro",src:"Orcos",rol:"Primera línea",reglas:["Matagigantes","Furia de horda"],
+  cu:["Hacha del clan","A3, Embestida","tajo con el hacha doble"],di:["Hacha arrojadiza",'18", A3, Tajo certero',"lanza un hacha que gira en el aire"],
+  lema:"Dos hachas, mucha piel verde y ninguna prisa por esconderse.",nombres:["Grosh","Ukhar","Brakka","Murgash","Dorza","Skarn"]},
+ {id:"enana",n:"Enana clériga",raza:"Enana",cls:"Clérigo",src:"Enanos",rol:"Primera línea y apoyo",reglas:["Sin miedo"],
+  cu:["Martillo de forja","A3, Guardia(3)","barrido a dos manos"],di:["Onda de choque",'18", A3, Ruina',"golpea el suelo y la onda corre hasta el enemigo"],
+  lema:"Reza con el martillo. Cuando golpea el suelo, la piedra le hace caso.",nombres:["Hilda","Brunna","Dagny","Sigrun","Helga","Thyra"]},
+ {id:"saurio",n:"Saurio monje",raza:"Saurio",cls:"Monje",src:"Saurios",rol:"Cuerpo a cuerpo",reglas:["Paso firme"],
+  cu:["Bastón de monje","A3, Guardia(3)","molinete y golpe"],di:["Onda de ki",'18", A3, Certero',"golpe de palma que lanza una onda naranja"],
+  lema:"Paciente como la ciénaga. Su bastón no deja de girar.",nombres:["Tzil","Ossek","Kaahz","Xotl","Ssevi","Quetzan"]},
+ {id:"elfa",n:"Elfa exploradora",raza:"Elfa silvana",cls:"Explorador",src:"Elfos silvanos",rol:"A distancia",reglas:["Paso firme","Manto del bosque"],
+  cu:["Cuchillo de caza","A3, Guardia(3)","tajo rápido; el arco sigue en la otra mano"],di:["Arco largo",'18", A3, Desgarro',"una flecha"],
+  lema:"Capucha, arco largo y paciencia de cazadora.",nombres:["Lysa","Ilvane","Neris","Aelith","Sylvra","Tirel"]},
+ {id:"rata",n:"Rata pícaro",raza:"Hombre rata",cls:"Pícaro",src:"Hombres rata",rol:"Hostigador",reglas:["Escurridizo"],
+  cu:["Dagas gemelas","A3, Guardia(3)","tajo en aspa con las dos dagas"],di:["Daga arrojadiza",'18", A3, Certero',"una daga que gira en el aire"],
+  lema:"Siempre tiene otra daga. Nadie sabe dónde la guarda.",nombres:["Skrit","Vessik","Nibble","Snikk","Tazzle","Grisk"]},
+ {id:"druida",n:"Bestia druida",raza:"Hombre bestia",cls:"Druida",src:"Hombres bestia",rol:"Apoyo",reglas:["Mordida cruel","Instinto salvaje"],
+  cu:["Bastón de asta","A3, Guardia(3)","barrido ascendente"],di:["Bola de espinas",'18", A3, Desgarro',"espinas verdes lanzadas desde el bastón"],
+  lema:"Habla con el bosque, y el bosque contesta con espinas.",nombres:["Garrok","Ulmo","Bramhorn","Kesh","Thorn","Mauk"]},
+ {id:"mago",n:"Mago del gremio",raza:"Humana",cls:"Mago",src:"Ducados de Vinci",rol:"A distancia",reglas:["Mecanismo adaptable"],
+  cu:["Guantelete mecánico","A3, Guardia(3)","puñetazo con el guantelete"],di:["Frasco alquímico",'18", A3, Penetración(1)',"ácido verde que gira en el aire y estalla"],
+  lema:"Gafas, delantal de cuero y un frasco para cada problema.",nombres:["Pella","Tamsin","Quillon","Ada","Lorenza","Ottavia"]},
+ {id:"demonio",n:"Demonio hechicero",raza:"Demonio",cls:"Hechicero",src:"Demonios del Cambio",rol:"A distancia",reglas:["Ligado a la Mutación"],
+  cu:["Garra infernal","A3, Guardia(3)","zarpazo envuelto en fuego violeta"],di:["Bola de fuego",'18", A3, Desgarro',"fuego violeta lanzado con la palma"],
+  lema:"Cuernos, cola y fuego violeta en la palma de la mano.",nombres:["Vessa","Zarek","Ashra","Lilith","Nyxa","Morrigan"]},
+ {id:"brujo",n:"No muerto brujo",raza:"No muerto",cls:"Brujo",src:"No muertos osificados",rol:"A distancia",reglas:["Osificado"],
+  cu:["Bastón de calavera","A3, Guardia(3)","golpe de arriba abajo"],di:["Fuego fatuo",'18", A3, Ineludible',"llama cian que sale de la calavera del bastón"],
+  lema:"Lleva la corona de un reino que ya nadie recuerda.",nombres:["Morhan","Soren","Cendal","Vorlath","Osric","Malgor"]},
+ /* 2026-12-09, «sprites ultimos.zip»: el bardo y el guerrero. Respaldo para la ficha: Hombres bestia (el cuervo) y Celadores eternos (el forjado, un guardián de piedra y metal) */
+ {id:"cuervo",n:"Cuervo bardo",raza:"Hombre cuervo",cls:"Bardo",src:"Hombres bestia",rol:"Apoyo",reglas:["Pie veloz"],
+  cu:["Laúd de guerra","A3, Guardia(3)","golpe con el laúd agarrado por el mástil"],di:["Acorde sonoro",'18", A3, Desgarro',"una onda de sonido violeta con notas musicales"],
+  lema:"Canta lo que vio volar. Si la canción no basta, el laúd pesa.",nombres:["Corvo","Nevermor","Grajo","Quillon","Erebin","Sable"]},
+ {id:"forjado",n:"Forjado guerrero",raza:"Forjado",cls:"Guerrero",src:"Celadores eternos",rol:"Primera línea",reglas:["Piel de guardián"],
+  cu:["Espadón forjado","A3, Guardia(3)","tajo de arriba abajo a dos manos"],di:["Onda arcana",'18", A3, Penetración(1)',"un barrido del espadón que lanza una media luna violeta"],
+  lema:"Lo hicieron para guardar una puerta. La puerta ya no existe; él sigue de guardia.",nombres:["Yunque","Centinela","Bastión","Ferro","Remache","Atalaya"]}];
+const PRONTO=[];   /* clases sin héroe todavía (salían como «Próximamente»); desde el 2026-12-09 ninguna */
+const DZ=Object.fromEntries(DIEZ.map(h=>[h.id,h]));
+const LAMD="img/heroes/diez/";
+const VIDA={"Bárbaro":18,"Paladín":18,"Monje":12,"Guerrero":12,"Clérigo":12,"Druida":12};   /* como el creador de antes: Bárbaro y Paladín 18; Monje 12; Clérigo y Druida de raza robusta, 12; el resto 9 */
+const clase=h=>D.classes.find(c=>c.n===h.cls);
+const vida=h=>VIDA[h.cls]||9;
+const alistado=id=>HS.some(x=>x&&x.fig===id);
+
 /* ---------- estado ---------- */
-const ST={open:false,step:1,race:null,cls:null,name:"",hov:null,picks:[],zoom:false,sealed:null};
-const R=()=>ST.race!=null?RACES[ST.race]:null;
-const T=()=>mk(R(),C());
-const C=()=>ST.cls!=null?D.classes[ST.cls]:null;
-const needPicks=()=>{const c=C();return c?mods(c).hab:0};
-function effective(){
-  const h=ST.hov;
-  let r=R(),c=ST.step===2?C():null,pv=false;
-  if(h&&h.k==="r"&&h.i!==ST.race&&!RACES[h.i].soon){r=RACES[h.i];pv=true}
-  if(h&&h.k==="c"&&h.i!==ST.cls){c=D.classes[h.i];pv=true}
-  return{r,t:mk(r,c),c,pv};
-}
-const RAZA_ART={"Bestias":"las Bestias","Demonios":"los Demonios","Elfos":"los Elfos","Enanos":"los Enanos","Pueblos de Alba":"los Pueblos de Alba","Huestes de acero":"las Huestes de acero","Humanos":"los Humanos","Pieles verdes":"los Pieles verdes"};
+const W0=1360,H0=800;
+let SCALE=1;
+const ST={open:false,sel:null,name:"",sug:"",zoom:false,sealed:null};
+const cur=()=>DZ[ST.sel]||null;
+const sugiere=h=>{const L=h.nombres.filter(n=>n!==ST.sug&&!HS.some(x=>x&&x.name===n));return rnd(L.length?L:h.nombres)};
+
+/* ---------- glifos ---------- */
 const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 14 19 19 M19 5 C14 10 10 14 5 19"/></svg>';
 const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
-const PLUMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 C12 6 7 12 4 21"/><path d="M20 3 C19 9 15 13 9 14"/><path d="M14 8 L8 14"/></svg>';
+const DADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 L12 3.5 L19.5 7.5 L19.5 16.5 L12 20.5 L4.5 16.5 Z"/><path d="M4.5 7.5 L12 11.5 L19.5 7.5 M12 11.5 L12 20.5"/><circle cx="12" cy="7.4" r=".9"/><circle cx="8" cy="12.6" r=".9"/><circle cx="8.6" cy="16.2" r=".9"/><circle cx="15.8" cy="12.6" r=".9"/><circle cx="15.2" cy="16.2" r=".9"/></svg>';
 
-/* ---------- cabecera: título, pasos (pestañas de hojas) y cerrar ---------- */
-function head(){
-  const t=ST.step===1?"Elige tu linaje":"Elige tu senda";
-  return `<header class="slot-head"><div class="ttl"><small>Nuevo héroe</small><h1>${t}</h1></div>
-  <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button></header>`;
-}
-
-/* ---------- columna izquierda: naipes de linaje / libro de cuentas de sendas ---------- */
-const ROT=[-1.6,1.2,-.6,1.5,-1.1,.7,-1.4,1,-.4];
-function raceList(){
-  return `<div class="races" role="list">${RACES.map((r,i)=>{
-    const E=emb(r),pic=E?`<img src="${E}" alt="" width="74" height="74">`:`<span class="gl">${gsvg('<path d="M24 6l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><circle cx="24" cy="24" r="19" stroke-dasharray="3 4"/>',46)}</span>`;
-    if(r.soon)return `<div class="rc soon" role="listitem" style="--rt:${ROT[i%9]}deg" aria-disabled="true" title="${esc(r.soon.join(", "))}"><span class="em">${pic}</span><b>${esc(r.n)}</b><span class="soon-t">Próximamente</span></div>`;
-    const sel=ST.race===r.id;
-    return `<button class="rc${sel?" sel":""}" type="button" role="listitem" data-act="race" data-id="${r.id}" data-hv="r:${r.id}" aria-pressed="${sel}" style="--rt:${ROT[i%9]}deg"><span class="em">${pic}</span><b>${esc(r.n)}</b></button>`;
-  }).join("")}</div>`;
-}
-function classList(){
-  const r=R();
-  return `<div class="classes">${D.classes.map((c,i)=>okCls(r,c)?`<button class="cc" type="button" data-act="cls" data-i="${i}" data-hv="c:${i}" aria-pressed="${ST.cls===i}"><span class="gl">${gsvg(CG[c.n]||CG["Guerrero"],30)}</span><b>${esc(c.n)}</b><span class="bn">${modChips(c).slice(0,2).map(x=>`<i>${x}</i>`).join("")}</span><span class="vd"><small>Vida</small>${hpFor(r,c)*10}</span></button>`:"").join("")}</div>`;
+/* ---------- pliego: las doce cartas (una por clase; PRONTO, si alguna clase se queda sin héroe) ---------- */
+function cartas(){
+  return `<div class="dz-rej">${DIEZ.map(h=>{const ya=alistado(h.id);
+    return `<button type="button" class="dz-c${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}" aria-pressed="${ST.sel===h.id}">
+     <span class="bu"><img src="${LAMD+h.id}-busto.png" alt=""></span><span class="tx"><b>${esc(h.n)}</b><small>${esc(h.raza)} · ${esc(h.cls)}</small><i>${ya?"Ya alistado":esc(h.rol)}</i></span></button>`}).join("")}
+   ${PRONTO.map(p=>`<div class="dz-c pronto" aria-disabled="true"><span class="bu"></span><span class="tx"><b>${esc(p.cls)}</b><small>Su héroe llegará pronto</small><i>Próximamente</i></span></div>`).join("")}</div>`;
 }
 
-/* ---------- hoja del héroe ---------- */
-function portrait(r,c,pv){
-  const A=ST.step===2&&r&&c?art(r,c):null,E=emb(r);
-  const img=A?`<img src="${A.b}" alt="${esc(r.n+" · "+c.n)}">`:E?`<img class="e" src="${E}" alt="${esc(r.n)}">`:"";
-  const por=A&&!pv?`<button class="hpor" type="button" data-act="zoom" aria-label="Ver la imagen completa del héroe"><span class="pi">${img}</span><span class="zm">Ver completa</span></button>`:`<div class="hpor"><span class="pi">${img}</span></div>`;
-  const cam=r&&c?caminoDe(r,c):"";
-  const sub=r?`${esc(r.n)}${cam?` (${esc(cam)})`:""}${c?` · ${esc(c.n)}`:""}${pv?'<span class="pvw">Vista previa</span>':""}`:"Elige una raza para empezar";
-  const cron=r&&c?`Se alista en Varek's Hold: ${esc(c.n)} de ${RAZA_ART[r.n]||esc(r.n)}${cam?`, ${r.n==="Demonios"||r.n==="Elfos"?"camino":"linaje"} ${esc(cam)}`:""}.`:r?`Linaje elegido: ${esc(r.n)}. Falta la senda.`:"";
-  return `<div class="por-blk">${por}<div class="nm"><label for="hname">Nombre</label><div class="hrow"><input id="hname" type="text" value="${esc(ST.name)}" placeholder="escribe aquí su nombre" maxlength="24" autocomplete="off"><button class="hdice" type="button" data-act="rname" title="Nombre al azar" aria-label="Nombre al azar">${PLUMA}</button></div><p class="sub">${sub}</p>${cron?`<p class="cron">${cron}</p>`:""}</div><div class="lvl" aria-label="Nivel 1"><div><small>Nivel</small><b>1</b></div></div></div>`;
+/* ---------- contrato: la ficha del elegido ---------- */
+function ficha(){
+  const h=cur();if(!h)return `<p class="note emp">Elige a uno de los héroes del pliego.</p>`;
+  const ya=alistado(h.id),lleno=HS.length>=HF_MAX;
+  const arma=(a,dist)=>`<dd>${esc(a[0])}<small>${esc(a[2])}</small></dd>`;
+  return `<div class="dz-lam"><button type="button" class="lm" data-act="zoom" aria-label="Ver la lámina entera"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"></button>
+    <div class="dz-mov"><span>Así se mueve</span><canvas width="300" height="150"></canvas></div></div>
+   <div class="dz-dat">
+    <div class="nm"><label for="hname">Nombre</label><div class="hrow"><input id="hname" autocomplete="off" maxlength="28" value="${esc(ST.name)}" placeholder="${esc(ST.sug)}"><button type="button" class="hdice" data-act="dado" title="Otro nombre" aria-label="Sugerir otro nombre">${DADO}</button></div></div>
+    <h2>${esc(h.n)}</h2><p class="sub">${esc(h.raza)} · ${esc(h.cls)}</p><p class="lema">${esc(h.lema)}</p>
+    <dl class="dz-dl"><dt>Vida</dt><dd><span class="vd">${vida(h)*10}</span></dd>
+     <dt>Cuerpo a cuerpo</dt>${arma(h.cu)}<dt>A distancia</dt>${arma(h.di)}
+     <dt>Regla</dt><dd>${h.reglas.map(r=>`<button type="button" class="htg" data-tip="${esc(r)}" aria-expanded="false">${esc(r)}</button>`).join(" · ")}</dd>
+     <dt>Papel</dt><dd>${esc(h.rol)}</dd></dl>
+    ${ya?`<p class="aviso">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="aviso">La compañía está completa: cinco héroes.</p>`:""}
+   </div>
+   <button class="btn hseal" type="button" data-act="alista" ${ya||lleno?"disabled":""}><span>Alistar</span></button>`;
 }
-function statGrid(t,c){
-  const s=statsFor(t,c);
-  const L=[["Calidad",s.cal+"+",s.dc,0],["Defensa",s.def+"+",0,0],["Fuerza",s.fue+"+",s.df,!c],["Destreza",s.des+"+",s.dd,!c],["Voluntad",s.vol+"+",s.dv,!c],["Vida",s.hp*10,0,0],["Poder",s.pod,s.pod,!c&&!s.pod]];
-  return `<section class="stats"><h3 class="lab">Características<small>${c?"Con los bonos de "+esc(c.n):"Solo la raza"}</small></h3><div class="sg">${L.map(([l,v,d,dim])=>`<div class="st${d?" hi":""}${dim?" dim":""}"><small>${l}</small><span class="sv">${v}</span>${d?`<i class="up">▲${d}</i>`:""}</div>`).join("")}</div></section>`;
-}
-const tg=(l,cls="",rt="",tip=l)=>`<button type="button" class="htg ${cls}"${rt?` style="--rt:${rt}"`:""} data-tip="${esc(tip)}" aria-expanded="false">${esc(l)}</button>`;
-const RT=["-1.2deg",".8deg","-.4deg","1.3deg","-.9deg"];
-const ARMA_NOTA=`<p class="note">La decide la clase: carga, defensiva o de distancia.</p>`;
-function weaponCards(t){
-  return parseW(t.w).map(w=>`<div class="hwcard"><span class="wn">${w.cnt>1?w.cnt+"× ":""}${esc(w.n)}</span><span class="wbx"><span class="bx"><small>RNG</small><b>${w.rng}</b></span><span class="bx"><small>ATK</small><b>${w.atk}</b></span><span class="bx"><small>PEN</small><b>${w.ap==="—"?"—":tg(w.ap,"pn","",`Penetración(${w.ap})`)}</b></span></span>${w.spe.length?`<span class="ws"><small class="sr">SPE</small>${w.spe.map(x=>tg(x)).join("")}</span>`:""}</div>`).join("");
-}
-const ruleTags=(t,c)=>`<div class="rl-list">${ruleItems(t,c).map((x,i)=>tg(x,/^Lanzador/.test(x)?"sp":"",RT[i%5])).join("")}</div>`;
-function weaponSec(t,c){return `<section class="wp"><h3 class="lab">Arma base</h3>${c?weaponCards(t):ARMA_NOTA}</section>`}
-function rulesSec(r,t,c){
-  if(!c){
-    let box;
-    if(r.cam){const K=CAMINOS[r.cam];box=`<div class="rbox"><b>La decide la clase</b><p>Cada clase lleva la regla de su camino. Toca una para ver qué hace.</p><div class="rl-list">${Object.keys(K).map((k,i)=>`<span>${tg(K[k].rule,"",RT[i%5])}<small>· ${esc(k)}</small></span>`).join("")}</div></div>`}
-    else{const g=rtext(r.rule);box=`<div class="rbox"><b>${esc(r.rule)}</b>${g.en?`<em>${esc(g.en)}</em>`:""}<p>${esc(g.t)}</p></div>`}
-    return `<section class="rules"><h3 class="lab">Reglas especiales<small>De la raza</small></h3>${box}</section>`;
-  }
-  const feat=c.feat?`<div class="feat"><span class="ft">Dote de clase · una vez por partida</span><b>${esc(c.feat.n)}<em>${esc(c.feat.en)}</em></b><p>${esc(c.feat.t)}</p></div>`:"";
-  return `<section class="rules"><h3 class="lab">Reglas especiales</h3>${ruleTags(t,c)}${feat}</section>`;
-}
-function skillsSec(c,pv,t){
-  if(!c)return `<section class="skills"><h3 class="lab">Habilidades iniciales</h3><p class="note">Las elegirás junto con la clase.</p></section>`;
-  const all=allSkills(c),n=mods(c).hab,on=pv?[]:ST.picks;
-  const at=s=>{const m=s.a.match(/\((\w+)\)/);return m?m[1]:""};
-  const one=(s,i)=>{const sel=on.includes(i);return `<button type="button" class="sk${sel?" on":""}" ${pv?"disabled":`data-act="pick"`} data-i="${i}" data-sk="${i}" aria-pressed="${sel}"><span class="hck" aria-hidden="true"></span><span>${esc(s.n)}</span><span class="at">${esc(at(s))}</span></button>`};
-  const ok=!pv&&on.length===n;
-  return `<section class="skills"><h3 class="lab">Habilidades iniciales<small class="${ok?"ok":""}">${pv?`Elegirás ${n} de ${all.length}`:`Elegidas ${on.length} de ${n}`}</small></h3>
-  ${t?`<p class="skh">Arma base</p><div class="wp">${weaponCards(t)}</div><p class="skh">Reglas especiales</p><div class="rules">${ruleTags(t,c)}</div>`:""}
-  <p class="skh">De la clase</p><div class="skg">${c.skills.map((s,i)=>one(s,i)).join("")}</div><p class="skh">Comunes a todas las clases</p><div class="skg">${COMUN_INI.map((s,k)=>one(s,c.skills.length+k)).join("")}</div></section>`;
-}
-function sheet(){
-  const {r,t,c,pv}=effective();
-  let body;
-  if(!r)body=`<p class="note emp">La ficha se irá rellenando con lo que elijas.<br>Pasa el ratón por la lista para ver cada opción.</p>`;
-  else if(ST.step===1)body=statGrid(t,null)+weaponSec(t,null)+rulesSec(r,t,null);
-  else body=statGrid(t,c)+weaponSec(t,c)+(c?rulesSec(r,t,c):`<section class="rules"><h3 class="lab">Reglas especiales</h3>${ruleTags(t,null)}</section>`)+skillsSec(c,pv,c?t:null)
-    +`<section class="eqs"><h3 class="lab">Equipo</h3><div class="eq"><span class="coin" aria-hidden="true"></span>Oro inicial: <b>0</b></div></section>`;
-  return `<div class="hsheet">${portrait(r,c,pv)}${body}</div>`;
-}
-
-/* ---------- pie: resumen y botones (tampones y lacre) ---------- */
-function foot(){
-  const r=R(),c=C(),parts=[];
-  if(r)parts.push(`<span class="fs">${emb(r)?`<img src="${emb(r)}" alt="">`:""}<b>${esc(r.n)}</b>${ST.step===2&&caminoDe(r,c)?`<small>${esc(caminoDe(r,c))}</small>`:""}</span>`);
-  if(c&&ST.step===2)parts.push(`<span class="fs">${cGl(c,22)}<b>${esc(c.n)}</b></span>`);
-  const need=needPicks(),ok=!!c&&ST.picks.length===need;
-  if(c&&ST.step===2)parts.push(`<span class="hcnt${ok?" ok":""}">Habilidades ${ST.picks.length}/${need}</span>`);
-  const sum=parts.length?parts.join('<i class="sep">›</i>'):'<span class="mu">Aún no has elegido nada</span>';
-  const left=need-ST.picks.length;
-  const miss=ST.step===2?(!c?`<span class="miss">Elige una clase</span>`:!ok?`<span class="miss">${left===1?"Falta 1 habilidad":`Faltan ${left} habilidades`}</span>`:""):"";
-  const b=ST.step===1?`<button class="btn hseal" type="button" data-act="next" ${r?"":"disabled"}><span>Siguiente</span></button>`
-    :`<button class="btn" type="button" data-act="back">← Atrás</button>${miss}<button class="btn hseal" type="button" data-act="create" ${ok?"":"disabled"}><span>Crear<br>héroe</span></button>`;
-  return `<footer class="slot-foot"><div class="sum">${sum}</div><div class="btns">${b}</div></footer>`;
-}
-
-/* ---------- pintar ---------- */
-function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><span class="pin"></span><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
+function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
 function render(){
-  const w=$("#win");if(!w)return;
-  const ch=$(".slot-ch",w),sh=$(".slot-sh",w),keep=[ch?ch.scrollTop:0,sh?sh.scrollTop:0];
-  hidePop();
-  w.innerHTML=deco()+head()+`<div class="slot-ch">${ST.step===1?raceList():classList()}</div><div class="slot-sh" id="shSlot">${sheet()}</div>`+foot()+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
-  const ch2=$(".slot-ch",w),sh2=$(".slot-sh",w);if(ch2)ch2.scrollTop=keep[0];if(sh2)sh2.scrollTop=keep[1];
+  const w=$("#win");if(!w)return;hidePop();
+  w.innerHTML=deco()+`<div class="dz-pl"><small class="kick">Nuevo héroe</small><h1>Elige a tu héroe</h1>${cartas()}</div><div class="dz-hoja" id="dzHoja">${ficha()}</div>
+   <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button>`+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
+  mueve();
 }
-function paintSheet(){const s=$("#shSlot");if(s){hidePop();s.innerHTML=sheet()}}
-function paintFoot(){const f=$("#win .slot-foot");if(f)f.outerHTML=foot()}
-function zoomHTML(){const A=art(R(),C());return A?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Imagen completa del héroe"><div class="fr"><img src="${A.f}" alt="${esc(R().n+" · "+C().n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la imagen">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe creado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Taberna</button></div></div>`}
+function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Taberna</button></div></div>`}
+
+/* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
+   Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
+const HOJA={cw:390,ax:165,ch:264},GUION=[["rep",14],["cue",6],["rep",7],["dis",5],["cor",8],["car",4],["cor",4]];
+const COLS={rep:[0,0,0,0,1,1,1,2,2,2,2,3,3,3],cue:[8,9,10,11,12,13],dis:[14,15,16,17,18],cor:[4,5,6,7,4,5,6,7],car:[19,20,21,22]};
+const IMGS={};const im=src=>IMGS[src]||(IMGS[src]=(()=>{const i=new Image();i.src=src;return i})());
+let RAF=0;
+function mueve(){cancelAnimationFrame(RAF);const cv=$(".dz-mov canvas"),h=cur();if(!cv||!h)return;
+  const g=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);cv.width=300*dpr;cv.height=150*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+  const hoja=im("img/rt/heroes/"+h.id+".png"),pr=im("img/rt/heroes/"+h.id+"-proy.png"),ip=im("img/rt/heroes/"+h.id+"-imp.png");
+  const F=(typeof RTP!=="undefined"&&RTP.FIG&&RTP.FIG[h.id])||null,k=.5,x0=62,y0=140,t0=performance.now();let P=null,disp=-1;
+  const paso=t=>{RAF=requestAnimationFrame(paso);if(!ST.open||ST.sealed)return;g.clearRect(0,0,300,150);
+    const tick=Math.floor((t-t0)/125),tot=GUION.reduce((s,q)=>s+q[1],0);let n=tick%tot,q=0;while(n>=GUION[q][1]){n-=GUION[q][1];q++}
+    const an=GUION[q][0],col=COLS[an][n],vuelta=Math.floor(tick/tot);
+    /* sombra de tinta bajo los pies */
+    g.save();g.fillStyle="rgba(40,28,14,.22)";g.beginPath();g.ellipse(x0,y0,34,7,0,0,Math.PI*2);g.fill();g.restore();
+    if(!hoja.complete||!hoja.naturalWidth)return;
+    const cw=(F&&F.cw)||HOJA.cw,ax=(F&&F.ax)||HOJA.ax,w=cw*k,al=HOJA.ch*k,X=x0-ax*k,Y=y0-240*k;   /* el forjado tiene celdas más anchas */
+    g.drawImage(hoja,col*cw,0,cw,HOJA.ch,X,Y,w,al);
+    const ef=F?F.ef:"";if((an==="cue"&&ef.includes("c"))||(an==="dis"&&ef.includes("d"))||(an==="car"&&ef.includes("r")))g.drawImage(hoja,col*cw,HOJA.ch,cw,HOJA.ch,X,Y,w,al);
+    /* el disparo: sale en su fotograma, cruza el lienzo y estalla al fondo */
+    if(F&&an==="dis"&&n===F.dist[0]-1&&disp!==vuelta){disp=vuelta;P={x:x0+F.dist[1]*k,y:Y+F.dist[2]*k,t}}
+    if(P&&F&&pr.complete&&ip.complete){const[pn,pw,ph]=F.proy,[mn,mw,mh]=F.imp,dt=(t-P.t)/1000,x=P.x+dt*260,fin=270;
+      if(x<fin){const f=Math.floor(dt*(pn>4?14:8))%pn,cx=pn>4?pw/2:pw*.79,cy=F.suelo?ph*.9:ph/2;g.drawImage(pr,f*pw,0,pw,ph,x-cx*k,P.y-cy*k,pw*k,ph*k)}
+      else{const f=Math.floor((x-fin)/260*12);if(f<mn){const s=mw*k*1.1;g.drawImage(ip,f*mw,0,mw,mh,fin-s/2,P.y-(F.suelo?s*.3:s/2),s,s)}else P=null}}};
+  RAF=requestAnimationFrame(paso);
+}
 
 /* ---------- escala del escenario ---------- */
 function fit(){
@@ -8171,77 +7949,61 @@ function fit(){
   hidePop();
 }
 
-/* ---------- ventanita de explicación (nota clavada) ---------- */
+/* ---------- ventanita de explicación de una regla (nota clavada) ---------- */
 let POP=null;
 function showPop(el){
-  const w=$("#win");if(!w)return;
-  let p=$("#pop",w);
+  const w=$("#win");if(!w)return;let p=$("#pop",w);
   if(!p){p=document.createElement("div");p.id="pop";p.setAttribute("role","tooltip");w.appendChild(p)}
-  let n,en,t;
-  if(el.dataset.sk!=null){const s=allSkills(effective().c)[+el.dataset.sk];if(!s)return;n=s.n;en=s.en+" · "+s.a;t=s.t}
-  else{const g=rtext(el.dataset.tip);n=g.n;en=g.en;t=g.t}
-  p.innerHTML=`<b>${esc(n)}</b>${en?`<em>${esc(en)}</em>`:""}<p>${esc(t)}</p>`;
-  const wr=w.getBoundingClientRect(),er=el.getBoundingClientRect();
-  const x=(er.left-wr.left)/SCALE,y=(er.bottom-wr.top)/SCALE,top=(er.top-wr.top)/SCALE;
+  const g=rtext(el.dataset.tip);p.innerHTML=`<b>${esc(g.n)}</b><p>${esc(g.t)}</p>`;
+  const wr=w.getBoundingClientRect(),er=el.getBoundingClientRect(),x=(er.left-wr.left)/SCALE,y=(er.bottom-wr.top)/SCALE,top=(er.top-wr.top)/SCALE;
   p.style.left=Math.max(20,Math.min(x-20,W0-340))+"px";p.style.top=(y+12)+"px";
-  const h=p.offsetHeight;if(y+12+h>H0-16)p.style.top=Math.max(12,top-h-12)+"px";
-  $$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));
-  if(el.classList.contains("htg"))el.setAttribute("aria-expanded","true");
-  POP={el};
+  const hh=p.offsetHeight;if(y+12+hh>H0-16)p.style.top=Math.max(12,top-hh-12)+"px";
+  $$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));el.setAttribute("aria-expanded","true");POP={el};
 }
 function hidePop(){const p=$("#pop");if(p)p.remove();$$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));POP=null}
 
 /* ================= ventana ================= */
 function openWin(){
-  textures();
-  ST.open=true;
-  ROOT.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcDeckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="veil" id="veil"></div><div class="hcfit" id="hcfit"><div class="stage" id="win" role="dialog" aria-modal="true" aria-label="Crear héroe"></div></div>`;
+  textures();ST.open=true;
+  ROOT.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcDeckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="veil" id="veil"></div><div class="hcfit" id="hcfit"><div class="stage dz" id="win" role="dialog" aria-modal="true" aria-label="Alistar a un héroe"></div></div>`;
   ROOT.hidden=false;document.body.style.overflow="hidden";
   render();fit();
   const x=$(".xb");if(x)x.focus({preventScroll:true});
 }
-function closeWin(){ST.open=false;ST.zoom=false;ST.sealed=null;POP=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
+function closeWin(){cancelAnimationFrame(RAF);ST.open=false;ST.zoom=false;ST.sealed=null;POP=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
-/* ---------- crear el héroe de la hoja de campaña ---------- */
-function buildHero(){
-  const r=R(),t=T(),c=C(),s=statsFor(t,c),A=art(r,c);
+/* ---------- el héroe que se guarda (misma forma que los del creador de antes: lo leen la Taberna, el tablero y el motor) ---------- */
+function buildHero(h,nombre){
+  const c=clase(h),r=SRC[h.src],t0=r.types[0],m=mods(c),hp=vida(h);
+  const s=statsFor({cal:t0.cal,def:t0.def,tough:hp},c);
   const sk=[];
-  ruleItems(t,c).filter(x=>!/^Vida/.test(x)).forEach(x=>{const g=rtext(x);sk.push({g:"regla",n:x,k:"",d:g.t})});
+  h.reglas.concat(m.lanz?["Lanzador(1)"]:[]).forEach(x=>sk.push({g:"regla",n:x,k:"",d:rtext(x).t}));
   if(c.feat)sk.push({g:"regla",n:c.feat.n,k:"Dote de clase",d:c.feat.t});
-  ST.picks.slice().sort((a,b)=>a-b).forEach(i=>{const k=allSkills(c)[i];sk.push({g:"hab",n:k.n,k:k.a.split(" ")[0],d:k.t})});
-  parseW(t.w).forEach(w=>{
-    const p=[];if(w.rng!=="—")p.push(w.rng);if(w.atk!=="—")p.push("A"+w.atk);if(w.ap!=="—")p.push("Penetración("+w.ap+")");w.spe.forEach(x=>p.push(x));
-    const ex=[];if(w.ap!=="—")ex.push(rtext("Penetración("+w.ap+")"));w.spe.forEach(x=>ex.push(rtext(x)));
-    sk.push({g:"equipo",n:(w.cnt>1?w.cnt+"× ":"")+w.n,k:p.join(", "),d:ex.map(g=>g.n+": "+g.t).join(" ")});
-  });
-  return{name:(ST.name||"").trim()||rnd(NAMES),raza:r.n,spk:bk(r,c).n,prof:c.n,nivel:1,pts:125,pb:1,
-    cal:s.cal,def:s.def,fue:s.fue,des:s.des,vol:s.vol,hp:s.hp,hpMax:s.hp,pw:s.pod,pwMax:s.pod,pot:0,gold:0,st:[],img:A?A.b:"",art:A?A.k:"",sk,c:HS.length};
+  allSkills(c).slice(0,m.hab).forEach(k=>sk.push({g:"hab",n:k.n,k:k.a.split(" ")[0],d:k.t}));   /* solo elige el nombre: las de salida van solas */
+  const arma=a=>{const p=a[1].split(",").map(x=>x.trim()).filter(x=>!/^A\d+$/.test(x)&&!/"$/.test(x));
+    sk.push({g:"equipo",n:a[0],k:a[1],d:p.map(x=>{const g=rtext(x);return g.n+": "+g.t}).join(" ")})};
+  arma(h.cu);if(h.di[1])arma(h.di);
+  return{name:nombre,raza:h.raza,spk:h.src,prof:h.cls,fig:h.id,nivel:1,pts:125,pb:1,
+    cal:s.cal,def:s.def,fue:s.fue,des:s.des,vol:s.vol,hp:s.hp,hpMax:s.hp,pw:s.pod,pwMax:s.pod,pot:0,gold:0,st:[],
+    img:LAMD+h.id+"-busto.png",art:"diez/"+h.id,sk,c:HS.length};
 }
 
 /* ---------- acciones ---------- */
 const ACT={
   close:closeWin,
-  step(b){const s=+b.dataset.s;if(s===1||ST.race!=null){ST.step=s;ST.hov=null;render()}},
-  next(){if(ST.race!=null){ST.step=2;ST.hov=null;render()}},
-  back(){ST.step=1;ST.hov=null;render()},
-  race(b){const id=+b.dataset.id;if(RACES[id]&&!RACES[id].soon&&ST.race!==id){ST.race=id;ST.picks=[]}ST.hov=null;render()},
-  cls(b){const i=+b.dataset.i;if(!okCls(R(),D.classes[i]))return;if(ST.cls!==i){ST.cls=i;ST.picks=[]}ST.hov=null;render();const s=$(".slot-sh");if(s)s.scrollTo({top:0,behavior:"smooth"})},
-  pick(b){
-    const i=+b.dataset.i,n=needPicks(),k=ST.picks.indexOf(i);
-    if(k>=0)ST.picks.splice(k,1);else{ST.picks.push(i);if(ST.picks.length>n)ST.picks.shift()}
-    const s=$("#shSlot"),y=s?s.scrollTop:0;paintSheet();if(s)s.scrollTop=y;paintFoot();
-  },
-  rname(){ST.name=rnd(NAMES);const i=$("#hname");if(i)i.value=ST.name},
+  elige(b){const id=b.dataset.id;if(!DZ[id]||ST.sel===id)return;ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id]);
+    const s=$("#dzHoja");if(s){hidePop();s.innerHTML=ficha();mueve()}$$(".dz-c[data-id]").forEach(x=>{const on=x.dataset.id===id;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)})},
+  dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug;i.focus()}},
   zoom(){ST.zoom=true;render()},
   unzoom(){ST.zoom=false;render()},
-  create(){
-    if(!R()||!C()||!okCls(R(),C())||ST.picks.length!==needPicks())return;
-    if(typeof HF_MAX!=="undefined"&&HS.length>=HF_MAX){closeWin();return}  /* compañía llena: cinco asientos en la Taberna */
-    const h=buildHero(),r=R(),c=C(),cam=caminoDe(r,c);
-    HS.push(h);hfSave();
+  alista(){
+    const h=cur();if(!h||alistado(h.id))return;
+    if(HS.length>=HF_MAX){closeWin();return}   /* compañía llena: cinco asientos en la Taberna */
+    const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
+    HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    ST.sealed={n:h.name,d:`${c.n} de ${RAZA_ART[r.n]||r.n}${cam?" ("+cam+")":""}. Ya tiene su asiento en la Taberna.`};
+    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Taberna.`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
@@ -8255,30 +8017,21 @@ ROOT.addEventListener("click",e=>{
   if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
 ROOT.addEventListener("input",e=>{if(e.target.id==="hname")ST.name=e.target.value});
-/* vista previa al pasar por la lista; explicación de cada habilidad al pasar el ratón */
-let HVT=null;
-ROOT.addEventListener("mouseover",e=>{
-  const h=e.target.closest("[data-hv]");
-  if(h){const [k,i]=h.dataset.hv.split(":"),nv={k,i:+i};if(!ST.hov||ST.hov.k!==nv.k||ST.hov.i!==nv.i){ST.hov=nv;clearTimeout(HVT);HVT=setTimeout(paintSheet,60)}return}
-  const sk=e.target.closest(".sk");if(sk&&(!POP||POP.el!==sk))showPop(sk);
-});
-ROOT.addEventListener("mouseout",e=>{
-  const sk=e.target.closest(".sk");if(sk&&!sk.contains(e.relatedTarget)&&POP&&POP.el===sk)hidePop();
-  const ch=e.target.closest(".slot-ch");if(ch&&!ch.contains(e.relatedTarget)&&ST.hov){ST.hov=null;clearTimeout(HVT);HVT=setTimeout(paintSheet,60)}
-});
-/* Escape: primero la imagen completa, luego la ventanita; si no hay, cierra la creación. */
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||!ST.open)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(ST.zoom){ST.zoom=false;render()}else if(POP)hidePop();else closeWin();
 },true);
 function open(){
-  Object.assign(ST,{step:1,race:null,cls:null,name:"",picks:[],hov:null,zoom:false,sealed:null});
+  const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
+  Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
   openWin();
 }
-/* full(h): imagen completa del héroe (según h.art) para el duelo y las vistas grandes; "" si no tiene ilustración. */
-return{open,close:closeWin,isOpen:()=>ST.open,rule:rtext,rg:RG,full:h=>(h&&h.art&&ART[h.art])?IMGD+h.art+".webp":""};
+/* full(h): lámina completa del héroe para el duelo y las vistas grandes; "" si no tiene. */
+return{open,close:closeWin,isOpen:()=>ST.open,rule:rtext,rg:RG,DIEZ,
+  full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":(h&&h.art&&ART[h.art])?IMGD+h.art+".webp":""};
 })();
+
 
 /* ============================================================================================
    Tablero virtual (prototipo, 2026-11-19). Ventana propia #tv que se abre con el botón flotante
@@ -16048,11 +15801,9 @@ return{get ALTO(){return ALTO},ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo}
    SOMBRAS: la luz viene de delante y de la izquierda; cada figura y cada pieza echa su silueta hacia atrás y a la derecha (LUZ).
 
    HOJAS DE FOTOGRAMAS (celdas de 150 x 264; filas: lado, frente, espalda, diagonal de frente, diagonal de espaldas; las que miran a la izquierda se reflejan):
-     brujo-hoja.png   24 columnas: 0 reposo · 1-8 correr · 9-14 tajo (las diagonales usan el de lado) · 15-19 disparo parado · 20-23 disparo corriendo.
-                      De momento TODOS los héroes usan esta figura (solo está pintado el brujo de los Elfos oscuros).
-     paladin-hoja.png (2026-12-07, dibujado por Nacho; la monta tools/paladin-hoja.py) 16 columnas x 2 filas de 370 x 264, punto de apoyo en x=145,
-                      solo de lado: 0 reposo · 1-4 correr · 5-10 tajo · 11-15 luz sagrada; la fila 1 es el brillo de la luz, que va encima y sin sombra.
-                      luz-proyectil.png (4 de 112 x 48) y luz-impacto.png (5 de 112 x 112): su disparo y el estallido donde acierta.
+     heroes/<id>.png  (2026-12-09) los doce héroes dibujados por Nacho, uno por clase y por hoja: 23 columnas x 2 filas de 390 x 264, apoyo en x=165 (el forjado, 500 y 205), solo de lado
+                      (los monta tools/heroes-hojas.py; disposición, más abajo, en «LOS DIEZ HÉROES»). Con su proyectil (<id>-proy.png) y su impacto (<id>-imp.png).
+                      Sustituyen al brujo de los Elfos oscuros (Pollinations) y al primer paladín: sus hojas se borraron el 2026-12-09 (están en el historial de git).
      borrado-hoja.png  8 columnas: 0 reposo · 1-4 avanzar · 5-7 zarpazo. Es el Errante; el Acechador y el Capataz usan la misma figura a otro tamaño.
      borrado-fin.png   8 celdas en una fila: el Borrado se ennegrece, se encoge en una bola y se funde en el suelo.
    mancha.png: 5 pasos de 300 x 300 de la mancha de tinta de los avisos del Heraldo. suelo-a…a4.jpg: las cuatro baldosas de papel frío.
@@ -16064,7 +15815,7 @@ const KY=.62,FPS=8,   /* fotogramas por segundo de todas las animaciones (Nacho,
 const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34}
 /* 9d · ACCESIBILIDAD (2026-12-05). dalt: el rojo de las marcas importantes pasa a azul intenso y llevan doble cerco.
    contraste: cercos más gruesos y opacos. quieto: sin latidos ni destello de daño. Lo pone expedicion.js con RTP.opciones(). */
-const OPC={dalt:0,contraste:0,quieto:0,figura:"paladin"};   /* figura: "paladin" (2026-12-07) o "brujo": con qué hoja se pinta al héroe */
+const OPC={dalt:0,contraste:0,quieto:0,figura:"paladin"};   /* figura: cuál de los diez héroes se pinta (FIG, más abajo); lo pone expedicion.js con RTP.figura(héroe) */
 const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
 const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
@@ -16093,7 +15844,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
-function pide(){estado=1;const L={brujo:"brujo-hoja.png",paladin:"paladin-hoja.png",luzp:"luz-proyectil.png",luzi:"luz-impacto.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
+function pide(){estado=1;const L={"fig-paladin":"heroes/paladin.png","figp-paladin":"heroes/paladin-proy.png","figi-paladin":"heroes/paladin-imp.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
  for(const p of PIEZAS)L[p]="piezas/"+p+".png";for(const n of SUELOS)for(const i of[1,2])L["su-"+n+"-"+i]="suelos/"+n+"-"+i+".jpg";faltan=Object.keys(L).length;
  /* de una en una y con reintentos: un servidor sencillo corta la conexión si se le piden treinta imágenes a la vez */
  const K=Object.keys(L);let i=0;const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
@@ -16101,7 +15852,7 @@ function pide(){estado=1;const L={brujo:"brujo-hoja.png",paladin:"paladin-hoja.p
    im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
    im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
  for(let q=0;q<3;q++)sig()}
-function prepara(){try{for(const k of["brujo","paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
+function prepara(){try{for(const k of["fig-paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
 function listo(){if(estado===0)pide();return estado===2}
 
 /* ---------- suelo: cuatro baldosas de papel frío, mezcladas ---------- */
@@ -16128,36 +15879,61 @@ function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
-/* 6 fotogramas por segundo (Nacho, 2026-12-05): la zancada usa 4 dibujos (1, 3, 5 y 7: apoyo, paso, apoyo, paso) y el tajo los 4 del golpe
-   (10 brazo arriba, 11 bajando, 12 golpe a fondo, 13 remate; fuera la guardia 9 y la recuperación 14), para que quepa en el ritmo de ataque (0,7 s).
-   Con 12 fotogramas por segundo se usaban 6 de zancada (1, 2, 3, 5, 6, 7) y los 6 del tajo. */
-const ZAN=FPS>=12?[1,2,3,5,6,7]:[1,3,5,7],TAJO=FPS>=12?[9,10,11,12,13,14]:[10,11,12,13];   /* era: const ZAN=[1,2,3,5,6,7]; */   /* seis fotogramas por zancada (los ocho están pintados; Nacho los vio con 4, 6 y 8 y se quedó con los de la prueba) */
-function heroe(h,x,y,t){const an=h.anim,da=an?t-an.t:9;let d=dir8(an&&da<.45?an.ang:h.ang),fila=FILA[d],col=0;const anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12);   /* zancada: a toda velocidad, FPS dibujos por segundo (con 12 salía *3) */
- if(an&&an.q==="tajo"&&da<TAJO.length/FPS){   /* dura lo que tardan sus dibujos */col=TAJO[Math.min(TAJO.length-1,Math.floor(da*FPS))];if(fila>2)fila=0}            /* las diagonales no tienen tajo propio */
- else if(an&&an.q==="arco"&&da<5/FPS)col=anda?20+((paso%4)+4)%4:[18,19,19,16,15][Math.min(4,Math.floor(da*FPS))];   /* dispara sin dejar de correr */
- else if(anda)col=ZAN[((paso%ZAN.length)+ZAN.length)%ZAN.length];
- celda("brujo",col,fila,x,y,TAM.heroe,ESP[d],null,0)}
-/* EL PALADÍN (2026-12-07). Solo tiene vista de lado: mira a la derecha o a la izquierda según hacia dónde apunte (recto arriba o abajo conserva el lado que traía).
-   A 8 por segundo: 4 de zancada; del tajo se salta la guardia (es el reposo) para que el golpe caiga antes y quepa en el ritmo de ataque (5 dibujos, 0,62 s);
-   la luz sagrada (carga, disparo, retroceso, recuperación) solo si dispara parado: corriendo sigue con la zancada (no hay dibujos de disparo en carrera). */
-const PAL={cw:370,ax:145,k:1.16,tajo:[6,7,8,9,10],luz:[12,13,14,15],boca:[166,123]};   /* k: más alto que el brujo en su celda; boca: punta de la espada desde el apoyo */
-function paladin(h,x,y,t){const an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
- const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12);let col=0,luz=0;
- if(an&&an.q==="tajo"&&da<PAL.tajo.length/FPS)col=PAL.tajo[Math.floor(da*FPS)];
- else if(an&&an.q==="arco"&&!anda&&da<PAL.luz.length/FPS){col=PAL.luz[Math.floor(da*FPS)];luz=1}
- else if(anda)col=1+((paso%4)+4)%4;
- const k=TAM.heroe*PAL.k/(CH*.8),w=PAL.cw*k,al=CH*k,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D.paladin,col*PAL.cw,(f||0)*CH,PAL.cw,CH,-PAL.ax*k,-al*.93,w,al);c.restore()};
- conSombra(x,y,pon,null);if(luz)pon(I,1)}
-/* el disparo del paladín: 4 dibujos en bucle; no se ve hasta que sale de la punta de la espada. Donde acierta (desaparece con vida por delante) estalla el impacto.
+/* LOS DOCE HÉROES DE NACHO (2026-12-09: diez y, el mismo día, el bardo y el guerrero; antes solo el paladín, 2026-12-07, y el brujo de los Elfos oscuros, 2026-12-04).
+   Hojas en img/rt/heroes/<id>.png, las monta tools/heroes-hojas.py (allí está la disposición). Solo vista de lado: mira a la derecha o a la izquierda
+   según hacia dónde apunte (recto arriba o abajo conserva el lado que traía). Todos a la misma escala que el paladín (k), así que el orco sale más
+   grande y la enana más baja, como están dibujados. A 8 por segundo:
+   · quieto: los 4 de respiración, sostenidos 4, 3, 4 y 3 tiempos (como pide cada LEEME);   · andando: los 4 de la carrera;
+   · cuerpo a cuerpo: del golpe se salta la guardia (es como el reposo) para que caiga antes y quepa en el ritmo de ataque (5 dibujos, 0,62 s);
+   · a distancia parado: carga, salida, retroceso y recuperación (4 dibujos); corriendo: sus 4 dibujos de disparo en carrera, sin frenar.
+   Las capas de efecto (fila 1) van encima y sin sombra. FIG = copia de img/rt/heroes/figuras.json: dist/car = [fotograma de salida, x desde el
+   apoyo, y desde arriba de la celda]; proy e imp = [fotogramas, ancho, alto]; ef = qué animaciones llevan capa (c cuerpo, d distancia, r carrera). */
+const FIG={
+ paladin:{dist:[3,156,117],car:[2,61,105],ef:"dr",proy:[4,112,48],imp:[5,112,112]},
+ orco:{dist:[3,142,100],car:[2,107,102],ef:"",proy:[8,80,80],imp:[4,80,80]},
+ enana:{dist:[4,129,240],car:[2,29,240],ef:"dr",proy:[4,112,64],imp:[5,112,112],suelo:1},
+ saurio:{dist:[3,141,97],car:[2,59,84],ef:"dr",proy:[4,112,48],imp:[5,112,112]},
+ elfa:{dist:[3,68,106],car:[1,114,70],ef:"d",proy:[4,94,20],imp:[4,80,80]},
+ rata:{dist:[3,130,109],car:[2,47,113],ef:"dr",proy:[8,56,56],imp:[4,80,80]},
+ druida:{dist:[3,176,107],car:[2,112,56],ef:"dr",proy:[4,112,48],imp:[5,112,112]},
+ mago:{dist:[3,91,101],car:[2,43,124],ef:"dr",proy:[8,48,48],imp:[5,112,112]},
+ demonio:{dist:[3,110,106],car:[2,59,131],ef:"cdr",proy:[4,112,48],imp:[5,112,112]},
+ brujo:{dist:[3,177,104],car:[2,90,72],ef:"dr",proy:[4,112,48],imp:[5,112,112]},
+ /* 2026-12-09, «sprites ultimos.zip»: el bardo (hombre cuervo) y el guerrero (forjado). El forjado va en celdas más anchas (cw, ax): su espadón llega lejos */
+ cuervo:{dist:[3,138,110],car:[2,70,78],ef:"dr",proy:[4,112,64],imp:[5,112,112]},
+ forjado:{dist:[3,235,120],car:[2,84,117],ef:"dr",proy:[4,112,96],imp:[5,112,112],cw:500,ax:205}};
+/* qué figura lleva cada clase (los héroes guardan la suya en h.fig; esto vale para los que no la tienen) */
+const FIG_CLASE={"Paladín":"paladin","Bárbaro":"orco","Clérigo":"enana","Monje":"saurio","Explorador":"elfa","Pícaro":"rata","Druida":"druida","Mago":"mago","Hechicero":"demonio","Brujo":"brujo","Bardo":"cuervo","Guerrero":"forjado"};
+const figDe=h=>h&&FIG[h.fig]?h.fig:FIG_CLASE[h&&h.prof]||"paladin";
+const HC_={cw:390,ax:165,k:1.16,cuerpo:[9,10,11,12,13],dist:[15,16,17,18],car:[19,20,21,22],rep:[0,0,0,0,1,1,1,2,2,2,2,3,3,3]};   /* rep: 4, 3, 4 y 3 tiempos */
+/* la hoja de un héroe se pide al elegirlo (no todas al entrar: son casi 1 MB cada una); mientras llega, se pinta la del paladín, que siempre se carga */
+const PIDE={};
+function pideFig(id){if(I["fig-"+id]||PIDE[id])return;PIDE[id]=1;let n=0;const va=(k,f,fin)=>{const im=new Image();im.onload=()=>{I[k]=im;fin&&fin(im)};im.onerror=()=>{if(++n<5)setTimeout(()=>va(k,f,fin),400*n)};im.src=DIR+"heroes/"+f+(n?"?r="+n:"")};
+ va("fig-"+id,id+".png",im=>{SIL["fig-"+id]=tenida(im,LUZ.tono)});va("figp-"+id,id+"-proy.png");va("figi-"+id,id+"-imp.png")}
+const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
+function figura(h,x,y,t){const id=figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
+ const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
+ if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
+ else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
+ else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
+ else if(anda)col=4+((paso%4)+4)%4;
+ else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
+ const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
+ conSombra(x,y,pon,null);if(capa)pon(I,1)}
+/* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
+   por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
    Solo de pintura: los que se van se apuntan aquí, sin tocar el estado del juego. */
-const LUZ_V=new Set(),LUZ_I=[];let luzEst=null;
-function luces(est,alfa,t,py){const k=TAM.heroe*PAL.k/(CH*.8),alto=PAL.boca[1]*k,P=est.proy||[];if(luzEst!==est){luzEst=est;LUZ_V.clear();LUZ_I.length=0}
- for(const q of LUZ_V)if(P.indexOf(q)<0){LUZ_V.delete(q);if(q.vida>0)LUZ_I.push({x:q.x,y:q.y,t})}
- for(const q of P){LUZ_V.add(q);const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,80)||Math.hypot(x-q.ox,y-q.oy)<PAL.boca[0]*k*.7)continue;
-  const a=Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)),f=Math.floor(t*FPS)&3;c.save();c.translate(x,py(y)-alto);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);
-  c.drawImage(I.luzp,f*112,0,112,48,-88*k,-24*k,112*k,48*k);c.restore()}
- for(let i=LUZ_I.length-1;i>=0;i--){const o=LUZ_I[i],f=Math.floor((t-o.t)*FPS*1.5);if(f>4||f<0){LUZ_I.splice(i,1);continue}   /* el estallido va vez y media más deprisa: 5 dibujos en 0,4 s */
-  if(seVe(o.x,o.y,90)){const s=112*k*1.15;c.drawImage(I.luzi,f*112,0,112,112,o.x-s/2,py(o.y)-alto-s/2,s,s)}}}
+const PRO_V=new Map(),PRO_I=[];let proEst=null;
+function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.heroe*HC_.k/(CH*.8),P=est.proy||[],[pn,pw,ph]=F.proy,[mn,mw,mh]=F.imp;
+ if(proEst!==est){proEst=est;PRO_V.clear();PRO_I.length=0}
+ for(const[q,o]of PRO_V)if(P.indexOf(q)<0){PRO_V.delete(q);if(q.vida>0)PRO_I.push({x:q.x,y:q.y,t,alto:o.alto})}
+ for(const q of P){let o=PRO_V.get(q);if(!o){const b=est.heroe&&est.heroe.dCorre?F.car:F.dist;o={alto:(240-b[2])*k,boca:Math.max(20,b[1])*k*.7};PRO_V.set(q,o)}
+  const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,80)||Math.hypot(x-q.ox,y-q.oy)<o.boca)continue;
+  const a=Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)),f=Math.floor(t*(pn>4?FPS*1.75:FPS))%pn,cx=pn>4?pw/2:pw*.79,cy=F.suelo?ph*.9:ph/2;
+  c.save();c.translate(x,py(y)-o.alto);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);
+  c.drawImage(I["figp-"+id],f*pw,0,pw,ph,-cx*k,-cy*k,pw*k,ph*k);c.restore()}
+ for(let i=PRO_I.length-1;i>=0;i--){const o=PRO_I[i],f=Math.floor((t-o.t)*FPS*1.5);if(f>=mn||f<0){PRO_I.splice(i,1);continue}   /* el estallido va vez y media más deprisa */
+  if(seVe(o.x,o.y,90)){const s=mw*k*1.15;c.drawImage(I["figi-"+id],f*mw,0,mw,mh,o.x-s/2,py(o.y)-o.alto-(F.suelo?s*.3:s/2),s,s)}}}
 /* BORRADOS (2026-12-05: «parecen convulsionar»). Tres arreglos, solo de dibujo (no cambian la lógica):
    1) andar o estar quieto con margen: la velocidad se suaviza y hace falta pasar de 30 para echar a andar y bajar de 12 para pararse;
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
@@ -16314,19 +16090,18 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
- L.push({y:hy,f:()=>(OPC.figura==="paladin"?paladin:heroe)(h,hx,py(hy),t)});
+ L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
  for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
- if(OPC.figura==="paladin")luces(est,alfa,t,py);else if(est.proy)for(const q of est.proy){const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,60))continue;
-  c.save();c.translate(x,py(y)-40);c.rotate(Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)));c.strokeStyle=TINTA;c.lineCap="round";
-  c.globalAlpha=.3;c.lineWidth=2;c.beginPath();c.moveTo(-34,0);c.lineTo(-9,0);c.stroke();c.globalAlpha=1;c.lineWidth=2.6;c.beginPath();c.moveTo(-11,0);c.lineTo(4,0);c.stroke();
-  c.fillStyle=TINTA;c.beginPath();c.moveTo(10,0);c.lineTo(2,-3.4);c.lineTo(2,3.4);c.closePath();c.fill();c.restore()}
+ disparos(est,alfa,t,py);
  for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||!seVe(f.x,f.y,f.m||90))continue;
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,KY,estado:()=>({estado,faltan,error})};
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,KY,estado:()=>({estado,faltan,error}),
+ /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
+ figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG,figDe};
 })();
 
 /* MOTOR EN TIEMPO REAL · ORIENTACIÓN: MINIMAPA Y MAPA GRANDE (2026-12-06). Elección de Nacho sobre la maqueta
@@ -17176,7 +16951,8 @@ function mapa(id){modo="";
 function empieza(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();   /* el audio solo arranca tras un clic: este */
  if(modo==="exped"){RTU.cierra();prepara();return}arranca(f,null,null,true)}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
-function arranca(f,antes,despues,ayuda){movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
+function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
+ movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=typeof FILO!=="undefined"?FILO.enMision():[];try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);RTMA.inicia(e,mini,grande)},paso,
   dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&m==="mapa")return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}

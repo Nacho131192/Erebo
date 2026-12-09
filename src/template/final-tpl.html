@@ -1962,9 +1962,9 @@ const HKEY="psn-heroes-v1";
 const hfX=()=>Math.min(5*S.d,(S.prim?2*S.d:0)+(S.secDone?S.d:0)+(S.dead?2*S.d+1:0));
 /* Diccionario de traducción (generado por tools/traducciones.py). */
 const TRAD=%%TRAD%%;
-/* Héroe de serie (2026-12-02, petición de Nacho): solo Morwen, bruja de Pueblos de Alba, tal como la genera el creador.
-   Wakiisen y Legolas se eliminaron. */
-const HF_SEED=[{"name":"Morwen","raza":"Pueblos de Alba","spk":"Acechadores de las sombras","prof":"Brujo","nivel":1,"pts":125,"pb":1,"cal":6,"def":6,"fue":6,"des":6,"vol":4,"hp":9,"hpMax":9,"pw":1,"pwMax":1,"pot":0,"gold":0,"st":[],"img":"","art":"","sk":[{"g":"regla","n":"Matagigantes","k":"","d":"Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."},{"g":"regla","n":"Lanzador(1)","k":"","d":"Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."},{"g":"regla","n":"Pacto del brujo","k":"Dote de clase","d":"Una vez por partida, al activarse, el Héroe sufre 1 herida y después causa 1 herida a una unidad enemiga a 6\" o menos."},{"g":"hab","n":"Pacto de fuerza","k":"Fuerza","d":"El Héroe sufre 1 herida, y el próximo hechizo que lance antes del final de la ronda obtiene PA(+2)."},{"g":"equipo","n":"Ballesta de la mortaja","k":"18\", A3, Certero","d":"Certero: Suma 1 a la tirada para impactar."},{"g":"equipo","n":"Zarpazo silente","k":"A1","d":""}],"c":0}];
+/* Héroes de serie: ninguno (2026-12-09). Morwen (bruja de Pueblos de Alba, 2026-12-02) se retiró con todos los héroes de antes:
+   desde ese día solo existen los diez héroes dibujados por Nacho y la compañía empieza vacía (se alista en la Taberna). */
+const HF_SEED=[];
 /* Máximo de héroes de la compañía: los cinco asientos de la Taberna (2026-11-30). */
 const HF_MAX=5;
 const HF_ST=[["at","Aturdido"],["en","Enfermo"],["de","Debilitado"]];
@@ -2055,6 +2055,15 @@ if(!Array.isArray(HS))HS=hfDefault();
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
 try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
  if(sv<5){HS=hfDefault();localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
+/* LOS HÉROES DE ANTES SE RETIRAN (2026-12-09, decisión de Nacho en la maqueta del creador: «se retiran»). Solo quedan en la compañía los
+   que son uno de los diez héroes dibujados (llevan h.fig). Los demás no se tiran: se guardan aparte, en este navegador
+   (psn-heroes-retirados-v1), por si hiciera falta recuperarlos. Lo llaman la carga de la página y nube.js al bajar los héroes de la cuenta.
+   Devuelve cuántos ha retirado. */
+const HRKEY="psn-heroes-retirados-v1";
+function hfRetira(){const fuera=HS.filter(h=>!h||!h.fig);if(!fuera.length)return 0;
+ try{const R=JSON.parse(localStorage.getItem(HRKEY)||"[]");localStorage.setItem(HRKEY,JSON.stringify(R.concat(fuera.map(h=>Object.assign({retirado:new Date().toISOString().slice(0,10)},h)))))}catch(e){return 0}
+ HS.splice(0,HS.length,...HS.filter(h=>h&&h.fig));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}return fuera.length}
+hfRetira();
 function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});

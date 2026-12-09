@@ -1,0 +1,374 @@
+{
+ "paladin": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    156,
+    117
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    61,
+    105
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "orco": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    142,
+    100
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    107,
+    102
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": false,
+  "efCarrera": false,
+  "proy": [
+   8,
+   80,
+   80
+  ],
+  "imp": [
+   4,
+   80,
+   80
+  ]
+ },
+ "enana": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 4,
+   "boca": [
+    129,
+    240
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    29,
+    240
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   64
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "saurio": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    141,
+    97
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    59,
+    84
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "elfa": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    68,
+    106
+   ]
+  },
+  "carrera": {
+   "sale": 1,
+   "boca": [
+    114,
+    70
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": false,
+  "proy": [
+   4,
+   94,
+   20
+  ],
+  "imp": [
+   4,
+   80,
+   80
+  ]
+ },
+ "rata": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    130,
+    109
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    47,
+    113
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   8,
+   56,
+   56
+  ],
+  "imp": [
+   4,
+   80,
+   80
+  ]
+ },
+ "druida": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    176,
+    107
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    112,
+    56
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "mago": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    91,
+    101
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    43,
+    124
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   8,
+   48,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "demonio": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    110,
+    106
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    59,
+    131
+   ]
+  },
+  "efCuerpo": true,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "brujo": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    177,
+    104
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    90,
+    72
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   48
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "cuervo": {
+  "cw": 390,
+  "ax": 165,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    138,
+    110
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    70,
+    78
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   64
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ },
+ "forjado": {
+  "cw": 500,
+  "ax": 205,
+  "dist": {
+   "sale": 3,
+   "boca": [
+    235,
+    120
+   ]
+  },
+  "carrera": {
+   "sale": 2,
+   "boca": [
+    84,
+    117
+   ]
+  },
+  "efCuerpo": false,
+  "efDist": true,
+  "efCarrera": true,
+  "proy": [
+   4,
+   112,
+   96
+  ],
+  "imp": [
+   5,
+   112,
+   112
+  ]
+ }
+}
