@@ -93,6 +93,7 @@ function arma(n,k,manos){const w={n:String(n).trim(),alc:0,a:1,ap:0,reglas:[],r:
   if((m=p.match(/^(\d+)\s*["″]$/)))w.alc=+m[1];else if((m=p.match(/^A(\d+)$/i)))w.a=+m[1];
   else if((m=p.match(/^(?:AP|PA|Penetración)\(\+?(\d+)\)$/i)))w.ap=+m[1];
   else{w.reglas.push(p);if((m=p.match(/^(.+?)\s*\(\+?(\d+)\+?\)$/)))w.r[m[1].trim()]=+m[2];else w.r[p]=p==="Pinchar"?2:1}});   /* «Pinchar» a secas es Pinchar(2) */
+ if(w.r.Anticobertura)w.ap+=1;   /* Anticobertura (2026-12-09, Nacho): +1 de Penetración; en tiempo real nadie se cubre */
  w.doble=/^2x\s/i.test(w.n)||(RTR.EQUIPO.dobles||[]).includes(w.n)?1:0;return w}
 const manosDe=n=>{try{return(typeof EQ!=="undefined"&&EQ.hands(n))||1}catch(e){return 1}};
 /* armas del héroe: las equipadas (equipo.js) o, si no tiene, las de su ficha */
@@ -192,7 +193,7 @@ function impacta(est,R,w,e,mas,lejos,area){let x=R.get(e);if(!x){x={imp:0,her:0,
  const g=(e.rg||{}).guardia||0;
  if(!w.alc&&g&&!RG(w,"Quebrar")&&x.gu<g){x.gu++;if(est.azar()<1/6){x.par++;return}}
  x.imp++;x.her+=defiende(est,e,w,mas,lejos);
- if(area){const X=RG(w,"Explosión");if(X>1)for(const o of vecinos(est,e,X-1))impacta(est,R,w,o,mas,lejos,0)}}
+ if(area){const X=RG(w,"Explosión")||(RG(w,"Demoler")?2:0);   /* Demoler (2026-12-09): salpica a otro Borrado a 3″, como Explosión(2) */if(X>1)for(const o of vecinos(est,e,X-1))impacta(est,R,w,o,mas,lejos,0)}}
 /* aplica la cuenta: impacto extra de las habilidades, Lacerar, Fractura, Purgar, heridas y letreros. dir: dirección del empujón (proyectiles) */
 function resuelve(est,h,w,R,dir){const HB=RTR.HABIL;let lac=RG(w,"Lacerar");
  /* «el próximo ataque que acierte causa un impacto más» */
@@ -200,7 +201,7 @@ function resuelve(est,h,w,R,dir){const HB=RTR.HABIL;let lac=RG(w,"Lacerar");
  R.forEach((x,e)=>{let ux,uy;if(dir){ux=dir[0];uy=dir[1]}else{const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
   if(x.her){if(lac){x.her++;lac=0}if(RG(w,"Fractura"))e.frac=HB.ronda;if(RG(w,"Purgar"))e.sinEt=HB.ronda;
    if(RG(w,"Vampiro")){const k=Math.min(x.her,RTR.EQUIPO.vampiro-h.vamp);if(k>0&&h.hp<h.hpMax){h.vamp+=k;const v=Math.min(h.hpMax-h.hp,k*RTR.COMBATE.herida*RTB.kCura(est));h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
-   hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1,RTB.dano(est,h,w,e,x.her))}
+   hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1,RTB.dano(est,h,w,e,x.her)*(RG(w,"Antirregeneración")&&(e.tipo==="capataz"||e.jefe)?RTR.EQUIPO.matagrandes:1))}   /* Antirregeneración: Matagrandes */
   else texto(est,e.x,e.y-e.r,x.imp?"evitado":x.par?"parado":"fallo","gris")})}
 /* REGISTRO DE GOLPES (2026-12-05, para ver de dónde sale el daño): los últimos 8 golpes que recibe el héroe, con quién, cuánto y a qué distancia
    (borde con borde, en unidades de mundo). La hoja final lo enseña si el héroe cae. */

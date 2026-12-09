@@ -1,6 +1,6 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-## EN CURSO · Reajuste completo del equipo (9-12-2026) — paso 1 hecho: armas iniciales
+## HECHO Y SUBIDO (7b5c35f) · Reajuste completo del equipo (9-12-2026)
 - Plan de Nacho: rehacer las estadísticas de todo el equipo (armas, armaduras, escudos, amuletos y accesorios) conservando los nombres. Empieza por las armas.
 - **Hecho (sin subir):** las 24 armas iniciales de los doce (`DIEZ` en `creador.js`): cuerpo a cuerpo «A1», a distancia «18″, A1», sin Penetración ni reglas; nombres y tipo de arma iguales. Catálogo: «Espada del coro» y «Hacha del clan» (`iniciales` de `equipo-data.json`) a «A1». Las «Dagas gemelas» de la rata cuentan como dobles (`RTR.EQUIPO.dobles`, `rt-combate.js`): 15 % menos entre golpes (1,7 golpes/s frente a 1,4). Los héroes guardados se corrigen solos al cargar (`taberna.js`). Luz sagrada del paladín ya era A1 (12″). Pruebas en verde.
 - **Ojo:** los héroes pasan de 3 golpes por ataque a 1 → hacen un tercio del daño de antes con el arma inicial. Falta ver si las zonas se hacen demasiado duras; las armas del catálogo (siguiente paso) deberán ser el salto.
@@ -13,24 +13,25 @@
 - **Accesorios (hecho, aprobado en el chat):** los 75 con efecto del motor en tiempo real (`ACC` en `equipo.js`, textos en `equipo-data.json`; guion de un solo uso en el scratchpad). Los del tablero (hechizos, Voluntad, trampas, cobertura, teletransporte, aliados, terreno, objetos gratis) pasan a: cofres más rápidos (`abre` → `kSaq`), Defensa +2/+4, recarga −5/−10/−15 % (`rec` → `kRec`), Poder, velocidad de ataque +5/+10 % (`atq` → `kAtqEq`), Penetración a distancia (`apDi`), inmune a Aturdido / Debilitado (`immAt`, `immDe`, `rt-estados.js`), Resguardo, oro y experiencia. La ficha suma la Defensa de los accesorios.
 - **Precios (hecho):** `tools/equipo-precios.js`. Armaduras ×1,5 (I) … ×1,2 (V); escudos y accesorios ×2 (I), ×1,6, ×1,4, ×1,25, ×1,2. Medianas: armaduras 150 → 225 (I) … 530 → 635 (V); escudos 70 → 140 … 350 → 420; accesorios 40 → 80 … 360 → 430.
 - **Reglas de armaduras y escudos (hecho, aprobado en el chat):** Firme → inmune a Aturdido; Abrigo → inmune a Enfermo; Velo → los Borrados aciertan un 8 % menos (se suma); Proteger → anula el primer golpe de cada ronda (8 s); Reflejar → cada golpe esquivado, 1/3 de devolver una herida; Atrincherado → quieto 1 s, Defensa +4; Cobertura viva → cura con 5+ cada 8 s; Resistencia a hechizos → contra el Heraldo (`rt-jefe.js`). En `equipo.js` (SIMPLE y textos de `D.reglas`) y `rt-combate.js`. Simulado: 1 min contra 6 Borrados, daño 260 sin nada, 175 con Velo ×2, 215 con Proteger, 230 atrincherado; Reflejar devuelve 100. Desviar/Fortificado y Afianzado se quedan (solo valen contra cargas y el Heraldo).
+- **Reglas de arma sin efecto (hecho, aprobado en el chat; subido):** Anticobertura → +1 de Penetración (`arma()` en `rt-combate.js`; 13 armas); Antirregeneración → Matagrandes, +25 % de daño contra el Capataz y el Heraldo (`RTR.EQUIPO.matagrandes`; 3 armas); Demoler → salpica a otro Borrado a 3″, como Explosión(2) (2 armas). Textos en `D.reglas` (`equipo.js`). Simulado con el motor: Demoler 440 → 620 de daño (llega a 5 Borrados en vez de 4); Antirregeneración contra Capataces 360 → 450, contra Errantes igual. Pruebas en verde. Ya no queda ninguna regla del catálogo sin efecto en tiempo real.
 - **Siguiente:** lo que diga Nacho.
 
-## HECHO (SIN SUBIR) · Materiales de la Herrería más escasos y más necesarios (9-12-2026)
+## HECHO Y SUBIDO (7b5c35f) · Materiales de la Herrería más escasos y más necesarios (9-12-2026)
 - Nacho: se conseguían demasiados y hacían falta muy pocos; la mayoría vendrán de las misiones principales y de las expediciones del Puerto (por hacer).
 - **Se gana menos:** `HERR.botin` por zona ganada: ⌈D/2⌉ lingotes, 1 ascua desde D 4, esquirla solo con el jefe (antes D+1, ⌈D/2⌉ y 1 desde D 3). Cofres (`RTR.COFRES.tabla`): material solo con 4+ (lingote), 6+ (ascua) y 7+ (esquirla); antes con 3+. Cofre de la carta: 1 lingote y 1 ascua (antes 2 y 1). Fundir: ⌈tier/2⌉ lingotes y ascua desde el III. Encargos del Filo, sin tocar.
 - **Cuesta más:** reforjar a tier t = 2t lingotes, t ascuas, t−2 esquirlas desde el IV; templar grado g = 2g lingotes, g ascuas, 1 esquirla el tercero; runa de tier t = 1 lingote, t+1 ascuas, t−1 esquirlas.
 - Cuenta a ojo: antes una expedición pagaba unas 8 reforjas a tier II; ahora, una o dos. Pruebas del motor, árbol y ruta en verde; Herrería vista en el navegador. Cifras provisionales.
 
-## HECHO (SIN SUBIR) · Oro de los encargos del Filo (9-12-2026)
+## HECHO Y SUBIDO (7b5c35f) · Oro de los encargos del Filo (9-12-2026)
 - Nacho: con tres secundarios se sacaba demasiado oro. Antes 3-150 por encargo (hasta 400 con tres). Ahora por peligro: 1 calavera 15-25, 2 → 25-35, 3 → 45-50 (máx. 140 con tres); los de historia pobre, menos (gato 3, pastor 10, herrero 15). Regla anotada en `filo.js` (comentario «ORO»). Cifras provisionales, a probar. Materiales sin tocar.
 
-## HECHO (SIN SUBIR) · Tienda: cerrar fuera, hoja sin sombra, 5 + 5 armas (9-12-2026)
+## HECHO Y SUBIDO (7b5c35f) · Tienda: cerrar fuera, hoja sin sombra, 5 + 5 armas (9-12-2026)
 - Pinchar fuera de los dos papeles cierra el catálogo (`tienda.js`, al principio del clic).
 - `img/tienda/hoja.png` sin la sombra gris clara de abajo y del lado derecho: guion nuevo `tools/quita-halo.ps1` (rellena desde lo transparente lo claro y gris; `-Salva` protege el clavo). Revisado sobre fondo oscuro todo el contorno.
 - Armas: surtido `armasCC` (5 cuerpo a cuerpo) y `armasDi` (5 a distancia), mismo tier que antes; el surtido viejo (`s.armas`) se rehace solo. En «Todas» van agrupadas (Cuerpo a cuerpo / A distancia), como las armaduras.
 - Probado en el navegador, sin errores.
 
-## HECHO (SIN SUBIR) · Retoques de la ficha del héroe (9-12-2026, ordenador grande)
+## HECHO Y SUBIDO (7b5c35f) · Retoques de la ficha del héroe (9-12-2026, ordenador grande)
 - **Combate (abajo a la izquierda):** ya no lista textos ni equipa. Cuatro medallones como los de la partida (`RTU.BLOT`/`RTU.HICO`, exportados en `rt-ui.js`); al pulsar uno, ventanita flotante (`pop()` en `taberna.js`, `.fhPop`) debajo, o encima si no cabe (en la ficha casi siempre encima: está al pie). Se cierra al volver a pulsar el medallón o la ventanita, al pulsar otra cosa, con Esc o al sacar el ratón de los dos.
 - **Equipar habilidades, en el árbol (`arbol.js`):** círculo pequeño en cada habilidad de combate aprendida (`data-abt`): con número, va en esa tecla; con «+», no va; pulsarlo la pone o la quita sin gastar puntos. La fila «En las teclas» también quita con un clic, y trae un botón para volver a llevar la dote (no está dibujada en las ramas). Fuera `equipa()` de la ficha.
 - **Ficha del objeto (mochila):** perfil del arma en cuatro casillas (RNG, ATK, AP, SPE) con las reglas como etiquetas pulsables que abren la misma ventanita; armaduras y joyas, sus reglas en etiquetas. Fuera la lista larga de reglas (`rgHTML`). Comparación más corta; clases solo si la del héroe no puede llevarlo. Probado: los 415 objetos del catálogo caben sin scroll (1440×860).
@@ -55,7 +56,7 @@
 - **Por decidir:** Tallas de los otros siete héroes sin ver en la mesa. Al publicar el artefacto hay que subir `mesa.jpg`. Móvil sin probar.
 - Maquetas (no se suben): `assets/borradores/maqueta-taberna2/` (rechazada) y las cuatro láminas de `assets/borradores/maqueta-taberna3/img/` (lumbre, mesa, tablón, libro; Nacho deshizo el `index.html` de esa maqueta).
 
-## HECHO (SIN SUBIR) · Árboles del orco y la elfa, rama Oficio y ficha nueva (9-12-2026)
+## HECHO Y SUBIDO (be0210d) · Árboles del orco y la elfa, rama Oficio y ficha nueva (9-12-2026)
 - Nacho aprobó en el chat los árboles del Orco bárbaro y la Elfa exploradora y la cuarta rama común «Oficio»; pidió quitar de la ficha Calidad/Defensa/Fuerza/Destreza/Voluntad. Todo hecho y probado (prueba-arbol, 99 del motor y ruta en verde; en el navegador: ficha, árbol y salidas con orco y elfa). Detalle en `docs/motor-tiempo-real-estado.md`, «Árboles del orco y la elfa…».
 - **Después (9-12):** hechos también la Enana clériga y el Demonio hechicero, y la ficha con cifras limpias (el árbol sumado; «+» solo para el equipo). Pruebas en verde.
 - **Después:** hechos el Saurio monje (con Ki) y la Rata pícaro (sin recurso). Pruebas en verde. Nada subido desde 187fb2f.

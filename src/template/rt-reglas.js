@@ -84,7 +84,8 @@ const RTR={
   defensaBase:{"Paladín":10,"Guerrero":9,"Clérigo":8,"Bárbaro":7,"Monje":7,"Explorador":6,"Druida":6,"Pícaro":6,"Bardo":5,"Brujo":4,"Hechicero":4,"Mago":3},
   defensaOtra:5,     /* la de una clase que no esté en la lista */
   pesado:.1,         /* Pesado: se mueve un 10 % más despacio; Muy pesado, el doble */
-  muyPesadoAtq:.1,   /* Muy pesado también ataca un 10 % más despacio (2026-12-09, Nacho: la placa más fuerte defiende mucho, pero frena) */
+  muyPesadoAtq:.1,
+  matagrandes:1.25,  /* Antirregeneración (2026-12-09, Nacho): +25 % de daño contra el Capataz del Olvido y el Heraldo */   /* Muy pesado también ataca un 10 % más despacio (2026-12-09, Nacho: la placa más fuerte defiende mucho, pero frena) */
   pieVeloz:.1,       /* Pie veloz / Escurridizo: un 10 % más deprisa */
   dosManosCiclo:1.2, /* arma cuerpo a cuerpo a dos manos: tarda un 20 % más entre golpes… */
   dosManosAlc:1.3,   /* …pero llega un 30 % más lejos… */

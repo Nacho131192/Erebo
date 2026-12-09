@@ -65,7 +65,8 @@ const EQ=(()=>{
   /* 2026-12-09 (Nacho): reglas de armaduras y escudos del tablero por turnos con su efecto en tiempo real */
   Object.assign(D.reglas,{"Firme":"Inmune a Aturdido.","Abrigo":"Inmune a Enfermo.","Velo":"Los Borrados que lo atacan aciertan un 8 % menos (se suma si lo llevan la armadura y el escudo).",
    "Proteger":"Una vez cada 8 s, anula el primer golpe que le iba a entrar.","Reflejar":"Cada golpe que esquiva tiene 1 entre 3 de devolverle una herida al atacante.",
-   "Atrincherado":"Si lleva 1 s quieto, Defensa +4.","Cobertura viva":"Recupera 1 herida con 5+ cada 8 s.","Resistencia a hechizos":"Contra el Heraldo: cada herida de sus ataques se ignora con {x}."});
+   "Atrincherado":"Si lleva 1 s quieto, Defensa +4.","Cobertura viva":"Recupera 1 herida con 5+ cada 8 s.","Resistencia a hechizos":"Contra el Heraldo: cada herida de sus ataques se ignora con {x}.",
+   "Anticobertura":"+1 de Penetración: los Borrados la esquivan menos.","Antirregeneración":"Matagrandes: +25 % de daño contra el Capataz del Olvido y el Heraldo.","Demoler":"Salpica: cada impacto alcanza también a otro Borrado a 3″ del blanco."});
   D.reglas["Poder extra"]="+{x} al Poder máximo del héroe.";
   D.reglas["Pesado"]="El héroe se mueve un 10 % más despacio.";
   D.reglas["Muy pesado"]="El héroe se mueve un 20 % más despacio y ataca un 10 % más despacio.";
