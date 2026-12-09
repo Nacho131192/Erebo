@@ -58,7 +58,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="heroe")cb.alElegir&&cb.alElegir(+b.dataset.i);
   else if(k==="guardadon"){if(cb.alGuardaDon&&cb.alGuardaDon(b.dataset.id))E.querySelectorAll('[data-rt="guardadon"]').forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.outline=on?"2px solid #8a1c12":""})}   /* árbol: Lo que no se olvida */
   else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
-  else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="camp")cb.alCampanas&&cb.alCampanas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
+  else if(k==="mapa")cb.alMapa&&cb.alMapa(b.dataset.id);else if(k==="mapas")cb.alMapas&&cb.alMapas();else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
   else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
@@ -137,7 +137,6 @@ function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false
 function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Adónde?</h2><p class="rtPM">Elige el mapa de esta salida.</p>
 <div class="rtLista">${M.map(m=>`<button class="rtHer" type="button" data-rt="mapa" data-id="${esc(m.id)}"><b>${esc(m.nombre)}</b><i>${esc(m.nota||"")}</i>${m.encargos?`<small>${m.encargos===1?"Un encargo vuestro puede cumplirse aquí":m.encargos+" encargos vuestros pueden cumplirse aquí"}</small>`:""}</button>`).join("")}</div>
-<button class="rtLink rtMen" type="button" data-rt="camp">Campañas y misiones</button>
 <button class="rtLink rtMen" type="button" data-rt="sal">Volver a Varek's Hold</button>`,".rtHer")}
 /* lista de la hoja final: qué se cumplió de cada misión */
 const marcas=L=>L.map(o=>`<li class="${o.hecho?"hecho":"no"}">${esc(o.texto)}</li>`).join("");

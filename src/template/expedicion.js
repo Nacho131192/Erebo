@@ -5,7 +5,7 @@
    -> vuelta a Varek's Hold. Para irse antes: pausa y «Abandonar la expedición», sin recompensa. El héroe no pierde nada permanente.
    FASE 8 (2026-12-04) · VUELTA AL HUB. Decisiones de Nacho:
      · Se entra por LA PUERTA del hub (no por el Puerto: las expediciones de los barcos serán otro modo, fase 10). Primero un selector rápido de mapas
-       («¿Adónde?»; hoy solo las Ruinas), después «¿Quién parte?». Las campañas y misiones ya creadas NO se usan todavía: quedan a un enlace del selector.
+       («¿Adónde?»; hoy solo las Ruinas), después «¿Quién parte?». Las campañas, el mapa de misiones y la página de misión se quitaron el 2026-12-09 (Nacho: se rediseña el sistema de juego).
      · Recompensas al volver por la salida (premia): experiencia, oro y materiales de la Herrería según lo cumplido, más lo de los cofres y la paga de los
        encargos cumplidos. Cifras en RTR.RECOMPENSA y RTR.COFRES (provisionales). ABANDONAR O CAER NO DA NADA: lo de los cofres se pierde y los encargos siguen arrancados.
      · Runas y accesorios de oro, experiencia y cofres: EQ.mods(héroe) -> est.bonos. Las runas ⚓ no se tocan (son de las expediciones).
@@ -134,7 +134,7 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
   alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();mapas()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alCampanas:()=>NAV("camp"),alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alGuardaDon:id=>{const h=cur&&cur.src;if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},alDon:id=>{const e=RT.est();if(e&&id==="otras"){if(RTO.otras(e)){donV=e.dones.ver;RTU.dones(RTO.oferta(e))}return}   /* árbol: Don repetido */if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>NAV("hub"),alElegir:empieza,alMapa:mapa,alMapas:mapas,alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alGuardaDon:id=>{const h=cur&&cur.src;if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},alDon:id=>{const e=RT.est();if(e&&id==="otras"){if(RTO.otras(e)){donV=e.dones.ver;RTU.dones(RTO.oferta(e))}return}   /* árbol: Don repetido */if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
  RUTA.monta(E);
  aplica();   /* una campanilla, para oír el volumen nuevo */

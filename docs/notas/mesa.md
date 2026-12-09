@@ -1,5 +1,10 @@
 # Mesa de juego (panel)
 
+> **BORRADA DE MAIN el 2026-12-09 (Nacho: «estamos diseñando el sistema de juego de nuevo»).** Fuera la Mesa de juego (`#panel`, `#fab`),
+> su tablero táctico (`#btab`/`#bdrw`, `BOBS`, `IMG_TABLERO`), la página de misión (`#mis`), el mapa de misiones (`#home`) y el selector
+> de campañas (`#camp`), con `data.js`, `misiones.js/.css`, `mision.js/.css`, `manuscrito.js/.css`, `campanas.js/.css` y
+> `campanas-columna.css`. Todo sigue en la rama **`motor-tablero-por-turnos`**. Esta nota queda como histórico.
+
 > Detalle movido desde CLAUDE.md el 2026-11-28 (texto íntegro, sin cambios). Léelo solo cuando la tarea lo necesite.
 
 ### Panel de juego — qué hace

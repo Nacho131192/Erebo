@@ -1,5 +1,0 @@
-/* --- página de la misión (vacía desde 2026-12-01: su contenido está en el manuscrito del selector) --- */
-.qv{height:100vh;height:100svh;min-height:560px;padding-bottom:0}
-@media (max-width:860px) and (orientation:portrait),(max-width:860px) and (min-height:501px){
- .qv{height:auto;min-height:100svh;overflow:visible}
-}

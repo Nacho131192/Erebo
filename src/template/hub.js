@@ -2,7 +2,7 @@
    Primera pantalla al abrir la página y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
    hay que subirla junto a la página). Maqueta elegida por Nacho: C2, lámina I (docs/maquetas/hub/, docs/notas/web-diseno.md §9).
    Posiciones en px de la lámina: [iconoX, iconoY, brilloX, brilloY, radioX, radioY]. Si cambia la lámina, hay que medirlas otra vez.
-   La Puerta abre el selector de campañas; la Taberna, su propia vista (#tab, taberna.js); el resto todavía no tiene pantalla («próximamente»). */
+   La Puerta abre el selector rápido de mapas del motor (#exped; las campañas se quitaron el 2026-12-09); la Taberna, su propia vista (#tab, taberna.js); el resto todavía no tiene pantalla («próximamente»). */
 const HUB=(()=>{
 const W0=1792,H0=768,VIS=[40,1720];    /* franja horizontal de la lámina que siempre se ve (de la Puerta, con su rótulo, al puerto) */
 const IC={
@@ -18,7 +18,7 @@ const IC={
  puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
 /* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
 const L=[
- {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real; las campañas, desde ese selector */
+ {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
@@ -55,7 +55,6 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
- if(z.go==="camp"){NAV("camp");return}
  if(z.go==="exped"){NAV("exped");return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
