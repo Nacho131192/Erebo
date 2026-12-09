@@ -3,8 +3,8 @@
 
 Fuentes (todas del proyecto, no hay red):
   - src/template/creador.js  (RG: reglas en español con su nombre en inglés)
-  - src/template/tablero.js  (RX: reglas en inglés con su texto en español)
-  - src/template/habilidades-base.json (habilidades de clase y comunes, en inglés y español)
+  - src/template/tablero.js  (RX) y src/template/habilidades-base.json: BORRADOS en main (2026-12-09; siguen en la rama
+    motor-tablero-por-turnos). Si no están, se saltan: las reglas y habilidades que daban ya no se regeneran desde aquí.
   - src/template/heroes-data.json (razas, facciones y clases en español e inglés)
   - docs/heroes-campana.md (tabla de consumibles)
   - MANUAL (abajo): reglas comunes de OPR que no están en las fuentes anteriores.
@@ -36,13 +36,15 @@ for m in re.finditer(r'^"([^"\n]+)":\["([^"\n]+)","((?:[^"\\\n]|\\.)*)"\]', crea
     out["reglas"].setdefault(norm(en), {"n": en, "es": es, "d": txt})
 
 # --- RX (tablero.js): "English": ["Nombre español", "texto"]
-tablero = rd(os.path.join(T, "tablero.js"))
+_tb = os.path.join(T, "tablero.js")
+tablero = rd(_tb) if os.path.exists(_tb) else ""
 for m in re.finditer(r'^ "([^"\n]+)":\["([^"\n]+)","((?:[^"\\\n]|\\.)*)"\]', tablero, re.M):
     en, es, txt = m.group(1), m.group(2), m.group(3)
     out["reglas"].setdefault(norm(en), {"n": en, "es": es, "d": txt})
 
 # --- Habilidades (habilidades-base.json)
-sk = json.load(open(os.path.join(T, "habilidades-base.json"), encoding="utf-8"))
+_hb = os.path.join(T, "habilidades-base.json")
+sk = json.load(open(_hb, encoding="utf-8")) if os.path.exists(_hb) else {"skills": [], "feats": []}
 for s in sk["skills"]:
     out["habilidades"].setdefault(norm(s["en"]), {"n": s["n"], "d": s["e"], "a": s.get("a", "")})
 for s in sk.get("feats", []):

@@ -147,4 +147,3 @@
 }
 @media (prefers-reduced-motion:reduce){#tienda .tdDup,#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
 /* con el catálogo abierto, el botón del tablero no tapa el pliego */
-body:has(#tienda.cat) .tvfab{opacity:0;pointer-events:none}

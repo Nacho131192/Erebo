@@ -3,4 +3,3 @@
 #exped[hidden]{display:none}
 #exped .exCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 /* el botón flotante del tablero virtual no se enseña dentro de la expedición (el tablero y la mesa no se tocan) */
-body:has(#exped:not([hidden])) .tvfab{display:none}

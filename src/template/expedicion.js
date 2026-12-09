@@ -144,7 +144,7 @@ function build(){const E=el();if(!E||built)return;built=true;
  mini.addEventListener("click",abreMapa);grande.addEventListener("click",cierraMapa);
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
- document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||RUTA.abierta()||document.body.classList.contains("tvopen"))return;
+ document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||RUTA.abierta())return;
   if(e.code==="KeyM"&&!e.repeat){e.preventDefault();if(RTMA.abierto())cierraMapa();else abreMapa()}
   else if(e.key==="Escape"||e.key==="p"||e.key==="P"){e.preventDefault();alternar()}
   else if(pruebas&&e.code==="KeyH"&&!RT.enPausa())RT.est().orden={horda:RTR.APARICION.tope}

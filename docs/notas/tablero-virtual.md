@@ -1,5 +1,10 @@
 # Tablero virtual
 
+> **QUITADO DE MAIN el 2026-12-09 (Nacho).** Ya no hay botón «Tablero prototipo», ni vista `#tv`, ni `tablero.js` / `tablero.css` /
+> `reglas-ghostly.json`, ni las láminas de su configurador (`assets/web/setup-fondo.jpg`, `setup-papel.jpg`), ni `tools/tablero-mapa-laminas.py`.
+> Todo sigue en la rama **`motor-tablero-por-turnos`**. El catálogo de consumibles (`ITEMS`) pasó a `src/template/consumibles.js` (`CONS`),
+> porque lo usan el cinturón de la Taberna y el motor en tiempo real. La clave `psn-tv-v1` ya no se lee. Esta nota queda como histórico.
+
 > Versión resumida (2026-11-30): estado vigente por temas, sin el diario de cada tanda. Historial íntegro en `docs/archivo/tablero-virtual-completo-2026-11-30.md` (léelo solo si necesitas el porqué de una decisión). Si dos entradas se contradicen, manda la más reciente. Todo lo de este archivo es **solo del tablero virtual** salvo que diga lo contrario; la mesa (`#panel`) tiene sus propias reglas (`docs/notas/mesa.md`).
 
 ## 1. Qué es y dónde está

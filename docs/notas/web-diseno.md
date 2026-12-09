@@ -214,3 +214,10 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
 - Cómo se sientan: la lámina de cuerpo entero del héroe (`HC.full`) va con los pies en `SUELO` (y = 738) y encima se pinta otra vez la lámina recortada a la mesa (`.tbMesa`, `clip-path` con los salientes de jarras y velas), que tapa de cintura para abajo. Si cambia la lámina hay que rehacer ese recorte.
 - `SEATS` = x de los cinco sitios; el primer héroe va al centro. `TALLA` (de la casa, a ojo) = alto por `h.fig` respecto al humano (`ALTO` 452 px): orco 1,3 (su lámina incluye el hacha en alto), forjado 1,16, bestia 1,12, saurio 1,06, demonio 1,02, paladín y brujo 1, elfa 0,97, mago 0,95, cuervo 0,93, enana 0,84, rata 0,82.
 - Placa de latón en el canto de la mesa (`.tbPlates`, por encima de la mesa): nombre, raza · clase, barra de vida y aviso de punto de habilidad. Sitio libre: silueta de tinta con «+» y placa «Sitio libre»; abre el creador. Al alistar, el héroe llega y se sienta (`.tbFig.nuevo`); al pasar el ratón se levanta; al pulsarlo se abre la ficha de siempre, que ahora enseña su busto (`h.img`).
+
+## Tablero virtual quitado de main (2026-12-09)
+- Nacho: el juego nuevo es el motor en tiempo real; el tablero por turnos sobra en main (copia en la rama `motor-tablero-por-turnos`).
+- Fuera: botón `#tvFab` y vista `#tv` (`final-tpl.html`), `tablero.js`, `tablero.css`, `reglas-ghostly.json` (solo lo leía el tablero), láminas `setup-fondo.jpg` y `setup-papel.jpg` (y el recorte del papel que hacía la plantilla), los catálogos vacíos `SKD`/`SPELLS` de `build.py`, las reglas `.tvfab` de `campanas-columna.css`, `expedicion.css`, `herreria.css`, `tienda.css`, `taberna.css`, la comprobación `body.tvopen` (`expedicion.js`, `closeMesa`) y el aviso `psnTv` del marco del teléfono (ahora siempre apaisado).
+- Se queda: `consumibles.js` (`CONS`, antes `ITEMS` de `tablero.js`): lo leen `taberna.js` (cinturón) y `rt-estados.js` (teclas Q E R F). La Mesa de juego (`#panel`) y su tablero táctico (`IMG_TABLERO`, `BOBS`) no se tocan.
+- `tools/traducciones.py` se salta `tablero.js` y `habilidades-base.json` si no existen (`traducciones.json` no se regeneró).
+

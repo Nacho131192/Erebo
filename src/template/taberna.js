@@ -120,7 +120,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
    II lo equipado: silueta de tinta (sin dibujar el equipo encima: Nacho lo aparca) y la lista de las 6 ranuras de equipo.js
       (colgante, armadura, mano principal, mano secundaria, 2 anillos); debajo el cinturón y las pociones de salud.
    III la mochila: 20 casillas fijas (h.bag = [{n,q}|null], DE LA CASA), filtros y la ficha del objeto elegido con la comparación.
-   Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles que ya usa el tablero ({id,k}, claves de TV.items()).
+   Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles ({id,k}, claves de CONS, consumibles.js).
    Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5, o +6 con armadura de tier 5). Sin equipo de catálogo en las
    manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
 const FW=1320,FH=752,BAGN=20,BELTN=4;
@@ -156,7 +156,7 @@ function bagOf(h){if(!Array.isArray(h.bag))h.bag=[];h.bag.length=Math.max(h.bag.
 const freeOf=h=>bagOf(h).filter(c=>!c).length;
 function putBag(h,n){const b=bagOf(h),x=cat(n);if(x&&x.c==="cons"){const j=b.findIndex(c=>c&&c.n===n);if(j>=0){b[j].q=(b[j].q||1)+1;return j}}
  const j=b.findIndex(c=>!c);if(j<0)return-1;b[j]={n,q:1};return j}
-const ITEMS_=()=>typeof TV!=="undefined"&&TV.items?TV.items():{};
+const ITEMS_=()=>typeof CONS!=="undefined"?CONS:{};
 const itemKey=n=>{const I=ITEMS_();return Object.keys(I).find(k=>I[k].n===n)||""};
 const itemName=k=>{const I=ITEMS_()[k];return I?I.n:k};
 const beltOf=h=>Array.isArray(h.inv)?h.inv:(h.inv=[]);

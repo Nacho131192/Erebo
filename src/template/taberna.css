@@ -69,7 +69,6 @@
 #tab .tbModal.on{opacity:1;pointer-events:auto}
 #tab .tbScr{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(6,7,12,.55),rgba(6,7,12,.82))}
 /* Con la ficha abierta se esconde el botón flotante del tablero (taparía la ✕ en pantallas bajas). */
-#tab.sel~#tvFab{visibility:hidden}
 #tab .tbCard.fh{position:relative;flex:none;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #3a2413,0 0 0 7px #1c1108,0 34px 90px rgba(0,0,0,.72);transform:translateY(16px) scale(.98);transition:transform .5s cubic-bezier(.22,1,.36,1)}
 #tab .tbModal.on .tbCard.fh{transform:none}
 #tab .fhSt{--fi:#2a1d10;--fi2:#4b3a24;--fi3:#6a563b;--fr:rgba(90,62,28,.36);--frub:#8e2a1a;--fgold:#8a6a2a;--fverd:#3f5f2e;

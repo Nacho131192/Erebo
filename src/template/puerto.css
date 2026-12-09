@@ -21,7 +21,7 @@
 #puerto .puBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #puerto .puBack:hover,#puerto .puBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
 /* cartela del capitán (como la de la Herrería), a la izquierda para no tapar al capitán, que está a la derecha */
-/* left: deja libre el botón del tablero (#tvFab, abajo a la izquierda, ~170 px) */
+/* left: dejaba libre el botón del tablero virtual (quitado el 2026-12-09); se deja igual */
 #puerto .puBoc{position:absolute;z-index:5;left:calc(190px + env(safe-area-inset-left,0px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(760px,calc(100% - 214px));transform:translateY(14px);opacity:0;pointer-events:none;padding:16px 30px 18px;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);transition:opacity .35s,transform .35s}
 #puerto .puBoc.on{opacity:1;transform:none}
 #puerto .puBocN{display:block;margin-bottom:4px;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}

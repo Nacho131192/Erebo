@@ -148,4 +148,3 @@
 #herreria .hrPara select{font:inherit;color:var(--tinta);background:rgba(255,248,230,.7);border:1px solid rgba(110,74,44,.5);border-radius:4px;padding:2px 6px;margin-left:4px}
 @media (prefers-reduced-motion:reduce){#herreria .hrFuego,#herreria .hrChispa,#herreria .hrBoc::after,#herreria .hrPd.sig,#herreria .hrMs.abre .hrPap,#herreria .hrGran.golpe{animation:none}#herreria .hrImg,#herreria .hrLab,#herreria .hrBoc,#herreria .hrZ image{transition:none}}
 /* con el pergamino abierto, el botón del tablero no lo tapa */
-body:has(#herreria.cat) .tvfab{opacity:0;pointer-events:none}

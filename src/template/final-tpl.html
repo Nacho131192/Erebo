@@ -4,10 +4,10 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>El Pueblo Sin Nombre</title>
 <script>
-/* Teléfono: todo en horizontal salvo el tablero virtual (2026-11-27, Nacho; sin pedir que se gire nada).
+/* Teléfono: todo en horizontal (2026-11-27, Nacho; sin pedir que se gire nada).
    En un teléfono táctil la página se abre dentro de un marco (?marco=1) que se gira 90° cuando hace falta:
-   los menús y la mesa ven siempre una pantalla apaisada (y usan su diseño apaisado) y el tablero virtual,
-   una vertical. El marco avisa con postMessage({psnTv}) al abrir o cerrar el tablero. El resto del documento
+   los menús y la mesa ven siempre una pantalla apaisada (y usan su diseño apaisado). El tablero virtual,
+   que se jugaba en vertical, se quitó el 2026-12-09. El resto del documento
    se descarta en esta página exterior con <plaintext>, para no arrancar la aplicación dos veces. */
 (function(){
  if(/[?&]marco=1(&|$)/.test(location.search))return;
@@ -15,12 +15,12 @@
  var u=location.pathname+(location.search?location.search+"&":"?")+"marco=1"+location.hash;
  document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d16;overscroll-behavior:none}#psnF{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0d16}</style>'
   +'<iframe id="psnF" title="El Pueblo Sin Nombre" allow="fullscreen" src="'+u.replace(/"/g,"&quot;")+'"></iframe>'
-  +'<script>(function(){var f=document.getElementById("psnF"),tv=false;'
-  +'function fit(){var W=innerWidth,H=innerHeight,land=W>=H,want=!tv,fw,fh,t;'
+  +'<script>(function(){var f=document.getElementById("psnF");'
+  +'function fit(){var W=innerWidth,H=innerHeight,land=W>=H,want=true,fw,fh,t;'
   +'if(want===land){fw=W;fh=H;t="none"}else{fw=H;fh=W;t=want?"translate("+W+"px,0) rotate(90deg)":"translate(0,"+H+"px) rotate(-90deg)"}'
   +'f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform=t}'
   +'addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,250)});'
-  +'addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&typeof e.data.psnTv==="boolean"){tv=e.data.psnTv;fit()}});fit()})()<\/script>'
+  +'fit()})()<\/script>'
   +'<plaintext style="display:none">');
 })();
 </script>
@@ -798,8 +798,6 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 @media (prefers-reduced-motion:reduce){.psky i{animation:none;opacity:0}.bdrw,.bscrim,.btab{transition:none}.dice2 .bone{animation:none!important}}
 /* ---------- creador de héroes ---------- */
 %%HC_CSS%%
-/* ---------- tablero virtual (prototipo) ---------- */
-%%TV_CSS%%
 
 /* Configuración: selector de dificultad en 5 niveles (el 5 bloqueado) */
 .dtiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
@@ -921,7 +919,6 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 @media (max-width:640px){
  .dt{padding:10px 2px 8px;min-width:0}
  .dt span{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
- body:has(#panel.open) .tvfab{display:none}
 }
 
 /* Botón de prueba (solo del autor): fijo abajo al centro, pequeño y discreto */
@@ -929,10 +926,6 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 
 /* ===== Móvil apaisado (alto ≤ 500 px): diseño de escritorio compactado, pantalla a pantalla (2026-11-26) ===== */
 @media (orientation:landscape) and (max-height:500px){
- /* botón del tablero: a la derecha y solo el icono, para no tapar los botones de abajo a la izquierda */
- body .tvfab{left:auto;right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));top:max(10px,calc(env(safe-area-inset-top,0px) + 6px));bottom:auto;padding:4px}
- body .tvf-tx{display:none}
- body .tvf-ic{width:40px;height:40px}
  /* selector de campañas */
  .camp{min-height:0}
  .kbrand{top:calc(12px + env(safe-area-inset-top,0px));left:max(20px,env(safe-area-inset-left,0px));gap:10px}
@@ -957,7 +950,6 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
  /* botón de la mesa y medallones de héroe, más pequeños */
  .fab{transform:scale(.78);transform-origin:100% 100%;right:max(10px,calc(env(safe-area-inset-right,0px) + 6px));bottom:max(8px,calc(env(safe-area-inset-bottom,0px) + 4px))}
  /* mesa de juego */
- body:has(#panel.open) .tvfab{top:auto;right:auto;left:max(10px,calc(env(safe-area-inset-left,0px) + 6px));bottom:max(8px,calc(env(safe-area-inset-bottom,0px) + 4px))}
  .phead{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px;gap:10px}
  .px{width:34px;height:34px}
  .pbody{padding-top:12px;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
@@ -1024,27 +1016,10 @@ p.qtx{margin:0;font:500 17.5px/1.5 var(--serif);color:var(--qtx2)}
 
 <div id="hc" hidden></div>
 <!-- Tablero virtual (prototipo): botón flotante abajo a la izquierda, en todas las pantallas. -->
-<button class="tvfab" id="tvFab" type="button" aria-controls="tv" aria-expanded="false" aria-label="Abrir el tablero virtual"></button>
-<div id="tv" hidden></div>
 
 <script>
 %%DATA%%
-const IMG_RETRATO="%%IMG_RETRATO%%",IMG_JEFE="%%IMG_JEFE%%",IMG_TABLERO="%%IMG_TABLERO%%",IMG_PANORAMA="%%IMG_PANORAMA%%",IMG_SAEL="%%IMG_SAEL%%",IMG_SETUP_BG="%%IMG_SETUP_BG%%",IMG_SETUP_PAPER="%%IMG_SETUP_PAPER%%";
-/* Manuscrito del configurador: el JPG trae fondo blanco alrededor del papel. Se vuelve transparente rellenando desde los bordes (una vez, al cargar). */
-(()=>{const im=new Image();im.onload=()=>{try{
- const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;
- const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);
- const d=x.getImageData(0,0,w,h),p=d.data,seen=new Uint8Array(w*h),st=[];
- const blanco=i=>{const o=i*4;return Math.min(p[o],p[o+1],p[o+2])>236};
- const push=i=>{if(!seen[i]&&blanco(i)){seen[i]=1;st.push(i)}};
- for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
- while(st.length){const i=st.pop(),cx=i%w,cy=(i/w)|0;if(cx>0)push(i-1);if(cx<w-1)push(i+1);if(cy>0)push(i-w);if(cy<h-1)push(i+w)}
- for(let i=0;i<w*h;i++)if(seen[i])p[i*4+3]=0;
- /* borde suave: los píxeles junto al vacío se atenúan para que no quede halo blanco */
- for(let j=1;j<h-1;j++)for(let k=1;k<w-1;k++){const i=j*w+k;if(seen[i])continue;if(seen[i-1]||seen[i+1]||seen[i-w]||seen[i+w]){const o=i*4;if(Math.min(p[o],p[o+1],p[o+2])>215)p[o+3]=90}}
- x.putImageData(d,0,0);window.PAPEL_T=c.toDataURL("image/png");
- document.querySelectorAll(".tv-setuppaper>img").forEach(e=>e.src=window.PAPEL_T);
-}catch(e){}};im.src=IMG_SETUP_PAPER})();
+const IMG_RETRATO="%%IMG_RETRATO%%",IMG_JEFE="%%IMG_JEFE%%",IMG_TABLERO="%%IMG_TABLERO%%",IMG_PANORAMA="%%IMG_PANORAMA%%",IMG_SAEL="%%IMG_SAEL%%";
 /* Narración grabada por texto de la mesa (clave de S.nar). Los textos sin audio mantienen el aviso de «próximamente». */
 const AUD={start:"%%AUD_START%%"};
 let NA=null,NAK="";
@@ -1424,7 +1399,7 @@ function closeMesa(){
  if(UI.au){narStop();render()}
  p.classList.remove("open","intro");$("#mis").inert=false;document.documentElement.classList.remove("lock");
  $("#fab").setAttribute("aria-expanded","false");$("#fab").focus({preventScroll:true});
- if(!document.body.classList.contains("tvopen"))menuOrient();
+ menuOrient();
  setTimeout(()=>{if(!p.classList.contains("open"))p.inert=true},REDUCE?0:640);
 }
 function NAV(t){
@@ -2081,7 +2056,7 @@ function hfWeapon(k){let rng="",atk="",ap="";const spe=[];
 const HCDATA=%%HCDATA%%;
 %%EQ_JS%%
 %%HC_JS%%
-%%TV_JS%%
+%%CONS_JS%%
 
 %%MISION_JS%%
 /* ---------- botón flotante: anillo de alerta (6 tramos) con la ronda dentro ---------- */
@@ -2126,7 +2101,7 @@ function fabRing(){
 (function(){const b=document.getElementById("rotFs");if(!b)return;const de=document.documentElement;
  if(!(de.requestFullscreen&&screen.orientation&&screen.orientation.lock))return;b.hidden=false;
  b.addEventListener("click",()=>{de.requestFullscreen({navigationUI:"hide"}).then(()=>screen.orientation.lock("landscape")).catch(()=>{})})})();
-/* La mesa y el tablero virtual se juegan en vertical: al abrirlos se suelta la horizontal fijada; al volver a los menús, se fija otra vez (solo con pantalla completa). */
+/* La mesa se juega en vertical: al abrirlos se suelta la horizontal fijada; al volver a los menús, se fija otra vez (solo con pantalla completa). */
 function freeOrient(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}}
 function menuOrient(){try{if(document.fullscreenElement&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}
 function buildHome(){HOME.build()}

@@ -52,7 +52,7 @@ function auras(est,dt){const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe,P=RTR.COMBATE.pu
   for(const n of L){const d=A[n];if(!d||d.al!=="cerca")continue;e.tHab=e.tHab==null?d.cada*est.azar():e.tHab-dt;
    if(e.tHab<=0&&Math.hypot(e.x-h.x,e.y-h.y)<=d.alc*P+e.r){e.tHab=d.cada;RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:d.alc*P,tono:"#2a2018",m:160,v:1,dura:.6});pone(est,h,d.estado,d.seg)}}}}
 /* ---------- consumibles ---------- */
-function cinto(src){const out=[null,null,null,null];if(!src||!Array.isArray(src.inv))return out;let I={};try{I=typeof TV!=="undefined"&&TV.items?TV.items():{}}catch(e){I={}}
+function cinto(src){const out=[null,null,null,null];if(!src||!Array.isArray(src.inv))return out;const I=typeof CONS!=="undefined"?CONS:{};
  src.inv.slice(0,4).forEach((x,i)=>{const n=x&&(I[x.k]?I[x.k].n:x.n);if(n)out[i]={n,id:x.id}});return out}
 function inicia(est,f){est.cons={L:cinto(f&&f.src),src:f&&f.src||null,buffs:[],zonas:[],sen:null,cd:0,vino:0,bajas0:0,ver:1};
  const h=est.heroe;h.st={};h.kEst=1;h.cAc=h.cEsq=h.cAlc=0}
