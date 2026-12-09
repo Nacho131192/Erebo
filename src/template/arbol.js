@@ -2,7 +2,8 @@
    Se abre desde la ficha del héroe (taberna.js, botón «Árbol de habilidades»): ARB.abre(heroe). Un punto por nivel por encima del 1.
    Guarda en el héroe: h.arbol = {p:{id:rango}, barra:[ids de las de combate que se llevan a las teclas 1 a 4, en orden]}.
    Clic: gastar un punto · clic derecho (o Supr): recuperarlo · «Recuperar todos»: gratis de momento (por decidir si costará monedas).
-   El paladín ve sus tres ramas y las tres del oficio común; los demás héroes, solo el oficio común. */
+   El paladín ve sus tres ramas y las tres del oficio común; los demás héroes, solo el oficio común.
+   2026-12-09: cada héroe con árbol propio (paladín, orco, elfa: RTB.arbolDe) ve sus tres ramas y las cuatro comunes (con Oficio); los demás, solo las comunes. */
 const ARB=(()=>{
 let H=null,arbol="pal",sel=null,borra=0;
 const G={escudo:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",espada:"M4 20l3-3M6 14l4 4M8 16L19 5l1-2-2 1L7 15",
@@ -20,16 +21,18 @@ const el=()=>document.getElementById("arbol");
 const nivelDe=h=>Math.max(1,Math.min(RTR.NIVEL.max,Math.round(+h.nivel||1)));
 const pDe=h=>(h&&h.arbol&&h.arbol.p)||{};
 const libresDe=h=>Math.max(0,nivelDe(h)-1-RTB.gastados(pDe(h)));
-const P=()=>H.arbol.p,pal=()=>RTB.esPal(H),lib=()=>libresDe(H);
+const P=()=>H.arbol.p,mio=()=>RTB.arbolDe(H),pal=()=>!!mio(),lib=()=>libresDe(H);   /* pal(): tiene árbol de clase propio */
+const dote=()=>RTB.DOTES[mio()]||null,rec=()=>H&&RTB.arbolDe(H)==="orco"?"Rabia":"Poder";
+const TIT={pal:"El juramento del paladín",orco:"La sangre del orco",elfa:"La senda de la exploradora",enana:"La fe de la forja",demonio:"El pacto del Cambio",saurio:"La calma del saurio",rata:"Las tretas de la rata",druida:"El bosque de la bestia",mago:"El taller del gremio",brujo:"La corona olvidada",cuervo:"La canción del cuervo",forjado:"La guardia del Celador"};
 const lanza=n=>!!RTB.ACT[n.id];
 const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
 const puede=n=>(P()[n.id]|0)<n.r&&lib()>0&&RTB.abre(P(),n);
 /* lo que el motor pondrá en las teclas 1 a 4 (solo se sabe del todo para el paladín: los demás llevan delante su habilidad de clase y sus hechizos) */
-const teclas=()=>RTH.barra({prof:H.prof,arbol:P(),barra:H.arbol.barra,man:!!H.arbol.man},RTB.activas({prof:H.prof,arbol:P(),barra:H.arbol.barra}));   /* solo las del árbol: aquí no se ven las de clase ni los hechizos */
-function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>id==="p0"?pal():RTB.ID[id]?P()[id]>0:true);   /* las que no son del árbol (de clase, hechizos) se quedan */for(const k in P())if(!(P()[k]>0))delete P()[k];
+const teclas=()=>RTH.barra({prof:H.prof,fig:H.fig,arbol:P(),barra:H.arbol.barra,man:!!H.arbol.man},RTB.activas({prof:H.prof,fig:H.fig,arbol:P(),barra:H.arbol.barra}));   /* solo las del árbol: aquí no se ven las de clase ni los hechizos */
+function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>RTB.esDote(id)?!!dote()&&dote().id===id:RTB.ID[id]?P()[id]>0:true);   /* las que no son del árbol (de clase, hechizos) se quedan */for(const k in P())if(!(P()[k]>0))delete P()[k];
  try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
-function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(id!=="p0"&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
-function quita(id){const n=RTB.ID[id];if(!n||id==="p0"||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
+function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(!RTB.esDote(id)&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
+function quita(id){const n=RTB.ID[id];if(!n||RTB.esDote(id)||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
 function barra(id){if(!H.arbol.man){H.arbol.barra=RTH.barra(RTC.ficha(H)).map(RTH.clave);H.arbol.man=1}   /* primera vez: parte de lo que llevaba */const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
 /* ---------- dibujo ---------- */
 function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
@@ -43,7 +46,7 @@ function nudo(n,x,y,R){const k=n.t==="D"?1:P()[n.id]|0,d=forma(n.t,R),tono=n.ram
   <path class="agua" d="${d}" fill="${tono}" filter="url(#abAgua)"/><path class="cerco" d="${d}" filter="url(#abTinta)"/>
   <path class="gl" d="${G[n.g]||G.sol}" transform="translate(${-12*s},${-12*s}) scale(${s})"/>${et}${nm}${tc}</g>`}
 function ramas(){const X=c=>62+c*98,Y=f=>56+(f-1)*94;
- return RTB.RAMAS.filter(r=>r.arbol===arbol).map(R=>{let h="",l="";const pide=RTB.PASO(R);
+ return RTB.RAMAS.filter(r=>r.arbol===arbol).map(R=>{let h="",l="";const pide=RTB.PASO(R);   /* comunes: Temple, Maña, Memoria y Oficio */
   for(let f=1;f<=8;f++)l+=`<text class="abFila" x="2" y="${Y(f)-30}">${f>1?"PIDE "+pide*(f-1):"INICIO"}</text><path d="M2 ${Y(f)-26}H318" stroke="rgba(90,60,30,.18)" stroke-width="1"/>`;
   for(const n of R.N)for(const q of n.req){const a=RTB.ID[q];l+=`<path class="abHilo ${P()[q]>0?"on":""}" d="M${X(a.c)} ${Y(a.f)}L${X(n.c)} ${Y(n.f)}" filter="url(#abTinta)"/>`}
   for(const n of R.N)h+=nudo(n,X(n.c),Y(n.f),n.t==="R"?22:19);
@@ -56,8 +59,8 @@ function ficha(){const n=RTB.ID[sel];
  if(n.t!=="D"&&puede(n))acc.push(`<button class="abBtn lleno" type="button" data-aba="mas">Gastar un punto</button>`);
  if(n.t!=="D"&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="menos">Recuperar un punto</button>`);
  if(A&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="barra" aria-pressed="${enB}">${enB?"En la barra · quitar":"Llevar en la barra"}</button>`);
- return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:"Paladín"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
-  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de Poder</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}${n.pend?`<span class="abSello pend">Aún sin efecto en el juego</span>`:""}
+ return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:RTB.NOM_ARB[mio()]||"Dote de clase"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
+  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}${n.pend?`<span class="abSello pend">Aún sin efecto en el juego</span>`:""}
   <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
   ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}
   <div class="abAyuda">${n.pend?"Se puede comprar, pero el juego todavía no la aplica: está apuntada para más adelante. ":""}Regla de la casa. Cifras provisionales.</div>`}
@@ -68,20 +71,20 @@ function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scro
   <filter id="abTinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
   <filter id="abAgua" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter></defs></svg>
  <button class="abX" type="button" data-aba="cierra">Volver a la ficha</button>
- <h1 class="abTit">${pal()?"El juramento del paladín":"El oficio de Varek's Hold"}</h1>
+ <h1 class="abTit">${pal()&&arbol!=="com"?TIT[mio()]:"El oficio de Varek's Hold"}</h1>
  <p class="abSub">${esc(H.name||"Héroe")} · nivel ${nivelDe(H)}. Un punto por cada nivel; se gastan aquí cuando quieras.</p>
  <div class="abMesa"><div class="abHoja">
   <div class="abBarra"><span class="abLab">Puntos libres</span><span class="abCifra">${L}</span><span class="abLab">Gastados</span><span class="abCifra" style="color:#2b1d12">${RTB.gastados(P())}</span><span class="abF1"></span>
-   ${pal()?`<button class="abBtn" type="button" data-aba="pal" aria-pressed="${arbol==="pal"}">Paladín</button><button class="abBtn" type="button" data-aba="com" aria-pressed="${arbol==="com"}">Oficio común</button>`:""}
+   ${pal()?`<button class="abBtn" type="button" data-aba="clase" aria-pressed="${arbol===mio()}">${esc(RTB.NOM_ARB[mio()])}</button><button class="abBtn" type="button" data-aba="com" aria-pressed="${arbol==="com"}">Oficio común</button>`:""}
    <button class="abBtn rojo" type="button" data-aba="borra">${borra?"¿Seguro? Pulsa otra vez":"Recuperar todos los puntos"}</button></div>
-  ${tec}<div class="abRamas">${ramas()}</div>
+  ${tec}<div class="abRamas" style="grid-template-columns:repeat(${RTB.RAMAS.filter(r=>r.arbol===arbol).length},minmax(0,1fr))">${ramas()}</div>
   <div class="abLey">${[["P","Pasiva"],["A","De combate"],["R","Remate de rama"]].map(([t,x])=>`<span><svg viewBox="-16 -16 32 32"><path d="${forma(t,10)}" fill="#efe2c2" stroke="#2b1d12" stroke-width="2"/></svg>${x}</span>`).join("")}<span>Todas son reglas de la casa.</span></div>
  </div><aside class="abFicha" aria-live="polite">${ficha()}</aside></div>`;E.scrollTop=y}
 /* ---------- abrir, cerrar y pulsaciones ---------- */
 function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="arbol";E.setAttribute("role","dialog");E.setAttribute("aria-modal","true");E.setAttribute("aria-label","Árbol de habilidades");document.body.appendChild(E);
  E.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
-   if(a==="cierra")return cierra();if(a==="pal"||a==="com"){arbol=a;borra=0;return pinta()}
-   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=H.arbol.barra.filter(id=>id!=="p0"&&!RTB.ID[id]);borra=0;sel=null;guarda();return pinta()}
+   if(a==="cierra")return cierra();if(a==="clase"||a==="com"){arbol=a==="clase"?mio():"com";borra=0;return pinta()}
+   if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=H.arbol.barra.filter(id=>!RTB.esDote(id)&&!RTB.ID[id]);borra=0;sel=null;guarda();return pinta()}
    if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);return}
   const n=e.target.closest("[data-ab]");if(n)gasta(n.dataset.ab)});
  E.addEventListener("contextmenu",e=>{const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});
@@ -90,7 +93,7 @@ function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="
  E.addEventListener("mouseover",e=>{const n=e.target.closest("[data-ab]");if(n&&sel!==n.dataset.ab){sel=n.dataset.ab;borra=0;E.querySelectorAll(".abNodo.sel").forEach(x=>x.classList.remove("sel"));n.classList.add("sel");E.querySelector(".abFicha").innerHTML=ficha()}});
  return E}
 function abre(h){if(!h)return;if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};if(!Array.isArray(h.arbol.barra))h.arbol.barra=[];
- H=h;arbol=pal()?"pal":"com";sel=null;borra=0;const E=monta();pinta();E.classList.add("on");E.scrollTop=0;const x=E.querySelector(".abX");if(x)x.focus()}
+ H=h;arbol=mio()||"com";sel=null;borra=0;const E=monta();pinta();E.classList.add("on");E.scrollTop=0;const x=E.querySelector(".abX");if(x)x.focus()}
 function cierra(){const E=el();if(E)E.classList.remove("on");H=null}
 return{abre,cierra,libres:libresDe,gastados:h=>RTB.gastados(pDe(h))};
 })();

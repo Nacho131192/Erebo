@@ -66,13 +66,13 @@ function leccion(est,r){if(!RTB.premio(est).leccion)return null;const K=RTR.RECO
 /* FASE 8 · reparte la recompensa al héroe de la Taberna y devuelve lo cobrado, para la hoja final. r = RTO.resumen(est) */
 function premia(est,r){const K=RTR.RECOMPENSA,D=K.dif,q=est.bonos||{},B=est.botin,h=cur&&cur.src,ok=real(h),pct=(v,p)=>Math.ceil(v*(1+(p||0)/100));
  const xp=pct(Math.min(K.xpTope*D,K.xpPrincipal*D+Math.round(K.xpSecundaria*D*r.parte)+(r.jefe?K.xpJefe*D+1:0)),(q.xp||0)+100*RTB.premio(est).xp);   /* árbol: Buena memoria */
- let oro=pct(K.oro*D+(r.jefe?K.oroJefe:0)+B.oro,q.gold);
+ let oro=pct(K.oro*D+(r.jefe?K.oroJefe:0)+B.oro,(q.gold||0)+100*(RTB.premio(est).oro||0));   /* árbol: Botín de expedición, Botín de guerra */
  /* materiales: los de la misión (misma cuenta que la Herrería da tras el tablero) más los de los cofres y los encargos */
  const base={};if(typeof HERR!=="undefined")HERR.botin(base,D,r.jefe);const m={ling:0,ascua:0,esq:0};for(const k in m)m[k]=((base.mat||{})[k]||0)+B.m[k];
- const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+RTB.premio(est).filo));   /* árbol: Veterano del Filo */for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
+ const enc=[];if(ok&&typeof FILO!=="undefined")for(const o of r.encargos)if(o.hecho){const e=FILO.cumplir(o.id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+RTB.premio(est).filo)*(Math.random()<RTB.premio(est).dobleFilo?2:1));   /* árbol: Contactos en el Filo (a veces paga el doble) */   /* árbol: Veterano del Filo */for(const k in e.m||{})m[k]+=e.m[k];enc.push({id:o.id,paga:r.lista(e.oro,e.m)})}
  const nota=[B.cofres?(B.cofres===1?"un cofre":B.cofres+" cofres"):"",enc.length?(enc.length===1?"un encargo":enc.length+" encargos"):""].filter(Boolean).join(" y ");
  const p={xp,oro,mat:r.lista(0,m),enc,sube:false,nota:ok?(nota?"Cuenta "+nota+".":""):"Héroe de prueba: no se guarda nada."};
- if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;
+ if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;if(RTB.premio(est).amigo)h.desc1=1;   /* Precio de amigo: la primera compra tras la salida */
   const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;
   try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
@@ -101,7 +101,7 @@ function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}ca
 const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
 function prepara(){const f=cur,h=f.src;RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},encargos:(typeof FILO!=="undefined"?FILO.enMision():[]).map(e=>e.t),
   cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0,
-  alCruzar:s=>{X=RTRU.nueva(s);juega("c0n0",false)},alAtras:()=>{RUTA.cierra();RTU.elige(fichas)}})}
+  alCruzar:s=>{X=RTRU.nueva(s);X.of=RTB.ruta(h);juega("c0n0",false)}   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */,alAtras:()=>{RUTA.cierra();RTU.elige(fichas)}})}
 function juega(id,rep){const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,n,rep);NODO=n;REP=!!rep;
  for(let i=RTM.MAPAS.length-1;i>=0;i--)if(/^(zona|ruta)-/.test(RTM.MAPAS[i].id))RTM.MAPAS.splice(i,1);RTM.MAPAS.push(z);MAPA=z.id;
  const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();RTU.rotulo(n.nombre,(rep?"Repetición · ":"")+"Zona "+num+" · amenaza "+X.amenaza);
@@ -120,12 +120,12 @@ function entra(id,rep){const n=RTRU.nodo(X.ruta,id);if(RTRU.TIPOS[n.tipo].juega)
    if(!r.fin)pinta(r.texto);else if(r.texto)RUTA.parada({nodo:n,titulo:o.n,hecho:r.texto,alSeguir:carta});else carta()}})};pinta("")}
 /* reparte al héroe de la Taberna la parte «pct» de lo reunido y devuelve lo cobrado, para la hoja final */
 function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)||{},A=ult?RTB.premio(ult):{},up=(v,p)=>Math.ceil(v*(1+(p||0)/100));
- const xp0=up(T.xp,(q.xp||0)+100*(A.xp||0));let xp=Math.floor(xp0*pct),oro=up(T.oro,q.gold),enc=0;const m={ling:T.m.ling,ascua:T.m.ascua,esq:T.m.esq};
- if(pct>0&&ok&&typeof FILO!=="undefined")for(const id of X.enc){const e=FILO.cumplir(id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+(A.filo||0)));for(const k in e.m||{})m[k]=(m[k]||0)+e.m[k];enc++}
+ const xp0=up(T.xp,(q.xp||0)+100*(A.xp||0));let xp=Math.floor(xp0*pct),oro=up(T.oro,(q.gold||0)+100*(A.oro||0)),enc=0;   /* árbol: Botín de expedición, Botín de guerra */const m={ling:T.m.ling,ascua:T.m.ascua,esq:T.m.esq};
+ if(pct>0&&ok&&typeof FILO!=="undefined")for(const id of X.enc){const e=FILO.cumplir(id);if(!e)continue;oro+=Math.round((e.oro||0)*(1+(A.filo||0))*(Math.random()<(A.dobleFilo||0)?2:1));for(const k in e.m||{})m[k]=(m[k]||0)+e.m[k];enc++}
  oro=Math.floor(oro*pct);for(const k in m)m[k]=Math.floor(m[k]*pct);let nota="";
  if(pct===0&&A.leccion&&xp0>0){xp=Math.ceil(xp0/2);nota="Lección aprendida: la mitad de la experiencia."}   /* árbol */
  const p={xp,oro,m,enc,sube:false,nota:ok?nota:"Héroe de prueba: no se guarda nada."};
- if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];
+ if(ok){if(typeof TAB!=="undefined")TAB.xp(h);h.xpx=(+h.xpx||0)+xp;h.gold=(+h.gold||0)+oro;if(A.amigo&&pct>0)h.desc1=1;const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k in m)M[k]=(+M[k]||0)+m[k];
   h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;RUTA.tira(null);

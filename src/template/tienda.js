@@ -40,8 +40,8 @@ function tierMax(){const n=Math.max(1,...hs().map(h=>+h.nivel||1));let t=1;for(l
 const pool=(k,t)=>{const[c,ok]=TIPOS[k],D=EQ.data[c];return Object.keys(D).filter(n=>{const it=D[n];return it["g$"]&&it.t>=1&&it.t<=t&&ok(it)})};
 const azar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* 5 distintos; al menos NUEVOS que no estaban en el surtido anterior (si el catálogo lo permite). */
-function surtir(k,t,prev){const P=pool(k,t),out=azar(P.filter(n=>!prev.includes(n))).slice(0,NUEVOS);
- return out.concat(azar(P.filter(n=>!out.includes(n))).slice(0,POR-out.length))}
+function surtir(k,t,prev){const P=pool(k,t),out=azar(P.filter(n=>!prev.includes(n))).slice(0,NUEVOS),por=POR+(typeof RTB!=="undefined"?RTB.compania("f8"):0);   /* árbol · Cliente de la casa */
+ return out.concat(azar(P.filter(n=>!out.includes(n))).slice(0,por-out.length))}
 function leer(){try{const x=JSON.parse(localStorage.getItem(SKEY)||"null");if(x&&x.s&&x.v)return x}catch(e){}return null}
 function guardar(x){try{localStorage.setItem(SKEY,JSON.stringify(x))}catch(e){}}
 function renovar(){const old=leer(),t=tierMax(),x={gen:(old?old.gen:0)+1,tier:t,s:{},v:{}};
@@ -148,7 +148,7 @@ function compra(o){const L=hs(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&
  return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
 function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h))return;
- const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;TAB.putBag(h,o.n);
+ const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
  if(typeof hfSave==="function")hfSave();ITEMS=null;
  const cs=q(".tdFilas"),y=cs?cs.scrollTop:0;cat();const c2=q(".tdFilas");if(c2)c2.scrollTop=y;

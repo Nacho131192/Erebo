@@ -129,9 +129,10 @@ function guarda(est,X){const h=est.heroe;X.hp=h.hp;X.hpMax=h.hpMax;X.pw=h.pw!=nu
 function sale(est,X,n,rep,r,mat,parcial){const K=RTR.RECOMPENSA,U=RTR.RUTA,D=dif(X),B=est.botin,g={xp:0,oro:0,m:{ling:0,ascua:0,esq:0},cofres:0,D};
  g.xp=Math.min(K.xpTope*D,(r.principalHecha?K.xpPrincipal*D:0)+Math.round(K.xpSecundaria*D*(r.parte||0))+(r.jefe?K.xpJefe*D+1:0));
  if(!rep){g.oro=(parcial?0:K.oro*D)+(r.jefe?K.oroJefe:0)+B.oro;for(const k in g.m)g.m[k]=B.m[k]+((!parcial&&mat&&mat[k])||0);g.cofres=B.cofres;
-  if(r.principalHecha&&n.tipo==="elite")g.oro+=U.elite.oro;
-  if(r.principalHecha&&n.tipo==="tesoro"){g.oro+=U.cofre.oro;for(const k in U.cofre.m)g.m[k]+=U.cofre.m[k];g.cofres++}
+  if(r.principalHecha&&n.tipo==="elite")g.oro+=Math.round(U.elite.oro*(1+OF(X).elite));   /* árbol · Recompensa de élite */
+  if(r.principalHecha&&n.tipo==="tesoro"){g.oro+=Math.round(U.cofre.oro*(1+OF(X).elite));for(const k in U.cofre.m)g.m[k]+=U.cofre.m[k];g.cofres++}
   if(!parcial&&n.tipo==="elite")X.cola+=U.elite.dones}
+ if(rep)g.xp=Math.round(g.xp*(1+OF(X).tierra));   /* árbol · Tierra conocida (elfa) */
  const T=X.total;T.xp+=g.xp;T.oro+=g.oro;T.cofres+=g.cofres;for(const k in g.m)T.m[k]+=g.m[k];
  for(const e of r.encargos)if(e.hecho&&!X.enc.includes(e.id))X.enc.push(e.id);
  X.t+=est.t;X.bajas+=est.bajas;if(r.jefe)X.jefe=true;guarda(est,X);
@@ -144,6 +145,10 @@ function cae(est,X,n,rep){X.t+=est.t;X.bajas+=est.bajas;guarda(est,X);X.zonas.pu
 function cobro(X,o){const C=RTR.RUTA.cobro;if(o.motivo!=="cae")return C.vuelve;return o.rep||o.principal?C.caePrincipal:C.cae}
 
 /* ---------- paradas ---------- */
+/* lo que el árbol del héroe cambia en la carta (X.of, lo pone expedicion.js al cruzar la Puerta; rt-arbol.js, RTB.ruta):
+   buh = descuento del buhonero · ref = cura de más en los refugios · elite = oro de más en élite y cofre · tierra = experiencia de más al repetir */
+const OF=X=>X.of||{buh:0,ref:0,elite:0,tierra:0},   /* refPw: el refugio rellena el Poder · limosna: el primer ungüento del buhonero, gratis (enana) */
+ limo=X=>OF(X).limosna&&!X.limUsada,pz=(X,v)=>Math.max(1,Math.round(v*(1-OF(X).buh)));
 const oroDe=(X,h)=>X.total.oro+(h||0);
 /* gasta primero el oro reunido en la expedición y después el del héroe; devuelve lo que sale del héroe */
 function paga(X,n,h){const a=Math.min(X.total.oro,n);X.total.oro-=a;return n-a}
@@ -152,13 +157,13 @@ const repetibles=X=>[...new Set(X.dones)].filter(id=>X.dones.filter(x=>x===id).l
 /* lo que ofrece una parada: [{id,t,d,ok}] */
 function oferta(X,n,oroHeroe){const U=RTR.RUTA,oro=oroDe(X,oroHeroe),nd=id=>(RTR.DONES.L.find(x=>x.id===id)||{}).n||id;
  if(n.tipo==="descanso"){const R=repetibles(X);return{n:n.nombre,txt:"Aquí la niebla no entra. Solo da tiempo a una cosa.",op:[
-   {id:"cura",t:"Descansar",d:"Recuperas un "+Math.round(U.refugio.cura*100)+" % de la Vida",ok:true},
+   {id:"cura",t:"Descansar",d:"Recuperas un "+Math.round((U.refugio.cura+OF(X).ref)*100)+" % de la Vida",ok:true},
    {id:"afila",t:"Afilar",d:R.length?"Repites un don que ya tienes: "+nd(R[0]):"No tienes ningún don que se pueda repetir",ok:!!R.length},
    {id:"vela",t:"Velar",d:"La zona siguiente empieza con un escudo del "+Math.round(U.refugio.escudo*100)+" % de la Vida",ok:true}]}}
- if(n.tipo==="tienda"){const B=U.buhonero;return{n:n.nombre,txt:"Vende de todo y no pregunta de dónde vienes. Llevas "+oro+" de oro.",varias:true,op:[
-   {id:"cura",t:"Ungüento · "+B.cura[0]+" de oro",d:"Recuperas un "+Math.round(B.cura[1]*100)+" % de la Vida",ok:oro>=B.cura[0]&&X.hp<X.hpMax},
-   {id:"don",t:"Un don a elegir · "+B.don+" de oro",d:"Lo eliges al empezar la zona siguiente",ok:oro>=B.don},
-   {id:"poder",t:"Agua del Muro · "+B.poder+" de oro",d:"Rellenas el Poder",ok:oro>=B.poder&&X.pw!=null},
+ if(n.tipo==="tienda"){const B=U.buhonero,c0=limo(X)?0:pz(X,B.cura[0]),cd=pz(X,B.don),cp=pz(X,B.poder);return{n:n.nombre,txt:"Vende de todo y no pregunta de dónde vienes. Llevas "+oro+" de oro.",varias:true,op:[
+   {id:"cura",t:"Ungüento · "+c0+" de oro",d:"Recuperas un "+Math.round(B.cura[1]*100)+" % de la Vida",ok:oro>=c0&&X.hp<X.hpMax},
+   {id:"don",t:"Un don a elegir · "+cd+" de oro",d:"Lo eliges al empezar la zona siguiente",ok:oro>=cd},
+   {id:"poder",t:"Agua del Muro · "+cp+" de oro",d:"Rellenas el Poder",ok:oro>=cp&&X.pw!=null},
    {id:"sal",t:"Seguir camino",d:"",ok:true}]}}
  const E=ENCUENTROS.find(e=>e.id===n.enc)||ENCUENTROS[0];
  return{n:E.n,txt:E.txt,op:E.op.map((o,i)=>({id:"o"+i,t:o.t,d:o.d,ok:!o.pide||((o.pide.oro||0)<=oro&&(o.pide.dones||0)<=X.dones.length)}))}}
@@ -175,9 +180,10 @@ function parada(X,n,id,oroHeroe,azar){const U=RTR.RUTA,az=azar||Math.random,r={o
   if(e.poder&&X.pw!=null){X.pw=99;L.push("Poder relleno")}
   if(e.escudo){X.escudo=Math.max(X.escudo,e.escudo);L.push("Escudo en la zona siguiente")}
   return L.join(" · ")||"Nada cambia."};
- if(n.tipo==="descanso"){r.texto=id==="cura"?efecto({vida:U.refugio.cura}):id==="vela"?efecto({escudo:U.refugio.escudo}):(X.dones.push(repetibles(X)[0]),"Don repetido")}
+ if(n.tipo==="descanso"){if(id==="cura"&&OF(X).refPw&&X.pw!=null)X.pw=99;r.texto=id==="cura"?efecto({vida:U.refugio.cura+OF(X).ref}):id==="vela"?efecto({escudo:U.refugio.escudo}):(X.dones.push(repetibles(X)[0]),"Don repetido")}
  else if(n.tipo==="tienda"){const B=U.buhonero;r.fin=id==="sal";
-  r.texto=id==="cura"?efecto({oro:-B.cura[0],vida:B.cura[1]}):id==="don"?efecto({oro:-B.don,don:1}):id==="poder"?efecto({oro:-B.poder,poder:1}):""}
+  const gratis=id==="cura"&&limo(X);if(gratis)X.limUsada=1;
+  r.texto=id==="cura"?efecto({oro:gratis?0:-pz(X,B.cura[0]),vida:B.cura[1]}):id==="don"?efecto({oro:-pz(X,B.don),don:1}):id==="poder"?efecto({oro:-pz(X,B.poder),poder:1}):""}
  else{const E=ENCUENTROS.find(e=>e.id===n.enc)||ENCUENTROS[0];r.texto=efecto(E.op[+id.slice(1)].e)}
  if(r.fin&&X.pos!==n.id){X.pos=n.id;X.camino.push(n.id);X.zonas.push({id:n.id,tipo:n.tipo,nombre:n.nombre,t:0,bajas:0})}
  return r}

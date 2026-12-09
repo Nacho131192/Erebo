@@ -127,7 +127,7 @@ function figura(h,x,y,t){const id=figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,
  else if(anda)col=4+((paso%4)+4)%4;
  else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
  const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
- conSombra(x,y,pon,null);if(capa)pon(I,1)}
+ conSombra(x,y,pon,h.dOculto?.4:null);if(capa)pon(I,1)}   /* dOculto: la elfa con el Manto umbrío, medio transparente */
 /* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
    por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
    Solo de pintura: los que se van se apuntan aquí, sin tocar el estado del juego. */
@@ -139,7 +139,7 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
   const x=q.px+(q.x-q.px)*alfa,y=q.py+(q.y-q.py)*alfa;if(!seVe(x,y,80)||Math.hypot(x-q.ox,y-q.oy)<o.boca)continue;
   const a=Math.atan2(Math.sin(q.ang)*KY,Math.cos(q.ang)),f=Math.floor(t*(pn>4?FPS*1.75:FPS))%pn,cx=pn>4?pw/2:pw*.79,cy=F.suelo?ph*.9:ph/2;
   c.save();c.translate(x,py(y)-o.alto);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);
-  c.drawImage(I["figp-"+id],f*pw,0,pw,ph,-cx*k,-cy*k,pw*k,ph*k);c.restore()}
+  const gr=q.grande?2.2:1;c.drawImage(I["figp-"+id],f*pw,0,pw,ph,-cx*k*gr,-cy*k*gr,pw*k*gr,ph*k*gr);c.restore()}   /* grande: el Proyectil de poder (demonio) */
  for(let i=PRO_I.length-1;i>=0;i--){const o=PRO_I[i],f=Math.floor((t-o.t)*FPS*1.5);if(f>=mn||f<0){PRO_I.splice(i,1);continue}   /* el estallido va vez y media más deprisa */
   if(seVe(o.x,o.y,90)){const s=mw*k*1.15;c.drawImage(I["figi-"+id],f*mw,0,mw,mh,o.x-s/2,py(o.y)-o.alto-(F.suelo?s*.3:s/2),s,s)}}}
 /* BORRADOS (2026-12-05: «parecen convulsionar»). Tres arreglos, solo de dibujo (no cambian la lógica):
@@ -299,10 +299,34 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
+ /* lo que el árbol deja en el suelo (2026-12-09): redes de la elfa y estandarte del orco, con las piezas ya pintadas; zarzas y Andanada, cercos de tinta */
+ const AS=typeof RTB!=="undefined"&&RTB.suelo?RTB.suelo(est):null;h.dOculto=!!(AS&&AS.manto);
+ if(AS){for(const r of AS.redes)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("red","marca"),r.x,py(r.y)+8,50,.6)});
+  if(AS.estand&&seVe(AS.estand.x,AS.estand.y,160))L.push({y:AS.estand.y,f:()=>pieza("estandarte",AS.estand.x,py(AS.estand.y)+6,TAM.estandarte*.85)});
+  SUELO();for(const z of AS.zarzas){elipse(z.x,z.y,z.r,"#3d4a1c",.55,3,[10,7]);elipse(z.x,z.y,z.r*.7,"#5d6b2a",.3,2)}
+  if(AS.despierta)elipse(h.x,h.y,420,"#3d4a1c",.45,3,[14,9]);
+  for(const z of AS.andan)elipse(z.x,z.y,z.r,"#3f5b2e",.5,2.4,[4,6]);
+  if(AS.estand)elipse(AS.estand.x,AS.estand.y,150,"#7a4a1e",.35,2,[8,8]);
+  /* enana y demonio: zonas (protección, batalla, Runa del Muro, grietas, fuego), líneas (Tierra que traga, Muro de llamas) y espíritus */
+  const ZT={prot:["#b0832a",.5,[6,6]],bat:["#8a2a35",.5,[6,6]],muro:["#5a4a7a",.55,[16,10]],grieta:["#4a3a28",.5,[3,5]],fuego:["#6b2a7a",.55,[5,4]],
+   niebla:["#8a8f86",.45,[20,8]],humo:["#5a5a5a",.55,[14,6]],abrojo:["#5e5a2a",.6,[2,6]],brea:["#2a2420",.6,[4,3]],lluvia:["#6b6f78",.55,[8,6]],cepo:["#5e5a2a",.8,[]],
+   acido:["#6b8a2a",.6,[4,4]],estatica:["#7a8ab0",.6,[3,5]],arbol:["#3f6b3a",.55,[10,6]],bandada:["#2e2e3e",.6,[2,5]],vapor:["#9aa0a6",.5,[12,6]],guarda:["#4a5a6b",.45,[16,8]]};   /* + druida, mago, brujo, cuervo y forjado */   /* + saurio y rata */
+  for(const z of AS.zr){const T=ZT[z.tipo]||ZT.fuego;elipse(z.x,z.y,z.r,T[0],T[1],z.tipo==="muro"?3.5:2.4,T[2]);if(z.tipo==="fuego")elipse(z.x,z.y,z.r*.55,T[0],.35,2)}
+  for(const L of AS.lineas){c.save();c.strokeStyle=L.tipo==="fuego"?"#6b2a7a":L.tipo==="rayo"?"#c26a1a":L.tipo==="espinas"?"#3f5b2e":L.tipo==="huesos"?"#c8c0a8":"#3a2c1c";c.globalAlpha=.6;c.lineWidth=L.tipo==="traga"?6:9;c.lineCap="round";if(L.tipo==="traga")c.setLineDash([18,8]);
+   c.beginPath();c.moveTo(L.x0,L.y0);c.lineTo(L.x1,L.y1);c.stroke();c.restore()}
+  if(AS.ratas){elipse(h.x,h.y,AS.ratas,"#5a4632",.5,2.4,[3,7]);elipse(h.x,h.y,AS.ratas*.7,"#5a4632",.35,2,[2,9])}   /* Ratas de la cloaca · Rey de las ratas */
+  if(AS.esp)for(let i=0;i<3;i++){const a=t*3+i*TAU/3;elipse(h.x+Math.cos(a)*70,h.y+Math.sin(a)*70,12,AS.espTono||"#b0832a",.7,2.4)}
+  if(AS.fz)AS.fz.forEach((tn,i)=>elipse(h.x,h.y,h.r+22+i*7,tn,.65,3));   /* auras: formas del druida y estados largos */
+  DERECHO()
+  /* runas de rotura: la pieza de marca, en pequeño */
+  for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
  for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
  disparos(est,alfa,t,py);
+ /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */
+ if(AS&&AS.boom.length&&I["figp-orco"]){const k=TAM.heroe*HC_.k/(CH*.8),al=(240-100)*k;for(const b of AS.boom){if(!seVe(b.x,b.y,60))continue;
+  c.save();c.translate(b.x,py(b.y)-al);c.rotate(b.giro||0);c.drawImage(I["figp-orco"],(Math.floor((b.giro||0)*1.3)%8)*80,0,80,80,-40*k*1.2,-40*k*1.2,80*k*1.2,80*k*1.2);c.restore()}}
  for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||!seVe(f.x,f.y,f.m||90))continue;
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */

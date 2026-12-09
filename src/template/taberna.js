@@ -49,6 +49,31 @@ const pend=h=>Math.max(0,lvOf(xpOf(h))-lvl(h));
    Las mejoras elegidas antes (h.lvH) se conservan. Los «puntos del héroe» (h.pts, para las oleadas del tablero) ya no suben con el nivel. Devuelve los niveles subidos. */
 const VN=()=>(typeof RTR!=="undefined"&&RTR.NIVEL&&RTR.NIVEL.vida)||0;
 const vidaDe=h=>Math.round((+h.hpMax||0)*10*(1+VN()*Math.max(0,+h.nvA||0)));
+/* ATRIBUTOS DE LA FICHA (2026-12-09, Nacho). Ya no se enseñan Calidad, Defensa, Fuerza, Destreza ni Voluntad (son del tablero por turnos y siguen
+   guardadas en el héroe): se enseña lo que usa el motor en tiempo real, con cifras limpias. El nivel y el árbol YA VAN SUMADOS en la cifra
+   (RTB.fijos: las pasivas fijas); lo único que sale aparte, en verde y con «+», es lo que da el equipo. */
+const pc=x=>Math.round(x*100)+" %",dec=x=>(Math.round(x*10)/10).toString().replace(".",","),eqx=x=>x?(x>0?"+":"−")+Math.abs(Math.round(x*100))+" % equipo":"";
+function motorDe(h){let f,T={hp:0,esq:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0};try{f=RTC.ficha(h);T=Object.assign(T,RTB.fijos(h))}catch(e){if(!f)return[]}
+ const L=[],q=f.eq||{},C=RTR.COMBATE,E=RTR.EQUIPO,cls=x=>x>0?"up":x<0?"dn":"";
+ const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),n=w.a;return n+(dist?(n===1?" disparo":" disparos")+" · "+Math.round(w.alc*(1+T.alc))+"″":(n===1?" golpe":" golpes"))+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
+ /* Acierto: el del nivel; el equipo puede dar +17 % (golpe certero de los accesorios) */
+ const ac=q.hitAll?1/6:0;L.push(["Acierto",pc(f.acierto),cls(ac),eqx(ac)]);
+ /* Esquiva: la de su Defensa más el árbol; lo que pone la armadura y el escudo, aparte */
+ const esq0=Math.min(E.esquivaTope,RTC.pEvi(Math.max(2,+h.def||4),0)+T.esq),esq1=Math.min(E.esquivaTope,f.esquiva+T.esq);L.push(["Esquiva",pc(esq0),cls(esq1-esq0),eqx(esq1-esq0)]);
+ /* Velocidad de ataque: golpes por segundo con su arma cuerpo a cuerpo (o disparos, si no lleva) */
+ const w=f.cuerpo||f.dist,ciclo=w?(w.alc?C.cicloDist/(1+T.atqDi):C.ciclo*(w.doble?E.dobleCiclo:w.manos===2?E.dosManosCiclo:1)):C.ciclo;
+ L.push(["Velocidad de ataque",dec((f.kAtq||1)*(1+T.atq)/ciclo)+" por segundo","",""]);
+ L.push(["Cuerpo a cuerpo",tiro(f.cuerpo,0),"",""]);
+ L.push(["A distancia",tiro(f.dist,1),"",""]);
+ /* Velocidad: pulgadas por segundo andando (las mismas pulgadas del alcance) */
+ const ve=(q.kVel||1)-1;L.push(["Velocidad",dec(RTR.HEROE.vel*(1+T.vel)/C.pulgada)+"″ por segundo",cls(ve),eqx(ve)]);
+ return L}
+/* el recurso de sus habilidades: Rabia (orco), Poder (paladín y lanzadores) o nada */
+function recursoDe(h){const P=RTR.PODER,p=(h.arbol&&h.arbol.p)||{};let tipo=null;try{tipo=RTB.arbolDe(h)}catch(e){}
+ if(tipo==="orco")return["Rabia",P.base+(p.s3|0)+(p.o2|0),""];
+ if(tipo==="saurio")return["Ki",P.base+(p.z2|0)+(p.o2|0),""];
+ let usa=["pal","enana","demonio","druida","mago","brujo","cuervo"].includes(tipo);   /* siempre tienen Poder */if(!usa)try{usa=RTH.lista(RTC.ficha(h)).some(d=>d.coste)}catch(e){}
+ return usa?["Poder",P.base+(+h.pwMax||0)+(tipo==="demonio"?2:0)+(p.v2|0)+(p.e2|0)+(p.w3|0)+(p.sv2|0)+(p.ar2|0)+(p.ca2|0)+(p.o2|0),""]:null}   /* el demonio, 2 más; Llama pequeña, Fe honda, Pacto menor y Reserva ya sumados */
 function sube(h){let n=0;while(pend(h)>0&&lvl(h)<NMAX){h.nivel=lvl(h)+1;h.nvA=(+h.nvA||0)+1;h.lvH=(h.lvH||[]).concat({n:h.nivel,t:"Vida +"+Math.round(VN()*100)+" % · 1 punto de habilidad"});n++}return n}
 function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length)try{hfSave()}catch(e){}return L}
 const libres=h=>{try{return ARB.libres(h)}catch(e){return 0}};
@@ -212,7 +237,7 @@ function barraDe(h){try{const f=RTC.ficha(h),L=RTH.lista(f),B=RTH.barra(f,L);ret
 function combate(h){const{L,B}=barraDe(h),man=!!(h.arbol&&h.arbol.man);
  if(!L.length)return`<p class="fhNone">Todavía no tiene habilidades de combate. Gasta puntos en el árbol de habilidades.</p>`;
  return`<p class="fhNote" style="margin:0 0 6px">${man?"Llevas las que tú has elegido":"Sin elegir: lleva las cuatro primeras"}. Máximo 4; van a las teclas 1 a 4 en este orden.</p>`+L.map(d=>{const i=B.indexOf(d),on=i>=0,k=RTH.clave(d);
-  return`<div class="fhIt"><b>${on?`<span style="color:#8a2a35">${i+1} · </span>`:""}${esc(d.n)} <span>${d.tipo==="hechizo"?"Hechizo":d.arb?"Árbol":"Clase"}${d.coste?" · Poder "+d.coste:""}</span></b><p>${esc(RTH.texto(d))}</p>
+  return`<div class="fhIt"><b>${on?`<span style="color:#8a2a35">${i+1} · </span>`:""}${esc(d.n)} <span>${d.tipo==="hechizo"?"Hechizo":d.arb?"Árbol":"Clase"}${d.coste?(RTB.arbolDe(h)==="orco"?" · Rabia ":" · Poder ")+d.coste:""}</span></b><p>${esc(RTH.texto(d))}</p>
 <button class="tbEqH" type="button" data-tb="hab" data-k="${esc(k)}" aria-pressed="${on}" ${!on&&B.length>=4?"disabled":""}>${on?"Desequipar":B.length>=4?"Barra llena":"Equipar"}</button></div>`}).join("")}
 function equipa(h,k){if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};
  if(!h.arbol.man){h.arbol.barra=barraDe(h).B.map(RTH.clave);h.arbol.man=1}   /* primera vez: parte de lo que llevaba */
@@ -242,11 +267,10 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
-  ${led("Vida",vidaDe(h),"",[h.nvA?`+${Math.round(VN()*h.nvA*100)} % niveles`:"",bon.hp?`+${bon.hp*10} equipo`:""].filter(Boolean).join(" · "))}${led("Poder",h.pwMax,"",bon.pw?`+${bon.pw} equipo`:"")}
+  ${(()=>{let k=0;try{k=RTB.fijos(h).hp}catch(e){}return led("Vida",Math.round(vidaDe(h)*(1+k)),bon.hp?"up":"",bon.hp?`+${bon.hp*10} equipo`:"")})()}${(()=>{const r=recursoDe(h);return r?led(r[0],r[1],"",r[2]):""})()}
   <div class="fhSep"></div>
-  ${HF_STAT.map(([c,nm])=>{const d=mod[c]||0,base=+h[c],v=d?Math.max(2,Math.min(6,base-d)):base;
-   return led(nm,v+"+",hfDebuff(h,c)||v>base?"dn":v<base?"up":"",d?`${d>0?"+":"−"}${Math.abs(d)} equipo (base ${base}+)`:"")}).join("")}
-  <p class="fhNote">Vida y Poder vuelven al máximo al acabar cada misión. Cada nivel da un poco más de Vida y un punto para el árbol.</p>
+  ${motorDe(h).map(([nm,v,cls,ex])=>led(nm,v,cls,ex)).join("")}
+  <p class="fhNote">Así pelea en las expediciones. El nivel y el árbol ya van sumados; en verde, lo que da el equipo.</p>
   ${h.st.length?`<div class="fhChips">${HF_ST.filter(([c])=>h.st.includes(c)).map(([c,n])=>`<span class="fhChip on" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>`:""}
   <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${c==="comb"?barraDe(h).B.length+" / 4":(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
   <div class="fhList" role="tabpanel">${tabK==="comb"?combate(h):lista(h,tabK)}</div>

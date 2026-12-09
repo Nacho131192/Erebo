@@ -78,7 +78,7 @@ function vista(est){const v=est&&est.vista,H=est&&est.heroe||{x:0,y:0};
 function aLaVista(est,x,y,marg){const v=vista(est),m=marg==null?RTR.APARICION.figura:marg;return x>v.x0-m&&x<v.x0+v.vw+m&&y>v.y0-m&&y<v.y0+v.vh+m}
 /* ANILLO DE APARICIÓN (de la casa, 2026-12-07): una «pantalla» (u) = media diagonal de la vista. Sale a una pantalla (más el margen) del héroe y hasta 1-2 pantallas;
    además, nunca en un punto a la vista (sitio lo descarta) */
-function anillo(est){const v=vista(est),u=Math.hypot(v.w,v.h)/2,cerca=u+RTR.APARICION.margen;return{u,cerca,lejos:cerca+u*(RTR.APARICION.pantallas-1)}}
+function anillo(est){const v=vista(est),u=Math.hypot(v.w,v.h)/2,cerca=(u+RTR.APARICION.margen)*RTB.velo(est);   /* árbol · Velo salvaje */return{u,cerca,lejos:cerca+u*(RTR.APARICION.pantallas-1)}}
 function sitio(est,donde,p){const A=anillo(est),h=est.heroe,m=est.mapa,az=est.azar;
  for(let k=0;k<40;k++){let x,y;
   if(donde==="punto"){const a=az()*TAU,d=Math.sqrt(az())*(p.r||60);x=p.x+Math.cos(a)*d;y=p.y+Math.sin(a)*d}

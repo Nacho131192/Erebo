@@ -118,6 +118,8 @@
 #exped .rtPod span{opacity:.72;margin-right:6px}
 #exped .rtPod svg{width:13px;height:17px;overflow:visible}
 #exped .rtPod path{fill:#4b3a6e;fill-opacity:var(--l,0);stroke:var(--tinta);stroke-width:1.3;stroke-linejoin:round;transition:fill-opacity .2s}
+#exped .rtPod.rabia path{fill:#8a1c12}
+#exped .rtPod.ki path{fill:#c26a1a}   /* el Ki del saurio (2026-12-09): gotas de ocre anaranjado */   /* la Rabia del orco (2026-12-09): gotas de sangre en vez de tinta violeta */
 #exped .rtAyuda{bottom:max(138px,env(safe-area-inset-bottom,0px))}
 #exped .rtHab{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:18px;align-items:flex-start}
 #exped .rtHab[hidden]{display:none}

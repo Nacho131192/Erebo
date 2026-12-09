@@ -172,20 +172,20 @@ function vida(h){if(!E||!h)return;const k=RTR.fmt(Math.max(0,h.hp))+"/"+RTR.fmt(
 /* fase 5: barra de habilidades y Poder. m = lo que devuelve RTH.modelo(); null la esconde */
 function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(!m||!m.L.length){B.hidden=P.hidden=true;habV=podV="";return}
- const cl=m.L.map(x=>x.n+"@"+x.rec).join("|")+"#"+m.pwMax;   /* la recarga cambia con Memoria viva */
+ const cl=m.L.map(x=>x.n+"@"+x.rec).join("|")+"#"+m.pwMax+(m.rabia?"r":"")+(m.ki?"k":""),PN=m.rabia?"Rabia":m.ki?"Ki":"Poder";   /* y el saurio, Ki */   /* la recarga cambia con Memoria viva · el orco llama Rabia a su Poder (2026-12-09) */
  if(cl!==habV){habV=cl;podV="";
   B.innerHTML=m.L.map((x,i)=>`<button class="rtHb" type="button" data-rt="hab" data-i="${i}" style="--tono:${esc(x.tono||"#1d150e")}" aria-label="${esc(x.n+", tecla "+(i+1)+". "+x.txt)}">
 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="rtHc${i}"><path d="${BLOT}"/></clipPath></defs><path class="rtHbF" d="${BLOT}"/><path class="rtHbI" d="${HICO[x.ico]||HICO.aro}"/><rect class="rtHbR" x="0" y="0" width="64" height="0" clip-path="url(#rtHc${i})"/><path class="rtHbM" d="${BLOT}"/></svg>
-<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${x.tipo==="hechizo"?"Hechizo · "+x.coste+" de Poder":"Habilidad · recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
-  P.innerHTML=m.pwMax?"<span>Poder</span>"+GOTA.repeat(m.pwMax):""}
+<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${x.tipo==="hechizo"?"Hechizo · "+x.coste+" de Poder":"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+"recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
+  P.innerHTML=m.pwMax?"<span>"+PN+"</span>"+GOTA.repeat(m.pwMax):"";P.classList.toggle("rabia",!!m.rabia);P.classList.toggle("ki",!!m.ki)}
  B.hidden=false;P.hidden=!m.pwMax;
- m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=1?String(Math.ceil(x.cd)):"",st=x.estado+(x.activa>0?" act":"");
+ m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=900?"—":x.cd>=1?String(Math.ceil(x.cd)):"",   /* «una vez por salida» ya gastada: una raya, no 9999 */st=x.estado+(x.activa>0?" act":"");
   if(b.dataset.e!==st){b.dataset.e=st;b.classList.toggle("act",x.activa>0)}
   if(b.dataset.a!==al){b.dataset.a=al;b.querySelector(".rtHbR").setAttribute("height",al)}
   if(b.dataset.s!==sg){b.dataset.s=sg;b.querySelector("em").textContent=sg}});
  if(m.pwMax){const n=Math.floor(m.pw+1e-6),fr=Math.round((m.pw-n)*8)/8,pv=n+"/"+fr;
   if(pv!==podV){podV=pv;const G=P.querySelectorAll("svg");for(let i=0;i<G.length;i++)G[i].style.setProperty("--l",i<n?1:i===n?fr*.6:0);
-   P.title="Poder "+n+" de "+m.pwMax}}}
+   P.title=(m.rabia?"Rabia ":m.ki?"Ki ":"Poder ")+n+" de "+m.pwMax}}}
 /* fase 6c: cinturón de consumibles (Q, E, R, F) y estados del héroe. m = RTS.modelo() */
 let cinV="",estV="";
 function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");

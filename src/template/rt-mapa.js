@@ -57,7 +57,7 @@ function marcas(est){const L=[],O=est.obj;
   else if(d.tipo==="marcados"){if(!tenue)for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)L.push([b.x,b.y,"encargo"])}
   else if(d.x!=null)L.push([d.x,d.y,enc?"encargo":d.asp==="estandarte"?"estandarte":d.tipo==="aguantar"?"templo":"punto",tenue])}
  for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
- if(O.salida&&O.salida.activa)L.push([O.salida.x,O.salida.y,"salida"]);
+ if(O.salida&&(O.salida.activa||RTB.atajo(est)))L.push([O.salida.x,O.salida.y,"salida"]);   /* árbol · Atajo: se ve desde el principio */
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
  return L}
 function icono(q,tipo,x,y,k,tenue){q.save();q.translate(x,y);q.scale(k,k);q.lineCap=q.lineJoin="round";if(tenue)q.globalAlpha=.45;

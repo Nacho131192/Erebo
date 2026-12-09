@@ -139,8 +139,8 @@ console.log("\n7b · Dones repetibles y ocho dones nuevos (2026-12-07)");
     prueba("Eco del golpe no se ofrece cuando ya está en su tope (4 veces = 60 %)", n === 0, n + " ofertas con Eco"); }
   { const x = arena(951), h = x.heroe; h.hp = h.hpMax = 1000; da(x, "piel"); const hp0 = h.hp; M.RTS.pone(x, h, "enfermo", 99); for (let i = 0; i < 30 * 15 && h.hp === hp0; i++) M.paso(x, {});
     prueba("Piel de corteza rebaja también el daño de Enfermo (5 → 4,5)", cerca(hp0 - h.hp, R.COMBATE.danoEnemigo * .9, 1e-9), String(hp0 - h.hp)); }
-  { const x = arena(952, M.heroe({prof: "Bardo"})); da(x, "rec"); const m = M.RTH.modelo(x), hb = m && m.L.find(q => q.tipo === "habilidad");
-    prueba("La ficha de la habilidad enseña la recarga con Memoria viva (20 → 18)", hb && cerca(hb.rec, 18, 1e-9), hb && String(hb.rec)); }
+  { const x = arena(952, M.heroe({prof: "Bardo", arbol: {p: {ca4: 1}}})); da(x, "rec"); const m = M.RTH.modelo(x), hb = m && m.L.find(q => q.n === "Canción de salud");   /* 2026-12-09: el bardo (cuervo) ya usa su árbol */
+    prueba("La ficha de la habilidad enseña la recarga con Memoria viva (12 → 10,8)", hb && cerca(hb.rec, 10.8, 1e-9), hb && String(hb.rec)); }
   prueba("Pozo hondo no se ofrece a un héroe sin Poder", ofrecidos(guerrero, "pozo") === 0 && ofrecidos(brujo, "pozo") > 0);
   prueba("Memoria viva no se ofrece sin habilidades", ofrecidos(sinHab, "rec") === 0 && ofrecidos(bardo, "rec") > 0);
   { const e = arena(41), b = pon(e, "errante"); da(e, "dan"); const hp0 = b.hp; M.RTC.hiere(e, b, 1, 1, 0);
@@ -154,14 +154,12 @@ console.log("\n7b · Dones repetibles y ocho dones nuevos (2026-12-07)");
     prueba("Sangre lenta: vida base 90 → +9 en 60 s", Math.abs(h.hp - hp0 - 9) < .1, (h.hp - hp0).toFixed(2));
     h.hp = h.hpMax; for (let i = 0; i < 90; i++) M.paso(e, {});
     prueba("Sangre lenta nunca pasa de la vida máxima", h.hp === h.hpMax); }
-  { const e = arena(44, M.heroe({prof: "Bardo"})), h = e.heroe; da(e, "rec"); pon(e, "errante", 60, 0); M.paso(e, {hab: 0});
-    prueba("Memoria viva: recarga 20 → 18", cerca(h.todas[0].cd, 18, 1e-9), String(h.todas[0].cd)); }
+  { const e = arena(44, M.heroe({prof: "Bardo", arbol: {p: {ca4: 1}}})), h = e.heroe; da(e, "rec"); pon(e, "errante", 60, 0); const i = h.hab.findIndex(s => s.d.arb === "ca4"); M.paso(e, {hab: i});
+    prueba("Memoria viva: recarga 12 → 10,8 (Canción de salud)", i >= 0 && cerca(h.hab[i].cd, 10.8, 1e-9), String(i >= 0 && h.hab[i].cd)); }
   { const e = brujo(45), h = e.heroe, p0 = h.pwMax; da(e, "pozo");
     prueba("Pozo hondo: +10 % del Poder máximo, en enteros (5 → 6, al menos +1)", p0 > 0 && h.pwMax === p0 + 1 && Number.isInteger(h.pw), p0 + " → " + h.pwMax); }
-  { const e = brujo(49), h = e.heroe, b = pon(e, "errante", 60, 0); da(e, "rec"); const hs = h.todas.filter(s => s.d.tipo === "hechizo"); h.pw = h.pwMax = 20;
-    const i = h.hab.findIndex(s => s.d.tipo === "hechizo" && !s.d.alc ? true : (s.d.tipo === "hechizo")); const u = h.hab[i];
-    M.paso(e, {hab: i}); const otro = hs.find(s => s !== u);
-    prueba("Memoria viva acorta también un hechizo (recarga común 1,5 → 1,35) y la comparte", hs.length > 1 && u.cd > 0 && cerca(u.cd, u.d.rec * .9, 1e-9) && cerca(otro.cd, u.d.rec * .9, 1e-9), u.cd + " / " + (otro && otro.cd)); }
+  { const e = arena(49, M.heroe({prof: "Brujo", arbol: {p: {pc7: 1}}})), h = e.heroe; pon(e, "errante", 60, 0); da(e, "rec"); const i = h.hab.findIndex(s => s.d.arb === "pc7"); M.paso(e, {hab: i});   /* 2026-12-09: sin hechizos, con árbol */
+    prueba("Memoria viva acorta también las del brujo (Pacto de sabiduría 12 → 10,8)", i >= 0 && cerca(h.hab[i].cd, 10.8, 1e-9), String(i >= 0 && h.hab[i].cd)); }
   prueba("Números del jugador con coma y un decimal", R.fmt(4.5) === "4,5" && R.fmt(5) === "5" && R.fmt(4.4999) === "4,5");
   { const t = k => { const e = arena(46), h = e.heroe; if (k) da(e, "saqueo"); e.cofres = [{x: h.x, y: h.y, abierto: 0, prog: 0, vuelve: 0}]; e.dones.cola = 0; let n = 0; while (!e.cofres[0].abierto && n < 200) { M.paso(e, {}); n++; } return n / 30; };
     const t0 = t(0), t1 = t(1);

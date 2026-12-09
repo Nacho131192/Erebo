@@ -42,7 +42,7 @@ function velB(est,e){const E=RTR.ESTADOS;if(e.para||e.aClavo>0||tiene(e,"aturdid
  const c=est.cons;if(c)for(const z of c.zonas)if(z.tipo==="grasa"&&(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)<z.r*z.r){k*=E.grasa;break}
  return k}
 /* a quién persiguen los Borrados: el héroe o, si hay, el señuelo */
-function blancoIA(est){const s=est.cons&&est.cons.sen;if(s){if(!s.ent)return s;if(!s.ent.muerto)return s.ent}return est.heroe}
+function blancoIA(est){const s=est.cons&&est.cons.sen;if(s){if(!s.ent)return s;if(!s.ent.muerto)return s.ent}return RTB.oculto(est)||est.heroe}   /* árbol · Manto umbrío: van a donde la vieron */
 /* ---------- habilidades de enemigo archivadas ---------- */
 function alHerir(est,e,carga){const L=(e.rg||{}).hab;if(!L)return;const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe;
  for(const n of L){const d=A[n];if(!d||(d.al!=="herir"&&!(d.al==="carga"&&carga)))continue;if(est.azar()<(d.prob||1))pone(est,h,d.estado,d.seg)}}

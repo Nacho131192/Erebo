@@ -23,7 +23,7 @@ const RTH=(()=>{
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const texto=(d)=>String(d.txt||"").replace(/\{r\}/g,RTR.HABIL.ronda).replace(/\{p\}/g,RTR.HABIL.proxima);
 /* todo lo que este héroe podría llevar: su habilidad de clase y, si es Lanzador, los hechizos de su lista */
-function lista(f){if(RTB.esPal(f))return RTB.activas(f);   /* 2026-12-07 (Nacho): el paladín solo usa las de su árbol (rt-arbol.js): ni la de clase de antes ni hechizos */
+function lista(f){if(RTB.arbolDe(f))return RTB.activas(f);   /* 2026-12-07 (Nacho): el paladín solo usa las de su árbol (rt-arbol.js): ni la de clase de antes ni hechizos. 2026-12-09: igual el orco y la elfa (todo héroe con árbol propio) */
  const L=[],H=RTR.HABILIDADES;
  let n=(f.habs||[]).find(x=>H[x]),prestada=0;
  if(!n){n=Object.keys(H).find(k=>H[k].clase===f.clase);prestada=1}
@@ -68,9 +68,9 @@ function impactos(est,o,t,ap){const h=est.heroe,C=RTR.COMBATE,az=est.azar,U=o.le
 function pone(h,b){h.buffs=h.buffs.filter(x=>x.n!==b.n);h.buffs.push(b)}
 function usa(est,i){const h=est.heroe,s=h.hab[i],HB=RTR.HABIL,C=RTR.COMBATE;if(!s)return;const d=s.d,hech=d.tipo==="hechizo";
  if(s.cd>0){nota(est,"en recarga");return}
- if(d.coste&&h.pw<d.coste){nota(est,"sin Poder");return}
+ if(d.coste&&h.pw<d.coste&&!(d.arb&&RTB.gratisYa(est))){nota(est,h.rabia?"sin Rabia":h.ki?"sin Ki":"sin Poder");return}   /* árbol: Infierno del Cambio y Pacto eterno las dejan gratis */
  /* las del árbol las resuelve rt-arbol.js: si no hay blanco, ni se paga ni se recarga */
- if(d.arb){if(!RTB.usa(est,d))return;if(d.coste)h.pw-=d.coste;s.cd=RTB.recarga(est,s);h.golpe=1;est.hab.ver++;RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,"habilidad",h.x,h.y);return}
+ if(d.arb){if(!RTB.usa(est,d))return;if(d.coste)h.pw=Math.max(0,h.pw-RTB.pago(est,d));   /* árbol: lo que cuesta de verdad (Suerte apañada, Sin precio, Fervor, Mareas del caos…) */s.cd=RTB.recarga(est,s);h.golpe=1;est.hab.ver++;RTC.texto(est,h.x,h.y-h.r-22,d.n,"hab");RTC.son(est,"habilidad",h.x,h.y);return}
  /* lo guardado para «el próximo hechizo» solo se gasta en uno que lo aproveche: la Penetración, en uno con impactos; el alcance, en uno con alcance */
  const conImp=d.ef.some(o=>o.k==="impactos"),pr=hech?h.buffs.filter(b=>(b.hechAp&&conImp)||(b.hechAlc&&d.alc)||b.hechPoder):[];
  let t=null;if(d.alc){t=blanco(est,(d.alc+(hech&&h.eq?h.eq.spellRange||0:0)+pr.reduce((a,b)=>a+(b.hechAlc||0),0))*C.pulgada,d.vista);if(!t){nota(est,"sin blanco");return}}
@@ -103,7 +103,7 @@ function paso(est,dt,ent){const h=est.heroe;if(!h.todas)return;
  h.bAcC=ac/6;h.bEsq=es/6;h.bAp=ap;h.bExtra=ex;h.kVel=kv;h.aura=h.buffs.length?h.buffs[h.buffs.length-1].tono:null}
 /* para la interfaz: Poder y estado de cada hueco */
 function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
- return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,L:h.hab.map(s=>{const d=s.d,act=h.buffs.find(b=>b.n===d.n);
+ return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,rabia:!!h.rabia,ki:!!h.ki,L:h.hab.map(s=>{   /* rabia: el orco llena la barra peleando (rt-arbol.js) */const d=s.d,act=h.buffs.find(b=>b.n===d.n);
   return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
 return{inicia,paso,modelo,rota,lista,texto,barra,clave,texto};

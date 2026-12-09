@@ -84,9 +84,10 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
  else if(s==="runas"){if(acc)return no("Los anillos y colgantes no admiten runas.");
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
   o.runas=runasDe(f);
-  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=RCOSTE[t];o.m={ling:0,ascua:t,esq:Math.max(0,t-2)};o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
+  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:0,ascua:t,esq:Math.max(0,t-2)};o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
  else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
-  o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25),ling:Math.max(1,f.t),ascua:f.t>=2?1:0};return o}
+  const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.max(1,f.t)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=2?1:0)+RTB.oficio(h,"i18")};return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
+ if(o.oro)o.oro=Math.max(0,Math.round(o.oro*(1-.05*RTB.oficio(h,"f1")-.1*RTB.oficio(h,"f12")-((s==="temple"||s==="reforja")?.15*Math.min(1,RTB.oficio(h,"ng17")+RTB.oficio(h,"la17")+RTB.oficio(h,"ep17")):0))));   /* + Manitas del gremio, Afinador, Maestro de armas (mejorar) */   /* árbol · Mano de herrero, Maestro de Varek's Hold */
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
   else if(M.ling<o.m.ling||M.ascua<o.m.ascua||M.esq<o.m.esq){o.ok=false;o.por="Faltan materiales: se ganan en las misiones o fundiendo piezas."}}
  return o}
@@ -177,8 +178,13 @@ function forjar(){const h=heroe(),z=h&&pieza(h);if(!z)return;const o=oferta(h,z,
   if(o.fundir){h.bag[z.i]=null;h.gold=(+h.gold||0)+o.da.oro;M.ling+=o.da.ling;M.ascua+=o.da.ascua;guarda();S.sel="";pinta();aviso(`${z.n} vuelve a ser metal.`);return}
   h.gold=(+h.gold||0)-o.oro;M.ling-=o.m.ling;M.ascua-=o.m.ascua;M.esq-=o.m.esq;
   if(z.src==="eq")quitaEq(h,z.n);else h.bag[z.i]=null;
-  if(!Array.isArray(h.yunque))h.yunque=[];h.yunque.push({n:o.res,de:z.n});S.sel="yq:"+(h.yunque.length-1);S.runa="";S.res={id:S.sel,tx:"Encargo aceptado"};
-  guarda();pinta();aviso(`${HERRERO} se queda con ${z.n}. Estará lista al volver de la próxima misión.`)};
+  /* árbol · Oficio: Temple afortunado (un grado más), Runa sin coste (devuelve los materiales) y Encargo urgente (listo al momento) */
+  let extra="";const fz=EQ.forja(z.n);
+  if(S.srv==="temple"&&fz&&fz.temple+2<=3&&Math.random()<.1*RTB.oficio(h,"f4")){o.res=EQ.hecha(fz.base,fz.t,fz.temple+2,fz.runas);extra=" Le ha salido un grado de temple de más."}
+  if(S.srv==="runas"&&Math.random()<.15*RTB.oficio(h,"f7")){M.ling+=o.m.ling;M.ascua+=o.m.ascua;M.esq+=o.m.esq;extra+=" La runa no ha gastado materiales."}
+  const urge=RTB.oficio(h,"f5")>0;
+  if(!Array.isArray(h.yunque))h.yunque=[];h.yunque.push(urge?{n:o.res,de:z.n,listo:1}:{n:o.res,de:z.n});S.sel="yq:"+(h.yunque.length-1);S.runa="";S.res={id:S.sel,tx:"Encargo aceptado"};
+  guarda();pinta();aviso(`${HERRERO} se queda con ${z.n}. ${urge?"Ya está lista: recógela.":"Estará lista al volver de la próxima misión."}${extra}`)};
  const g=q("#hrGran");if(g&&!matchMedia("(prefers-reduced-motion:reduce)").matches){g.classList.add("golpe");setTimeout(fin,900)}else fin()}
 function recoger(){const h=heroe(),z=h&&pieza(h);if(!z||z.src!=="yq"||!z.listo)return;
  if(typeof TAB==="undefined"||!TAB.cabe(h,z.n)){aviso(`La mochila de ${h.name} está llena.`);return}
