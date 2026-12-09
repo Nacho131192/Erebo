@@ -20,15 +20,15 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 ## 2. Cómo se construye la web
 
 - Página final: `src/pueblo-sin-nombre.html` (generada; **no editar a mano**). `index.html` solo redirige.
-- Fuentes: `src/template/` → `final-tpl.html` (CSS+HTML+JS), `data.js`, `creador.js/.css`, `consumibles.js` (catálogo del cinturón, `CONS`), JSON de datos.
+- Fuentes: `src/template/` → `final-tpl.html` (CSS+HTML+JS), `creador.js/.css`, `consumibles.js` (catálogo del cinturón, `CONS`), JSON de datos.
 - Regenerar: `py src/template/build.py` (en Windows es `py`; en Linux `python3`).
 - **Los arreglos van en la plantilla y después se regenera.**
-- **La Puerta del hub abre el motor en tiempo real** (`#exped`, selector rápido de mapas; 2026-12-04); las campañas, desde un enlace de ese selector.
-- Vistas: `#hub` (Varek's Hold, primera pantalla; la pantalla de carga se quitó el 2026-12-06) → `#camp` campañas → `#home` selector de misiones → `#mis` misión. El tablero virtual (`#tv`) se quitó de main el 2026-12-09 (sigue en la rama `motor-tablero-por-turnos`). Navegación `NAV("hub"|"camp"|"home"|"m1")`. Héroes: solo desde la Taberna del hub.
-- **Mesa de juego (`#panel`) fuera del proyecto, oculta pero NO se borra** (ni en limpiezas de código sin uso): preguntar antes a Nacho.
+- **La Puerta del hub abre el motor en tiempo real** (`#exped`, selector rápido de mapas; 2026-12-04).
+- Vistas: `#hub` (Varek's Hold, primera pantalla) y sus lugares: Taberna, Tienda, Herrería, Puerto, Muro, Filo y `#exped`. Navegación `NAV("hub"|…)`. Héroes: solo desde la Taberna del hub.
+- **El sistema de juego se está rediseñando** (Nacho, 2026-12-10). Fuera de main: el tablero virtual (`#tv`, 2026-12-09) y la Mesa de juego (`#panel`) con su tablero táctico, la página de misión (`#mis`), el mapa de misiones (`#home`) y el selector de campañas (`#camp`) (2026-12-10). Todo sigue en la rama `motor-tablero-por-turnos`. Las láminas del selector de campañas **se conservan** en el repo aunque nada las cargue (dónde están: `docs/notas/web-diseno.md`, última sección).
 - Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`). El motor en tiempo real se pinta con `src/img/rt/` (`rt-pintura.js`); **sus figuras y decorado salen de Pollinations, nunca dibujados por código**.
 - Artefacto principal: https://claude.ai/artifact/KqZJgnaBrhxonFkHZJyCFL
-- Capturas: `tools/captura.sh`, `tools/vista-camp.sh`, `tools/vista-mapa.sh` (Edge sin cabeza o Playwright).
+- Capturas: `tools/captura.sh` (Edge sin cabeza o Playwright).
 
 ## 3. Fuentes de verdad
 
@@ -54,9 +54,8 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 |---|---|
 | Reglas OPR y de la casa (Alertness, oleadas, XP, Heraldo…) | `docs/notas/reglas.md` |
 | Lore y misiones de la campaña | `docs/notas/campana-lore.md` |
-| Selector de campañas, mapa de misiones, ficha-contrato, página de misión, móvil, láminas | `docs/notas/web-diseno.md` |
-| Mesa de juego (`#panel`) | `docs/notas/mesa.md` |
-| Tablero virtual (quitado de main; rama `motor-tablero-por-turnos`) | `docs/notas/tablero-virtual.md` (histórica) |
+| Diseño de la web, hub, Taberna, Supabase, móvil, láminas | `docs/notas/web-diseno.md` |
+| Mesa de juego, campañas, misiones y tablero virtual (quitados de main; rama `motor-tablero-por-turnos`) | `docs/notas/mesa.md`, `docs/notas/tablero-virtual.md` (históricas) |
 | Historial, imágenes (Pollinations), seguimiento | `docs/notas/historial.md` |
 | Reglas permanentes de Nacho (estilo, imágenes gratis, open source, ejército Borrados, mapa) | `docs/notas/memoria-claude.md` |
 
@@ -64,10 +63,10 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 
 ## 5. Datos clave rápidos
 
-- Seis misiones; solo la 1 («El pueblo vacío») está jugable. Jefe de la campaña: el Umbral; su segundo: el **Heraldo**.
+- Seis misiones (en `docs/`; ya no hay página de misión en la web). Jefe de la campaña: el Umbral; su segundo: el **Heraldo**.
 - Objetivo principal: **dos rastros** (no tres). Secundario: **Contener el Olvido**.
 - Dificultades: Principiante, Intermedio, Experto, Legendario, Abisal (bloqueada).
-- `localStorage`: `psn-m1-v2` (mesa), `psn-heroes-v1`, `psn-army-v1`, `psn-m1-read`, `psn-map-seen2`, `psn-all-open`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real).
+- `localStorage`: `psn-heroes-v1` (y `psn-heroes-seed`, `psn-heroes-retirados-v1`), `psn-tienda-v1`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real).
 - Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con usuario y contraseña en la Taberna; alta por la Edge Function `registro`); detalle en `docs/notas/web-diseno.md` §14.
 
 ## 6. Estado de la sesión y contexto
