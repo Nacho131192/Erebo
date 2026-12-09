@@ -1,9 +1,9 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-## HECHO (SIN SUBIR) · Cuenta del jugador con usuario y contraseña (9-12-2026, portátil)
+## HECHO Y SUBIDO (7e64fa9) · Cuenta del jugador con usuario y contraseña (9-12-2026, portátil)
 - **Decisión de Nacho:** la cuenta de Supabase pasa de correo (enlace mágico) a usuario y contraseña.
 - Tocados: `src/template/nube.js` (`NUBE.entrar(usuario,clave,nuevo)`, `NUBE.usuario` en vez de `NUBE.correo`), `taberna.js` (formulario Usuario/Contraseña con «Entrar» y «Crear cuenta»), `taberna.css`, y nueva Edge Function `supabase/functions/registro/index.ts` (**ya desplegada** en el proyecto). Detalle en `docs/notas/web-diseno.md` §14.
-- **Comprobado en local:** crear cuenta, entrar, contraseña mala y usuario repetido; la cuenta de prueba se borró. Falta: subir a GitHub cuando Nacho lo pida; no hay recuperación de contraseña.
+- **Comprobado en local:** crear cuenta, entrar, contraseña mala y usuario repetido; la cuenta de prueba se borró. Subido. No hay recuperación de contraseña.
 
 ## HECHO Y SUBIDO (7b5c35f) · Reajuste completo del equipo (9-12-2026)
 - Plan de Nacho: rehacer las estadísticas de todo el equipo (armas, armaduras, escudos, amuletos y accesorios) conservando los nombres. Empieza por las armas.
