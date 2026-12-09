@@ -14,7 +14,7 @@ const SEATS=[890,680,1100,470,1310],SUELO=738,ALTO=452,PLACA=602;
 const TALLA={paladin:1,orco:1.3,enana:.84,saurio:1.06,elfa:.97,rata:.82,druida:1.12,mago:.95,demonio:1.02,brujo:1,cuervo:.93,forjado:1.16};
 const FIRE=[[405,470,80],[895,462,95],[590,478,55],[1112,478,60],[1302,478,60],[910,112,120],[440,168,95],[1512,216,95]];
 let visto=null;
-let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="regla",delArm=false;
+let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="comb",delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
 /* Raza en singular para la ficha («Elfos silvanos» → «Elfo silvano»); el dato guardado no cambia. */
@@ -125,7 +125,7 @@ const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"]
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
 const ROM=["","I","II","III","IV","V"];
-const LTABS=[["regla","Reglas"],["hab","Habilidades"],["comb","Combate"]];
+const LTABS=[["comb","Combate"]];   /* 2026-12-09 (Nacho, limpieza): fuera las pestañas «Reglas» y «Habilidades» (eran del tablero por turnos) */
 let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
@@ -232,12 +232,12 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
 
 /* Reglas, habilidades y equipo inicial con su explicación (y el perfil de cada arma). */
 /* PESTAÑA «COMBATE» (2026-12-08, Nacho): equipar y desequipar las habilidades que se llevan a las teclas 1 a 4 del motor en tiempo real.
-   Solo salen las que el héroe tiene de verdad: su habilidad de clase, sus hechizos y las del árbol con puntos (RTH.lista). Se guarda en h.arbol.barra. */
+   Solo salen las que el héroe tiene de verdad: su dote y las del árbol con puntos (RTH.lista). Se guarda en h.arbol.barra. */
 function barraDe(h){try{const f=RTC.ficha(h),L=RTH.lista(f),B=RTH.barra(f,L);return{L,B}}catch(e){return{L:[],B:[]}}}
 function combate(h){const{L,B}=barraDe(h),man=!!(h.arbol&&h.arbol.man);
  if(!L.length)return`<p class="fhNone">Todavía no tiene habilidades de combate. Gasta puntos en el árbol de habilidades.</p>`;
  return`<p class="fhNote" style="margin:0 0 6px">${man?"Llevas las que tú has elegido":"Sin elegir: lleva las cuatro primeras"}. Máximo 4; van a las teclas 1 a 4 en este orden.</p>`+L.map(d=>{const i=B.indexOf(d),on=i>=0,k=RTH.clave(d);
-  return`<div class="fhIt"><b>${on?`<span style="color:#8a2a35">${i+1} · </span>`:""}${esc(d.n)} <span>${d.tipo==="hechizo"?"Hechizo":d.arb?"Árbol":"Clase"}${d.coste?(RTB.arbolDe(h)==="orco"?" · Rabia ":" · Poder ")+d.coste:""}</span></b><p>${esc(RTH.texto(d))}</p>
+  return`<div class="fhIt"><b>${on?`<span style="color:#8a2a35">${i+1} · </span>`:""}${esc(d.n)} <span>Árbol${d.coste?(RTB.arbolDe(h)==="orco"?" · Rabia ":" · Poder ")+d.coste:""}</span></b><p>${esc(RTH.texto(d))}</p>
 <button class="tbEqH" type="button" data-tb="hab" data-k="${esc(k)}" aria-pressed="${on}" ${!on&&B.length>=4?"disabled":""}>${on?"Desequipar":B.length>=4?"Barra llena":"Equipar"}</button></div>`}).join("")}
 function equipa(h,k){if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};
  if(!h.arbol.man){h.arbol.barra=barraDe(h).B.map(RTH.clave);h.arbol.man=1}   /* primera vez: parte de lo que llevaba */
@@ -305,7 +305,7 @@ function repaint(){const E=el(),a=document.activeElement,ds=a&&a.dataset||{},key
 function size(){const E=el();if(!E||cur<0)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal"),S=C.querySelector(".fhSt");if(!S)return;
  const cs=getComputedStyle(M),w=M.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),hh=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const s=Math.max(.3,Math.min(w/FW,hh/FH,1.25));S.style.transform=`scale(${s.toFixed(4)})`;C.style.width=Math.floor(FW*s)+"px";C.style.height=Math.floor(FH*s)+"px"}
-function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){tabK="regla";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
+function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){tabK="comb";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
  E.querySelector(".tbCard").innerHTML=card(i);size();E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  M.classList.add("on");M.setAttribute("aria-hidden","false");
  requestAnimationFrame(()=>{const b=E.querySelector(".tbCard .tbX");if(b)b.focus({preventScroll:true})})}
@@ -382,6 +382,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.querySelector(".tbImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>!(x.g==="hab"&&RET.includes(x.n)));if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
+try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
 return{ico,iniFix,build,fit,paint,leave,levelUps,pend,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0,show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

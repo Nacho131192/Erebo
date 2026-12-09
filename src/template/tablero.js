@@ -82,7 +82,7 @@ function heroOf(gh){let h=HS[gh.hi];if(!h||h.name!==gh.n){const i=HS.findIndex(x
    del creador en español). Habilidades de clase, comunes y dotes: docs/heroes-campana.md (tools/extraer-habilidades.py →
    habilidades-base.json). Reglas especiales: el resumen del creador (HC.rg, consultado en el creador de héroes) y RX, que completa las del
    reglamento (Core Rules v2.1.0) que aquel no trae. Lo que no está en ninguna parte se dice sin inventarlo. */
-const SKD=%%SK_DATA%%;
+const SKD=%%SK_DATA%%;   /* 2026-12-09 (Nacho, limpieza): catálogo vacío en main; habilidades-base.json y hechizos.json viven en la rama motor-tablero-por-turnos */
 const GLOS=%%GLOS%%;
 const SPELLS=%%SPELLS%%;
 const RX={
@@ -2776,7 +2776,8 @@ function act(k,b){const ds=b&&b.dataset||{};
   gh.act=1;const h=heroOf(gh);h.pw-=3;gh.ex=true;gh.exOpen=true;hfSync();log(`${h.name} gasta 3 de poder para una acción extra.`,"hr");break}
  case"toheroes":toHeroes();break;
  case"hero":{const i=+ds.i,gh=G.heroes[i],a=actor(gh.id);if(G.phase!=="heroes"||!a||a.ko()||gh.act===2||(G.cur>=0&&G.cur!==i))return;if(G.cur===i)break;G.cur=i;G.act=null;U.dest=null;U.sel=gh.id;const first=!gh.stc;gh.act=1;if(first)heroStart(gh);if(actor(gh.id).ko()){endAct(gh)}else if(first&&(G.ter||[]).some(z=>z.k==="dan")){U.busy=true;paint();danRoll(gh.id,null).then(()=>{U.busy=false;save();paint()})}else if(first&&has(actor(gh.id),"Wave-Step")){const v=d3();G.act={k:"adv",st:"move",free:true,lim:v,wi:0};log(`${heroOf(gh).name} puede moverse hasta ${v}″ más al activarse (Cresta veloz).`,"hr")}break}
- case"rally":{const gh=G.heroes[G.cur],h=heroOf(gh);h.st=h.st.filter(s=>s!=="at");log(`${h.name} pasa la activación quieto y deja de estar Aturdido.`,"hr");hfSync();endAct(gh);break}
+ case"rally":{const gh=G.heroes[G.cur],h=heroOf(gh);h.st=h.st.filter(s=>s!=="at");log(`${h.name} pasa la activación quieto y deja de estar Aturdido.`,"hr");hfSync();endAct(gh);break}
+
  case"act":{const gh=G.heroes[G.cur],a=actor(gh.id),h=a.h,kk=ds.k;
   if(kk!=="rest"&&ACOST[kk]>freeA(gh)){toast(usedA(gh)>=2&&canExtra(gh)?"Marca primero la acción extra (3 de poder).":freeA(gh)<=0?"No le quedan acciones en esta activación.":`Esa acción necesita ${ACOST[kk]} acciones.`);return}
   gh.exOpen=false;gh.advShot=false;

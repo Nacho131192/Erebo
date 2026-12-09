@@ -555,3 +555,7 @@ Todo **de la casa** y provisional. Lógica en `rt-ruta.js` (RTRU), pantallas en 
 - **Cobro:** volver o terminar, 100 %; caer con la principal de la zona cumplida o repitiendo, 50 %; caer sin cumplirla, 0 %. Los dones se pierden siempre. No se guarda a medias: salir al hub lo pierde todo.
 - **Pruebas:** `node tools/prueba-ruta.mjs`.
 - **Sin hacer:** más jefes para los finales, fuerza del Heraldo según la profundidad, habilidades de «una vez por salida» que duren toda la expedición, partida diaria, equilibrio de cifras.
+
+## Limpieza de habilidades antiguas (2026-12-09)
+Nacho pidió borrar en `main` todo lo que no es de los árboles; lo anterior queda en la rama `motor-tablero-por-turnos`. Fuera `RTR.HABILIDADES` y `RTR.HECHIZOS` (`rt-reglas.js`); `RTH.lista` devuelve solo `RTB.activas(f)`. Los héroes ya no guardan reglas, dote de clase ni habilidades de salida en `h.sk` (solo armas). Sigue en pie, sin usar, el intérprete de efectos antiguos de `rt-habilidades.js`. Las pruebas de Node no se pasaron en el portátil (no hay Node).
+Segunda pasada el mismo día: borrado también el intérprete de efectos antiguos de `rt-habilidades.js` (ahora `usa` solo llama a `RTB.usa`, `RTB.pago` y `RTB.recarga`), las marcas a los Borrados (`e.marca`, `mDef`, `mLi`) y las recargas `HABIL.rec`, `recVida`, `recHechizo` y `proxima`. Probado solo en el navegador; faltan las pruebas de Node.

@@ -148,8 +148,6 @@ const rk=n=>n.replace(/\(.*\)/,"").trim();
 const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};
 function rtext(label){const g=RG[rk(label)];return g?{n:label,en:g[0],t:g[1].replace(/\{x\}/g,rv(label)||"X")}:{n:label,en:"",t:"Todavía sin descripción."}}
 
-const COMUN_INI=[{"n": "Descanso de batalla", "en": "Battle Rest", "a": "Fuerza (Fue)", "t": "El Héroe recupera D3+1 de Poder."}, {"n": "Protector", "en": "Protector", "a": "Fuerza (Fue)", "t": "El Héroe obtiene +1 en las tiradas de Def hasta el final de la ronda."}, {"n": "Toque curativo", "en": "Curing Touch", "a": "Destreza (Des)", "t": "El Héroe pierde un estado. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Concentración", "en": "Concentrate", "a": "Destreza (Des)", "t": "El Héroe sufre 1 herida y obtiene +2 en su próxima tirada de atributo."}, {"n": "Toque sanador", "en": "Healing Touch", "a": "Voluntad (Vol)", "t": "El Héroe recupera D3 heridas. En su lugar, el efecto puede aplicarse a otro Héroe a 3\" o menos."}, {"n": "Inspeccionar", "en": "Inspect", "a": "Voluntad (Vol)", "t": "El Héroe puede revelar una ficha de Búsqueda en línea de visión y a 9\" o menos, y puede modificar en +1/-1 la tirada para ver qué contiene."}];
-const allSkills=c=>c.skills.concat(COMUN_INI);
 
 /* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
 let TEX=false;
@@ -262,7 +260,6 @@ function ficha(){
     <h2>${esc(h.n)}</h2><p class="sub">${esc(h.raza)} · ${esc(h.cls)}</p><p class="lema">${esc(h.lema)}</p>
     <dl class="dz-dl"><dt>Vida</dt><dd><span class="vd">${vida(h)*10}</span></dd>
      <dt>Cuerpo a cuerpo</dt>${arma(h.cu)}<dt>A distancia</dt>${arma(h.di)}
-     <dt>Regla</dt><dd>${h.reglas.map(r=>`<button type="button" class="htg" data-tip="${esc(r)}" aria-expanded="false">${esc(r)}</button>`).join(" · ")}</dd>
      <dt>Papel</dt><dd>${esc(h.rol)}</dd></dl>
     ${ya?`<p class="aviso">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="aviso">La compañía está completa: cinco héroes.</p>`:""}
    </div>
@@ -344,9 +341,8 @@ function buildHero(h,nombre){
   const c=clase(h),r=SRC[h.src],t0=r.types[0],m=mods(c),hp=vida(h);
   const s=statsFor({cal:t0.cal,def:t0.def,tough:hp},c);
   const sk=[];
-  h.reglas.concat(m.lanz?["Lanzador(1)"]:[]).forEach(x=>sk.push({g:"regla",n:x,k:"",d:rtext(x).t}));
-  if(c.feat)sk.push({g:"regla",n:c.feat.n,k:"Dote de clase",d:c.feat.t});
-  allSkills(c).slice(0,m.hab).forEach(k=>sk.push({g:"hab",n:k.n,k:k.a.split(" ")[0],d:k.t}));   /* solo elige el nombre: las de salida van solas */
+  /* 2026-12-09 (Nacho, limpieza): el héroe ya no lleva reglas, dote de clase ni habilidades de salida de antes (eran del tablero por turnos;
+     están en la rama motor-tablero-por-turnos). Sus habilidades son las de su árbol. Aquí solo quedan sus armas. */
   const arma=a=>{const p=a[1].split(",").map(x=>x.trim()).filter(x=>!/^A\d+$/.test(x)&&!/"$/.test(x));
     sk.push({g:"equipo",n:a[0],k:a[1],d:p.map(x=>{const g=rtext(x);return g.n+": "+g.t}).join(" ")})};
   arma(h.cu);if(h.di[1])arma(h.di);

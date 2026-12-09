@@ -3,7 +3,7 @@
 Izquierda: armaduras y escudos · Centro: armas · Derecha: amuletos y accesorios. Entre dos secciones queda un hueco
 (una puerta con cortina a la trastienda) para el vendedor, que va detrás del mostrador sin tapar ninguna estantería.
 La sala se genera vacía; el vendedor se pinta después dentro de la lámina elegida (fase «vend»).
-Referencia de estilo: la lámina de la Taberna (src/img/taberna/sala.jpg).
+Referencia de estilo: la lámina de la Taberna (src/img/taberna/mesa.jpg; hasta el 2026-12-09, la sala antigua).
 Uso (desde Erebo): py tools/tienda-laminas.py [--solo izq,der] [--seeds 11,23] [--ref ruta]
 Salida: assets/pruebas/tienda-<clave>_flux.2-klein-4b_s<semilla>.jpg  (bocetos: no se suben a GitHub)
 """
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-REF = "src/img/taberna/sala.jpg"
+REF = "src/img/taberna/mesa.jpg"   # 2026-12-09: la sala antigua se borró
 
 ESTILO = ("Ink and watercolor illustration in exactly the same technique and palette as the reference image: confident dip-pen "
           "ink contours, loose wet-in-wet deep indigo and slate washes in the shadows, granulating pigment, soft bleeding edges, "

@@ -342,7 +342,6 @@ function figura(e,alfa,t,libre){const f=ASPECTO[e.asp];if(!f)return;   /* libre:
   /* fase 5: marcado por una habilidad */
   if(e.estC){c.strokeStyle=e.estC;c.globalAlpha=.8;c.lineWidth=2.6;c.beginPath();c.arc(0,0,20*z,0,TAU);c.stroke()}   /* 6c: estado */
   if(e.enc){c.strokeStyle="#8a1c12";c.globalAlpha=.85;c.lineWidth=2.6;c.setLineDash([4,5]);c.beginPath();c.arc(0,0,27*z,0,TAU);c.stroke();c.setLineDash([])}   /* fase 8: señalado por un encargo */
-  if(e.marca>0){c.strokeStyle="#4b3a6e";c.globalAlpha=Math.min(.85,e.marca);c.lineWidth=2.2;c.setLineDash([6,5]);c.beginPath();c.arc(0,0,24*z,0,TAU);c.stroke();c.setLineDash([])}
   c.restore();return}
  c.save();c.translate(x,y);if(e.esc)c.scale(e.esc,e.esc);f(e.px!=null?Object.assign({},e,{ang,t}):e);c.restore()}
 function pinta(est,alfa){

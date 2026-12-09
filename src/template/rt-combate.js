@@ -17,7 +17,7 @@
      · Con la barra y sin nadie en el arco, golpea o dispara al frente. En automático solo ataca si hay alguien.
    LOS BORRADOS pegan al tocar al héroe, cada uno a su ritmo. Tras recibir daño, el héroe tiene un respiro en el que nadie puede herirle.
    Cuando el héroe se queda sin vida, est.fin se rellena y la partida termina (la vista enseña la hoja final).
-   Fase 5: las habilidades (rt-habilidades.js) dejan en el héroe bAcC, bEsq, bAp y bExtra, y en los Borrados marca/mDef/mLi; aquí se aplican.
+   Fase 5: las habilidades (rt-habilidades.js) dejan en el héroe bAcC, bEsq, bAp y bExtra, aquí se aplican (las marcas a los Borrados se quitaron el 2026-12-09 con las habilidades de antes).
 
    FASE 6a · TRADUCCIÓN DE LAS REGLAS (todo de la casa). «+1» de tablero = un sexto (17 puntos). «6 natural al impactar» = uno de cada seis intentos.
    «Cargar» = el primer golpe tras RTR.REGLAS.cargaHeroe s sin golpear (héroe) o cargaEnemigo s sin tocar al héroe (Borrado).
@@ -84,7 +84,7 @@ const pEviB=(e,ap)=>e.evita!=null?tramo(e,ap):pEvi(e.def,ap);
 const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva*Math.max(0,1-RTR.COMBATE.penHeroe*(ap||0)):pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
 /* fase 5: Penetración que añaden las reglas y habilidades (mas, h.bAp), lo que evita de menos un Borrado marcado (e.mDef) y el punto débil del jefe:
    con «evita», son puntos de Penetración más en la misma escala; sin él, sextos de Defensa, como en el tablero */
-const eviB=(e,ap,mas)=>{const x=(mas||0)+(e.marca>0?e.mDef||0:0)+0;return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* el punto débil del jefe se quitó el 2026-12-06 (Nacho) */
+const eviB=(e,ap,mas)=>{const x=mas||0;return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* el punto débil del jefe se quitó el 2026-12-06 (Nacho) */
 /* valor de una regla en un arma: RG(w,"Letal") -> 3; 0 si no la tiene */
 const RG=(w,n)=>(w&&w.r&&w.r[n])||0;
 /* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"],r:{Certero:1}} */
@@ -168,7 +168,6 @@ function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,rg=e.rg||{};
  if(w.alc){if(c.pulso)pi+=1/6;if(q.hitFar&&c.dist>RTR.EQUIPO.francotirador*C.pulgada)pi+=1/6}
  if(c.carga&&(r.Estocada||r.Embestida)){pi+=1/6;mas++}
  /* fase 5: Luchador impredecible (marca): a suertes, +1 a impactar o Penetración +1 */
- if(!w.alc&&e.marca>0&&e.mLi){if(az()<.5)mas++;else pi+=1/6}
  if(w.alc&&rg.empireo&&!(r.Imparable||r.Ineludible)&&c.dist>RTR.REGLAS.empireo*C.pulgada)pi-=1/6;
  const u=az();if(!(u<pi))return 0;const seis=u<1/6;
  if(seis){if(r.Pinchar)mas+=r.Pinchar;if(r.Desgarrador||r["Tajo certero"])mas+=4}

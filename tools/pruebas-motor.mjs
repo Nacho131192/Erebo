@@ -52,7 +52,6 @@ console.log("\n3 · Penetración en escalera");
   prueba("Heraldo: 40 · 33 · 26 · 19 · 12 · 5 % y 0 con 6", gotJ.every((v, i) => cerca(v, espJ[i], 1e-9)), gotJ.map(pct).join(" · "));
   prueba("Un «+1 de Penetración» cuenta como un punto más (4 + 1 = 5)", cerca(M.RTC.eviB(B, 4, 1), M.RTC.eviB(B, 5, 0)));
   prueba("Penetración 5 templada a 6: el Borrado ya no evita nada", M.RTC.eviB(B, 5, 1) === 0);
-  prueba("La marca del Bardo (−2 a la Defensa) baja dos peldaños", cerca(M.RTC.eviB(Object.assign({}, B, {marca: 1, mDef: 2}), 0, 0), .192));
 }
 
 console.log("\n4 · La Penetración del Heraldo contra la Esquiva del héroe");

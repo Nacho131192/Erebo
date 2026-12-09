@@ -277,8 +277,8 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(h.dol>0&&!OPC.quieto){c.save();c.fillStyle=ROJO();c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
  if(h.inv>0)elipse(hx,hy,30,ROJO(),Math.min(.65,h.inv*1.5),2.6,[7,5]);
  if(h.aura)elipse(hx,hy,35,h.aura,.6,2.4);
- for(const b of est.borrados){if(b.muerto||!(b.enc||b.marca>0||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
-  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.marca>0)elipse(bx,by,b.r+11,"#4b3a6e",Math.min(.85,b.marca),2.2,[6,5]);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
+ for(const b of est.borrados){if(b.muerto||!(b.enc||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
+  if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
  /* 3 · lo que se levanta, de atrás hacia delante */
  DERECHO();const L=[];
  for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;const base=w[1]+w[3];
