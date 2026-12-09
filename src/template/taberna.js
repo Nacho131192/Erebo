@@ -1,22 +1,19 @@
-/* ---------- La Taberna de Varek's Hold (2026-11-30) ----------
-   Se entra desde el hub. Lámina img/taberna/sala.jpg (1792×768, vista alta con parroquianos; no incrustada: hay que subirla
-   junto a la página, igual que los héroes img/taberna/<dibujo>.png). Maqueta elegida por Nacho: lámina IV, ficha B (tablilla
-   central), asiento libre 2 (silueta de tinta), luz atenuada; dibujos de los héroes: ver «Asientos FIJOS» abajo
-   (docs/notas/web-diseno.md §11). Cinco asientos = máximo de la compañía (HF_MAX). Los héroes son los de HS (psn-heroes-v1).
-   La ficha del héroe es el «tríptico de armería» (2026-12-02; antes, la tablilla de 2026-11-30, en el historial de git): todos los
-   datos del héroe, lo equipado, el cinturón y la mochila; sin importar ni editar (decisión de Nacho), con «Eliminar héroe».
-   Asientos FIJOS (petición de Nacho, 2026-11-30): cada sitio tiene su propio dibujo, pintado dentro de la lámina (recorte de la
-   sala + flux.2-klein-4b, luego solo la figura con su sombra, al doble de resolución): 1 ogro en el banco de primer plano,
-   2 elfo en el banco de la mesita del fondo, 3 saurio apoyado en el poste del fondo (tapa al parroquiano que se apoya ahí), 4 elfo oscuro (Hilda) y 5 orco en los
-   taburetes de la barra.
-   El héroe i ocupa el asiento i sea cual sea su raza. [dibujo, x, y, ancho, alto] en px de la lámina (esquina de la capa);
-   el sexto valor es el alto de la silueta del asiento libre y el séptimo [x, y] el pie del letrero con el nombre (colocado a mano
-   para que los de Wakiisen/Legolas y los de la barra no se pisen). Si cambia la lámina, rehacer las capas (docs/notas/web-diseno.md §11). */
+/* ---------- La Taberna de Varek's Hold ----------
+   REHECHA EL 2026-12-09 (Nacho, maqueta «La mesa larga»): lámina nueva img/taberna/mesa.jpg (1792×768, mesa de banquete vista de
+   frente; Pollinations flux.2-klein-4b, guion assets/pruebas/taberna3/pintar.py; no incrustada: hay que subirla junto a la página).
+   Cada héroe alistado se sienta a la mesa: es su lámina de cuerpo entero (HC.full, img/heroes/diez/<fig>.png) con los pies en
+   SUELO, y encima va otra vez la lámina recortada a la mesa (.tbMesa, clip-path en taberna.css), que le tapa de cintura para abajo.
+   Cinco sitios = máximo de la compañía (HF_MAX); el primero en el centro y los demás hacia fuera. El nombre va en una placa de
+   latón en el canto de la mesa. Pulsar al héroe abre su ficha (el «tríptico de armería», más abajo); el sitio libre abre el creador.
+   TALLA (DE LA CASA, a ojo, para afinar): alto de cada raza respecto al humano; el orco, la bestia y el forjado son más grandes;
+   la rata y la enana, más pequeñas. Si cambia la lámina hay que rehacer el recorte de la mesa y estas medidas.
+   Antes (2026-11-30): sala.jpg con cinco asientos de dibujo fijo (banco-ogro, banco-elfo…); está en el historial de git. */
 const TAB=(()=>{
 const W0=1792,H0=768,VIS=[60,1732];
-const SEATS=[["banco-ogro",547,374,219,307,230,[612,378]],["banco-elfo",725.5,355,120,189,160,[800,350]],["columna-saurio",1016,296,117,209.5,180,[1072,290]],
- ["barra-elfo-oscuro",1241.5,356,177.5,252,200,[1296,350]],["barra-orco",1435.5,442,189.5,254,200,[1536,432]]];
-const FIRE=[[330,520,170]];
+const SEATS=[890,680,1100,470,1310],SUELO=738,ALTO=452,PLACA=602;
+const TALLA={paladin:1,orco:1.3,enana:.84,saurio:1.06,elfa:.97,rata:.82,druida:1.12,mago:.95,demonio:1.02,brujo:1,cuervo:.93,forjado:1.16};
+const FIRE=[[405,470,80],[895,462,95],[590,478,55],[1112,478,60],[1302,478,60],[910,112,120],[440,168,95],[1512,216,95]];
+let visto=null;
 let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="regla",delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
@@ -87,8 +84,9 @@ const GH='<svg class="tbGh" viewBox="0 0 100 160" preserveAspectRatio="xMidYMax 
 /* La tablilla es solo de lectura (petición de Nacho, 2026-12-01): sin botones para subir o bajar vida, poder, pociones ni oro, ni para marcar estados. */
 
 function html(){return`<div class="tbBg" aria-hidden="true"></div>
-<div class="tbStage"><img class="tbImg" src="img/taberna/sala.jpg" width="${W0}" height="${H0}" alt="">
-${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px"></i>`).join("")}<div class="tbDim" aria-hidden="true"></div><div class="tbSeats"></div></div>
+<div class="tbStage"><img class="tbImg" src="img/taberna/mesa.jpg" width="${W0}" height="${H0}" alt="">
+<div class="tbSeats"></div><div class="tbMesa" aria-hidden="true"></div>
+${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px"></i>`).join("")}<div class="tbDim" aria-hidden="true"></div><div class="tbPlates"></div></div>
 <div class="tbVig" aria-hidden="true"></div>
 <header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
@@ -97,16 +95,18 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
-function seats(){const L=heroes(),E=el(),n=L.length;
- const ord=SEATS.map((s,i)=>i).sort((a,b)=>(SEATS[a][2]+SEATS[a][4])-(SEATS[b][2]+SEATS[b][4]));
- E.querySelector(".tbSeats").innerHTML=ord.map(i=>{const[k,lx,ly,w,ht,hh,[px,py]]=SEATS[i],x=lx+w/2,y=ly+ht,h=L[i];
-  if(h){const ko=hfKo(h);
-   return`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${Math.round(y)}">
-    <button type="button" class="tbFig" data-tb="open" data-i="${i}" style="width:${w}px;height:${ht}px" aria-label="${esc(h.name)}: abrir su ficha"><img src="img/taberna/${k}.png" alt=""></button>
-    <i class="tbRim" style="width:${Math.round(ht*.9)}px;height:${Math.round(ht*.9)}px;bottom:${Math.round(ht*.05)}px"></i>
-    <span class="tbPlate" style="left:${px-x}px;top:${py-y}px"><b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i>${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span></div>`}
-  return`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${y}px;z-index:${y}">
-   <button type="button" class="tbFree" data-tb="new" style="width:${Math.round(hh*.62)}px;height:${hh}px" aria-label="Asiento libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span><span class="tbLbl">Asiento libre</span></button></div>`}).join("");
+/* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
+function lam(h){try{const f=HC.full(h);if(f)return[f,1]}catch(e){}return[h.img||"",.5]}
+function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
+ SEATS.forEach((x,i)=>{const h=L[i];
+  if(h){const ko=hfKo(h),[src,k]=lam(h),ht=Math.round(ALTO*k*(TALLA[h.fig]||1)),nu=visto&&!visto.includes(h.name);
+   s+=`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${SUELO}px">
+    <button type="button" class="tbFig${nu?" nuevo":""}" data-tb="open" data-i="${i}" style="--d:-${(i*.9).toFixed(1)}s" aria-label="${esc(h.name)}: abrir su ficha"><span class="tbCu"><img src="${esc(src)}" alt="" style="height:${ht}px"></span></button></div>`;
+   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
+  else{s+=`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${SUELO}px">
+   <button type="button" class="tbFree" data-tb="new" aria-label="Sitio libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span></button></div>`;
+   p+=`<span class="tbPlate v" style="left:${x}px;top:${PLACA}px"><b>Sitio libre</b></span>`}});
+ E.querySelector(".tbSeats").innerHTML=s;E.querySelector(".tbPlates").innerHTML=p;visto=L.map(h=>h.name);
  E.querySelector(".tbPc").textContent=`${n} / ${HF_MAX}`;
  E.querySelector(".tbDots").innerHTML=SEATS.map((s,i)=>`<i class="${L[i]?"on":""}"></i>`).join("")}
 
@@ -262,7 +262,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
  return`<div class="fhSt"><div class="fhVr" style="left:356px"></div><div class="fhVr" style="left:880px"></div>
  <button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
  <section class="fhA">
-  <header class="fhHd"><div class="fhPor"><img src="img/taberna/${D[0]}.png" alt="">${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
+  <header class="fhHd"><div class="fhPor"><img src="${esc(h.img||`img/taberna/${D[0]}.png`)}" alt="">${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
    <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}

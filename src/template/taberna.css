@@ -1,7 +1,7 @@
 /* ---------- La Taberna de Varek's Hold (taberna.js) ---------- */
 #tab{position:fixed;inset:0;overflow:hidden;background:#06070c;--tbs:1}
 #tab[hidden]{display:none}
-#tab .tbBg{position:absolute;inset:-40px;background:url(img/taberna/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#tab .tbBg{position:absolute;inset:-40px;background:url(img/taberna/mesa.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
 #tab .tbStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
 #tab .tbImg{display:block;width:1792px;height:768px;max-width:none;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
 #tab .tbFire{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,179,90,.55),rgba(255,122,42,.18) 55%,rgba(255,122,42,0));animation:tbFl 2.6s ease-in-out infinite}
@@ -9,33 +9,44 @@
 #tab .tbVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
 #tab .tbDim{position:absolute;inset:0;pointer-events:none;background:rgba(6,7,12,.38);opacity:0;transition:opacity .5s}
 #tab.sel .tbDim{opacity:1}
-/* asientos (el asiento mide 0 px: las imágenes llevan max-width:none para que no se queden a 0) */
+/* ---------- La mesa larga (2026-12-09) ----------
+   El sitio mide 0 px y está en el suelo, detrás de la mesa; la figura crece hacia arriba. .tbMesa es la misma lámina recortada a la
+   mesa (con sus jarras y velas) y va por encima: tapa a los héroes de cintura para abajo. Medidas en px de la lámina de 1792×768. */
 #tab .tbSeat{position:absolute;width:0;height:0}
-/* Los héroes van pintados dentro de la lámina (capa con su sombra y borde suave): sin filtro ni salto, solo un halo al pasar. */
-#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .45s}
-#tab .tbFig img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
-#tab .tbRim{position:absolute;left:0;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .45s;background:radial-gradient(closest-side,rgba(255,214,140,.32),rgba(255,180,90,.08) 60%,rgba(255,180,90,0))}
-#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{filter:brightness(1.08) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.35))}
-#tab .tbFig:hover~.tbRim,#tab .tbFig:focus-visible~.tbRim,#tab .tbSeat.on .tbRim{opacity:1}
-#tab.sel .tbSeat:not(.on) .tbFig{filter:brightness(.62)}
-#tab .tbSeat.ko .tbFig{filter:grayscale(.8) brightness(.6)}
-#tab .tbPlate{position:absolute;left:0;transform:translate(-50%,-100%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;text-align:center;transition:opacity .3s}
-#tab .tbPlate b{font:400 26px/1 "IM Fell English SC",Georgia,serif;color:#f1e3c0;text-shadow:0 0 6px #06070c,0 0 14px #06070c,0 1px 2px #000}
-#tab .tbPlate i{font:italic 400 18px/1.1 "IM Fell English",Georgia,serif;color:#cbbf9f;text-shadow:0 0 6px #06070c,0 0 12px #06070c}
-#tab .tbHp{display:block;width:92px;height:5px;margin-top:5px;border-radius:3px;background:rgba(6,7,12,.7);box-shadow:0 0 0 1px rgba(201,166,94,.55);overflow:hidden}
-#tab .tbHp>span{display:block;height:100%;background:linear-gradient(90deg,#b8465c,#e58aa0)}
-#tab .tbFig:hover~.tbPlate b,#tab .tbFig:focus-visible~.tbPlate b,#tab .tbSeat.on .tbPlate b{color:#f3dc9a}
-#tab.sel .tbSeat:not(.on) .tbPlate{opacity:.35}
-/* asiento libre: silueta de tinta con «+» (maqueta, opción 2) */
-#tab .tbFree{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab .tbMesa{position:absolute;inset:0;pointer-events:none;background:url(img/taberna/mesa.jpg) 0 0/1792px 768px no-repeat;
+ clip-path:polygon(0 100%,0 600px,70px 600px,330px 512px,360px 512px,360px 490px,395px 490px,395px 452px,415px 452px,415px 490px,435px 490px,435px 512px,535px 512px,535px 488px,605px 488px,605px 512px,622px 512px,622px 498px,676px 498px,676px 512px,850px 512px,850px 500px,884px 500px,884px 446px,906px 446px,906px 500px,950px 500px,950px 512px,1085px 512px,1085px 490px,1142px 490px,1142px 512px,1270px 512px,1270px 492px,1338px 492px,1338px 512px,1440px 512px,1710px 600px,100% 600px,100% 100%)}
+#tab .tbFig{all:unset;position:absolute;left:0;bottom:0;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .4s cubic-bezier(.3,1.3,.5,1)}
+#tab .tbCu{display:block;transform-origin:50% 100%;animation:tbResp 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes tbResp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+#tab .tbFig img{display:block;width:auto;max-width:none;pointer-events:none;filter:brightness(.8) saturate(.86) sepia(.12) drop-shadow(0 -6px 10px rgba(255,170,80,.2));transition:filter .4s}
+/* al pasar el ratón, el héroe se levanta de la mesa */
+#tab .tbFig:hover,#tab .tbFig:focus-visible,#tab .tbSeat.on .tbFig{translate:0 -24px}
+#tab .tbFig:hover img,#tab .tbFig:focus-visible img,#tab .tbSeat.on .tbFig img{filter:brightness(1.05) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 14px rgba(255,200,110,.45))}
+#tab.sel .tbSeat:not(.on) .tbFig img{filter:brightness(.5) saturate(.7)}
+#tab .tbSeat.ko .tbFig img{filter:grayscale(.8) brightness(.55)}
+/* el héroe recién alistado llega y se sienta */
+#tab .tbFig.nuevo{animation:tbSienta 1.2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes tbSienta{from{translate:0 240px;opacity:0}30%{opacity:1}to{translate:0 0}}
+/* placa de latón en el canto de la mesa */
+#tab .tbPlates{position:absolute;inset:0;pointer-events:none}
+#tab .tbPlate{position:absolute;transform:translateX(-50%);min-width:150px;padding:5px 14px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;text-align:center;border-radius:2px;
+ background:linear-gradient(#e6cf92,#b99a55 60%,#a3843f);box-shadow:0 0 0 1px #3a2a12,inset 0 1px 0 rgba(255,244,205,.6),0 3px 6px rgba(0,0,0,.6);transition:opacity .3s}
+#tab .tbPlate b{font:600 17px/1.05 Cinzel,Georgia,serif;letter-spacing:.06em;color:#2a1d10}
+#tab .tbPlate i{font:italic 400 14px/1.05 "IM Fell English",Georgia,serif;color:#4b3a24}
+#tab .tbHp{display:block;width:92px;height:4px;margin-top:3px;border-radius:2px;background:rgba(42,29,16,.55);overflow:hidden}
+#tab .tbHp>span{display:block;height:100%;background:linear-gradient(90deg,#8e2a1a,#c0432c)}
+#tab .tbPlate.ko{filter:grayscale(.7) brightness(.8)}
+#tab .tbPlate.v{min-width:0;padding:5px 12px;background:none;box-shadow:inset 0 0 0 1px rgba(233,207,138,.35)}
+#tab .tbPlate.v b{font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:rgba(233,207,138,.7)}
+#tab .tbPlate em.tbUpB{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px}
+/* sitio libre: silueta de tinta detrás de la mesa con «+» */
+#tab .tbFree{all:unset;position:absolute;left:0;bottom:0;width:230px;height:400px;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tab .tbGh{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#tab .tbGh path{fill:rgba(233,207,138,.1);stroke:rgba(243,220,154,.85);stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(255,200,110,.6));transition:fill .4s,stroke .4s}
-#tab .tbMed{position:absolute;left:50%;bottom:48%;width:52px;height:52px;margin-left:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#1a2442,#0b1020 70%);box-shadow:inset 0 0 0 2px #c9a65e,0 0 0 4px rgba(6,7,12,.55),0 6px 14px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+#tab .tbGh path{fill:rgba(233,207,138,.08);stroke:rgba(243,220,154,.7);stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(255,200,110,.5));transition:fill .4s,stroke .4s}
+#tab .tbMed{position:absolute;left:50%;bottom:262px;width:52px;height:52px;margin-left:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#1a2442,#0b1020 70%);box-shadow:inset 0 0 0 2px #c9a65e,0 0 0 4px rgba(6,7,12,.55),0 6px 14px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
 #tab .tbMed svg{width:26px;height:26px;stroke:#e9cf8a;stroke-width:2;fill:none;stroke-linecap:round}
-#tab .tbLbl{position:absolute;left:50%;bottom:calc(48% - 28px);transform:translateX(-50%);white-space:nowrap;font:italic 400 19px/1 "IM Fell English",Georgia,serif;color:#cbbf9f;text-shadow:0 0 6px #06070c,0 0 12px #06070c}
 #tab .tbFree:hover .tbGh path,#tab .tbFree:focus-visible .tbGh path{fill:rgba(233,207,138,.18);stroke:#f3dc9a}
 #tab .tbFree:hover .tbMed,#tab .tbFree:focus-visible .tbMed{transform:scale(1.14);box-shadow:inset 0 0 0 2px #f8e6b0,0 0 0 4px rgba(6,7,12,.55),0 0 24px rgba(255,207,115,.75)}
-#tab .tbFree:hover .tbLbl,#tab .tbFree:focus-visible .tbLbl{color:#f3dc9a}
 /* interfaz fija */
 #tab .tbBrand{position:absolute;left:0;top:0;z-index:5;margin:0;padding:calc(22px + env(safe-area-inset-top,0px)) 150px 70px max(32px,env(safe-area-inset-left,0px));pointer-events:none;background:radial-gradient(ellipse 100% 100% at 0% 0%,rgba(6,7,12,.88) 0%,rgba(6,7,12,.55) 45%,rgba(6,7,12,0) 78%)}
 #tab .tbBrand p{margin:0;font:400 14px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#c7b68f}
@@ -210,7 +221,7 @@
 #tab .fhBtn:hover:not(:disabled),#tab .fhBtn:focus-visible{background:#a3321f}
 #tab .fhBtn:focus-visible{outline:2px solid var(--fi);outline-offset:2px}
 #tab .fhBtn:disabled{cursor:not-allowed;background:transparent;color:var(--fi3);border-color:rgba(75,58,36,.4)}
-@media (prefers-reduced-motion:reduce){#tab .tbFire{animation:none}#tab .tbFig,#tab .tbModal,#tab .tbCard,#tab .tbToast,#tab .tbMed,#tab .fhS,#tab .fhCell{transition:none}}
+@media (prefers-reduced-motion:reduce){#tab .tbFire,#tab .tbCu,#tab .tbFig.nuevo{animation:none}#tab .tbFig,#tab .tbModal,#tab .tbCard,#tab .tbToast,#tab .tbMed,#tab .fhS,#tab .fhCell{transition:none}}
 /* Móvil apaisado y pantallas bajas: cabecera compacta (la ficha se escala sola). */
 @media (orientation:landscape) and (max-height:500px){#tab .tbBrand{padding:calc(10px + env(safe-area-inset-top,0px)) 110px 40px max(20px,env(safe-area-inset-left,0px))}#tab .tbBrand h1{font-size:21px}#tab .tbBrand p{font-size:11px}
  #tab .tbBack{top:calc(58px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));font-size:14px}#tab .tbParty{right:max(18px,env(safe-area-inset-right,0px));bottom:12px;padding:7px 12px}
