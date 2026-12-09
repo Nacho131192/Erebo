@@ -4,7 +4,7 @@
    - 2 manos: arma de una mano + escudo, dos armas de una mano, o un arma de dos manos. Las «sin manos» no ocupan.
    - 2 anillos y 1 colgante.
    - Nivel del héroe (h.nivel) mínimo por tier: 1→1, 2→5, 3→10, 4→15, 5→17. Las Voces, según su propio tier.
-   - Defensa de armadura + escudo: máximo +5, o +6 con armadura de tier 5 (2026-12-02); al llegar al máximo, «Peso aplastante».
+   - Defensa de armadura + escudo: máximo +10, o +12 con armadura de tier 5 (2026-12-09; antes +5 y +6, con la Defensa del equipo a la mitad); al llegar al máximo, «Peso aplastante».
    API: EQ.check(h,eq) · EQ.equip(h,eq) (valida y guarda) · EQ.of(h) · EQ.weapons(h) (armas para el tablero)
         EQ.mods(h) (efectos de combate que lee tablero.js) · EQ.sync(h) (Vida y Poder extra, sin sumarlos dos veces).
    El catálogo (equipo-data.json) sale de los documentos con: py tools/equipo.py */
@@ -60,18 +60,30 @@ const EQ=(()=>{
   /* Efectos de héroe de las runas de un arma (para mods) y de las Expediciones. */
   const runasDeArma=n=>{const it=arma(n);return it&&it.fj?it.fj.r.map(x=>RUNA[x]).filter(Boolean):[]};
 
-  D.reglas["Vida extra"]="+{x} a la Vida máxima del héroe (temple de la Herrería).";
+  D.reglas["Vida extra"]="+{x} a la Vida máxima del héroe (cada punto son 10 de vida).";
+  /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): reglas con su efecto en el motor en tiempo real */
+  /* 2026-12-09 (Nacho): reglas de armaduras y escudos del tablero por turnos con su efecto en tiempo real */
+  Object.assign(D.reglas,{"Firme":"Inmune a Aturdido.","Abrigo":"Inmune a Enfermo.","Velo":"Los Borrados que lo atacan aciertan un 8 % menos (se suma si lo llevan la armadura y el escudo).",
+   "Proteger":"Una vez cada 8 s, anula el primer golpe que le iba a entrar.","Reflejar":"Cada golpe que esquiva tiene 1 entre 3 de devolverle una herida al atacante.",
+   "Atrincherado":"Si lleva 1 s quieto, Defensa +4.","Cobertura viva":"Recupera 1 herida con 5+ cada 8 s.","Resistencia a hechizos":"Contra el Heraldo: cada herida de sus ataques se ignora con {x}."});
+  D.reglas["Poder extra"]="+{x} al Poder máximo del héroe.";
+  D.reglas["Pesado"]="El héroe se mueve un 10 % más despacio.";
+  D.reglas["Muy pesado"]="El héroe se mueve un 20 % más despacio y ataca un 10 % más despacio.";
   /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
      Una pieza mejorada es una entrada nueva del catálogo cuyo NOMBRE lo dice todo: «Base [tier · temple n · runas]».
      Así el héroe la guarda como cualquier otra (h.eq / h.bag, por nombre) y el resto de la web no cambia.
      - Reforjar: sube un tier. Armas: la diferencia de la escalera de su tipo (docs/propuesta-equipo.md).
-       Armaduras: Desviar +1 al llegar a II y IV, Defensa +1 a III y V. Escudos: Afianzado +1 a II y III, Defensa +1 a IV y V.
+       Armaduras: Desviar +1 al llegar a II y IV, Defensa +2 a III y V. Escudos: Afianzado +1 a II y III, Defensa +2 a IV y V (la Defensa, al doble desde el 2026-12-09).
        Anillos y colgantes: pasan a la pieza siguiente de su misma familia de efecto (EQ.sube); no se templan ni llevan runas.
        Las armas iniciales (sin tier) no se reforjan.
-     - Temple (3 grados): arma +1 Ataque, +1 Penetración, +1 Ataque; armadura y escudo +1 Vida, +2 Vida, +1 Defensa.
+     - Temple (3 grados): arma +1 Ataque, +1 Penetración, +1 Ataque; armadura y escudo +1 Vida, +2 Vida, +2 Defensa.
      - Runas: una regla más; 1 hueco, 2 desde el tier IV. */
   const ROMA=["","I","II","III","IV","V"];
-  const ESC={m1:[[3,0],[3,0],[4,1],[5,1],[6,2],[7,3]],m2:[[5,1],[5,1],[6,2],[7,2],[8,3],[9,4]],r1:[[2,0],[2,0],[3,1],[4,1],[5,2],[6,3]],r2:[[4,1],[4,1],[5,2],[6,2],[7,3],[8,4]]};
+  /* ESCALERA DE ATAQUES Y PENETRACIÓN POR TIER (2026-12-09, Nacho: tier 0 = 1 ataque, tier 1 = 2, tier 2 = 3…). [ataques, PA] de T0 a T5.
+     m1 una mano · m2 dos manos (+1) · r1 a distancia de una mano (−1) · r2 a distancia de dos manos. Al reforjar solo cuenta la diferencia
+     entre dos tiers. Antes (2026-12-02): m1 3·3·4·5·6·7, m2 5·5·6·7·8·9, r1 2·2·3·4·5·6, r2 4·4·5·6·7·8. Las armas del catálogo se pasaron
+     con tools/armas-escalera.js. */
+  const ESC={m1:[[1,0],[2,0],[3,1],[4,1],[5,2],[6,3]],m2:[[1,0],[3,1],[4,2],[5,2],[6,3],[7,4]],r1:[[1,0],[1,0],[2,1],[3,1],[4,2],[5,3]],r2:[[1,0],[3,1],[4,2],[5,2],[6,3],[7,4]]};
   const FORJ=["armas","iniciales","armaduras","escudos"];
   const catDe=n=>typeof n==="string"?["armas","iniciales","armaduras","escudos","accesorios"].find(c=>tiene(D[c],n))||null:null;
   const sube1=(toks,nom,k)=>{const re=new RegExp("^"+nom+"\\((\\d+)\\)$"),i=toks.findIndex(t=>re.test(t));
@@ -89,9 +101,9 @@ const EQ=(()=>{
       const ip=toks.findIndex(x=>/^PA\(\d+\)$/.test(x));
       if(ip>=0)toks[ip]=`PA(${+toks[ip].match(/\d+/)[0]+dP})`;else if(dP>0)toks.splice(ia+1,0,`PA(${dP})`);
     }else{
-      for(let k=t0+1;k<=t;k++)sube1(toks,cat==="armaduras"?(k%2?"Defensa":"Desviar"):(k<=3?"Afianzado":"Defensa"),1);
-      if(temple>=3)sube1(toks,"Defensa",1);
-      if(temple)toks.push(`Vida extra(${temple>=2?2:1})`);
+      for(let k=t0+1;k<=t;k++){const r=cat==="armaduras"?(k%2?"Defensa":"Desviar"):(k<=3?"Afianzado":"Defensa");sube1(toks,r,r==="Defensa"?2:1)}   /* la Defensa, de 2 en 2 (2026-12-09) */
+      if(temple>=3)sube1(toks,"Defensa",2);
+      if(temple)sube1(toks,"Vida extra",temple>=2?2:1);   /* 2026-12-09: se suma a la Vida extra que ya traiga la pieza, sin repetirla */
     }
     runas.forEach(r=>{const R=RUNA[r];if(!R){toks.push(r);return}
       R.tk.forEach(k=>{if(!toks.includes(k))toks.push(k)});
@@ -135,7 +147,7 @@ const EQ=(()=>{
     if(Array.isArray(eq.colgante))errors.push("Solo se puede llevar 1 colgante");
     else if(eq.colgante&&joya(eq.colgante,"Colgante"))out.colgante=eq.colgante;
     const total=defOf(own(D.armaduras,out.armadura))+defOf(own(D.escudos,out.escudo));
-    const tope=(own(D.armaduras,out.armadura)||{}).t===5?6:5;
+    const tope=(own(D.armaduras,out.armadura)||{}).t===5?12:10;   /* 2026-12-09: al doble, como la Defensa del equipo (antes 5 y 6) */
     return{ok:!errors.length,errors,eq:out,manos,def:Math.min(total,tope),tope,pesoAplastante:total>=tope};
   }
   const equip=(h,eq)=>{const r=check(h,eq);h.eq=r.eq;sync(h);return r};
@@ -151,29 +163,29 @@ const EQ=(()=>{
     "Anillo de la segunda llave":{chestRe:1},"Anillo del cerrajero":{chest:1,chestRe:1},
     "Anillo del avaro":{gold:10},"Anillo del cronista":{xp:10},"Anillo del gran regateador":{gold:25,disc:10},
     "Anillo del regateo":{disc:5},
-    "Anillo del dado torcido":{reDie:1},"Anillo del Destino Roto":{reDie:3},"Anillo del ojo atento":{reveal:1},
-    "Anillo del pie cauto":{trap:2},"Colgante de la Lengua Muda":{trap:1,untFar:1},
-    "Colgante de la ausencia":{untFar:1},"Colgante de la niebla":{untLast:1},
-    "Anillo del eco":{spellRange:3},"Anillo del pozo":{tok:1},"Anillo de las Tres Lunas":{tok:2},
-    "Anillo de la disciplina":{attrOnce:1},"Anillo del Primer Héroe":{attrTwo:1},
-    "Colgante del parpadeo":{teleD:4,teleN:1},"Colgante del umbral":{teleD:6,teleN:2},
-    "Colgante de la víbora":{immEn:1},"Colgante de la salamandra":{immAf:1},
-    "Colgante del valor":{vol:1},"Colgante del estandarte":{aura:3},"Colgante del capitán":{aura:6},
-    "Colgante del buhonero":{freeItem:1},"Colgante del alquimista":{freeItem:2},
+    "Anillo del dado torcido":{reDie:1},"Anillo del Destino Roto":{reDie:3},"Anillo del ojo atento":{abre:0.25},
+    "Anillo del pie cauto":{def:2},"Colgante de la Lengua Muda":{def:4,chest:1},
+    "Colgante de la ausencia":{def:4},"Colgante de la niebla":{def:2},
+    "Anillo del eco":{pwRoll:5},"Anillo del pozo":{pw:1},"Anillo de las Tres Lunas":{pw:2},
+    "Anillo de la disciplina":{atq:0.05},"Anillo del Primer Héroe":{def:2,hp:2,pw:1},
+    "Colgante del parpadeo":{def:2},"Colgante del umbral":{def:4},
+    "Colgante de la víbora":{immEn:1},"Colgante de la salamandra":{immDe:1},
+    "Colgante del valor":{def:2},"Colgante del estandarte":{atq:0.05},"Colgante del capitán":{atq:0.1},
+    "Colgante del buhonero":{gold:10},"Colgante del alquimista":{gold:20,xp:10},
     "Anillo del carnero":{impact:1},"Anillo del toro":{impact:1,impactFirst:1},"Anillo del Ariete Viejo":{impact:3},
     "Anillo del halcón joven":{shotRange:3},"Anillo del halcón":{shotRange:4},"Anillo del Horizonte":{shotRange:9},
     "Anillo del colmillo":{sixes:1},"Anillo del depredador":{sixes:2},
     "Anillo de la rabia":{rage:1,rageAt:1/2},"Anillo de la última sangre":{rage:1,rageAt:2/3},
     "Anillo del pulso firme":{hitStill:1},"Anillo del francotirador":{hitFar:1},
-    "Anillo del rastro claro":{noCover:2},"Anillo sin velos":{noCover:4},
-    "Anillo del aprendiz":{castOnce:1},"Anillo del erudito":{castThrice:1},"Anillo del archimago":{cast:1,castPlus:1},
-    "Colgante de la pluma":{move:1},"Colgante del viento":{move:2},"Colgante del Vendaval":{move:3,strider:1},"Colgante de la deuda":{move:3,vol:-1},
-    "Colgante del cabrero":{strider:1},"Colgante del danzante":{harass:1},
+    "Anillo del rastro claro":{apDi:1},"Anillo sin velos":{apDi:2},
+    "Anillo del aprendiz":{rec:0.05},"Anillo del erudito":{rec:0.1},"Anillo del archimago":{rec:0.15},
+    "Colgante de la pluma":{move:1},"Colgante del viento":{move:2},"Colgante del Vendaval":{move:3},"Colgante de la deuda":{move:3,hp:-1},
+    "Colgante del cabrero":{immAt:1},"Colgante del danzante":{move:1,atq:0.05},
     "Colgante del roble":{hp:1},"Colgante del buey":{hp:2},"Corazón del Gigante":{hp:4},
-    "Colgante del musgo":{heal:5},"Colgante del trol":{heal:4},"Colgante de la Vigilia":{heal:5,aura:6},
+    "Colgante del musgo":{heal:5},"Colgante del trol":{heal:4},"Colgante de la Vigilia":{heal:5,atq:0.05},
     "Colgante de la chispa":{rise:3},"Lágrima del Fénix":{rise:"half"},
     "Colgante del guardián":{reroll1:1},"Colgante del bastión":{reroll1:2},
-    "Colgante de sal":{spellWard:6},"Colgante de obsidiana":{spellWard:5},"Ojo del Silencio":{spellWard:3},
+    "Colgante de sal":{ward:6},"Colgante de obsidiana":{ward:5},"Ojo del Silencio":{ward:4},
     "Colgante de la brasa":{pw:1},"Colgante del manantial":{pwRoll:4},"Núcleo del Olvido":{pw:3,pwRoll:1},
     "Colgante del herborista":{potHeal:1},"Colgante del curandero":{potHeal:2},
     "Colgante de la mirada":{scare:1},"Colgante del espanto":{scare:2},
@@ -183,9 +195,9 @@ const EQ=(()=>{
   const best=(a,b,k)=>a==null?b:ROLL.includes(k)?Math.min(a,b):a>b?a:b;
   function join(m,o){for(const k in o)m[k]=m[k]==null||ROLL.includes(k)||MAXI.includes(k)?best(m[k],o[k],k):m[k]+o[k];return m}
   const SIMPLE={"Pesado":["heavy",1],"Muy pesado":["heavy",2],"Atrincherado":["defHold",1],"Represalia":["riposte",1],"Reflejar":["reflect",1],
-    "Velo":["veil",1],"Cobertura viva":["cover",1],"Bloqueo total":["block",1],"Regeneración":["regen",1],"Abrigo":["warm",1],"Espinas":["spikes",1],
-    "Último aliento":["last",1],"Pie veloz":["runner",1],"Escurridizo":["runner",1],"Escudado":["shielded",1],"Fortificado":["apRed",1],"Esquiva":["evade",1],"Firme":["vol",1],"Proteger":["guard",1]};
-  const NUM={"Vida extra":"hp","Parada":"parry","Afianzado":"brace","Impacto":"impact","Desviar":"apRed","Resistencia a hechizos":"spellWard","Resguardo":"ward"};
+    "Velo":["veil",1],"Cobertura viva":["heal",5],"Bloqueo total":["block",1],"Regeneración":["regen",1],"Abrigo":["immEn",1],"Espinas":["spikes",1],
+    "Último aliento":["last",1],"Pie veloz":["runner",1],"Escurridizo":["runner",1],"Escudado":["shielded",1],"Fortificado":["apRed",1],"Esquiva":["evade",1],"Firme":["immAt",1],"Proteger":["guard",1]};
+  const NUM={"Vida extra":"hp","Poder extra":"pw","Parada":"parry","Afianzado":"brace","Impacto":"impact","Desviar":"apRed","Resistencia a hechizos":"spellWard","Resguardo":"ward"};
   function itemMods(p){const o={};p.split(/,\s*/).forEach(t=>{let m;
     if((m=t.match(/^Defensa\((\d+)\)(.*)$/)))join(o,{[/disparos/.test(m[2])?"defShot":/cuerpo/.test(m[2])?"defMelee":"def"]:+m[1]});
     else if((m=t.match(/^(.+?)\((\d+)\+?\)$/))&&NUM[m[1]])join(o,{[NUM[m[1]]]:+m[2]});

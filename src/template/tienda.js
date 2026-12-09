@@ -7,7 +7,8 @@
    si cambia la lámina hay que medirlas otra vez. La capa de Brunna está al doble de resolución (tools/taberna-capa.ps1 -K 2).
    El catálogo sale de EQ.data (2026-12-02): todo lo que tiene precio. Fuera las armas de Tier 0, las iniciales y las de apoyo
    (no se compran). Ficha: nombre, descripción, efecto y después los datos.
-   SURTIDO QUE ROTA (2026-12-02, Nacho): de armas, armaduras, escudos, anillos y colgantes solo hay 5 de cada tipo, de los tiers 1
+   SURTIDO QUE ROTA (2026-12-02, Nacho): de armas, armaduras, escudos, anillos y colgantes solo hay 5 de cada tipo (armas: 5 cuerpo a cuerpo
+   y 5 a distancia desde el 2026-12-09), de los tiers 1
    hasta el del héroe de más nivel (nivel 1→T1, 5→T2, 10→T3, 15→T4, 17→T5). Se renueva al ganar, perder o abandonar una misión
    (abandonar, solo con 4 rondas completas o más): el tablero llama a TIENDA.renovar(). En cada renovación, al menos 2 de los 5 de
    cada tipo son distintos de los anteriores (si hay bastantes en el catálogo). Lo que se compra queda «Vendido» hasta la siguiente.
@@ -32,7 +33,9 @@ const ROM=["","I","II","III","IV","V"];
 let ITEMS=null;
 /* ---------- surtido que rota ---------- */
 const SKEY="psn-tienda-v1",POR=5,NUEVOS=2,NIV=[0,1,5,10,15,17];
-const TIPOS={armas:["armas",()=>true],armaduras:["armaduras",()=>true],escudos:["escudos",()=>true],
+/* 2026-12-09 (Nacho): las armas, 5 de cuerpo a cuerpo y 5 a distancia (antes, 5 en total). A distancia = su perfil empieza por el alcance (24″…). */
+const LEJOS=it=>/^\s*\d+["″]/.test(it.p||"");
+const TIPOS={armasCC:["armas",it=>!LEJOS(it)],armasDi:["armas",LEJOS],armaduras:["armaduras",()=>true],escudos:["escudos",()=>true],
  anillos:["accesorios",it=>it.j==="Anillo"],colgantes:["accesorios",it=>it.j==="Colgante"]};
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
 /* Tier máximo: el del héroe de más nivel (sin héroes, tier 1). */
@@ -53,16 +56,16 @@ function catalogo(){
  if(ITEMS)return ITEMS;const D=EQ.data,C={arm:[],arma:[],amu:[]},X=estado();
  const add=(k,cat,tipo,f,sk)=>{const L=sk?X.s[sk]:Object.keys(D[cat]);L.forEach((n,i)=>{const it=D[cat][n];
   if(it&&it["g$"])C[k].push({n,t:it.t||0,g:parseInt(it["g$"],10),p:it.p||"",tipo:tipo(it),f:f(it),slot:sk?sk+":"+i:"",vend:sk?!!X.v[sk+":"+i]:false})})};
- const lejos=it=>/^\s*\d+["″]/.test(it.p);
  add("arm","armaduras",it=>"Armadura "+it.tipo.toLowerCase(),()=>1,"armaduras");
  add("arm","escudos",()=>"Escudo",()=>2,"escudos");
- add("arma","armas",it=>(it.m===2?"Dos manos":"Una mano")+(lejos(it)?" · a distancia":""),it=>lejos(it)?2:1,"armas");
+ add("arma","armas",it=>(it.m===2?"Dos manos":"Una mano"),()=>1,"armasCC");
+ add("arma","armas",it=>(it.m===2?"Dos manos":"Una mano")+" · a distancia",()=>2,"armasDi");
  add("amu","accesorios",it=>it.j,()=>1,"anillos");
  add("amu","accesorios",it=>it.j,()=>2,"colgantes");
  add("amu","consumibles",it=>it.tipo,it=>({"Poción":3,"Elixir":4,"Bomba":5})[it.tipo]);
  C.amu.forEach(o=>{if(!o.p){const it=D.consumibles[o.n];if(it)o.p=it.p||""}});
  /* En Armaduras y escudos van primero las armaduras y después los escudos (f = 1 y 2). */
- for(const k in C)C[k].sort((a,b)=>(k==="arm"?a.f-b.f:0)||a.t-b.t||a.g-b.g||a.n.localeCompare(b.n,"es"));
+ for(const k in C)C[k].sort((a,b)=>(k==="arm"||k==="arma"?a.f-b.f:0)||a.t-b.t||a.g-b.g||a.n.localeCompare(b.n,"es"));
  return ITEMS=C}
 const FRASES=["¿Qué andas buscando, viajero? Aquí hay de todo: acero, cota y algún amuleto que otro.",
  "Pasa, pasa. Si se corta, se para o se lleva al cuello, lo tengo.",
@@ -116,7 +119,7 @@ function resumen(o){if(!o.p)return"";
  return`<span class="tdRes tdResA">${ch("Alc.",r||"C/C")}${ch("Atq.",a||"—")}${pa?ch("Pen.",pa):""}${spe.length?`<em>${esc(spe.join(", "))}</em>`:""}</span>`}
 function filas(){const s=SEC[sec],L=lista();
  if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
- const grp=(o,i)=>sec===0&&!fil&&(i===0||L[i-1].f!==o.f)?`<div class="tdGrp" role="presentation">${s.f[o.f]}</div>`:"";
+ const grp=(o,i)=>sec<=1&&!fil&&(i===0||L[i-1].f!==o.f)?`<div class="tdGrp" role="presentation">${s.f[o.f]}</div>`:"";
  return L.map((o,i)=>grp(o,i)+`<button class="tdFila" type="button" data-td="item" data-i="${i}"${o.vend?' data-vend="1"':""} aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}${o.t?`<b class="tdMt" aria-hidden="true">${ROM[o.t]}</b>`:""}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · Tier ${ROM[o.t]}`:""}</i>${resumen(o)}</span><span class="tdPr">${o.vend?`<em class="tdVen">Vendido</em>`:`${precio(o)} oro`}</span></button>`).join("")}
 /* Tabla del arma: RNG, ATK, AP y SPE, con su nombre en español debajo. */
 function tabla(k){let r="",a="",p="";const spe=[];
@@ -173,7 +176,9 @@ function abrir(i){sec=i;sel=-1;fil=0;hot(-1);q(".tdBoc").classList.remove("on");
 function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;el().classList.remove("cat");
  const h=q(`.tdHit[data-i="${sec}"]`);if(h)h.focus({preventScroll:true});sec=-1}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
- E.addEventListener("click",e=>{const b=e.target.closest("[data-td]");if(!b)return;const a=b.dataset.td,i=+b.dataset.i;
+ /* 2026-12-09 (Nacho): con el catálogo abierto, pinchar fuera de los dos papeles lo cierra */
+ E.addEventListener("click",e=>{if(e.target.closest(".tdCat")&&!e.target.closest(".tdPl,.tdHoja,.tdX")){cerrar();return}
+  const b=e.target.closest("[data-td]");if(!b)return;const a=b.dataset.td,i=+b.dataset.i;
   if(a==="sec")abrir(i);else if(a==="habla")habla(++fr);else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
   else if(a==="pest"){sec=i;sel=-1;fil=0;cat()}
   else if(a==="fil"){fil=i;sel=-1;cat()}

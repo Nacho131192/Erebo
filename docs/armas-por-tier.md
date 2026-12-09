@@ -4,6 +4,8 @@
 
 Versión del 2026-12-01 (segunda). Parte de `docs/inventario-armas.md`, que sale de la tienda por facción de `docs/heroes-campana.md`. **Todos los nombres de las armas se han cambiado** por otros parecidos (la columna «Nombre anterior» da el original). **Las estadísticas se han ajustado** para que cada arma tenga un perfil distinto; el perfil original aparece cuando se tocó. Niveles y precios son propuesta de la casa.
 
+> **Reajuste del 2026-12-09 (Nacho):** los ataques bajan a la norma «tier 0 = 1, tier 1 = 2, tier 2 = 3…» (un ataque menos en los tiers 2-5; en el 1 solo las de 4). Los perfiles de abajo son los de ANTES: los vigentes están en `src/template/equipo-data.json` y la lista de cambios en `docs/armas-reajuste-2026-12-09.md`.
+
 > **Reajuste del 2026-12-02** (aprobado por Nacho; detalle en `docs/propuesta-equipo.md`): perfiles nuevos con la escalera por tier (una mano en cuerpo a cuerpo: T1 A3 · T2 A4 PA(1) · T3 A5 PA(1) · T4 A6 PA(2) · T5 A7 PA(3); a distancia −1 ataque; dos manos +2 ataques y +1 PA; reglas 0, 1, 1, 2, 3 y una más a cambio de 1 ataque; Explosión(X) divide los ataques entre X; los bastones de hechizos cuentan como de una mano). Las de tienda de los tiers 1-4 se recortan a 24 por tier y se reparten de nuevo; «Perfil original» es el de antes del reajuste. Las quitadas están en `docs/armas-eliminadas.md`.
 
 ## Cómo se ha clasificado

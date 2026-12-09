@@ -34,7 +34,8 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
  e.pang=e.ang;est.borrados.push(e);B.e=e;B.estado="lucha";B.fase=1;B.t=0;B.cdAtq=J.nace+1;B.cdBor=3;B.cdOlv=5;B.cdSil=6;B.cdLlama=4;B.cdSalto=6;B.accion=null;
  est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
 /* ---------- daño al héroe ---------- */
-function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
+function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0;let her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
+ if(her&&sw){let n=0;for(let i=0;i<her;i++)if(!(est.azar()<sw))n++;her=n}   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
  if(her){const dn=RTB.recibe(est,est.jefe.e||null,Math.round(her*J.dano*(1-(h.kPiel||0))*10)/10);h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}

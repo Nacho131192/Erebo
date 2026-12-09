@@ -31,9 +31,11 @@ const RTR={
     ETÉREO (Nacho, 2026-12-03): en la tabla lo tienen los tres, pero aquí SOLO lo usa el Acechador de la Ruptura («quítaselo a todos menos a uno»).
     Cómo se traducen: RTR.REGLAS y la cabecera de rt-combate.js. «Rápido» ya cuenta como velocidad. */
  BORRADOS:{
-  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:2,a:1, ap:0,dano:5, vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
+  /* VIDA (2026-12-09, Nacho): un tercio, como el daño de las armas iniciales (de 3 golpes a 1). Errante 2 → 1 y Acechador 1 (caen de un golpe);
+     Capataz 7 → 5 (Nacho: cinco golpes). Antes, con A3, un Errante caía de un ataque y un Capataz de tres. */
+  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:1,a:1, ap:0,dano:5, vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
   acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:1,a:1, ap:0,dano:3, vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{embestida:1,impacto:3,etereo:1,empireo:1}},   /* intermedio, corre (Rápido) */
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,acierta:.45,def:5,evita:.3,evita5:.03,vida:7,a:1, ap:0,dano:15,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,acierta:.45,def:5,evita:.3,evita5:.03,vida:5,a:1, ap:0,dano:15,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
  },
  COMBATE:{
   /* AJUSTES DE EQUILIBRIO (Nacho, 2026-12-03, tras probar las cifras de la tabla tal cual). Solo afectan a lo que se indica. */
@@ -74,13 +76,21 @@ const RTR={
  },
  /* EQUIPO: armaduras, escudos y armas del héroe (lo que devuelve EQ.mods y las reglas de cada arma). */
  EQUIPO:{
-  esquivaTope:.75,   /* la Esquiva que da la Defensa (ficha + armadura + escudo) nunca pasa de aquí */
+  esquivaTope:.75,   /* la Esquiva que da la Defensa (base + armadura + escudo) nunca pasa de aquí */
+  /* DEFENSA (2026-12-09, Nacho): cada héroe tiene una Defensa base según su clase (el paladín, la más alta: 10); la de la armadura y el escudo
+     se suma (y va al doble que antes). Cada punto de Defensa total da «esquivaPunto» de Esquiva. Antes la Esquiva salía de la Defensa de la
+     ficha del tablero (4+, 5+…) y cada punto de equipo valía un sexto (17 %). */
+  esquivaPunto:.025,
+  defensaBase:{"Paladín":10,"Guerrero":9,"Clérigo":8,"Bárbaro":7,"Monje":7,"Explorador":6,"Druida":6,"Pícaro":6,"Bardo":5,"Brujo":4,"Hechicero":4,"Mago":3},
+  defensaOtra:5,     /* la de una clase que no esté en la lista */
   pesado:.1,         /* Pesado: se mueve un 10 % más despacio; Muy pesado, el doble */
+  muyPesadoAtq:.1,   /* Muy pesado también ataca un 10 % más despacio (2026-12-09, Nacho: la placa más fuerte defiende mucho, pero frena) */
   pieVeloz:.1,       /* Pie veloz / Escurridizo: un 10 % más deprisa */
   dosManosCiclo:1.2, /* arma cuerpo a cuerpo a dos manos: tarda un 20 % más entre golpes… */
   dosManosAlc:1.3,   /* …pero llega un 30 % más lejos… */
   dosManosEmp:2,     /* …y empuja el doble */
   dobleCiclo:.85,    /* armas dobles («2x …»): un 15 % menos entre golpes */
+  dobles:["Dagas gemelas"],   /* armas iniciales que cuentan como dobles sin llevar «2x» en el nombre (2026-12-09, Nacho: la rata pega más rápido) */
   amplificador:1.17, /* Amplificador de hechizos / Canal de poder: el Poder se recupera un sexto más deprisa (aquí los hechizos no se tiran) */
   /* tanda 6b: runas y accesorios */
   quieto:.5,         /* Runa del Pulso / Anillo del pulso firme: segundos parado para que el disparo gane un sexto de Acierto */
@@ -185,7 +195,7 @@ const RTR={
       solo llegan los que llama él. Cuando desaparece, vuelven las oleadas normales (rt-jefe.js y rt-ia.js). */
    evita:.4,evita5:.05, /* de la casa (Nacho, 2026-12-05): evita el 40 % de los aciertos del héroe; baja 7 puntos por punto de Penetración hasta el 5 % con 5, y 0 con 6 */
    vida:6,            /* de la tabla (Experto, un héroe) */
-   vidaK:15,          /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 15 = 900 puntos) */
+   vidaK:5,           /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 5 = 300 puntos). 2026-12-09: antes 15 (900); un tercio, como las armas iniciales */
    dano:10,           /* puntos de vida que quita cada herida suya (los Borrados quitan 5) */
    vel:95,radio:30,esc:2,peso:60,
    nace:1.6,          /* segundos que tarda en formarse al llamarlo */
@@ -211,7 +221,8 @@ const RTR={
      (fuera de pantalla, sin muro y a más de «separa» de los demás cofres; si no hay sitio, en el mismo) */
   vuelve:60, mueve:.5, separa:900,
   /* 1d6 + los bonos de cofre del equipo (runas del Saqueador y del Tesoro, anillos). Vale la fila más alta que se alcance. */
-  tabla:[{min:1,oro:10},{min:3,m:{ling:2}},{min:4,m:{ling:1,ascua:1}},{min:5,oro:20,m:{ling:1}},{min:6,oro:15,m:{esq:1}},{min:7,oro:25,m:{ascua:1,esq:1}}]
+  /* 2026-12-09 (Nacho, menos materiales): antes daban material con 3 o más (2 de cada 3 cofres). Ahora con 4 un lingote, con 6 una ascua y con 7 (solo con bonos) una esquirla */
+  tabla:[{min:1,oro:10},{min:3,oro:15},{min:4,oro:10,m:{ling:1}},{min:5,oro:20},{min:6,oro:15,m:{ascua:1}},{min:7,oro:25,m:{esq:1}}]
  },
  /* Mismas fórmulas que el tablero (missionRewards): D = dificultad 1-5. Los materiales los da HERR.botin(h,D,jefe). */
 /* FASE 4 (2026-12-08) · EXPEDICIÓN POR ZONAS Y MAPA DE RUTA. Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho (5 y 8-12-2026):
@@ -226,7 +237,7 @@ const RTR={
   difCada:2,       /* la D de las recompensas (1-5) sube uno cada «difCada» grados de amenaza */
   cobro:{vuelve:1,caePrincipal:.5,cae:0},
   elite:{n:2,vida:2.5,oro:15,dones:1}, mayor:{n:3,vida:3},
-  cofre:{seg:25,oro:40,m:{ling:2,ascua:1}},
+  cofre:{seg:25,oro:40,m:{ling:1,ascua:1}},   /* 2026-12-09: un lingote menos (antes 2) */
   oleada:{seg:45,n:9,cada:7},
   refugio:{cura:.4,escudo:.25},
   buhonero:{cura:[30,.3],don:80,poder:20}
@@ -289,7 +300,7 @@ const RTR={
  /* Si la compañía está vacía, se juega con este (misma forma que un héroe de la Taberna). */
  HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,cal:4,def:4,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
  APARICION:{
-  tope:400,       /* nunca hay más Borrados vivos que estos. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
+  tope:150,       /* nunca hay más Borrados vivos que estos. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07: 400; 2026-12-09: 150, con menos daño, menos Borrados) */
   dura:.9,        /* segundos que tarda en formarse la mancha antes de moverse */
   margen:60,      /* las oleadas «alrededor» salen a media diagonal de pantalla + este margen del héroe (fuera de la vista). DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */
   pantallas:2,    /* …y hasta esa distancia más una pantalla (media diagonal) más: el anillo llega a 2 pantallas. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07) */

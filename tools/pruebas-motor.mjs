@@ -35,10 +35,10 @@ console.log("\n2 · Los tres Borrados básicos (decisiones del 5-12-2026)");
   const B = R.BORRADOS;
   const fila = (k, vida, dano, ac) => prueba(`${B[k].nombre}: ${vida} herida${vida>1?"s":""}, 1 golpe de ${dano}, acierta ${ac * 100} %`,
     B[k].vida === vida && B[k].a === 1 && B[k].dano === dano && cerca(B[k].acierta, ac), `vida ${B[k].vida}, golpes ${B[k].a}, daño ${B[k].dano}, acierto ${B[k].acierta}`);
-  fila("errante", 2, 5, .4); fila("acechador", 1, 3, .4); fila("capataz", 7, 15, .45);
+  fila("errante", 1, 5, .4); fila("acechador", 1, 3, .4); fila("capataz", 5, 15, .45);   // 2026-12-09: un tercio de la vida (Nacho)
   prueba("Atacan cada 1,5 s de media", R.COMBATE.cadEnemigo === 1.5, R.COMBATE.cadEnemigo + " s");
   const e = arena(2), b = pon(e, "capataz");
-  prueba("Un Capataz recién creado lleva su vida, golpe, daño y acierto", b.hp === 70 && b.a === 1 && b.dano === 15 && b.acierta === .45);
+  prueba("Un Capataz recién creado lleva su vida, golpe, daño y acierto", b.hp === 50 && b.a === 1 && b.dano === 15 && b.acierta === .45);
 }
 
 console.log("\n3 · Penetración en escalera");
@@ -66,9 +66,10 @@ console.log("\n4 · La Penetración del Heraldo contra la Esquiva del héroe");
 console.log("\n5 · Daño y vida");
 {
   const e = arena(4), b = pon(e, "errante");
-  M.RTC.hiere(e, b, 1, 1, 0); const vivo = !b.muerto && b.hp === 10;
   M.RTC.hiere(e, b, 1, 1, 0);
-  prueba("Un Errante sigue en pie tras 1 herida y cae con la 2.ª", vivo && b.hp <= 0, "vida tras 2 heridas: " + b.hp);
+  prueba("Un Errante cae con 1 herida: un golpe del arma inicial (2026-12-09)", b.hp <= 0, "vida tras 1 herida: " + b.hp);
+  { const z = arena(4); z.kVida = 1.45; const y = pon(z, "errante"), z4 = arena(4); z4.kVida = 1.6; const y4 = pon(z4, "errante");
+    prueba("La amenaza sube la vida por heridas enteras: ×1,45 sigue en 1, ×1,6 pasa a 2", y.hp === 10 && y4.hp === 20, y.hp + " / " + y4.hp); }
   const a = pon(e, "acechador"); M.RTC.hiere(e, a, 1, 1, 0);
   prueba("Un Acechador cae con 1 herida", a.hp <= 0);
 }
@@ -202,7 +203,7 @@ console.log("\n9 · El Heraldo (2026-12-05)");
   for (let i = 0; i < 30 * 40; i++) { h.x = h.px = d.x; h.y = h.py = d.y; M.paso(e, {}); }
   const llegados = e.borrados.filter(b => !b.jefe).length;
   prueba("Mientras pelea, las oleadas del mapa se paran (solo llegan los que llama él)", llegados <= 6 * 3, `${llegados} Borrados en 40 s`);
-  e.jefe.e.hp = 0; for (let i = 0; i < 30 * 30; i++) M.paso(e, {});
+  if (e.jefe.e) e.jefe.e.hp = 0; for (let i = 0; i < 30 * 30; i++) M.paso(e, {});   /* 2026-12-09: con un tercio de vida (300) puede haber caído ya en esos 40 s */
   const tras = e.borrados.filter(b => !b.jefe && !b.muerto).length;
   prueba("Cuando el Heraldo desaparece, vuelven las oleadas normales", e.jefe.estado === "ido" && tras > 0, `estado «${e.jefe.estado}», ${tras} Borrados vivos 30 s después`);
 }
@@ -248,7 +249,7 @@ console.log("\n10 · Disparo automático solo a la vista (2026-12-05)");
 console.log("\n12 · Aparición alrededor del héroe (2026-12-07)");
 {
   const A = R.APARICION, an = M.RTI.anillo({}), d0 = Math.hypot(1280, 720 / .62) / 2;
-  prueba("Tope de 400 vivos", A.tope === 400, "tope " + A.tope);
+  prueba("Tope de 150 vivos (Nacho, 2026-12-09; antes 400)", A.tope === 150, "tope " + A.tope);
   /* 2026-12-07 (revisión): la vista inclinada enseña 720 / 0,62 = 1161 de alto; «una pantalla» = media diagonal de 1280 × 1161 */
   prueba("Con pantalla 1280 × 720 (vista inclinada 1280 × 1161), el anillo va de 924 a 1788", cerca(an.cerca, d0 + A.margen, 1e-6) && cerca(an.lejos, an.cerca + d0, 1e-6) && Math.abs(an.cerca - 924) < 1 && Math.abs(an.lejos - 1788) < 1, `de ${an.cerca.toFixed(1)} a ${an.lejos.toFixed(1)}`);
   const z = M.RTG.genera(7); M.RTM.MAPAS.push(z);
@@ -272,7 +273,7 @@ console.log("\n12 · Aparición alrededor del héroe (2026-12-07)");
     const V = {x0: 0, y0: 1500 - 1161 / 2, vw: 1280, vh: 1161}; e2.vista = V;
     const dentroV = b => b.x > V.x0 && b.x < V.x0 + V.vw && b.y > V.y0 && b.y < V.y0 + V.vh;
     let n = 0, dentro = 0; for (let k = 0; k < 20; k++) { const n0 = e2.borrados.length; M.RTI.horda(e2, 10); for (let i = n0; i < e2.borrados.length; i++) { n++; if (dentroV(e2.borrados[i])) dentro++; } }
-    prueba("Héroe en el borde izquierdo (cámara recortada): 200 Borrados, ninguno dentro de la vista", n === 200 && dentro === 0, `${n} nuevos, ${dentro} a la vista`); }
+    prueba("Héroe en el borde izquierdo (cámara recortada): los que caben hasta el tope, ninguno dentro de la vista", n === Math.min(200, R.APARICION.tope) && dentro === 0, `${n} nuevos, ${dentro} a la vista`); }
   const c = arena(81); c.heroe.x = c.heroe.px = 60; c.heroe.y = c.heroe.py = 60; M.RTI.horda(c, 20);
   prueba("En una esquina siguen saliendo", c.borrados.length >= 15, c.borrados.length + " de 20");
 }

@@ -66,3 +66,17 @@
 .tbArb small{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:14px;letter-spacing:0;text-transform:none;color:#5c4630}
 .tbArb.hay{border-color:#8a2a35;background:rgba(138,42,53,.1)}
 .tbArb.hay small{color:#8a2a35;font-weight:700}
+/* círculo de la tecla (2026-12-09): pulsable para llevar o quitar la habilidad de las teclas 1 a 4 */
+#arbol .abNodo .teclaB{cursor:pointer}
+#arbol .abNodo .teclaB .tecla{fill:#efe2c2;stroke:#2b1d12;stroke-width:1.4;stroke-dasharray:2.5 2;transition:fill .15s}
+#arbol .abNodo .teclaB .teclaT{fill:#2b1d12;font-size:11px;font-weight:700}
+#arbol .abNodo .teclaB.on .tecla{fill:#2b1d12;stroke-dasharray:none}
+#arbol .abNodo .teclaB.on .teclaT{fill:#ead9b4;font-size:10px}
+#arbol .abNodo .teclaB:hover .tecla,#arbol .abNodo .teclaB:focus-visible .tecla{fill:#8e2a1a;stroke:#8e2a1a}
+#arbol .abNodo .teclaB:hover .teclaT,#arbol .abNodo .teclaB:focus-visible .teclaT{fill:#f8ecd2}
+#arbol .abNodo .teclaB:focus-visible{outline:none}
+#arbol button.abTecla{font:inherit;font-size:15px;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+#arbol button.abTecla i{font-style:normal;font-size:15px;line-height:1;color:#8e2a1a;opacity:.45;transition:opacity .15s}
+#arbol button.abTecla:hover,#arbol button.abTecla:focus-visible{border-color:#8e2a1a;background:rgba(142,42,26,.08)}
+#arbol button.abTecla:hover i,#arbol button.abTecla:focus-visible i{opacity:1}
+#arbol button.abTecla.fuera{border-style:dashed;margin-left:8px}#arbol button.abTecla.fuera b{background:none;color:#8e2a1a;border:1px solid #8e2a1a}

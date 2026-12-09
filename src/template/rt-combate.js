@@ -81,7 +81,7 @@ const tramo=(e,p)=>{const T=RTR.COMBATE.penTope;p=Math.max(0,p||0);if(p>T)return
 /* lo que evita un Borrado de los golpes del héroe */
 const pEviB=(e,ap)=>e.evita!=null?tramo(e,ap):pEvi(e.def,ap);
 /* la Esquiva del héroe: cada punto de Penetración del enemigo le quita RTR.COMBATE.penHeroe de lo que esquiva (antes, un sexto entero) */
-const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva*Math.max(0,1-RTR.COMBATE.penHeroe*(ap||0)):pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0),0,1);   /* cEsq: elixires y humo (6c) */
+const pEviH=(h,ap)=>lim((h.esquiva!=null?h.esquiva*Math.max(0,1-RTR.COMBATE.penHeroe*(ap||0)):pEvi(h.def,ap))+(h.bEsq||0)+(h.cEsq||0)+(h.eq&&h.eq.defHold&&h.quieto>=1?4*RTR.EQUIPO.esquivaPunto:0),0,1);   /* Atrincherado: quieto 1 s, Defensa +4 */   /* cEsq: elixires y humo (6c) */
 /* fase 5: Penetración que añaden las reglas y habilidades (mas, h.bAp), lo que evita de menos un Borrado marcado (e.mDef) y el punto débil del jefe:
    con «evita», son puntos de Penetración más en la misma escala; sin él, sextos de Defensa, como en el tablero */
 const eviB=(e,ap,mas)=>{const x=mas||0;return lim(e.evita!=null?tramo(e,(ap||0)+x):pEvi(e.def,ap)-x/6,0,1)};   /* el punto débil del jefe se quitó el 2026-12-06 (Nacho) */
@@ -93,7 +93,7 @@ function arma(n,k,manos){const w={n:String(n).trim(),alc:0,a:1,ap:0,reglas:[],r:
   if((m=p.match(/^(\d+)\s*["″]$/)))w.alc=+m[1];else if((m=p.match(/^A(\d+)$/i)))w.a=+m[1];
   else if((m=p.match(/^(?:AP|PA|Penetración)\(\+?(\d+)\)$/i)))w.ap=+m[1];
   else{w.reglas.push(p);if((m=p.match(/^(.+?)\s*\(\+?(\d+)\+?\)$/)))w.r[m[1].trim()]=+m[2];else w.r[p]=p==="Pinchar"?2:1}});   /* «Pinchar» a secas es Pinchar(2) */
- w.doble=/^2x\s/i.test(w.n)?1:0;return w}
+ w.doble=/^2x\s/i.test(w.n)||(RTR.EQUIPO.dobles||[]).includes(w.n)?1:0;return w}
 const manosDe=n=>{try{return(typeof EQ!=="undefined"&&EQ.hands(n))||1}catch(e){return 1}};
 /* armas del héroe: las equipadas (equipo.js) o, si no tiene, las de su ficha */
 function armasDe(h){let L=[];try{if(typeof EQ!=="undefined"&&h.eq)L=EQ.weapons(h)||[]}catch(e){L=[]}
@@ -106,9 +106,13 @@ const alcance=w=>RTR.COMBATE.cuerpo*(w&&grande(w)?RTR.EQUIPO.dosManosAlc:1);
 /* fase 6a: lo que el equipo del héroe cambia en el combate (armadura, escudo, runas y accesorios: EQ.mods; más las reglas defensivas de sus armas) */
 function equipo(h,A){const E=RTR.EQUIPO;let m={};try{if(typeof EQ!=="undefined"&&h.eq)m=EQ.mods(h)||{}}catch(e){m={}}
  const mx=n=>A.reduce((v,w)=>Math.max(v,RG(w,n)),0),res=m.ward>=2&&m.ward<=6?(7-m.ward)/6:0;
- return{def:(m.def||0)+(m.defMelee||0)+(m.shielded?1:0),apRed:m.apRed||0,evade:m.evade?1:0,ward:Math.max(res,m.regen?1/3:0),
+ return{def:(m.def||0)+(m.defMelee||0)+(m.shielded?2:0),apRed:m.apRed||0,evade:m.evade?1:0,ward:Math.max(res,m.regen?1/3:0),
   parry:(m.parry||0)+Math.max(mx("Guardia"),mx("Parada")),riposte:m.riposte?1:0,spikes:m.spikes?1:0,last:m.last?1:0,block:m.block?1:0,
   brace:(m.brace||0)+mx("Afianzado"),impact:m.impact||0,
+  heavy:m.heavy||0,kAtqEq:((m.heavy||0)>=2?1-(E.muyPesadoAtq||0):1)*(1+(m.atq||0)),   /* Muy pesado: ataca más despacio; anillos y colgantes (atq): más deprisa */
+  /* 2026-12-09 (Nacho, accesorios): rec = menos recarga de habilidades · apDi = Penetración a distancia · immAt / immDe = inmune a Aturdido / Debilitado · abre = cofres más deprisa */
+  veil:m.veil||0,guard:m.guard?1:0,reflect:m.reflect?1:0,defHold:m.defHold?1:0,spellWard:m.spellWard>=2&&m.spellWard<=6?(7-m.spellWard)/6:0,   /* reglas de armaduras y escudos (2026-12-09) */
+  rec:Math.min(.5,m.rec||0),apDi:m.apDi||0,immAt:m.immAt?1:0,immDe:m.immDe?1:0,abre:m.abre||0,
   kVel:Math.max(.5,1-E.pesado*(m.heavy||0)+(m.runner?E.pieVeloz:0)+E.pulgadaVel*(m.move||0)),
   /* tanda 6b: runas y accesorios */
   sixes:m.sixes||0,hitStill:m.hitStill?1:0,hitFar:m.hitFar?1:0,hitAll:m.hitAll?1:0,shotRange:m.shotRange||0,spellRange:m.spellRange||0,
@@ -116,19 +120,21 @@ function equipo(h,A){const E=RTR.EQUIPO;let m={};try{if(typeof EQ!=="undefined"&
   immEn:m.immEn?1:0,potHeal:m.potHeal||0,noPotion:m.noPotion?1:0,   /* tanda 6c */
   heal:m.heal>=2&&m.heal<=6?(7-m.heal)/6:0,pwRoll:m.pwRoll>=1&&m.pwRoll<=6?Math.min(1,(7-m.pwRoll)/6):0,rise:m.rise||0,reroll1:m.reroll1||0,scare:m.scare||0,reDie:m.reDie||0,
   kPod:A.some(w=>RG(w,"Amplificador de hechizos")||RG(w,"Canal de poder"))?E.amplificador:1}}
+/* Defensa base del héroe según su clase (RTR.EQUIPO.defensaBase) */
+const defBase=h=>{const E=RTR.EQUIPO,v=E.defensaBase&&E.defensaBase[h&&h.prof];return v!=null?v:(E.defensaOtra||5)};
 /* lo que el motor necesita de un héroe de la Taberna */
 function ficha(h){const A=armasDe(h),q=equipo(h,A),N=RTR.NIVEL,niv=lim(Math.round(+h.nivel||1),1,N.max);
- let di=A.find(w=>w.alc)||null,cu=A.find(w=>!w.alc)||null;if(di&&q.shotRange)di=Object.assign({},di,{alc:di.alc+q.shotRange});   /* anillos del halcón */if(!cu&&di&&RG(di,"Asalto"))cu=Object.assign({},di,{alc:0});
+ let di=A.find(w=>w.alc)||null,cu=A.find(w=>!w.alc)||null;if(di&&q.shotRange)di=Object.assign({},di,{alc:di.alc+q.shotRange});if(di&&q.apDi)di=Object.assign({},di,{ap:(di.ap||0)+q.apDi});   /* anillos del rastro claro y sin velos */   /* anillos del halcón */if(!cu&&di&&RG(di,"Asalto"))cu=Object.assign({},di,{alc:0});
  if(!di&&RTB.esPal({prof:h.prof}))di=Object.assign({},RTB.LUZ);   /* el paladín siempre tiene su Luz sagrada (2026-12-07) */
  return{nombre:h.name||"Héroe",clase:h.prof||"",raza:h.raza||"",nivel:niv,
   poder:+h.pwMax||0,lanz:+((((h.sk||[]).find(s=>/^Lanzador\(\d+\)/.test(s.n||""))||{}).n||"").match(/\d+/)||[0])[0],spk:h.spk||"",habs:(h.sk||[]).filter(s=>s.g==="hab").map(s=>s.n),
-  cal:+h.cal||4,def:+h.def||4,acierto:Math.min(.95,RTR.COMBATE.aciertoHeroe+N.acierto*(niv-1)),kAtq:1+N.ataque*(niv-1),
-  esquiva:Math.min(RTR.EQUIPO.esquivaTope,pEvi(Math.max(2,(+h.def||4)-q.def),0)),eq:q,
+  cal:+h.cal||4,def:+h.def||4,acierto:Math.min(.95,RTR.COMBATE.aciertoHeroe+N.acierto*(niv-1)),kAtq:(1+N.ataque*(niv-1))*(q.kAtqEq||1),
+  defensa:defBase(h)+q.def,esquiva:Math.min(RTR.EQUIPO.esquivaTope,(defBase(h)+q.def)*RTR.EQUIPO.esquivaPunto),eq:q,   /* 2026-12-09: Defensa base de la clase + equipo */
   vida:+(h.hpMax||h.hp)||3,armas:A,cuerpo:cu,dist:di,src:h,arbol:(h.arbol&&h.arbol.p)||{},barra:(h.arbol&&h.arbol.barra)||[],man:!!(h.arbol&&h.arbol.man),kNv:1+(N.vida||0)*Math.max(0,+h.nvA||0)}}   /* src: el héroe de la Taberna, para gastarle los consumibles */
 function creaHeroe(f,x,y){const H=RTR.HEROE,v=Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1)),   /* kNv: la Vida que dan los niveles */q=f.eq||{},v0=Math.max(RTR.COMBATE.herida,v-(q.startWounds||0)*RTR.COMBATE.herida);
  return{asp:"heroe:prueba",sem:5,x,y,px:x,py:y,r:H.radio,vx:0,vy:0,ang:0,pang:0,fase:0,mov:0,
   nombre:f.nombre,cal:f.cal,def:f.def,acierto:f.acierto,esquiva:f.esquiva,hp:v0,hpMax:v,cuerpo:f.cuerpo,dist:f.dist,cd:0,inv:0,golpe:0,dol:0,
-  eq:q,kAtq:f.kAtq||1,kEq:q.kVel||1,kPod:q.kPod||1,sinCu:9,usLast:0,usBloq:0,usRise:0,usDie:0,usImp:0,quieto:0,tRonda:0,vamp:0,reUs:0,scUs:0}}
+  eq:q,kAtq:f.kAtq||1,kEq:q.kVel||1,kRec:q.rec||0,kSaq:1+(q.abre||0),kPod:q.kPod||1,sinCu:9,usLast:0,usBloq:0,usRise:0,usDie:0,usImp:0,quieto:0,tRonda:0,vamp:0,reUs:0,scUs:0}}
 
 function fx(est,o){const F=est.fx;F.push(o);if(F.length>180)F.shift()}
 /* fase 9b: apunta un sonido [nombre, x, y]; lo toca rt-sonido.js al final del paso (la lógica no sabe nada de audio) */
@@ -261,7 +267,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   if(e.cd>0||h.inv>0)continue;
   e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;son(est,"zarpazo",e.x,e.y);   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
   let asusta=0;if(q.scare>=2)asusta=1;else if(q.scare&&!h.scUs){h.scUs=1;asusta=1}   /* mirada (una vez por ronda) / espanto (siempre) */
-  const emb=carga&&rg.embestida,pi=(e.acierta!=null?e.acierta:pImp(e.cal))-(q.evade?1/6:0)-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0)-RTB.falla(est,e),   /* árbol: Instinto salvaje */ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
+  const emb=carga&&rg.embestida,pi=(e.acierta!=null?e.acierta:pImp(e.cal))-(q.evade?1/6:0)-(q.veil||0)/12-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0)-RTB.falla(est,e),   /* árbol: Instinto salvaje */ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
   for(let i=0;i<e.a;i++){const u=az();if(u<pi){imp++;if(carga&&rg.furioso&&u<1/6)imp++}}
   /* Impacto(X) al cargar: cada dado de 2+ es un impacto; Afianzado(X) del héroe resta X a esos dados */
   if(carga&&rg.impacto){const p2=lim((5-(q.brace||0))/6,0,1);for(let i=0;i<rg.impacto;i++)if(az()<p2)imp++}
@@ -269,25 +275,26 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   /* Parada(X) del héroe: hasta X dados, uno por impacto; cada 6 anula uno */
   for(let i=Math.min(q.parry||0,total);i>0;i--)if(az()<1/6){imp--;par++}
   const pe=RTB.ojo(est)?1:pEviH(h,ap);   /* árbol · El ojo de la tormenta (saurio): lo esquiva todo */
-  for(let i=0;i<imp;i++){let entra=!(az()<pe);
+  let ev=0;for(let i=0;i<imp;i++){let entra=!(az()<pe);
    /* guardián / bastión: si el fallo fue un 1 natural, repite la Esquiva */
    if(entra&&q.reroll1&&(q.reroll1>=2||!h.reUs)&&az()<Math.min(1,(1/6)/(1-pe||1))){h.reUs=1;entra=!(az()<pe)}
    if(entra&&q.ward&&az()<q.ward)entra=false;
    /* Destino Roto / dado torcido: unas pocas veces por partida, repite la Esquiva de una herida que iba a entrar */
    if(entra&&h.usDie<(q.reDie||0)){h.usDie++;entra=!(az()<pe);texto(est,h.x,h.y-h.r-22,"Destino","hab")}
-   if(entra)her++}
+   if(entra&&q.guard&&!h.usGuard){h.usGuard=1;entra=false;texto(est,h.x,h.y-h.r-22,"Protegido","hab")}   /* Proteger: el primer golpe de cada ronda */
+   if(entra)her++;else ev++}
   if(her>C.heridasEnemigo)her=C.heridasEnemigo;
   if(her&&RTB.para(est,e))continue;   /* árbol: parado con el escudo */
   if(her&&q.block&&!h.usBloq&&h.hp<=h.hpMax*RTR.EQUIPO.bloqueoVida){h.usBloq=1;her=0;texto(est,h.x,h.y-h.r-6,"Bloqueo total","hab",1)}
   else if(her){const dn=RTB.recibe(est,e,Math.round(her*(e.dano!=null?e.dano:C.danoEnemigo)*(1-(h.kPiel||0))*10)/10);h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":"")+(her>1?" ("+her+" golpes)":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",her>2);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
   else{if(total&&imp)RTB.evitado(est,e);texto(est,h.x,h.y-h.r-6,total?(par&&!imp?"parado":"evitado"):"fallo","gris")}   /* árbol: Nadie me toca */
   /* Represalia (por cada impacto parado) y Espinas (tras cada ataque): con 5+, el atacante sufre una herida */
-  let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;
+  let dev=0;if(q.riposte)for(let i=0;i<par;i++)if(az()<1/3)dev++;if(q.spikes&&az()<1/3)dev++;if(q.reflect)for(let i=0;i<ev;i++)if(az()<1/3)dev++;   /* Reflejar: por cada golpe esquivado */
   if(dev)hiere(est,e,dev,dx/d,dy/d)}}
 function paso(est,dt,ent){const h=est.heroe,C=RTR.COMBATE;
  if(h.cd>0)h.cd-=dt;if(h.inv>0)h.inv-=dt;if(h.dol>0)h.dol-=dt;if(h.golpe>0)h.golpe=Math.max(0,h.golpe-dt/C.gesto);h.sinCu+=dt;h.quieto=h.mov<.05?h.quieto+dt:0;
  /* cada «ronda»: se renuevan los efectos de una vez por ronda y tiran los colgantes que curan o dan Poder */
- const q=h.eq||{};if((h.tRonda+=dt)>=RTR.HABIL.ronda){h.tRonda=0;h.vamp=h.reUs=h.scUs=h.hamR=0;
+ const q=h.eq||{};if((h.tRonda+=dt)>=RTR.HABIL.ronda){h.tRonda=0;h.vamp=h.reUs=h.scUs=h.hamR=h.usGuard=0;
   if(q.heal&&h.hp<h.hpMax&&est.azar()<q.heal){const v=Math.min(h.hpMax-h.hp,C.herida*RTB.kCura(est));h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}
   if(q.pwRoll&&h.hab&&h.pw<h.pwMax&&est.azar()<q.pwRoll)h.pw=Math.min(h.pwMax,h.pw+1)}
  if(h.regen&&h.hp<h.hpMax)h.hp=Math.min(h.hpMax,h.hp+h.regen*RTB.kCura(est)*dt);   /* Sangre lenta */
@@ -307,5 +314,5 @@ function heridasHeroe(est,imp,pi,ap){const h=est.heroe,q=h.eq||{},az=est.azar,pe
 /* un impacto suelto (bombas): Penetración ap, sin tirada de Acierto */
 function impactoSuelto(est,e,ap){const h=est.heroe,her=defiende(est,e,{alc:1,ap:ap||0,r:{}},0,0),dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;
  if(her)hiere(est,e,her,dx/d,dy/d);else texto(est,e.x,e.y-e.r,"evitado","gris")}
-return{aLaVista,registra,arma,armasDe,ficha,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
+return{aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,pImp,pEvi,eviB,hiere,texto,fx,son,tapado,impactoSuelto,heridasHeroe};
 })();

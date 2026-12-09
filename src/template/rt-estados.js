@@ -23,6 +23,7 @@ const nota=(est,txt)=>{const h=est.heroe;RTC.texto(est,h.x,h.y-h.r-40,txt,"gris"
 function pone(est,o,n,seg){if(!o||o.muerto||o.jefe||!NOM[n])return false;   /* al jefe no le entran los estados */
 const E=RTR.ESTADOS,esH=o===est.heroe;
  if(esH&&n==="enfermo"&&o.eq&&o.eq.immEn){nota(est,"inmune");return false}   /* Colgante de la víbora */
+ if(esH&&o.eq&&((n==="aturdido"&&o.eq.immAt)||(n==="debilitado"&&o.eq.immDe))){nota(est,"inmune");return false}   /* Colgante del cabrero / de la salamandra (2026-12-09) */
  if(esH&&n==="acobardado")return false;
  if(esH){seg=RTB.estadoHeroe(est,n,seg||E[n]);if(!(seg>0))return false}   /* árbol: Sangre fría, Pie firme, Égida */
  o.st=o.st||{};const nuevo=!(o.st[n]>0);o.st[n]=Math.max(o.st[n]||0,seg||E[n]);if(n==="enfermo"&&nuevo)o.tEnf=esH?E.enfermoCada:E.venenoCada;

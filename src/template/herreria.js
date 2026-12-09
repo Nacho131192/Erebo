@@ -20,7 +20,7 @@ const FRASES=["El acero no miente, forastero. Enséñame lo que llevas encima y 
 const LISTO="Ya tienes lo tuyo esperando junto al horno. Míralo bien antes de darme las gracias.";
 const SRV={reforja:"Reforjar",temple:"Templar",runas:"Runas",fundir:"Fundir"};
 const EXPL={reforja:"El herrero deshace la pieza y la vuelve a forjar un tier por encima: gana ataques, penetración o defensa según la escalera de su tier.",
- temple:"Tres grados de temple dentro del mismo tier. Arma: +1 Ataque, +1 Penetración, +1 Ataque. Armadura y escudo: +1 Vida, +2 Vida, +1 Defensa.",
+ temple:"Tres grados de temple dentro del mismo tier. Arma: +1 Ataque, +1 Penetración, +1 Ataque. Armadura y escudo: +1 Vida, +2 Vida, +2 Defensa.",
  runas:"Una runa añade una regla a la pieza. Un hueco por pieza; dos desde el tier IV.",
  fundir:"La pieza se pierde y vuelve a ser metal. Solo piezas de la mochila."};
 const RUNAS={armas:["Preciso","Estocada","Desgarrador","Pinchar"],iniciales:["Preciso","Estocada","Desgarrador","Pinchar"],
@@ -77,16 +77,18 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
   if(f.cat==="iniciales")return no("Las armas iniciales no tienen tier: no se reforjan, pero sí se templan y se graban.");
   if(acc){const nx=EQ.sube(z.n);if(!nx)return no("Esta pieza no tiene una forma superior a la que llevarla.");o.res=nx;t=EQ.forja(nx).t}
   else{if(f.t>=5)return no("Ya está en el tier más alto.");t=f.t+1;o.res=EQ.hecha(f.base,t,f.temple,f.runas)}
-  o.oro=GT[f.cat][t];o.m={ling:t,ascua:t-1,esq:t>=4?t-3:0};const niv=+h.nivel||1;
+  /* COSTES EN MATERIALES (2026-12-09, Nacho: «hacen falta muy pocos»). Reforjar a tier t: 2t lingotes, t ascuas y, desde el IV, t−2 esquirlas
+     (tier II: 4 y 2 · III: 6 y 3 · IV: 8, 4 y 2 · V: 10, 5 y 3). Antes: t lingotes, t−1 ascuas y t−3 esquirlas. */
+  o.oro=GT[f.cat][t];o.m={ling:2*t,ascua:t,esq:t>=4?t-2:0};const niv=+h.nivel||1;
   if(niv<NIV[t])o.nota=`Para llevar una pieza de tier ${ROM[t]} hará falta nivel ${NIV[t]} (${h.name} es nivel ${niv}).`}
  else if(s==="temple"){if(acc)return no("Los anillos y colgantes no pasan por el temple.");if(f.temple>=3)return no("Ya tiene los tres grados de temple.");
-  const g=f.temple+1;o.res=EQ.hecha(f.base,f.t,g,f.runas);o.oro=Math.max(10,Math.round((f.precio||10)*[0,.3,.5,.8][g]/5)*5);o.m={ling:g,ascua:g>=2?1:0,esq:0}}
+  const g=f.temple+1;o.res=EQ.hecha(f.base,f.t,g,f.runas);o.oro=Math.max(10,Math.round((f.precio||10)*[0,.3,.5,.8][g]/5)*5);o.m={ling:2*g,ascua:g,esq:g>=3?1:0}}   /* temple g (2026-12-09): 2g lingotes, g ascuas y una esquirla el tercero (antes g lingotes y 1 ascua desde el segundo) */
  else if(s==="runas"){if(acc)return no("Los anillos y colgantes no admiten runas.");
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
   o.runas=runasDe(f);
-  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:0,ascua:t,esq:Math.max(0,t-2)};o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
+  if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:1,ascua:t+1,esq:Math.max(0,t-1)};   /* runa de tier t (2026-12-09): 1 lingote, t+1 ascuas y t−1 esquirlas (antes t ascuas y t−2 esquirlas) */o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
  else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
-  const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.max(1,f.t)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=2?1:0)+RTB.oficio(h,"i18")};return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
+  const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.ceil(Math.max(1,f.t)/2)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=3?1:0)+RTB.oficio(h,"i18")};   /* fundir (2026-12-09): tier/2 lingotes (1, 1, 2, 2, 3) y una ascua desde el III; antes, tantos lingotes como tier: comprar piezas baratas para fundirlas salía a cuenta */return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
  if(o.oro)o.oro=Math.max(0,Math.round(o.oro*(1-.05*RTB.oficio(h,"f1")-.1*RTB.oficio(h,"f12")-((s==="temple"||s==="reforja")?.15*Math.min(1,RTB.oficio(h,"ng17")+RTB.oficio(h,"la17")+RTB.oficio(h,"ep17")):0))));   /* + Manitas del gremio, Afinador, Maestro de armas (mejorar) */   /* árbol · Mano de herrero, Maestro de Varek's Hold */
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
   else if(M.ling<o.m.ling||M.ascua<o.m.ascua||M.esq<o.m.esq){o.ok=false;o.por="Faltan materiales: se ganan en las misiones o fundiendo piezas."}}
@@ -192,7 +194,10 @@ function recoger(){const h=heroe(),z=h&&pieza(h);if(!z||z.src!=="yq"||!z.listo)r
 /* Fin de misión: todos los encargos quedan listos. */
 function tick(){let n=0;hs().forEach(h=>(h.yunque||[]).forEach(o=>{if(o&&!o.listo){o.listo=1;n++}}));if(n)guarda();return n}
 /* Materiales que se lleva un héroe al escapar de una misión (dif = dificultad 1-5). Devuelve el texto para el resumen. */
-function botin(h,dif,jefe){const M=matOf(h),d=Math.max(1,+dif||1),g={ling:d+1,ascua:Math.ceil(d/2),esq:(d>=3?1:0)+(jefe?1:0)};
+/* MATERIALES MÁS ESCASOS (2026-12-09, Nacho: «conseguimos demasiado»; la mayoría vendrá de las misiones principales y las expediciones del Puerto).
+   Por zona ganada: lingotes = D/2 redondeado arriba (1, 1, 2, 2, 3), una ascua desde D 4 y la esquirla solo con el jefe.
+   Antes: D+1 lingotes, D/2 ascuas y una esquirla desde D 3 (una expedición sacaba unos 13 lingotes y 5 ascuas). */
+function botin(h,dif,jefe){const M=matOf(h),d=Math.max(1,+dif||1),g={ling:Math.ceil(d/2),ascua:d>=4?1:0,esq:jefe?1:0};
  return["ling","ascua","esq"].filter(k=>g[k]).map(k=>{M[k]+=g[k];return`+${g[k]} ${MN[k][g[k]===1?0:1]}`}).join(" · ")}
 const listos=()=>hs().some(h=>(h.yunque||[]).some(o=>o&&o.listo));
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
