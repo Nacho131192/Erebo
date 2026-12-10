@@ -23,7 +23,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - Fuentes: `src/template/` → `final-tpl.html` (CSS+HTML+JS), `creador.js/.css`, `consumibles.js` (catálogo del cinturón, `CONS`), JSON de datos.
 - Regenerar: `py src/template/build.py` (en Windows es `py`; en Linux `python3`).
 - **Los arreglos van en la plantilla y después se regenera.**
-- **La Puerta del hub abre el motor en tiempo real** (`#exped`, selector rápido de mapas; 2026-12-04).
+- **La Puerta del hub abre el motor en tiempo real** (`#exped`). Desde el 2026-12-11 sin selector de mapas: siempre «Más allá del Muro» (carta de ruta); «¿Quién parte?» y «Expedición» en un pergamino sobre la lámina del hub (`ruta.js`). Las Ruinas de prueba solo viven para las pruebas (`tools/ruinas-prueba.json`).
 - Vistas: `#hub` (Varek's Hold, primera pantalla) y sus lugares: Taberna, Tienda, Herrería, Puerto, Muro, Filo y `#exped`. Navegación `NAV("hub"|…)`. Héroes: solo desde la Taberna del hub.
 - **El sistema de juego se está rediseñando** (Nacho, 2026-12-10). Fuera de main: el tablero virtual (`#tv`, 2026-12-09) y la Mesa de juego (`#panel`) con su tablero táctico, la página de misión (`#mis`), el mapa de misiones (`#home`) y el selector de campañas (`#camp`) (2026-12-10). Todo sigue en la rama `motor-tablero-por-turnos`. Las láminas del selector de campañas **se conservan** en el repo aunque nada las cargue (dónde están: `docs/notas/web-diseno.md`, última sección).
 - Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`). El motor en tiempo real se pinta con `src/img/rt/` (`rt-pintura.js`); **sus figuras y decorado salen de Pollinations, nunca dibujados por código**.

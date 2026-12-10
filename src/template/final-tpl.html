@@ -106,10 +106,19 @@ function swapView(from,to,after){
  if(REDUCE){go();return}
  from.classList.remove("enter");from.classList.add("leave");swapT=setTimeout(go,230);
 }
+/* LA PUERTA (2026-12-11, Nacho): al pulsarla el hub NO se va ni se funde: se queda tal cual, sin sus botones, y el pergamino aparece encima.
+   PUERTA(true) = hub visible debajo de #exped (transparente); PUERTA(false) = el hub se esconde (al cruzar, la partida tapa la pantalla). */
+function PUERTA(on){const H=$("#hub"),X=$("#exped");H.classList.toggle("hbPuerta",!!on);X.classList.toggle("enPuerta",!!on);if(on){H.hidden=false;H.classList.remove("leave","enter")}else if(VIEW==="exped")H.hidden=true}
 function NAV(t){
  try{hfSave()}catch(e){}   /* guarda los héroes antes de cambiar de pantalla */
  if(!VW[t]||t===VIEW)return;
  const from=$(VW[VIEW]),to=$(VW[t]),M=VMOD();
+ /* del hub a la Puerta y de la Puerta al hub: sin fundido, el hub no se mueve */
+ if((VIEW==="hub"&&t==="exped")||(VIEW==="exped"&&t==="hub"&&to.classList.contains("hbPuerta"))){clearTimeout(swapT);
+  if(VIEW==="exped")M.exped.leave();VIEW=t;
+  if(t==="exped"){to.hidden=false;to.classList.remove("leave","enter");M.exped.show();M.exped.fit();M.exped.focus()}
+  else{from.hidden=true;from.classList.remove("leave","enter");PUERTA(false);to.hidden=false;HUB.build();HUB.fit();HUB.focus()}
+  return}
  if(VIEW!=="hub"&&M[VIEW].leave)M[VIEW].leave();
  VIEW=t;
  if(t==="hub")HUB.build();else M[t].show();

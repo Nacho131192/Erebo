@@ -20,7 +20,8 @@ export function motor() {
   for (const n of ARCHIVOS) {
     let s = lee(n);
     if (n === "equipo.js") s = s.replace("%%EQ_DATA%%", lee("equipo-data.json").trim());
-    if (n === "rt-mundo.js") s = s.replace("%%RT_MAPAS%%", lee("rt-mapas.json").trim());
+    /* las Ruinas de prueba ya no están en el juego (2026-12-11): solo aquí, para las pruebas (tools/ruinas-prueba.json) */
+    if (n === "rt-mundo.js") s = s.replace("%%RT_MAPAS%%", JSON.stringify(JSON.parse(lee("rt-mapas.json")).concat(JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "ruinas-prueba.json"), "utf8")))));
     vm.runInContext(s, ctx, {filename: n});
   }
   /* los módulos son «const» de nivel superior: se sacan con una expresión dentro del contexto */

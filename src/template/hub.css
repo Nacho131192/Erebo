@@ -30,3 +30,6 @@
 @media (prefers-reduced-motion:reduce){#hub .hbFx,#hub .hbMd::before{animation:none}#hub .hbMd,#hub .hbGl,#hub .hbToast{transition:none}}
 /* Móvil apaisado: cabecera más compacta. */
 @media (orientation:landscape) and (max-height:500px){#hub .hbBrand{padding:calc(10px + env(safe-area-inset-top,0px)) 110px 40px max(20px,env(safe-area-inset-left,0px))}#hub .hbBrand h1{font-size:21px}#hub .hbBrand p{font-size:11px}}
+
+/* LA PUERTA (2026-12-11): con el pergamino encima, el hub se queda igual pero sin botones ni brillos (PUERTA() en final-tpl.html) */
+#hub.hbPuerta .hbPins,#hub.hbPuerta .hbGl,#hub.hbPuerta .hbToast{display:none}
