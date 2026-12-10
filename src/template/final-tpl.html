@@ -225,6 +225,22 @@ function hfRetira(){const fuera=HS.filter(h=>!h||!h.fig);if(!fuera.length)return
  try{const R=JSON.parse(localStorage.getItem(HRKEY)||"[]");localStorage.setItem(HRKEY,JSON.stringify(R.concat(fuera.map(h=>Object.assign({retirado:new Date().toISOString().slice(0,10)},h)))))}catch(e){return 0}
  HS.splice(0,HS.length,...HS.filter(h=>h&&h.fig));try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}return fuera.length}
 hfRetira();
+/* LAS BOMBAS SALEN DE LA TIENDA (2026-12-10, decisión de Nacho): ahora la bomba es de la expedición (tecla G, RTR.BOMBA). Las que los héroes
+   llevaban en la mochila o en el cinturón se quitan y se les devuelve lo que costaban en la Tienda. Lo llaman la carga de la página y nube.js.
+   Devuelve cuánto oro ha devuelto en total (0 = no había ninguna). */
+const HF_BOMBAS={"Sonajero de guerra":5,"Puño de trueno":5,"Charco traidor":10,"Vasija de bilis":10,"Sol de bolsillo":10,"Bomba de pólvora":10,"Bomba de humo":10,
+ "Bomba fantasma":15,"Vasija del zumbido":15,"Madeja pegajosa":15,"Vasija de brea":15,"Bomba de silencio":20,"Cebo de manada":25};
+const HF_BOMBAS_K={bmb_ruido:"Sonajero de guerra",bmb_trueno:"Puño de trueno",bmb_grasa:"Charco traidor",bmb_veneno:"Vasija de bilis",bmb_ciega:"Sol de bolsillo",
+ bmb_polv:"Bomba de pólvora",bmb_humo:"Bomba de humo",bmb_fant:"Bomba fantasma",bmb_atur:"Vasija del zumbido",bmb_tela:"Madeja pegajosa",bmb_fuego:"Vasija de brea",
+ bmb_sil:"Bomba de silencio",bmb_ferom:"Cebo de manada"};
+function hfSinBombas(){let tot=0;
+ for(const h of HS){if(!h)continue;let g=0;
+  if(Array.isArray(h.bag))h.bag=h.bag.map(c=>{const p=c&&HF_BOMBAS[c.n];if(!p)return c;g+=p*Math.max(1,+c.q||1);return null});
+  if(Array.isArray(h.inv))h.inv=h.inv.filter(x=>{const n=x&&(HF_BOMBAS_K[x.k]||x.n),p=n&&HF_BOMBAS[n];if(!p)return true;g+=p;return false});
+  if(g){h.gold=(+h.gold||0)+g;tot+=g}}
+ if(tot)try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
+ return tot}
+hfSinBombas();
 function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});

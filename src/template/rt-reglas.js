@@ -122,17 +122,15 @@ const RTR={
   aturdidoVel:.35,    /* el héroe Aturdido no ataca ni usa habilidades y se mueve a esta parte de su velocidad (un Borrado Aturdido se queda quieto) */
   debilitadoVel:.5,   /* Debilitado: se mueve a la mitad */
   enfermoCada:3,      /* héroe Enfermo: pierde una herida de Borrado (COMBATE.danoEnemigo) cada estos segundos */
-  veneno:60,          /* Borrado envenenado (Vasija de bilis): como mucho dura esto… */
+  veneno:60,          /* Borrado envenenado (Mecha de bilis): como mucho dura esto… */
   venenoCada:2,       /* …y cada estos segundos tira: 4+ = 1 herida; si no, se le pasa */
-  zona:3,             /* radio, en pulgadas, de las zonas de las bombas (grasa, brea, humo) y de sus efectos en área */
-  grasa:.5,           /* Charco traidor: los Borrados de dentro van a esta parte de su velocidad */
-  madeja:.67,         /* Madeja pegajosa: −2″ de 6″ */
-  breaCada:2,         /* Vasija de brea: cada estos segundos, cada Borrado de dentro tira un dado por herida que le quede (cada 1 es una herida) */
+  zona:3,             /* radio, en pulgadas, de la explosión de la bomba y de su charco de brea */
+  breaCada:2,         /* Mecha de brea: cada estos segundos, cada Borrado del charco tira un dado por herida que le quede (cada 1 es una herida) */
   vinoVel:1.5,        /* Vino del vencedor: al deshacer un Borrado, corre así de rápido… */
   vinoDura:2,         /* …durante estos segundos */
   consRec:1           /* segundos entre un consumible y el siguiente */
  },
- /* Los 31 consumibles del catálogo. k: lo que hace (lo interpreta rt-estados.js); «nada» = aquí no tiene efecto y NO se gasta.
+ /* Los 18 consumibles del catálogo (las bombas se quitaron el 2026-12-10: ahora es la bomba de la expedición, RTR.BOMBA). k: lo que hace (lo interpreta rt-estados.js); «nada» = aquí no tiene efecto y NO se gasta.
     alc: alcance en pulgadas (va solo al Borrado más cercano); rondas: cuántas «rondas» de RTR.HABIL.ronda segundos dura (1 si no se dice). */
  CONSUMIBLES:{
   "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de Acierto durante 8 s."},
@@ -144,19 +142,6 @@ const RTR={
   "Elixir del temple":{k:"nada",txt:"Aquí no hay tiradas de atributo: no tiene efecto en la expedición."},
   "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"+33 % de Esquiva durante 8 s."},
   "Elixir del vendaval":{k:"mejora",vel:1.4,tono:"#3f6b4a",txt:"Un 40 % más rápido durante 8 s."},
-  "Sonajero de guerra":{k:"senuelo",alc:12,rondas:3,tono:"#a0782a",txt:"Lanza un señuelo 12″ hacia donde miras: los Borrados van a por él hasta 24 s, o hasta que uno lo alcanza."},
-  "Puño de trueno":{k:"empuja",alc:6,empuja:6,tono:"#4b3a6e",txt:"El Borrado más cercano (6″) y los que tenga a 3″ salen despedidos 6″."},
-  "Charco traidor":{k:"zona",zona:"grasa",alc:12,rondas:3,tono:"#6b4d30",txt:"Charco de grasa (3″) bajo el Borrado más cercano (12″): quien lo pisa va a media velocidad. Dura 24 s."},
-  "Vasija de bilis":{k:"veneno",alc:9,tono:"#3f6b4a",txt:"Envenena al Borrado más cercano (9″) y a los que tenga a 3″: cada 2 s, 4+ es una herida; si no, se les pasa."},
-  "Sol de bolsillo":{k:"ciega",alc:9,tono:"#a0782a",txt:"El Borrado más cercano (9″) y los que tenga a 3″ aciertan un 17 % menos durante 8 s."},
-  "Bomba de pólvora":{k:"polvora",alc:9,ap:1,explosion:3,tono:"#8a1c12",txt:"Un impacto con Penetración 1 al Borrado más cercano (9″) y a otros dos a 3″ de él."},
-  "Bomba de humo":{k:"humo",rondas:3,tono:"#6b6b6b",txt:"Nube de humo (3″) a tus pies durante 24 s: dentro tienes +17 % de Esquiva."},
-  "Bomba fantasma":{k:"senuelo",alc:6,rondas:3,tono:"#4b3a6e",txt:"Lanza un fantasma 6″ hacia donde miras: los Borrados van a por él hasta 24 s, o hasta que uno lo alcanza."},
-  "Vasija del zumbido":{k:"aturde",alc:12,vidaMax:9,tono:"#a0782a",txt:"Aturde 2 s al Borrado más cercano (12″) y a los que tenga a 3″, si tienen menos de 9 de Vida."},
-  "Madeja pegajosa":{k:"pega",alc:9,tono:"#6b4d30",txt:"El Borrado más cercano (9″) y los que tenga a 3″ van un tercio más despacio durante 8 s."},
-  "Vasija de brea":{k:"zona",zona:"brea",alc:12,rondas:3,tono:"#8a1c12",txt:"Charco de fuego (3″) bajo el Borrado más cercano (12″): cada 2 s hiere a los que estén dentro. Dura 24 s."},
-  "Bomba de silencio":{k:"nada",txt:"Ningún Borrado lanza hechizos todavía: no tiene efecto en la expedición."},
-  "Cebo de manada":{k:"cebo",alc:9,tono:"#4b3a6e",txt:"Durante 8 s los demás Borrados van a por el más cercano (9″) en vez de a por ti."},
   "Poción curativa":{k:"limpia",tono:"#3f6b4a",txt:"Pierdes todos tus estados."},
   "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6″ más allá, hacia donde miras."},
   "Miel de medianoche":{k:"poder",n:3,txt:"Recuperas 3 de Poder."},
@@ -167,6 +152,19 @@ const RTR={
   "Néctar del largo reposo":{k:"poder",n:6,txt:"Recuperas 6 de Poder."},
   "Gran poción de salud":{k:"cura",n:6,txt:"Recuperas 6 heridas (60 puntos de vida)."}
  },
+ /* LA BOMBA Y SUS MECHAS (Nacho, 2026-12-10). Sustituye a las trece bombas de la Tienda: ya no se compran. Todo DE LA CASA y PROVISIONAL.
+    Tecla G. Empiezas cada expedición con «inicio» cargas; como mucho «max». Un cofre (la primera vez que se abre) da +1; un Borrado que
+    no es Errante, «elite» de probabilidad de soltar +1. Las cargas pasan de una zona a otra de la ruta y se pierden al terminar.
+    Va sola al Borrado más cercano a «alc″» o menos; nunca falla. Estalla en RTR.ESTADOS.zona pulgadas: un impacto con Penetración «ap» a
+    los «explosion» más cercanos al blanco. Las MECHAS son dones (RTR.DONES.L, con «mecha»): cada una añade su efecto a TODOS los de la
+    explosión y se acumulan entre sí. Lógica: rt-estados.js (RTS.lanza). */
+ BOMBA:{inicio:1,max:3,elite:.2,alc:9,ap:1,explosion:3,rec:1,tono:"#8a1c12",
+  base:"Un impacto con Penetración 1 a los tres Borrados más cercanos al blanco (9″, explosión de 3″).",
+  MECHAS:{
+   brea:{n:"brea",tono:"#8a1c12",seg:12,txt:"deja un charco de fuego 12 s"},
+   zumbido:{n:"zumbido",tono:"#a0782a",seg:2,txt:"Aturde 2 s"},
+   bilis:{n:"bilis",tono:"#3f6b4a",txt:"deja Enfermos (veneno)"},
+   trueno:{n:"trueno",tono:"#4b3a6e",empuja:6,txt:"empuja 6″"}}},
  /* HABILIDADES DE ENEMIGO ARCHIVADAS (encargo de Nacho, 2026-12-03): inventadas por Claude, causan estados al héroe y NO LAS TIENE NADIE.
     Para dársela a un Borrado: añadir hab:["nombre"] a su rg (arriba, en BORRADOS). al: "herir" (cuando le hace daño), "carga" (cuando le hace daño
     cargando) o "cerca" (cada «cada» segundos, si el héroe está a «alc» pulgadas). prob: probabilidad; seg: duración (si falta, la de ESTADOS). */
@@ -253,7 +251,7 @@ const RTR={
   oroJefe:5        /* fijo, si el Heraldo desaparece */
  },
  /* DONES DE PRUEBA (Nacho, 2026-12-05). PROVISIONALES: inventados para probar la idea; los definitivos se diseñan en la fase 3 de la hoja de ruta.
-    Regla de Nacho: al cumplir un objetivo y al abrir un cofre se ofrecen entre «min» y «max» dones al azar (sin repetir los que ya tienes) y se elige 1.
+    Regla de Nacho: al cumplir un objetivo y al abrir un cofre se ofrecen «n» dones al azar (3, desde el 2026-12-10; sin repetir los que ya tienes) y se elige 1.
     Cada uno suma «pct» de la estadística BASE del héroe (la que tenía al empezar la expedición), nunca de lo ya sumado. Se pierden al terminar.
     «oleadas» (Nacho, 2026-12-05): cada don elegido hace que las oleadas traigan esa parte más de Borrados (0,15 = un 15 % más por don).
     Se puede no coger ninguno (botón «No coger ninguno»); entonces no crecen. Esto NO se le dice al jugador.
@@ -266,7 +264,8 @@ const RTR={
     Lógica: rt-objetivos.js (RTO.elige); hoja: rt-ui.js (RTU.dones). Simulados al 10 y al 15 %: docs/informe-pruebas-y-simulacion.md. */
  /* cómo se escribe un número que ve el jugador: un decimal como mucho y con coma (4,5; 5) */
  fmt:n=>String(Math.round(n*10)/10).replace(".",","),
- DONES:{prueba:1,pct:.10,pctRaro:.15,min:2,max:5,oleadas:.15,maxVeces:5,L:[
+ /* 2026-12-10 (Nacho): siempre se ofrecen «n» dones (antes, entre 2 y 5 al azar) */
+ DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.15,maxVeces:5,L:[
   {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
   {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+10 % de tu Esquiva base."},
   {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
@@ -279,7 +278,12 @@ const RTR={
   {id:"pozo",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
   {id:"saqueo",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
   {id:"hambre",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
-  {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1}]},
+  {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
+  /* MECHAS (2026-12-10): cambian la bomba (tecla G, RTR.BOMBA). Una vez cada una (max:1); se acumulan entre sí */
+  {id:"mBrea",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s hiere a los que estén dentro.",mecha:"brea",max:1},
+  {id:"mZumbido",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
+  {id:"mBilis",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos a todos los que alcanza: cada 2 s, 4+ es una herida; si no, se les pasa.",mecha:"bilis",max:1},
+  {id:"mTrueno",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1}]},
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */

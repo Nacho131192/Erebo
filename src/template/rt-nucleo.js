@@ -26,8 +26,8 @@ const TECLA={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],A
 const teclas=new Set();
 /* fase 5: teclas 1 a 4 (fila de números o teclado numérico) = habilidades. Cada pulsación cuenta una vez: se apuntan en una cola */
 const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3,
- /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) */
- KeyQ:10,KeyE:11,KeyR:12,KeyF:13};let cola=[];
+ /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) · 2026-12-10: G = la bomba (20) */
+ KeyQ:10,KeyE:11,KeyR:12,KeyF:13,KeyG:20};let cola=[];
 let eje=null,dedo=false;   /* táctil: palanca y botón de ataque */
 function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}if(eje&&!x&&!y){x=eje.x;y=eje.y}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:dedo||teclas.has("Space"),hab:cola.length?cola.shift():-1}}
 function palanca(x,y){eje=on&&!parado&&(x||y)?{x:+x||0,y:+y||0}:null}

@@ -41,7 +41,7 @@ const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
 <div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><rect class="rtVE" x="0" y="3.5" width="0" height="6" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
-<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades</span></p>
+<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>G</b>, bomba · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades · abajo, tu <b>bomba</b> y tu <b>cinturón</b></span></p>
 <div class="rtTac" hidden aria-hidden="true"><div class="rtPal"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><i><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg></i></div></div>
 <button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
 <div class="rtHab" hidden></div>
@@ -126,12 +126,26 @@ function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null)
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
 <div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${f.vida*RTR.COMBATE.herida} · Acierto ${Math.round(f.acierto*100)} % · Esquiva ${Math.round(f.esquiva*100)} %</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>
 <button class="rtLink rtMen" type="button" data-rt="mapas">Elegir otro mapa</button>`,".rtHer")}
-/* DONES DE PRUEBA (2026-12-05): hoja para elegir uno. o = RTO.oferta(est) = {prueba, L:[{id,n,desc,txt}]}. Ficha: nombre, descripción, efecto.
+/* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
+   pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
+   «Elegir». Debajo, solo «No coger ninguno» (Nacho: sin «Otras opciones» ni «Descartar»). o = RTO.oferta(est) = {prueba, L:[{id,n,desc,txt,raro,mecha,tienes}]}.
    No se cierra con Escape: hay que elegir (expedicion.js no deja reanudar mientras esté abierta). */
+const DICO={vida:"M32 51S14 41 14 27a9 9 0 0 1 18-5 9 9 0 0 1 18 5c0 14-18 24-18 24z",
+ esq:"M12 22c8-6 14 6 20 0s12-6 20 0M12 32c8-6 14 6 20 0s12-6 20 0M12 42c8-6 14 6 20 0s12-6 20 0",
+ atq:"M37 13 23 34h10l-6 17 16-23H33z",ac:"M32 14a18 18 0 1 0 .1 0zM32 24a8 8 0 1 0 .1 0zM32 31v2",
+ vel:"M46 12C28 14 18 28 18 50M22 36c7 0 13-2 17-7M27 25c5 0 9-1 12-5",dan:"M21 47 44 16l5 4-23 31zM17 41l10 9M15 52l6-6",
+ piel:"M32 12l16 6v12c0 11-7 18-16 22-9-4-16-11-16-22V18zM32 20v24",regen:"M32 13c9 11 13 17 13 23a13 13 0 0 1-26 0c0-6 4-12 13-23z",
+ rec:"M22 12h20M22 52h20M24 12c0 12 16 14 16 20s-16 8-16 20M40 12c0 12-16 14-16 20s16 8 16 20",pozo:"M40 14a18 18 0 1 0 10 26 14 14 0 0 1-10-26z",
+ saqueo:"M22 26a8 8 0 1 0 .1 0zM29 33h20M43 33v7M49 33v5",hambre:"M21 15c3 12 1 23-5 33M32 13c3 13 2 25-2 37M44 15c1 12 0 23-5 33",
+ eco:"M24 32a8 8 0 1 0 16 0 8 8 0 1 0-16 0M16 20c-8 7-8 17 0 24M48 20c8 7 8 17 0 24",
+ mBrea:"M32 52c-9 0-14-6-14-13 0-8 7-12 8-21 6 4 9 9 8 15 3-2 4-5 4-8 5 5 8 9 8 14 0 7-5 13-14 13zM32 52c-4 0-6-3-6-6 0-4 4-6 5-10 3 3 5 6 5 9 0 4-2 7-4 7z",
+ mZumbido:"M18 42h28M22 42c0-13 3-22 10-22s10 9 10 22M29 48h6M32 14v6",mBilis:"M27 12h10M29 12v10c-7 3-11 9-11 16a14 14 0 0 0 28 0c0-7-4-13-11-16V12M21 38h22",
+ mTrueno:"M37 13 23 34h10l-6 17 16-23H33zM12 24l6 4M52 24l-6 4"};
+const DTIPO=d=>d.mecha?["Mecha · bomba","#8a1c12"]:d.raro?["Don raro","#4b3a6e"]:["Don","#a0782a"];
 function dones(o){if(!E||!o)return;
- hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${o.L.length===1?"Solo hay uno":"Te ofrecen "+o.L.length}. Lo pierdes al terminar la expedición.${o.prueba?" (Dones de prueba.)":""}</p>
-<div class="rtLista">${o.L.map(d=>`<button class="rtHer" type="button" data-rt="don" data-id="${esc(d.id)}"><b>${esc(d.n)}${d.tienes?` <em>(tienes ×${d.tienes})</em>`:""}</b><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small></button>`).join("")}</div>
-${o.otras?`<button class="rtLink rtMen" type="button" data-rt="don" data-id="otras">Otras opciones (${o.otras===1?"queda 1 vez":"quedan "+o.otras+" veces"})</button>`:""}<button class="rtLink rtMen" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtHer")}
+ hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">Lo pierdes al terminar la expedición.${o.prueba?" (Dones de prueba.)":""}</p>
+<div class="rtDones">${o.L.map(d=>{const[t,c]=DTIPO(d);return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${c}"><span class="rtDonL" aria-hidden="true"><span class="rtDonD"><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span></span><b>${esc(d.n)}</b><span class="rtDonT">${t}${d.tienes?" · tienes ×"+d.tienes:""}</span><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small><span class="rtDonE">Elegir</span></button>`}).join("")}</div>
+<button class="rtLink rtMen rtDonNo" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtDon")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* FASE 8 · selector rápido de mapas (se entra por la Puerta del hub). M = [{id,nombre,nota,encargos:n}] */
 function mapas(M){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
@@ -190,7 +204,9 @@ let cinV="",estV="";
 function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");
  if(!m){B.hidden=true;S.innerHTML="";cinV=estV="";return}
  const cl=String(m.ver);if(cl!==cinV){cinV=cl;B.hidden=!m.L.some(Boolean);
-  B.innerHTML=m.L.map((x,i)=>x?`<button class="rtCb${x.nada?" nada":""}" type="button" data-rt="hab" data-i="${10+i}" style="--tono:${esc(x.tono)}" aria-label="${esc(x.n+", tecla "+x.tecla+". "+x.txt)}"><kbd>${x.tecla}</kbd><b>${esc(x.n)}</b><span class="rtHbT"><b>${esc(x.n)}</b><u>Consumible · un solo uso</u>${esc(x.txt)}</span></button>`:`<span class="rtCb vacio" aria-hidden="true"><kbd>${"QERF"[i]}</kbd></span>`).join("")}
+  const x=m.bomba,bom=x?`<button class="rtCb rtBomba${x.cargas?"":" nada"}" type="button" data-rt="hab" data-i="20" style="--tono:${esc(x.tono)}" aria-label="${esc(x.n+", tecla G, "+x.cargas+" de "+x.max+". "+x.txt)}"><kbd>G</kbd><b><span class="rtBn">${esc(x.n)}</span> <i>×${x.cargas}</i></b><span class="rtHbT"><b>${esc(x.n)}</b><u>Bomba · ${x.cargas} de ${x.max} cargas · cofres y élites dan más</u>${esc(x.txt)}</span></button>`:"";   /* la bomba de la expedición (2026-12-10) */
+  B.hidden=!m.L.some(Boolean)&&!x;
+  B.innerHTML=bom+m.L.map((x,i)=>x?`<button class="rtCb${x.nada?" nada":""}" type="button" data-rt="hab" data-i="${10+i}" style="--tono:${esc(x.tono)}" aria-label="${esc(x.n+", tecla "+x.tecla+". "+x.txt)}"><kbd>${x.tecla}</kbd><b>${esc(x.n)}</b><span class="rtHbT"><b>${esc(x.n)}</b><u>Consumible · un solo uso</u>${esc(x.txt)}</span></button>`:`<span class="rtCb vacio" aria-hidden="true"><kbd>${"QERF"[i]}</kbd></span>`).join("")}
  const ev=m.st.map(s=>s.n+Math.ceil(s.t)).join("|");if(ev!==estV){estV=ev;S.innerHTML=m.st.map(s=>`<span style="--tono:${esc(s.tono)}">${esc(s.n)} <i>${Math.ceil(s.t)} s</i></span>`).join("")}}
 /* fase 7: barra de vida del jefe, arriba en el centro. m = RTJ.modelo() */
 let jefV="";

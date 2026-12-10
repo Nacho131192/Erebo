@@ -146,7 +146,7 @@ function hiere(est,e,her,ux,uy,k,mul){const C=RTR.COMBATE,h=est.heroe,dm=her*C.h
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){const kE=(k||1)*(h&&h.kEmp||1);e.x+=ux*C.empujon*kE/e.peso;e.y+=uy*C.empujon*kE/e.peso}   /* árbol · Peso del hacha: kEmp */
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>1);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
- if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);
+ if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);RTS.alDeshacer(est,e);   /* a veces suelta una carga de bomba */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
   if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
@@ -268,7 +268,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,az=est.az
   if(e.cd>0||h.inv>0)continue;
   e.cd=C.cadEnemigo*(.85+az()*.3)*RTJ.prisa(est,e);e.emb=C.embDura;e.fuera=0;son(est,"zarpazo",e.x,e.y);   /* cerca del Heraldo pegan más deprisa (Miedo y Villano) */
   let asusta=0;if(q.scare>=2)asusta=1;else if(q.scare&&!h.scUs){h.scUs=1;asusta=1}   /* mirada (una vez por ronda) / espanto (siempre) */
-  const emb=carga&&rg.embestida,pi=(e.acierta!=null?e.acierta:pImp(e.cal))-(q.evade?1/6:0)-(q.veil||0)/12-(asusta?1/6:0)-(e.ciego>0?1/6:0)+(emb?1/6:0)-RTB.falla(est,e),   /* árbol: Instinto salvaje */ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
+  const emb=carga&&rg.embestida,pi=(e.acierta!=null?e.acierta:pImp(e.cal))-(q.evade?1/6:0)-(q.veil||0)/12-(asusta?1/6:0)+(emb?1/6:0)-RTB.falla(est,e),   /* árbol: Instinto salvaje */ap=Math.max(0,e.ap+(emb?1:0)-(q.apRed||0));let imp=0,her=0,par=0;
   for(let i=0;i<e.a;i++){const u=az();if(u<pi){imp++;if(carga&&rg.furioso&&u<1/6)imp++}}
   /* Impacto(X) al cargar: cada dado de 2+ es un impacto; Afianzado(X) del héroe resta X a esos dados */
   if(carga&&rg.impacto){const p2=lim((5-(q.brace||0))/6,0,1);for(let i=0;i<rg.impacto;i++)if(az()<p2)imp++}

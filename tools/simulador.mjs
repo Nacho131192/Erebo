@@ -92,7 +92,7 @@ function rumbo(G, D, x, y) {
 /* DONES TEMPORALES (solo del simulador, 2026-12-05, a petición de Nacho): el juego todavía no tiene dones. Se inventan cinco para medir
    cuánto ayudan al llegar a la torre: el jugador ha podido abrir cofres y cumplir el estandarte, y con ello llevar 3 o 4 dones.
    Regla de Nacho: cada don sube un porcentaje de la estadística BASE (la que tenía al empezar), sin acumularse sobre otros dones.
-   Cada vez se ofrecen entre 2 y 5 al azar (sin repetir los ya elegidos) y el piloto coge el primero de esta lista de preferencias. */
+   Cada vez se ofrecen 3 al azar (fijo desde el 2026-12-10; sin repetir los ya elegidos) y el piloto coge el primero de esta lista de preferencias. */
 const DON = (+opc("--don") || 10) / 100, PCT = Math.round(DON * 100);
 const DONES = [
   {id: "vida", nombre: "Piel de ceniza", txt: `+${PCT} % de la vida máxima base (y la cura)`},

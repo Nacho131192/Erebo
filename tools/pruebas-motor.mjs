@@ -98,9 +98,9 @@ console.log("\n7 · Dones de prueba (provisionales, 2026-12-05)");
   const e = arena(20), h = e.heroe, D = e.dones, B = Object.assign({}, D.base);
   D.cola = 1; M.paso(e, {});
   const o = M.RTO.oferta(e);
-  prueba("Al cumplir un objetivo o abrir un cofre se ofrecen entre 2 y 5 dones", o && o.L.length >= 2 && o.L.length <= 5, o ? o.L.length + " ofrecidos" : "sin oferta");
+  prueba("Al cumplir un objetivo o abrir un cofre se ofrecen 3 dones", o && o.L.length === 3, o ? o.L.length + " ofrecidos" : "sin oferta");
   let tam = new Set(); for (let s = 0; s < 200; s++) { const x = arena(100 + s); x.dones.cola = 1; M.paso(x, {}); tam.add(M.RTO.oferta(x).L.length); }
-  prueba("El número de dones ofrecidos varía entre 2 y 5", [2, 3, 4, 5].every(n => tam.has(n)) && tam.size === 4, [...tam].sort().join(", "));
+  prueba("Siempre se ofrecen 3 dones (fijo desde el 2026-12-10)", tam.size === 1 && tam.has(3), [...tam].sort().join(", "));
   const hp = h.hp; D.oferta = ["vida", "esq", "ac", "atq", "vel"];
   M.RTO.elige(e, "vida");
   prueba("Piel de ceniza: +10 % de la vida máxima base y cura eso", h.hpMax === B.hp + 9 && h.hp === Math.min(h.hpMax, hp + 9), `vida máxima ${h.hpMax}`);

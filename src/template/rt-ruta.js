@@ -119,11 +119,11 @@ function antes(est,X,n,rep){const A=RTR.RUTA.amenaza;est.kVida=1+A.vida*X.amenaz
 /* después de RTM.inicia: el héroe llega como salió de la zona anterior (dones, Vida, Poder) y con lo que le dieron las paradas */
 function despues(est,X){const h=est.heroe,D=est.dones;
  if(X.hp!=null){const ya=D.tiene.slice();for(const id of X.dones){const i=ya.indexOf(id);if(i>=0){ya.splice(i,1);continue}RTO.elige(est,id,1)}   /* el don guardado del árbol ya lo ha puesto RTO.inicia */
-  h.hp=Math.max(1,Math.min(h.hpMax,X.hp));if(X.pw!=null&&h.pwMax!=null)h.pw=Math.min(h.pwMax,X.pw);est.aviso=null}
+  h.hp=Math.max(1,Math.min(h.hpMax,X.hp));if(X.pw!=null&&h.pwMax!=null)h.pw=Math.min(h.pwMax,X.pw);if(X.bombas!=null&&est.bomba){est.bomba.n=X.bombas;est.bomba.ver++}est.aviso=null}   /* las cargas de bomba siguen de una zona a otra */
  if(X.escudo>0&&est.arb){const v=Math.round(h.hpMax*X.escudo);est.arb.escudo=(est.arb.escudo||0)+v;h.aEsc=est.arb.escudo;X.escudo=0}
  if(!est.sinDones&&X.cola>0){D.cola+=X.cola;X.cola=0}}
 /* el héroe tal como queda (se llama al salir de una zona, y al caer para la hoja final) */
-function guarda(est,X){const h=est.heroe;X.hp=h.hp;X.hpMax=h.hpMax;X.pw=h.pw!=null?h.pw:null;X.dones=est.dones.tiene.slice()}
+function guarda(est,X){const h=est.heroe;X.hp=h.hp;X.hpMax=h.hpMax;X.pw=h.pw!=null?h.pw:null;X.dones=est.dones.tiene.slice();if(est.bomba)X.bombas=est.bomba.n}
 /* al salir por la salida de una zona: se suma lo ganado y sube la amenaza. r = RTO.resumen(est); mat = materiales de la Herrería (los pone la vista).
    parcial: cayó con la principal cumplida (cuenta lo hecho, sin lo de la salida) */
 function sale(est,X,n,rep,r,mat,parcial){const K=RTR.RECOMPENSA,U=RTR.RUTA,D=dif(X),B=est.botin,g={xp:0,oro:0,m:{ling:0,ascua:0,esq:0},cofres:0,D};
@@ -153,7 +153,7 @@ const oroDe=(X,h)=>X.total.oro+(h||0);
 /* gasta primero el oro reunido en la expedición y después el del héroe; devuelve lo que sale del héroe */
 function paga(X,n,h){const a=Math.min(X.total.oro,n);X.total.oro-=a;return n-a}
 function cura(X,f){if(X.hp==null)return;X.hp=Math.max(1,Math.min(X.hpMax,X.hp+Math.round(X.hpMax*f)))}
-const repetibles=X=>[...new Set(X.dones)].filter(id=>X.dones.filter(x=>x===id).length<(RTR.DONES.maxVeces||1));
+const repetibles=X=>[...new Set(X.dones)].filter(id=>X.dones.filter(x=>x===id).length<(((RTR.DONES.L.find(d=>d.id===id)||{}).max)||RTR.DONES.maxVeces||1));   /* las mechas, una vez */
 /* lo que ofrece una parada: [{id,t,d,ok}] */
 function oferta(X,n,oroHeroe){const U=RTR.RUTA,oro=oroDe(X,oroHeroe),nd=id=>(RTR.DONES.L.find(x=>x.id===id)||{}).n||id;
  if(n.tipo==="descanso"){const R=repetibles(X);return{n:n.nombre,txt:"Aquí la niebla no entra. Solo da tiempo a una cosa.",op:[

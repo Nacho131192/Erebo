@@ -155,6 +155,9 @@
 #exped .rtCb kbd{flex:none;width:22px;height:22px;border-radius:50%;background:var(--tono,var(--tinta));color:#efe3c6;font:700 13px/22px "Cinzel",Georgia,serif;text-align:center}
 #exped .rtCb>b{font-weight:400;white-space:nowrap}
 #exped .rtCb.nada{opacity:.6}
+/* la bomba de la expedición (2026-12-10): encima del cinturón, con su color y las cargas */
+#exped .rtCb.rtBomba{border-color:var(--tono);margin-bottom:4px}
+#exped .rtCb.rtBomba>b i{font-style:normal;font-family:"Cinzel",Georgia,serif;font-size:13px;color:var(--tono)}
 #exped .rtCb.vacio{cursor:default;opacity:.32;background:none;box-shadow:none;border-style:dashed;padding-right:4px}
 #exped .rtCb .rtHbT{left:calc(100% + 14px);bottom:-6px;transform:translate(-6px,0) rotate(-.6deg)}
 #exped .rtCb:hover .rtHbT,#exped .rtCb:focus-visible .rtHbT{opacity:1;transform:translate(0,0) rotate(-.6deg)}
@@ -186,17 +189,35 @@
 #exped .rtVelo[data-modo="fin"] .rtRes,#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*2.8)}
 #exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*4.2);flex:none}
 #exped .rtVelo[data-modo="fin"] .rtPremio,#exped .rtVelo[data-modo="fin"] h2,#exped .rtVelo[data-modo="fin"] .rtPM,#exped .rtVelo[data-modo="fin"] .rtRes{flex:none}
-/* DONES DE PRUEBA (2026-12-05): hoja «Elige un don», más apretada para que quepan hasta 5 sin tener que desplazarse */
-#exped .rtVelo[data-modo="don"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.45),rgba(20,13,6,.78))}
-#exped .rtVelo[data-modo="don"] .rtHojaIn{inset:15% 11% 11%;gap:calc(var(--u)*1.1)}
-#exped .rtVelo[data-modo="don"] .rtHojaIn h2{font-size:calc(var(--u)*5)}
-#exped .rtVelo[data-modo="don"] .rtPM{margin:0;font-size:calc(var(--u)*2.8)}
-#exped .rtVelo[data-modo="don"] .rtLista{gap:calc(var(--u)*.3);max-height:none;overflow:visible}
-#exped .rtVelo[data-modo="don"] .rtHer{padding:calc(var(--u)*.2) 0 calc(var(--u)*.95)}
-#exped .rtVelo[data-modo="don"] .rtHer b{font-size:calc(var(--u)*3.15)}
-#exped .rtVelo[data-modo="don"] .rtHer i{margin-top:calc(var(--u)*.2);font-size:calc(var(--u)*2.35);line-height:1.2}
-#exped .rtVelo[data-modo="don"] .rtHer small{margin-top:calc(var(--u)*.15);font-size:calc(var(--u)*2.3);opacity:.85}
-#exped .rtVelo[data-modo="don"] .rtHojaIn>small{margin-top:0;font-size:calc(var(--u)*2.2)}
+/* DONES (2026-12-10, maqueta C «láminas a la acuarela», docs/maquetas/dones-hoja.html): sin pergamino; tres cartas en fila sobre el velo.
+   --c = color del tipo (ocre don, morado raro, lacre mecha), lo pone rt-ui.js */
+#exped .rtVelo[data-modo="don"]{background:radial-gradient(ellipse at 50% 50%,rgba(30,20,9,.72),rgba(16,10,4,.9))}
+#exped .rtVelo[data-modo="don"] .rtHoja{height:auto;aspect-ratio:auto;filter:none}
+#exped .rtVelo[data-modo="don"] .rtHoja img{display:none}
+#exped .rtVelo[data-modo="don"] .rtHojaIn{position:relative;inset:auto;gap:calc(var(--u)*1.2);color:#efe3c6}
+#exped .rtVelo[data-modo="don"] .rtHojaIn h2{font-size:calc(var(--u)*5.6);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#exped .rtVelo[data-modo="don"] .rtHojaIn h2::after{filter:invert(.92) sepia(.3)}
+#exped .rtVelo[data-modo="don"] .rtPM{margin:0 0 calc(var(--u)*1.4);font-size:calc(var(--u)*2.8);opacity:.85}
+#exped .rtDones{display:flex;gap:calc(var(--u)*3.4);justify-content:center}
+#exped .rtDon{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;width:max(calc(var(--u)*40),168px);min-height:calc(var(--u)*58);display:flex;flex-direction:column;align-items:center;text-align:center;
+ padding:0 calc(var(--u)*2.4) calc(var(--u)*2);color:var(--tinta);background:#ecdfc2;border:1.5px solid rgba(29,21,14,.7);border-radius:3px;box-shadow:0 calc(var(--u)*2) calc(var(--u)*3.4) rgba(10,6,2,.5);transition:transform .18s}
+#exped .rtDon:hover,#exped .rtDon:focus-visible{transform:translateY(calc(var(--u)*-1)) rotate(-.6deg)}
+#exped .rtDon:focus-visible{outline:2px dashed #efe3c6;outline-offset:4px}
+/* el lavado: dos manchas del color del tipo que se funden con el papel */
+#exped .rtDonL{position:relative;align-self:stretch;margin:0 calc(var(--u)*-2.4);height:calc(var(--u)*17);display:grid;place-items:center;
+ background:radial-gradient(ellipse at 30% 35%,var(--c) 0,transparent 62%),radial-gradient(ellipse at 72% 60%,var(--c) 0,transparent 58%);opacity:.92}
+#exped .rtDonL::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(236,223,194,.55) 75%)}
+#exped .rtDonD{position:relative;z-index:1;width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);border-radius:50%;background:#ecdfc2;border:2px solid var(--tinta);display:grid;place-items:center}
+#exped .rtDonD svg{width:66%;height:66%}
+#exped .rtDonD path{fill:none;stroke:var(--tinta);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+#exped .rtDon>b{margin-top:calc(var(--u)*1.2);font:700 max(calc(var(--u)*2.9),12.5px)/1.15 "Cinzel",Georgia,serif;letter-spacing:.05em}
+#exped .rtDonT{margin-top:calc(var(--u)*.7);font:400 max(calc(var(--u)*2.3),11px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--c)}
+#exped .rtDon>i{margin-top:calc(var(--u)*1.3);font:italic max(calc(var(--u)*2.2),11px)/1.25 "IM Fell English",Georgia,serif;opacity:.7}
+#exped .rtDon>small{margin-top:calc(var(--u)*1.1);font:max(calc(var(--u)*2.45),12px)/1.25 "IM Fell English",Georgia,serif}
+#exped .rtDonE{margin-top:auto;padding:calc(var(--u)*1.6) calc(var(--u)*2) calc(var(--u)*1);font:400 max(calc(var(--u)*2.8),13px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#7a1f14;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%237a1f14'/%3E%3C/svg%3E") center bottom/70% calc(var(--u)*1) no-repeat}
+#exped .rtVelo[data-modo="don"] .rtDonNo{margin-top:calc(var(--u)*1.6);font-size:max(calc(var(--u)*3.2),14px);color:#efe3c6;background-size:60% calc(var(--u)*1.2)}
+#exped .rtVelo[data-modo="don"] .rtDonNo:hover,#exped .rtVelo[data-modo="don"] .rtDonNo:focus-visible{color:#f3c9a0}
 
 /* 9d · ACCESIBILIDAD (2026-12-05). Lo activa rt-ui.js (RTU.ajustes) con atributos en .exUi.
    Tamaño del texto: --k escala SOLO el HUD (vida, objetivos, habilidades, avisos); las hojas de pergamino no, para que no se salgan de la pantalla. */
@@ -310,6 +331,11 @@
 #exped .exUi[data-tactil] .rtCb kbd,#exped .exUi[data-tactil] .rtCb.vacio{display:none}
 #exped .exUi[data-tactil] .rtCb>b{overflow:hidden;text-overflow:ellipsis;max-width:18vw}
 @media (max-width:520px){#exped .exUi[data-tactil] .rtCin{bottom:calc(var(--mb) + var(--b)*3.3);max-width:92%}#exped .exUi[data-tactil] .rtCb>b{max-width:26vw}}
+/* la bomba en táctil (2026-12-10): solo «Bomba ×N», que las cargas se vean siempre; el nombre con sus mechas va en la descripción del botón */
+#exped .exUi[data-tactil] .rtBomba{flex:none;opacity:.9;margin-bottom:0}
+#exped .exUi[data-tactil] .rtBomba>b{max-width:none}
+#exped .exUi[data-tactil] .rtBomba .rtBn{display:none}
+#exped .exUi[data-tactil] .rtBomba>b::before{content:"Bomba"}
 #exped .exUi[data-tactil] .rtAyuda{bottom:calc(var(--mb) + var(--b)*3.4)}
 @media (prefers-reduced-motion:reduce){#exped .rtPal,#exped .rtAtq{transition:none}}
 

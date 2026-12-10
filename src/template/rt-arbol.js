@@ -10,7 +10,7 @@
      rt-combate.js      RTB.dano (multiplicador de cada golpe) · RTB.baja (al deshacer a un enemigo) · RTB.recibe (daño que entra) · RTB.para (parar con el escudo)
                         RTB.toca · RTB.alAtacar · RTB.amplio · RTB.seguro · RTB.disparo · RTB.trasProy · RTB.doble · RTB.cae
      rt-estados.js      RTB.estadoHeroe (estados que le entran al héroe) · e.aClavo / e.aLen (velocidad de los Borrados)
-     rt-objetivos.js    RTB.cofre · RTB.don · RTB.masDon · RTB.raro        rt-jefe.js  RTB.recibe        expedicion.js  RTB.premio
+     rt-objetivos.js    RTB.cofre · RTB.don · RTB.nitido · RTB.raro · RTB.dejarlo        rt-jefe.js  RTB.recibe        expedicion.js  RTB.premio
    En los Borrados deja: aToc (ya golpeado), aSen (señalado), aNom (nombrado), aClavo (clavado), aLen/aLenK (frenado), aRate/aQt (ardiendo). */
 const RTB=(()=>{
 const RAMAS=[
@@ -851,12 +851,12 @@ const RAMAS=[
  ["o3","Nombrar al Borrado","A",1,"pluma",2,1,"","Le devuelves el nombre un instante: el enemigo señalado recibe un 25 % más de daño durante 6 s. Recarga: 12 s."],
  ["o4","Rastreador","P",1,"ojo",3,0,"","Una flecha violeta en el borde de la pantalla te señala el cofre cerrado más cercano."],
  ["o5","Contener el Olvido","P",3,"reloj",3,2,"","Cada don hace crecer las oleadas un 15 %: con esto crecen 1,5 puntos menos por rango."],
- ["o6","Don repetido","P",2,"estrella",4,1,"","Al elegir un don puedes pedir otras tres opciones una vez por salida. Rango 2: dos veces."],
+ ["o6","Dejarlo pasar","P",2,"estrella",4,1,"","Cuando no coges ningún don, te curas un 10 % de la Vida por rango."],   /* 2026-12-10 (Nacho): antes «Don repetido» (Otras opciones) */
  ["o7","Veterano del Filo","P",2,"llave",5,0,"","Los encargos del Filo pagan un 10 % más por rango."],
  ["o8","Concentración","P",2,"llama",5,2,"","Tras usar una habilidad, la siguiente se recarga un 10 % antes por rango."],
  ["o9","Buen ojo para los dones","P",2,"sol",6,1,"o6","La probabilidad de que salga un don raro sube 3 puntos por rango."],
  ["o10","Lección aprendida","P",1,"pluma",7,0,"","Si caes, cobras la mitad de la experiencia de lo que llevabas cumplido (sin oro ni materiales)."],
- ["o11","Cuarta opción","P",1,"estrella",7,2,"","Al elegir un don se te ofrece una opción más."],
+ ["o11","Recuerdo nítido","P",1,"estrella",7,2,"","Tus dones suman más: los normales un 12 % en vez de un 10 %, y los raros un 18 % en vez de un 15 %."],   /* 2026-12-10 (Nacho): antes «Cuarta opción» */
  ["o12","Lo que no se olvida","R",1,"estrella",8,1,"o9","Al ganar una salida eliges uno de tus dones para empezar con él la siguiente. No se acumulan."]]},
 /* ===== OFICIO (2026-12-09, aprobado por Nacho): la cuarta rama común. Lo de Varek's Hold y las expediciones: Herrería, Tienda, Filo y carta de ruta.
    Lo leen herreria.js, equipo.js (precios), tienda.js, expedicion.js y rt-ruta.js con RTB.oficio(h,id) (el rango de ese héroe) o
@@ -935,7 +935,7 @@ function activas(f){const P=f.arbol||{},mio=arbolDe(f),L=[];if(mio)L.push(def(DO
 function inicia(est,f){const h=est.heroe,r=Object.assign({},(f&&f.arbol)||{}),pal=esPal(f),mio=arbolDe(f);
  for(const id in r)if(!ID[id]||(ID[id].rama&&ID[id].rama.arbol!=="com"&&ID[id].rama.arbol!==mio))delete r[id];   /* solo las comunes y las de su propio árbol */
  const g=id=>r[id]|0,A=est.arb={r,g,pal,bloq:.04*g("b1"),crit:.03*g("j9")+.02*g("m6"),escudo:0,escMax:0,costra:0,costraT:0,sed:0,sedT:0,racha:0,cad:0,cadT:0,cad3:0,seg:0,
-  sinDano:0,sinAtq:9,sombra:0,rep:0,zonas:[],faros:[],lluvia:0,amanecer:0,alto:0,invT:0,usUlt:0,usHoy:0,rutaCd:0,sangre:g("t4"),alT:0,alR:0,volt:0,conc:0,luz:0,expl:0,cic:0,tic:0,hp0:0,xp:.03*g("o1"),filo:.1*g("o7"),sfCd:0,donN:0,luzB:0,bot:g("t11"),otras:g("o6"),don0:null,
+  sinDano:0,sinAtq:9,sombra:0,rep:0,zonas:[],faros:[],lluvia:0,amanecer:0,alto:0,invT:0,usUlt:0,usHoy:0,rutaCd:0,sangre:g("t4"),alT:0,alR:0,volt:0,conc:0,luz:0,expl:0,cic:0,tic:0,hp0:0,xp:.03*g("o1"),filo:.1*g("o7"),sfCd:0,donN:0,luzB:0,bot:g("t11"),don0:null,
   /* orco y elfa (2026-12-09) */mio,furia:0,endu:0,bers:0,masT:[],masacre:0,sxs:0,cicD:0,nc:0,ncN:0,ncUso:0,boom:[],torb:0,torbT:0,atAt:0,carn:0,gdg:0,rug:0,estand:null,ugCd:0,rugido:0,frenesi:0,rabT:0,
   n6:0,sexta:0,prec:0,cien:0,carga:0,cargaA:0,manto:0,mantoX:0,mantoY:0,salMan:0,redes:[],desCd:0,ntm:0,halT:0,manada:0,despierta:0,cort:0,mil:0,andan:[],srcB:0,salto:0,trampa:0,zarzas:[],danza:0,danzaT:0,
   /* enana y demonio (2026-12-09) */giro:0,giroT:0,cabe:0,tempL:[],temple:0,escFe:0,escAntes:0,corazon:0,corT:0,runas:[],zr:[],lineas:[],bend:0,inmune:0,esp:0,espT:0,prot:0,fervor:0,marT:0,reaUso:0,
@@ -1260,7 +1260,8 @@ function reponUna(est){const A=est.arb,h=est.heroe;A.usUlt=0;A.ncUso=0;A.reaUso=
 function don(est){const A=est.arb;if(!A)return;if(A.g("b18"))cura(est,.15*est.heroe.hpMax);if(A.g("k20")&&est.heroe.pwMax>0){est.heroe.pwMax++;est.heroe.pw++}   /* Eterno cambio */if(++A.donN%3===0){reponUna(est);if(est.hab)est.hab.ver++}}
 /* Mano tendida: por cuánto se multiplica cualquier cura que no pase por cura() */
 const kCura=est=>est.arb?1+.1*est.arb.g("v3")+.08*est.arb.g("q5")+.1*est.arb.g("e5")+.1*est.arb.g("sv1")+.1*est.arb.g("ca18"):1;   /* Mano tendida · Herbolaria · Mano sanadora */
-const masDon=est=>est.arb?est.arb.g("o11"):0;
+/* Recuerdo nítido: por cuánto se multiplica lo que suma cada don (10 % → 12 %, 15 % → 18 %) */
+const nitido=est=>est.arb&&est.arb.g("o11")?1.2:1;
 const raro=est=>est.arb?est.arb.g("o9")+est.arb.g("k14"):0;   /* + Cambio de suerte */
 /* Nombre recordado: cuántos Borrados trae de verdad una oleada de n */
 function oleada(est,n){const A=est.arb;if(!A||!A.g("v17")||n<2)return n;const cada=A.g("v17")>=2?3:5,q=Math.min(Math.floor(A.luzB/cada),Math.floor(n/2));A.luzB-=q*cada;return n-q}
@@ -1277,8 +1278,8 @@ const farol=est=>est.arb?(est.arb.g("v11")?1.4:1)*(1+.2*est.arb.g("e12")):1;   /
 const farolVe=(est,x,y)=>!!(est.arb&&(est.arb.g("v11")>=2||est.arb.g("q2")>=2)&&Math.hypot(x-est.heroe.x,y-est.heroe.y)<=1400);   /* Farol del vigía · Pájaro rastreador */
 /* Rastreador: el cofre cerrado más cercano, [x,y] o null */
 function rastro(est){const A=est.arb;if(!A||!(A.g("o4")||A.g("q2")||A.g("z11")||A.g("ar5")||A.g("vu11")))return null;const h=est.heroe;let m=null,md=1e9;for(const c of est.cofres||[]){if(c.abierto)continue;const d=Math.hypot(c.x-h.x,c.y-h.y);if(d<md){m=c;md=d}}return m?[m.x,m.y]:null}
-/* Don repetido: usos que quedan de «Otras opciones» (gasta uno si se pide) */
-function otras(est,gasta){const A=est.arb;if(!A||!(A.otras>0))return 0;if(gasta)A.otras--;return A.otras+(gasta?1:0)}
+/* Dejarlo pasar: al pulsar «No coger ninguno», cura un 10 % de la Vida por rango */
+function dejarlo(est){const A=est.arb;if(!A||!A.g("o6"))return;cura(est,.1*A.g("o6")*est.heroe.hpMax);letrero(est,"Dejarlo pasar")}
 const donInicial=est=>est.arb?est.arb.don0:null;
 /* para expedicion.js: lo que suben la XP y la paga de los encargos del Filo (en tanto por uno) */
 const premio=est=>{const A=est.arb,g=A?A.g:()=>0;return{xp:A?A.xp:0,filo:(A?A.filo:0)+.1*g("f12")+.15*g("w17")+.1*g("ar17")+.1*g("pc17"),leccion:!!g("o10"),guarda:!!g("o12"),
@@ -1834,5 +1835,5 @@ const suelo=est=>{const A=est.arb;return A?{boom:A.boom,redes:A.redes,estand:A.e
  espTono:A.espTono,fz:[A.lobo>0&&"#8a8f96",A.pant>0&&"#2e2a3a",A.oso>0&&"#6b4a2e",A.cripta>0&&"#3a5a5a",A.armE>0&&"#7a8ab0",A.furiaC>0&&"#8a2a1e",A.puerta>0&&"#4a5a6b"].filter(Boolean)}:null};   /* + auras de formas y estados largos */   /* + saurio y rata */   /* + enana y demonio */
 /* para la interfaz de la salida: escudo que le queda */
 const modelo=est=>est.arb?{escudo:est.arb.escudo,escMax:est.arb.escMax}:null;
-return{RAMAS,DOTE,DOTES,NOM_ARB,arbolDe,fijos,noAtacan,ojo,pago,gratisYa,esDote,acierto,falla,oculto,evitado,velo,atajo,oficio,compania,ruta,suelo,ID,ACT,PASO,LUZ,esPal,gastados,enRama,abre,valido,activas,inicia,paso,usa,recarga,dano,baja,alAtacar,amplio,seguro,doble,disparo,trasProy,toca,para,recibe,estadoHeroe,cae,cofre,don,masDon,raro,premio,modelo,kCura,oleada,olvido,noGasta,pocion,duraCons,principal,farol,farolVe,rastro,otras,donInicial};
+return{RAMAS,DOTE,DOTES,NOM_ARB,arbolDe,fijos,noAtacan,ojo,pago,gratisYa,esDote,acierto,falla,oculto,evitado,velo,atajo,oficio,compania,ruta,suelo,ID,ACT,PASO,LUZ,esPal,gastados,enRama,abre,valido,activas,inicia,paso,usa,recarga,dano,baja,alAtacar,amplio,seguro,doble,disparo,trasProy,toca,para,recibe,estadoHeroe,cae,cofre,don,nitido,raro,premio,modelo,kCura,oleada,olvido,noGasta,pocion,duraCons,principal,farol,farolVe,rastro,dejarlo,donInicial};
 })();

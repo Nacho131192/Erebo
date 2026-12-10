@@ -1,5 +1,12 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## HECHO (sin commit) · Las bombas salen de la Tienda: una bomba con mechas en la expedición (10-12-2026, portátil)
+- **Nacho:** las bombas de la Tienda no encajaban con el juego. Eligió A + B y, en la maqueta, «una bomba y sus mechas». Tecla G, 1 carga al empezar (máx. 3), mechas mezcladas con los dones, devolver el oro de las bombas viejas.
+- **Tocados:** `rt-reglas.js` (`RTR.BOMBA`, 4 mechas en `DONES.L`, fuera las 13 bombas de `CONSUMIBLES`), `rt-estados.js` (bomba; fuera la lógica de las bombas viejas), `rt-objetivos.js` (cofres dan carga, `max` por don, mechas), `rt-ruta.js` (cargas entre zonas), `rt-combate.js`, `rt-nucleo.js` (G), `rt-ui.js/.css` (ficha de la bomba y ayuda), `tienda.js`, `consumibles.js`, `equipo-data.json`, `final-tpl.html` y `nube.js` (`hfSinBombas`). Detalle: `docs/notas/motor-tiempo-real.md`, última sección.
+- **Comprobado en el navegador** (ver la nota). **Pendiente:** probarlo jugando; commit y `git push` cuando Nacho lo diga.
+- **Móvil:** la bomba es el primer botón del cinturón táctil («Bomba ×N»); ayuda táctil al día.
+- **Hoja de dones nueva (maqueta C, acuarelas) y siempre 3 dones.** Detalle en la misma nota. Nodos del árbol rehechos: o6 → «Dejarlo pasar», o11 → «Recuerdo nítido». **Pendiente:** pasar `tools/pruebas-motor.mjs` y `tools/prueba-arbol.mjs` en el ordenador grande.
+
 ## HECHO (commit en main, SIN SUBIR) · Fuera la Mesa, la página de misión, el mapa de misiones y el selector de campañas (10-12-2026, portátil)
 - **Nacho:** «estamos diseñando el sistema de juego de nuevo»: quitar la Mesa de juego y el tablero táctico, la página de misión y el selector de campañas; **no** borrar las láminas del selector. Copia completa en la rama `motor-tablero-por-turnos`.
 - **Hecho:** vistas `#camp`, `#home`, `#mis` y `#panel` fuera de `final-tpl.html` (2114 → 283 líneas; página 3,3 → 1,2 MB); borrados `data.js`, `misiones.js/.css`, `mision.js/.css`, `manuscrito.js/.css`, `campanas.js/.css`, `campanas-columna.css`, `tools/vista-camp.sh` y `tools/vista-mapa.sh`; `build.py` sin esas piezas ni las láminas incrustadas de la mesa y la misión. `NAV` reescrito (solo hub, Taberna, Tienda, Herrería, Puerto, Muro, Filo y expedición). Fuera los enlaces a las campañas del hub, de `expedicion.js` y del selector de mapas (`rt-ui.js`). Ninguna imagen borrada: dónde están, en `docs/notas/web-diseno.md` (última sección).

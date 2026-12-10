@@ -41,7 +41,8 @@ ok([...B.RAMAS].every(R => R.N.every(n => !n.pend)), "ya no queda ninguna habili
   ok(B.noGasta(est) === true && A.bot === 0, "Reserva de boticario: el primer consumible no se gasta");
   ok(B.pocion(est) === 2 && Math.abs(B.duraCons(est) - 1.4) < 1e-9, "Estómago de hierro: +2 heridas por poción y un 40 % más de duración con 2 rangos");
   ok(B.farol(est) === 1.4 && B.farolVe(est, est.heroe.x + 500, est.heroe.y) && !B.farolVe(est, est.heroe.x + 3000, est.heroe.y), "Farol del vigía: niebla un 40 % más lejos y cofres cercanos a la vista");
-  ok(B.otras(est, 0) === 2 && B.otras(est, 1) === 2 && B.otras(est, 0) === 1, "Don repetido: dos usos, y se gastan");
+  { const hp0 = est.heroe.hp = Math.round(est.heroe.hpMax / 2); B.dejarlo(est); ok(est.heroe.hp > hp0, "Dejarlo pasar: cura al no coger ningún don"); }
+  ok(B.nitido(est) === 1.2, "Recuerdo nítido: los dones suman un 20 % más (10 % → 12 %)");
   est.heroe.hp = 10; B.principal(est); ok(est.heroe.hp > 10, "Descanso del guerrero: cura al cumplir la misión principal");
   ok(B.premio(est).leccion && B.premio(est).guarda, "Lección aprendida y Lo que no se olvida, reconocidas"); }
 { const f = pal({arbol: {p: todo, don: "dan"}}), est = M.partida({semilla: 4, ficha: f});

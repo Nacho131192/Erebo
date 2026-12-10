@@ -12,7 +12,7 @@
    hasta el del héroe de más nivel (nivel 1→T1, 5→T2, 10→T3, 15→T4, 17→T5). Se renueva al ganar, perder o abandonar una misión
    (abandonar, solo con 4 rondas completas o más): el tablero llama a TIENDA.renovar(). En cada renovación, al menos 2 de los 5 de
    cada tipo son distintos de los anteriores (si hay bastantes en el catálogo). Lo que se compra queda «Vendido» hasta la siguiente.
-   Pociones, elixires y bombas no rotan. Estado en localStorage «psn-tienda-v1»: {gen,tier,s:{tipo:[nombres]},v:{"tipo:i":1}}.
+   Pociones y elixires no rotan. Estado en localStorage «psn-tienda-v1»: {gen,tier,s:{tipo:[nombres]},v:{"tipo:i":1}}.
    Comprar: el héroe elegido paga (con sus descuentos) y el objeto va a su mochila (TAB.putBag). */
 const TIENDA=(()=>{
 const W0=1792,H0=768,VIS=[40,1752];
@@ -27,7 +27,7 @@ const SEC=[
  {k:"arma",n:"Armas",c:"Armas",t:"Acero para cada mano",vac:"Aún no hay armas",poly:"600,118 1228,118 1228,562 600,562",lab:[912,18],
   f:["Todas","Cuerpo a cuerpo","A distancia"],pista:"su perfil de combate"},
  {k:"amu",n:"Amuletos y accesorios",c:"Amuletos",t:"Talismanes, anillos y reliquias",vac:"Aún no hay amuletos ni accesorios",poly:"1340,140 1780,140 1780,725 1340,725",lab:[1565,96],
-  f:["Todos","Anillos","Colgantes","Pociones","Elixires","Bombas"],pista:"su efecto"}];
+  f:["Todos","Anillos","Colgantes","Pociones","Elixires"],pista:"su efecto"}];   /* sin Bombas desde el 2026-12-10: la bomba es de la expedición (RTR.BOMBA) */
 /* Objetos a la venta por sección, ordenados por tier, precio y nombre. f = índice del filtro de la sección. */
 const ROM=["","I","II","III","IV","V"];
 let ITEMS=null;
@@ -62,7 +62,7 @@ function catalogo(){
  add("arma","armas",it=>(it.m===2?"Dos manos":"Una mano")+" · a distancia",()=>2,"armasDi");
  add("amu","accesorios",it=>it.j,()=>1,"anillos");
  add("amu","accesorios",it=>it.j,()=>2,"colgantes");
- add("amu","consumibles",it=>it.tipo,it=>({"Poción":3,"Elixir":4,"Bomba":5})[it.tipo]);
+ add("amu","consumibles",it=>it.tipo,it=>({"Poción":3,"Elixir":4})[it.tipo]);
  C.amu.forEach(o=>{if(!o.p){const it=D.consumibles[o.n];if(it)o.p=it.p||""}});
  /* En Armaduras y escudos van primero las armaduras y después los escudos (f = 1 y 2). */
  for(const k in C)C[k].sort((a,b)=>(k==="arm"||k==="arma"?a.f-b.f:0)||a.t-b.t||a.g-b.g||a.n.localeCompare(b.n,"es"));
