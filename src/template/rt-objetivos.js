@@ -26,7 +26,7 @@ function inicia(est){const m=est.mapa,s=m.salida;
  est.factorOleadas=1;est.aviso=null;
  est.cofres=(m.cofres||[]).map(p=>({x:p[0],y:p[1],abierto:0,prog:0,vuelve:0}));est.botin={oro:0,m:{ling:0,ascua:0,esq:0},cofres:0};
  /* DONES DE PRUEBA (2026-12-05): la base del héroe al empezar (los dones suman un % de ella), los que tiene, los pendientes de ofrecer y la oferta abierta */
- const h=est.heroe;est.dones={base:{hp:h.hpMax,esq:h.esquiva||0,atq:h.kAtq||1,ac:h.acierto||0,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
+ const h=est.heroe;est.dones={base:{hp:h.hpMax,atq:h.kAtq||1,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
   for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
@@ -65,7 +65,7 @@ function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;RTB.principal(est);
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
 /* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
-const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5],ac:["acierto",1],esq:["esquiva",()=>RTR.EQUIPO.esquivaTope]},
+const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5]},
  tope=id=>{const t=TOPE[id][1];return typeof t==="function"?t():t},lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
 /* DONES DE PRUEBA: si hay alguno pendiente y no hay oferta abierta, se preparan entre min y max de los que aún no tiene.
    La vista (expedicion.js) ve est.dones.oferta, pausa y enseña la hoja; al elegir llama a RTO.elige. */
@@ -80,9 +80,9 @@ function elige(est,id,libre){const D=est.dones,R=RTR.DONES;   /* libre: sin ofer
  const d=R&&R.L.find(x=>x.id===id);if(!D||!d||(!libre&&(!D.oferta||!D.oferta.includes(id))))return false;
  const h=est.heroe,B=D.base,k=(d.raro?(R.pctRaro||R.pct):R.pct)*RTB.nitido(est);   /* los raros suben más (Nacho, 2026-12-05) · árbol: Recuerdo nítido */
  if(id==="vida"){const m=Math.round(B.hp*k);h.hpMax+=m;h.hp=Math.min(h.hpMax,h.hp+m)}
- else if(id==="esq")h.esquiva=Math.min(tope("esq"),(h.esquiva||0)+B.esq*k);
+ else if(id==="esq")h.defensa=(h.defensa||0)+20*k;   /* Velo del Olvido (2026-12-11): +2 de Defensa por vez (antes, Esquiva) */
  else if(id==="atq")h.kAtq=(h.kAtq||1)+B.atq*k;
- else if(id==="ac")h.acierto=Math.min(tope("ac"),(h.acierto||0)+B.ac*k);
+ else if(id==="ac")h.dPen=(h.dPen||0)+10*k;   /* Pulso firme (2026-12-11): +1 de Penetración por vez (antes, Acierto) */
  else if(id==="vel")h.kEq=(h.kEq||1)+B.vel*k;
  else if(id==="dan")h.kDan=(h.kDan||1)+k;
  else if(id==="piel")h.kPiel=Math.min(tope("piel"),(h.kPiel||0)+k);

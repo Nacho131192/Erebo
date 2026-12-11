@@ -151,7 +151,7 @@ function vigilia(est,dt,ent){const B=est.brecha,V=B.vm,H=B.h,h=est.heroe,b=est.m
    if(bar)for(const o of bar)if(Math.hypot(e.x-o.x,e.y-o.y)<o.r+70){frena(e,V.barricada);if(V.barricadaHiere&&est.azar()<.12)RTC.hiere(est,e,1,0,0);break}
    if(V.abrojos)for(let i=0;i<2;i++)if(Math.hypot(e.x-b.lados[i][0],e.y-b.lados[i][1])<300)frena(e,V.abrojos);
    if(V.braseros&&e.y<b.muro+220)for(const x of b.torres)if(Math.abs(e.x-x)<150&&est.azar()<.1){RTC.hiere(est,e,1,0,0);RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:40,tono:"#c0501a",v:1,dura:.5});break}
-   if(B.estd&&!e.estd&&Math.hypot(e.x-h.x,e.y-h.y)<480){e.estd=1;if(e.dano!=null)e.dano*=.8}}
+   if(B.estd&&!e.estd&&Math.hypot(e.x-h.x,e.y-h.y)<480){e.estd=1;if(e.ataque!=null)e.ataque*=.8}}
   /* la mancha avivada frena al héroe */
   if(V.manchaFrena){const R=RTR.BRECHA.mancha,rr=R.r0+R.crece*Math.min(R.tope,B.L||1)*(V.manchaK||1),E=B.boquete?b.brechas.concat([b.boquete]):b.brechas;B.enMancha=E.some(p=>Math.hypot(h.x-p[0],h.y-p[1]+60)<rr)}
   if(V.hogOla&&B.fase==="oleada"&&Math.hypot(h.x-g[0],h.y-g[1])<=r&&h.hp<h.hpMax)h.hp=Math.min(h.hpMax,h.hp+h.hpMax*.004)}

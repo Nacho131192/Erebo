@@ -40,9 +40,9 @@ ok(B.romano(4) === "IV" && B.romano(19) === "XIX" && B.romano(40) === "XL", "las
   ok(centro > n * .15 && centro < n * .32, "con el boquete abierto, un tercio de los de la muralla entra por él");
   let lib = true; for (let i = 0; i < 500; i++) { const s = B.sitio(e); if (!M.RTI.libre(e, s[0], s[1])) lib = false; }
   ok(lib, "nadie aparece dentro de un muro ni de una pieza");
-  e.kDano = 2; const b2 = M.RTI.crea(e, "errante", 1536, 1500); ok(b2.dano === R.BORRADOS.errante.dano * 2, "est.kDano multiplica el daño del Borrado que nace"); }
+  e.kDano = 2; const b2 = M.RTI.crea(e, "errante", 1536, 1500); ok(b2.ataque === R.BORRADOS.errante.ataque * 2, "est.kDano multiplica el Ataque del Borrado que nace"); }
 { const e = M.partida({semilla: 3, mapa: "ruinas-prueba"}); const b1 = M.RTI.crea(e, "errante", 400, 1040);
-  ok(!e.brecha && e.kDano == null && !e.vetaDon && b1.dano === R.BORRADOS.errante.dano, "una expedición no tiene nada de la Brecha y sus Borrados pegan lo de siempre");
+  ok(!e.brecha && e.kDano == null && !e.vetaDon && b1.ataque === R.BORRADOS.errante.ataque, "una expedición no tiene nada de la Brecha y sus Borrados pegan lo de siempre");
   e.vetaDon = {saqueo: 1, hambre: 1}; let malos = 0, tot = 0; for (let i = 0; i < 300; i++) { e.dones.oferta = null; e.dones.cola = 1; M.paso(e); const o = e.dones.oferta || []; tot += o.length; if (o.includes("saqueo") || o.includes("hambre")) malos++; }
   ok(tot === 900 && malos === 0, "los dones vetados no salen en ninguna de 300 ofertas"); }
 
@@ -75,7 +75,7 @@ ok(B.romano(4) === "IV" && B.romano(19) === "XIX" && B.romano(40) === "XL", "las
   ok(tipos.errante === 42 && !tipos.acechador && !tipos.capataz, "la I y la II solo traen Errantes: " + JSON.stringify(tipos));
   avanza(e, 5, b => { tipos[b.tipo] = (tipos[b.tipo] || 0) + 1; }); ok(!tipos.capataz, "en la III y la IV aún no hay Capataces: " + JSON.stringify(tipos));
   const V = []; const c5 = e.ia.cuenta; avanza(e, 6, b => V.push(b));
-  const cap = Math.max(1, Math.round(R.BORRADOS.capataz.vida * B.kVida(5))) * R.COMBATE.herida, el = V.filter(b => b.elite);
+  const cap = Math.round(R.BORRADOS.capataz.vida * B.kVida(5) * 10) / 10, el = V.filter(b => b.elite);
   ok(e.ia.cuenta - c5 === 45 && el.length === 2 && el.every(b => b.tipo === "capataz" && casi(b.hpMax, cap * 2.5, 1e-6)), "la V es mayor: 45 Borrados y 2 élites con " + cap * 2.5 + " de vida");
   ok(e.brecha.mayores === 1 && e.brecha.limpias === 5 && e.brecha.campana === 0, "tras la mayor sonó la campana y se contestó «seguir»");
   ok(e.vetaDon.hambre === 1 && e.vetaDon.saqueo === 1, "Hambre de ceniza sigue vetada en la VI");

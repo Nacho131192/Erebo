@@ -9,11 +9,10 @@
    CÓMO FUNCIONA: el Heraldo es un Borrado más de est.borrados (así le alcanzan las armas, los hechizos y las bombas del héroe sin tocar nada),
      marcado con jefe:1. Camina con la IA de siempre (rodea muros); lo que cambia es cómo ataca: cada ataque se AVISA en el suelo (est.avisos) y
      golpea al llenarse, solo si el héroe sigue dentro. No se le puede empujar, aturdir, acobardar ni debilitar.
-     Hoz del vacío   cono delante de él.                              Impactos = A de la hoz; cada uno tira su Calidad y la Esquiva del héroe.
-     Borrado         círculo bajo los pies del héroe.                  3 impactos con Penetración 1.
+     Hoz del vacío   cono delante de él.                              Su Ataque entero con Penetración 2. Siempre impacta si el héroe sigue dentro (2026-12-11).
+     Borrado         círculo bajo los pies del héroe.                  El 85 % de su Ataque con Penetración 1.
      Olvido          raya larga hacia el héroe.                        Si le alcanza: sus habilidades se bloquean unos segundos y queda Debilitado.
      Silencio        círculo grande alrededor del Heraldo.             Si le pilla dentro: pierde D3 de Poder y queda Aturdido un momento.
-     Sigilo: los disparos desde más de 9″ aciertan un 17 % menos (lo lleva como rg.empireo, que hace lo mismo).
      SIN punto débil (Nacho, 2026-12-06): nada de la zona le da ventaja al jugador; se la gana con armas, armaduras y niveles.
    API: RTJ.inicia(est) · RTJ.paso(est,dt) · RTJ.prisa(est,borrado) · RTJ.modelo(est). */
 const RTJ=(()=>{
@@ -24,10 +23,10 @@ function inicia(est){const d=est.mapa.jefe;est.avisos=[];
 function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x=d.x,y=d.y;
  if(!d.fijo)for(let i=0;i<12;i++){const a=i/12*Math.PI*2+est.azar()*.4,px=h.x+Math.cos(a)*J.aparece,py=h.y+Math.sin(a)*J.aparece;
   if(![[0,0],[J.radio,0],[-J.radio,0],[0,J.radio],[0,-J.radio]].some(o=>RTC.tapado(est,px+o[0],py+o[1]))){x=px;y=py;break}}
- const hp=J.vida*C.herida*J.vidaK*(d.vida||1);   /* d.vida: en la Brecha vuelve cada diez oleadas con más vida */
+ const hp=Math.round(J.vida*(d.vida||1));   /* d.vida: en la Brecha vuelve cada diez oleadas con más vida */
  const e={tipo:d.tipo,jefe:1,asp:J.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(h.y-y,h.x-x),r:J.radio,esc:J.esc,peso:J.peso,vel:J.vel,sem:77,
-  nace:J.nace,brote:1,nombre:J.nombre,cal:J.cal,def:J.def,evita:J.evita,evita5:J.evita5,a:J.hoz.a,ap:J.hoz.ap,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
-  rg:{empireo:1},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
+  nace:J.nace,brote:1,nombre:J.nombre,ataque:J.ataque,defensa:J.defensa,velAtq:J.velAtq,cuerpo:J.cuerpo,dist:J.dist,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
+  rg:{},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
  /* al aparecer el jefe, los demás Borrados se deshacen, sin contar como bajas del héroe. Los señalados de un encargo también, pero NO cuentan para él:
     dejan una plaza pendiente (o.pend) que heredan los siguientes que aparezcan (rt-ia.js, crea), y el encargo se cumple con esos (Nacho, 2026-12-05) */
  for(const b of est.borrados){if(b.muerto||b.jefe)continue;if(b.enc){const o=est.obj.L.find(q=>q.id===b.enc);if(o)o.pend=(o.pend||0)+1;b.enc=0}b.muerto=1;RTC.fx(est,{tipo:"muerte",x:b.x,y:b.y,esc:b.esc,sem:b.sem,ang:0,v:1,dura:1.5})}
@@ -37,11 +36,12 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
 function acude(est,o){const J=RTR.JEFES.heraldo;est.avisos=est.avisos||[];
  est.jefe={d:{tipo:"heraldo",x:o.x,y:o.y,r:0,fijo:1,vida:o.vida||1,aviso:o.aviso||"",texto:""},J,estado:"oculto",e:null,fase:1,t:0};llama(est);return est.jefe.e}
 /* ---------- daño al héroe ---------- */
-function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0;let her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
- if(her&&sw){let n=0;for(let i=0;i<her;i++)if(!(est.azar()<sw))n++;her=n}   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
- if(her){const dn=RTB.recibe(est,est.jefe.e||null,Math.round(her*J.dano*(est.kDano||1)*(1-(h.kPiel||0))*10)/10);h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
- else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
- if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
+/* un ataque del Heraldo que le alcanza: «k» de su Ataque con Penetración «pen». Siempre entra; lo rebajan la Defensa del héroe y su equipo (RTC.danoHeroe) */
+function golpea(est,k,pen,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0,e=est.jefe.e||null;   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
+ let dn=RTC.danoHeroe(est,e,J.ataque*(k||1)*(est.kDano||1),pen,{sw});if(dn>0)dn=RTB.recibe(est,e,dn);
+ if(dn>0){h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
+ else RTC.texto(est,h.x,h.y-h.r-6,"sin daño","gris");
+ if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return dn}
 /* ¿el héroe está dentro del aviso? */
 function dentro(h,a){const dx=h.x-a.x,dy=h.y-a.y,d=Math.hypot(dx,dy);
  if(a.forma==="circulo")return d<=a.r+h.r*.5;
@@ -52,8 +52,8 @@ function avisa(est,a){a.t=a.dura;est.avisos.push(a);RTC.son(est,"aviso",a.x,a.y)
 /* lo que pasa cuando un aviso se llena */
 function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);RTC.son(est,"estalla",a.x,a.y);
  RTC.fx(est,{tipo:"onda",x:a.forma==="raya"?a.x+Math.cos(a.ang)*a.largo/2:a.x,y:a.forma==="raya"?a.y+Math.sin(a.ang)*a.largo/2:a.y,r:a.r||90,tono:"#8a1c12",m:a.r||200,v:1,dura:.45});
- if(a.que==="hoz"){if(e)e.golpe=1;RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r,v:1,dura:.3});if(si)golpea(est,J.hoz.a,J.hoz.ap)}
- else if(a.que==="borrado"){if(si)golpea(est,J.borrado.imp,J.borrado.ap)}
+ if(a.que==="hoz"){if(e)e.golpe=1;RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r,v:1,dura:.3});if(si)golpea(est,J.hoz.k,J.hoz.pen)}
+ else if(a.que==="borrado"){if(si)golpea(est,J.borrado.k,J.borrado.pen)}
  else if(a.que==="olvido"){if(si){RTC.texto(est,h.x,h.y-h.r-40,"Olvido","hab",1);RTS.pone(est,h,"debilitado",J.olvido.debil);
    if(h.todas)for(const s of h.todas)if(s.cd<J.olvido.bloqueo)s.cd=J.olvido.bloqueo}}
  else if(a.que==="silencio"){if(si){const p=Math.min(h.pw||0,1+Math.floor(est.azar()*3));if(p>0)h.pw-=p;

@@ -115,11 +115,11 @@ for (const a of ["orco", "elfa", "enana", "demonio", "saurio", "rata", "druida",
 { const est = M.partida({semilla: 4, ficha: deClase("demonio", {arbol: {p: {i21: 1}}})});
   est.arb.infierno = 5; ok(B.pago(est, {coste: 3}) === 0 && B.gratisYa(est), "Infierno del Cambio: las habilidades no gastan Poder"); }
 { const H = deClase("enana", {arbol: {p: {y3: 2, y17: 2, y6: 2}}}), F = B.fijos(H);
-  ok(Math.abs(F.hp - .1) < 1e-9 && Math.abs(F.esq - .06) < 1e-9 && F.apCu === 2, "la ficha suma el árbol: +10 % de Vida, +6 % de Esquiva y Penetración 2"); }
+  ok(Math.abs(F.hp - .1) < 1e-9 && Math.abs(F.def - 3) < 1e-9 && F.apCu === 2, "la ficha suma el árbol: +10 % de Vida, +3 de Defensa y Penetración 2"); }
 { const h = M.partida({semilla: 4, ficha: deClase("saurio", {arbol: {p: {}}})}).heroe;
   ok(h.ki && h.pw === 2 && h.pwMax === M.RTR.PODER.base, "el saurio usa Ki: empieza con 2 de " + h.pwMax); }
 { const est = M.partida({semilla: 4, ficha: deClase("saurio", {arbol: {p: {}}})}), h = est.heroe, w0 = h.pw;
-  B.evitado(est, null); ok(h.pw === w0 + 1, "el saurio gana 1 de Ki al esquivar"); }
+  B.evitado(est, null); ok(Math.abs(h.pw - w0 - .1) < 1e-9, "el saurio gana 0,1 de Ki al recibir un golpe"); }
 { const est = M.partida({semilla: 4, ficha: deClase("rata", {arbol: {p: {}}})}), h = est.heroe;
   ok(!(h.pwMax > 0) && !h.ki && !h.rabia, "la rata no tiene recurso"); }
 console.log("\n" + (mal ? mal + " fallos." : "todo correcto."));

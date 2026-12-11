@@ -71,7 +71,7 @@ ok(est.dones.oferta && est.dones.oferta.length > 0 && X.cola === 0, "un don de u
 /* élite: los señalados son más duros */
 est = juega(X, Object.assign({}, paso1, {tipo: "elite"}), false, 5);
 const el = est.borrados.filter(b => b.enc === "elite");
-ok(el.length === K.elite.n && el.every(b => b.nombre === "Capataz mayor" && b.hpMax > M.RTR.BORRADOS.capataz.vida * M.RTR.COMBATE.herida * 2), "élite: " + el.length + " Capataces mayores con más Vida (" + Math.round(el[0].hpMax) + ")");
+ok(el.length === K.elite.n && el.every(b => b.nombre === "Capataz mayor" && b.hpMax > M.RTR.BORRADOS.capataz.vida * 2), "élite: " + el.length + " Capataces mayores con más Vida (" + Math.round(el[0].hpMax) + ")");
 /* final del Heraldo: el jefe es la principal y se le puede llamar tras el estandarte */
 const fh = porTipo.finalheraldo; est = juega(X, fh, false, 5);
 est.obj.L.find(o => o.id === "estandarte").estado = "hecho"; est.obj.L.find(o => o.id === "jefe").estado = "activo"; M.paso(est, {});

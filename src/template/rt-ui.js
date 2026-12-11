@@ -126,7 +126,7 @@ ${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${c
 /* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
 function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
  hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
-<div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${f.vida*RTR.COMBATE.herida} · Acierto ${Math.round(f.acierto*100)} % · Esquiva ${Math.round(f.esquiva*100)} %</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>`,".rtHer")}
+<div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))} · Ataque ${RTR.fmt(f.ataque)} · Defensa ${RTR.fmt(f.defensa)}</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>`,".rtHer")}
 /* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
    pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
    «Elegir». Debajo, solo «No coger ninguno» (Nacho: sin «Otras opciones» ni «Descartar»). o = RTO.oferta(est) = {prueba, L:[{id,n,desc,txt,raro,mecha,tienes}]}.

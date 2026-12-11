@@ -3,15 +3,15 @@
    ESTADOS (decisión de Nacho: Afligido y Afectado NO existen). Valen para el héroe y para los Borrados; cada uno dura unos segundos:
      Aturdido    no ataca ni usa habilidades. El Borrado se queda quieto; el héroe apenas se arrastra (ESTADOS.aturdidoVel).
      Debilitado  se mueve a la mitad.
-     Enfermo     pierde vida poco a poco. Héroe: una herida de Borrado cada ESTADOS.enfermoCada s. Borrado (veneno): en cada golpe del veneno, 4+ = 1 herida; si no, se le pasa.
+     Enfermo     pierde vida poco a poco. Héroe: ESTADOS.enfermoDano cada ESTADOS.enfermoCada s. Borrado (veneno): ESTADOS.venenoDano cada ESTADOS.venenoCada s mientras dure (2026-12-11: sin dados).
      Acobardado  (solo Borrados) huye del héroe y no ataca.
    CONSUMIBLES: los cuatro primeros del cinturón del héroe (h.inv), teclas Q, E, R y F. Se GASTAN DE VERDAD del héroe de la Taberna (decisión de Nacho).
      «Hasta el final de la ronda» = RTR.HABIL.ronda s; «3 rondas» = el triple. Un consumible que aquí no hace nada NO se gasta: avisa y se queda.
-   LA BOMBA (2026-12-10, RTR.BOMBA): tecla G, cargas de la expedición (no del héroe de la Taberna). Va sola al Borrado más cercano y nunca falla;
+   LA BOMBA (2026-12-10, RTR.BOMBA): tecla G, cargas de la expedición (no del héroe de la Taberna). Va sola al Borrado más cercano;
      las mechas (dones) le añaden efectos. API: RTS.lanza(est) · RTS.carga(est) (+1, devuelve si cabía) · RTS.mecha(est,clave) · RTS.alDeshacer(est,e).
    HABILIDADES DE ENEMIGO ARCHIVADAS (RTR.ARCHIVO_ENEMIGOS): causan estados al héroe. NO las tiene ningún Borrado (decisión de Nacho). Para dársela a uno,
      se añade su nombre a BORRADOS.x.rg.hab, por ejemplo rg:{…,hab:["Toque del Olvido"]}.
-   Deja en el héroe, para rt-combate.js y rt-mundo.js: kEst (velocidad), cAc (Acierto), cEsq (Esquiva), cAlc (alcance, en pulgadas).
+   Deja en el héroe, para rt-combate.js y rt-mundo.js: kEst (velocidad), cAc (daño de más, en tanto por uno), cDef (Defensa de más), cAlc (alcance, en pulgadas).
    API: RTS.inicia(est,ficha) · RTS.paso(est,dt,entrada) · RTS.pone(est,quien,estado,seg) · RTS.tiene(quien,estado) · RTS.quieto(borrado)
         RTS.velB(est,borrado) · RTS.blancoIA(est) · RTS.alHerir(est,borrado,carga) · RTS.modelo(est). */
 const RTS=(()=>{
@@ -32,9 +32,9 @@ const E=RTR.ESTADOS,esH=o===est.heroe;
 function tic(est,o,dt,esH){const st=o.st,E=RTR.ESTADOS,C=RTR.COMBATE;let col=null;
  for(const n in st)if(st[n]>0){st[n]-=dt;if(st[n]>0)col=TONO[n]}
  if(st.enfermo>0&&(o.tEnf-=dt)<=0){
-  if(esH){o.tEnf=E.enfermoCada;const dn=Math.round(C.danoEnemigo*(1-(o.kPiel||0))*10)/10;   /* lo ponen los Borrados: Piel de corteza lo rebaja */
+  if(esH){o.tEnf=E.enfermoCada;const dn=Math.round(E.enfermoDano*(1-(o.kPiel||0))*10)/10;   /* lo ponen los Borrados: Piel de corteza lo rebaja */
    o.hp-=dn;RTC.registra(est,dn,"Estado Enfermo",0);o.dol=.3;RTC.texto(est,o.x,o.y-o.r-6,"-"+RTR.fmt(dn),"sangre")}
-  else{o.tEnf=E.venenoCada;if(est.azar()<.5)RTC.hiere(est,o,1,0,0);else st.enfermo=0}}
+  else{o.tEnf=E.venenoCada;RTC.hiere(est,o,E.venenoDano/C.herida,0,0,1,1,Infinity)}}   /* el veneno no cuenta la Defensa */
  o.estC=col}
 /* ---------- lo que lee la IA ---------- */
 /* factor de velocidad de un Borrado: 0 = quieto, −1 = huye; si no, lo que le frenan los estados */
@@ -56,7 +56,7 @@ function cinto(src){const out=[null,null,null,null];if(!src||!Array.isArray(src.
  src.inv.slice(0,4).forEach((x,i)=>{const n=x&&(I[x.k]?I[x.k].n:x.n);if(n)out[i]={n,id:x.id}});return out}
 function inicia(est,f){est.cons={L:cinto(f&&f.src),src:f&&f.src||null,buffs:[],zonas:[],sen:null,cd:0,vino:0,bajas0:0,ver:1};
  est.bomba={n:RTR.BOMBA.inicio,mechas:[],cd:0,ver:1};
- const h=est.heroe;h.st={};h.kEst=1;h.cAc=h.cEsq=h.cAlc=0}
+ const h=est.heroe;h.st={};h.kEst=1;h.cAc=h.cDef=h.cAlc=0}
 /* lo usado desaparece del héroe de verdad (su cinturón de la Taberna) y se guarda */
 function gasta(c,it){const s=c.src;if(!s||!Array.isArray(s.inv))return;const j=s.inv.findIndex(x=>x&&x.id===it.id);if(j<0)return;s.inv.splice(j,1);
  try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(s))hfSave()}catch(e){}}
@@ -118,15 +118,15 @@ function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBA
  /* zonas: el charco de brea de la bomba (hiere a los Borrados de dentro) */
  for(const z of c.zonas){z.t-=dt;if((z.pulso-=dt)<=0){z.pulso=.9;onda(est,z.x,z.y,z.r,z.tono)}
   if(z.tipo==="brea"&&(z.tic-=dt)<=0){z.tic=E.breaCada;for(const e of est.borrados){if(e.nace>0||e.muerto||(e.x-z.x)*(e.x-z.x)+(e.y-z.y)*(e.y-z.y)>z.r*z.r)continue;
-   /* terreno peligroso: un dado por cada herida que le quede; cada 1 es una herida */
-   let her=0;for(let k=Math.ceil(e.hp/C.herida);k>0;k--)if(est.azar()<1/6)her++;if(her)RTC.hiere(est,e,her,0,0)}}}
+   /* el charco quema: daño fijo, sin contar la Defensa (2026-12-11: antes, un dado por herida que le quedara) */
+   RTC.hiere(est,e,E.breaDano/C.herida,0,0,1,1,Infinity)}}}
  if(c.zonas.some(z=>z.t<=0))c.zonas=c.zonas.filter(z=>z.t>0);
  /* señuelo: dura lo suyo, o hasta que un Borrado llega a 1″ de él (el cebo, hasta que cae el Borrado elegido) */
  const s=c.sen;if(s){s.t-=dt;const x=s.ent?s.ent.x:s.x,y=s.ent?s.ent.y:s.y;if((s.pulso-=dt)<=0){s.pulso=.7;onda(est,x,y,26,s.tono)}
   let fuera=s.t<=0||(s.ent&&s.ent.muerto);
   if(!fuera&&!s.ent)for(const e of est.borrados){if(e.nace>0||e.muerto)continue;if(Math.hypot(e.x-x,e.y-y)<e.r+s.r+C.pulgada){fuera=true;break}}
   if(fuera)c.sen=null}
- h.cAc=ac/6;h.cEsq=es/6;h.cAlc=al;
+ h.cAc=ac/6;h.cDef=es*RTR.EQUIPO.defPocion;h.cAlc=al;   /* Trago del campeón: +17 % de daño · Savia de roca y Elixir de granito: Defensa +4 y +8 */
  h.kEst=kv*(tiene(h,"aturdido")?E.aturdidoVel:1)*(tiene(h,"debilitado")?E.debilitadoVel:1)}
 /* lo que dice la ficha de la bomba: la base y lo que añade cada mecha */
 function txtBomba(b){const B=RTR.BOMBA;return B.base+(b.mechas.length?" Además "+b.mechas.map(k=>B.MECHAS[k].txt).join(", ")+".":" Las mechas que encuentres en los dones le añaden efectos.")}

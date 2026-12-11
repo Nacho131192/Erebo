@@ -50,22 +50,23 @@ const vidaDe=h=>Math.round((+h.hpMax||0)*10*(1+VN()*Math.max(0,+h.nvA||0)));
    guardadas en el héroe): se enseña lo que usa el motor en tiempo real, con cifras limpias. El nivel y el árbol YA VAN SUMADOS en la cifra
    (RTB.fijos: las pasivas fijas); lo único que sale aparte, en verde y con «+», es lo que da el equipo. */
 const pc=x=>Math.round(x*100)+" %",dec=x=>(Math.round(x*10)/10).toString().replace(".",","),eqx=x=>x?(x>0?"+":"−")+Math.abs(Math.round(x*100))+" % equipo":"";
-function motorDe(h){let f,T={hp:0,esq:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0};try{f=RTC.ficha(h);T=Object.assign(T,RTB.fijos(h))}catch(e){if(!f)return[]}
+function motorDe(h){let f,T={hp:0,def:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0};try{f=RTC.ficha(h);T=Object.assign(T,RTB.fijos(h))}catch(e){if(!f)return[]}
  const L=[],q=f.eq||{},C=RTR.COMBATE,E=RTR.EQUIPO,cls=x=>x>0?"up":x<0?"dn":"";
- const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),n=w.a;return n+(dist?(n===1?" disparo":" disparos")+" · "+Math.round(w.alc*(1+T.alc))+"″":(n===1?" golpe":" golpes"))+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
- /* Acierto: el del nivel; el equipo puede dar +17 % (golpe certero de los accesorios) */
- const ac=q.hitAll?1/6:0;L.push(["Acierto",pc(f.acierto),cls(ac),eqx(ac)]);
- /* Esquiva: la de su Defensa más el árbol; lo que pone la armadura y el escudo, aparte */
- /* Defensa (2026-12-09, Nacho): la base de su clase (RTC.defBase: paladín 10…) más la del equipo (armadura y escudo, con su tope); cada punto da RTR.EQUIPO.esquivaPunto de Esquiva */
- const dB=RTC.defBase(h);{const dq=q.def||0;   /* armadura, escudo, anillos y colgantes (con su tope) */L.push(["Defensa",String(dB+dq),dq?"up":"",dq?"+"+dq+" equipo":""])}
- const esq0=Math.min(E.esquivaTope,dB*E.esquivaPunto+T.esq),esq1=Math.min(E.esquivaTope,f.esquiva+T.esq);L.push(["Esquiva",pc(esq0),cls(esq1-esq0),eqx(esq1-esq0)]);
+ const H=RTR.HEROE;
+ /* Cuerpo a cuerpo y A distancia (2026-12-11): el ALCANCE de cada tipo de ataque, con los golpes del arma y su Penetración */
+ const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),n=w.a,alc=dist?Math.round(w.alc*(1+T.alc)):dec(C.cuerpo*(!w.doble&&w.manos===2?E.dosManosAlc:1)/C.pulgada);
+  return alc+"″ · "+n+(dist?(n===1?" disparo":" disparos"):(n===1?" golpe":" golpes"))+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
+ /* Ataque: el daño de cada golpe antes de la Defensa del enemigo; sube con el nivel. El equipo puede dar +10 % (Colgante del Pacto) */
+ const ac=q.hitAll?E.preciso:0;L.push(["Ataque",dec(f.ataque),cls(ac),eqx(ac)]);
+ /* Defensa: la base de su clase (RTC.defBase: paladín 10…) más el árbol; la de la armadura, el escudo y los accesorios, aparte. Rebaja el daño que recibe */
+ const dB=RTC.defBase(h);{const dq=q.def||0;L.push(["Defensa",dec(dB+(T.def||0)),dq?"up":"",dq?"+"+dq+" equipo":""])}
  /* Velocidad de ataque: golpes por segundo con su arma cuerpo a cuerpo (o disparos, si no lleva) */
- const w=f.cuerpo||f.dist,ciclo=w?(w.alc?C.cicloDist/(1+T.atqDi):C.ciclo*(w.doble?E.dobleCiclo:w.manos===2?E.dosManosCiclo:1)):C.ciclo;
- const ka=(q.kAtqEq||1)-1;L.push(["Velocidad de ataque",dec((f.kAtq||1)*(1+T.atq)/ciclo)+" / s",cls(ka),eqx(ka)]);   /* Muy pesado: −10 % */
+ const w=f.cuerpo||f.dist,gps=w&&w.alc?H.velAtqDist*(1+T.atqDi):H.velAtq/(w?(w.doble?E.dobleCiclo:w.manos===2?E.dosManosCiclo:1):1);
+ const ka=(q.kAtqEq||1)-1;L.push(["Velocidad de ataque",dec((f.kAtq||1)*(1+T.atq)*gps)+" / s",cls(ka),eqx(ka)]);   /* Muy pesado: −10 % */
  L.push(["Cuerpo a cuerpo",tiro(f.cuerpo,0),"",""]);
  L.push(["A distancia",tiro(f.dist,1),"",""]);
  /* Velocidad: pulgadas por segundo andando (las mismas pulgadas del alcance) */
- const ve=(q.kVel||1)-1;L.push(["Velocidad",dec(RTR.HEROE.vel*(1+T.vel)/C.pulgada)+"″ / s",cls(ve),eqx(ve)]);
+ const ve=(q.kVel||1)-1;L.push(["Velocidad de movimiento",dec(RTR.HEROE.vel*(1+T.vel)/C.pulgada)+"″ / s",cls(ve),eqx(ve)]);
  return L}
 /* el recurso de sus habilidades: Rabia (orco), Poder (paladín y lanzadores) o nada */
 function recursoDe(h){const P=RTR.PODER,p=(h.arbol&&h.arbol.p)||{};let tipo=null;try{tipo=RTB.arbolDe(h)}catch(e){}

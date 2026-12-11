@@ -48,7 +48,7 @@ const RAMAS=[
  ["j9","Golpe certero","P",3,"ojo",3,2,"","+3 % de probabilidad de golpe crítico por rango. Un crítico hace el doble de daño."],
  ["j7","Carga justiciera","A",1,"bota",4,0,"","Saltas hasta un enemigo a media pantalla y lo golpeas; los de alrededor salen empujados. Recarga: 9 s."],
  ["j8","Verdugo","P",3,"estrella",4,1,"","+8 % de daño por rango contra enemigos con menos de media Vida."],
- ["j12","Hoja que no se mella","P",2,"espada",4,2,"","Uno de cada seis tajos no se puede evitar. Con el rango 2, uno de cada cuatro."],
+ ["j12","Hoja que no se mella","P",2,"espada",4,2,"","Uno de cada seis tajos ignora la Defensa del enemigo. Con el rango 2, uno de cada cuatro."],
  ["j13","Torbellino de acero","A",1,"viento",5,0,"","Giras con la espada tendida y golpeas dos veces a todos los que te rodean. Recarga: 14 s."],
  ["j14","Racha","P",3,"llama",5,1,"","Cada enemigo deshecho sin que te toquen suma un 1 % de daño por rango, hasta 20 enemigos. Se pierde cuando te golpean."],
  ["j15","Sin cuartel","P",2,"bota",5,2,"","Deshacer a un enemigo recorta 0,5 s la recarga de la Sentencia y de la Carga justiciera, por rango."],
@@ -79,7 +79,7 @@ const RAMAS=[
  ["v18","Poder desbordado","P",2,"llama",6,2,"","Con el Poder lleno, la Luz sagrada hace un 15 % más de daño por rango."],
  ["v19","Lluvia de centellas","P",2,"estrella",7,0,"","Al usar cualquier habilidad de luz, tus 3 siguientes Luz sagrada salen de dos en dos. Rango 2: de tres en tres."],
  ["v20","Vigilia eterna","P",1,"reloj",7,2,"","Si pasas 10 s sin recibir daño, recuperas Vida y Poder despacio."],
- ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada acierto te devuelve Poder. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
+ ["v21","Amanecer en el Muro","R",1,"sol",8,1,"v19","Una vez por salida: durante 10 s la Luz sagrada sale en abanico de tres, atraviesa y cada impacto te devuelve Poder. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 /* ===== ORCO BÁRBARO (2026-12-09, aprobado por Nacho en el chat). Su recurso es la RABIA (h.rabia): ocupa el sitio del Poder, empieza vacía,
    se llena al golpear y al recibir golpes y se vacía si pasa un rato sin pelear. Las habilidades fuertes la gastan (coste). ===== */
 {id:"s",arbol:"orco",n:"Sangre",lema:"Cuanto más le duele, más pega.",tono:"#8a1c12",N:[
@@ -87,7 +87,7 @@ const RAMAS=[
  ["s2","Sangre caliente","P",3,"gota",1,1,"","+1 % de daño por rango por cada 10 % de Vida que te falta."],
  ["s3","Rabia honda","P",2,"llama",1,2,"","Rabia máxima +1 por rango."],
  ["s4","Furia","A",1,"llama",2,0,"","Pierdes un 5 % de Vida y durante 6 s haces un 30 % más de daño cuerpo a cuerpo y atacas un 15 % más deprisa. Gasta 2 de Rabia. Recarga: 12 s."],
- ["s5","Sed de pelea","P",3,"gota",2,1,"","Cada golpe cuerpo a cuerpo que acierta te cura un 0,5 % de la Vida por rango."],
+ ["s5","Sed de pelea","P",3,"gota",2,1,"","Cada golpe cuerpo a cuerpo te cura un 0,5 % de la Vida por rango."],
  ["s6","Temerario","P",2,"espada",2,2,"","Haces un 10 % más de daño y recibes un 5 % más, por rango."],
  ["s7","Frenesí de sangre","P",2,"llama",3,0,"s4","Mientras dura la Furia, cada enemigo que deshaces la alarga 1 s por rango."],
  ["s8","Dolor que alimenta","P",2,"corazon",3,1,"","Los golpes que recibes dan el doble de Rabia; con el rango 2, el triple."],
@@ -98,7 +98,7 @@ const RAMAS=[
  ["s13","Berserker","A",1,"llama",5,0,"s4","Durante 8 s no pueden Aturdirte ni Debilitarte, y cada golpe que das te cura un 2 % de la Vida. Gasta 4 de Rabia. Recarga: 30 s."],
  ["s14","Cicatriz por cicatriz","P",2,"estrella",5,1,"","Cada élite o jefe que deshaces te da un 2 % más de daño hasta el final de la salida (hasta 10 veces), por rango."],
  ["s15","Sangre por sangre","P",2,"gota",5,2,"","Al recibir un golpe, el siguiente que das hace un 15 % más de daño por rango."],
- ["s16","Instinto salvaje","P",2,"ojo",6,0,"","Los enemigos pegados a ti fallan un 6 % más por rango."],
+ ["s16","Instinto salvaje","P",2,"ojo",6,0,"","Los enemigos te hacen un 6 % menos de daño por rango."],
  ["s17","Ira que no cesa","P",1,"llama",6,1,"","La Rabia ya no se vacía sola."],
  ["s18","Pacto de sangre","A",1,"gota",6,2,"","Pierdes un 15 % de Vida y llenas la Rabia de golpe. Recarga: 20 s."],
  ["s19","Masacre","P",2,"espada",7,0,"","Si deshaces 5 enemigos en 4 s, haces un 20 % más de daño durante 4 s, por rango."],
@@ -152,7 +152,7 @@ const RAMAS=[
 {id:"a",arbol:"elfa",n:"Arco",lema:"Una flecha, un nombre menos.",tono:"#3f5b2e",N:[
  ["a1","Cuerda tensa","P",3,"sol",1,0,"","+4 % de daño con el arco por rango."],
  ["a2","Ojo de halcón","P",3,"ojo",1,1,"","+5 % de alcance del arco por rango."],
- ["a3","Pulso de cazadora","P",2,"mano",1,2,"","Si disparas tras 1 s quieta, aciertas un 8 % más por rango."],
+ ["a3","Pulso de cazadora","P",2,"mano",1,2,"","Si disparas tras 1 s quieta, haces un 8 % más de daño por rango."],
  ["a4","Flecha perforante","P",2,"sol",2,0,"a1","La flecha atraviesa a 1 enemigo más por rango y sigue su camino."],
  ["a5","Disparo de oleada","A",1,"estrella",2,1,"","Una ráfaga de tres flechas al instante contra el enemigo más cercano a la vista. Recarga: 6 s."],
  ["a6","Tiro a la cabeza","P",3,"ojo",2,2,"","+3 % de probabilidad de crítico con el arco por rango. Un crítico hace el doble de daño."],
@@ -167,14 +167,14 @@ const RAMAS=[
  ["a15","Ráfaga del acechador","P",2,"viento",5,2,"","Al deshacer a un enemigo con una flecha, 15 % de probabilidad por rango de disparar otra al instante."],
  ["a16","Sin escapatoria","P",2,"cadena",6,0,"a11","El marcado queda también Debilitado 2 s por rango."],
  ["a17","Flechas de fuego","P",2,"llama",6,1,"","Las flechas dejan ardiendo 3 s: un 10 % del daño del golpe por rango."],
- ["a18","Precisión élfica","P",1,"ojo",6,2,"","Tus flechas no fallan nunca contra el marcado."],
+ ["a18","Precisión élfica","P",1,"ojo",6,2,"","Tus flechas hacen un 25 % más de daño contra el marcado."],
  ["a19","Lluvia eterna","P",2,"estrella",7,0,"a7","La Andanada dura 1 s más y es un 25 % más ancha, por rango."],
  ["a20","Sexta flecha","P",1,"estrella",7,2,"","Uno de cada seis disparos es un crítico seguro."],
  ["a21","Cien flechas","R",1,"sol",8,1,"a13","Una vez por salida, durante 8 s disparas el triple de rápido y cada flecha atraviesa. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"c",arbol:"elfa",n:"Acecho",lema:"No la ves. Ya es tarde.",tono:"#3a4566",N:[
  ["c1","Andarina","P",3,"bota",1,0,"","Te mueves un 3 % más deprisa por rango."],
  ["c2","Cuchillo rápido","P",3,"espada",1,1,"","+5 % de daño del cuchillo por rango."],
- ["c3","Sombra esquiva","P",3,"viento",1,2,"","+2 % de Esquiva por rango."],
+ ["c3","Sombra esquiva","P",3,"viento",1,2,"","+1 de Defensa por rango."],
  ["c4","Salto atrás","A",1,"bota",2,0,"","Saltas tres pasos hacia atrás y disparas al caer; mientras saltas no pueden golpearte. Recarga: 5 s."],
  ["c5","Golpe y fuga","P",2,"bota",2,1,"","Tras acuchillar, te mueves un 20 % más deprisa durante 1,5 s por rango."],
  ["c6","Manto umbrío","A",1,"ojo",2,2,"","Te ocultas 4 s: los enemigos te pierden y no te atacan hasta que ataques tú, y tu primer golpe al salir es crítico. Recarga: 16 s."],
@@ -182,7 +182,7 @@ const RAMAS=[
  ["c8","Pies alados","P",2,"bota",3,1,"c4","El Salto atrás guarda 2 cargas; con el rango 2, deja además una red donde estabas."],
  ["c9","Hoja envenenada","P",2,"gota",3,2,"","15 % de probabilidad, por rango, de que el cuchillo deje Enfermo 3 s."],
  ["c10","Trampa de lazo","A",1,"cadena",4,0,"","Dejas una red en el suelo: el primero que la pisa queda clavado 3 s y los de al lado, frenados. Hasta 3 redes a la vez. Recarga: 6 s."],
- ["c11","Nadie me toca","P",2,"viento",4,1,"","Al esquivar un golpe, 50 % de probabilidad por rango de que tu siguiente disparo sea crítico."],
+ ["c11","Nadie me toca","P",2,"viento",4,1,"","Al recibir un golpe, 15 % de probabilidad por rango de que tu siguiente disparo sea crítico."],
  ["c12","Desaparecer","P",1,"ojo",4,2,"","Con menos de un tercio de Vida, al recibir un golpe entras gratis en el Manto umbrío (como mucho cada 40 s)."],
  ["c13","Trampera","P",2,"cadena",5,0,"c10","Las redes además hacen daño y dejan Debilitado 2 s por rango."],
  ["c14","Acróbata","P",3,"viento",5,1,"","El Salto atrás y la Voltereta se recargan un 10 % antes por rango."],
@@ -233,7 +233,7 @@ const RAMAS=[
  ["y14","Escudo de fe","A",1,"escudo",5,1,"","Un escudo del 20 % de tu Vida durante 6 s. Gasta 1 de Poder. Recarga: 12 s."],
  ["y15","Brasas en la barba","P",2,"llama",5,2,"","10 % de probabilidad, por rango, de que quien te golpee quede ardiendo."],
  ["y16","Martillo del juicio","A",1,"sol",6,0,"y10","Golpe al suelo: triple daño al de delante y una onda que empuja a los demás. Recarga: 14 s."],
- ["y17","Barba de hierro","P",2,"escudo",6,1,"","+3 % de Esquiva por rango."],
+ ["y17","Barba de hierro","P",2,"escudo",6,1,"","+1,5 de Defensa por rango."],
  ["y18","Lingotera","P",1,"llave",6,2,"","20 % de probabilidad de que un élite suelte un lingote."],
  ["y19","Imparable","P",2,"torre",7,0,"y9","Cabezota dura 2 s más por rango y te cura un 1 % de la Vida por segundo."],
  ["y20","Última forja","P",1,"llama",7,2,"","Por debajo de un cuarto de Vida, tus golpes dejan Aturdido 0,5 s."],
@@ -264,11 +264,11 @@ const RAMAS=[
  ["e1","Palabra sanadora","A",1,"gota",1,0,"","Recuperas un 15 % de la Vida. Gasta 1 de Poder. Recarga: 8 s."],
  ["e2","Fe honda","P",3,"llama",1,1,"","Poder máximo +1 por rango."],
  ["e3","Devota","P",3,"reloj",1,2,"","Recuperas el Poder un 10 % más deprisa por rango."],
- ["e4","Bendecir","A",1,"sol",2,0,"","Durante 8 s aciertas un 15 % más y haces un 15 % más de daño. Gasta 2 de Poder. Recarga: 16 s."],
+ ["e4","Bendecir","A",1,"sol",2,0,"","Durante 8 s haces un 30 % más de daño. Gasta 2 de Poder. Recarga: 16 s."],
  ["e5","Mano sanadora","P",2,"mano",2,1,"","Todo lo que te cura cura un 10 % más por rango."],
  ["e6","Guía","P",2,"estrella",2,2,"","Tras curarte, 25 % de probabilidad por rango de que tu siguiente golpe sea crítico."],
  ["e7","Curar heridas","A",1,"gota",3,0,"e1","Te quitas todos los estados y durante 3 s no te entra ninguno. Gasta 1 de Poder. Recarga: 14 s."],
- ["e8","Perdición","P",2,"ojo",3,1,"","Los enemigos pegados a ti aciertan un 5 % menos por rango."],
+ ["e8","Perdición","P",2,"ojo",3,1,"","Los enemigos te hacen un 5 % menos de daño por rango."],
  ["e9","Ofrenda","P",2,"llama",3,2,"","Cada élite que deshaces te devuelve 1 de Poder por rango."],
  ["e10","Espíritus guardianes","A",1,"circulo",4,0,"","Durante 8 s, tres espíritus giran a tu alrededor y dañan a lo que tocan. Gasta 2 de Poder. Recarga: 18 s."],
  ["e11","Bendición del yunque","P",2,"escudo",4,1,"e4","Bendecir dura 2 s más y da un escudo del 10 % de la Vida, por rango."],
@@ -308,7 +308,7 @@ const RAMAS=[
 {id:"k",arbol:"demonio",n:"Cambio",lema:"Nada se queda como estaba.",tono:"#3a5a7a",N:[
  ["k1","Mareas del caos","P",2,"viento",1,0,"","Al lanzar una habilidad que gasta Poder, 20 % de probabilidad por rango de recuperar 1."],
  ["k2","Piel mudable","P",3,"escudo",1,1,"","Recibes un 2 % menos de daño por rango."],
- ["k3","Forma cambiante","P",3,"viento",1,2,"","+2 % de Esquiva por rango."],
+ ["k3","Forma cambiante","P",3,"viento",1,2,"","+1 de Defensa por rango."],
  ["k4","Alas artesanas","A",1,"pluma",2,0,"","Te teletransportas cuatro pasos hacia donde miras. Recarga: 6 s."],
  ["k5","Afinidad metódica","P",2,"llama",2,1,"","+2 % de daño por cada punto de Poder que tengas, por rango."],
  ["k6","Hechizo lejano","P",2,"ojo",2,2,"","La bola y las habilidades llegan un 10 % más lejos por rango."],
@@ -350,7 +350,7 @@ const RAMAS=[
  ["w20","Sin precio","P",1,"estrella",7,2,"","Una vez cada 30 s, una habilidad no gasta Poder."],
  ["w21","Pacto eterno","R",1,"llama",8,1,"w19","Una vez por salida, al caer te levantas con un 30 % de Vida y el Poder lleno, y durante 6 s tus habilidades no gastan Poder. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 /* ===== SAURIO MONJE (2026-12-09, aprobado por Nacho en el chat). Su recurso es el KI (h.ki): ocupa el sitio del Poder, empieza con 2,
-   se llena peleando (cada golpe que entra, cuerpo a cuerpo o a distancia, da 0,25) y esquivando (1 por esquiva) y no se vacía con el tiempo ===== */
+   se llena peleando (cada golpe que da, cuerpo a cuerpo o a distancia, da 0,25) y recibiendo golpes (0,1 por golpe) y no se vacía con el tiempo ===== */
 {id:"n",arbol:"saurio",n:"Bastón",lema:"Su bastón no deja de girar.",tono:"#6b5a2e",N:[
  ["n1","Bastón que gira","P",3,"espada",1,0,"","+4 % de daño cuerpo a cuerpo por rango."],
  ["n2","Escamas duras","P",2,"escudo",1,1,"","+5 % de Vida por rango."],
@@ -396,27 +396,27 @@ const RAMAS=[
  ["z20","Corazón del ki","P",2,"corazon",7,2,"","10 % de probabilidad, por rango, de que una habilidad no te gaste el Ki."],
  ["z21","Los cinco elementos","R",1,"llama",8,1,"z19","Una vez por salida: durante 8 s cada onda cambia de elemento por turnos: fuego (quema), agua (frena), tierra (Aturde), aire (empuja) y rayo (salta a otro enemigo). Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"l",arbol:"saurio",n:"Ciénaga",lema:"Paciente como la ciénaga.",tono:"#4a5d3a",N:[
- ["l1","Reflejos relámpago","P",3,"bota",1,0,"","+2 % de Esquiva por rango."],
+ ["l1","Reflejos relámpago","P",3,"bota",1,0,"","+1 de Defensa por rango."],
  ["l2","Piel de ciénaga","P",2,"escudo",1,1,"","Recibes un 2 % menos de daño por rango."],
  ["l3","Paso firme","P",2,"bota",1,2,"","Aturdido y Debilitado te duran un 25 % menos por rango."],
  ["l4","Paso sombrío","A",1,"viento",2,0,"","Apareces unas 5″ más adelante y dejas atrás una sombra que distrae 2 s. Recarga: 7 s."],
- ["l5","Contraataque","P",2,"espada",2,1,"","Al esquivar un golpe, 25 % de probabilidad por rango de devolverlo."],
+ ["l5","Contraataque","P",2,"espada",2,1,"","Al recibir un golpe, 10 % de probabilidad por rango de devolver uno."],
  ["l6","Sangre de lagarto","P",2,"corazon",2,2,"","Si llevas 3 s sin que te den, recuperas un 0,5 % de la Vida por segundo por rango."],
  ["l7","Manto de sombra","A",1,"ojo",3,0,"","Durante 4 s no te atacan mientras tú no ataques. Recarga: 16 s."],
  ["l8","Protección elemental","A",1,"escudo",3,1,"","Gasta hasta 3 de Ki: un escudo del 8 % de tu Vida por cada Ki gastado más 1. Recarga: 12 s."],
- ["l9","Esquiva que da Ki","P",2,"gota",3,2,"","Cada esquiva te da 0,5 de Ki más por rango."],
+ ["l9","Golpe que da Ki","P",2,"gota",3,2,"","Cada golpe que recibes te da 0,05 de Ki más por rango."],
  ["l10","Llegada sombría","P",1,"estrella",4,0,"l4","Al aparecer con el Paso sombrío, Aturdes 0,5 s a los que estén cerca."],
- ["l11","Calma de la ciénaga","P",2,"gota",4,1,"","Con menos de un tercio de la Vida, +5 % de Esquiva por rango."],
+ ["l11","Calma de la ciénaga","P",2,"gota",4,1,"","Con menos de un tercio de la Vida, +3 de Defensa por rango."],
  ["l12","Salir de la sombra","P",1,"ojo",4,2,"l7","El primer golpe al salir del Manto de sombra deja Aturdido 1 s al enemigo."],
  ["l13","Agua quieta","P",2,"gota",5,0,"","Si llevas 1 s sin moverte, recibes un 10 % menos de daño por rango."],
  ["l14","Desvío de flechas","P",2,"escudo",5,1,"","10 % de probabilidad, por rango, de devolver al tirador un golpe que te llega de lejos."],
  ["l15","Huevo de la ciénaga","P",1,"corazon",5,2,"","Una vez por salida, si caes, vuelves con el 40 % de la Vida."],
- ["l16","Niebla del pantano","A",1,"viento",6,0,"","Una niebla de 6 s: dentro, los enemigos van lentos y te fallan un 25 % más. Recarga: 18 s."],
+ ["l16","Niebla del pantano","A",1,"viento",6,0,"","Una niebla de 6 s: dentro, los enemigos van lentos y te hacen un 25 % menos de daño. Recarga: 18 s."],
  ["l17","Escudo que estalla","P",1,"escudo",6,1,"l8","La Protección elemental, al romperse, empuja y Aturde 1 s a los de alrededor."],
  ["l18","Cazador paciente","P",1,"bolsa",6,2,"","+10 % de oro de los Borrados de élite en las expediciones."],
  ["l19","Escamas espejo","P",2,"escudo",7,0,"","10 % de probabilidad, por rango, de que el atacante reciba el golpe que te ha dado."],
  ["l20","Mente vacía","P",1,"sol",7,2,"","Con el Ki lleno, nada te pone estados."],
- ["l21","El ojo de la tormenta","R",1,"ojo",8,1,"l19","Una vez por salida: durante 6 s esquivas todos los golpes, y cada uno que esquivas te da 1 de Ki y devuelve un golpe. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
+ ["l21","El ojo de la tormenta","R",1,"ojo",8,1,"l19","Una vez por salida: durante 6 s ningún golpe te hace daño, y cada uno que recibes te da 1 de Ki y devuelve un golpe. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 /* ===== RATA PÍCARO (2026-12-09, aprobado por Nacho en el chat). Sin recurso: sus habilidades solo dependen de la recarga ===== */
 {id:"d",arbol:"rata",n:"Dagas",lema:"Siempre tiene otra daga.",tono:"#6b2e2e",N:[
  ["d1","Dagas gemelas","P",3,"espada",1,0,"","+4 % de daño cuerpo a cuerpo por rango."],
@@ -441,19 +441,19 @@ const RAMAS=[
  ["d20","Mil cortes","P",1,"reloj",7,2,"","Cada crítico quita 0,5 s a la recarga de tus habilidades."],
  ["d21","Noche de cuchillos","R",1,"espada",8,1,"d19","Una vez por salida: durante 6 s te haces sombra y, cada 0,4 s, apareces junto a un enemigo y lo apuñalas con un crítico. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"r",arbol:"rata",n:"Sombras",lema:"Nadie sabe dónde la guarda.",tono:"#3e3a4a",N:[
- ["r1","Escurridizo","P",3,"bota",1,0,"","+2 % de Esquiva por rango."],
+ ["r1","Escurridizo","P",3,"bota",1,0,"","+1 de Defensa por rango."],
  ["r2","Pies ligeros","P",2,"bota",1,1,"","+3 % de velocidad por rango."],
- ["r3","Eludir","P",2,"viento",1,2,"","Los enemigos te fallan un 4 % más por rango."],
+ ["r3","Eludir","P",2,"viento",1,2,"","Los enemigos te hacen un 4 % menos de daño por rango."],
  ["r4","Ocultarse","A",1,"ojo",2,0,"","Durante 4 s no te atacan mientras tú no ataques, y el primer golpe al salir es crítico. Recarga: 14 s."],
  ["r5","Embaucador","A",1,"circulo",2,1,"","Dejas un muñeco que atrae a los enemigos durante 6 s. Recarga: 16 s."],
- ["r6","Rodar","P",2,"viento",2,2,"","Tras esquivar, +15 % de velocidad por rango durante 1 s."],
+ ["r6","Rodar","P",2,"viento",2,2,"","Al recibir un golpe, 1 de cada 4 veces: +15 % de velocidad por rango durante 1 s."],
  ["r7","Arrancada","A",1,"bota",3,0,"","Una carrera rápida de 9″ hacia delante que atraviesa a los enemigos. Recarga: 6 s."],
  ["r8","Muñeco con sorpresa","P",1,"estrella",3,1,"r5","El muñeco, al acabar, suelta humo que Aturde 1 s a los de alrededor."],
  ["r9","Paso difuso","A",1,"viento",3,2,"","Apareces 5″ más adelante. Tiene 2 cargas. Recarga: 8 s."],
  ["r10","Sombra larga","P",2,"reloj",4,0,"r4","Ocultarse dura 1 s más por rango."],
- ["r11","Bomba de humo","A",1,"viento",4,1,"","Una nube de 5 s: dentro, los enemigos van lentos y te fallan la mitad de los golpes. Recarga: 18 s."],
+ ["r11","Bomba de humo","A",1,"viento",4,1,"","Una nube de 5 s: dentro, los enemigos van lentos y te hacen la mitad de daño. Recarga: 18 s."],
  ["r12","Daga en el sitio","P",1,"espada",4,2,"r9","El Paso difuso deja donde estabas una daga que estalla al momento."],
- ["r13","Esquivar objetivo","A",1,"ojo",5,0,"","El enemigo más cercano a 12″ o menos te falla la mitad de los golpes durante 5 s. Recarga: 12 s."],
+ ["r13","Esquivar objetivo","A",1,"ojo",5,0,"","El enemigo más cercano a 12″ o menos te hace la mitad de daño durante 5 s. Recarga: 12 s."],
  ["r14","Instinto de alcantarilla","P",2,"corazon",5,1,"","10 % de probabilidad, por rango, de quedarte con 1 de Vida en vez de caer (como mucho, una vez cada 30 s)."],
  ["r15","Muñeco duradero","P",1,"circulo",5,2,"r5","El muñeco del Embaucador dura el doble."],
  ["r16","Infiltrarse","A",1,"bota",6,0,"","Durante 6 s vas un 60 % más rápido y no te atacan mientras tú no ataques. Recarga: 20 s."],
@@ -510,7 +510,7 @@ const RAMAS=[
 {id:"fo",arbol:"druida",n:"Forma",lema:"Lobo, pantera u oso: el bosque elige.",tono:"#6b4a2e",N:[
  ["fo1","Bastón de asta","P",3,"espada",1,0,"","+4 % de daño cuerpo a cuerpo por rango."],
  ["fo2","Pelaje grueso","P",2,"escudo",1,1,"","Recibes un 2 % menos de daño por rango."],
- ["fo3","Instinto animal","P",2,"ojo",1,2,"","+2 % de Esquiva por rango."],
+ ["fo3","Instinto animal","P",2,"ojo",1,2,"","+1 de Defensa por rango."],
  ["fo4","Forma de lobo","A",1,"bota",2,0,"","Durante 8 s vas un 30 % más rápido y atacas un 20 % más deprisa. Solo una forma a la vez. Recarga: 12 s."],
  ["fo5","Mordisco","P",2,"gota",2,1,"","En cualquier forma, 10 % de probabilidad por rango de que el golpe haga sangrar 3 s."],
  ["fo6","Aullido","P",2,"viento",2,2,"","Al entrar en una forma, los enemigos cercanos quedan Acobardados 1 s por rango."],
@@ -538,7 +538,7 @@ const RAMAS=[
  ["sv6","Plaga de insectos","A",1,"estrella",2,2,"","Un enjambre sobre 2 enemigos a 9″ o menos: 3 s de daño, y quedan Enfermos. Gasta 1 de Poder. Recarga: 9 s."],
  ["sv7","Esporas","P",2,"gota",3,0,"","Al curarte, 25 % de probabilidad por rango de dejar Enfermos 2 s a los enemigos cercanos."],
  ["sv8","Baya doble","P",1,"corazon",3,1,"sv4","La Baya de poder además te da 1 de Poder."],
- ["sv9","Nube de niebla","A",1,"viento",3,2,"","Una niebla de 6 s donde estás; dentro, los enemigos te fallan un 25 % más. Recarga: 16 s."],
+ ["sv9","Nube de niebla","A",1,"viento",3,2,"","Una niebla de 6 s donde estás; dentro, los enemigos te hacen un 25 % menos de daño. Recarga: 16 s."],
  ["sv10","Enjambre","P",2,"estrella",4,0,"sv6","La Plaga de insectos alcanza a 1 enemigo más por rango."],
  ["sv11","Raíz que bebe","P",2,"corazon",4,1,"","Al deshacer a un enemigo Enfermo recuperas un 1 % de la Vida por rango."],
  ["sv12","Recuperación natural","A",1,"gota",4,2,"","Recuperas 3 de Poder. Recarga: 20 s."],
@@ -603,7 +603,7 @@ const RAMAS=[
  ["ar4","Evocación","A",1,"estrella",2,0,"","Tus 3 siguientes ataques hacen un 50 % más de daño. Gasta 1 de Poder. Recarga: 8 s."],
  ["ar5","Adivinación","P",2,"ojo",2,1,"","Ves en el mapa los cofres cercanos; con el rango 2, también la salida."],
  ["ar6","Abjuración","A",1,"corazon",2,2,"","Te curas un 15 % de la Vida y te quitas los estados. Gasta 1 de Poder. Recarga: 12 s."],
- ["ar7","Ilusión","A",1,"circulo",3,0,"","Un doble ilusorio atrae a los enemigos 6 s, y los que están cerca te fallan un 25 % más durante 4 s. Gasta 1 de Poder. Recarga: 16 s."],
+ ["ar7","Ilusión","A",1,"circulo",3,0,"","Un doble ilusorio atrae a los enemigos 6 s, y los que están cerca te hacen un 25 % menos de daño durante 4 s. Gasta 1 de Poder. Recarga: 16 s."],
  ["ar8","Encantamiento","P",2,"viento",3,1,"","Tus habilidades de daño tienen un 10 % de probabilidad por rango de Acobardar 2 s."],
  ["ar9","Nigromancia","A",1,"estrella",3,2,"","El enemigo más fuerte a la vista recibe 3 golpes; si cae, te devuelve 2 de Poder. Gasta 2 de Poder. Recarga: 12 s."],
  ["ar10","Transmutación","P",2,"bolsa",4,0,"","Al deshacer a un enemigo, 5 % de probabilidad por rango de que suelte 3 de oro."],
@@ -643,8 +643,8 @@ const RAMAS=[
  ["pc21","Gran pacto","R",1,"llama",8,1,"pc19","Una vez por salida: durante 10 s las habilidades no gastan Poder pero cada una te quita un 3 % de la Vida, y haces un 40 % más de daño. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"md",arbol:"brujo",n:"Maldición",lema:"Los feéricos no olvidan una deuda.",tono:"#3a4a6b",N:[
  ["md1","Mal de ojo","P",3,"ojo",1,0,"","+3 % de crítico por rango."],
- ["md2","Mirada vacía","P",2,"ojo",1,1,"","+2 % de Esquiva por rango."],
- ["md3","Susurro","P",2,"viento",1,2,"","Los enemigos te fallan un 4 % más por rango."],
+ ["md2","Mirada vacía","P",2,"ojo",1,1,"","+1 de Defensa por rango."],
+ ["md3","Susurro","P",2,"viento",1,2,"","Los enemigos te hacen un 4 % menos de daño por rango."],
  ["md4","Maldición feérica","A",1,"ojo",2,0,"","Maldices a un enemigo a 12″ o menos: durante 6 s recibe un 25 % más de daño. Gasta 1 de Poder. Recarga: 6 s."],
  ["md5","Maldición contagiosa","P",2,"cadena",2,1,"md4","Al deshacer a un maldito, la maldición salta a 1 enemigo cercano más por rango."],
  ["md6","Debilidad","P",2,"gota",2,2,"","10 % de probabilidad, por rango, de dejar Debilitado 2 s."],
@@ -661,7 +661,7 @@ const RAMAS=[
  ["md17","Lazos feéricos","P",2,"cadena",6,1,"","Los malditos van un 10 % más lentos por rango."],
  ["md18","Maldición de la corona","P",2,"llama",6,2,"","Al maldecir, el enemigo pierde de golpe un 5 % de su Vida por rango."],
  ["md19","Marca que consume","P",1,"estrella",7,0,"md16","Los malditos que mueren estallan y dañan a los de al lado."],
- ["md20","Invisible para ellos","P",1,"ojo",7,2,"","Los enemigos malditos te fallan un 25 % más."],
+ ["md20","Invisible para ellos","P",1,"ojo",7,2,"","Los enemigos malditos te hacen un 25 % menos de daño."],
  ["md21","Reino olvidado","R",1,"ojo",8,1,"md19","Una vez por salida: durante 8 s todos los enemigos cercanos quedan malditos y Acobardados. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"se",arbol:"brujo",n:"Sepulcro",lema:"Lleva la corona de un reino que nadie recuerda.",tono:"#3a5a5a",N:[
  ["se1","Bastón de calavera","P",3,"espada",1,0,"","+4 % de daño cuerpo a cuerpo por rango."],
@@ -732,10 +732,10 @@ const RAMAS=[
  ["la21","Concierto salvaje","R",1,"circulo",8,1,"la19","Una vez por salida: durante 8 s cada golpe cuerpo a cuerpo es un acorde en círculo que empuja y Aturde 0,3 s. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"vu",arbol:"cuervo",n:"Vuelo",lema:"Nadie atrapa a un cuervo.",tono:"#2e2e3e",N:[
  ["vu1","Pie veloz","P",3,"bota",1,0,"","+3 % de velocidad por rango."],
- ["vu2","Plumas negras","P",2,"pluma",1,1,"","+2 % de Esquiva por rango."],
+ ["vu2","Plumas negras","P",2,"pluma",1,1,"","+1 de Defensa por rango."],
  ["vu3","Ojo de cuervo","P",2,"ojo",1,2,"","+5 % de alcance por rango."],
  ["vu4","Aleteo","A",1,"pluma",2,0,"","Saltas 6″ hacia atrás, lejos del enemigo más cercano. Recarga: 6 s."],
- ["vu5","Graznido","P",2,"viento",2,1,"","Al esquivar, 25 % de probabilidad por rango de Acobardar 1 s al atacante."],
+ ["vu5","Graznido","P",2,"viento",2,1,"","Al recibir un golpe, 10 % de probabilidad por rango de Acobardar 1 s al atacante."],
  ["vu6","Pluma afilada","P",2,"pluma",2,2,"","10 % de probabilidad, por rango, de que el disparo salga doble."],
  ["vu7","Bandada","A",1,"pluma",3,0,"","Una bandada de cuervos picotea durante 3 s a los enemigos alrededor de tu blanco. Gasta 1 de Poder. Recarga: 10 s."],
  ["vu8","Alas fuertes","P",1,"pluma",3,1,"vu4","El Aleteo tiene 2 cargas."],
@@ -748,7 +748,7 @@ const RAMAS=[
  ["vu15","Plumas que cortan","P",1,"pluma",5,2,"vu9","La Lluvia de plumas atraviesa."],
  ["vu16","Asesino del cielo","A",1,"bota",6,0,"","Te lanzas sobre un enemigo a 12″ o menos y lo golpeas con fuerza. Gasta 2 de Poder. Recarga: 12 s."],
  ["vu17","Cuervo del Muro","P",1,"bolsa",6,1,"","El buhonero de las expediciones te cobra un 15 % menos."],
- ["vu18","Viento de cola","P",2,"viento",6,2,"","Tras esquivar, +15 % de velocidad por rango durante 1 s."],
+ ["vu18","Viento de cola","P",2,"viento",6,2,"","Al recibir un golpe, 1 de cada 4 veces: +15 % de velocidad por rango durante 1 s."],
  ["vu19","Picotazo","P",1,"bota",7,0,"vu16","Tras el Asesino del cielo vuelves volando a donde estabas."],
  ["vu20","Augurio","P",1,"ojo",7,2,"","En cada sala, tu primer golpe es crítico."],
  ["vu21","Noche de cuervos","R",1,"pluma",8,1,"vu19","Una vez por salida: durante 10 s una bandada te sigue y picotea a todos los enemigos cercanos, y vas un 30 % más rápido. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
@@ -777,7 +777,7 @@ const RAMAS=[
  ["ep21","Furia del Celador","R",1,"espada",8,1,"ep19","Una vez por salida: durante 10 s haces un 40 % más de daño, atacas un 30 % más deprisa y cada golpe es un barrido. Se recarga al vencer a un jefe o cada 3 dones que elijas."]]},
 {id:"gu",arbol:"forjado",n:"Guardia",lema:"La puerta ya no existe; él sigue de guardia.",tono:"#4a5a6b",N:[
  ["gu1","Piel de guardián","P",3,"escudo",1,0,"","Recibes un 2 % menos de daño por rango."],
- ["gu2","Evasivo","P",2,"bota",1,1,"","+2 % de Esquiva por rango."],
+ ["gu2","Evasivo","P",2,"bota",1,1,"","+1 de Defensa por rango."],
  ["gu3","Firme","P",2,"torre",1,2,"","Aturdido y Debilitado te duran un 25 % menos por rango."],
  ["gu4","Provocar","A",1,"viento",2,0,"","Atraes hacia ti a los enemigos a 9″ o menos. Recarga: 10 s."],
  ["gu5","Indomable","P",2,"escudo",2,1,"","Con más de la mitad de la Vida, recibes un 5 % menos de daño por rango."],
@@ -952,11 +952,11 @@ function inicia(est,f){const h=est.heroe,r=Object.assign({},(f&&f.arbol)||{}),pa
  if(mio==="demonio")h.pwMax+=2;   /* la lanzadora: 2 de Poder más */
  if(mio==="orco"){   /* RABIA (2026-12-09): ocupa el sitio del Poder; empieza vacía y no se recupera con el tiempo (h.lanz=0), sino peleando (rabia()) */
   h.rabia=1;h.pwMax=RTR.PODER.base+g("s3")+g("o2");h.pw=0;h.lanz=0}
- else if(mio==="saurio"){   /* KI (2026-12-09): como la Rabia, pero empieza con 2, se llena con los golpes (también a distancia) y las esquivas, y no se vacía */
+ else if(mio==="saurio"){   /* KI (2026-12-09): como la Rabia, pero empieza con 2, se llena con los golpes que da (también a distancia) y los que recibe, y no se vacía */
   h.ki=1;h.pwMax=RTR.PODER.base+g("z2")+g("o2");h.pw=2;h.lanz=0}
  else{if(!(h.pwMax>0))h.kRec=Math.min(.5,(h.kRec||0)+.02*g("o2"));   /* Reserva, para quien no usa Poder */
   if(h.pwMax>0){h.pwMax+=g("v2")+g("o2")+g("e2")+g("w3")+g("sv2")+g("ar2")+g("ca2");h.pw=h.pwMax;h.kPod=(h.kPod||1)*(1+.1*g("v6")+.1*g("e3")+.1*g("sv3")+.1*g("ar3"));if(!h.lanz)h.lanz=1}}
- A.crit+=.03*g("h6")+.03*g("d3");h.esquiva=Math.min(RTR.EQUIPO.esquivaTope,(h.esquiva||0)+.02*g("c3")+.03*g("y17")+.02*g("k3")+.02*g("l1")+.02*g("r1")+.02*(g("fo3")+g("md2")+g("vu2")+g("gu2")));h.kEmp=1+.2*g("h3");
+ A.crit+=.03*g("h6")+.03*g("d3");h.defensa=(h.defensa||0)+g("c3")+1.5*g("y17")+g("k3")+g("l1")+g("r1")+g("fo3")+g("md2")+g("vu2")+g("gu2");   /* 2026-12-11: lo que daba Esquiva da Defensa (1 por rango; Barba de hierro, 1,5) */h.kEmp=1+.2*g("h3");
  /* Brutal (todas las armas), Punta de obsidiana y Ojo de halcón (el arma a distancia): copias, para no tocar la ficha */
  {const ap=g("h7")+g("y6")+g("n18")+g("d2")+g("fo18")+g("ng5")+g("se18")+g("la10")+g("ep11");if(h.cuerpo&&ap)h.cuerpo=Object.assign({},h.cuerpo,{ap:(h.cuerpo.ap||0)+ap})}   /* Penetración cuerpo a cuerpo de todos los árboles */   /* + Palma rompehuesos · Golpe despiadado */   /* Brutal · Golpe divino */
  if(h.dist&&(g("h7")||g("a12")||g("a2")||g("u2")||g("k6")||g("x3")||g("ar1")||g("vu3")||g("fj3")))h.dist=Object.assign({},h.dist,{ap:(h.dist.ap||0)+g("h7")+g("a12"),alc:h.dist.alc*(1+.05*g("a2")+.1*g("u2")+.1*g("k6")+.05*g("x3")+.1*g("ar1")+.05*g("vu3")+.05*g("fj3"))});   /* + Brazo largo */   /* + Pulso de la tierra, Hechizo lejano */
@@ -1079,7 +1079,7 @@ function dano(est,h,w,e,her){const A=est.arb;if(!A)return 1;const g=A.g,cu=!w.al
 /* enemigos pegados al héroe (hasta «max») */
 function pegados(est,max){const h=est.heroe;let n=0;for(const o of est.borrados)if(vivo(o)&&Math.hypot(o.x-h.x,o.y-h.y)<=o.r+h.r+C().toque+14&&++n>=max)break;return n}
 /* RABIA del orco: se llena peleando; rabT cuenta el rato sin pelear (paso() la vacía si pasa de 3 s) */
-/* KI del saurio: lo dan los golpes y las esquivas; no se vacía */
+/* KI del saurio: lo dan los golpes que da y los que recibe; no se vacía */
 function ki(est,n){const h=est.heroe;if(!h.ki||!(n>0))return;h.pw=Math.min(h.pwMax,(h.pw||0)+n)}
 function rabia(est,n){const h=est.heroe;if(!h.rabia||!(n>0))return;h.pw=Math.min(h.pwMax,(h.pw||0)+n);est.arb.rabT=0}
 function baja(est,e,ux,uy){const A=est.arb;if(!A)return;const h=est.heroe,g=A.g,elite=e.jefe||(e.tipo&&e.tipo!=="errante");
@@ -1359,7 +1359,7 @@ function usa(est,d){const A=est.arb,h=est.heroe,g=A.g,id=d.arb,K=C(),cu=K.cuerpo
   for(const e of cerca(est,t.x,t.y,90))if(e!==t){const ex=e.x-t.x,ey=e.y-t.y,w=Math.hypot(ex,ey)||1;empuja(est,e,ex/w,ey/w,40)}}
  else if(id==="j13"){const R=cu*1.7;h.anim={q:"tajo",t:est.t,ang:h.ang};RTC.fx(est,{tipo:"tajo",x:h.x,y:h.y,ang:h.ang,r:R+16,v:1,dura:.3});onda(est,h.x,h.y,R,"#8a2a35");for(const e of cerca(est,h.x,h.y,R))golpe(est,e,2,1)}
  else if(id==="j16"){const t=masCerca(est,130,e=>e.jefe||e.hp<e.hpMax*.25);if(!t){nota(est,"sin blanco");return 0}h.anim={q:"tajo",t:est.t,ang:Math.atan2(t.y-h.y,t.x-h.x)};
-  A.luz=0;const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,t,(t.jefe?t.hpMax*.25:t.hp+1)/K.herida/(h.kDan||1),dx/q,dy/q);A.ejec=t.muerto?1:0}
+  A.luz=0;const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,t,(t.jefe?t.hpMax*.25:t.hp+1)/K.herida/(h.kDan||1),dx/q,dy/q,1,1,Infinity);A.ejec=t.muerto?1:0}
  else if(id==="v5")cura(est,.2*h.hpMax);
  else if(id==="v8"){onda(est,h.x,h.y,130);aturde(est,h.x,h.y,130,1.5)}
  else if(id==="v13"){const t=masCerca(est,700,e=>RTC.aLaVista(est,e.x,e.y)),a=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,ux=Math.cos(a),uy=Math.sin(a),L=900;h.anim={q:"arco",t:est.t,ang:a};
@@ -1384,7 +1384,7 @@ function usa(est,d){const A=est.arb,h=est.heroe,g=A.g,id=d.arb,K=C(),cu=K.cuerpo
  else if(id==="h15"){const t=masCerca(est,420,e=>RTC.aLaVista(est,e.x,e.y));if(!t){nota(est,"sin blanco");return 0}salta(est,t);
   onda(est,t.x,t.y,90,"#5e4a2c");for(const e of cerca(est,t.x,t.y,90)){golpe(est,e,e===t?2:1,1);RTS.pone(est,e,"aturdido",1)}}
  else if(id==="h16"){const t=masCerca(est,130,e=>e.jefe||e.hp<e.hpMax*.2);if(!t){nota(est,"sin blanco");return 0}h.anim={q:"tajo",t:est.t,ang:Math.atan2(t.y-h.y,t.x-h.x)};
-  A.luz=0;const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,t,(t.jefe?t.hpMax*.1:t.hp+1)/K.herida/(h.kDan||1),dx/q,dy/q);A.ejec=t.muerto?1:0}
+  A.luz=0;const dx=t.x-h.x,dy=t.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,t,(t.jefe?t.hpMax*.1:t.hp+1)/K.herida/(h.kDan||1),dx/q,dy/q,1,1,Infinity);A.ejec=t.muerto?1:0}
  else if(id==="h21"){A.carn=10;onda(est,h.x,h.y,90,"#5e4a2c")}
  else if(id==="g4"||id==="g5"||id==="g7"||id==="g21")grito(est,id);
  else if(id==="g13"){const ux=Math.cos(h.ang),uy=Math.sin(h.ang),T=new Set();
@@ -1759,7 +1759,7 @@ function paso(est,dt){const A=est.arb;if(!A||est.fin)return;const h=est.heroe,g=
  h.tAtq*=(A.cienG>0?3:1)*(1+.05*g("d17")*A.rataR);h.tDi*=1+.05*g("z3")+.05*g("x2");   /* Cien golpes · Racha de la rata · Flujo · Muñeca rápida */
  if(g("n6")&&(A.colaS+=dt)>=5){A.colaS=0;for(const e of cerca(est,h.x,h.y,h.r+40)){const dx=e.x-h.x,dy=e.y-h.y,q=Math.hypot(dx,dy)||1;empuja(est,e,dx/q,dy/q,50);if(g("n6")>=2)RTS.pone(est,e,"aturdido",.5)}}   /* Cola de saurio */
  if(g("l6")&&A.sinDano>=3)h.hp=Math.min(h.hpMax,h.hp+h.hpMax*.005*g("l6")*dt);   /* Sangre de lagarto */
- {const q=h.hp<h.hpMax/3?.05*g("l11"):0;if(q!==A.esqD){h.esquiva+=q-A.esqD;A.esqD=q}}   /* Calma de la ciénaga (solo lo que suma, para no pisar los dones) */
+ {const q=h.hp<h.hpMax/3?3*g("l11"):0;if(q!==A.esqD){h.defensa=(h.defensa||0)+q-A.esqD;A.esqD=q}}   /* Calma de la ciénaga (solo lo que suma, para no pisar los dones) */
  if(A.ratas>0||A.rey>0){if(A.ratas>0)A.ratas-=dt;if(A.rey>0)A.rey-=dt;if((A.ratasT-=dt)<=0){A.ratasT=.5;const R=A.rey>0?170:100,d=A.rey>0?.8:.25*(1+g("r17"));   /* Ratas de la cloaca · Rey de las ratas */
   for(const e of cerca(est,h.x,h.y,R)){puntos(est,e,K.herida*d,0);e.aLen=.6;e.aLenK=.6}}}
  if(A.noche>0){A.noche-=dt;h.inv=Math.max(h.inv,.2);if((A.nocheT-=dt)<=0){A.nocheT=.4;const L=cerca(est,h.x,h.y,420);   /* Noche de cuchillos */
@@ -1795,23 +1795,23 @@ function paso(est,dt){const A=est.arb;if(!A||est.fin)return;const h=est.heroe,g=
 const tapadoH=(est,x,y)=>{try{return RTC.tapado(est,x,y)}catch(e){return false}};
 const LUZ={n:"Luz sagrada",alc:12,a:1,ap:0,reglas:[],r:{},manos:1};   /* el disparo de serie del paladín que no lleva arma a distancia */
 /* ---------- ganchos nuevos (2026-12-09) ---------- */
-/* rt-combate.js, tirada(): acierto de más del héroe (1 = no falla) · Pulso de cazadora, Precisión élfica */
-function acierto(est,w,e){const A=est.arb;if(!A)return 0;const g=A.g,b=A.bend>0?.15:0;if(!w.alc)return b;if(g("a18")&&e&&e.aCaza>0)return 1;return b+(g("a3")&&est.heroe.quieto>=1?.08*g("a3"):0)}   /* + Bendecir */
-/* rt-combate.js, enemigos(): cuánto más fallan los Borrados al héroe · Instinto salvaje */
+/* rt-combate.js, tirada(): daño de más del héroe, en tanto por uno (2026-12-11: antes era Acierto) · Pulso de cazadora, Precisión élfica */
+function acierto(est,w,e){const A=est.arb;if(!A)return 0;const g=A.g,b=A.bend>0?.15:0;if(!w.alc)return b;return(g("a18")&&e&&e.aCaza>0?.25:0)+b+(g("a3")&&est.heroe.quieto>=1?.08*g("a3"):0)}   /* + Bendecir */
+/* rt-combate.js, danoHeroe(): parte del daño que los enemigos le hacen de menos al héroe (2026-12-11: antes, cuánto más fallaban) · Instinto salvaje */
 const falla=(est,e)=>{const A=est.arb;if(!A)return 0;const zE=t=>e&&A.zr.some(q=>q.tipo===t&&Math.hypot(e.x-q.x,e.y-q.y)<=q.r);
  return .06*A.g("s16")+.05*A.g("e8")+.04*A.g("r3")+.04*A.g("md3")+(e&&e.aMis>0?.5:0)+(e&&e.aIlu>0?.25:0)+(e&&e.aMald>0?.25*A.g("md20"):0)+(zE("humo")?.5:0)+(zE("niebla")?.25:0)};   /* + Susurro, Ilusión, Invisible para ellos */   /* + Eludir, Esquivar objetivo, Bomba de humo y Niebla del pantano */
-/* rt-combate.js: El ojo de la tormenta (saurio) lo esquiva todo */
+/* rt-combate.js: El ojo de la tormenta (saurio): ningún golpe le hace daño */
 const ojo=est=>!!(est.arb&&est.arb.ojo>0);   /* Instinto salvaje · Perdición */
 /* rt-combate.js: ¿no le atacan los Borrados? (Manto umbrío de la elfa, Protección sagrada de la enana) */
 const noAtacan=est=>!!(est.arb&&(est.arb.manto>0||est.arb.prot>0||est.arb.rey>0));   /* + Rey de las ratas */
 /* ¿está oculta la elfa? (Manto umbrío) Devuelve el punto donde la vieron por última vez, o null. Lo usan rt-combate.js (no la atacan) y rt-estados.js (la IA va allí) */
 const oculto=est=>est.arb&&est.arb.manto>0?{x:est.arb.mantoX,y:est.arb.mantoY}:null;
-/* rt-combate.js: el héroe acaba de esquivar un golpe · Nadie me toca */
-function evitado(est,e){const A=est.arb;if(!A)return;const g=A.g,h=est.heroe;if(g("c11")&&est.azar()<.5*g("c11"))A.ntm=1;
- ki(est,1+.5*g("l9"));if(e&&((g("l5")&&est.azar()<.25*g("l5"))||A.ojo>0))puntos(est,e,C().herida*1.5,0);   /* Ki por esquivar · Contraataque · El ojo de la tormenta */
- if(e&&g("vu5")&&est.azar()<.25*g("vu5"))RTS.pone(est,e,"acobardado",1);   /* Graznido */
- if(g("vu18")&&h.buffs){h.buffs=h.buffs.filter(b=>b.n!=="Viento de cola");h.buffs.push({n:"Viento de cola",t:1,tono:"#2e2e3e",vel:1+.15*g("vu18")})}
- if(g("r6")&&h.buffs){h.buffs=h.buffs.filter(b=>b.n!=="Rodar");h.buffs.push({n:"Rodar",t:1,tono:"#3e3a4a",vel:1+.15*g("r6")})}}   /* Rodar */
+/* rt-combate.js: el héroe acaba de RECIBIR un golpe (2026-12-11: antes saltaba al esquivarlo, que pasaba mucho menos: por eso las probabilidades bajan) · Nadie me toca */
+function evitado(est,e){const A=est.arb;if(!A)return;const g=A.g,h=est.heroe;if(g("c11")&&est.azar()<.15*g("c11"))A.ntm=1;
+ ki(est,A.ojo>0?1:.1+.05*g("l9"));if(e&&((g("l5")&&est.azar()<.1*g("l5"))||A.ojo>0))puntos(est,e,C().herida*1.5,0);   /* Ki por golpe recibido · Contraataque · El ojo de la tormenta */
+ if(e&&g("vu5")&&est.azar()<.1*g("vu5"))RTS.pone(est,e,"acobardado",1);   /* Graznido */
+ if(g("vu18")&&h.buffs&&est.azar()<.25){h.buffs=h.buffs.filter(b=>b.n!=="Viento de cola");h.buffs.push({n:"Viento de cola",t:1,tono:"#2e2e3e",vel:1+.15*g("vu18")})}
+ if(g("r6")&&h.buffs&&est.azar()<.25){h.buffs=h.buffs.filter(b=>b.n!=="Rodar");h.buffs.push({n:"Rodar",t:1,tono:"#3e3a4a",vel:1+.15*g("r6")})}}   /* Rodar */
 /* rt-ia.js: cuánto más lejos aparecen las oleadas · Velo salvaje */
 const velo=est=>est.arb?1+.1*est.arb.g("q8"):1;
 /* rt-mapa.js: la salida se ve desde el principio · Atajo */
@@ -1824,9 +1824,9 @@ function compania(id){let m=0;try{for(const h of HS.slice(0,HF_MAX))m=Math.max(m
 /* la carta de la expedición (rt-ruta.js): descuentos y extras del héroe que la hace. Los pone expedicion.js en X.of al cruzar la Puerta */
 function ruta(h){const r=id=>rango(h,id);return{buh:Math.min(.6,.15*r("f10")+.1*r("q13")+.05*r("x14")+.2*r("es17")+.15*r("vu17")),ref:.1*r("q13")+.15*r("e18")+.15*r("z18")+.1*r("es17"),refPw:r("e18")>0||r("z18")>0,limosna:r("e20")>0,elite:.15*r("f9")+.1*r("l18"),tierra:.15*r("q18")}}   /* + Santuario de Varek y Limosna (enana) */
 /* para la ficha de la Taberna (2026-12-09, Nacho: «el árbol suma directamente a los atributos»): lo que las pasivas FIJAS del árbol le suman
-   a un héroe guardado. Solo cuenta sus ramas propias y las comunes. hp, vel y atq en tanto por uno; esq en tanto por uno sumado; apCu/apDi y alc. */
+   a un héroe guardado. Solo cuenta sus ramas propias y las comunes. hp, vel y atq en tanto por uno; def en puntos de Defensa; apCu/apDi y alc. */
 function fijos(h){const mio=arbolDe(h),r=id=>{const n=ID[id];return n&&n.rama&&n.rama.arbol!=="com"&&n.rama.arbol!==mio?0:rango(h,id)};
- return{hp:.05*r("b2")+.04*r("t1")+.05*r("s1")+.04*r("q3")+.05*r("y3")+.04*r("w2")+.05*r("n2")+.05*(r("es2")+r("ng2")+r("pc2")+r("la2")+r("ep2")),esq:.02*r("c3")+.03*r("y17")+.02*r("k3")+.02*r("l1")+.02*r("r1")+.02*(r("fo3")+r("md2")+r("vu2")+r("gu2")),
+ return{hp:.05*r("b2")+.04*r("t1")+.05*r("s1")+.04*r("q3")+.05*r("y3")+.04*r("w2")+.05*r("n2")+.05*(r("es2")+r("ng2")+r("pc2")+r("la2")+r("ep2")),def:r("c3")+1.5*r("y17")+r("k3")+r("l1")+r("r1")+r("fo3")+r("md2")+r("vu2")+r("gu2"),
   vel:.02*r("m1")+.03*r("c1")+.02*r("g11")+.03*r("n7")+.03*r("r2")+.03*(r("fo14")+r("ng3")+r("vu1")),atq:.03*r("j2")+.03*r("g11")+.04*r("d7")+.04*r("la3"),atqDi:.04*r("i3")+.05*r("z3")+.05*r("x2")+.05*(r("al3")+r("pc3")+r("ca3"))+.04*r("fj2"),
   apCu:r("h7")+r("y6")+r("n18")+r("d2")+r("fo18")+r("ng5")+r("se18")+r("la10")+r("ep11"),apDi:r("h7")+r("a12"),alc:.05*r("a2")+.1*r("k6")+.05*r("x3")+.1*r("ar1")+.05*r("vu3")+.05*r("fj3")}}
 /* ---------- para la vista de la salida (rt-pintura.js): lo que el árbol pone en el suelo ---------- */

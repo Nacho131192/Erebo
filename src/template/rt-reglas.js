@@ -3,8 +3,13 @@
    Unidades: distancias en unidades de mundo (la pantalla enseña 720 de alto), tiempos en segundos.
    Más adelante: traducción de estadísticas, armas, runas y estados (fases 3 y 6). */
 const RTR={
+ /* EL HÉROE (2026-12-11, Nacho): siete atributos, los mismos que los enemigos. Vida (la de su ficha × 10) y Defensa (la de su clase, EQUIPO.defensaBase)
+    salen del héroe; los otros cinco valen lo mismo para los doce al empezar y los cambian el nivel, el equipo, el árbol y los dones. */
  HEROE:{
-  vel:230,        /* unidades por segundo andando */
+  ataque:10,      /* daño de cada golpe antes de la Defensa del enemigo */
+  velAtq:1.4,     /* golpes por segundo cuerpo a cuerpo */
+  velAtqDist:1.1, /* disparos por segundo */
+  vel:276,        /* unidades por segundo andando. 2026-12-11 (Nacho): un 20 % más (antes 230) */
   radio:14,       /* radio con el que choca contra muros y obstáculos */
   arranque:14,    /* cuánto tarda en coger y perder velocidad (más alto = más seco) */
   giro:13,        /* rapidez con la que se vuelve hacia donde camina */
@@ -16,73 +21,75 @@ const RTR={
   adelanto:70     /* cuánto se adelanta la cámara hacia donde camina */
  },
  OBSTACULO:{ajuste:.92},   /* las rocas chocan un poco por dentro de su dibujo */
- /* BORRADOS (fase 3): tres unidades reales de docs/ejercito-borrados-es.md, con su perfil de las tablas.
-    cal, def, a (golpes por ataque), ap (Penetración): de la tabla. VIDA (Nacho, 2026-12-05, fase 9c): virotes que tienen que entrar de una
-    ballesta A3 inicial: Errante 2, Acechador 1, Capataz 7 (antes 3, 3 y 9, los de la tabla).
-    GOLPES Y DAÑO (Nacho, 2026-12-05): un golpe por ataque los tres (a:1; antes 3, 3 y 12) y daño propio por golpe que entra (dano):
-    Errante 5, Acechador 3, Capataz 15. Sin «dano», se usa COMBATE.danoEnemigo.
-    ACIERTO (Nacho, 2026-12-05): «acierta» = probabilidad de que cada golpe acierte antes de la Esquiva del héroe: Errante 40 %, Acechador 40 %,
-    Capataz 45 % (antes salía de la Calidad: 33, 33 y 50 %). Sin «acierta», se usa la Calidad (cal). vel, radio, esc, peso y asp: de la casa.
-    evita: de la casa. Parte de los aciertos del héroe que ese tipo de Borrado EVITA sin Penetración. evita5: lo que evita contra Penetración 5.
-    PENETRACIÓN (Nacho, 2026-12-05): entre 0 y 5 baja en tramos iguales de «evita» a «evita5»; con 6 o más (Penetración 5 templada en la forja
-    o con un «+1») ya no evita nada. Los «+1 de Penetración» de reglas, habilidades y runas son un punto más en esa escala (COMBATE.penTope).
-    Borrados: 30 % → 24,6 → 19,2 → 13,8 → 8,4 → 3 % → 0. Va por tipo de enemigo para poder hacerlos distintos; sin «evita», se usaría su Defensa.
-    rg: sus reglas especiales de la tabla (fase 6a): guardia (Guardia X), embestida, impacto (Impacto X), furioso, etereo, empireo (Espíritu empíreo).
-    ETÉREO (Nacho, 2026-12-03): en la tabla lo tienen los tres, pero aquí SOLO lo usa el Acechador de la Ruptura («quítaselo a todos menos a uno»).
-    Cómo se traducen: RTR.REGLAS y la cabecera de rt-combate.js. «Rápido» ya cuenta como velocidad. */
+ /* BORRADOS (rehechos el 2026-12-11, Nacho). Los mismos siete atributos que el héroe y ninguno más:
+      vida · ataque · defensa · velAtq (golpes por segundo) · cuerpo (alcance cuerpo a cuerpo) · dist (alcance a distancia; 0 = no dispara) · vel (movimiento).
+    GOLPES PARA CAER con el arma inicial (Ataque 10), igual cuerpo a cuerpo que a distancia (decisión de Nacho):
+      Acechador 1 (recibe 10 de 8) · Errante 2 (recibe 9,1 de 15) · Capataz 5 (recibe 7,9 de 38). Mejores armas, niveles y dones los bajan;
+      la amenaza de la ruta y las oleadas de la Brecha (est.kVida) los suben.
+    ATAQUE: como ahora pegan siempre, es la media de lo que hacían antes (acierto × daño): Errante 0,4 × 5 = 2, Acechador 0,4 × 3 ≈ 1, Capataz 0,45 × 15 ≈ 6.
+    rg, lo único que queda de sus reglas: carga (cargando, su golpe hace × eso: el Acechador × 5, por su Embestida e Impacto(3) de antes; el Capataz
+      × 1,25, por Furioso) y etereo (solo el Acechador: se desvanece y reaparece más cerca, rt-ia.js). Fuera Guardia (paraba golpes) y Espíritu
+      empíreo (hacía fallar de lejos). radio, esc, peso y asp: de la casa, como siempre. PROVISIONAL hasta jugarlo. */
  BORRADOS:{
-  /* VIDA (2026-12-09, Nacho): un tercio, como el daño de las armas iniciales (de 3 golpes a 1). Errante 2 → 1 y Acechador 1 (caen de un golpe);
-     Capataz 7 → 5 (Nacho: cinco golpes). Antes, con A3, un Errante caía de un ataque y un Capataz de tres. */
-  errante:  {nombre:"Borrado Errante",        id:"B05",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:1,a:1, ap:0,dano:5, vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{guardia:1,empireo:1}},  /* el blandito */
-  acechador:{nombre:"Acechador de la Ruptura",id:"B11",cal:5,acierta:.4, def:5,evita:.3,evita5:.03,vida:1,a:1, ap:0,dano:3, vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{embestida:1,impacto:3,etereo:1,empireo:1}},   /* intermedio, corre (Rápido) */
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",cal:4,acierta:.45,def:5,evita:.3,evita5:.03,vida:5,a:1, ap:0,dano:15,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{furioso:1,empireo:1}}    /* grandote y fuerte */
+  errante:  {nombre:"Borrado Errante",        id:"B05",vida:15,ataque:2,defensa:3,velAtq:.67,cuerpo:8,dist:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{}},
+  acechador:{nombre:"Acechador de la Ruptura",id:"B11",vida:8, ataque:1,defensa:0,velAtq:.67,cuerpo:8,dist:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{carga:5,etereo:1}},
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:38,ataque:6,defensa:8,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}}
  },
  COMBATE:{
-  /* AJUSTES DE EQUILIBRIO (Nacho, 2026-12-03, tras probar las cifras de la tabla tal cual). Solo afectan a lo que se indica. */
-  /* ACIERTO: estadística propia del héroe en este motor (Nacho, 2026-12-03: «nos olvidamos de la Calidad»). Probabilidad de que acierte
-     cada golpe o disparo, cuerpo a cuerpo y a distancia. Todos los héroes empiezan con este valor; subirá con los niveles y el equipo
-     (igual que la velocidad de ataque), cuando se hagan los objetos. */
-  aciertoHeroe:.75,   /* 75 % de acierto x 70 % que los Borrados no evitan sin Penetración = el 52,5 % de los ataques hace daño (con Penetración 2, el 60 %) */
-  penTope:5,          /* Penetración con la que un enemigo evita «evita5»; con más, ya no evita nada (ver BORRADOS) */
-  penHeroe:.18,       /* cada punto de Penetración de un enemigo (el Heraldo) quita esta parte de la Esquiva del héroe: con 5 le queda una décima; con 6, nada */
-  /* ESQUIVA: la otra estadística propia del héroe. Probabilidad de librarse de cada impacto de un Borrado. De momento sale de su Defensa
-     ((7 - Defensa) / 6: Morwen, bruja de armadura ligera, 17 %); más adelante dependerá de la clase, el nivel y el equipo.
-     Lo que evitan los Borrados va en cada tipo (BORRADOS.x.evita). */
-  punteria:2,     /* SIN USO mientras aciertoHeroe tenga valor: mejora de la Calidad del héroe al impactar: con 2, un 6+ pega como un 4+ (50 %). 0 = la tabla tal cual */
-  danoEnemigo:5,  /* daño por herida de un Borrado que no tenga «dano» propio (BORRADOS.x.dano); también lo usan Enfermo y Peligroso */
-  heridasEnemigo:99, /* como mucho, cuántas heridas le entran al héroe de un solo ataque de un Borrado. 99 = sin tope (Nacho, 2026-12-05: se quita el tope de 1; con un golpe por ataque solo frenaba las cargas) */
-  herida:10,      /* puntos de vida por cada punto de Vida (y daño de cada herida) */
+  /* LA FÓRMULA (Nacho, 2026-12-11). Todo golpe impacta siempre, de héroe o de enemigo, cuerpo a cuerpo o a distancia: no hay Acierto ni Esquiva.
+     Daño = Ataque × defK / (defK + Defensa del que lo recibe). Con Defensa 0 entra entero; con Defensa 3, un 9 % menos; con 10, un 25 %; con 30, la mitad.
+     La Defensa nunca anula un golpe. Cada punto de Penetración ignora «penDef» de Defensa. */
+  defK:30,
+  penDef:1.5,     /* Penetración 5 ignora 7,5 de Defensa: casi toda la de un Capataz (8) */
+  herida:10,      /* «un golpe base»: el Ataque de un héroe de nivel 1. Las habilidades del árbol, la bomba y las curas se miden en golpes de estos (10 puntos) */
+  danoEnemigo:5,  /* daño de la regla apartada Peligroso */
+  ataqueEnemigo:2,/* Ataque de un enemigo que no diga el suyo */
+  velAtqEnemigo:.67, /* golpes por segundo de un enemigo que no diga los suyos (uno cada 1,5 s); cada espera se elige al azar entre el 85 % y el 115 % */
   arco:120,       /* grados del arco en el que pega el héroe CUERPO A CUERPO, centrado hacia donde mira. A distancia no hay arco */
-  cuerpo:44,      /* alcance del cuerpo a cuerpo, desde el héroe hasta el borde del enemigo */
-  pulgada:16,     /* unidades de mundo por pulgada de alcance */
-  ciclo:.7,       /* segundos entre ataques cuerpo a cuerpo del héroe */
-  cicloDist:.9,   /* segundos entre ataques a distancia del héroe */
+  cuerpo:44,      /* atributo «Cuerpo a cuerpo» del héroe: su alcance, desde él hasta el borde del enemigo (las armas a dos manos lo alargan) */
+  pulgada:16,     /* unidades de mundo por pulgada de alcance (atributo «A distancia»: las pulgadas del arma) */
   gesto:.28,      /* segundos que dura el gesto de golpear */
   proyVel:640,    /* velocidad de los proyectiles */
   dispersion:.09, /* cuánto se abren los proyectiles de una ráfaga (radianes) */
   empujon:9,      /* retroceso de un Borrado al recibir daño (dividido por su peso) */
-  respiro:.5,     /* segundos sin poder ser herido después de recibir daño */
-  cadEnemigo:1.5, /* segundos entre ataques de cada Borrado, de media: cada espera se elige al azar entre el 85 % y el 115 % (1,28 a 1,73 s). Nacho, 2026-12-05: de 1,8 a 1,5 */
-  toque:8,        /* a esta distancia del héroe un Borrado ya puede pegarle */
+  respiro:.2,     /* segundos sin poder ser herido después de recibir daño. 2026-12-11: de 0,5 a 0,2. Ahora todos los golpes entran y cada uno hace
+                     menos: con 0,5 un corro de Borrados hacía menos de la mitad de daño que antes */
+  toque:8,        /* atributo «Cuerpo a cuerpo» de un enemigo que no diga el suyo: a esta distancia del héroe ya puede pegarle */
   embDura:.2      /* segundos que dura la embestida de un Borrado al pegar */
  },
  /* FASE 6a (2026-12-03). Todo DE LA CASA y PROVISIONAL. */
- /* NIVEL (decisión de Nacho): con cada nivel sube el Acierto y, un poco, la velocidad de ataque. La Esquiva solo sube con el equipo. Nivel máximo: 30. */
+ /* NIVEL (2026-12-11, Nacho): con cada nivel sube el Ataque (antes, el Acierto) y, un poco, la velocidad de ataque. La Defensa solo sube con el equipo y el árbol. */
  NIVEL:{
   vida:.02,   /* 2026-12-08 (Nacho): cada nivel que se sube da un 2 % más de la Vida base, sin elegir nada (h.nvA = niveles subidos así) */
   max:50,   /* subido de 30 a 50 el 2026-12-07 (Nacho) */
-  acierto:.005,   /* Acierto que gana por nivel por encima del 1 (medio punto: 75 % en el nivel 1, 89,5 % en el 30) */
+  golpe:.01,      /* Ataque que gana por nivel por encima del 1 (un 1 %: Ataque 10 en el nivel 1, 12,9 en el 30) */
   ataque:.01      /* velocidad de ataque que gana por nivel por encima del 1 (un 1 %: en el nivel 30 ataca un 29 % más deprisa) */
  },
  /* EQUIPO: armaduras, escudos y armas del héroe (lo que devuelve EQ.mods y las reglas de cada arma). */
  EQUIPO:{
-  esquivaTope:.75,   /* la Esquiva que da la Defensa (base + armadura + escudo) nunca pasa de aquí */
   /* DEFENSA (2026-12-09, Nacho): cada héroe tiene una Defensa base según su clase (el paladín, la más alta: 10); la de la armadura y el escudo
-     se suma (y va al doble que antes). Cada punto de Defensa total da «esquivaPunto» de Esquiva. Antes la Esquiva salía de la Defensa de la
-     ficha del tablero (4+, 5+…) y cada punto de equipo valía un sexto (17 %). */
-  esquivaPunto:.025,
+     se suma. Desde el 2026-12-11 NO da Esquiva (ya no existe): entra en la fórmula del daño (RTR.COMBATE.defK). */
   defensaBase:{"Paladín":10,"Guerrero":9,"Clérigo":8,"Bárbaro":7,"Monje":7,"Explorador":6,"Druida":6,"Pícaro":6,"Bardo":5,"Brujo":4,"Hechicero":4,"Mago":3},
   defensaOtra:5,     /* la de una clase que no esté en la lista */
+  /* REGLAS QUE ERAN DADOS (2026-12-11, Nacho: «modifícalas a tu criterio»). Todo golpe impacta: lo que antes subía el Acierto ahora sube el daño,
+     y lo que antes hacía fallar al enemigo ahora le quita daño. Lista completa en la cabecera de rt-combate.js. */
+  preciso:.1,        /* Preciso, Certero, Pacto, pulso firme, francotirador: +10 % de daño (Impreciso: −10 %) */
+  cargaDano:.2,      /* Estocada y Embestida: al cargar, +20 % de daño (y Penetración +1) */
+  lacerar:.5,        /* Lacerar: medio golpe más en cada ataque */
+  segar:.25,         /* Segar: +25 % de daño contra Aturdidos */
+  atrincherado:4,    /* Atrincherado: quieto 1 s, Defensa +4 */
+  esquivaRegla:.1,   /* «Esquiva» (escudo): −10 % del daño que recibe */
+  velo:.05,          /* Velo: −5 % por pieza */
+  espanto:.1,        /* mirada (el primer golpe de cada ronda) y espanto (todos): −10 % */
+  parada:.04,        /* Parada(X) y Guardia(X) del héroe: −4 % por punto… */
+  paradaTope:.2,     /* …hasta −20 % */
+  guardian:.25,      /* Colgante del guardián: el primer golpe de cada ronda, −25 % */
+  bastion:.08,       /* Colgante del bastión: todos los golpes, −8 % */
+  menosTope:.75,     /* todo eso junto (con Resguardo, Regeneración y el árbol) nunca quita más del 75 % */
+  afianzado:.2,      /* Afianzado(X): cada punto quita un 20 % del daño de más de un Borrado que carga */
+  represalia:.15,    /* Represalia y Reflejar: al recibir un golpe, 15 % de devolver uno */
+  destino:.25,       /* Destino Roto / dado torcido: el golpe que le dejaría por debajo de esta parte de la vida hace la mitad (3 / 1 veces por partida) */
+  defPocion:4,       /* Savia de roca: Defensa +4; Elixir de granito, el doble */
   pesado:.1,         /* Pesado: se mueve un 10 % más despacio; Muy pesado, el doble */
   muyPesadoAtq:.1,
   matagrandes:1.25,  /* Antirregeneración (2026-12-09, Nacho): +25 % de daño contra el Capataz del Olvido y el Heraldo */   /* Muy pesado también ataca un 10 % más despacio (2026-12-09, Nacho: la placa más fuerte defiende mucho, pero frena) */
@@ -94,18 +101,17 @@ const RTR={
   dobles:["Dagas gemelas"],   /* armas iniciales que cuentan como dobles sin llevar «2x» en el nombre (2026-12-09, Nacho: la rata pega más rápido) */
   amplificador:1.17, /* Amplificador de hechizos / Canal de poder: el Poder se recupera un sexto más deprisa (aquí los hechizos no se tiran) */
   /* tanda 6b: runas y accesorios */
-  quieto:.5,         /* Runa del Pulso / Anillo del pulso firme: segundos parado para que el disparo gane un sexto de Acierto */
-  francotirador:12,  /* Anillo del francotirador: a más de estas pulgadas, +un sexto de Acierto al disparar */
+  quieto:.5,         /* Runa del Pulso / Anillo del pulso firme: segundos parado para que el disparo haga un 10 % más de daño */
+  francotirador:12,  /* Anillo del francotirador: a más de estas pulgadas, +10 % de daño al disparar */
   pulgadaVel:.1,     /* cada +1″ de movimiento de un accesorio = un 10 % más de velocidad (igual que Pesado, al revés) */
-  vampiro:2,         /* Runa del Vampiro: heridas que puede curar como mucho en cada «ronda» (8 s): 20 puntos. Nacho, 2026-12-03: bajado de 3 a 2; COMPROBAR jugando */
+  vampiro:2,         /* Runa del Vampiro: golpes base (10 de vida cada uno) que puede curar como mucho en cada «ronda» (8 s): 20 puntos. Nacho, 2026-12-03: bajado de 3 a 2; COMPROBAR jugando */
   bloqueoVida:.5     /* Bloqueo total (una vez por partida): salta solo, la primera vez que iban a herirle con esta parte de la vida o menos */
  },
- /* REGLAS de carga y de los Borrados. «Cargar» en tiempo real = el primer golpe tras un rato sin pegar (héroe) o sin tocar al héroe (Borrado). */
+/* REGLAS de carga y de los Borrados. «Cargar» en tiempo real = el primer golpe tras un rato sin pegar (héroe) o sin tocar al héroe (Borrado). */
  REGLAS:{
   cargaHeroe:2,      /* segundos sin golpear cuerpo a cuerpo para que el siguiente golpe del héroe cuente como carga (Embestida, Estocada, Impacto, Perforar) */
-  cargaEnemigo:1.5,  /* segundos sin tocar al héroe para que el siguiente ataque de un Borrado cuente como carga (Embestida, Impacto, Furioso) */
+  cargaEnemigo:1.5,  /* segundos sin tocar al héroe para que el siguiente ataque de un Borrado cuente como carga (BORRADOS.x.rg.carga) */
   contra:.6,         /* Contraataque: el Borrado que carga tarda esto de más en pegar; el héroe golpea primero */
-  empireo:9,         /* Espíritu empíreo: a más de estas pulgadas, los disparos del héroe pierden un sexto de Acierto */
   etereoCada:[10,16],/* Etéreo: cada cuántos segundos (entre uno y otro) puede desvanecerse un Borrado y reaparecer más cerca */
   etereoSalto:6,     /* pulgadas que avanza de golpe */
   etereoMin:5,       /* solo lo hace si está entre estas pulgadas del héroe… */
@@ -121,11 +127,14 @@ const RTR={
   acobardado:4,
   aturdidoVel:.35,    /* el héroe Aturdido no ataca ni usa habilidades y se mueve a esta parte de su velocidad (un Borrado Aturdido se queda quieto) */
   debilitadoVel:.5,   /* Debilitado: se mueve a la mitad */
-  enfermoCada:3,      /* héroe Enfermo: pierde una herida de Borrado (COMBATE.danoEnemigo) cada estos segundos */
-  veneno:60,          /* Borrado envenenado (Mecha de bilis): como mucho dura esto… */
-  venenoCada:2,       /* …y cada estos segundos tira: 4+ = 1 herida; si no, se le pasa */
+  enfermoCada:3,      /* héroe Enfermo: pierde «enfermoDano» de vida cada estos segundos */
+  enfermoDano:5,
+  veneno:6,           /* Borrado envenenado (Mecha de bilis): dura esto… */
+  venenoCada:2,       /* …y cada estos segundos pierde «venenoDano» de vida (no cuenta su Defensa) */
+  venenoDano:4,
   zona:3,             /* radio, en pulgadas, de la explosión de la bomba y de su charco de brea */
-  breaCada:2,         /* Mecha de brea: cada estos segundos, cada Borrado del charco tira un dado por herida que le quede (cada 1 es una herida) */
+  breaCada:2,         /* Mecha de brea: cada estos segundos, cada Borrado del charco pierde «breaDano» de vida (no cuenta su Defensa) */
+  breaDano:3,
   vinoVel:1.5,        /* Vino del vencedor: al deshacer un Borrado, corre así de rápido… */
   vinoDura:2,         /* …durante estos segundos */
   consRec:1           /* segundos entre un consumible y el siguiente */
@@ -133,37 +142,37 @@ const RTR={
  /* Los 18 consumibles del catálogo (las bombas se quitaron el 2026-12-10: ahora es la bomba de la expedición, RTR.BOMBA). k: lo que hace (lo interpreta rt-estados.js); «nada» = aquí no tiene efecto y NO se gasta.
     alc: alcance en pulgadas (va solo al Borrado más cercano); rondas: cuántas «rondas» de RTR.HABIL.ronda segundos dura (1 si no se dice). */
  CONSUMIBLES:{
-  "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de Acierto durante 8 s."},
+  "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de daño durante 8 s."},
   "Elixir de la liebre":{k:"mejora",vel:1.2,tono:"#3f6b4a",txt:"Un 20 % más rápido durante 8 s."},
-  "Savia de roca":{k:"mejora",esq:1,tono:"#6b4d30",txt:"+17 % de Esquiva durante 8 s."},
+  "Savia de roca":{k:"mejora",esq:1,tono:"#6b4d30",txt:"Defensa +4 durante 8 s."},
   "Elixir del halcón":{k:"mejora",masAlc:6,tono:"#a0782a",txt:"+6″ de alcance durante 8 s."},
   "Vino del vencedor":{k:"vino",tono:"#8a1c12",txt:"El próximo Borrado que deshagas en 8 s te da un acelerón de 2 s."},
   "Café de centinela":{k:"nada",txt:"Aquí no hay fatiga: no tiene efecto en la expedición."},
   "Elixir del temple":{k:"nada",txt:"Aquí no hay tiradas de atributo: no tiene efecto en la expedición."},
-  "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"+33 % de Esquiva durante 8 s."},
+  "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"Defensa +8 durante 8 s."},
   "Elixir del vendaval":{k:"mejora",vel:1.4,tono:"#3f6b4a",txt:"Un 40 % más rápido durante 8 s."},
   "Poción curativa":{k:"limpia",tono:"#3f6b4a",txt:"Pierdes todos tus estados."},
   "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6″ más allá, hacia donde miras."},
   "Miel de medianoche":{k:"poder",n:3,txt:"Recuperas 3 de Poder."},
   "Poción de maná":{k:"poder",n:2,txt:"Recuperas 2 de Poder (en el tablero, una ficha de hechizo)."},
-  "Poción de salud":{k:"cura",n:3,txt:"Recuperas 3 heridas (30 puntos de vida)."},
+  "Poción de salud":{k:"cura",n:3,txt:"Recuperas 30 puntos de vida."},
   "Aliento de vuelta":{k:"nada",txt:"No hay compañeros que reanimar: no tiene efecto en la expedición."},
   "Gran poción de maná":{k:"poder",n:4,txt:"Recuperas 4 de Poder (en el tablero, dos fichas de hechizo)."},
   "Néctar del largo reposo":{k:"poder",n:6,txt:"Recuperas 6 de Poder."},
-  "Gran poción de salud":{k:"cura",n:6,txt:"Recuperas 6 heridas (60 puntos de vida)."}
+  "Gran poción de salud":{k:"cura",n:6,txt:"Recuperas 60 puntos de vida."}
  },
  /* LA BOMBA Y SUS MECHAS (Nacho, 2026-12-10). Sustituye a las trece bombas de la Tienda: ya no se compran. Todo DE LA CASA y PROVISIONAL.
     Tecla G. Empiezas cada expedición con «inicio» cargas; como mucho «max». Un cofre (la primera vez que se abre) da +1; un Borrado que
     no es Errante, «elite» de probabilidad de soltar +1. Las cargas pasan de una zona a otra de la ruta y se pierden al terminar.
-    Va sola al Borrado más cercano a «alc″» o menos; nunca falla. Estalla en RTR.ESTADOS.zona pulgadas: un impacto con Penetración «ap» a
+    Va sola al Borrado más cercano a «alc″» o menos. Estalla en RTR.ESTADOS.zona pulgadas: un golpe base (10 de daño) con Penetración «ap» a
     los «explosion» más cercanos al blanco. Las MECHAS son dones (RTR.DONES.L, con «mecha»): cada una añade su efecto a TODOS los de la
     explosión y se acumulan entre sí. Lógica: rt-estados.js (RTS.lanza). */
  BOMBA:{inicio:1,max:3,elite:.2,alc:9,ap:1,explosion:3,rec:1,tono:"#8a1c12",
-  base:"Un impacto con Penetración 1 a los tres Borrados más cercanos al blanco (9″, explosión de 3″).",
+  base:"Un golpe de 10 con Penetración 1 (lo rebaja la Defensa que le quede al enemigo) a los tres Borrados más cercanos al blanco (9″, explosión de 3″).",
   MECHAS:{
    brea:{n:"brea",tono:"#8a1c12",seg:12,txt:"deja un charco de fuego 12 s"},
    zumbido:{n:"zumbido",tono:"#a0782a",seg:2,txt:"Aturde 2 s"},
-   bilis:{n:"bilis",tono:"#3f6b4a",txt:"deja Enfermos (veneno)"},
+   bilis:{n:"bilis",tono:"#3f6b4a",txt:"deja Enfermos 6 s (veneno)"},
    trueno:{n:"trueno",tono:"#4b3a6e",empuja:6,txt:"empuja 6″"}}},
  /* HABILIDADES DE ENEMIGO ARCHIVADAS (encargo de Nacho, 2026-12-03): inventadas por Claude, causan estados al héroe y NO LAS TIENE NADIE.
     Para dársela a un Borrado: añadir hab:["nombre"] a su rg (arriba, en BORRADOS). al: "herir" (cuando le hace daño), "carga" (cuando le hace daño
@@ -188,14 +197,17 @@ const RTR={
     para cuando el motor tenga selector de dificultad: hoy NO se usan. */
  JEFES:{
   heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
-   cal:3,def:3,       /* de la tabla: acierta 4 de cada 6 */
+   /* ATRIBUTOS (2026-12-11, Nacho): los mismos siete que el héroe y los Borrados. Con el arma inicial (Ataque 10) cada golpe le quita 7,7:
+      unos 65 golpes, lo que duraba antes (300 de vida y el 45 % de los ataques haciendo 10). */
    /* ÁREAS DE SUS ATAQUES al doble (Nacho, 2026-12-05: «demasiado pequeñas»): hoz r 120 → 240, Borrado r 2,6″ → 5,2″, Olvido ancho 44 → 88,
       Silencio r 9″ → 18″. AL APARECER (Nacho, mismo día): los demás Borrados se deshacen y las oleadas del mapa se paran mientras pelea;
       solo llegan los que llama él. Cuando desaparece, vuelven las oleadas normales (rt-jefe.js y rt-ia.js). */
-   evita:.4,evita5:.05, /* de la casa (Nacho, 2026-12-05): evita el 40 % de los aciertos del héroe; baja 7 puntos por punto de Penetración hasta el 5 % con 5, y 0 con 6 */
-   vida:6,            /* de la tabla (Experto, un héroe) */
-   vidaK:5,           /* de la casa: su vida se multiplica por esto para que el combate dure (6 x 10 x 5 = 300 puntos). 2026-12-09: antes 15 (900); un tercio, como las armas iniciales */
-   dano:10,           /* puntos de vida que quita cada herida suya (los Borrados quitan 5) */
+   vida:500,          /* puntos de vida */
+   ataque:24,         /* daño de su hoz antes de la Defensa del héroe (antes: 4 impactos al 67 % de 10 = 27 de media, menos la Esquiva) */
+   defensa:9,
+   velAtq:.67,        /* un ataque cada 1,5 s («entre») */
+   cuerpo:240,        /* alcance de la hoz (hoz.r) */
+   dist:12,           /* pulgadas a las que llegan Borrado y Olvido */
    vel:95,radio:30,esc:2,peso:60,
    nace:1.6,          /* segundos que tarda en formarse al llamarlo */
    aparece:330,       /* a qué distancia del héroe aparece */
@@ -203,14 +215,14 @@ const RTR={
    prisa3:.7,         /* en la fase 3, sus esperas y avisos se multiplican por esto */
    villano:12,        /* Miedo y Villano (Nacho): los Borrados a estas pulgadas de él… */
    miedo:.75,         /* …esperan esta parte entre ataques (pegan un tercio más deprisa) */
-   hoz:{a:4,ap:2,r:240,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: A4, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
-   borrado:{imp:3,ap:1,alc:12,r:5.2,aviso:1.1,cada:6,pegado:.4},   /* 3 impactos con Penetración 1 en un círculo de 2,6″ bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
+   hoz:{k:1,pen:2,r:240,arco:110,aviso:.8,pausa:.5},      /* Hoz del vacío: su Ataque entero, Penetración 2. r y arco: el cono; aviso: segundos que tarda en llenarse */
+   borrado:{k:.85,pen:1,alc:12,r:5.2,aviso:1.1,cada:6,pegado:.4},   /* Borrado: el 85 % de su Ataque con Penetración 1, en un círculo bajo el héroe. pegado: con el héroe al lado, parte de las veces que lo lanza en vez de la hoz */
    olvido:{alc:12,ancho:88,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
    silencio:{r:18,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
    salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
-   dificultades:{principiante:{vida:4,hoz:{a:3,ap:1},hechizos:["olvido","borrado"]},intermedio:{vida:5,hoz:{a:4,ap:1}},experto:{vida:6,hoz:{a:4,ap:2}},
-    legendario:{vida:7,hoz:{a:6,ap:2}},abisal:{vida:10,hoz:{a:8,ap:3}}}}
+   /* las otras dificultades (hoy NO se usan): Vida y Ataque de cada una */
+   dificultades:{principiante:{vida:330,ataque:16},intermedio:{vida:420,ataque:20},experto:{vida:500,ataque:24},legendario:{vida:580,ataque:30},abisal:{vida:830,ataque:40}}}
  },
  /* FASE 8 (2026-12-04) · COFRES Y RECOMPENSAS. Todo DE LA CASA y PROVISIONAL: se ajusta jugando (fase 10 del plan). */
  COFRES:{
@@ -267,9 +279,9 @@ const RTR={
  /* 2026-12-10 (Nacho): siempre se ofrecen «n» dones (antes, entre 2 y 5 al azar) */
  DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.15,maxVeces:5,L:[
   {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
-  {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+10 % de tu Esquiva base."},
+  {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
   {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
-  {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+10 % de tu Acierto base."},
+  {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+1 de Penetración en todos tus golpes."},
   {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
   {id:"dan",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
   {id:"piel",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
@@ -280,9 +292,9 @@ const RTR={
   {id:"hambre",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
   {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
   /* MECHAS (2026-12-10): cambian la bomba (tecla G, RTR.BOMBA). Una vez cada una (max:1); se acumulan entre sí */
-  {id:"mBrea",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s hiere a los que estén dentro.",mecha:"brea",max:1},
+  {id:"mBrea",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
   {id:"mZumbido",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
-  {id:"mBilis",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos a todos los que alcanza: cada 2 s, 4+ es una herida; si no, se les pasa.",mecha:"bilis",max:1},
+  {id:"mBilis",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
   {id:"mTrueno",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1}]},
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
@@ -290,9 +302,9 @@ const RTR={
   oleadasTras:.5     /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
  },
  /* HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho: teclas 1 a 4; van solos al enemigo
-    más cercano; nunca fallan (el límite es la recarga y el Poder); las que en el tablero cuestan una herida, aquí no quitan vida: tardan más en recargarse.
+    más cercano; las que en el tablero cuestan una herida, aquí no quitan vida: tardan más en recargarse.
     Traducción: «hasta el final de la ronda» = HABIL.ronda segundos; «la próxima vez» = dura hasta usarse o HABIL.proxima segundos;
-    +1 a impactar / a la Defensa / de Penetración = un sexto (17 puntos); «una unidad enemiga» = el blanco y los Borrados a HABIL.unidad pulgadas de él. */
+    «una unidad enemiga» = el blanco y los Borrados a HABIL.unidad pulgadas de él. */
  HABIL:{
   ranuras:4,       /* huecos de la barra (teclas 1 a 4) */
   ronda:8,         /* segundos que dura un efecto «hasta el final de la ronda» */
@@ -303,7 +315,7 @@ const RTR={
  /* 2026-12-09 (Nacho, limpieza): fuera HABILIDADES (una por clase) y HECHIZOS (los de Morwen). Todo héroe usa ya su árbol (rt-arbol.js).
     Lo anterior está en la rama motor-tablero-por-turnos. */
  /* Si la compañía está vacía, se juega con este (misma forma que un héroe de la Taberna). */
- HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,cal:4,def:4,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
+ HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
  APARICION:{
   tope:150,       /* nunca hay más Borrados vivos que estos. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07: 400; 2026-12-09: 150, con menos daño, menos Borrados) */
   dura:.9,        /* segundos que tarda en formarse la mancha antes de moverse */

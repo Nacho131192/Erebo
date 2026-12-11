@@ -573,3 +573,9 @@ Diseño: `docs/superpowers/specs/2026-12-11-la-brecha-design.md` · plan: `docs/
 - **Pintura** (`rt-pintura-brecha.js`, `RTPB`): muralla montada con tramos de 768 (uno del derecho, otro reflejado), torres, bruma y mancha de la Ruptura que crece 26 por oleada. Láminas en `src/img/rt/brecha/` (Pollinations, `flux.2-klein-4b`), que se piden al entrar en la Brecha. En `rt-pintura.js`, un muro o un obstáculo con pieza `"-"` choca pero no se pinta.
 - **Pruebas:** `node tools/prueba-brecha.mjs` (64). Simulación de equilibrio anterior, con director a mano: `assets/borradores/maqueta-brecha/sim-brecha.mjs`.
 - **Pendiente:** probarla con una persona (curva y premios), móvil y táctil, y el guion de la hoja de ruta.
+
+## Atributos y daño directo (2026-12-11)
+
+- **Qué cambia:** héroes y enemigos tienen los mismos siete atributos (Vida, Ataque, Defensa, Velocidad de ataque, Cuerpo a cuerpo, A distancia, Velocidad de movimiento). No hay Acierto ni Esquiva: **todo golpe impacta** y quita Ataque × 30 / (30 + Defensa). Con el arma inicial: Acechador 1 golpe, Errante 2, Capataz 5; el Heraldo, unos 65.
+- **Lo que este documento dice más arriba sobre Acierto, Esquiva, «evita», Calidad y heridas de 10 puntos queda anulado por esto.** Detalle, cifras y la lista de reglas convertidas: `docs/notas/motor-tiempo-real.md`, última sección, y la cabecera de `rt-combate.js`.
+- **Pendiente:** que Nacho revise las reglas convertidas y lo juegue; cifras provisionales.

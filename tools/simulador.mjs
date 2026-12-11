@@ -23,13 +23,13 @@ const M = motor(), R = M.RTR, P = M.PASOS;
 M.RTM.MAPAS.push({id: "arena", nombre: "Arena", tam: [3000, 3000], inicio: [1500, 1500], muros: [], obstaculos: [], objetivos: []});
 
 /* héroes que se comparan: todos de nivel 1 y Vida 9 salvo que se diga */
-const BALLESTA = {g: "equipo", n: "Ballesta", k: '18", A3'};
+const BALLESTA = {g: "equipo", n: "Arco", k: '18", A1'};   /* 2026-12-11: armas iniciales (un golpe) y Defensa por clase */
 const HEROES = [
-  {id: "bal-d4", nombre: "Ballesta A3 · Defensa 4 (esquiva 50 %)", f: {def: 4, sk: [BALLESTA]}, dist: true},
-  {id: "bal-d6", nombre: "Ballesta A3 · Defensa 6 (esquiva 17 %, como Morwen)", f: {def: 6, sk: [BALLESTA]}, dist: true},
-  {id: "bal-p2", nombre: "Ballesta A3 Penetración 2 · Defensa 4", f: {def: 4, sk: [{g: "equipo", n: "Ballesta pesada", k: '18", A3, Penetración(2)'}]}, dist: true},
-  {id: "esp-d4", nombre: "Espada A3 · Defensa 4 (cuerpo a cuerpo)", f: {def: 4, sk: [{g: "equipo", n: "Espada", k: "A3"}]}, dist: false},
-  {id: "bal-n15", nombre: "Ballesta A3 · Defensa 4 · nivel 15", f: {def: 4, nivel: 15, sk: [BALLESTA]}, dist: true},
+  {id: "bal-d4", nombre: "Arco A1 · Paladín (Defensa 10)", f: {prof: "Paladín", sk: [BALLESTA]}, dist: true},
+  {id: "bal-d6", nombre: "Arco A1 · Mago (Defensa 3)", f: {prof: "Mago", sk: [BALLESTA]}, dist: true},
+  {id: "bal-p2", nombre: "Arco A1 Penetración 2 · Guerrero (Defensa 9)", f: {sk: [{g: "equipo", n: "Arco pesado", k: '18", A1, Penetración(2)'}]}, dist: true},
+  {id: "esp-d4", nombre: "Espada A1 · Guerrero (cuerpo a cuerpo)", f: {sk: [{g: "equipo", n: "Espada", k: "A1"}]}, dist: false},
+  {id: "bal-n15", nombre: "Arco A1 · Guerrero · nivel 15", f: {nivel: 15, sk: [BALLESTA]}, dist: true},
 ];
 const TIPOS = ["errante", "acechador", "capataz"];
 const media = L => L.length ? L.reduce((a, b) => a + b, 0) / L.length : 0;
@@ -96,9 +96,9 @@ function rumbo(G, D, x, y) {
 const DON = (+opc("--don") || 10) / 100, PCT = Math.round(DON * 100);
 const DONES = [
   {id: "vida", nombre: "Piel de ceniza", txt: `+${PCT} % de la vida máxima base (y la cura)`},
-  {id: "esq", nombre: "Velo del Olvido", txt: `+${PCT} % de la Esquiva base`},
+  {id: "esq", nombre: "Velo del Olvido", txt: `+2 de Defensa`},
   {id: "atq", nombre: "Mano presta", txt: `+${PCT} % de la velocidad de ataque base`},
-  {id: "ac", nombre: "Pulso firme", txt: `+${PCT} % del Acierto base`},
+  {id: "ac", nombre: "Pulso firme", txt: `+1 de Penetración`},
   {id: "vel", nombre: "Paso ligero", txt: `+${PCT} % de la velocidad de movimiento base`},
 ];
 function daDones(e, base, n) {
@@ -108,9 +108,9 @@ function daDones(e, base, n) {
     const ofrece = libres.map(d => [e.azar(), d]).sort((a, b) => a[0] - b[0]).slice(0, 2 + Math.floor(e.azar() * 4)).map(x => x[1]);
     const d = DONES.find(x => ofrece.includes(x)); tiene.push(d.id);
     if (d.id === "vida") { const m = base.hp * DON; h.hpMax += m; h.hp += m; }
-    if (d.id === "esq") h.esquiva = Math.min(R.EQUIPO.esquivaTope, h.esquiva + base.esq * DON);
+    if (d.id === "esq") h.defensa += 20 * DON;
     if (d.id === "atq") h.kAtq += base.atq * DON;
-    if (d.id === "ac") h.acierto = Math.min(1, h.acierto + base.ac * DON);
+    if (d.id === "ac") h.dPen = (h.dPen || 0) + 10 * DON;
     if (d.id === "vel") h.kEq += base.vel * DON;
   }
   return tiene;
@@ -124,7 +124,7 @@ function destino(e) {
 }
 function partida(H, semilla, nDones = 0) {
   const e = M.partida({semilla, ficha: ficha(H)}), h = e.heroe, G = rejilla(e), hp0 = h.hp;
-  const base = {hp: h.hpMax, esq: h.esquiva, atq: h.kAtq || 1, ac: h.acierto, vel: h.kEq || 1};
+  const base = {hp: h.hpMax, atq: h.kAtq || 1, vel: h.kEq || 1};
   const torre = e.obj.L.find(o => o.id === "torre"); let donado = false, llega = false;
   const porTipo = {}; let atasco = 0, ultX = h.x, ultY = h.y, tAt = 0, desvio = [0, 0], hab = 0, recibido = 0, hpAnt = h.hp, dondeCae = "";
   const LIM = P * 60 * 15;
