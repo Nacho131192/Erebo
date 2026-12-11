@@ -1,5 +1,13 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## HECHO (sin commit) · Equilibrio y equipo acordes al motor nuevo (12-12-2026, portátil)
+- **Nacho:** aprobó `docs/propuesta-equilibrio-equipo.md` («Sí, aplícala»).
+- **Hecho:** fórmula con 20; cada arma da un Ataque («A16», un golpe por ataque; catálogo pasado con `tools/armas-ataque.py`); barrido cuerpo a cuerpo (3 / 5) y tambaleo; Capataz y Heraldo acorazados; reglas y 14 accesorios convertidos; dones +8 % de Borrados; oleadas de ruta 6 cada 8 s. Detalle: `docs/notas/motor-tiempo-real.md`, última sección.
+- **Tocados:** `rt-reglas.js`, `rt-combate.js`, `rt-arbol.js` (Desvío de flechas, Contraconjuro), `equipo.js`, `equipo-data.json`, `taberna.js`, `tienda.js`, `herreria.js`, `creador.js`, `final-tpl.html`; nuevo `tools/armas-ataque.py`; web regenerada.
+- **Comprobado en el navegador:** 1, 2 y 5 golpes; barrido 3 y 5; espada rodeada por 20: 12 de 12 (antes 0 de 12); sin errores de consola.
+- **Node instalado en el portátil** (12-12-2026, winget, v26.15; refrescar el PATH si `node` no aparece). Pruebas al día y pasadas: motor 124 (9 nuevas: Ataque del arma, barrido, tambaleo, Letal), árbol, Brecha 64, ruta y vigilia 43. Simulador pasado (`docs/simulacion-equilibrio.md`): espada rodeada por 10, del 67 % al 100 %; partida entera con espada, del 0 % al 17-50 %; con arco, 42-83 % (antes 25-58 %). **La torre sin dones sigue dura** (17-42 %).
+- **PENDIENTE:** «Contener el Olvido» (árbol) quita 4,5 puntos de un 8 % (antes de un 15 %): revisar. Curva de la Brecha. Habilidades «un golpe más» del árbol. Parada con escudo del paladín (sin tocar; decide Nacho). Ver Tienda, Herrería y ficha de la Taberna con un héroe. Jugarlo.
+
 ## HECHO Y SUBIDO · Atributos y daño directo: todo golpe impacta (11-12-2026)
 - **Nacho:** siete atributos iguales para héroes y enemigos (Vida, Ataque, Defensa, Velocidad de ataque, Cuerpo a cuerpo, A distancia, Velocidad de movimiento), fuera Esquiva y Acierto, todo golpe impacta; con el arma inicial Acechador 1 golpe, Errante 2, Capataz 5 (cuerpo a cuerpo y a distancia); héroe +20 % de movimiento; las reglas que eran dados, a criterio de Claude y él las revisa; un revisor al final.
 - **Hecho:** fórmula daño = Ataque × 30 / (30 + Defensa), Penetración = 1,5 de Defensa por punto. Todo el detalle en `docs/notas/motor-tiempo-real.md` (última sección) y en la cabecera de `rt-combate.js`.

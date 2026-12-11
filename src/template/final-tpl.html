@@ -263,7 +263,7 @@ const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();
 const hfExplain=s=>s.d||(s.g!=="equipo"&&HF_GLOS[hfKey(s)])||"";
 /* Perfil de un arma en las cuatro casillas del creador de héroes: RNG (alcance), ATK (dados), AP y SPE (reglas especiales). */
 function hfWeapon(k){let rng="",atk="",ap="";const spe=[];
- for(const p of hfSplit(k||"")){let m;if((m=p.match(/^(\d+)\s*"$/)))rng=m[1]+'"';else if((m=p.match(/^A(\d+)$/i)))atk="A"+m[1];else if((m=p.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(p)}
+ for(const p of hfSplit(k||"")){let m;if((m=p.match(/^(\d+)\s*"$/)))rng=m[1]+'"';else if((m=p.match(/^A(\d+)$/i)))atk=m[1];else if((m=p.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(p)}
  const c=(l,v)=>`<span><small>${l}</small><b class="${v?"":"no"}">${v?esc(v):"—"}</b></span>`;
  return`<div class="hf-wp">${c("RNG",rng)}${c("ATK",atk)}${c("AP",ap)}${c("SPE",spe.join(", "))}</div>`}
 

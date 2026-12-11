@@ -124,7 +124,7 @@ function filas(){const s=SEC[sec],L=lista();
 /* Tabla del arma: RNG, ATK, AP y SPE, con su nombre en español debajo. */
 function tabla(k){let r="",a="",p="";const spe=[];
  for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
- return`<table class="tdWt"><thead><tr>${[["RNG","Alcance"],["ATK","Ataques"],["AP","Penetr."],["SPE","Reglas"]].map(([c,t])=>`<th scope="col">${c}<small>${t}</small></th>`).join("")}</tr></thead><tbody><tr>${[r||"C/C",a,p,spe.join(", ")].map(v=>`<td>${v?esc(v):"—"}</td>`).join("")}</tr></tbody></table>`}
+ return`<table class="tdWt"><thead><tr>${[["RNG","Alcance"],["ATK","Ataque"],["AP","Penetr."],["SPE","Reglas"]].map(([c,t])=>`<th scope="col">${c}<small>${t}</small></th>`).join("")}</tr></thead><tbody><tr>${[r||"C/C",a,p,spe.join(", ")].map(v=>`<td>${v?esc(v):"—"}</td>`).join("")}</tr></tbody></table>`}
 function ficha(){const s=SEC[sec],o=lista()[sel];
  if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
  const f=EQ.ficha(o.n),R=EQ.reglas(o.n),datos=[];

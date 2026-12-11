@@ -54,10 +54,12 @@ function motorDe(h){let f,T={hp:0,def:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0}
  const L=[],q=f.eq||{},C=RTR.COMBATE,E=RTR.EQUIPO,cls=x=>x>0?"up":x<0?"dn":"";
  const H=RTR.HEROE;
  /* Cuerpo a cuerpo y A distancia (2026-12-11): el ALCANCE de cada tipo de ataque, con los golpes del arma y su Penetración */
- const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),n=w.a,alc=dist?Math.round(w.alc*(1+T.alc)):dec(C.cuerpo*(!w.doble&&w.manos===2?E.dosManosAlc:1)/C.pulgada);
-  return alc+"″ · "+n+(dist?(n===1?" disparo":" disparos"):(n===1?" golpe":" golpes"))+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
- /* Ataque: el daño de cada golpe antes de la Defensa del enemigo; sube con el nivel. El equipo puede dar +10 % (Colgante del Pacto) */
- const ac=q.hitAll?E.preciso:0;L.push(["Ataque",dec(f.ataque),cls(ac),eqx(ac)]);
+ /* 2026-12-12 (Nacho): cada arma tiene su Ataque (un golpe por ataque). aW = el Ataque del héroe con esa arma: el del arma × lo que dan los niveles */
+ const aW=w=>f.ataque*((w&&w.atq)||H.ataque)/H.ataque;
+ const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),alc=dist?Math.round(w.alc*(1+T.alc)):dec(C.cuerpo*(!w.doble&&w.manos===2?E.dosManosAlc:1)/C.pulgada);
+  return alc+"″ · ataque "+dec(aW(w))+(dist?"":" · barre "+C.barrido[!w.doble&&w.manos===2?1:0])+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
+ /* Ataque: el daño de cada golpe con su arma principal antes de la Defensa del enemigo; sube con el nivel. El equipo puede dar +10 % (Colgante del Pacto) */
+ const ac=q.hitAll?E.preciso:0;L.push(["Ataque",dec(aW(f.cuerpo||f.dist)),cls(ac),eqx(ac)]);
  /* Defensa: la base de su clase (RTC.defBase: paladín 10…) más el árbol; la de la armadura, el escudo y los accesorios, aparte. Rebaja el daño que recibe */
  const dB=RTC.defBase(h);{const dq=q.def||0;L.push(["Defensa",dec(dB+(T.def||0)),dq?"up":"",dq?"+"+dq+" equipo":""])}
  /* Velocidad de ataque: golpes por segundo con su arma cuerpo a cuerpo (o disparos, si no lleva) */
@@ -200,7 +202,8 @@ function without(E,s){const N={...E,armas:E.armas.slice(),anillos:E.anillos.slic
  return{N,n}}
 /* Ataques de lo que lleva en las manos (con el arma de apoyo de las armas a distancia). Con las iniciales ya en el equipo (h.ini), sin armas = 0. */
 const aOfP=p=>{const m=String(p||"").match(/\bA(\d+)/);return m?+m[1]:0};
-const atkOf=(h,E)=>E.armas.length||h.ini?E.armas.reduce((a,w)=>{const x=cat(w);if(!x)return a;const g=x.it.g&&ownK(EQ.data.apoyos,x.it.g);return a+aOfP(x.it.p)+(g?aOfP(g.p):0)},0):baseW(h).reduce((a,s)=>a+aOfP(s.k),0);
+/* 2026-12-12: «A16» es el Ataque del arma; se compara el mayor de lo que lleva (antes se sumaban los golpes) */
+const atkOf=(h,E)=>E.armas.length||h.ini?E.armas.reduce((a,w)=>{const x=cat(w);return x?Math.max(a,aOfP(x.it.p)):a},0):baseW(h).reduce((a,s)=>Math.max(a,aOfP(s.k)),0);
 const cmpRow=(l,a,b)=>{const d=b-a;return`<span>${l}</span><b>${a}</b><b>${b}</b><em class="${d>0?"up":d<0?"dn":""}">${d>0?"▲ +"+d:d<0?"▼ "+d:"="}</em>`};
 /* Nombre del objeto elegido. */
 function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fsel.i];return c?c.n:""}
@@ -215,9 +218,9 @@ function rgTxt(n,r){const a=EQ.reglas(n).find(x=>x.regla===r);if(a&&a.texto)retu
 const rgChip=(n,r)=>{const t=rgTxt(n,r);return t?`<button type="button" class="fhRc" data-tb="rg" data-k="${esc(r)}" data-n="${esc(n)}" aria-expanded="false">${esc(rgNom(r))}</button>`:`<span class="fhRc nd">${esc(rgNom(r))}</span>`};
 /* Perfil de un arma en cuatro casillas: alcance, ataques, penetración y reglas (estas, pulsables). */
 function perfil(p,n){let rng="",atk="",ap="";const spe=[];
- for(const x of hfSplit(p||"")){let m;if((m=x.match(/^(\d+)\s*["″]$/)))rng=m[1]+"″";else if((m=x.match(/^A(\d+)$/i)))atk="A"+m[1];else if((m=x.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(x)}
+ for(const x of hfSplit(p||"")){let m;if((m=x.match(/^(\d+)\s*["″]$/)))rng=m[1]+"″";else if((m=x.match(/^A(\d+)$/i)))atk=m[1];else if((m=x.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(x)}
  const c=(l,s,v,cl)=>`<span${cl?` class="${cl}"`:""}><small>${l}<i>${s}</i></small>${v?`<b>${v}</b>`:`<b class="no">—</b>`}</span>`;
- return`<div class="fhPf">${c("RNG","Alcance",esc(rng||"C/C"))}${c("ATK","Ataques",esc(atk))}${c("AP","Penetr.",esc(ap))}${c("SPE","Reglas",spe.map(r=>rgChip(n,r)).join(""),"spe")}</div>`}
+ return`<div class="fhPf">${c("RNG","Alcance",esc(rng||"C/C"))}${c("ATK","Ataque",esc(atk))}${c("AP","Penetr.",esc(ap))}${c("SPE","Reglas",spe.map(r=>rgChip(n,r)).join(""),"spe")}</div>`}
 /* Efecto de lo que no es arma: si son reglas, en etiquetas pulsables; si no, el texto tal cual. */
 function efecto(n,f){const L=EQ.reglas(n);if(L.length)return`<div class="fhDe fhChs">${L.map(r=>rgChip(n,r.regla)).join("")}</div>`;return f.efecto?`<p class="fhDe">${esc(f.efecto)}</p>`:""}
 function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="fhNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
@@ -236,7 +239,7 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
   const d0=EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");
   /* 2026-12-09: la comparación, en dos líneas cortas para que el hueco no haga scroll */
   cmp=`<div class="fhCmp"><p><span class="fhLab">Comparado:</span> ${r.out.length?"sustituye a "+r.out.map(esc).join(" y "):"va a una ranura libre"}</p>
-   <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataques",a0,a1):""}</div></div>`}
+   <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataque",a0,a1):""}</div></div>`}
  else{btn="—";dis=true}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");

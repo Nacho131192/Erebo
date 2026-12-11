@@ -37,7 +37,7 @@ ok([...B.RAMAS].every(R => R.N.every(n => !n.pend)), "ya no queda ninguna habili
 { const est = M.partida({semilla: 3, ficha: pal({arbol: {p: todo}})}), A = est.arb;
   A.luzB = 10; ok(B.oleada(est, 6) === 3 && A.luzB === 1, "Nombre recordado: con 10 deshechos con luz, una oleada de 6 trae 3 (la mitad como mucho)");
   ok(Math.abs(B.olvido(est) - .045) < 1e-9, "Contener el Olvido: las oleadas crecen 4,5 puntos menos por don con 3 rangos");
-  est.dones.tiene.push("vida"); ok(Math.abs(M.RTO.masDones(est) - 1.105) < 1e-9, "con un don, las oleadas crecen un 10,5 % en vez de un 15 %");
+  est.dones.tiene.push("vida"); ok(Math.abs(M.RTO.masDones(est) - 1.035) < 1e-9, "con un don, las oleadas crecen un 3,5 % en vez de un 8 %");   /* 2026-12-12: DONES.oleadas de 0,15 a 0,08 */
   ok(B.noGasta(est) === true && A.bot === 0, "Reserva de boticario: el primer consumible no se gasta");
   ok(B.pocion(est) === 2 && Math.abs(B.duraCons(est) - 1.4) < 1e-9, "Estómago de hierro: +2 heridas por poción y un 40 % más de duración con 2 rangos");
   ok(B.farol(est) === 1.4 && B.farolVe(est, est.heroe.x + 500, est.heroe.y) && !B.farolVe(est, est.heroe.x + 3000, est.heroe.y), "Farol del vigía: niebla un 40 % más lejos y cofres cercanos a la vista");

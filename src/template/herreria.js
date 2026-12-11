@@ -111,7 +111,7 @@ function perfil(n){const f=EQ.forja(n),p=EQ.ficha(n).efecto,r={t:f.t?ROM[f.t]:"�
   p.split(/,\s*/).forEach(t=>{let m;if((m=t.match(/^(\d+)\s*["″]$/)))r.alc=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))r.atq=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))r.pa=m[1];else sp.push(t)});r.reg=sp.join(", ")||"—"}
  return r}
 function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Tier",A.t,B.t);
- if(A.alc)h+=fila("Alcance",A.alc,B.alc)+fila("Ataques",A.atq,B.atq)+fila("Penetración",A.pa,B.pa)+fila("Reglas",A.reg,B.reg,1);
+ if(A.alc)h+=fila("Alcance",A.alc,B.alc)+fila("Ataque",A.atq,B.atq)+fila("Penetración",A.pa,B.pa)+fila("Reglas",A.reg,B.reg,1);
  else h+=(A.cat==="accesorios"?fila("Pieza",a,b,1):"")+fila(A.cat==="accesorios"?"Efecto":"Protección",A.p,B.p,1);
  return`<table class="hrCmp"><thead><tr><th></th><th>Ahora</th><th></th><th>Después</th></tr></thead><tbody>${h}</tbody></table>`}
 function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";

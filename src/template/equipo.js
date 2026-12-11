@@ -94,6 +94,13 @@ const EQ=(()=>{
     "Cobertura viva":"Cada 8 s, 1 de cada 3 veces recupera 10 de vida.","Impacto":"Al cargar, hasta {x} golpes más contra el primero (cada uno sale 5 de cada 6 veces).",
     "Bloqueo total":"Una vez por salida, con media vida o menos, anula un golpe entero.","Último aliento":"Una vez por salida, cuando iba a caer, se queda con 10 de vida.",
     "Vampiro":"Cada golpe cura al héroe lo que hiere (como mucho 20 de vida cada 8 s).","Amortiguar":"Recibe un 10 % menos de daño.","Pie veloz":"Se mueve un 10 % más deprisa.","Escurridizo":"Se mueve un 10 % más deprisa (no se suma con Pie veloz)."})}
+  /* 2026-12-12 (Nacho, docs/propuesta-equilibrio-equipo.md): cada arma da un Ataque y un solo golpe por ataque; fórmula con 20 y Penetración de 2 */
+  {const pen="Cada punto ignora 2 de la Defensa del enemigo.",desv="Defensa +{x} contra Capataces, élites y el Heraldo.";
+   Object.assign(D.reglas,{"PA":"Penetración: cada punto ignora 2 de la Defensa del enemigo.","Penetración":pen,
+    "Letal":"+{x}0 % de daño contra Capataces, élites y el Heraldo.","Lacerar":"+15 % de daño.","Azote":"+25 % de daño contra grupos de 3 o más.",
+    "Fractura":"El enemigo golpeado pierde 2 de Defensa durante 8 s.","Explosión":"Cada golpe alcanza también a los Borrados que estén a 3″ del blanco, hasta {x} en total. Su Ataque es más bajo a cambio.",
+    "Desviar":"Defensa +2 por punto contra Capataces, élites y el Heraldo.","Fortificado":"Defensa +2 contra Capataces, élites y el Heraldo.",
+    "Regeneración":"Recupera 1 de vida cada 2 s.","Resguardo":"Recibe menos daño: un 17 % con 6+, un 33 % con 5+ y la mitad con 4+."})}
   /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
      Una pieza mejorada es una entrada nueva del catálogo cuyo NOMBRE lo dice todo: «Base [tier · temple n · runas]».
      Así el héroe la guarda como cualquier otra (h.eq / h.bag, por nombre) y el resto de la web no cambia.
@@ -108,7 +115,10 @@ const EQ=(()=>{
      m1 una mano · m2 dos manos (+1) · r1 a distancia de una mano (−1) · r2 a distancia de dos manos. Al reforjar solo cuenta la diferencia
      entre dos tiers. Antes (2026-12-02): m1 3·3·4·5·6·7, m2 5·5·6·7·8·9, r1 2·2·3·4·5·6, r2 4·4·5·6·7·8. Las armas del catálogo se pasaron
      con tools/armas-escalera.js. */
-  const ESC={m1:[[1,0],[2,0],[3,1],[4,1],[5,2],[6,3]],m2:[[1,0],[3,1],[4,2],[5,2],[6,3],[7,4]],r1:[[1,0],[1,0],[2,1],[3,1],[4,2],[5,3]],r2:[[1,0],[3,1],[4,2],[5,2],[6,3],[7,4]]};
+  /* 2026-12-12 (Nacho, docs/propuesta-equilibrio-equipo.md): la escalera es de ATAQUE, no de golpes. «A16» = Ataque 16; cada ataque es un golpe.
+     [Ataque, PA] de T0 a T5. El arma de tier V hace 3 veces el daño de la inicial (antes, de 6 a 8). Antes (2026-12-09): m1 1·2·3·4·5·6,
+     m2 1·3·4·5·6·7, r1 1·1·2·3·4·5, r2 1·3·4·5·6·7 golpes. Las armas del catálogo se pasaron con tools/armas-ataque.py. */
+  const ESC={m1:[[10,0],[13,0],[16,1],[20,1],[25,2],[30,3]],m2:[[10,0],[15,0],[19,1],[24,2],[30,3],[36,4]],r1:[[10,0],[12,0],[14,1],[17,1],[21,2],[25,3]],r2:[[10,0],[13,0],[16,1],[20,2],[25,3],[30,4]]};
   const FORJ=["armas","iniciales","armaduras","escudos"];
   const catDe=n=>typeof n==="string"?["armas","iniciales","armaduras","escudos","accesorios"].find(c=>tiene(D[c],n))||null:null;
   const sube1=(toks,nom,k)=>{const re=new RegExp("^"+nom+"\\((\\d+)\\)$"),i=toks.findIndex(t=>re.test(t));
@@ -121,7 +131,7 @@ const EQ=(()=>{
     const toks=it.p.split(/,\s*/);
     if(cat==="armas"||cat==="iniciales"){
       const k=(/^\s*\d+["″]/.test(it.p)?"r":"m")+(/Amplificador de hechizos/.test(it.p)?1:it.m===2?2:1),L=ESC[k];
-      const dA=L[t][0]-L[t0][0]+(temple>=1?1:0)+(temple>=3?1:0),dP=L[t][1]-L[t0][1]+(temple>=2?1:0);
+      const dA=L[t][0]-L[t0][0]+(temple>=1?2:0)+(temple>=3?2:0),dP=L[t][1]-L[t0][1]+(temple>=2?1:0);   /* 2026-12-12: el temple 1 y el 3 dan +2 de Ataque cada uno (antes, +1 golpe) */
       const ia=toks.findIndex(x=>/^A\d+$/.test(x));if(ia>=0)toks[ia]="A"+(+toks[ia].slice(1)+dA);
       const ip=toks.findIndex(x=>/^PA\(\d+\)$/.test(x));
       if(ip>=0)toks[ip]=`PA(${+toks[ip].match(/\d+/)[0]+dP})`;else if(dP>0)toks.splice(ia+1,0,`PA(${dP})`);
@@ -179,7 +189,7 @@ const EQ=(()=>{
   const of=h=>check(h,h&&h.eq);
   /* Armas equipadas con su perfil, en el formato del tablero (PA → Penetración). Vacío = seguir con las del héroe. */
   const weapons=h=>{if(!h||!h.eq)return[];const out=[],add=(n,p)=>out.push({n,k:p.replace(/\bPA\(/g,"Penetración(")});
-    of(h).eq.armas.forEach(n=>{const it=arma(n);add(n,it.p);if(it.g)add(it.g,"A1")});return out};
+    of(h).eq.armas.forEach(n=>{const it=arma(n);add(n,it.p);if(it.g)add(it.g,"A10")});return out};
 
   /* ---------- efectos de combate ---------- */
   /* Anillos y colgantes que el tablero aplica. Los que no están aquí (cofres, oro, experiencia…) aún no tienen efecto. */
@@ -189,11 +199,14 @@ const EQ=(()=>{
     "Anillo del avaro":{gold:10},"Anillo del cronista":{xp:10},"Anillo del gran regateador":{gold:25,disc:10},
     "Anillo del regateo":{disc:5},
     "Anillo del dado torcido":{reDie:1},"Anillo del Destino Roto":{reDie:3},"Anillo del ojo atento":{abre:0.25},
-    "Anillo del pie cauto":{def:2},"Colgante de la Lengua Muda":{def:4,chest:1},
-    "Colgante de la ausencia":{def:4},"Colgante de la niebla":{def:2},
+    /* 2026-12-12: los seis accesorios que solo daban «Defensa +2 / +4» (venían de la Esquiva) tienen efecto propio: pie cauto (Defensa +1 y un
+       5 % más de movimiento), parpadeo (blink: más respiro), niebla (mist: menos daño de los golpes cargados), ausencia (absent: Defensa de más
+       tras deshacer a un Borrado). Valor y umbral se quedan en Defensa +2 y +4. Cifras: RTR.EQUIPO. */
+    "Anillo del pie cauto":{def:1,move:.5},"Colgante de la Lengua Muda":{def:4,chest:1},
+    "Colgante de la ausencia":{def:2,absent:1},"Colgante de la niebla":{mist:1},
     "Anillo del eco":{pwRoll:5},"Anillo del pozo":{pw:1},"Anillo de las Tres Lunas":{pw:2},
     "Anillo de la disciplina":{atq:0.05},"Anillo del Primer Héroe":{def:2,hp:2,pw:1},
-    "Colgante del parpadeo":{def:2},"Colgante del umbral":{def:4},
+    "Colgante del parpadeo":{blink:1},"Colgante del umbral":{def:4},
     "Colgante de la víbora":{immEn:1},"Colgante de la salamandra":{immDe:1},
     "Colgante del valor":{def:2},"Colgante del estandarte":{atq:0.05},"Colgante del capitán":{atq:0.1},
     "Colgante del buhonero":{gold:10},"Colgante del alquimista":{gold:20,xp:10},
@@ -210,13 +223,13 @@ const EQ=(()=>{
     "Colgante del musgo":{heal:5},"Colgante del trol":{heal:4},"Colgante de la Vigilia":{heal:5,atq:0.05},
     "Colgante de la chispa":{rise:3},"Lágrima del Fénix":{rise:"half"},
     "Colgante del guardián":{reroll1:1},"Colgante del bastión":{reroll1:2},
-    "Colgante de sal":{ward:6},"Colgante de obsidiana":{ward:5},"Ojo del Silencio":{ward:4},
+    "Colgante de sal":{wardPct:.1},"Colgante de obsidiana":{wardPct:.15},"Ojo del Silencio":{wardPct:.25},   /* 2026-12-12: antes el Resguardo entero de un mago (17 / 33 / 50 %) */
     "Colgante de la brasa":{pw:1},"Colgante del manantial":{pwRoll:4},"Núcleo del Olvido":{pw:3,pwRoll:1},
     "Colgante del herborista":{potHeal:1},"Colgante del curandero":{potHeal:2},
     "Colgante de la mirada":{scare:1},"Colgante del espanto":{scare:2},
     "Colgante hambriento":{meleeAtk:1,noPotion:1},"Colgante del Pacto":{hitAll:1,startWounds:2}};
   const ROLL=["ward","spellWard","heal","pwRoll"];   /* tiradas «X+»: gana la más baja */
-  const MAXI=["heavy","rageAt","rise","aura","guard","disc"];   /* los dos descuentos no se suman */              /* no se suman: gana el mayor */
+  const MAXI=["heavy","rageAt","rise","aura","guard","disc","wardPct"];   /* los dos descuentos no se suman */              /* no se suman: gana el mayor */
   const best=(a,b,k)=>a==null?b:ROLL.includes(k)?Math.min(a,b):a>b?a:b;
   function join(m,o){for(const k in o)m[k]=m[k]==null||ROLL.includes(k)||MAXI.includes(k)?best(m[k],o[k],k):m[k]+o[k];return m}
   const SIMPLE={"Pesado":["heavy",1],"Muy pesado":["heavy",2],"Atrincherado":["defHold",1],"Represalia":["riposte",1],"Reflejar":["reflect",1],

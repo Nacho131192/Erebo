@@ -409,7 +409,7 @@ const RAMAS=[
  ["l11","Calma de la ciénaga","P",2,"gota",4,1,"","Con menos de un tercio de la Vida, +3 de Defensa por rango."],
  ["l12","Salir de la sombra","P",1,"ojo",4,2,"l7","El primer golpe al salir del Manto de sombra deja Aturdido 1 s al enemigo."],
  ["l13","Agua quieta","P",2,"gota",5,0,"","Si llevas 1 s sin moverte, recibes un 10 % menos de daño por rango."],
- ["l14","Desvío de flechas","P",2,"escudo",5,1,"","10 % de probabilidad, por rango, de devolver al tirador un golpe que te llega de lejos."],
+ ["l14","Desvío de flechas","P",2,"escudo",5,1,"","Los golpes que te llegan de lejos te hacen un 10 % menos de daño por rango, y esa parte se la lleva quien te golpea."],
  ["l15","Huevo de la ciénaga","P",1,"corazon",5,2,"","Una vez por salida, si caes, vuelves con el 40 % de la Vida."],
  ["l16","Niebla del pantano","A",1,"viento",6,0,"","Una niebla de 6 s: dentro, los enemigos van lentos y te hacen un 25 % menos de daño. Recarga: 18 s."],
  ["l17","Escudo que estalla","P",1,"escudo",6,1,"l8","La Protección elemental, al romperse, empuja y Aturde 1 s a los de alrededor."],
@@ -611,7 +611,7 @@ const RAMAS=[
  ["ar12","Duplicación","P",1,"circulo",4,2,"ar7","La Ilusión dura el doble y al acabar estalla."],
  ["ar13","Preparación","P",1,"reloj",5,0,"","En cada sala, tu primera habilidad no gasta Poder."],
  ["ar14","Sabio del gremio","P",2,"pluma",5,1,"","+5 % de experiencia por rango al volver de cada salida."],
- ["ar15","Contraconjuro","P",2,"escudo",5,2,"","10 % de probabilidad, por rango, de anular un golpe que te llega de lejos."],
+ ["ar15","Contraconjuro","P",2,"escudo",5,2,"","Los golpes que te llegan de lejos te hacen un 10 % menos de daño por rango."],
  ["ar16","Rayo arcano","A",1,"sol",6,0,"","Un rayo en línea recta que lo atraviesa todo. Gasta 2 de Poder. Recarga: 12 s."],
  ["ar17","Biblioteca del gremio","P",1,"pluma",6,1,"","Los encargos del Filo te pagan un 10 % más."],
  ["ar18","Foco perfecto","P",2,"sol",6,2,"","Con el Poder lleno, +10 % de daño por rango."],
@@ -1185,10 +1185,11 @@ function para(est,e){const A=est.arb;if(!A)return false;const h=est.heroe,g=A.g;
  return true}
 /* el daño que va a entrar (ya con la Piel de corteza): reducciones del árbol, escudo, «Hoy no» y lo que salta al ser herido */
 function recibe(est,e,dn){const A=est.arb;if(!A||!(dn>0))return dn;const h=est.heroe,g=A.g;let m=1;
- if(e&&g("l14")&&Math.hypot(e.x-h.x,e.y-h.y)>e.r+h.r+C().toque+40&&est.azar()<.1*g("l14")){puntos(est,e,dn,0);letrero(est,"Desviado");return 0}   /* Desvío de flechas */
+ /* Desvío de flechas (2026-12-12: ya no anula el golpe por azar): de lejos, un 10 % menos por rango, y esa parte se la lleva quien pega */
+ if(e&&g("l14")&&Math.hypot(e.x-h.x,e.y-h.y)>e.r+h.r+C().toque+40){const parte=Math.round(dn*.1*g("l14")*10)/10;if(parte>0){puntos(est,e,parte,0);dn-=parte}}
  m*=1-.02*g("l2");if(g("l13")&&h.quieto>=1)m*=1-.1*g("l13");   /* Piel de ciénaga · Agua quieta */
  const lejos=e&&Math.hypot(e.x-h.x,e.y-h.y)>e.r+h.r+C().toque+40,pega=e&&!lejos;
- if(lejos&&g("ar15")&&est.azar()<.1*g("ar15")){letrero(est,"Contraconjuro");return 0}
+ if(lejos&&g("ar15"))m*=1-.1*g("ar15");   /* Contraconjuro (2026-12-12: rebaja, ya no anula por azar) */
  m*=1-.02*(g("fo2")+g("ng6")+g("se2")+g("gu1"));if(A.oso>0)m*=.8;if(A.cripta>0)m*=.6;if(A.muroA>0)m*=.5;if(A.puerta>0)m*=.5;if(A.guarda>0)m*=.8;   /* Pelaje, Blindaje, Osificado, Piel de guardián · formas y muros */
  if(h.hp>h.hpMax/2)m*=1-.05*g("gu5");if(h.hp<h.hpMax/4)m*=1-.1*g("gu18");   /* Indomable · Último en caer */
  if(pega){if(g("es14"))puntos(est,e,dn*.15*g("es14"),0);if(g("gu10"))puntos(est,e,dn*.15*g("gu10"),0);if(A.pOsc>0&&g("pc12"))puntos(est,e,dn*.2,0);   /* Corteza afilada · Represalia · Coraza de huesos */

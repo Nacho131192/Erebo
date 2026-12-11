@@ -198,7 +198,7 @@ const TODAS = [];
 const TORRE = M.RTM.mapa("ruinas-prueba").objetivos.find(o => o.id === "torre");
 sal(`Torre («Resiste junto a la torre»): círculo de ${TORRE.r}, ${TORRE.seg} s.`);
 M.RTR.DONES.pct = DON;   /* --don cambia el porcentaje de los dones del juego solo para esta simulación */
-sal(`\n**Dones de prueba del juego** (\`RTR.DONES\`): ${M.RTR.DONES.L.map(d => d.n).join(", ")}, cada uno +${PCT} % de una estadística base. **Cada don elegido trae un ${Math.round(M.RTR.DONES.oleadas * 100)} % más de Borrados por oleada.** El piloto llega a la torre con N dones (como si vinieran de los cofres y del estandarte), elige por preferencia (vida, Esquiva, ataque, Acierto, velocidad) y, con 0, pulsa siempre «No coger ninguno». Tope de heridas por ataque de los Borrados: ${M.RTR.COMBATE.heridasEnemigo >= 99 ? "sin tope" : M.RTR.COMBATE.heridasEnemigo}.\n`);
+sal(`\n**Dones de prueba del juego** (\`RTR.DONES\`): ${M.RTR.DONES.L.map(d => d.n).join(", ")} (la mayoría, +${PCT} % de una estadística base; cada uno dice lo suyo en el juego). **Cada don elegido trae un ${Math.round(M.RTR.DONES.oleadas * 100)} % más de Borrados por oleada.** El piloto llega a la torre con N dones (como si vinieran de los cofres y del estandarte), elige por preferencia (vida, Defensa, velocidad de ataque, Penetración, movimiento) y, con 0, pulsa siempre «No coger ninguno».\n`);
 sal(`| Héroe | Dones al llegar a la torre | Gana | Cae | Supera la torre (de los que llegan) | Duración (media) | Bajas (media) | Dónde cae más |`);
 sal(`|---|---|---|---|---|---|---|---|`);
 for (const H of HEROES) for (const nd of [0, 3, 4]) {

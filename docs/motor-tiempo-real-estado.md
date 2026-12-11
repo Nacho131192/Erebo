@@ -579,3 +579,8 @@ Diseño: `docs/superpowers/specs/2026-12-11-la-brecha-design.md` · plan: `docs/
 - **Qué cambia:** héroes y enemigos tienen los mismos siete atributos (Vida, Ataque, Defensa, Velocidad de ataque, Cuerpo a cuerpo, A distancia, Velocidad de movimiento). No hay Acierto ni Esquiva: **todo golpe impacta** y quita Ataque × 30 / (30 + Defensa). Con el arma inicial: Acechador 1 golpe, Errante 2, Capataz 5; el Heraldo, unos 65.
 - **Lo que este documento dice más arriba sobre Acierto, Esquiva, «evita», Calidad y heridas de 10 puntos queda anulado por esto.** Detalle, cifras y la lista de reglas convertidas: `docs/notas/motor-tiempo-real.md`, última sección, y la cabecera de `rt-combate.js`.
 - **Pendiente:** que Nacho revise las reglas convertidas y lo juegue; cifras provisionales.
+
+## Equilibrio y equipo (2026-12-12)
+
+- **Manda sobre lo de arriba:** fórmula con 20; cada arma da un Ataque («A16») y un solo golpe por ataque; el cuerpo a cuerpo barre 3 o 5 enemigos; Capataz 30 de vida y Defensa 12; Heraldo 360 y 16. Detalle: `docs/notas/motor-tiempo-real.md`, última sección, y `docs/propuesta-equilibrio-equipo.md`.
+- **Pendiente:** pruebas de Node y simulador al día, curva de la Brecha y jugarlo.

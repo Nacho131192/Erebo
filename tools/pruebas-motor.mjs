@@ -36,27 +36,27 @@ console.log("\n2 · Atributos: los mismos siete para héroes y enemigos (Nacho, 
   const fila = (k, vida, ataque, defensa) => prueba(`${B[k].nombre}: Vida ${vida}, Ataque ${ataque}, Defensa ${defensa}`,
     B[k].vida === vida && B[k].ataque === ataque && B[k].defensa === defensa && SIETE.every(q => typeof B[k][q] === "number") && VIEJOS.every(q => !(q in B[k])),
     SIETE.map(q => q + " " + B[k][q]).join(", "));
-  fila("errante", 15, 2, 3); fila("acechador", 8, 1, 0); fila("capataz", 38, 6, 8);
+  fila("errante", 15, 2, 3); fila("acechador", 8, 1, 0); fila("capataz", 30, 6, 12);   /* 2026-12-12: el Capataz, acorazado (antes 38 y 8) */
   const J = R.JEFES.heraldo;
   prueba("El Heraldo tiene los mismos siete atributos", SIETE.every(q => typeof J[q] === "number") && VIEJOS.every(q => !(q in J)), SIETE.map(q => q + " " + J[q]).join(", "));
   const e = arena(2), b = pon(e, "capataz"), h = e.heroe;
-  prueba("Un Capataz recién creado lleva sus atributos", b.hp === 38 && b.ataque === 6 && b.defensa === 8 && cerca(b.velAtq, .67) && b.cuerpo === 8 && b.dist === 0);
+  prueba("Un Capataz recién creado lleva sus atributos", b.hp === 30 && b.ataque === 6 && b.defensa === 12 && cerca(b.velAtq, .67) && b.cuerpo === 8 && b.dist === 0);
   prueba("El héroe lleva los suyos: Ataque 10, 1,4 golpes y 1,1 disparos por segundo", h.ataque === 10 && h.velAtq === 1.4 && h.velAtqDist === 1.1 && typeof h.defensa === "number" && !("acierto" in h) && !("esquiva" in h), `Ataque ${h.ataque}, Defensa ${h.defensa}`);
   prueba("La velocidad de movimiento del héroe sube un 20 % (230 → 276)", R.HEROE.vel === 276);
   prueba("El Ataque sube un 1 % por nivel (nivel 30: 12,9)", M.RTC.ficha(M.heroe({nivel: 30})).ataque === 12.9);
   prueba("La Defensa es la de la clase: paladín 10, mago 3", M.RTC.ficha(M.heroe({prof: "Paladín"})).defensa === 10 && M.RTC.ficha(M.heroe({prof: "Mago"})).defensa === 3);
 }
 
-console.log("\n3 · La fórmula: daño = Ataque × 30 / (30 + Defensa)");
+console.log("\n3 · La fórmula: daño = Ataque × 20 / (20 + Defensa)  (2026-12-12; antes, 30)");
 {
   const r = M.RTC.reduce;
-  prueba("Defensa 0 deja pasar todo; 3, el 90,9 %; 8, el 78,9 %; 30, la mitad", r(0) === 1 && cerca(r(3), 30 / 33) && cerca(r(8), 30 / 38) && r(30) === .5);
+  prueba("Defensa 0 deja pasar todo; 3, el 87 %; 12, el 62,5 %; 20, la mitad", r(0) === 1 && cerca(r(3), 20 / 23) && cerca(r(12), 20 / 32) && r(20) === .5);
   prueba("La Defensa nunca anula un golpe", r(1e6) > 0);
-  prueba("Cada punto de Penetración ignora 1,5 de Defensa", cerca(r(8, 2), 30 / 35) && cerca(r(8, 5), 30 / 30.5) && r(8, 6) === 1);
+  prueba("Cada punto de Penetración ignora 2 de Defensa", cerca(r(12, 2), 20 / 28) && cerca(r(12, 5), 20 / 22) && r(12, 6) === 1);
   const e = arena(3), c = pon(e, "capataz"); M.RTC.hiere(e, c, 1, 1, 0);
-  prueba("Un golpe base (10) a un Capataz le quita 7,9", cerca(38 - c.hp, 7.9), String(38 - c.hp));
+  prueba("Un golpe base (10) a un Capataz le quita 6,3", cerca(30 - c.hp, 6.3), String(30 - c.hp));
   const c2 = pon(e, "capataz"); M.RTC.hiere(e, c2, 1, 1, 0, 1, 1, Infinity);
-  prueba("El daño que no cuenta la Defensa entra entero (10)", cerca(38 - c2.hp, 10), String(38 - c2.hp));
+  prueba("El daño que no cuenta la Defensa entra entero (10)", cerca(30 - c2.hp, 10), String(30 - c2.hp));
 }
 
 console.log("\n4 · Golpes para caer con el arma inicial, cuerpo a cuerpo y a distancia (Nacho: 1, 2 y 5)");
@@ -89,11 +89,11 @@ console.log("\n5 · Vida de los Borrados y amenaza");
   const a = pon(e, "acechador"); M.RTC.hiere(e, a, 1, 1, 0);
   prueba("Un Acechador cae con un golpe base", a.hp <= 0);
   const hd = arena(5), hh = hd.heroe; hh.defensa = 10; hh.eq = {};
-  prueba("La hoz del Heraldo (Ataque 24, Penetración 2) contra Defensa 10 quita 19,5", cerca(M.RTC.danoHeroe(hd, null, 24, 2), 19.5), String(M.RTC.danoHeroe(hd, null, 24, 2)));
+  prueba("La hoz del Heraldo (Ataque 24, Penetración 2) contra Defensa 10 quita 18,5", cerca(M.RTC.danoHeroe(hd, null, 24, 2), 18.5), String(M.RTC.danoHeroe(hd, null, 24, 2)));
 }
 
 console.log("\n6 · Golpes de los Borrados contra el héroe: siempre impactan (partida simulada en la arena)");
-for (const [tipo, def, dano] of [["errante", 0, 2], ["acechador", 0, 1], ["capataz", 0, 6], ["capataz", 10, 4.5]]) {
+for (const [tipo, def, dano] of [["errante", 0, 2], ["acechador", 0, 1], ["capataz", 0, 6], ["capataz", 10, 4]]) {
   /* héroe con vida enorme y sin atacar; un Borrado pegado. Se cuentan ataques y lo que quitan */
   const e = arena(10 + dano * 2 + def, M.heroe()); e.opc.auto = false;
   const h = e.heroe; h.hp = h.hpMax = 1e9; h.defensa = def;
@@ -112,7 +112,7 @@ for (const [tipo, def, dano] of [["errante", 0, 2], ["acechador", 0, 1], ["capat
 }
 { /* la carga: el Acechador × 5 y el Capataz × 1,25 */
   const mide = tipo => { const e = arena(77, M.heroe()); e.opc.auto = false; const h = e.heroe; h.hp = h.hpMax = 1e9; h.defensa = 0; const b = pon(e, tipo); b.cd = 0; b.fuera = 9; const hp = h.hp; M.paso(e, {}); return Math.round((hp - h.hp) * 10) / 10; };
-  prueba("Cargando, el Acechador quita 5 y el Capataz 7,5", mide("acechador") === 5 && mide("capataz") === 7.5, mide("acechador") + " y " + mide("capataz"));
+  prueba("Cargando, el Acechador quita 3 y el Capataz 7,5", mide("acechador") === 3 && mide("capataz") === 7.5, mide("acechador") + " y " + mide("capataz"));
 }
 
 console.log("\n7 · Dones de prueba (provisionales, 2026-12-05)");
@@ -444,6 +444,37 @@ console.log("\nCofres que vuelven (2026-12-07)");
   prueba("Al reabrirse da otro don", ab1 === 1 && d1 >= 1 && d2 >= 1 && e.botin.cofres === 2, `aperturas ${e.botin.cofres}, pendiente ${d2}`);
   prueba("La primera apertura da botín y la de un cofre rellenado, solo el don (Nacho, 7-12-2026)", oro1 + Object.values(JSON.parse(mat1)).reduce((a, b) => a + b, 0) > 0 && e.botin.oro === oro1 && JSON.stringify(e.botin.m) === mat1,
     `oro ${oro1} → ${e.botin.oro}, materiales ${mat1} → ${JSON.stringify(e.botin.m)}`);
+}
+
+console.log("\n13 · Ataque del arma, barrido y tambaleo (Nacho, 12-12-2026)");
+{
+  const A = k => M.RTC.arma("x", k).atq;
+  prueba("«A16» es el Ataque del arma y un solo golpe; las fichas antiguas (A1, A3) se leen por la escalera", A("A10") === 10 && A("A16") === 16 && A("A1") === 10 && A("A3") === 16 && M.RTC.arma("x", "A16").a === 1);
+  const D = M.EQ.data, at = it => +it.p.match(/\bA(\d+)/)[1];
+  prueba("Todas las armas iniciales y de apoyo tienen Ataque 10", Object.values(D.iniciales).concat(Object.values(D.apoyos)).every(it => at(it) === 10));
+  const t5 = Object.values(D.armas).filter(it => it.t === 5).map(at);
+  prueba("Ninguna arma del catálogo baja de Ataque 10 ni pasa de 40", Object.values(D.armas).every(it => at(it) >= 10 && at(it) <= 40), `tier V: de ${Math.min(...t5)} a ${Math.max(...t5)}`);
+  /* un tajo con varios Errantes delante */
+  const tajo = (sk, n) => { const e = arena(700, M.heroe({sk})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
+    const B = [[30, 0], [34, 14], [34, -14], [40, 6], [40, -6], [42, 20]].slice(0, n).map(p => { const b = pon(e, "errante", p[0], p[1]); b.vel = 0; return b; });
+    let hubo = 0; for (let i = 0; i < 60 && !hubo; i++) { B.forEach(b => b.cd = 9); e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1}); hubo = (e.son || []).filter(q => q[0] === "tajo").length; e.son = []; }
+    return B.filter(b => b.hp < 15).length; };
+  prueba("Barrido: un tajo a una mano alcanza a 3 enemigos del arco", tajo([{g: "equipo", n: "Espada", k: "A10"}], 6) === 3);
+  prueba("Barrido: un tajo a dos manos alcanza a 5", tajo([{g: "equipo", n: "Mandoble de la orden", k: "A10"}], 6) === 5);
+  /* tambaleo: el Errante golpeado retrasa su golpe; el Capataz, no */
+  const retraso = tipo => { const e = arena(701, M.heroe({sk: [{g: "equipo", n: "Espada", k: "A10"}]})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
+    const b = pon(e, tipo); b.vel = 0; b.hp = b.hpMax = 1e9; b.cd = 0.5; let antes = null, tras = null;
+    for (let i = 0; i < 60 && tras === null; i++) { b.x = h.x + 30; b.y = h.y; antes = b.cd; e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1});
+      if ((e.son || []).some(q => q[0] === "tajo")) tras = b.cd; e.son = []; h.inv = 9; }
+    return tras - antes; };
+  prueba("Tambaleo: un Errante golpeado cuerpo a cuerpo retrasa 0,3 s su golpe", retraso("errante") > .2, retraso("errante").toFixed(2));
+  prueba("Tambaleo: al Capataz no le afecta", retraso("capataz") <= 0, retraso("capataz").toFixed(2));
+  /* Letal solo contra acorazados */
+  const dano = (k, tipo) => { const e = arena(702, M.heroe({sk: [{g: "equipo", n: "Espada", k}]})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
+    const b = pon(e, tipo); b.vel = 0; b.hp = b.hpMax = 1e6; for (let i = 0; i < 60 && b.hp === 1e6; i++) { b.x = h.x + 30; b.y = h.y; b.cd = 9; e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1}); } return Math.round((1e6 - b.hp) * 10) / 10; };
+  prueba("Letal(3): +30 % contra el Capataz y nada contra el Errante", cerca(dano("A10, Letal(3)", "capataz"), Math.round(dano("A10", "capataz") * 1.3 * 10) / 10, .11) && dano("A10, Letal(3)", "errante") === dano("A10", "errante"),
+    `Capataz ${dano("A10", "capataz")} → ${dano("A10, Letal(3)", "capataz")}; Errante ${dano("A10", "errante")} → ${dano("A10, Letal(3)", "errante")}`);
+  prueba("Un arma de Ataque 30 hace el triple que la inicial", cerca(dano("A30", "errante"), dano("A10", "errante") * 3, .11), `${dano("A10", "errante")} → ${dano("A30", "errante")}`);
 }
 
 console.log(`\n${bien} correctas, ${mal} fallos.\n`);

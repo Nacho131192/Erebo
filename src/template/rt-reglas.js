@@ -32,15 +32,22 @@ const RTR={
       empíreo (hacía fallar de lejos). radio, esc, peso y asp: de la casa, como siempre. PROVISIONAL hasta jugarlo. */
  BORRADOS:{
   errante:  {nombre:"Borrado Errante",        id:"B05",vida:15,ataque:2,defensa:3,velAtq:.67,cuerpo:8,dist:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{}},
-  acechador:{nombre:"Acechador de la Ruptura",id:"B11",vida:8, ataque:1,defensa:0,velAtq:.67,cuerpo:8,dist:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{carga:5,etereo:1}},
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:38,ataque:6,defensa:8,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}}
+  /* 2026-12-12 (Nacho, docs/propuesta-equilibrio-equipo.md): fórmula con 20. El Acechador cargando hace × 3 (antes × 5: hacía tanto daño como un Capataz).
+     El Capataz es «el acorazado»: Defensa 12 y vida 30 (antes 8 y 38), para que la Penetración sirva contra él. Siguen siendo 1, 2 y 5 golpes
+     del arma inicial: Acechador recibe 10 de 8 · Errante 8,7 de 15 · Capataz 6,25 de 30. */
+  acechador:{nombre:"Acechador de la Ruptura",id:"B11",vida:8, ataque:1,defensa:0,velAtq:.67,cuerpo:8,dist:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{carga:3,etereo:1}},
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:30,ataque:6,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}}
  },
  COMBATE:{
   /* LA FÓRMULA (Nacho, 2026-12-11). Todo golpe impacta siempre, de héroe o de enemigo, cuerpo a cuerpo o a distancia: no hay Acierto ni Esquiva.
      Daño = Ataque × defK / (defK + Defensa del que lo recibe). Con Defensa 0 entra entero; con Defensa 3, un 9 % menos; con 10, un 25 %; con 30, la mitad.
      La Defensa nunca anula un golpe. Cada punto de Penetración ignora «penDef» de Defensa. */
-  defK:30,
-  penDef:1.5,     /* Penetración 5 ignora 7,5 de Defensa: casi toda la de un Capataz (8) */
+  defK:20,        /* 2026-12-12 (Nacho): de 30 a 20, para que la Defensa pese más. Con Defensa 3, un 13 % menos; con 10, un 33 %; con 20, la mitad */
+  penDef:2,       /* 2026-12-12: de 1,5 a 2. Penetración 3 ignora la mitad de la Defensa de un Capataz (12) */
+  /* BARRIDO (2026-12-12): cada golpe CUERPO A CUERPO alcanza a todos los enemigos del arco, hasta estos (arma a una mano / a dos manos), con el
+     Ataque entero a cada uno. A distancia, un proyectil a un blanco. Sustituye a los A(n) golpes repartidos. */
+  barrido:[3,5],
+  tambaleo:.3,    /* un Borrado golpeado cuerpo a cuerpo retrasa esto su siguiente golpe (no el Capataz ni el Heraldo) */
   herida:10,      /* «un golpe base»: el Ataque de un héroe de nivel 1. Las habilidades del árbol, la bomba y las curas se miden en golpes de estos (10 puntos) */
   danoEnemigo:5,  /* daño de la regla apartada Peligroso */
   ataqueEnemigo:2,/* Ataque de un enemigo que no diga el suyo */
@@ -52,8 +59,8 @@ const RTR={
   proyVel:640,    /* velocidad de los proyectiles */
   dispersion:.09, /* cuánto se abren los proyectiles de una ráfaga (radianes) */
   empujon:9,      /* retroceso de un Borrado al recibir daño (dividido por su peso) */
-  respiro:.2,     /* segundos sin poder ser herido después de recibir daño. 2026-12-11: de 0,5 a 0,2. Ahora todos los golpes entran y cada uno hace
-                     menos: con 0,5 un corro de Borrados hacía menos de la mitad de daño que antes */
+  respiro:.3,     /* segundos sin poder ser herido después de recibir daño. 2026-12-11: de 0,5 a 0,2; 2026-12-12: 0,3 (un corro grande pega como
+                     mucho 3,3 veces por segundo) */
   toque:8,        /* atributo «Cuerpo a cuerpo» de un enemigo que no diga el suyo: a esta distancia del héroe ya puede pegarle */
   embDura:.2      /* segundos que dura la embestida de un Borrado al pegar */
  },
@@ -75,7 +82,20 @@ const RTR={
      y lo que antes hacía fallar al enemigo ahora le quita daño. Lista completa en la cabecera de rt-combate.js. */
   preciso:.1,        /* Preciso, Certero, Pacto, pulso firme, francotirador: +10 % de daño (Impreciso: −10 %) */
   cargaDano:.2,      /* Estocada y Embestida: al cargar, +20 % de daño (y Penetración +1) */
-  lacerar:.5,        /* Lacerar: medio golpe más en cada ataque */
+  /* ATAQUE DEL ARMA (2026-12-12, Nacho): «A16» en la ficha de un arma es su Ataque (16), no un número de golpes. Un arma guardada con la forma
+     antigua (A1 a A9) se lee por esta escalera: A1 = 10, A2 = 13… */
+  ataqueLegado:[10,13,16,20,25,30,30,30,30],
+  lacerar:.15,       /* Lacerar: +15 % de daño (2026-12-12; antes, medio golpe más) */
+  letal:.1,          /* Letal(X): +10 % de daño por punto contra Capataces, élites y el Heraldo (antes × X) */
+  azote:.25,         /* Azote: +25 % de daño si hay 3 o más enemigos juntos (antes, un golpe más) */
+  rabia:.25,         /* Anillos de la rabia y de la última sangre: +25 % de daño con poca vida (antes, un golpe más) */
+  hambriento:.2,     /* Colgante hambriento: +20 % de daño cuerpo a cuerpo por punto (antes, un golpe más) */
+  seises:[0,1/6,1/4],/* Anillo del colmillo / del depredador: parte de los golpes que dan un golpe más */
+  desviar:2,         /* Desviar(X) y Fortificado: Defensa +2 por punto contra Capataces, élites y el Heraldo */
+  regen:.5,          /* Regeneración (armadura): vida que recupera por segundo (1 cada 2 s). Ya no rebaja el daño */
+  parpadeo:.15,      /* Colgante del parpadeo: segundos de más de respiro tras recibir daño */
+  niebla:.15,        /* Colgante de la niebla: −15 % del daño de los golpes cargados */
+  ausencia:[4,3],    /* Colgante de la ausencia: Defensa de más (+4, sobre su +2) durante estos segundos tras deshacer a un Borrado */
   segar:.25,         /* Segar: +25 % de daño contra Aturdidos */
   atrincherado:4,    /* Atrincherado: quieto 1 s, Defensa +4 */
   esquivaRegla:.1,   /* «Esquiva» (escudo): −10 % del daño que recibe */
@@ -202,9 +222,9 @@ const RTR={
    /* ÁREAS DE SUS ATAQUES al doble (Nacho, 2026-12-05: «demasiado pequeñas»): hoz r 120 → 240, Borrado r 2,6″ → 5,2″, Olvido ancho 44 → 88,
       Silencio r 9″ → 18″. AL APARECER (Nacho, mismo día): los demás Borrados se deshacen y las oleadas del mapa se paran mientras pelea;
       solo llegan los que llama él. Cuando desaparece, vuelven las oleadas normales (rt-jefe.js y rt-ia.js). */
-   vida:500,          /* puntos de vida */
+   vida:360,          /* puntos de vida. 2026-12-12: 360 con Defensa 16 (antes 500 y 9): los mismos 65 golpes del arma inicial (5,6 cada uno) */
    ataque:24,         /* daño de su hoz antes de la Defensa del héroe (antes: 4 impactos al 67 % de 10 = 27 de media, menos la Esquiva) */
-   defensa:9,
+   defensa:16,
    velAtq:.67,        /* un ataque cada 1,5 s («entre») */
    cuerpo:240,        /* alcance de la hoz (hoz.r) */
    dist:12,           /* pulgadas a las que llegan Borrado y Olvido */
@@ -222,7 +242,7 @@ const RTR={
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
    salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
    /* las otras dificultades (hoy NO se usan): Vida y Ataque de cada una */
-   dificultades:{principiante:{vida:330,ataque:16},intermedio:{vida:420,ataque:20},experto:{vida:500,ataque:24},legendario:{vida:580,ataque:30},abisal:{vida:830,ataque:40}}}
+   dificultades:{principiante:{vida:240,ataque:16},intermedio:{vida:300,ataque:20},experto:{vida:360,ataque:24},legendario:{vida:420,ataque:30},abisal:{vida:600,ataque:40}}}
  },
  /* FASE 8 (2026-12-04) · COFRES Y RECOMPENSAS. Todo DE LA CASA y PROVISIONAL: se ajusta jugando (fase 10 del plan). */
  COFRES:{
@@ -249,7 +269,7 @@ const RTR={
   cobro:{vuelve:1,caePrincipal:.5,cae:0},
   elite:{n:2,vida:2.5,oro:15,dones:1}, mayor:{n:3,vida:3},
   cofre:{seg:25,oro:40,m:{ling:1,ascua:1}},   /* 2026-12-09: un lingote menos (antes 2) */
-  oleada:{seg:45,n:9,cada:7},
+  oleada:{seg:45,n:6,cada:8},   /* 2026-12-12: 6 cada 8 s (antes 9 cada 7 s: entraban 58 Borrados en 45 s; ahora unos 36) */
   refugio:{cura:.4,escudo:.25},
   buhonero:{cura:[30,.3],don:80,poder:20}
  },
@@ -277,7 +297,8 @@ const RTR={
  /* cómo se escribe un número que ve el jugador: un decimal como mucho y con coma (4,5; 5) */
  fmt:n=>String(Math.round(n*10)/10).replace(".",","),
  /* 2026-12-10 (Nacho): siempre se ofrecen «n» dones (antes, entre 2 y 5 al azar) */
- DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.15,maxVeces:5,L:[
+ /* 2026-12-12 (Nacho): «oleadas» de 0,15 a 0,08. Con 0,15, coger un don que no fuera de daño era perder */
+ DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.08,maxVeces:5,L:[
   {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
   {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
   {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
@@ -315,7 +336,7 @@ const RTR={
  /* 2026-12-09 (Nacho, limpieza): fuera HABILIDADES (una por clase) y HECHIZOS (los de Morwen). Todo héroe usa ya su árbol (rt-arbol.js).
     Lo anterior está en la rama motor-tablero-por-turnos. */
  /* Si la compañía está vacía, se juega con este (misma forma que un héroe de la Taberna). */
- HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A3"}]},
+ HEROE_PRUEBA:{name:"Héroe de prueba",prof:"Guerrero",raza:"",nivel:1,hp:9,hpMax:9,sk:[{g:"equipo",n:"Espada de prueba",k:"A10"}]},
  APARICION:{
   tope:150,       /* nunca hay más Borrados vivos que estos. DE LA CASA y PROVISIONAL (Nacho, 2026-12-07: 400; 2026-12-09: 150, con menos daño, menos Borrados) */
   dura:.9,        /* segundos que tarda en formarse la mancha antes de moverse */
