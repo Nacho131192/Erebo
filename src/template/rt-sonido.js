@@ -14,7 +14,7 @@ const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye 
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
-const CERCA={herido:1,cae:1,habilidad:1,hechizo:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
+const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,hechizo:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
   const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
@@ -84,7 +84,14 @@ const S={
  cofre:(o,t,r)=>{tono(grave(o,700),t,90,140,"sawtooth",.02,.26,.08);soplo(o,t,"bandpass",420,0,2,.01,.15,.22);
   for(let i=0;i<4;i++)campana(o,t+.26+i*.065+r*.02,2500+i*260,.28,.06)},
  cumplido:(o,t)=>{campana(o,t,659,1.4,.2);campana(o,t+.18,988,1.6,.18)},
- victoria:(o,t)=>{campana(o,t,523,2,.2);campana(o,t+.16,659,2,.18);campana(o,t+.32,784,2.4,.2)}
+ victoria:(o,t)=>{campana(o,t,523,2,.2);campana(o,t+.16,659,2,.18);campana(o,t+.32,784,2.4,.2)},
+ /* la vigilia del Muro (2026-12-11): el redoble del tambor de la vigilia y la fanfarria del ascenso (unos 3 s de metales y tambor) */
+ tambor:(o,t)=>{for(let i=0;i<7;i++){const k=t+i*.075;tono(o,k,120-i*3,60,"sine",.002,.12,.32+i*.04);soplo(o,k,"lowpass",900,200,.7,.002,.06,.18)}
+  tono(o,t+.6,96,44,"sine",.003,.5,.8);soplo(o,t+.6,"lowpass",1200,150,.7,.003,.3,.4)},
+ fanfarria:(o,t)=>{const metal=(f,a,d,g)=>{const l=grave(o,1700);tono(l,t+a,f,f,"sawtooth",.04,d,g);tono(o,t+a,f*2,f*2,"triangle",.04,d*.9,g*.35)};
+  for(let i=0;i<4;i++){tono(o,t+i*.12,110,55,"sine",.002,.14,.45);soplo(o,t+i*.12,"lowpass",900,150,.7,.002,.07,.2)}
+  metal(262,0,.22,.16);metal(330,.24,.22,.16);metal(392,.48,.22,.17);metal(523,.74,1.5,.2);metal(392,.74,1.5,.12);metal(330,.74,1.5,.1);
+  tono(o,t+.74,65,40,"sine",.004,1.2,.7);campana(o,t+.74,1046,2,.08);campana(o,t+1.1,784,2.2,.06)}
 };
 /* la salida de un sonido: su volumen, ladeado, y una parte al eco */
 /* «ecoK»: cuánto va al eco (los archivos ya traen algo de sala: menos) */
@@ -100,5 +107,6 @@ function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="runni
 function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},NOMBRES:Object.keys(S),
+ fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)},
  sintetizado:on=>{sinte=!!on},cargados:()=>Object.keys(B)};
 })();

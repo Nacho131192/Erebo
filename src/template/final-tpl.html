@@ -70,6 +70,7 @@ html.lock{overflow:hidden}
 %%HERR_CSS%%
 %%PUERTO_CSS%%
 %%MURO_CSS%%
+%%VIGILIA_CSS%%
 %%FILO_CSS%%
 %%EXPED_CSS%%
 %%RT_UI_CSS%%
@@ -255,6 +256,7 @@ function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NU
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
 %%NUBE_JS%%
+%%VIGILIA_JS%%
 const hfKo=h=>h.hp<=0;
 const hfDebuff=(h,a)=>(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
 const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();

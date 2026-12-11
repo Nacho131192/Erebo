@@ -234,3 +234,10 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
 - El pin `horda` («La Brecha · Oleadas sin fin») ya no está en `SOON`: llama a `BRECHA.abre()` (`brecha.js`), que usa la vista `#exped` con su propio director (`EXPED.dirige`). Como la Puerta, el hub se queda debajo sin pines y el pergamino aparece encima (`RUTA.pergamino`).
 - `localStorage` nuevo: `psn-brecha-v1` (el libro de la vigilia: mejor oleada de cada héroe y las cinco mejores). Solo local; no va a Supabase.
 - Detalle del modo: `docs/motor-tiempo-real-estado.md`, apartado «La Brecha».
+
+## La vigilia del Muro (2026-12-11)
+- La sala del Muro (`muro.js`) es el cuartel de la Brecha. Arriba, «Se presenta» (el héroe al que habla Orsen; el último que bajó). Orsen: Hablar, Órdenes (prueba de ascenso que se acepta y tres órdenes), El parte. El guardia de la derecha es el Intendente (`intendencia.js`), con su arcón pintado. El libro de la vigilia está sobre la mesa y late (`libro.js`, siete capítulos con cintas). Los trofeos ★ se cuelgan en la pared (posiciones `PARED` en `muro.js`, dentro de la franja visible x 130-1662).
+- Ceremonia al entrar: ascensos pendientes (fanfarria `RTA.fanfarria`), trofeos nuevos y etapa del Muro. El ascenso SOLO se aplica en la sala.
+- Datos y reglas en `vigilia.js` (`VIG.D`); frases en `muro-frases.js`. Guardado: `psn-vigilia-v1` y Supabase `public.vigilias` (una fila por jugador, RLS); lo del héroe en `h.vigilia` (viaja con la ficha a `heroes`).
+- El hub pinta el estado del Muro con `img/hub/m-*.png` (`ETAPA` en `hub.js`). La Taberna enseña la insignia del rango.
+- Imágenes: `tools/vigilia-laminas.py` (Pollinations, `flux.2-klein-4b`, ref. `img/muro/sala.jpg`) y `tools/vigilia-montaje.ps1` (quita el blanco, recorta y reduce).

@@ -67,8 +67,9 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 - Seis misiones (en `docs/`; ya no hay página de misión en la web). Jefe de la campaña: el Umbral; su segundo: el **Heraldo**.
 - Objetivo principal: **dos rastros** (no tres). Secundario: **Contener el Olvido**.
 - Dificultades: Principiante, Intermedio, Experto, Legendario, Abisal (bloqueada).
-- `localStorage`: `psn-heroes-v1` (y `psn-heroes-seed`, `psn-heroes-retirados-v1`), `psn-tienda-v1`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real), `psn-brecha-v1` (libro de la vigilia de la Brecha).
-- Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con usuario y contraseña en la Taberna; alta por la Edge Function `registro`); detalle en `docs/notas/web-diseno.md` §14.
+- `localStorage`: `psn-heroes-v1` (y `psn-heroes-seed`, `psn-heroes-retirados-v1`), `psn-tienda-v1`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real), `psn-brecha-v1` (libro viejo de la Brecha; se traslada solo), `psn-vigilia-v1` (la vigilia del Muro: ceniza, Intendencia, libro, Muro), `psn-muro-quien`.
+- **La vigilia del Muro** (2026-12-11): la sala del Muro es el cuartel de la Brecha (rangos, órdenes, parte del día, libro, Intendencia con ceniza, estado del Muro). `vigilia.js` (`VIG`), `vigilia-nube.js`, `muro.js`, `libro.js`, `intendencia.js`. Pruebas: `node tools/prueba-vigilia.mjs`. Diseño: `docs/superpowers/specs/2026-12-11-muro-vigilia-design.md`.
+- Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`; la vigilia, tabla `vigilias`, entrada con usuario y contraseña en la Taberna; alta por la Edge Function `registro`); detalle en `docs/notas/web-diseno.md` §14.
 
 ## 6. Estado de la sesión y contexto
 

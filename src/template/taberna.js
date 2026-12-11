@@ -105,7 +105,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
   if(h){const ko=hfKo(h),[src,k]=lam(h),ht=Math.round(ALTO*k*(TALLA[h.fig]||1)),nu=visto&&!visto.includes(h.name);
    s+=`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${SUELO}px">
     <button type="button" class="tbFig${nu?" nuevo":""}" data-tb="open" data-i="${i}" style="--d:-${(i*.9).toFixed(1)}s" aria-label="${esc(h.name)}: abrir su ficha"><span class="tbCu"><img src="${esc(src)}" alt="" style="height:${ht}px"></span></button></div>`;
-   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
+   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${h.vigilia&&h.vigilia.rango?`<img class="tbIns" src="img/vigilia/r${h.vigilia.rango}.png" alt="" title="Rango de la Guardia">`:""}${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
   else{s+=`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${SUELO}px">
    <button type="button" class="tbFree" data-tb="new" aria-label="Sitio libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span></button></div>`;
    p+=`<span class="tbPlate v" style="left:${x}px;top:${PLACA}px"><b>Sitio libre</b></span>`}});

@@ -33,3 +33,6 @@
 
 /* LA PUERTA (2026-12-11): con el pergamino encima, el hub se queda igual pero sin botones ni brillos (PUERTA() en final-tpl.html) */
 #hub.hbPuerta .hbPins,#hub.hbPuerta .hbGl,#hub.hbPuerta .hbToast{display:none}
+
+/* el estado del Muro (la vigilia, 2026-12-11): piezas pintadas sobre la muralla */
+#hub .hbMuro{position:absolute;inset:0;pointer-events:none}#hub .hbMuro img{position:absolute;display:block;max-width:none}

@@ -51,7 +51,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <button class="rtPausa" type="button" data-rt="pausa" aria-label="Pausar la partida" hidden>${ICO}</button>
 <div class="rtObj" hidden></div>
 <div class="rtOla" hidden aria-live="off"><span class="rtOlaT">Oleada</span><b class="rtOlaN">I</b><em class="rtOlaF" hidden></em><i class="rtOlaB" aria-hidden="true"><u></u></i><small class="rtOlaQ"></small></div>
-<div class="rtVig" hidden><b class="rtVigN">0</b><span class="rtVigA">abatidos</span><i class="rtVigT">0:00</i><small class="rtVigM"></small></div>
+<div class="rtVig" hidden><b class="rtVigN">0</b><span class="rtVigA">abatidos</span><i class="rtVigT">0:00</i><small class="rtVigM"></small><small class="rtVigP"></small></div>
 <p class="rtAviso" role="status"></p>
 <div class="rtDev" hidden aria-hidden="true"></div>
 <div class="rtVelo" hidden role="dialog" aria-modal="true" aria-labelledby="rtPT"><div class="rtHoja"><img src="img/tienda/hoja.png" alt=""><div class="rtHojaIn"></div></div></div>`;
@@ -215,16 +215,19 @@ function textos(o){TX=Object.assign({},TX0,o||{})}
 /* LA BRECHA (2026-12-11): marcador de la oleada (arriba, en el centro) y de la vigilia (arriba a la derecha, donde van los objetivos, que allí no hay).
    m = RTBR.modelo(est) más «mejor» (la mejor oleada del héroe); null lo quita. Solo toca el DOM cuando cambia lo que se ve */
 let olaV="";
+/* nombres cortos de las provisiones de «una vez» (teclas Z y X; la vigilia del Muro, 2026-12-11) */
+const RTBRN={vendas:"Vendas",brea:"Barril de brea",sal:"Sal de la Línea",cuerno:"Cuerno",estandarte:"Estandarte"};
 function brecha(m){if(!E)return;const O=q(".rtOla"),V=q(".rtVig");if(!m){if(!O.hidden||E.dataset.brecha){O.hidden=V.hidden=true;delete E.dataset.brecha}olaV="";return}
  const resp=m.fase==="respiro",pct=resp||!m.total?0:Math.max(0,Math.min(1,m.quedan/m.total)),s=Math.floor(m.t),
   pie=m.campana?"suena la campana":resp?(m.L?"respiro · ":"empieza en ")+m.cuenta+" s":m.heraldo?"el Heraldo del Umbral":"quedan "+m.quedan,
-  k=[m.L,resp?1:0,pie,Math.round(pct*50),m.furia,m.bajas,s,m.marca,m.mejor,m.mayor?1:0].join("|");
+  P=(m.act||[]).map(a=>a.tecla+" · "+(a.usada?"usada":RTBRN[a.id]||a.id)).concat(m.cuerno?["Custodios · "+m.cuerno+" s"]:[]).concat(m.vigia?["Vigía: "+m.vigia]:[]).join("\n"),
+  k=[m.L,resp?1:0,pie,Math.round(pct*50),m.furia,m.bajas,s,m.marca,m.mejor,m.mayor?1:0,P].join("|");
  if(k===olaV)return;olaV=k;E.dataset.brecha="1";
  q(".rtOlaT").textContent=m.mayor?"Oleada mayor":"Oleada";q(".rtOlaN").textContent=RTBR.romano(Math.max(1,m.L));
  const f=q(".rtOlaF");f.hidden=!m.furia;if(m.furia)f.textContent="furia "+RTBR.romano(m.furia);
  q(".rtOlaB").style.visibility=resp||m.heraldo?"hidden":"";q(".rtOlaB u").style.width=(pct*100).toFixed(0)+"%";q(".rtOlaQ").textContent=pie;O.classList.toggle("furia",!!m.furia);
  q(".rtVigN").textContent=m.bajas;q(".rtVigA").textContent=m.bajas===1?"abatido":"abatidos";q(".rtVigT").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);
- q(".rtVigM").textContent="oleada limpia · "+RTBR.romano(m.marca)+(m.mejor?" · vuestra mejor · "+RTBR.romano(m.mejor):"");
+ q(".rtVigM").textContent="oleada limpia · "+RTBR.romano(m.marca)+(m.mejor?" · vuestra mejor · "+RTBR.romano(m.mejor):"");q(".rtVigP").textContent=P;q(".rtVigP").hidden=!P;
  O.hidden=V.hidden=false}
 function rotulo(b,i){if(!E)return;q(".rtCab b").textContent=b||"Expedición";q(".rtCab i").textContent=i||""}
 /* nota de cómo moverse: se va sola en cuanto el jugador echa a andar */

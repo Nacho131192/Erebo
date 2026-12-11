@@ -311,3 +311,6 @@
 #tab .fhLam{position:absolute;left:-4px;top:34px;width:222px;height:452px;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:sepia(.12) saturate(.92) drop-shadow(0 6px 8px rgba(60,38,14,.18))}
 #tab .fhPor img.cerca{position:absolute;max-width:none;object-fit:fill}
 #tab .fhLed{white-space:nowrap}#tab .fhLed em{font-size:12.5px}
+
+/* insignia del rango de la Guardia (la vigilia del Muro, 2026-12-11) */
+#tab .tbIns{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin-right:.25em}

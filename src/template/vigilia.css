@@ -1,0 +1,145 @@
+/* ---------- LA VIGILIA DEL MURO (2026-12-11): la sala (muro.js), el libro (libro.js) y la Intendencia (intendencia.js) ---------- */
+/* piezas pintadas sobre la lámina: el libro (late para que se vea), el arcón y los trofeos */
+#muro .muPieza,#muro .muTrofeo{position:absolute;display:block;max-width:none;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+#muro .muLibro{animation:muLate 2.6s ease-in-out infinite;transition:filter .3s}
+#muro .muLibro.on,#muro .muArcon.on{filter:drop-shadow(0 0 14px rgba(255,214,140,.85)) brightness(1.18)}
+@keyframes muLate{0%,100%{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) drop-shadow(0 0 4px rgba(255,200,120,.25))}50%{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(255,200,120,.75))}}
+#muro .muTrofeo{pointer-events:auto;opacity:.97}
+#muro .muZ{z-index:1}
+/* LA VENTANA DE ORSEN (Nacho, 2026-12-11): solo al pulsarle. Retrato pequeño arriba a la izquierda; a la derecha su nombre, el héroe que se
+   presenta y la ceniza, la frase que se escribe, lo que toque (órdenes, parte) y las opciones a tinta dorada */
+#muro .muDi{position:absolute;z-index:7;left:50%;bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 14px));transform:translateX(-50%);width:min(940px,calc(100% - 32px));max-height:calc(100% - 120px);display:flex;gap:18px;align-items:flex-start;padding:16px 22px 14px 16px;background:linear-gradient(180deg,rgba(20,14,9,.95),rgba(12,9,6,.97));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);color:#efe3c8;animation:muSube .35s ease-out}
+#muro .muDi[hidden]{display:none}
+#muro .muDiFoto{flex:none;width:96px;height:96px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(217,184,108,.6),0 0 0 4px rgba(13,9,6,.9),0 0 0 5px rgba(217,184,108,.3)}
+#muro .muDiDer{flex:1;min-width:0;max-height:calc(100vh - 160px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent}
+#muro .muDiCab{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#muro .muDiN{display:flex;flex-direction:column;margin-right:auto}
+#muro .muDiN b{font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#muro .muDiN i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+#muro .muDiInfo{display:flex;align-items:center;gap:12px}
+#muro .muQuien{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:999px;cursor:pointer;background:rgba(217,184,108,.08);box-shadow:inset 0 0 0 1px rgba(201,166,94,.45);color:#efe3c8;text-align:left}
+#muro .muQuien:hover,#muro .muQuien:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 12px rgba(255,207,115,.3)}
+#muro .muQuien span{display:flex;flex-direction:column;line-height:1.05}
+#muro .muQuien small{font:400 10px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:#bfae86}
+#muro .muQuien b{font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#fff4d8}
+#muro .muQuien i{font:italic 12px/1.1 "IM Fell English",Georgia,serif;color:#f6deb0}
+#muro .muQuien em{font-style:normal;color:var(--oro);font-size:16px}
+#muro .muIns{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+#muro .muCen{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.1}
+#muro .muCen b{font:700 22px/1 "Cinzel",Georgia,serif;color:#f3dc9a}
+#muro .muCen span{font:400 11px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#bfae86}
+#muro .muCen i{font:italic 12px/1.2 "IM Fell English",Georgia,serif;color:#d8c9a4}
+#muro .muDiTxt{margin:8px 0 4px;min-height:2.8em;font:21px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#muro .muDiCuerpo{margin-top:8px;padding-top:8px;border-top:1px solid rgba(217,184,108,.2)}
+#muro .muDiCuerpo[hidden]{display:none}
+#muro .muDiOpc{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px}
+#muro .muTin{all:unset;cursor:pointer;font:400 19px/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--oro);border-bottom:1px solid rgba(217,184,108,.45)}
+#muro .muTin:hover,#muro .muTin:focus-visible{color:#fff1c8;border-bottom-color:#fff1c8;text-shadow:0 0 10px rgba(255,207,115,.5)}
+#muro .muSub{margin:0 0 8px;font:400 13px/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#bfae86}
+#muro .muPr{display:flex;flex-direction:column;gap:4px;padding:8px 12px;margin-bottom:10px;border-left:3px solid var(--oro);background:rgba(217,184,108,.08)}
+#muro .muPr.no{border-left-color:rgba(217,184,108,.3);opacity:.8}#muro .muPr.ok{border-left-color:#8fbf8a}#muro .muPr.hecha{border-left-color:#f3dc9a}
+#muro .muPr b{font:700 13px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a}
+#muro .muPr span{font:17px/1.35 "IM Fell English",Georgia,serif}
+#muro .muPr em{font:italic 15px/1.2 "IM Fell English",Georgia,serif;color:#a8d4a2}
+#muro .muPr .muTin{align-self:flex-start;font-size:17px}
+#muro .muOrd{list-style:none;margin:0;padding:0}
+#muro .muOrd li{display:flex;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px dashed rgba(217,184,108,.25);font:17px/1.3 "IM Fell English",Georgia,serif}
+#muro .muOrd li span{flex:1}#muro .muOrd li i{font-size:13px;color:#bfae86}#muro .muOrd li b{font:400 15px/1 "IM Fell English SC",Georgia,serif;color:#f3dc9a;white-space:nowrap}
+#muro .muNota{margin:8px 0 0;font:italic 14px/1.35 "IM Fell English",Georgia,serif;color:#bfae86}
+#muro .muParte b{display:block;font:700 20px/1.2 "Cinzel",Georgia,serif;color:#fff4d8;margin-bottom:4px}
+#muro .muParte p{margin:3px 0;font:17px/1.35 "IM Fell English",Georgia,serif}#muro .muParte i{color:var(--oro)}
+/* la ceremonia */
+#muro .muCer{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(6,7,12,.55),rgba(6,7,12,.92))}
+#muro .muCer[hidden]{display:none}
+#muro .muCerIn{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:min(680px,calc(100% - 48px));text-align:center;color:#efe3c8;animation:muSube .9s ease-out}
+#muro .muCerIn small{font:400 16px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#bfae86}
+#muro .muCerIns{width:min(190px,30vh);height:min(190px,30vh);object-fit:contain;filter:drop-shadow(0 0 26px rgba(255,214,140,.55));animation:muBrilla 2.4s ease-in-out infinite}
+#muro .muCerTro{max-width:min(260px,40vw);max-height:30vh;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+#muro .muCerIn b{font:700 clamp(26px,4.4vw,44px)/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a}
+#muro .muCerIn>i{font:italic 22px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0}
+#muro .muCerIn p{margin:6px 0 10px;font:21px/1.45 "IM Fell English",Georgia,serif}
+@keyframes muSube{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes muBrilla{50%{filter:drop-shadow(0 0 40px rgba(255,214,140,.85))}}
+@media (max-height:500px){#muro .muDi{padding:8px 12px;gap:10px}#muro .muDiFoto{width:56px;height:56px}#muro .muDiTxt{font-size:16px;min-height:2.4em}#muro .muDiDer{max-height:calc(100vh - 40px)}#muro .muCen i{display:none}#muro .muTin{font-size:16px}}
+@media (max-width:640px){#muro .muDiFoto{width:60px;height:60px}#muro .muDiTxt{font-size:18px}#muro .muDiInfo{width:100%;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){#muro .muLibro,#muro .muCerIns,#muro .muCerIn{animation:none}}
+
+/* ---------- EL LIBRO DE LA VIGILIA ---------- */
+#libroV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,7,12,.78);color:#2b1d12}
+#libroV[hidden]{display:none}
+#libroV .lbLibro{position:relative;width:min(1180px,96vw);height:min(780px,94vh);display:flex;flex-direction:column;--cinta:#b3261b}
+#libroV .lbLibro[data-tapa="negro"]{--cinta:#b3261b}#libroV .lbLibro[data-tapa="rojo"]{--cinta:#e0a23c}#libroV .lbLibro[data-tapa="hierro"]{--cinta:#8fb3d9}
+#libroV .lbCintas{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;padding:0 10px 8px}
+#libroV .lbCinta{all:unset;cursor:pointer;font:400 clamp(13px,1.5vw,17px)/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#e8d6b0;border-bottom:2px solid transparent}
+#libroV .lbCinta.on{color:#fff;border-bottom-color:var(--cinta)}
+#libroV .lbCinta:hover,#libroV .lbCinta:focus-visible{color:#fff;border-bottom-color:rgba(179,38,27,.6)}
+#libroV .lbPag{flex:1;min-height:0;display:flex;flex-direction:column;padding:6% 8.5% 8% 8%;background:url(img/vigilia/paginas.png?v=2) center/100% 100% no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+#libroV .lbTit{margin-bottom:6px;break-after:avoid}
+#libroV .lbTit small{display:block;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;opacity:.65}
+#libroV .lbTit b{font:700 clamp(20px,2.6vw,30px)/1.15 "Cinzel",Georgia,serif;letter-spacing:.06em;color:#4a1610}
+#libroV .lbCol{column-count:2;column-gap:15%;column-fill:balance}
+#libroV .lbTxt{flex:1;min-height:0;overflow:auto;font:16px/1.38 "IM Fell English",Georgia,serif;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.45) transparent}
+@media (max-width:760px){#libroV .lbCol{column-count:1}}
+#libroV h4{margin:4px 0 8px;font:700 15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#4a1610;break-after:avoid;display:flex;align-items:center;gap:10px}
+#libroV ul,#libroV ol{list-style:none;margin:0 0 14px;padding:0}
+#libroV li{break-inside:avoid}
+#libroV .lbIns{width:30px;height:30px;object-fit:contain;flex:none}
+#libroV .lbSinIns{display:inline-block}
+#libroV .lbSello{display:inline-block;width:30px;height:30px;background:#8a1c12;-webkit-mask:url(img/muro/emblema.png) center/contain no-repeat;mask:url(img/muro/emblema.png) center/contain no-repeat;opacity:.85}
+#libroV .lbTop li{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(60,38,18,.35)}
+#libroV .lbTop li span{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#libroV .lbTop li b,#libroV .lbLis b,#libroV .lbEsc b,#libroV .lbOrd b,#libroV .lbRan b,#libroV .lbTro b,#libroV .lbPar b,#libroV .lbEta b{font:700 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.05em;text-transform:uppercase}
+#libroV .lbTop li i{width:100%;font-size:14px;opacity:.75}
+#libroV .lbTop em{font:700 26px/1 "Cinzel",Georgia,serif;font-style:normal;color:#4a1610}
+#libroV .lbLis li,#libroV .lbRan li{display:flex;align-items:center;gap:8px;padding:5px 0;flex-wrap:wrap}
+#libroV .lbLis span,#libroV .lbRan span{font-size:14px;opacity:.8;width:100%;padding-left:38px}
+#libroV .lbEsc li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(60,38,18,.3)}
+#libroV .lbEsc li>span:last-child{display:flex;flex-direction:column}
+#libroV .lbEsc i{font-size:14px;opacity:.8}#libroV .lbEsc small{font-size:14px;color:#5b2a14}
+#libroV .lbHoy{padding:8px 12px;margin-bottom:12px;border-left:3px solid #8a1c12;background:rgba(138,28,18,.06)}
+#libroV .lbHoy b{font:700 18px/1.2 "Cinzel",Georgia,serif;color:#4a1610}#libroV .lbHoy p{margin:3px 0}
+#libroV .lbPar li,#libroV .lbOrd li{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px dashed rgba(60,38,18,.3)}
+#libroV .lbOrd i{font-size:13px;opacity:.7}
+#libroV .lbTro li{display:flex;gap:10px;align-items:center;padding:6px 0}
+#libroV .lbTro img{width:58px;height:58px;object-fit:contain;flex:none}
+#libroV .lbTro li.no img{filter:grayscale(1) opacity(.35)}#libroV .lbTro li.no{opacity:.7}
+#libroV .lbTro span{display:flex;flex-direction:column}#libroV .lbTro i{font-size:14px}#libroV .lbTro small{font-size:13px;color:#5b2a14}
+#libroV .lbMem li{padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed rgba(60,38,18,.25)}
+#libroV .lbMem p{margin:0}
+#libroV .lbMem li.cruz::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;background:#4a1610;-webkit-mask:url(img/muro/emblema.png) center/contain no-repeat;mask:url(img/muro/emblema.png) center/contain no-repeat}
+#libroV .lbMuro b{font:700 22px/1.2 "Cinzel",Georgia,serif;color:#4a1610}#libroV .lbMuro p{margin:4px 0 8px}
+#libroV .lbBar{height:8px;border-radius:4px;background:rgba(60,38,18,.18);overflow:hidden;margin-bottom:12px}#libroV .lbBar u{display:block;height:100%;background:#8a1c12;opacity:.75}
+#libroV .lbEta li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}#libroV .lbEta li.no{opacity:.45}#libroV .lbEta span{font-size:14px}
+#libroV .lbCue{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+#libroV .lbCue li{display:flex;flex-direction:column}#libroV .lbCue b{font:700 22px/1.1 "Cinzel",Georgia,serif;color:#4a1610}#libroV .lbCue span{font-size:14px;opacity:.8}
+#libroV .lbNada,#libroV .lbPie{font-style:italic;opacity:.7}
+#libroV .lbCierra{all:unset;cursor:pointer;align-self:center;margin-top:8px;font:400 17px/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:#e8d6b0;border-bottom:1px solid rgba(232,214,176,.5)}
+#libroV .lbCierra:hover,#libroV .lbCierra:focus-visible{color:#fff;border-bottom-color:#fff}
+
+/* ---------- LA INTENDENCIA ---------- */
+#intendV{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,7,12,.6)}
+#intendV[hidden]{display:none}
+#intendV .inPan{width:min(940px,96vw);max-height:92vh;display:flex;flex-direction:column;padding:20px 30px 16px;background:linear-gradient(180deg,rgba(20,14,9,.97),rgba(12,9,6,.98));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);color:#efe3c8}
+#intendV .inCab{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+#intendV .inCab small{width:100%;font:400 12px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.16em;color:#bfae86}
+#intendV .inCab>b{font:700 24px/1.1 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a}
+#intendV .inCen{margin-left:auto;font:italic 16px/1 "IM Fell English",Georgia,serif;color:#d8c9a4}#intendV .inCen b{font:700 24px/1 "Cinzel",Georgia,serif;color:#f3dc9a;font-style:normal}
+#intendV .inFrase{width:100%;margin:6px 0 0;font:italic 17px/1.35 "IM Fell English",Georgia,serif;color:#efe3c8}
+#intendV .inTabs{display:flex;gap:24px;margin:12px 0 6px;border-bottom:1px solid rgba(217,184,108,.25)}
+#intendV .inTab,#intendV .inTin{all:unset;cursor:pointer;font:400 18px/1.3 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#bfae86;padding-bottom:4px;border-bottom:2px solid transparent}
+#intendV .inTab.on{color:#f3dc9a;border-bottom-color:var(--oro,#d9b86c)}
+#intendV .inTin{color:#d9b86c;border-bottom:1px solid rgba(217,184,108,.45);padding-bottom:0;font-size:17px;white-space:nowrap}
+#intendV .inTab:hover,#intendV .inTab:focus-visible,#intendV .inTin:hover,#intendV .inTin:focus-visible{color:#fff1c8}
+#intendV .inCuerpo{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent}
+#intendV .inNota{margin:8px 0;font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:#bfae86}
+#intendV .inLis{list-style:none;margin:0;padding:0}
+#intendV .inLis li{display:flex;align-items:center;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(217,184,108,.22)}
+#intendV .inLis li>span:first-child{flex:1;display:flex;flex-direction:column}
+#intendV .inLis b{font:700 15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#fff4d8}
+#intendV .inLis i{font:16px/1.3 "IM Fell English",Georgia,serif}
+#intendV .inLis small{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:#a8d4a2}
+#intendV .inAcc{flex:none;text-align:right}
+#intendV .inAcc em{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#9d8f70}
+#intendV .inConf{display:flex;gap:12px;align-items:baseline;font:italic 15px/1.2 "IM Fell English",Georgia,serif}
+#intendV .inPie{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+@media (max-width:640px){#intendV .inPan{padding:14px 16px}#intendV .inLis li{flex-direction:column;align-items:flex-start;gap:4px}#intendV .inAcc{text-align:left}}
