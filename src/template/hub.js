@@ -19,7 +19,7 @@ const IC={
 /* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
- {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90]},
+ {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90],go:"brecha"},   /* La Brecha (2026-12-11): brecha.js, sobre el motor en tiempo real */
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
@@ -28,8 +28,7 @@ const L=[
  {id:"tienda",n:"La Tienda",t:"Armas, armaduras y amuletos",p:[930,455,930,530,80,60],go:"tienda"},
  {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
  {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
-const SOON={horda:"La Brecha todavía está sellada: el modo de oleadas sin fin llegará más adelante.",
-
+const SOON={
  mercado:"Los gremios todavía están contando monedas. El Mercado llegará más adelante.",tienda:"La Tienda (comprar, vender, precios según reputación) llegará más adelante.",
  heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -56,6 +55,7 @@ function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("o
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="exped"){NAV("exped");return}
+ if(z.go==="brecha"){BRECHA.abre();return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
  if(z.go==="muro"){NAV("muro");return}

@@ -46,9 +46,11 @@ const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tum
  /* 2026-12-07: piezas grandes, cada una casi un bloque entero (Nacho las aprobó todas en la maqueta assets/borradores/maqueta-terreno/) */
  molino:[3.5,.9],herreria:[4.4,.86],capilla:[3.5,.9],"carro-volcado":[4.2,.84],"arbol-retorcido":[9.3,.93],sauce:[5.8,.9],mausoleo:[3.9,.9],
  atalaya:[4.3,.95],obelisco:[5,.93],"arco-hiedra":[4.6,.9],santuario:[4.4,.88],alquimista:[4.4,.9],barricada:[4.3,.86],noria:[3.9,.88],
- "cabeza-gigante":[4.3,.84],sarcofago:[4.4,.86],granero:[3.8,.88],campamento:[4,.84]};
+ "cabeza-gigante":[4.3,.84],sarcofago:[4.4,.86],granero:[3.8,.88],campamento:[4,.84],
+ /* 2026-12-11, la Brecha: piezas que ya existían y que su patio pide por su nombre (antes solo salían como objeto de encargo o al azar) */
+ brasero:[2.25,.88],campana:[2.85,.88],estandarte:[4.6,.88],rocas:[2.9,.88],"columna-rota":[4.2,.88]};
 const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
- "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO);
+ "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
@@ -264,6 +266,9 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(m.suelo)suelos(m,k,ox,oy,vw,vh,cv);
  if(m.caminos&&m.caminos.length){const R=caminos(m),s=R.s,x0=Math.max(0,ojo.x0),y0=Math.max(0,ojo.y0),x1=Math.min(tam[0],ojo.x0+vw),y1=Math.min(tam[1],ojo.y0+vh);
   if(x1>x0&&y1>y0)c.drawImage(R.cv,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,x0,y0,x1-x0,y1-y0)}
+ /* la Brecha (2026-12-11): bruma tras la muralla y mancha de la Ruptura (rt-pintura-brecha.js), solo en su patio y con sus láminas ya cargadas */
+ const BP=m.brecha&&typeof RTPB!=="undefined"&&RTPB.listo()?RTPB:null,BX=BP&&{c,py,t,ojo,vw,vh,SUELO,DERECHO,bloque:bloqueDe,quieto:OPC.quieto};
+ if(BP){BP.suelo(est,BX);SUELO()}
  c.save();c.fillStyle="rgba(24,28,36,.86)";c.beginPath();c.rect(ojo.x0-9,ojo.y0-9,vw+18,vh+18);c.rect(0,0,tam[0],tam[1]);c.fill("evenodd");c.strokeStyle=TINTA;c.lineWidth=5;c.globalAlpha=.7;c.strokeRect(0,0,tam[0],tam[1]);c.restore();
  /* 2 · las marcas del suelo */
  for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
@@ -281,11 +286,12 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
  /* 3 · lo que se levanta, de atrás hacia delante */
  DERECHO();const L=[];
- for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;const base=w[1]+w[3];
+ for(const w of m.muros){if(w[0]>ojo.x0+vw+260||w[0]+w[2]<ojo.x0-260||w[1]>ojo.y0+vh+260||w[1]+w[3]<ojo.y0-260)continue;if(w[4]==="-")continue;   /* muro que no se pinta (la franja de la muralla de la Brecha) */const base=w[1]+w[3];
   if(w[4])L.push({y:base-8,f:()=>pieza(w[4],w[0]+w[2]/2,py(base)+14,w[2]*TAM.casa,.84)});
   else if(w[2]>=w[3])L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroH(D,w[0],w[0]+w[2],py(base)))});
   else L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroV(D,w[0]+w[2]/2,py(w[1]),py(base),w[2]))})}
- est.deco.forEach((o,i)=>{if(!o.r||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
+ if(BP)BP.alzado(est,L,BX);
+ est.deco.forEach((o,i)=>{if(!o.r||o.pieza==="-"||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
   if(P)L.push({y:o.y+o.r*.6,f:()=>pieza(o.pieza,o.x,py(o.y)+o.r*.45,o.r*P[0],P[1])});
   else L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
  for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});

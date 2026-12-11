@@ -229,3 +229,8 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
 - Se quedan en la plantilla: `$`, `REDUCE`, `esc`, `cap`, `swapView`, `NAV`, los datos de los héroes (`HS`, `hfSave`, `TRAD`, `HF_*`, `hfWeapon`…), `#rotOv` y el botón de pantalla completa.
 - **Láminas que NO se borran (Nacho):** siguen en el repo aunque nada las cargue. Selector de campañas: `assets/web/panorama.jpg` y `assets/web/panorama-sael.jpg`; trazos y manchas de `src/img/ui/` (`circulo.png`, `trazo.png`, `trazo2.png`, `aguada.png`, `aguada-sael.png`, `floron.png`, `mancha-mascara.png`, `salpicadura.png`, `salpicadura-ocre.png`, `recuadro.png`; varias las usan también otras pantallas). Mapa de misiones: `src/img/mapa/` (`mapa.jpg`, `mapa-apagado.jpg`, `nubes.png`, `tachon.png`, `sello.png`, `cartela-pergamino.png`). Página de misión: `src/img/ficha/` (`papel-contrato.png`, `jefe-heraldo.png`, `sello-lacre.png`), `assets/web/heraldo.jpg`, `heraldo-jefe.jpg`. Mesa: `assets/web/tablero.jpg`, `assets/audio/antes-de-empezar.mp3`. Los textos de `docs/mision-*.md` no se tocan.
 
+## La Brecha abierta en el hub (2026-12-11)
+
+- El pin `horda` («La Brecha · Oleadas sin fin») ya no está en `SOON`: llama a `BRECHA.abre()` (`brecha.js`), que usa la vista `#exped` con su propio director (`EXPED.dirige`). Como la Puerta, el hub se queda debajo sin pines y el pergamino aparece encima (`RUTA.pergamino`).
+- `localStorage` nuevo: `psn-brecha-v1` (el libro de la vigilia: mejor oleada de cada héroe y las cinco mejores). Solo local; no va a Supabase.
+- Detalle del modo: `docs/motor-tiempo-real-estado.md`, apartado «La Brecha».

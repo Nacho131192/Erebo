@@ -62,7 +62,7 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
  if(e.length>=RTR.APARICION.tope)return null;
  const b={tipo,asp:B.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(est.heroe.y-y,est.heroe.x-x),r:B.radio,esc:B.esc,peso:B.peso,vel:B.vel*(.92+est.azar()*.16),
   sem:1+(est.ia.cuenta++*17)%9973,nace:RTR.APARICION.dura,brote:1,ux:0,uy:0,tap:0,fren:0,
-  nombre:B.nombre,cal:B.cal,acierta:B.acierta,def:B.def,evita:B.evita,evita5:B.evita5,a:B.a,ap:B.ap,dano:B.dano,hp:vidaB(est,B),hpMax:vidaB(est,B),cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
+  nombre:B.nombre,cal:B.cal,acierta:B.acierta,def:B.def,evita:B.evita,evita5:B.evita5,a:B.a,ap:B.ap,dano:(B.dano!=null?B.dano:RTR.COMBATE.danoEnemigo)*(est.kDano||1),   /* kDano: la Brecha sube el daño por oleada */hp:vidaB(est,B),hpMax:vidaB(est,B),cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
   /* fase 6a: sus reglas (rg), su Vida de tabla, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
   vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);/* plazas pendientes de un encargo de señalados (se fueron al aparecer un jefe): las hereda el siguiente que aparece */
  if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;o.pend--;break}
@@ -83,7 +83,8 @@ function aLaVista(est,x,y,marg){const v=vista(est),m=marg==null?RTR.APARICION.fi
 /* ANILLO DE APARICIÓN (de la casa, 2026-12-07): una «pantalla» (u) = media diagonal de la vista. Sale a una pantalla (más el margen) del héroe y hasta 1-2 pantallas;
    además, nunca en un punto a la vista (sitio lo descarta) */
 function anillo(est){const v=vista(est),u=Math.hypot(v.w,v.h)/2,cerca=(u+RTR.APARICION.margen)*RTB.velo(est);   /* árbol · Velo salvaje */return{u,cerca,lejos:cerca+u*(RTR.APARICION.pantallas-1)}}
-function sitio(est,donde,p){const A=anillo(est),h=est.heroe,m=est.mapa,az=est.azar;
+function sitio(est,donde,p){if(est.brecha&&donde!=="punto")return RTBR.sitio(est);   /* la Brecha: todo el que llega entra por una brecha, un callejón o el portón */
+ const A=anillo(est),h=est.heroe,m=est.mapa,az=est.azar;
  for(let k=0;k<40;k++){let x,y;
   if(donde==="punto"){const a=az()*TAU,d=Math.sqrt(az())*(p.r||60);x=p.x+Math.cos(a)*d;y=p.y+Math.sin(a)*d}
   else if(donde==="bordes"){const l=az()*4|0,u=az();x=l===0?40:l===1?m.tam[0]-40:40+u*(m.tam[0]-80);y=l===2?40:l===3?m.tam[1]-40:40+u*(m.tam[1]-80)}
@@ -126,7 +127,8 @@ function ronda(est,e,dt,gi){let ux=0,uy=0,v=0;
 /* REZAGADOS (de la casa, 2026-12-07): uno que queda a más de 3 pantallas, o 8 s fuera de pantalla sin avanzar 60 u, se retira sin contar como baja
    (muerto+ido: lo barre rt-combate como a cualquier muerto, pero sin sonido ni efecto) y sale otro igual en el anillo. No se toca al jefe, a sus llamados,
    a los señalados de un encargo ni a los dormidos (guardias); con el jefe en lucha, a nadie. */
-function retira(est,dt){const ia=est.ia,K=RTR.APARICION.retira;ia.tRet=(ia.tRet||0)+dt;if(ia.tRet<K.cada)return;ia.tRet=0;
+function retira(est,dt){if(est.brecha)return;   /* la Brecha: el patio es pequeño y siempre llegan */
+ const ia=est.ia,K=RTR.APARICION.retira;ia.tRet=(ia.tRet||0)+dt;if(ia.tRet<K.cada)return;ia.tRet=0;
  if(est.jefe&&est.jefe.estado==="lucha")return;
  const h=est.heroe,lejos=K.pantallas*anillo(est).u,R=[];
  for(const b of est.borrados){if(b.muerto||b.jefe||b.llamado||b.enc||b.dormido||b.nace>0)continue;

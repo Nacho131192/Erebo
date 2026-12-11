@@ -118,5 +118,6 @@ function resumen(d){const X=d.X,T=X.total,p=d.premio,jug=X.zonas.filter(z=>RTRU.
 /* TIRA durante la zona. d = {tipos:[…recorridos], actual:tipo, texto} o null */
 function tira(d){if(!T)return;if(!d){T.hidden=true;T.innerHTML="";return}
  T.innerHTML=d.tipos.map(t=>`<span class="ruNodo hecho">${sello(t)}</span>`).join("")+`<span class="ruNodo aqui">${sello(d.actual)}</span><span>${esc(d.texto)}</span>`;T.hidden=false}
-return{monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,abierta:()=>!!E&&!E.hidden};
+/* pergamino(html,foco,quieto): el mismo pergamino sobre la lámina del hub, con otro contenido (la Brecha, 2026-12-11). Devuelve su elemento */
+return{pergamino:(html,foco,quieto)=>puerta("",html,foco,quieto),monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,abierta:()=>!!E&&!E.hidden};
 })();

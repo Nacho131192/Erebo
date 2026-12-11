@@ -945,7 +945,7 @@ function inicia(est,f){const h=est.heroe,r=Object.assign({},(f&&f.arbol)||{}),pa
   pFuerza:0,pactoH:0,granP:0,pOsc:0,muertos:0,cripta:0,espTono:null,insp:0,balada:0,canM:0,canMT:0,solo:0,concierto:0,rasante:0,nocheC:0,nocheCT:0,ultCd:0,ritmo:0,lluviaP:0,alet:0,
   sup:0,furiaC:0,todoCr:0,muroA:0,guarda:0,puerta:0,nucleo:0,despC:0,despCT:0,tempo:0,pod:0,olRep:0,pue:0};
  /* Lo que no se olvida: el don guardado al ganar la salida anterior se gasta ahora (lo aplica rt-objetivos.js al arrancar) */
- const src=f&&f.src;if(src&&src.arbol&&src.arbol.don){if(g("o12"))A.don0=src.arbol.don;delete src.arbol.don;try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(src))hfSave()}catch(e){}}
+ const src=f&&f.src;if(src&&src.arbol&&src.arbol.don&&!(est.mapa&&est.mapa.brecha)){   /* en la Brecha no se gasta: espera a la próxima expedición */if(g("o12"))A.don0=src.arbol.don;delete src.arbol.don;try{if(typeof hfSave==="function"&&typeof HS!=="undefined"&&HS.includes(src))hfSave()}catch(e){}}
  const falta=h.hpMax-h.hp;h.hpMax=Math.round(h.hpMax*(1+.05*g("b2")+.04*g("t1")+.05*g("s1")+.04*g("q3")+.05*g("y3")+.04*g("w2")+.05*g("n2")+.05*(g("es2")+g("ng2")+g("pc2")+g("la2")+g("ep2"))));h.hp=Math.max(1,h.hpMax-falta);A.hp0=h.hpMax;
  h.kAtq=(h.kAtq||1)*(1+.03*g("j2")+.04*g("d7")+.04*g("la3"));h.kEq=(h.kEq||1)*(1+.02*g("m1")+.03*g("c1")+.03*g("n7")+.03*g("r2")+.03*(g("fo14")+g("ng3")+g("vu1")));   /* + Velocidad de rata · Atletismo · Pies ligeros */h.kPiel=Math.min(.5,(h.kPiel||0)+.02*g("t2"));h.kRec=Math.min(.5,(h.kRec||0)+.03*g("m2"));if(g("m5"))h.kSaq=99;
  if(CON_PODER.includes(mio)&&!(h.pwMax>0))h.pwMax=RTR.PODER.base+((f&&f.poder)||0);   /* el paladín (2026-12-07), la enana y el demonio (2026-12-09) siempre tienen Poder */

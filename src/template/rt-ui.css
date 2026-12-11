@@ -348,3 +348,34 @@
    lejos de la palanca (abajo a la izquierda) y de los botones (abajo a la derecha); tocarlo abre el mapa grande y tocar este lo cierra */
 #exped .exUi[data-tactil] .rtMini{right:auto;bottom:auto;left:50%;top:max(6px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(96px,25vh);height:min(96px,25vh);touch-action:manipulation}
 #exped .exUi[data-tactil]~.ruTira{display:none}
+/* LA BRECHA (2026-12-11): marcador de la oleada (arriba, en el centro) y de la vigilia (arriba a la derecha, bajo la pausa, donde en las expediciones
+   van los objetivos). Tinta sobre una aguada de papel, para que se lea también sobre la muralla, que es oscura. Lo pone RTU.brecha(); .exUi[data-brecha]. */
+#exped .rtOla,#exped .rtVig{position:absolute;pointer-events:none;color:var(--tinta);isolation:isolate}
+#exped .rtOla[hidden],#exped .rtVig[hidden]{display:none}
+#exped .rtOla::before,#exped .rtVig::before,#exped .exUi[data-brecha] .rtCab::before,#exped .exUi[data-brecha] .rtVida::before{content:"";position:absolute;z-index:-1;inset:-22px -70px -24px;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(236,223,194,.92),rgba(236,223,194,.7) 52%,rgba(236,223,194,0) 100%)}
+#exped .exUi[data-brecha] .rtCab,#exped .exUi[data-brecha] .rtVida{isolation:isolate}
+#exped .exUi[data-brecha] .rtCab::before{inset:-16px -60px -50px -40px}#exped .exUi[data-brecha] .rtVida::before{inset:-10px -50px -18px -40px}
+#exped .rtOla{left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(300px,34vw);text-align:center;display:grid;justify-items:center}
+#exped .rtOlaT{font:400 15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;opacity:.72}
+#exped .rtOlaN{font:700 46px/1.02 "Cinzel",Georgia,serif;letter-spacing:.05em}
+#exped .rtOlaF{position:absolute;left:calc(50% + 4.6em);top:30px;font:400 15px/1 "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.08em;color:#8a1c12;white-space:nowrap}
+#exped .rtOlaF[hidden]{display:none}
+#exped .rtOla.furia .rtOlaN{color:#7a1f14}
+#exped .rtOlaB{display:block;width:100%;height:7px;margin:5px 0 4px;border:1.5px solid var(--tinta);border-radius:5px 3px 6px 4px/4px 6px 3px 5px;opacity:.85;overflow:hidden}
+#exped .rtOlaB u{display:block;height:100%;width:0;background:#8a1c12;transition:width .3s}
+#exped .rtOlaQ{font:italic 16px/1.1 "IM Fell English",Georgia,serif;opacity:.85}
+#exped .rtVig{right:max(22px,env(safe-area-inset-right,0px));top:calc(max(12px,env(safe-area-inset-top,0px)) + 74px);text-align:right;display:grid;justify-items:end}
+#exped .rtVig::before{inset:-20px -34px -22px -64px}
+#exped .rtVigN{font:700 40px/1 "Cinzel",Georgia,serif;letter-spacing:.03em;color:#7a1f14}
+#exped .rtVigA{font:400 15px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;opacity:.75}
+#exped .rtVigT{margin-top:7px;font:400 19px/1 "IM Fell English",Georgia,serif;font-style:normal}
+#exped .rtVigM{margin-top:3px;font:italic 14px/1.2 "IM Fell English",Georgia,serif;opacity:.75;max-width:230px}
+/* con el marcador puesto, la barra del Heraldo y los avisos bajan */
+#exped .exUi[data-brecha] .rtJefe{top:118px}
+#exped .exUi[data-brecha] .rtAviso{top:186px}
+#exped .exUi[data-dalt] .rtOlaB u{background:#1f5fa8}#exped .exUi[data-dalt] .rtVigN,#exped .exUi[data-dalt] .rtOlaF,#exped .exUi[data-dalt] .rtOla.furia .rtOlaN{color:#1f5fa8}
+@media (prefers-reduced-motion:reduce){#exped .rtOlaB u{transition:none}}
+@media (max-height:500px){
+ #exped .rtOla{top:max(5px,env(safe-area-inset-top,0px));width:min(200px,30vw)}#exped .rtOlaT{font-size:10px}#exped .rtOlaN{font-size:24px}#exped .rtOlaF{top:16px;font-size:11px}#exped .rtOlaB{height:5px;margin:2px 0}#exped .rtOlaQ{font-size:11.5px}
+ #exped .rtVig{right:max(12px,env(safe-area-inset-right,0px));top:calc(max(6px,env(safe-area-inset-top,0px)) + 50px)}#exped .rtVigN{font-size:22px}#exped .rtVigA{font-size:10px}#exped .rtVigT{font-size:13px;margin-top:3px}#exped .rtVigM{font-size:10.5px;max-width:150px}
+ #exped .exUi[data-brecha] .rtJefe{top:64px}#exped .exUi[data-brecha] .rtAviso{top:104px}}

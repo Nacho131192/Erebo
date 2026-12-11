@@ -339,5 +339,31 @@ const RTR={
   pasadas:2,      /* pasadas de corrección por paso */
   delante:.4,     /* cuánto de «justo delante» tiene que estar el otro para hacerle cola (0 = de lado, 1 = exactamente delante) */
   heroeCede:.12   /* parte del empujón que se lleva el héroe por unidad de peso del Borrado (el resto se lo lleva el Borrado) */
+ },
+ /* LA BRECHA (2026-12-11): oleadas sin fin al pie del Muro. Todo DE LA CASA y PROVISIONAL. Diseño: docs/superpowers/specs/2026-12-11-la-brecha-design.md.
+    Cómo se usa: rt-brecha.js. Decisiones de Nacho: 20 Borrados en la I y +12 % por oleada; vida +15 % y daño +8 % por oleada hasta la X y, desde ahí,
+    × 1,15 y × 1,08 por oleada (simulado para que el héroe medio, nivel 25-30, dure unos 35 minutos); 70 % por la muralla; furia del 15 %. */
+ BRECHA:{
+  n0:20, crece:.12,           /* Borrados de la oleada I y cuánto crece cada oleada (recto) */
+  vida:.15, dano:.08,         /* por oleada, hasta la oleada «lx» */
+  lx:10, vidaK:1.15, danoK:1.08,   /* desde «lx», cada oleada multiplica la vida y el daño de la anterior */
+  entra:[18,.5],              /* una oleada tarda 18 + 0,5 × N segundos en entrar */
+  grupo:3,                    /* cada tantos Borrados se elige otra entrada */
+  muralla:.7,                 /* parte que entra por las brechas de la muralla (a partes iguales entre las abiertas) */
+  lados:[.35,.35,.3],         /* del resto: callejón del oeste, callejón del este y portón del sur */
+  acechador:[2,.04,.3],       /* [oleada desde la que se cuenta, parte por oleada, tope]: Acechadores desde la III, 4 % más por oleada, hasta el 30 % */
+  capataz:[4,.02,.12],        /* Capataces desde la V, 2 % más por oleada, hasta el 12 % */
+  retraso:45,                 /* segundos desde el último que entró: si aún quedan, entra la siguiente y sube la furia */
+  furia:.15,                  /* cada grado de furia hace correr esto más (se multiplica) a todos, hasta que el patio se limpie */
+  respiro:[4,6,12],           /* segundos: antes de la I, tras una oleada, tras una mayor o tras el Heraldo */
+  mayor:{cada:5,n:1.5,elites:2,elitesCada:10,vida:2.5},   /* oleada mayor: la mitad más y dos Capataces mayores (uno más por cada diez oleadas) con la vida × 2,5 */
+  heraldo:{cada:10,vida:.5},  /* el Heraldo cada diez oleadas; cada vez que vuelve, esta parte más de vida */
+  boquete:10,                 /* oleada en la que cae el tramo central de la muralla */
+  hambre:20,                  /* «Hambre de ceniza» solo se ofrece desde esta oleada */
+  sinDon:["saqueo"],          /* dones que aquí no se ofrecen nunca (no hay cofres que abrir deprisa) */
+  suministro:{cada:[3,5],oro:20,lejos:600},   /* un cofre cada 3 a 5 oleadas limpias, a más de «lejos» del héroe: una carga de bomba (si cabe) y oro */
+  hoguera:{r:150,cura:.08},   /* en el respiro, junto a la hoguera: hasta esta parte de la vida máxima */
+  mancha:{r0:150,crece:26,tope:30},   /* solo se ve: radio de la tierra de la Ruptura ante cada brecha, por oleada, hasta la «tope» */
+  premio:{oro:5,oroMayor:15,xpCada:2,cae:.5}   /* por oleada limpia; más por una mayor; 1 de experiencia cada dos limpias; caer o abandonar = la mitad */
  }
 };

@@ -22,9 +22,9 @@ function inicia(est){const d=est.mapa.jefe;est.avisos=[];
  est.jefe=d&&RTR.JEFES[d.tipo]?{d,J:RTR.JEFES[d.tipo],estado:"oculto",e:null,fase:1,t:0}:null}
 /* aparece a unos pasos del héroe, en un punto libre, formándose como una mancha */
 function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x=d.x,y=d.y;
- for(let i=0;i<12;i++){const a=i/12*Math.PI*2+est.azar()*.4,px=h.x+Math.cos(a)*J.aparece,py=h.y+Math.sin(a)*J.aparece;
+ if(!d.fijo)for(let i=0;i<12;i++){const a=i/12*Math.PI*2+est.azar()*.4,px=h.x+Math.cos(a)*J.aparece,py=h.y+Math.sin(a)*J.aparece;
   if(![[0,0],[J.radio,0],[-J.radio,0],[0,J.radio],[0,-J.radio]].some(o=>RTC.tapado(est,px+o[0],py+o[1]))){x=px;y=py;break}}
- const hp=J.vida*C.herida*J.vidaK;
+ const hp=J.vida*C.herida*J.vidaK*(d.vida||1);   /* d.vida: en la Brecha vuelve cada diez oleadas con más vida */
  const e={tipo:d.tipo,jefe:1,asp:J.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(h.y-y,h.x-x),r:J.radio,esc:J.esc,peso:J.peso,vel:J.vel,sem:77,
   nace:J.nace,brote:1,nombre:J.nombre,cal:J.cal,def:J.def,evita:J.evita,evita5:J.evita5,a:J.hoz.a,ap:J.hoz.ap,hp,hpMax:hp,vida:J.vida,cd:0,emb:0,gol:0,muerto:0,
   rg:{empireo:1},fuera:0,frac:0,sinEt:0,lento:0,et:0,para:0,golpe:0};
@@ -32,11 +32,14 @@ function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x
     dejan una plaza pendiente (o.pend) que heredan los siguientes que aparezcan (rt-ia.js, crea), y el encargo se cumple con esos (Nacho, 2026-12-05) */
  for(const b of est.borrados){if(b.muerto||b.jefe)continue;if(b.enc){const o=est.obj.L.find(q=>q.id===b.enc);if(o)o.pend=(o.pend||0)+1;b.enc=0}b.muerto=1;RTC.fx(est,{tipo:"muerte",x:b.x,y:b.y,esc:b.esc,sem:b.sem,ang:0,v:1,dura:1.5})}
  e.pang=e.ang;est.borrados.push(e);B.e=e;B.estado="lucha";B.fase=1;B.t=0;B.cdAtq=J.nace+1;B.cdBor=3;B.cdOlv=5;B.cdSil=6;B.cdLlama=4;B.cdSalto=6;B.accion=null;
- est.aviso={txt:"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
+ est.aviso={txt:d.aviso||"El Heraldo del Umbral acude a la llamada.",n:est.n};est.obj.ver++}
+/* LA BRECHA (2026-12-11): el Heraldo viene por orden del director, sin círculo que pisar, las veces que haga falta. o = {x,y,vida,aviso} */
+function acude(est,o){const J=RTR.JEFES.heraldo;est.avisos=est.avisos||[];
+ est.jefe={d:{tipo:"heraldo",x:o.x,y:o.y,r:0,fijo:1,vida:o.vida||1,aviso:o.aviso||"",texto:""},J,estado:"oculto",e:null,fase:1,t:0};llama(est);return est.jefe.e}
 /* ---------- daño al héroe ---------- */
 function golpea(est,imp,ap,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0;let her=RTC.heridasHeroe(est,imp,(7-J.cal)/6,ap);
  if(her&&sw){let n=0;for(let i=0;i<her;i++)if(!(est.azar()<sw))n++;her=n}   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
- if(her){const dn=RTB.recibe(est,est.jefe.e||null,Math.round(her*J.dano*(1-(h.kPiel||0))*10)/10);h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
+ if(her){const dn=RTB.recibe(est,est.jefe.e||null,Math.round(her*J.dano*(est.kDano||1)*(1-(h.kPiel||0))*10)/10);h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),est.jefe.e?Math.hypot(est.jefe.e.x-h.x,est.jefe.e.y-h.y)-est.jefe.e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"evitado","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return her}
 /* ¿el héroe está dentro del aviso? */
@@ -97,5 +100,5 @@ function prisa(est,b){const B=est.jefe;if(!B||B.estado!=="lucha"||!B.e||b===B.e)
 /* para la interfaz: su barra de vida, y su línea en la lista de objetivos y en la hoja final */
 function modelo(est){const B=est.jefe;if(!B||B.estado==="oculto")return null;
  return{estado:B.estado,nombre:B.J.nombre,texto:B.d.texto||"Llama al Heraldo",hp:B.e?Math.max(0,B.e.hp):0,hpMax:B.e?B.e.hpMax:1,fase:B.fase}}
-return{inicia,paso,prisa,modelo};
+return{inicia,paso,prisa,modelo,acude};
 })();

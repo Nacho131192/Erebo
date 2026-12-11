@@ -24,6 +24,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - Regenerar: `py src/template/build.py` (en Windows es `py`; en Linux `python3`).
 - **Los arreglos van en la plantilla y después se regenera.**
 - **La Puerta del hub abre el motor en tiempo real** (`#exped`). Desde el 2026-12-11 sin selector de mapas: siempre «Más allá del Muro» (carta de ruta); «¿Quién parte?» y «Expedición» en un pergamino sobre la lámina del hub (`ruta.js`). Las Ruinas de prueba solo viven para las pruebas (`tools/ruinas-prueba.json`).
+- **La Brecha del hub** (2026-12-11): oleadas sin fin sobre el mismo motor y la misma vista `#exped`, con otro director (`rt-brecha.js`, `brecha.js`, `rt-pintura-brecha.js`; patio `rt-brecha.json`, escrito por `tools/brecha-mapa.mjs`). Pruebas: `node tools/prueba-brecha.mjs`.
 - Vistas: `#hub` (Varek's Hold, primera pantalla) y sus lugares: Taberna, Tienda, Herrería, Puerto, Muro, Filo y `#exped`. Navegación `NAV("hub"|…)`. Héroes: solo desde la Taberna del hub.
 - **El sistema de juego se está rediseñando** (Nacho, 2026-12-10). Fuera de main: el tablero virtual (`#tv`, 2026-12-09) y la Mesa de juego (`#panel`) con su tablero táctico, la página de misión (`#mis`), el mapa de misiones (`#home`) y el selector de campañas (`#camp`) (2026-12-10). Todo sigue en la rama `motor-tablero-por-turnos`. Las láminas del selector de campañas **se conservan** en el repo aunque nada las cargue (dónde están: `docs/notas/web-diseno.md`, última sección).
 - Imágenes que **no** van incrustadas: `src/img/**` (al publicar como artefacto hay que subirlas con `files`). El motor en tiempo real se pinta con `src/img/rt/` (`rt-pintura.js`); **sus figuras y decorado salen de Pollinations, nunca dibujados por código**.
@@ -66,7 +67,7 @@ Para buscar algo concreto, usa `grep` sobre `docs/notas/` en vez de leer el arch
 - Seis misiones (en `docs/`; ya no hay página de misión en la web). Jefe de la campaña: el Umbral; su segundo: el **Heraldo**.
 - Objetivo principal: **dos rastros** (no tres). Secundario: **Contener el Olvido**.
 - Dificultades: Principiante, Intermedio, Experto, Legendario, Abisal (bloqueada).
-- `localStorage`: `psn-heroes-v1` (y `psn-heroes-seed`, `psn-heroes-retirados-v1`), `psn-tienda-v1`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real).
+- `localStorage`: `psn-heroes-v1` (y `psn-heroes-seed`, `psn-heroes-retirados-v1`), `psn-tienda-v1`, `psn-filo-v1` (tablón del Filo), `psn-rt-v1` (opciones del motor en tiempo real), `psn-brecha-v1` (libro de la vigilia de la Brecha).
 - Héroes también en **Supabase** (`src/template/nube.js`, tabla `heroes`, entrada con usuario y contraseña en la Taberna; alta por la Edge Function `registro`); detalle en `docs/notas/web-diseno.md` §14.
 
 ## 6. Estado de la sesión y contexto
