@@ -241,3 +241,11 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
 - Datos y reglas en `vigilia.js` (`VIG.D`); frases en `muro-frases.js`. Guardado: `psn-vigilia-v1` y Supabase `public.vigilias` (una fila por jugador, RLS); lo del héroe en `h.vigilia` (viaja con la ficha a `heroes`).
 - El hub pinta el estado del Muro con `img/hub/m-*.png` (`ETAPA` en `hub.js`). La Taberna enseña la insignia del rango.
 - Imágenes: `tools/vigilia-laminas.py` (Pollinations, `flux.2-klein-4b`, ref. `img/muro/sala.jpg`) y `tools/vigilia-montaje.ps1` (quita el blanco, recorta y reduce).
+
+## Intro del juego (2026-12-12)
+
+- **Qué es:** una introducción de nueve láminas con texto de crónica y música, encima del hub, cada vez que se abre el juego. Decisiones de Nacho tomadas en la maqueta `assets/borradores/maqueta-intro/` (boceto, no se sube): narrador (no diálogos), nueve escenas (unos 100 s), música «Vigilia», texto letra a letra, **sin borrón** («alguien a quien nadie recuerda»), avanza sola con «Saltar», título sobre negro.
+- **Archivos:** `src/template/intro.js` (guion `ESCENAS`, música con WebAudio, `INTRO.show()` y `INTRO.salta()`), `intro.css`, láminas `src/img/intro/e1…e9.jpg` (Pollinations `flux.2-klein-4b`; los prompts están en `assets/borradores/maqueta-intro/pintar.py`). Las láminas NO van incrustadas.
+- **Arranque:** pantalla negra con «Comenzar» (hace falta un gesto para que el navegador deje sonar la música) y «Saltar la introducción». Escape la salta. Con `?sinintro` en la dirección no sale (pruebas y capturas), ni con el atajo `#exped`.
+- **Música:** bordón grave (cuatro sierras desafinadas con filtro) y una campana cada 6,4 s; respeta `son` y `vol` de `psn-rt-v1`. Es la de la maqueta; si se cambia por una pista grabada, va en `musica()`.
+- **El nombre vetado no aparece.** El Heraldo se nombra como «un heraldo con una hoz».

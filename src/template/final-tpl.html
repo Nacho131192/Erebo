@@ -62,6 +62,7 @@ html.lock{overflow:hidden}
 %%RT_UI_CSS%%
 %%RUTA_CSS%%
 %%BRECHA_CSS%%
+%%INTRO_CSS%%
 </style>
 
 <div class="view hub" id="hub"></div>
@@ -73,6 +74,7 @@ html.lock{overflow:hidden}
 <div class="view filov" id="filo" hidden></div>
 <div class="view expedv" id="exped" hidden></div>
 <div id="hc" hidden></div>
+<div id="intro" hidden></div>
 
 <script>
 /* Ayudas comunes (antes iban con la Mesa de juego, borrada el 2026-12-09 junto con la página de misión y el selector de campañas). */
@@ -197,7 +199,9 @@ const HCDATA=%%HCDATA%%;
 %%RUTA_JS%%
 %%EXPED_JS%%
 %%BRECHA_JS%%
+%%INTRO_JS%%
 HUB.show();
+INTRO.show();   /* 2026-12-12 (Nacho): la intro, encima del pueblo, cada vez que se abre el juego (no con ?sinintro ni con #exped) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")
 </script>

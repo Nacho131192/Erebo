@@ -1,5 +1,14 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## HECHO (sin commit) · Intro del juego en la web (12-12-2026, portátil)
+- **Nacho:** eligió en la maqueta y pidió meterla en la web con la música: crónica con narrador, nueve escenas, música «Vigilia», texto letra a letra, sin borrón, avanza sola con «Saltar», título sobre negro, cada vez que se abre el juego.
+- **Hecho:** `src/template/intro.js` e `intro.css` (marcadores `%%INTRO_JS%%` y `%%INTRO_CSS%%` en `final-tpl.html` y `build.py`), `<div id="intro">` e `INTRO.show()` tras `HUB.show()`; nueve láminas en `src/img/intro/e1…e9.jpg` (Pollinations; no van incrustadas: al publicar el artefacto hay que subirlas). Música sintetizada con WebAudio dentro de `intro.js` (sin archivo), con el sonido y el volumen de las opciones del motor. Empieza con un botón «Comenzar» (los navegadores no dejan sonar nada antes de un gesto) y «Saltar la introducción»; Escape la salta. No sale con `?sinintro` ni con `#exped`.
+- **Comprobado en el navegador:** arranca, escribe letra a letra, pasa de lámina, Escape vuelve al pueblo, `?sinintro` no la enseña; sin errores de consola. **Sin comprobar:** no la he visto entera hasta el título final ni he oído la música (el navegador de pruebas no da audio).
+- **Pendiente:** que Nacho la vea y la oiga; dos láminas con detalle (los Primordiales salen cinco y el texto dice siete; el pergamino de la última lleva garabatos); música definitiva si no le vale la sintetizada.
+
+## HERALDO · Nacho RECHAZÓ el movimiento (12-12-2026): NO integrarlo en el motor
+- Hoja y GIF en `assets/pruebas/en/` (`heraldo-hoja.png`, `heraldo-movimiento.gif`; 9 × 5 celdas: reposo, andar, siega, conjuro). Nacho: «no me ha gustado nada el movimiento del heraldo, no lo metas en el motor». No dijo qué falla exactamente: preguntárselo antes de repintar. El Heraldo sigue dibujado por código (`rt-dibujo.js`).
+
 ## HECHO Y SUBIDO · Revisión completa de la app, arreglos y limpieza (12-12-2026, portátil)
 - **Nacho:** revisor completo; arreglar los fallos; quitar lo que no tiene función (lista aprobada por él, grupo a grupo).
 - **Arreglado:** el tambaleo ya no acorta la espera del Borrado; con el barrido, los efectos del árbol de «tus N siguientes ataques» y las curas «por golpe» cuentan por ataque y no por enemigo; textos del árbol (Tajo largo, Onda que vuelve, Ki del saurio); alcance de «Pulso de la tierra» en la ficha; parpadeo contra el Heraldo; pasos de más al abrir la hoja de dones; foco al entrar en la expedición; los encargos del Filo vuelven a «todos»; 15 consumibles con el texto de lo que hacen de verdad; README al día.

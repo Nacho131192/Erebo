@@ -14,5 +14,7 @@ out=out.replace("%%RT_BRECHA_JS%%",rd("rt-brecha.js").replace("%%RT_BRECHA%%",rd
 out=out.replace("%%VIGILIA_JS%%",rd("vigilia.js")+"\n"+rd("vigilia-nube.js")+"\n"+rd("muro-frases.js")+"\n"+rd("libro.js")+"\n"+rd("intendencia.js")).replace("%%VIGILIA_CSS%%",rd("vigilia.css"))
 # 2026-12-12 (Nacho, limpieza): fuera traducciones.json (%%TRAD%%) y las listas de ilustraciones del creador de antes (%%HC_ART%%, de src/img/heroes/*.webp,
 # y %%HC_EMB%%, de src/img/razas/ con tools/razas-laminas.py). Las láminas de los doce héroes son archivos aparte en src/img/heroes/diez/.
+# La intro (2026-12-12): el guion y la música sintetizada; sus nueve láminas son archivos aparte en src/img/intro/.
+out=out.replace("%%INTRO_JS%%",rd("intro.js")).replace("%%INTRO_CSS%%",rd("intro.css"))
 open(os.path.join(H,"..","pueblo-sin-nombre.html"),"w",encoding="utf-8",newline="\n").write(out)
 print("ok",len(out))

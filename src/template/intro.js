@@ -1,0 +1,84 @@
+/* INTRO DEL JUEGO (2026-12-12). Maqueta y decisiones de Nacho: assets/borradores/maqueta-intro/ (boceto, no se sube).
+   Crónica con narrador · nueve escenas · música «Vigilia» · texto letra a letra · sin borrón · avanza sola con «Saltar» · título sobre negro ·
+   se ve CADA VEZ que se abre el juego. El nombre vetado no aparece: «alguien a quien nadie recuerda».
+   Láminas: img/intro/e1…e9.jpg (Pollinations, tinta y acuarela; NO van incrustadas). Estilos: intro.css.
+   MÚSICA: sintetizada aquí con WebAudio (un bordón grave y una campana lejana); no hay archivo. Respeta el sonido y el volumen de las
+   opciones del motor (localStorage psn-rt-v1, solo lectura). Los navegadores no dejan sonar nada antes de un gesto: por eso la intro
+   espera a que el jugador pulse «Comenzar».
+   No se enseña con ?sinintro en la dirección (pruebas y capturas) ni con el atajo #exped de las pruebas del motor.
+   API: INTRO.show() · INTRO.salta(). */
+const INTRO=(()=>{
+const ESCENAS=[
+ [1,"Hubo un tiempo en que los Primordiales respondían.","Eran siete, y el mundo tenía forma porque ellos la sostenían."],
+ [2,"Un día dejaron de responder. Nadie sabe por qué.","Donde antes había una voz quedó una herida. Las llamamos Rupturas."],
+ [3,"Cada Ruptura falla a su manera. Pero hay una que no rompe nada.","Solo borra. Primero un nombre. Luego un camino. Luego a quien lo llevaba."],
+ [4,"Contra un muro que nadie construyó se levanta Varek’s Hold.","El Muro vigila. El Mercado cuenta. El Filo paga por lo que no debe constar."],
+ [5,"Al otro lado había un pueblo. Tenía nombre.","Los registros que lo guardaban están en blanco. Y no es un error."],
+ [6,"Las otras Rupturas llevan el nombre de su Primordial. Esta era la de alguien a quien nadie recuerda.","Su nombre fue lo primero que se llevó. La llamamos la Ruptura del Muro."],
+ [7,"De lo que se olvida queda algo. Camina. No tiene rostro.","Los llamamos Borrados."],
+ [8,"Y alguien los guía: un heraldo con una hoz.","Anuncia a quien aguarda en el umbral."],
+ [9,"El Filo busca gente que cruce la Puerta y vuelva. Que recuerde.","Firma aquí. Mientras aún sepas tu nombre."]];
+const SEG=4.6,LETRA=34,DIR="img/intro/";   /* segundos por frase · milisegundos por letra */
+let el=null,vez=0,capa=0,T=[],viva=false;
+const q=s=>el.querySelector(s);
+const luego=(f,ms)=>{const v=vez,id=setTimeout(()=>{if(v===vez)f()},ms);T.push(id);return id};
+const limpia=()=>{T.forEach(clearTimeout);T=[]};
+
+/* ---------- música «Vigilia» ---------- */
+let AC=null,MG=null,lazo=null,osc=[];
+const opcSon=()=>{let son=true,vol=.7;try{const o=JSON.parse(localStorage.getItem("psn-rt-v1")||"{}");if(o&&o.son===false)son=false;if(o&&o.vol!=null)vol=Math.max(0,Math.min(100,+o.vol||0))/100}catch(e){}return{son,vol}};
+const nota=n=>440*Math.pow(2,(n-69)/12);
+function tono(f,t,d,tipo,vol,at,corte){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=tipo;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=corte||2400;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(at||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.1)}
+const campana=(n,t,vol)=>[1,2.01,2.99,4.2].forEach((k,j)=>tono(nota(n)*k,t,5-j,"sine",vol/(j+1.2),.005,6000));
+function soplo(t,d,vol,frec){const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=Math.random()*2-1;
+ const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=frec;f.Q.value=.7;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);s.connect(f);f.connect(g);g.connect(MG);s.start(t)}
+function musica(){const O=opcSon();if(!O.son||!O.vol)return;const K=window.AudioContext||window.webkitAudioContext;if(!K)return;
+ try{AC=AC||new K();if(AC.state==="suspended")AC.resume();
+  MG=AC.createGain();MG.gain.value=0;MG.gain.linearRampToValueAtTime(.9*O.vol,AC.currentTime+2.5);MG.connect(AC.destination);
+  /* el bordón: cuatro sierras desafinadas por un filtro grave */
+  const g=AC.createGain(),f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=260;g.gain.value=0;g.gain.linearRampToValueAtTime(.16,AC.currentTime+4);f.connect(g);g.connect(MG);
+  osc=[0,.07,-.06,12.02].map(d=>{const o=AC.createOscillator();o.type="sawtooth";o.frequency.value=nota(38+d);o.connect(f);o.start();return o});
+  /* la campana: una nota cada 6,4 s, y un soplo de viento cada dos */
+  const esc=[62,65,69,67,62,60,65,57];let k=0,sig=AC.currentTime+.4;
+  lazo=setInterval(()=>{if(!AC||!MG)return;while(sig<AC.currentTime+.5){campana(esc[k++%esc.length],sig,.11);if(k%2)soplo(sig+2,5,.035,500);sig+=6.4}},120)}catch(e){}}
+function calla(){if(lazo){clearInterval(lazo);lazo=null}if(!AC||!MG)return;const g=MG,O=osc;MG=null;osc=[];
+ try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+1.4)}catch(e){}
+ setTimeout(()=>{O.forEach(o=>{try{o.stop()}catch(e){}});try{g.disconnect()}catch(e){}},1600)}
+
+/* ---------- las escenas ---------- */
+/* una frase, letra a letra (entera de golpe si el jugador pide menos movimiento) */
+function escribe(s,txt){if(REDUCE){s.textContent=txt;return}let n=0;const v=vez,id=setInterval(()=>{if(v!==vez){clearInterval(id);return}s.textContent=txt.slice(0,++n);if(n>=txt.length)clearInterval(id)},LETRA);T.push(id)}
+function escena(k){const E=ESCENAS[k];if(!E){titulo();return}
+ const a=q("#inC"+capa),b=q("#inC"+(capa^=1)),dur=(E.length-1)*SEG+1.6,dx=(k%2?-1:1)*1.6,dy=(k%3-1)*1.1;
+ b.style.backgroundImage=`url(${DIR}e${E[0]}.jpg)`;
+ if(REDUCE)b.style.transform="none";
+ else{b.style.transition="none";b.style.transform=`scale(1.02) translate(${-dx}%,${-dy}%)`;b.offsetWidth;b.style.transition=`opacity 1.6s ease, transform ${dur+2}s linear`;b.style.transform=`scale(1.1) translate(${dx}%,${dy}%)`}
+ b.classList.add("on");a.classList.remove("on");q(".inNegro").classList.add("off");
+ if(AC&&MG)try{soplo(AC.currentTime,1.8,.05,1500)}catch(e){}   /* un soplo al pasar de lámina */
+ if(ESCENAS[k+1])new Image().src=DIR+"e"+ESCENAS[k+1][0]+".jpg";   /* la siguiente lámina, ya pedida */
+ const X=q(".inTexto");X.innerHTML="";
+ E.slice(1).forEach((txt,j)=>luego(()=>{[...X.children].forEach(o=>o.classList.add("ida"));const s=document.createElement("span");X.appendChild(s);escribe(s,txt)},j*SEG*1000+900));
+ luego(()=>escena(k+1),dur*1000)}
+function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
+ luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
+function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=false;musica();luego(()=>escena(0),900)}
+/* fuera la intro: se funde y deja el pueblo */
+function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
+ setTimeout(()=>{el.hidden=true;el.innerHTML="";try{HUB.focus()}catch(e){}},950)}
+function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();salta()}
+ else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
+function show(){el=document.getElementById("intro");if(!el)return;
+ if(/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash))return;
+ vez++;viva=false;capa=0;
+ el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
+  <div class="inCentro on" id="inIni"><i>Érebo</i><button class="inBot" id="inEmpezar">Comenzar</button><button class="inLigero" data-in="salta">Saltar la introducción</button></div>
+  <div class="inCentro" id="inFin"><b>El Pueblo Sin Nombre</b><i>Érebo</i><button class="inBot" id="inEntrar" data-in="salta">Entrar en Varek’s Hold</button></div>
+  <button class="inSalta" data-in="salta" hidden>Saltar ›</button>`;
+ el.hidden=false;el.classList.remove("fuera");document.documentElement.classList.add("lock");
+ new Image().src=DIR+"e1.jpg";
+ el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.id==="inEmpezar")empieza();else if(b.dataset.in==="salta")salta()};
+ addEventListener("keydown",tecla,true);
+ try{q("#inEmpezar").focus()}catch(e){}}
+return{show,salta};
+})();
