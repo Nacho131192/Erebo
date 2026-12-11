@@ -32,12 +32,10 @@ ok(usadas.size >= act.length - 2, "se han usado " + usadas.size + " de " + act.l
 /* desde 2026-12-09 los doce héroes tienen árbol propio: un guerrero (forjado) lleva su dote y el oficio común, no la del paladín ni las ramas de otro */
 const g = M.RTH.lista(M.RTC.ficha(M.heroe({arbol: {p: {t1: 3, t2: 1, t3: 1, b1: 3}}})));
 ok(g.some(d => d.arb === "t3") && g.some(d => d.arb === "fg0") && !g.some(d => d.arb === "p0" || d.arb === "b4"), "un guerrero lleva su dote (Poderío combativo) y Segundo aliento, sin nada del paladín");
-/* las doce que faltaban (2026-12-07) */
-ok([...B.RAMAS].every(R => R.N.every(n => !n.pend)), "ya no queda ninguna habilidad sin efecto");
 { const est = M.partida({semilla: 3, ficha: pal({arbol: {p: todo}})}), A = est.arb;
   A.luzB = 10; ok(B.oleada(est, 6) === 3 && A.luzB === 1, "Nombre recordado: con 10 deshechos con luz, una oleada de 6 trae 3 (la mitad como mucho)");
-  ok(Math.abs(B.olvido(est) - .045) < 1e-9, "Contener el Olvido: las oleadas crecen 4,5 puntos menos por don con 3 rangos");
-  est.dones.tiene.push("vida"); ok(Math.abs(M.RTO.masDones(est) - 1.035) < 1e-9, "con un don, las oleadas crecen un 3,5 % en vez de un 8 %");   /* 2026-12-12: DONES.oleadas de 0,15 a 0,08 */
+  ok(Math.abs(B.olvido(est) - .024) < 1e-9, "Contener el Olvido: las oleadas crecen 2,4 puntos menos por don con 3 rangos");
+  est.dones.tiene.push("vida"); ok(Math.abs(M.RTO.masDones(est) - 1.056) < 1e-9, "con un don, las oleadas crecen un 5,6 % en vez de un 8 %");   /* 2026-12-12: DONES.oleadas de 0,15 a 0,08 */
   ok(B.noGasta(est) === true && A.bot === 0, "Reserva de boticario: el primer consumible no se gasta");
   ok(B.pocion(est) === 2 && Math.abs(B.duraCons(est) - 1.4) < 1e-9, "Estómago de hierro: +2 heridas por poción y un 40 % más de duración con 2 rangos");
   ok(B.farol(est) === 1.4 && B.farolVe(est, est.heroe.x + 500, est.heroe.y) && !B.farolVe(est, est.heroe.x + 3000, est.heroe.y), "Farol del vigía: niebla un 40 % más lejos y cofres cercanos a la vista");

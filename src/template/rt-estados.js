@@ -1,5 +1,5 @@
 /* MOTOR EN TIEMPO REAL · ESTADOS Y CONSUMIBLES (fase 6c, 2026-12-03). Encargo: docs/motor-tiempo-real.md, 4.4 y 4.5. Todo DE LA CASA y PROVISIONAL.
-   NO conoce el canvas. Cifras en rt-reglas.js (RTR.ESTADOS, RTR.CONSUMIBLES, RTR.ARCHIVO_ENEMIGOS).
+   NO conoce el canvas. Cifras en rt-reglas.js (RTR.ESTADOS, RTR.CONSUMIBLES).
    ESTADOS (decisión de Nacho: Afligido y Afectado NO existen). Valen para el héroe y para los Borrados; cada uno dura unos segundos:
      Aturdido    no ataca ni usa habilidades. El Borrado se queda quieto; el héroe apenas se arrastra (ESTADOS.aturdidoVel).
      Debilitado  se mueve a la mitad.
@@ -9,11 +9,9 @@
      «Hasta el final de la ronda» = RTR.HABIL.ronda s; «3 rondas» = el triple. Un consumible que aquí no hace nada NO se gasta: avisa y se queda.
    LA BOMBA (2026-12-10, RTR.BOMBA): tecla G, cargas de la expedición (no del héroe de la Taberna). Va sola al Borrado más cercano;
      las mechas (dones) le añaden efectos. API: RTS.lanza(est) · RTS.carga(est) (+1, devuelve si cabía) · RTS.mecha(est,clave) · RTS.alDeshacer(est,e).
-   HABILIDADES DE ENEMIGO ARCHIVADAS (RTR.ARCHIVO_ENEMIGOS): causan estados al héroe. NO las tiene ningún Borrado (decisión de Nacho). Para dársela a uno,
-     se añade su nombre a BORRADOS.x.rg.hab, por ejemplo rg:{…,hab:["Toque del Olvido"]}.
    Deja en el héroe, para rt-combate.js y rt-mundo.js: kEst (velocidad), cAc (daño de más, en tanto por uno), cDef (Defensa de más), cAlc (alcance, en pulgadas).
    API: RTS.inicia(est,ficha) · RTS.paso(est,dt,entrada) · RTS.pone(est,quien,estado,seg) · RTS.tiene(quien,estado) · RTS.quieto(borrado)
-        RTS.velB(est,borrado) · RTS.blancoIA(est) · RTS.alHerir(est,borrado,carga) · RTS.modelo(est). */
+        RTS.velB(est,borrado) · RTS.blancoIA(est) · RTS.modelo(est). */
 const RTS=(()=>{
 const NOM={aturdido:"Aturdido",debilitado:"Debilitado",enfermo:"Enfermo",acobardado:"Acobardado"};
 const TONO={aturdido:"#a0782a",debilitado:"#6b4d30",enfermo:"#3f6b4a",acobardado:"#4b3a6e"};
@@ -44,13 +42,6 @@ function velB(est,e){const E=RTR.ESTADOS;if(e.para||e.aClavo>0||tiene(e,"aturdid
  return k}
 /* a quién persiguen los Borrados: el héroe o, si hay, el señuelo */
 function blancoIA(est){const s=est.cons&&est.cons.sen;if(s){if(!s.ent)return s;if(!s.ent.muerto)return s.ent}return RTB.oculto(est)||est.heroe}   /* árbol · Manto umbrío: van a donde la vieron */
-/* ---------- habilidades de enemigo archivadas ---------- */
-function alHerir(est,e,carga){const L=(e.rg||{}).hab;if(!L)return;const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe;
- for(const n of L){const d=A[n];if(!d||(d.al!=="herir"&&!(d.al==="carga"&&carga)))continue;if(est.azar()<(d.prob||1))pone(est,h,d.estado,d.seg)}}
-function auras(est,dt){const A=RTR.ARCHIVO_ENEMIGOS,h=est.heroe,P=RTR.COMBATE.pulgada;
- for(const e of est.borrados){const L=e.rg&&e.rg.hab;if(!L||e.nace>0||e.muerto||quieto(e))continue;
-  for(const n of L){const d=A[n];if(!d||d.al!=="cerca")continue;e.tHab=e.tHab==null?d.cada*est.azar():e.tHab-dt;
-   if(e.tHab<=0&&Math.hypot(e.x-h.x,e.y-h.y)<=d.alc*P+e.r){e.tHab=d.cada;RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:d.alc*P,tono:"#2a2018",m:160,v:1,dura:.6});pone(est,h,d.estado,d.seg)}}}}
 /* ---------- consumibles ---------- */
 function cinto(src){const out=[null,null,null,null];if(!src||!Array.isArray(src.inv))return out;const I=typeof CONS!=="undefined"?CONS:{};
  src.inv.slice(0,4).forEach((x,i)=>{const n=x&&(I[x.k]?I[x.k].n:x.n);if(n)out[i]={n,id:x.id}});return out}
@@ -67,7 +58,7 @@ function unidad(est,t,incluye){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=in
 /* el punto libre más lejano, hasta «d» unidades, desde (x,y) en la dirección (ux,uy) */
 function libre(est,x,y,ux,uy,d){for(let s=d;s>8;s-=8)if(!RTC.tapado(est,x+ux*s,y+uy*s))return[x+ux*s,y+uy*s];return[x,y]}
 const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono,m:160,v:1,dura:.6});
-function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,E=RTR.ESTADOS,P=C.pulgada,dur=(d.rondas||1)*HB.ronda*RTB.duraCons(est);   /* árbol: Estómago de hierro */
+function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,P=C.pulgada,dur=(d.rondas||1)*HB.ronda*RTB.duraCons(est);   /* árbol: Estómago de hierro */
  const ux=Math.cos(h.ang),uy=Math.sin(h.ang);
  switch(d.k){
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
@@ -100,7 +91,7 @@ function lanza(est){const b=est.bomba,B=RTR.BOMBA,M=B.MECHAS,h=est.heroe,E=RTR.E
  onda(est,t.x,t.y,E.zona*P,b.mechas.length?M[b.mechas[b.mechas.length-1]].tono:B.tono);RTC.son(est,"consumible",h.x,h.y);
  b.n--;b.cd=B.rec;b.ver++}
 function usa(est,i){const c=est.cons,it=c.L[i];if(!it||c.cd>0)return;const d=RTR.CONSUMIBLES[it.n];
- if(!d||d.k==="nada"){nota(est,"aquí no hace nada");return}
+ if(!d){nota(est,"aquí no hace nada");return}   /* 2026-12-12: uno que ya no existe (un héroe guardado que aún lo lleve) se ignora y no se gasta */
  if(!aplica(est,d))return;RTC.son(est,"consumible",est.heroe.x,est.heroe.y);
  RTC.texto(est,est.heroe.x,est.heroe.y-est.heroe.r-56,it.n,"hab");c.cd=RTR.ESTADOS.consRec;if(!RTB.noGasta(est)){c.L[i]=null;gasta(c,it)}c.ver++}   /* árbol: Reserva de boticario y Morral hondo */
 function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBATE;if(!c)return;
@@ -109,7 +100,6 @@ function paso(est,dt,ent){const h=est.heroe,c=est.cons,E=RTR.ESTADOS,C=RTR.COMBA
  /* estados */
  tic(est,h,dt,true);
  for(const e of est.borrados)if(e.st&&!e.muerto)tic(est,e,dt,false);
- auras(est,dt);
  /* elixires */
  let ac=0,es=0,al=0,kv=1;for(const b of c.buffs){b.t-=dt;ac+=b.ac;es+=b.esq;al+=b.alc;if(b.vel)kv*=b.vel}
  if(c.buffs.some(b=>b.t<=0))c.buffs=c.buffs.filter(b=>b.t>0);
@@ -135,7 +125,7 @@ function modelo(est){const c=est.cons,h=est.heroe,b=est.bomba;if(!c||!h)return n
  return{ver:c.ver+"|"+(b?b.ver:0),
   bomba:b?{n:b.mechas.length?"Bomba de "+b.mechas.map(k=>RTR.BOMBA.MECHAS[k].n).join(", ").replace(/, ([^,]*)$/," y $1"):"Bomba de pólvora",cargas:b.n,max:RTR.BOMBA.max,tecla:"G",txt:txtBomba(b),
    tono:b.mechas.length?RTR.BOMBA.MECHAS[b.mechas[b.mechas.length-1]].tono:RTR.BOMBA.tono}:null,
-  L:c.L.map((it,i)=>{if(!it)return null;const d=RTR.CONSUMIBLES[it.n]||{};return{n:it.n,tecla:TECLAS[i],txt:d.txt||"Aquí todavía no tiene efecto.",tono:d.tono||"#6b4d30",nada:!d.k||d.k==="nada"}}),
+  L:c.L.map((it,i)=>{if(!it)return null;const d=RTR.CONSUMIBLES[it.n]||{};return{n:it.n,tecla:TECLAS[i],txt:d.txt||"Aquí todavía no tiene efecto.",tono:d.tono||"#6b4d30",nada:!d.k}}),
   st:Object.keys(NOM).filter(n=>tiene(h,n)).map(n=>({n:NOM[n],t:h.st[n],tono:TONO[n]}))}}
-return{inicia,paso,pone,tiene,quieto,velB,blancoIA,alHerir,modelo,cinto,lanza,carga,mecha,alDeshacer};
+return{inicia,paso,pone,tiene,quieto,velB,blancoIA,modelo,cinto,lanza,carga,mecha,alDeshacer};
 })();

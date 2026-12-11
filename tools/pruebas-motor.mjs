@@ -201,12 +201,11 @@ console.log("\n7b · Dones repetibles y ocho dones nuevos (2026-12-07)");
     prueba("Eco del golpe: de 1000 ataques, entre 12 % y 18 % se repiten", at >= 1000 && dos >= 120 && dos <= 180, dos + " de " + at); }
 }
 
-console.log("\n8 · Reglas apartadas");
+console.log("\n8 · Reglas quitadas");
 {
   const fs = await import("node:fs"), url = new URL("../src/template/equipo-data.json", import.meta.url);
   const txt = fs.readFileSync(url, "utf8");
-  prueba("Ninguna arma del catálogo lleva la regla Peligroso (apartada por Nacho el 5-12-2026)", !/Peligroso/.test(txt));
-  prueba("Peligroso queda guardada en RTR.REGLAS_APARTADAS", !!(R.REGLAS_APARTADAS && R.REGLAS_APARTADAS.Peligroso));
+  prueba("Ninguna arma del catálogo lleva la regla Peligroso (apartada el 5-12-2026 y borrada del motor el 12-12-2026)", !/Peligroso/.test(txt));
 }
 
 console.log("\n9 · El Heraldo (2026-12-05)");
@@ -449,7 +448,7 @@ console.log("\nCofres que vuelven (2026-12-07)");
 console.log("\n13 · Ataque del arma, barrido y tambaleo (Nacho, 12-12-2026)");
 {
   const A = k => M.RTC.arma("x", k).atq;
-  prueba("«A16» es el Ataque del arma y un solo golpe; las fichas antiguas (A1, A3) se leen por la escalera", A("A10") === 10 && A("A16") === 16 && A("A1") === 10 && A("A3") === 16 && M.RTC.arma("x", "A16").a === 1);
+  prueba("«A16» es el Ataque del arma y un solo golpe; las fichas antiguas (A1, A3) se leen por la escalera", A("A10") === 10 && A("A16") === 16 && A("A1") === 10 && A("A3") === 16);
   const D = M.EQ.data, at = it => +it.p.match(/\bA(\d+)/)[1];
   prueba("Todas las armas iniciales y de apoyo tienen Ataque 10", Object.values(D.iniciales).concat(Object.values(D.apoyos)).every(it => at(it) === 10));
   const t5 = Object.values(D.armas).filter(it => it.t === 5).map(at);
@@ -462,19 +461,44 @@ console.log("\n13 · Ataque del arma, barrido y tambaleo (Nacho, 12-12-2026)");
   prueba("Barrido: un tajo a una mano alcanza a 3 enemigos del arco", tajo([{g: "equipo", n: "Espada", k: "A10"}], 6) === 3);
   prueba("Barrido: un tajo a dos manos alcanza a 5", tajo([{g: "equipo", n: "Mandoble de la orden", k: "A10"}], 6) === 5);
   /* tambaleo: el Errante golpeado retrasa su golpe; el Capataz, no */
-  const retraso = tipo => { const e = arena(701, M.heroe({sk: [{g: "equipo", n: "Espada", k: "A10"}]})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
-    const b = pon(e, tipo); b.vel = 0; b.hp = b.hpMax = 1e9; b.cd = 0.5; let antes = null, tras = null;
+  const retraso = (tipo, cd0 = .5) => { const e = arena(701, M.heroe({sk: [{g: "equipo", n: "Espada", k: "A10"}]})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
+    const b = pon(e, tipo); b.vel = 0; b.hp = b.hpMax = 1e9; b.cd = cd0; let antes = null, tras = null;
     for (let i = 0; i < 60 && tras === null; i++) { b.x = h.x + 30; b.y = h.y; antes = b.cd; e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1});
       if ((e.son || []).some(q => q[0] === "tajo")) tras = b.cd; e.son = []; h.inv = 9; }
     return tras - antes; };
   prueba("Tambaleo: un Errante golpeado cuerpo a cuerpo retrasa 0,3 s su golpe", retraso("errante") > .2, retraso("errante").toFixed(2));
   prueba("Tambaleo: al Capataz no le afecta", retraso("capataz") <= 0, retraso("capataz").toFixed(2));
+  /* 2026-12-12: una espera que ya pasaba del tope (9 s) no se acorta: solo corre el paso (−0,03) */
+  prueba("Tambaleo: no acorta una espera larga", retraso("errante", 9) > -.05, retraso("errante", 9).toFixed(2));
+  /* 2026-12-12 · POR ATAQUE, NO POR ENEMIGO: un tajo que barre a tres gasta UN uso de «tus N siguientes ataques» y cura UNA vez lo de «cada golpe» */
+  const barre = (ficha, antes) => { const e = arena(703, M.heroe(ficha)), h = e.heroe; h.ang = 0; h.hpMax = 1000; h.hp = 500; e.arb.hp0 = 1000;
+    const B = [[30, 0], [34, 14], [34, -14]].map(p => { const b = pon(e, "errante", p[0], p[1]); b.vel = 0; b.hp = b.hpMax = 1e6; return b; }); if (antes) antes(e);
+    let hubo = 0; for (let i = 0; i < 60 && !hubo; i++) { B.forEach(b => b.cd = 9); e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1}); hubo = (e.son || []).filter(q => q[0] === "tajo").length; e.son = []; }
+    return {e, hubo, d: B.map(b => Math.round((1e6 - b.hp) * 10) / 10)}; };
+  const mago = {prof: "Mago", arbol: {p: {ar4: 1}}}, sin = barre(mago), evo = barre(mago, e => { e.arb.evo = 3; });
+  prueba("Evocación: un tajo a tres enemigos gasta uno solo de los 3 ataques mejorados", evo.hubo === 1 && evo.e.arb.evo === 2, `quedan ${evo.e.arb.evo}`);
+  prueba("Evocación: el +50 % de ese tajo vale para los tres enemigos", sin.d.every(v => v > 0) && evo.d.every((v, i) => cerca(v, sin.d[i] * 1.5, .11)), `${sin.d.join(" / ")} → ${evo.d.join(" / ")}`);
+  const orco = barre({prof: "Bárbaro", arbol: {p: {s5: 3}}});
+  prueba("Sed de pelea: un tajo a tres enemigos cura una sola vez (1,5 % de 1 000 = 15)", orco.hubo === 1 && orco.d.every(v => v > 0) && cerca(orco.e.heroe.hp, 515, .01), `${orco.e.heroe.hp}`);
   /* Letal solo contra acorazados */
   const dano = (k, tipo) => { const e = arena(702, M.heroe({sk: [{g: "equipo", n: "Espada", k}]})), h = e.heroe; h.ang = 0; h.hp = h.hpMax = 1e9;
     const b = pon(e, tipo); b.vel = 0; b.hp = b.hpMax = 1e6; for (let i = 0; i < 60 && b.hp === 1e6; i++) { b.x = h.x + 30; b.y = h.y; b.cd = 9; e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab: -1}); } return Math.round((1e6 - b.hp) * 10) / 10; };
   prueba("Letal(3): +30 % contra el Capataz y nada contra el Errante", cerca(dano("A10, Letal(3)", "capataz"), Math.round(dano("A10", "capataz") * 1.3 * 10) / 10, .11) && dano("A10, Letal(3)", "errante") === dano("A10", "errante"),
     `Capataz ${dano("A10", "capataz")} → ${dano("A10, Letal(3)", "capataz")}; Errante ${dano("A10", "errante")} → ${dano("A10, Letal(3)", "errante")}`);
   prueba("Un arma de Ataque 30 hace el triple que la inicial", cerca(dano("A30", "errante"), dano("A10", "errante") * 3, .11), `${dano("A10", "errante")} → ${dano("A30", "errante")}`);
+}
+
+console.log("\n14 · Consumibles retirados (Nacho, 12-12-2026)");
+{
+  /* un héroe guardado que aún lleve uno de los tres consumibles borrados: se ignora sin error y no se gasta; los demás siguen valiendo */
+  const f = M.heroe({inv: [{id: "viejo", n: "Café de centinela"}, {id: "pocion", n: "Poción de salud"}]}), e = arena(710, f), h = e.heroe; h.hp = 20;
+  const da = hab => { e.t += M.DT; e.n++; M.RTM.paso(e, M.DT, {x: 0, y: 0, atq: false, hab}); };
+  let roto = ""; try { da(10); } catch (x) { roto = String(x); }
+  const m = M.RTS.modelo(e);
+  prueba("Ya no hay consumibles sin efecto en RTR.CONSUMIBLES", !["Café de centinela", "Elixir del temple", "Aliento de vuelta"].some(n => R.CONSUMIBLES[n]) && Object.values(R.CONSUMIBLES).every(d => d.k && d.k !== "nada"));
+  prueba("Un consumible retirado en el cinturón se ignora sin error y no se gasta", !roto && f.inv.length === 2 && !!e.cons.L[0] && m.L[0].nada === true && h.hp === 20, roto);
+  da(11);
+  prueba("El resto del cinturón sigue funcionando (la Poción de salud cura y se gasta)", h.hp > 20 && f.inv.length === 1 && f.inv[0].id === "viejo", `vida ${h.hp}`);
 }
 
 console.log(`\n${bien} correctas, ${mal} fallos.\n`);

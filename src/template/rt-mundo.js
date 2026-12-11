@@ -28,7 +28,7 @@ function cerca(est,x,y){const F=est.fijo;if(!F)return{w:est.mapa.muros,o:est.dec
 const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const mapa=id=>MAPAS.find(m=>m.id===id)||MAPAS[0];
 function inicia(est,id,f){
- const m=mapa(id),H=RTR.HEROE,x=m.inicio[0],y=m.inicio[1];
+ const m=mapa(id),x=m.inicio[0],y=m.inicio[1];
  est.mapa=m;
  est.heroe=RTC.creaHeroe(f||RTC.ficha(RTR.HEROE_PRUEBA),x,y);
  est.proy=[];est.fx=[];est.bajas=0;est.fin=null;est.opc=est.opc||{auto:false};

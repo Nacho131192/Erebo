@@ -21,7 +21,6 @@ const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 const clave=f=>{const h=f&&f.src;return String((h&&(h.id||h.name))||(f&&f.nombre)||"prueba")};
 const lee=()=>VIGN.get().libro;
 let elige=[],sel=null;   /* provisiones elegidas para bajar y el héroe elegido */
-const hoy=()=>{const d=new Date();return("0"+d.getDate()).slice(-2)+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+d.getFullYear()};
 const dones=L=>{const c=new Map;for(const id of L)c.set(id,(c.get(id)||0)+1);return[...c].map(([id,n])=>((RTR.DONES.L.find(x=>x.id===id)||{}).n||id)+(n>1?" ×"+n:"")).join(", ")};
 
 /* ---------- el pergamino de entrada, sobre la lámina del hub ---------- */
@@ -102,5 +101,5 @@ const DIRECTOR={sinMapa:true,entra,alPaso,alFin:final,
  /* «Dejar la vigilia», desde la pausa: cuenta como caer */
  alSalir(){const est=api&&api.est();if(!est||est.fin){NAV("hub");return}RTBR.abandona(est);api.termina();RTU.cierra();final(est)},
  sale(){clearInterval(espera);RTU.brecha(null);RTU.textos(null)}};
-return{abre(){EXPED.dirige(DIRECTOR);NAV("exped")},libro:lee};
+return{abre(){EXPED.dirige(DIRECTOR);NAV("exped")}};
 })();

@@ -22,7 +22,7 @@ const nivelDe=h=>Math.max(1,Math.min(RTR.NIVEL.max,Math.round(+h.nivel||1)));
 const pDe=h=>(h&&h.arbol&&h.arbol.p)||{};
 const libresDe=h=>Math.max(0,nivelDe(h)-1-RTB.gastados(pDe(h)));
 const P=()=>H.arbol.p,mio=()=>RTB.arbolDe(H),pal=()=>!!mio(),lib=()=>libresDe(H);   /* pal(): tiene árbol de clase propio */
-const dote=()=>RTB.DOTES[mio()]||null,rec=()=>H&&RTB.arbolDe(H)==="orco"?"Rabia":"Poder";
+const dote=()=>RTB.DOTES[mio()]||null,rec=()=>{const a=H&&RTB.arbolDe(H);return a==="orco"?"Rabia":a==="saurio"?"Ki":"Poder"};   /* 2026-12-12: el saurio gasta Ki */
 const TIT={pal:"El juramento del paladín",orco:"La sangre del orco",elfa:"La senda de la exploradora",enana:"La fe de la forja",demonio:"El pacto del Cambio",saurio:"La calma del saurio",rata:"Las tretas de la rata",druida:"El bosque de la bestia",mago:"El taller del gremio",brujo:"La corona olvidada",cuervo:"La canción del cuervo",forjado:"La guardia del Celador"};
 const lanza=n=>!!RTB.ACT[n.id];
 const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
@@ -62,10 +62,9 @@ function ficha(){const n=RTB.ID[sel];
  if(n.t!=="D"&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="menos">Recuperar un punto</button>`);
  if(A&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="barra" aria-pressed="${enB}">${enB?"En la barra · quitar":"Llevar en la barra"}</button>`);
  return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:RTB.NOM_ARB[mio()]||"Dote de clase"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
-  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}${n.pend?`<span class="abSello pend">Aún sin efecto en el juego</span>`:""}
-  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
+  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
   ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}
-  <div class="abAyuda">${n.pend?"Se puede comprar, pero el juego todavía no la aplica: está apuntada para más adelante. ":""}Regla de la casa. Cifras provisionales.</div>`}
+  <div class="abAyuda">Regla de la casa. Cifras provisionales.</div>`}
 function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scrollTop;
  const tec=pal()?`<div class="abTeclas"><span class="abLab">En las teclas</span>${[0,1,2,3].map(i=>T[i]?`<button type="button" class="abTecla" data-aba="tq" data-k="${esc(RTH.clave(T[i]))}" title="Quitar de la tecla ${i+1}"><b>${i+1}</b>${esc(T[i].n)}<i aria-hidden="true">×</i></button>`:`<span class="abTecla vacia"><b>${i+1}</b>libre</span>`).join("")}${dote()&&!T.some(a=>RTH.clave(a)===dote().id)?`<button type="button" class="abTecla fuera" data-aba="tq" data-k="${esc(dote().id)}" title="Llevar la dote en las teclas"><b>+</b>${esc(dote().n)}</button>`:""}</div>`   /* la dote no está dibujada en las ramas: si no va en las teclas, se pone desde aquí */
   :`<div class="abTeclas"><span class="abLab">En las teclas</span><span class="abTecla vacia">Las de combate del oficio común se suman a tu habilidad de clase y tus hechizos.</span></div>`;

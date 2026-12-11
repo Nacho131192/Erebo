@@ -21,7 +21,7 @@ function avanza(e, L, alCrear) { const visto = new Set(e.borrados); let n = 0;
 
 /* ---------- 1 · fórmulas ---------- */
 ok(B.N(1) === 20 && B.N(5) === 30 && B.N(10) === 42 && B.N(20) === 66 && B.N(30) === 90, "Borrados por oleada: 20 en la I, 30 en la V, 42 en la X, 66 en la XX, 90 en la XXX");
-ok(casi(B.kVida(5), 1.6) && casi(B.kVida(10), 2.35) && casi(B.kVida(15), 4.73) && casi(B.kVida(20), 9.51), "vida: × 1,6 en la V, × 2,35 en la X y desde ahí × 1,15 por oleada (× 4,73 en la XV, × 9,51 en la XX)");
+ok(casi(B.kVida(5), 1.48) && casi(B.kVida(10), 2.08) && casi(B.kVida(15), 3.83) && casi(B.kVida(20), 7.06), "vida: × 1,48 en la V, × 2,08 en la X y desde ahí × 1,13 por oleada (× 3,83 en la XV, × 7,06 en la XX)");   /* 2026-12-12 */
 ok(casi(B.kDano(10), 1.72) && casi(B.kDano(20), 3.71) && casi(B.kDano(1), 1), "daño: × 1,72 en la X y × 3,71 en la XX");
 ok(B.segundos(10) === 39 && B.segundos(1) === 28, "una oleada tarda 18 + 0,5 × N segundos en entrar");
 ok(B.mezcla(2).acechador === 0 && B.mezcla(2).capataz === 0 && casi(B.mezcla(3).acechador, .04, 1e-9) && B.mezcla(4).capataz === 0 && casi(B.mezcla(5).capataz, .02, 1e-9), "mezcla: Acechadores desde la III y Capataces desde la V");

@@ -174,7 +174,6 @@ function acepta(hv){const p=ofrecePrueba(hv);if(!p)return false;hv.prueba={id:p.
 /* la ceremonia: solo en la sala. Devuelve el rango nuevo (o 0) */
 function asciende(hv,az){if(!hv||!hv.ascenso)return 0;hv.rango=Math.min(7,hv.ascenso);hv.ascenso=0;hv.prueba=null;hv.abiertas=hv.abiertas.filter(id=>orden(id));presenta(hv,az);return hv.rango}
 /* ================= la Intendencia ================= */
-const item=id=>FORT.find(f=>f.id===id)||PROV.find(p=>p.id===id)||ADORNOS.find(a=>a.id===id);
 /* ¿se puede comprar? → {ok, precio, rango, por} (por: «rango», «ceniza», «tope») */
 function puede(C,id,rH,rC){const f=FORT.find(x=>x.id===id);
  if(f){const n=(C.fort[id]||0);if(n>=f.L.length)return{ok:false,por:"tope"};const N=f.L[n];return N.rango>rC?{ok:false,por:"rango",rango:N.rango,precio:N.precio}:C.ceniza<N.precio?{ok:false,por:"ceniza",precio:N.precio,rango:N.rango}:{ok:true,precio:N.precio,rango:N.rango,nivel:n+1}}
@@ -245,5 +244,5 @@ function cierra(C,hv,res,ctx){ctx=ctx||{};const f=ctx.fecha||hoy(),L=C.libro,cr=
  return inf}
 /* trofeos que no dependen de una vigilia (al ascender en la sala: «Toda la guardia», «Estandarte de la Cerradura») */
 function revisa(C,hvs,quien,f){const L=C.libro,N=[];for(const T of TROFEOS)if(!L.trofeos[T.id]&&T.ok(C,null,hvs)){L.trofeos[T.id]={fecha:f||hoy(),heroe:quien||""};N.push(T);if(T.pared)C.pendiente.trofeos.push(T.id)}return N}
-return{D,ROM,nuevo,lee,heroe,rango,rangoCompania,reparte,ofrecePrueba,presenta,acepta,asciende,parteDe,hoy,fecha,racha,etapa,orden,item,puede,compra,usaAdorno,mods,cierra,revisa};
+return{D,ROM,nuevo,lee,heroe,rango,rangoCompania,reparte,ofrecePrueba,presenta,acepta,asciende,parteDe,hoy,fecha,racha,etapa,orden,puede,compra,usaAdorno,mods,cierra,revisa};
 })();

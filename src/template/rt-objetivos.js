@@ -66,7 +66,7 @@ function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est
   if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
 /* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
 const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5]},
- tope=id=>{const t=TOPE[id][1];return typeof t==="function"?t():t},lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
+ tope=id=>TOPE[id][1],lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
 /* DONES DE PRUEBA: si hay alguno pendiente y no hay oferta abierta, se preparan entre min y max de los que aún no tiene.
    La vista (expedicion.js) ve est.dones.oferta, pausa y enseña la hoja; al elegir llama a RTO.elige. */
 function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=0)return;if(est.sinDones){D.cola=0;return}   /* ruta: zona repetida, sin dones */

@@ -337,7 +337,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,KY,estado:()=>({estado,faltan,error}),
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
- figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG,figDe};
+ figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG};
 })();

@@ -126,29 +126,12 @@
 #tab .fhLed.up em{color:#2f6b3a}
 #tab .fhSep{height:1px;background:var(--fr);margin:3px 0}
 #tab .fhNote{margin:3px 0 0;font-size:12.5px;font-style:italic;color:var(--fi3)}
-#tab .fhChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-#tab .fhChip{position:relative;cursor:default;padding:1px 8px;border:1px solid rgba(75,58,36,.4);border-radius:12px;font-size:13px;color:var(--fi3)}
-#tab .fhChip.on{background:var(--frub);border-color:var(--frub);color:#f8ecd2}
-#tab .fhChip:focus-visible{outline:2px solid var(--frub);outline-offset:1px}
-#tab .fhTip{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:5;width:260px;padding:9px 11px;border-radius:6px;background:#f6ecd6;border:1px solid var(--fi2);box-shadow:0 8px 20px rgba(40,25,10,.35);font-size:14px;line-height:1.35;color:var(--fi);white-space:normal}
-#tab .fhChip:hover .fhTip,#tab .fhChip:focus-visible .fhTip{display:block}
 #tab .fhTabs{display:flex;gap:14px;margin-top:10px;border-bottom:1px solid var(--fr)}
 #tab .fhTabs button{all:unset;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;font:400 14.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:var(--fi3)}
 #tab .fhTabs button small{margin-left:4px;font:600 11px/1 Cinzel,Georgia,serif;color:var(--fi3)}
 #tab .fhTabs button.on{color:var(--frub);border-bottom-color:var(--frub)}
 #tab .fhTabs button:focus-visible{outline:2px solid var(--frub);outline-offset:2px}
 #tab .fhList{flex:1;min-height:0;overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#8a6a3a transparent}
-#tab .fhIt{padding:6px 0;border-bottom:1px solid var(--fr)}
-#tab .fhIt:last-child{border-bottom:0}
-#tab .fhIt>b{font:400 15.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.03em}
-#tab .fhIt>b span{font:italic 13px/1 "IM Fell English",Georgia,serif;color:var(--fi3)}
-#tab .fhIt p{margin:2px 0 0;font-size:14px;line-height:1.32;color:var(--fi2)}
-#tab .fhIt p.nd{font-style:italic;color:var(--fi3)}
-#tab .fhSt .hf-wp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0 0}
-#tab .fhSt .hf-wp>span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:1px solid var(--fr);border-radius:5px;min-width:0;background:rgba(255,250,236,.4)}
-#tab .fhSt .hf-wp small{font:400 10px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--fi3)}
-#tab .fhSt .hf-wp b{font:600 12.5px/1.2 Cinzel,Georgia,serif;color:var(--fi);text-align:center;overflow-wrap:anywhere}
-#tab .fhSt .hf-wp b.no{color:#a8977a}
 #tab .fhFoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--fr)}
 #tab .fhSt .tbNav{display:flex;gap:6px}
 #tab .fhSt .tbNav button{all:unset;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fi2);box-shadow:inset 0 0 0 1px rgba(75,58,36,.45)}
@@ -195,9 +178,6 @@
 #tab .fhDh small{font:400 13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--fi3)}
 #tab .fhDd{margin:7px 0 4px;font-style:italic;font-size:14px;line-height:1.28;color:var(--fi2)}
 #tab .fhDe{margin:0;padding:5px 0;border-top:1px solid var(--fr);border-bottom:1px solid var(--fr);font-size:14.5px;line-height:1.28}
-#tab .fhRg{margin:6px 0 2px;font-size:13.5px;line-height:1.25}
-#tab .fhRg dt{font:400 13.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--frub)}
-#tab .fhRg dd{margin:0 0 5px;color:var(--fi2)}
 #tab .fhD>*{flex-shrink:0}
 #tab .fhDw{margin-top:8px}#tab .fhDw>b{font:400 15px/1 "IM Fell English SC",Georgia,serif}
 #tab .fhReq{margin:5px 0 0;font-size:13px;color:var(--fi3)}
@@ -226,7 +206,6 @@
  #tab .tbBack{top:calc(58px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));font-size:14px}#tab .tbParty{right:max(18px,env(safe-area-inset-right,0px));bottom:12px;padding:7px 12px}
  #tab .tbModal{padding:6px}}
 /* Etiqueta pequeña (la usa la ventana de subida de nivel). */
-#tab .tbLab{font:400 12.5px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:#a99a78}
 
 /* ---------- Aviso de punto de habilidad en la placa del héroe (la ventana de subida de nivel se quitó el 2026-12-08) ---------- */
 #tab .tbPlate em.tbUpB{font:600 13px/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.08em;color:#1a1208;background:linear-gradient(#f3dc9a,#c9a65e);padding:3px 9px;border-radius:999px;box-shadow:0 0 14px rgba(255,207,115,.6);margin-top:2px}

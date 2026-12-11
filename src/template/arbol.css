@@ -51,7 +51,6 @@
 #arbol .abFicha h2{font-family:var(--disp,Cinzel,serif);font-size:19px;margin:0 0 4px;letter-spacing:.06em;color:#2b1d12}
 #arbol .abTipo{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5c4630}
 #arbol .abSello{display:inline-block;font-family:var(--disp,Cinzel,serif);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;margin:8px 6px 0 0;color:#5c4630}
-#arbol .abSello.pend{color:#8a2a35}
 #arbol .abFicha p{margin:10px 0 0}
 #arbol .abPide{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:#5c4630;font-size:15px}
 #arbol .abAyuda{border-top:1px solid rgba(90,60,30,.38);margin-top:14px;padding-top:10px;font-size:14.5px;color:#5c4630}

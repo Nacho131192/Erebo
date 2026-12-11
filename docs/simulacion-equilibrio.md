@@ -1,6 +1,6 @@
 # Simulación de equilibrio del motor
 
-Generado el 11/12/2026, 21:44:22 con `node tools/simulador.mjs 12`: 12 partidas por héroe en cada prueba, semillas distintas. Cifras actuales de `rt-reglas.js`.
+Generado el 11/12/2026, 23:04:56 con `node tools/simulador.mjs 4`: 4 partidas por héroe en cada prueba, semillas distintas. Cifras actuales de `rt-reglas.js`.
 
 **Aviso:** el piloto automático no juega como una persona. Las cifras sirven para comparar héroes, armas y enemigos, no como la dificultad real.
 
@@ -17,9 +17,9 @@ Generado el 11/12/2026, 21:44:22 con `node tools/simulador.mjs 12`: 12 partidas 
 | Arco A1 Penetración 2 · Guerrero (Defensa 9) | Borrado Errante | 1,1 s | 0 / 0 |
 | Arco A1 Penetración 2 · Guerrero (Defensa 9) | Acechador de la Ruptura | 0,3 s | 0 / 0 |
 | Arco A1 Penetración 2 · Guerrero (Defensa 9) | Capataz del Olvido | 3,8 s | 5 / 5 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | Borrado Errante | 2,5 s | 1 / 1 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | Acechador de la Ruptura | 1,2 s | 0 / 0 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | Capataz del Olvido | 5,6 s | 9 / 9 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | Borrado Errante | 2,6 s | 1 / 1 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | Acechador de la Ruptura | 1,3 s | 0 / 0 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | Capataz del Olvido | 5,7 s | 9 / 9 |
 | Arco A1 · Guerrero · nivel 15 | Borrado Errante | 1,0 s | 0 / 0 |
 | Arco A1 · Guerrero · nivel 15 | Acechador de la Ruptura | 0,3 s | 0 / 0 |
 | Arco A1 · Guerrero · nivel 15 | Capataz del Olvido | 3,2 s | 4 / 5 |
@@ -28,21 +28,21 @@ Generado el 11/12/2026, 21:44:22 con `node tools/simulador.mjs 12`: 12 partidas 
 
 | Héroe | Grupo | Lo limpia | Segundos (media) | Bajas (media) |
 |---|---|---|---|---|
-| Arco A1 · Paladín (Defensa 10) | 3 | 100 % | 4,5 s | 3,0 |
-| Arco A1 · Paladín (Defensa 10) | 5 | 100 % | 8,0 s | 5,0 |
-| Arco A1 · Paladín (Defensa 10) | 10 | 67 % | 16,7 s | 9,3 |
-| Arco A1 · Mago (Defensa 3) | 3 | 100 % | 4,5 s | 3,0 |
-| Arco A1 · Mago (Defensa 3) | 5 | 100 % | 8,0 s | 5,0 |
-| Arco A1 · Mago (Defensa 3) | 10 | 50 % | 15,0 s | 8,3 |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 3 | 100 % | 4,5 s | 3,0 |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 5 | 100 % | 8,0 s | 5,0 |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 10 | 67 % | 16,3 s | 9,1 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 3 | 100 % | 4,8 s | 3,0 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 5 | 100 % | 7,3 s | 5,0 |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 10 | 100 % | 11,0 s | 10,0 |
-| Arco A1 · Guerrero · nivel 15 | 3 | 100 % | 3,8 s | 3,0 |
-| Arco A1 · Guerrero · nivel 15 | 5 | 100 % | 6,8 s | 5,0 |
-| Arco A1 · Guerrero · nivel 15 | 10 | 75 % | 15,2 s | 9,6 |
+| Arco A1 · Paladín (Defensa 10) | 3 | 100 % | 4,2 s | 3,0 |
+| Arco A1 · Paladín (Defensa 10) | 5 | 100 % | 6,8 s | 5,0 |
+| Arco A1 · Paladín (Defensa 10) | 10 | 75 % | 16,1 s | 9,3 |
+| Arco A1 · Mago (Defensa 3) | 3 | 100 % | 4,2 s | 3,0 |
+| Arco A1 · Mago (Defensa 3) | 5 | 100 % | 6,8 s | 5,0 |
+| Arco A1 · Mago (Defensa 3) | 10 | 25 % | 14,1 s | 7,8 |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 3 | 100 % | 4,2 s | 3,0 |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 5 | 100 % | 6,8 s | 5,0 |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 10 | 75 % | 15,8 s | 9,3 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 3 | 100 % | 4,4 s | 3,0 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 5 | 100 % | 6,2 s | 5,0 |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 10 | 100 % | 9,9 s | 10,0 |
+| Arco A1 · Guerrero · nivel 15 | 3 | 100 % | 3,6 s | 3,0 |
+| Arco A1 · Guerrero · nivel 15 | 5 | 100 % | 5,8 s | 5,0 |
+| Arco A1 · Guerrero · nivel 15 | 10 | 75 % | 14,8 s | 9,5 |
 
 ## C · Partida entera en las Ruinas de prueba con piloto automático (límite: 15 minutos)
 
@@ -52,26 +52,26 @@ Torre («Resiste junto a la torre»): círculo de 172, 20 s.
 
 | Héroe | Dones al llegar a la torre | Gana | Cae | Supera la torre (de los que llegan) | Duración (media) | Bajas (media) | Dónde cae más |
 |---|---|---|---|---|---|---|---|
-| Arco A1 · Paladín (Defensa 10) | 0 | 42 % | 58 % | 42 % (12) | 1,1 min | 30 | Resiste junto a la torre (7) |
-| Arco A1 · Paladín (Defensa 10) | 3 | 83 % | 17 % | 92 % (12) | 1,3 min | 35 | salida (1) |
-| Arco A1 · Paladín (Defensa 10) | 4 | 83 % | 17 % | 83 % (12) | 1,3 min | 33 | Resiste junto a la torre (2) |
-| Arco A1 · Mago (Defensa 3) | 0 | 33 % | 67 % | 33 % (12) | 1,0 min | 28 | Resiste junto a la torre (8) |
-| Arco A1 · Mago (Defensa 3) | 3 | 42 % | 58 % | 50 % (12) | 1,1 min | 31 | Resiste junto a la torre (6) |
-| Arco A1 · Mago (Defensa 3) | 4 | 25 % | 75 % | 50 % (12) | 1,1 min | 31 | Resiste junto a la torre (6) |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 0 | 42 % | 58 % | 50 % (12) | 1,1 min | 31 | Resiste junto a la torre (6) |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 3 | 67 % | 33 % | 75 % (12) | 1,2 min | 37 | Resiste junto a la torre (3) |
-| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 4 | 42 % | 58 % | 67 % (12) | 1,3 min | 40 | Resiste junto a la torre (4) |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 0 | 17 % | 83 % | 25 % (12) | 0,7 min | 24 | Resiste junto a la torre (9) |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 3 | 50 % | 50 % | 50 % (12) | 0,7 min | 27 | Resiste junto a la torre (6) |
-| Espada A1 · Guerrero (cuerpo a cuerpo) | 4 | 42 % | 58 % | 50 % (12) | 0,7 min | 27 | Resiste junto a la torre (6) |
-| Arco A1 · Guerrero · nivel 15 | 0 | 75 % | 25 % | 75 % (12) | 1,3 min | 38 | Resiste junto a la torre (3) |
-| Arco A1 · Guerrero · nivel 15 | 3 | 83 % | 17 % | 92 % (12) | 1,3 min | 42 | salida (1) |
-| Arco A1 · Guerrero · nivel 15 | 4 | 75 % | 25 % | 92 % (12) | 1,3 min | 44 | salida (2) |
+| Arco A1 · Paladín (Defensa 10) | 0 | 50 % | 50 % | 50 % (4) | 1,2 min | 30 | Resiste junto a la torre (2) |
+| Arco A1 · Paladín (Defensa 10) | 3 | 100 % | 0 % | 100 % (4) | 1,3 min | 35 | — |
+| Arco A1 · Paladín (Defensa 10) | 4 | 100 % | 0 % | 100 % (4) | 1,3 min | 31 | — |
+| Arco A1 · Mago (Defensa 3) | 0 | 50 % | 50 % | 50 % (4) | 1,1 min | 28 | Resiste junto a la torre (2) |
+| Arco A1 · Mago (Defensa 3) | 3 | 25 % | 75 % | 25 % (4) | 1,1 min | 29 | Resiste junto a la torre (3) |
+| Arco A1 · Mago (Defensa 3) | 4 | 25 % | 75 % | 50 % (4) | 1,1 min | 31 | Resiste junto a la torre (2) |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 0 | 75 % | 25 % | 75 % (4) | 1,2 min | 29 | Resiste junto a la torre (1) |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 3 | 75 % | 25 % | 75 % (4) | 1,2 min | 33 | Resiste junto a la torre (1) |
+| Arco A1 Penetración 2 · Guerrero (Defensa 9) | 4 | 50 % | 50 % | 50 % (4) | 1,2 min | 36 | Resiste junto a la torre (2) |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 0 | 0 % | 100 % | 0 % (4) | 0,6 min | 26 | Resiste junto a la torre (4) |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 3 | 75 % | 25 % | 75 % (4) | 0,8 min | 29 | Resiste junto a la torre (1) |
+| Espada A1 · Guerrero (cuerpo a cuerpo) | 4 | 50 % | 50 % | 75 % (4) | 0,8 min | 30 | salida (1) |
+| Arco A1 · Guerrero · nivel 15 | 0 | 100 % | 0 % | 100 % (4) | 1,2 min | 35 | — |
+| Arco A1 · Guerrero · nivel 15 | 3 | 75 % | 25 % | 100 % (4) | 1,2 min | 41 | salida (1) |
+| Arco A1 · Guerrero · nivel 15 | 4 | 75 % | 25 % | 100 % (4) | 1,3 min | 43 | salida (1) |
 
 **Quién le quita la vida al héroe en la partida entera** (parte del daño recibido, todos los héroes juntos):
 
-- Borrado Errante: 41 %
-- Capataz del Olvido: 39 %
-- Acechador de la Ruptura: 21 %
+- Borrado Errante: 47 %
+- Capataz del Olvido: 34 %
+- Acechador de la Ruptura: 19 %
 
-Tiempo de cálculo: 67 s.
+Tiempo de cálculo: 22 s.

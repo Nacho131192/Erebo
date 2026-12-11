@@ -49,7 +49,6 @@ const RTR={
   barrido:[3,5],
   tambaleo:.3,    /* un Borrado golpeado cuerpo a cuerpo retrasa esto su siguiente golpe (no el Capataz ni el Heraldo) */
   herida:10,      /* «un golpe base»: el Ataque de un héroe de nivel 1. Las habilidades del árbol, la bomba y las curas se miden en golpes de estos (10 puntos) */
-  danoEnemigo:5,  /* daño de la regla apartada Peligroso */
   ataqueEnemigo:2,/* Ataque de un enemigo que no diga el suyo */
   velAtqEnemigo:.67, /* golpes por segundo de un enemigo que no diga los suyos (uno cada 1,5 s); cada espera se elige al azar entre el 85 % y el 115 % */
   arco:120,       /* grados del arco en el que pega el héroe CUERPO A CUERPO, centrado hacia donde mira. A distancia no hay arco */
@@ -159,7 +158,9 @@ const RTR={
   vinoDura:2,         /* …durante estos segundos */
   consRec:1           /* segundos entre un consumible y el siguiente */
  },
- /* Los 18 consumibles del catálogo (las bombas se quitaron el 2026-12-10: ahora es la bomba de la expedición, RTR.BOMBA). k: lo que hace (lo interpreta rt-estados.js); «nada» = aquí no tiene efecto y NO se gasta.
+ /* Los 15 consumibles del catálogo (las bombas se quitaron el 2026-12-10: ahora es la bomba de la expedición, RTR.BOMBA). k: lo que hace (lo interpreta rt-estados.js).
+    2026-12-12 (Nacho): fuera los tres que aquí no hacían nada (Café de centinela, Elixir del temple, Aliento de vuelta). Un consumible que no esté en esta tabla
+    (un héroe guardado que aún lleve uno de esos) se ignora: avisa «aquí no hace nada» y NO se gasta.
     alc: alcance en pulgadas (va solo al Borrado más cercano); rondas: cuántas «rondas» de RTR.HABIL.ronda segundos dura (1 si no se dice). */
  CONSUMIBLES:{
   "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de daño durante 8 s."},
@@ -167,17 +168,14 @@ const RTR={
   "Savia de roca":{k:"mejora",esq:1,tono:"#6b4d30",txt:"Defensa +4 durante 8 s."},
   "Elixir del halcón":{k:"mejora",masAlc:6,tono:"#a0782a",txt:"+6″ de alcance durante 8 s."},
   "Vino del vencedor":{k:"vino",tono:"#8a1c12",txt:"El próximo Borrado que deshagas en 8 s te da un acelerón de 2 s."},
-  "Café de centinela":{k:"nada",txt:"Aquí no hay fatiga: no tiene efecto en la expedición."},
-  "Elixir del temple":{k:"nada",txt:"Aquí no hay tiradas de atributo: no tiene efecto en la expedición."},
   "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"Defensa +8 durante 8 s."},
   "Elixir del vendaval":{k:"mejora",vel:1.4,tono:"#3f6b4a",txt:"Un 40 % más rápido durante 8 s."},
   "Poción curativa":{k:"limpia",tono:"#3f6b4a",txt:"Pierdes todos tus estados."},
   "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6″ más allá, hacia donde miras."},
   "Miel de medianoche":{k:"poder",n:3,txt:"Recuperas 3 de Poder."},
-  "Poción de maná":{k:"poder",n:2,txt:"Recuperas 2 de Poder (en el tablero, una ficha de hechizo)."},
+  "Poción de maná":{k:"poder",n:2,txt:"Recuperas 2 de Poder."},
   "Poción de salud":{k:"cura",n:3,txt:"Recuperas 30 puntos de vida."},
-  "Aliento de vuelta":{k:"nada",txt:"No hay compañeros que reanimar: no tiene efecto en la expedición."},
-  "Gran poción de maná":{k:"poder",n:4,txt:"Recuperas 4 de Poder (en el tablero, dos fichas de hechizo)."},
+  "Gran poción de maná":{k:"poder",n:4,txt:"Recuperas 4 de Poder."},
   "Néctar del largo reposo":{k:"poder",n:6,txt:"Recuperas 6 de Poder."},
   "Gran poción de salud":{k:"cura",n:6,txt:"Recuperas 60 puntos de vida."}
  },
@@ -194,27 +192,8 @@ const RTR={
    zumbido:{n:"zumbido",tono:"#a0782a",seg:2,txt:"Aturde 2 s"},
    bilis:{n:"bilis",tono:"#3f6b4a",txt:"deja Enfermos 6 s (veneno)"},
    trueno:{n:"trueno",tono:"#4b3a6e",empuja:6,txt:"empuja 6″"}}},
- /* HABILIDADES DE ENEMIGO ARCHIVADAS (encargo de Nacho, 2026-12-03): inventadas por Claude, causan estados al héroe y NO LAS TIENE NADIE.
-    Para dársela a un Borrado: añadir hab:["nombre"] a su rg (arriba, en BORRADOS). al: "herir" (cuando le hace daño), "carga" (cuando le hace daño
-    cargando) o "cerca" (cada «cada» segundos, si el héroe está a «alc» pulgadas). prob: probabilidad; seg: duración (si falta, la de ESTADOS). */
- /* REGLAS APARTADAS (Nacho, 2026-12-05): reglas que NO se usan en el juego de momento. Se guardan aquí por si se recuperan más adelante.
-    Peligroso: la tenía solo el Fusil sobrecargado («30", A3, PA(1), Peligroso»); se le quitó. En el tablero: «si sacas algún 1 al impactar, sufres
-    1 herida (máximo 1 por ataque)». En tiempo real se aplicaba en cada ráfaga (el 42 % de las de 3 balas) y quitaba unos 2,3 de vida por segundo
-    disparando sin parar: un héroe de 90 moría solo en unos 40 s. El código sigue en rt-combate.js (peligro()), pero ningún arma la lleva.
-    Si se recupera, la propuesta era: como mucho una herida cada ronda (8 s). */
- REGLAS_APARTADAS:{
-  "Peligroso":{arma:"Fusil sobrecargado",txt:"Si sacas algún 1 al impactar, sufres 1 herida (máximo 1 por ataque).",motivo:"Hacía demasiado daño al propio héroe en tiempo real."}
- },
- ARCHIVO_ENEMIGOS:{
-  "Toque del Olvido":{al:"herir",prob:1/3,estado:"debilitado",txt:"Al herir al héroe, una de cada tres veces lo deja Debilitado 6 s."},
-  "Mazazo sordo":{al:"carga",prob:1,estado:"aturdido",seg:1.5,txt:"Si hiere al héroe cargando, lo deja Aturdido 1,5 s."},
-  "Aliento de moho":{al:"herir",prob:1/3,estado:"enfermo",txt:"Al herir al héroe, una de cada tres veces lo deja Enfermo 9 s."},
-  "Grito hueco":{al:"cerca",cada:12,alc:4,estado:"aturdido",seg:1,txt:"Cada 12 s, si el héroe está a 4″ o menos, lo deja Aturdido 1 s."},
-  "Lodo de ceniza":{al:"cerca",cada:10,alc:3,estado:"debilitado",seg:4,txt:"Cada 10 s, si el héroe está a 3″ o menos, lo deja Debilitado 4 s."}
- },
  /* FASE 7 (2026-12-03): JEFES. Todo DE LA CASA y PROVISIONAL. Cómo se usa: rt-jefe.js.
-    El Heraldo del Umbral con la ficha de EXPERTO (la de la misión 1; docs/ejercito-borrados-es.md, tabla 3). Las otras dificultades van en «dificultades»,
-    para cuando el motor tenga selector de dificultad: hoy NO se usan. */
+    El Heraldo del Umbral con la ficha de EXPERTO (la de la misión 1; docs/ejercito-borrados-es.md, tabla 3). */
  JEFES:{
   heraldo:{nombre:"Heraldo del Umbral",asp:"jefe:heraldo",
    /* ATRIBUTOS (2026-12-11, Nacho): los mismos siete que el héroe y los Borrados. Con el arma inicial (Ataque 10) cada golpe le quita 7,7:
@@ -240,9 +219,7 @@ const RTR={
    olvido:{alc:12,ancho:88,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
    silencio:{r:18,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
-   salto:{cada:9,dist:7},                                 /* fase 3: reaparece a 7″ del héroe */
-   /* las otras dificultades (hoy NO se usan): Vida y Ataque de cada una */
-   dificultades:{principiante:{vida:240,ataque:16},intermedio:{vida:300,ataque:20},experto:{vida:360,ataque:24},legendario:{vida:420,ataque:30},abisal:{vida:600,ataque:40}}}
+   salto:{cada:9,dist:7}}                                 /* fase 3: reaparece a 7″ del héroe */
  },
  /* FASE 8 (2026-12-04) · COFRES Y RECOMPENSAS. Todo DE LA CASA y PROVISIONAL: se ajusta jugando (fase 10 del plan). */
  COFRES:{
@@ -378,8 +355,11 @@ const RTR={
     × 1,15 y × 1,08 por oleada (simulado para que el héroe medio, nivel 25-30, dure unos 35 minutos); 70 % por la muralla; furia del 15 %. */
  BRECHA:{
   n0:20, crece:.12,           /* Borrados de la oleada I y cuánto crece cada oleada (recto) */
-  vida:.15, dano:.08,         /* por oleada, hasta la oleada «lx» */
-  lx:10, vidaK:1.15, danoK:1.08,   /* desde «lx», cada oleada multiplica la vida y el daño de la anterior */
+  /* 2026-12-12: vida .15 → .12 y vidaK 1.15 → 1.13. Con las armas nuevas (el tier V hace × 3, no × 8) la curva de antes dejaba a todos dos o tres
+     oleadas más atrás. Medido con tools/sim-brecha.mjs (8 partidas, mismo piloto) contra el motor con el que se ajustó la curva:
+     marcas de antes II · VIII · IX · XIV · XIX (niveles 1, 8, 15, 27 y 50); ahora II · IV · VIII · XIII · XIX. */
+  vida:.12, dano:.08,         /* por oleada, hasta la oleada «lx» */
+  lx:10, vidaK:1.13, danoK:1.08,   /* desde «lx», cada oleada multiplica la vida y el daño de la anterior */
   entra:[18,.5],              /* una oleada tarda 18 + 0,5 × N segundos en entrar */
   grupo:3,                    /* cada tantos Borrados se elige otra entrada */
   muralla:.7,                 /* parte que entra por las brechas de la muralla (a partes iguales entre las abiertas) */

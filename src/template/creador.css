@@ -14,7 +14,6 @@
 #hc .hcfit{position:relative;z-index:1;animation:hc-in .35s cubic-bezier(.2,.9,.3,1)}
 @keyframes hc-fade{from{opacity:0}}
 @keyframes hc-in{from{opacity:0;transform:translateY(10px)}}
-#hc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- escenario ---------- */
 #hc .stage{position:absolute;left:0;top:0;width:1360px;height:800px;transform-origin:0 0;display:grid;isolation:isolate;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);}
@@ -36,7 +35,6 @@
 #hc .xb:hover{color:var(--rub);border-color:var(--rub)}
 
 /* botones de regla (abren la ventanita) */
-#hc .htg{border:0;background:none;padding:0;cursor:help;color:inherit;font:inherit}
 
 /* nombre a pluma con dado, sello de lacre y botón de tampón (del creador anterior) */
 #hc .nm label{display:block;font:13px var(--sc);letter-spacing:.24em;color:var(--ink3)}
@@ -54,13 +52,6 @@
 #hc .btn.hseal:hover:not(:disabled){color:#fff0dc;transform:rotate(-10deg) scale(1.05)}
 #hc .btn.hseal:disabled{cursor:not-allowed;filter:grayscale(1) brightness(1.2);opacity:.55}
 
-/* ---------- ventanita: nota clavada ---------- */
-#hc #pop{position:absolute;z-index:30;width:310px;padding:20px 16px 14px;background:#f7eed8;border:1px solid rgba(90,62,28,.35);box-shadow:0 8px 16px rgba(40,20,5,.3);transform:rotate(-1deg);animation:hc-pop .18s ease-out}
-#hc #pop::before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--lacre);box-shadow:0 2px 3px rgba(0,0,0,.35)}
-@keyframes hc-pop{from{opacity:0;transform:rotate(-1deg) translateY(4px)}}
-#hc #pop b{display:block;font:400 19px/1.15 var(--body);color:var(--ink)}
-#hc #pop em{display:block;font:italic 13.5px var(--body);color:var(--ink3);margin-top:1px}
-#hc #pop p{margin:6px 0 0;font:15px/1.4 var(--body);color:var(--ink2)}
 
 /* ---------- imagen completa y sellado ---------- */
 #hc .zoom{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(10,12,20,.72);cursor:zoom-out;animation:hc-fade .2s}
@@ -99,10 +90,6 @@
 #hc .dz-c.sel::after{content:"";position:absolute;right:10px;top:-8px;width:17px;height:17px;border-radius:50%;background:var(--lacre);box-shadow:0 3px 4px rgba(0,0,0,.35)}
 #hc .dz-c.ya .bu,#hc .dz-c.ya b,#hc .dz-c.ya small{opacity:.55}
 #hc .dz-c.ya i{color:var(--verd)}
-#hc .dz-c.pronto{cursor:default;opacity:.8;background:repeating-linear-gradient(-45deg,rgba(232,214,176,.45) 0 8px,rgba(222,202,160,.45) 8px 16px);box-shadow:0 0 0 1px rgba(90,62,28,.18)}
-#hc .dz-c.pronto .bu{display:grid;place-items:center;background:rgba(255,250,236,.3)}
-#hc .dz-c.pronto .bu::after{content:"?";font:400 34px var(--sc);color:rgba(90,62,28,.45)}
-#hc .dz-c.pronto i{color:var(--ink3)}
 
 #hc .dz-hoja{position:absolute;left:622px;top:128px;right:98px;bottom:66px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;transform:rotate(.35deg)}
 #hc .dz-lam{display:flex;flex-direction:column;min-height:0}
@@ -121,8 +108,6 @@
 #hc .dz-dl dd{margin:0}
 #hc .dz-dl dd small{display:block;font:italic 14px var(--body);color:var(--ink3)}
 #hc .dz-dl .vd{font:600 24px/1 var(--num);font-variant-numeric:lining-nums;color:var(--rub)}
-#hc .dz-dl .htg{font:15.5px var(--sc);letter-spacing:.04em;color:var(--ink2);border-bottom:1px dotted rgba(90,62,28,.6)}
-#hc .dz-dl .htg[aria-expanded=true],#hc .dz-dl .htg:hover{color:var(--rub);border-bottom-color:var(--rub)}
 #hc .dz-dat .aviso{margin:18px 0 0;font:italic 15.5px var(--body);color:var(--rub)}
 #hc .dz-hoja .hseal{position:absolute;right:-30px;bottom:-34px;width:104px;height:104px;font-size:15px}
 #hc .dz>.xb{right:66px;top:48px;left:auto}

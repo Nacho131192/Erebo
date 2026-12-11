@@ -43,3 +43,14 @@ tools/seguimiento.py           genera los PDF (Python puro; no se pudieron insta
 **Seguimiento (2026-11-20, petición de Nacho):** la hoja de ruta y la lista de revisión son PDF editables: Nacho marca las casillas y escribe en los recuadros. Antes de tocarlos, `py tools/seguimiento.py leer` copia sus marcas y textos a los `.json`; después se editan los `.json` (añadir puntos, `"done": true` para tacharlos, que salen en gris y tachados) y `py tools/seguimiento.py` los regenera, leyendo antes los PDF para no perder nada. Siempre llevan el aviso de «documento vivo». Cuando surja una duda de reglas que Nacho quiera consultar, se añade a `pendiente-revision.json`; cuando se termine un punto de la hoja de ruta, se marca en `hoja-de-ruta.json`.
 
 
+
+## Revisión completa y limpieza (2026-12-12)
+
+Nacho pidió un revisor completo de la app y decidió, grupo a grupo, qué se eliminaba.
+
+- **Motor:** fuera `RTU.elige`, `RTU.fin` y sus estilos; `bAcC`, `bDef`, `bAp`, `bExtra`; el campo `at`, `w.a`, `w.reglas`, `e.pen`; la regla Peligroso (`peligro()`, `REGLAS_APARTADAS`); `ARCHIVO_ENEMIGOS`, `RTS.alHerir` y `auras`; `JEFES.heraldo.dificultades`; el sonido «hechizo»; `RTB.modelo` y `PEND`; unas 35 exportaciones sin uso. **Se queda** el dibujo por código de reserva de `rt-dibujo.js` (decisión de Nacho) y, por usarse, `RTU.BLOT`, `RTU.HICO` y `EXPED.build`.
+- **Pueblo y creador:** fuera la ficha del tablero de `final-tpl.html` (`hfMake` y compañía, `HF_*`, `hfWeapon`), `traducciones.json` con `esN`, el glosario `RG` del creador y sus ventanitas, el aviso de girar el móvil (`#rotOv`), la sección `reglas` de `equipo-data.json` (los textos salen de `equipo.js`), casi todo `heroes-data.json` (quedan las clases y las 11 razas que se ofrecen). Los doce héroes del creador salen idénticos antes y después. `rgNom` se queda (da formato a «Guardia 3»).
+- **Consumibles:** fuera Café de centinela, Elixir del temple y Aliento de vuelta. Un héroe guardado que aún lleve uno lo ve como «Ya no existe: solo se puede eliminar» y la expedición lo ignora. Los 15 restantes dicen lo que hacen en el motor.
+- **Imágenes (245):** `src/img/heroes/*.webp` (168; se queda `heroes/diez/`), `src/img/razas/` (46), cuatro de `ficha/`, `tablero/`, `boton/`, `mapa/` y diez de `ui/` (se queda `trazo.png`). Las láminas del selector de campañas ya no están en main: historial de git o rama `motor-tablero-por-turnos`.
+- **Fuera de la app:** cinco scripts de `tools/` que nadie nombraba, `legacy/` y lo que había en git de `assets/`.
+- **Herramientas que ya no pueden funcionar** (sin decidir): `tools/traducciones.py`, `tools/equipo.py` (si se lanzara, devolvería al catálogo los textos viejos), `tools/ficha-mision-laminas.py`, `tools/razas-laminas.py`.

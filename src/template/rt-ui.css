@@ -68,19 +68,12 @@
 #exped .rtVol{width:calc(var(--u)*20);margin:0;accent-color:#7a1f14;cursor:pointer}
 #exped .rtCas[aria-checked="false"]+.rtVol{opacity:.35}
 /* elección de héroe */
-#exped .rtVelo[data-modo="elige"]{background:radial-gradient(ellipse at 50% 50%,rgba(38,26,12,.5),rgba(20,13,6,.82))}
-#exped .rtLista{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);width:100%;max-height:calc(var(--u)*39);overflow:auto}
-#exped .rtHer{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:calc(var(--u)*.8) 0 calc(var(--u)*2);color:var(--tinta);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%237a1f14'/%3E%3C/svg%3E") center bottom/0% calc(var(--u)*1.3) no-repeat;transition:background-size .25s,color .2s}
-#exped .rtHer:hover,#exped .rtHer:focus-visible{color:#7a1f14;background-size:78% calc(var(--u)*1.3)}
-#exped .rtHer b{display:block;font:700 calc(var(--u)*4.7)/1.1 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
-#exped .rtHer i{display:block;margin-top:calc(var(--u)*.5);font:italic calc(var(--u)*3)/1.25 "IM Fell English",Georgia,serif;opacity:.82}
-#exped .rtHer small{display:block;margin:calc(var(--u)*.4) auto 0;max-width:none;font:400 calc(var(--u)*2.45)/1.3 "IM Fell English",Georgia,serif;opacity:.68}
 #exped .rtLink.rtMen{font-size:calc(var(--u)*3.5);background-size:0% calc(var(--u)*1.5)}
 #exped .rtLink.rtMen:hover,#exped .rtLink.rtMen:focus-visible{background-size:100% calc(var(--u)*1.5)}
 /* hoja final */
 #exped .rtRes{margin:0;font:400 calc(var(--u)*3.7)/1.55 "IM Fell English",Georgia,serif}
 #exped .rtRes b{font:400 calc(var(--u)*4.3)/1 "IM Fell English SC",Georgia,serif;color:#7a1f14}
-@media (prefers-reduced-motion:reduce){#exped .rtVR,#exped .rtAsp,#exped .rtHer{transition:none}#exped .rtVida.poca .rtVR{animation:none}}
+@media (prefers-reduced-motion:reduce){#exped .rtVR,#exped .rtAsp{transition:none}#exped .rtVida.poca .rtVR{animation:none}}
 /* ---------- fase 4: objetivos, avisos y hoja final ---------- */
 /* lista de objetivos: a tinta sobre el papel, bajo el control de pausa */
 #exped .rtObj{position:absolute;right:max(22px,env(safe-area-inset-right,0px));top:calc(max(12px,env(safe-area-inset-top,0px)) + 70px);width:430px;pointer-events:none;text-align:right;color:var(--tinta);text-shadow:0 0 9px #ecdfc2,0 0 3px #ecdfc2}
@@ -99,13 +92,6 @@
 #exped .rtVelo[data-modo="fin"] .rtHojaIn{inset:17% 12% 13%;gap:calc(var(--u)*1.35)}
 #exped .rtVelo[data-modo="fin"] h2{font-size:calc(var(--u)*5.4)}
 #exped .rtVelo[data-modo="fin"] .rtPM{margin:0;font-size:calc(var(--u)*3.1)}
-#exped .rtFin{width:100%}
-#exped .rtFin h3{margin:calc(var(--u)*1) 0 calc(var(--u)*.5);font:400 calc(var(--u)*2.4)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;opacity:.62}
-#exped .rtFin h3:first-child{margin-top:0}
-#exped .rtFin ul{list-style:none;margin:0;padding:0}
-#exped .rtFin li{font:400 calc(var(--u)*3)/1.3 "IM Fell English",Georgia,serif}
-#exped .rtFin li.hecho::before{content:"";display:inline-block;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);margin-right:calc(var(--u)*.8);vertical-align:-10%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13c3 2 5 5 6 8 3-8 7-13 12-18' fill='none' stroke='%237a1f14' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-#exped .rtFin li.no{opacity:.5;font-style:italic}
 #exped .rtVelo[data-modo="fin"] .rtRes{font-size:calc(var(--u)*3.2)}
 #exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*3.6)}
 #exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*5)}
@@ -175,7 +161,6 @@
 @media (prefers-reduced-motion:reduce){#exped .rtJefe .rtJR{transition:none}}
 /* FASE 8 (2026-12-04): encargos en la lista de objetivos (color de su gremio) y recompensa en la hoja final */
 #exped .rtObj li.g-filo{color:#7a1f14}#exped .rtObj li.g-muro{color:#2c4a63}#exped .rtObj li.g-mercado{color:#6b5210}
-#exped .rtFin li b{font:400 calc(var(--u)*2.5)/1 "IM Fell English SC",Georgia,serif;color:#7a1f14;margin-left:calc(var(--u)*.6);white-space:nowrap}
 #exped .rtPremio{width:100%}
 #exped .rtPremio h3{margin:0 0 calc(var(--u)*.5);font:400 calc(var(--u)*2.4)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;opacity:.62}
 #exped .rtPremio p{margin:0;font:400 calc(var(--u)*3)/1.35 "IM Fell English",Georgia,serif}
@@ -184,8 +169,6 @@
 /* la hoja final con encargos y recompensa no cabe entera: la lista de lo cumplido se desplaza dentro de la hoja y el resto se aprieta */
 #exped .rtVelo[data-modo="fin"] .rtHojaIn h2{font-size:calc(var(--u)*5)}
 #exped .rtVelo[data-modo="fin"] .rtHojaIn h2::after{margin-top:calc(var(--u)*.7)}
-#exped .rtVelo[data-modo="fin"] .rtFin{flex:0 1 auto;min-height:calc(var(--u)*12);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(29,21,14,.4) transparent}
-#exped .rtVelo[data-modo="fin"] .rtFin li{font-size:calc(var(--u)*2.7);line-height:1.22}
 #exped .rtVelo[data-modo="fin"] .rtRes,#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*2.8)}
 #exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*4.2);flex:none}
 #exped .rtVelo[data-modo="fin"] .rtPremio,#exped .rtVelo[data-modo="fin"] h2,#exped .rtVelo[data-modo="fin"] .rtPM,#exped .rtVelo[data-modo="fin"] .rtRes{flex:none}

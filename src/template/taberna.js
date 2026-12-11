@@ -14,13 +14,11 @@ const SEATS=[890,680,1100,470,1310],SUELO=738,ALTO=452,PLACA=602;
 const TALLA={paladin:1,orco:1.3,enana:.84,saurio:1.06,elfa:.97,rata:.82,druida:1.12,mago:.95,demonio:1.02,brujo:1,cuervo:.93,forjado:1.16};
 const FIRE=[[405,470,80],[895,462,95],[590,478,55],[1112,478,60],[1302,478,60],[910,112,120],[440,168,95],[1512,216,95]];
 let visto=null;
-let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,tabK="comb",delArm=false;
+let built=false,sc=1,ox=0,oy=0,cur=-1,tT=0,delArm=false;
 const el=()=>document.getElementById("tab");
 const heroes=()=>HS.slice(0,HF_MAX);
 /* Raza en singular para la ficha («Elfos silvanos» → «Elfo silvano»); el dato guardado no cambia. */
 const sing=s=>String(s||"").split(" ").map(w=>/^(los|las)$/i.test(w)?w:/^huestes$/i.test(w)?w.slice(0,-1):w.replace(/([oa])s$/i,"$1")).join(" ");
-/* Las reglas se guardan con su palabra clave inglesa («Defense(+1)»); al jugador se le muestran en español («Defensa (+1)»). */
-const esN=n=>{const r=(typeof TRAD!=="undefined"&&TRAD.reglas&&TRAD.reglas[TRB(n)])||null,v=(String(n).match(/\((.+)\)/)||[])[1];return r&&r.es?r.es+(v?` (${v})`:""):n};
 const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
 /* ---------- Niveles de los héroes (2026-12-01, petición de Nacho; tabla en docs/niveles-heroes.md) ----------
    Nivel máximo 50. XPT[n] = XP total que hace falta para el nivel n. La XP total del héroe es h.xpx (la misión, los cofres y los eventos la suman
@@ -131,7 +129,7 @@ const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"]
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
 const ROM=["","I","II","III","IV","V"];
-const LTABS=[["comb","Combate"]];   /* 2026-12-09 (Nacho, limpieza): fuera las pestañas «Reglas» y «Habilidades» (eran del tablero por turnos) */
+/* 2026-12-09 (Nacho, limpieza): fuera las pestañas «Reglas» y «Habilidades» (eran del tablero por turnos); queda «Combate» (2026-12-12: sin la lista de pestañas ni tabK) */
 let fsel=null,filt="todo",delIt=false;
 const ownK=(o,k)=>o&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 /* Categoría de un objeto del catálogo (equipo-data.json). */
@@ -161,7 +159,8 @@ function putBag(h,n){const b=bagOf(h),x=cat(n);if(x&&x.c==="cons"){const j=b.fin
  const j=b.findIndex(c=>!c);if(j<0)return-1;b[j]={n,q:1};return j}
 const ITEMS_=()=>typeof CONS!=="undefined"?CONS:{};
 const itemKey=n=>{const I=ITEMS_();return Object.keys(I).find(k=>I[k].n===n)||""};
-const itemName=k=>{const I=ITEMS_()[k];return I?I.n:k};
+/* 2026-12-12: una clave que ya no está en el catálogo (un consumible retirado que un héroe guardado aún lleva en el cinturón) no rompe nada: sale como «Consumible retirado» y solo se puede eliminar */
+const itemName=k=>{const I=ownK(ITEMS_(),k);return I?I.n:"Consumible retirado"};
 const beltOf=h=>Array.isArray(h.inv)?h.inv:(h.inv=[]);
 /* Equipo: copia editable de h.eq ya validado. */
 function eqOf(h){const e=EQ.of(h).eq;return{armadura:e.armadura,armas:e.armas.slice(),escudo:e.escudo,anillos:e.anillos.slice(),colgante:e.colgante,atributos:(e.atributos||[]).slice()}}
@@ -213,8 +212,8 @@ function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fs
 /* Qué hace cada regla o aptitud del objeto. */
 /* 2026-12-09 (Nacho): para que la ficha del objeto no haga scroll, las reglas ya no se escriben enteras debajo: cada regla es una
    etiqueta (en la casilla SPE del arma, o en la línea del efecto) y al pulsarla se abre la ventanita flotante con lo que hace (pop()). */
-const rgNom=r=>esN(r).replace(/\s*\((.+)\)\s*$/," $1");   /* «Guardia(3)» → «Guardia 3» */
-function rgTxt(n,r){const a=EQ.reglas(n).find(x=>x.regla===r);if(a&&a.texto)return a.texto;try{return hfExplain({n:r,g:"regla"})||""}catch(e){return""}}
+const rgNom=r=>String(r).replace(/\s*\((.+)\)\s*$/," $1");   /* «Guardia(3)» → «Guardia 3» */
+function rgTxt(n,r){const a=EQ.reglas(n).find(x=>x.regla===r);return a&&a.texto||""}
 const rgChip=(n,r)=>{const t=rgTxt(n,r);return t?`<button type="button" class="fhRc" data-tb="rg" data-k="${esc(r)}" data-n="${esc(n)}" aria-expanded="false">${esc(rgNom(r))}</button>`:`<span class="fhRc nd">${esc(rgNom(r))}</span>`};
 /* Perfil de un arma en cuatro casillas: alcance, ataques, penetración y reglas (estas, pulsables). */
 function perfil(p,n){let rng="",atk="",ap="";const spe=[];
@@ -229,18 +228,18 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
  /* 2026-12-09 (Nacho): fuera el botón «Arma inicial»; el arma se cambia equipando otra desde la mochila. */
  if(sl&&sl.init)return`<div class="fhDh"><span class="fhS t0"><img src="${icon(ico(sl.init[0].n))}" alt=""></span><div><b>${esc(sl.n)}</b><small>Arma inicial · se cambia equipando otra desde la mochila</small></div></div>
   ${sl.init.map(w=>`<div class="fhDw">${sl.init.length>1?`<b>${esc(w.n)}</b>`:""}${perfil(w.k,iniName(w.n))}</div>`).join("")}`;
- const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:(ITEMS_()[(beltOf(h)[fsel.i]||{}).k]||{}).eff||"",tipo:"Consumible"},x=cat(n);
+ const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:"",tipo:"Consumible"},x=cat(n),YA="Ya no existe: solo se puede eliminar";   /* un objeto que ya no está en el catálogo (2026-12-12) */
  let btn="",dis=false,why="",cmp="";
  if(src==="eq"){btn="Quitar";if(freeOf(h)<1){dis=true;why="La mochila está llena"}}
- else if(src==="belt"){btn="A la mochila";if(freeOf(h)<1&&!bagOf(h).some(c=>c&&c.n===n)){dis=true;why="La mochila está llena"}}
- else if(x&&x.c==="cons"){btn="Al cinturón";if(beltOf(h).length>=BELTN){dis=true;why="El cinturón está lleno (4 de 4)"}else if(!itemKey(n)){dis=true;why="Aún no se puede usar en el tablero"}}
+ else if(src==="belt"){btn="A la mochila";if(!ownK(ITEMS_(),(beltOf(h)[fsel.i]||{}).k)){dis=true;why=YA}else if(freeOf(h)<1&&!bagOf(h).some(c=>c&&c.n===n)){dis=true;why="La mochila está llena"}}
+ else if(x&&x.c==="cons"){btn="Al cinturón";if(beltOf(h).length>=BELTN){dis=true;why="El cinturón está lleno (4 de 4)"}else if(!itemKey(n)){dis=true;why="Aún no se puede usar"}}
  else if(x){const r=withItem(E,n),ck=EQ.check(h,r.N);btn="Equipar";
   if(!ck.ok){dis=true;why=ck.errors[0]}else if(r.out.length>freeOf(h)+1){dis=true;why="No cabe en la mochila lo que se quita"}
   const d0=EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");
   /* 2026-12-09: la comparación, en dos líneas cortas para que el hueco no haga scroll */
   cmp=`<div class="fhCmp"><p><span class="fhLab">Comparado:</span> ${r.out.length?"sustituye a "+r.out.map(esc).join(" y "):"va a una ranura libre"}</p>
    <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataque",a0,a1):""}</div></div>`}
- else{btn="—";dis=true}
+ else{btn="—";dis=true;why=YA}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
  return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
@@ -264,16 +263,7 @@ function combate(h){const{L,B}=barraDe(h);
 function habPop(h,i){const x=barraDe(h).B[i];if(!x)return"";const T=RTB.ACT&&RTB.ACT[x.arb]||{};
  const meta=["Tecla "+(i+1),x.coste?x.coste+" de "+PN_(h):"",x.rec&&x.rec<900&&!T.una?"recarga de "+RTR.fmt(x.rec)+" s":"",T.una?"una vez por salida":""].filter(Boolean).join(" · ");
  return`<b>${esc(x.n)}</b><u>${esc(meta)}</u>${esc(RTH.texto(x))}`}
-function lista(h,k){const L=(h.sk||[]).filter(s=>s.g===k);
- if(!L.length)return`<p class="fhNone">Nada anotado todavía.</p>`;
- return L.map(s=>{const w=s.g==="equipo"&&s.k&&s.k!=="Consumible",t=hfExplain(s),nm=s.g==="regla"?esN(s.n):s.n;
-  return`<div class="fhIt"><b>${esc(nm)}${s.k&&!w?` <span>${esc(s.k)}</span>`:""}</b>${w?hfWeapon(s.k):""}${t?`<p>${esc(t)}</p>`:s.g==="equipo"?"":`<p class="nd">Sin explicación todavía.</p>`}</div>`}).join("")}
 
-/* Lo que el equipo puesto suma (+) o resta (−) a cada atributo; en la ficha el número «X+» sale ya cambiado. */
-function eqAttr(h){const m=EQ.mods(h),out={cal:0,def:m.def||0,fue:0,des:0,vol:m.vol||0};
- if(m.crush)out.des-=1;
- if(m.attrTwo)((h.eq||{}).atributos||[]).slice(m.attrOnce?1:0).forEach(k=>{out[k]+=1});
- return out}
 /* RETRATO Y LÁMINA DE LA FICHA (2026-12-09, Nacho). En «Equipado» va la lámina de cuerpo entero del héroe (HC.full) en lugar de la silueta
    de tinta (que queda solo para quien no tenga lámina). Para que se distinga, el busto de arriba a la izquierda va más cerca: ampliado ZOOM
    veces y centrado en la cara. CARA = dónde está la cara en cada busto (img/heroes/diez/<fig>-busto.png, 220×232), en tanto por uno, a ojo. */
@@ -282,8 +272,8 @@ function retrato(h,D){const src=esc(h.img||`img/taberna/${D[0]}.png`),c=CARA[h.f
  const S=88,W=S*ZOOM,H=W*232/220,l=Math.max(S-W,Math.min(0,S/2-c[0]*W)),t=Math.max(S-H,Math.min(0,S/2-c[1]*H));
  return`<img class="cerca" src="${src}" alt="" style="width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;left:${l.toFixed(0)}px;top:${t.toFixed(0)}px">`}
 function lamina(h){let f="";try{f=HC.full(h)}catch(e){}return f?`<img class="fhLam" src="${esc(f)}" alt="${esc(h.name)}">`:`<img class="fhSil" src="img/equipo/silueta.svg" alt="">`}
-function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0},mod=eqAttr(h);
- const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,pd=pend(h),bag=bagOf(h),belt=beltOf(h),F=FCAT[filt]||null;
+function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0};
+ const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,bag=bagOf(h),belt=beltOf(h),F=FCAT[filt]||null;
  const isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
  const rules=[];[E.armadura,E.escudo].forEach(n=>{const x=n&&cat(n);if(x)x.it.p.split(/,\s*/).forEach(t=>{if(!/^Defensa/.test(t)&&!rules.includes(t))rules.push(t)})});
  const usedH=E.armas.reduce((a,w)=>a+hands(w),0)+(E.escudo?1:0)||(baseW(h).length?1:0);
@@ -300,9 +290,8 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <div class="fhSep"></div>
   ${motorDe(h).map(([nm,v,cls,ex])=>led(nm,v,cls,ex)).join("")}
   <p class="fhNote">Nivel y árbol ya sumados; en verde o rojo, el equipo.</p>
-  ${h.st.length?`<div class="fhChips">${HF_ST.filter(([c])=>h.st.includes(c)).map(([c,n])=>`<span class="fhChip on" tabindex="0" aria-describedby="fhst-${c}">${n}<span class="fhTip" role="tooltip" id="fhst-${c}">${HF_STX[c]}</span></span>`).join("")}</div>`:""}
-  <div class="fhTabs" role="tablist">${LTABS.map(([c,n])=>`<button type="button" role="tab" aria-selected="${tabK===c}" class="${tabK===c?"on":""}" data-tb="tab" data-k="${c}">${n}<small>${c==="comb"?barraDe(h).B.length+" / 4":(h.sk||[]).filter(s=>s.g===c).length}</small></button>`).join("")}</div>
-  <div class="fhList" role="tabpanel">${tabK==="comb"?combate(h):lista(h,tabK)}</div>
+  <div class="fhTabs" role="tablist"><button type="button" role="tab" aria-selected="true" class="on" data-tb="tab" data-k="comb">Combate<small>${barraDe(h).B.length+" / 4"}</small></button></div>
+  <div class="fhList" role="tabpanel">${combate(h)}</div>
   <footer class="fhFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
    <button class="tbDel${delArm?" arm":""}" type="button" data-tb="del">${IC.del}${delArm?`Pulsa otra vez para eliminar a ${esc(h.name)}`:"Eliminar héroe"}</button></footer>
  </section>
@@ -317,7 +306,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
    ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="fhCell sm${isS("belt",j)?" sel":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="fhCell sm emp" aria-hidden="true"></span>`}).join("")}
    <div class="fhPot"><img src="${icon("pocion")}" alt=""><span>Pociones de salud</span><b>×${h.pot||0}</b></div></div>
   <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +${ck.tope}${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
-  <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.map(esN).join(", ")):"nada"}</p>
+  <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.join(", ")):"nada"}</p>
  </section>
  <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · <b>${esc(h.gold)} g</b></span></div>
   <div class="fhF">${FILT.map(([c,n])=>`<button type="button" class="${filt===c?"on":""}" data-tb="fflt" data-k="${c}">${n}</button>`).join("")}</div>
@@ -345,7 +334,7 @@ function repaint(){popK="";clearTimeout(popT);const E=el(),a=document.activeElem
 function size(){const E=el();if(!E||cur<0)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal"),S=C.querySelector(".fhSt");if(!S)return;
  const cs=getComputedStyle(M),w=M.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),hh=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const s=Math.max(.3,Math.min(w/FW,hh/FH,1.25));S.style.transform=`scale(${s.toFixed(4)})`;C.style.width=Math.floor(FW*s)+"px";C.style.height=Math.floor(FH*s)+"px"}
-function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){tabK="comb";delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
+function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
  E.querySelector(".tbCard").innerHTML=card(i);size();E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  M.classList.add("on");M.setAttribute("aria-hidden","false");
  requestAnimationFrame(()=>{const b=E.querySelector(".tbCard .tbX");if(b)b.focus({preventScroll:true})})}
@@ -357,7 +346,7 @@ function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
  if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
- if(a==="tab"){tabK=b.dataset.k;delArm=false;repaint();return}
+ if(a==="tab"){delArm=false;repaint();return}
  if(a==="habi"||a==="rg"){pop(b);return}
  if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
@@ -376,7 +365,7 @@ function delItem(h){if(!fsel)return;let n="";
 function doIt(h){if(!fsel)return;const E=eqOf(h);let msg="";
  if(fsel.src==="eq"){const sl=slotOf(h,E,fsel.s);if(sl.init||!sl.n)return;if(freeOf(h)<1){toast("La mochila está llena.");return}
   const r=without(E,fsel.s);EQ.equip(h,r.N);fsel={src:"bag",i:putBag(h,r.n)};msg=`${r.n} vuelve a la mochila.${h.ini&&!r.N.armas.length?` ${h.name} se queda sin armas.`:""}`}
- else if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];if(!it)return;const n=itemName(it.k),j=putBag(h,n);if(j<0){toast("La mochila está llena.");return}
+ else if(fsel.src==="belt"){const it=beltOf(h)[fsel.i];if(!it||!ownK(ITEMS_(),it.k))return;const n=itemName(it.k),j=putBag(h,n);if(j<0){toast("La mochila está llena.");return}
   h.inv=beltOf(h).filter(x=>x!==it);fsel={src:"bag",i:j};msg=`${n} vuelve a la mochila.`}
  else{const c=bagOf(h)[fsel.i],x=c&&cat(c.n);if(!x)return;
   if(x.c==="cons"){const k=itemKey(c.n);if(!k||beltOf(h).length>=BELTN)return;h.inv=beltOf(h).concat({id:Math.random().toString(36).slice(2,8),k});
@@ -416,7 +405,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   if(a==="open")open(+b.dataset.i);
   else if(a==="go"&&b.dataset.i!=="")open(+b.dataset.i);
   else if(a==="close")close();
-  /* Asiento libre → el creador de héroes actual (creador.js, HC). Al crear, HC.create() guarda y llama a TAB.paint(). */
+  /* Asiento libre → el creador de héroes actual (creador.js, HC). Al alistar, el creador (ACT.alista) añade el héroe a HS, guarda y llama a TAB.paint(). */
   else if(a==="new"){if(heroes().length>=HF_MAX)toast("La compañía está completa: cinco héroes.");else if(typeof HC!=="undefined")HC.open()}
   else if(a==="back")NAV("hub");
   else if(a==="ctain"){ctaOpen=true;ctaNote="";cta();const i=E.querySelector("#tbUsu");if(i)i.focus()}
@@ -438,6 +427,6 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
  h.sk.forEach(s=>{const a=[D.cu,D.di].find(a=>a&&a[0]===s.n&&a[1]);if(a&&s.k!==a[1]){s.k=a[1];s.d="";ch=true}})});if(ch)hfSave()}}catch(e){}
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
-try{const RET=["Burla","Maldición rencorosa","Reagrupar","Voluntad de acero","Fortaleza"];HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,pend,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},lvOf:h=>lvOf(xpOf(h)),nmax:NMAX,isOpen:()=>cur>=0,show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

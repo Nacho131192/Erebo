@@ -45,7 +45,7 @@
      Segar: +25 % de daño contra Aturdidos.           Indirecto: los proyectiles pasan por encima de muros y rocas.
      Asalto: el arma de distancia sirve también cuerpo a cuerpo.        Contraataque: el Borrado que carga tarda más en pegar.
      Guardia(X) / Parada(X) y Afianzado(X) en un arma: como en el escudo.   Dos manos: más lenta, llega más lejos y empuja más. Dobles: más rápidas.
-     Antirregeneración: +25 % contra Capataz y Heraldo.   Anticobertura: Penetración +1.   Demoler: como Explosión(2).   Peligroso: apartada.
+     Antirregeneración: +25 % contra Capataz y Heraldo.   Anticobertura: Penetración +1.   Demoler: como Explosión(2).
    ARMADURAS, ESCUDOS Y ACCESORIOS (EQ.mods)
      Defensa(X), Defensa en cuerpo a cuerpo, Escudado (+2): suman a la Defensa del héroe.        Atrincherado: quieto 1 s, Defensa +4.
      Desviar(X), Fortificado: quitan Penetración a los ataques del Heraldo.
@@ -61,7 +61,6 @@
      Pacto: +10 % de daño.   Pulso firme: +10 % disparando quieto.   Francotirador: +10 % a más de 12″.   Colmillo / Depredador: los 1 o 2 primeros
      «seises» de cada ataque dan un golpe más.   Vampiro: cura lo que hiere (tope por ronda).   Rabia, Hambriento: un golpe más.   Lo demás, como antes.
    BORRADOS (BORRADOS.x.rg): carga (cargando hacen × eso) y etereo (rt-ia.js). Fuera Guardia y Espíritu empíreo.
-   Las habilidades (rt-habilidades.js) dejan en el héroe bAcC (daño cuerpo a cuerpo), bDef (Defensa), bAp (Penetración) y bExtra (un golpe más).
    FASE 8: oro, experiencia y cofres cuentan en la recompensa (expedicion.js). SIN EFECTO: las cinco runas del Puerto y lo que ya no tenía efecto antes.
    API: RTC.ficha(h) · RTC.armasDe(h) · RTC.creaHeroe(ficha,x,y) · RTC.paso(est,dt,entrada) · RTC.hiere · RTC.danoHeroe · RTC.reduce. */
 const RTC=(()=>{
@@ -70,21 +69,21 @@ const lim=(v,a,b)=>v<a?a:v>b?b:v;
 const reduce=(def,pen)=>{const C=RTR.COMBATE,d=Math.max(0,(def||0)-C.penDef*Math.max(0,pen||0));return C.defK/(C.defK+d)};
 /* la Defensa de un enemigo ahora mismo (Fractura se la baja como un punto de Penetración durante una ronda) */
 const defE=e=>Math.max(0,(e.defensa||0)-(e.frac>0?RTR.COMBATE.penDef:0));
-/* la Defensa del héroe ahora mismo: la suya (clase + equipo + árbol + dones) + habilidades (bDef) + elixires (cDef) + Atrincherado (quieto 1 s) */
-const defH=h=>Math.max(0,(h.defensa||0)+(h.bDef||0)+(h.cDef||0)+(h.eq&&h.eq.defHold&&h.quieto>=1?RTR.EQUIPO.atrincherado:0)+(h.ausT>0?RTR.EQUIPO.ausencia[0]:0));   /* ausT: Colgante de la ausencia */
+/* la Defensa del héroe ahora mismo: la suya (clase + equipo + árbol + dones) + elixires (cDef) + Atrincherado (quieto 1 s) */
+const defH=h=>Math.max(0,(h.defensa||0)+(h.cDef||0)+(h.eq&&h.eq.defHold&&h.quieto>=1?RTR.EQUIPO.atrincherado:0)+(h.ausT>0?RTR.EQUIPO.ausencia[0]:0));   /* ausT: Colgante de la ausencia */
 /* valor de una regla en un arma: RG(w,"Letal") -> 3; 0 si no la tiene */
 const RG=(w,n)=>(w&&w.r&&w.r[n])||0;
-/* «18", A3, Penetración(1), Certero» -> {alc:18,a:3,ap:1,reglas:["Certero"],r:{Certero:1}} */
-/* 2026-12-12 (Nacho): «A16» es el ATAQUE del arma (w.atq), no un número de golpes: cada ataque es un golpe (w.a = 1 siempre). Una ficha guardada
+/* «18", A16, Penetración(1), Certero» -> {alc:18,atq:16,ap:1,r:{Certero:1}} */
+/* 2026-12-12 (Nacho): «A16» es el ATAQUE del arma (w.atq), no un número de golpes: cada ataque es un golpe. Una ficha guardada
    con la forma antigua (A1 a A9) se lee por RTR.EQUIPO.ataqueLegado. */
 const atqDe=n=>{const L=RTR.EQUIPO.ataqueLegado||[];return n>=10?n:L[Math.max(0,Math.min(L.length-1,n-1))]||RTR.HEROE.ataque};
 /* los enemigos «acorazados»: contra ellos cuentan Letal (arma) y Desviar (armadura) */
 const acorazado=e=>!!(e&&(e.jefe||e.tipo==="capataz"||e.elite));
-function arma(n,k,manos){const w={n:String(n).trim(),alc:0,a:1,atq:RTR.HEROE.ataque,ap:0,reglas:[],r:{},manos:manos||1};
+function arma(n,k,manos){const w={n:String(n).trim(),alc:0,atq:RTR.HEROE.ataque,ap:0,r:{},manos:manos||1};
  String(k||"").split(/,(?![^(]*\))/).forEach(p=>{p=p.trim();if(!p)return;let m;
   if((m=p.match(/^(\d+)\s*["″]$/)))w.alc=+m[1];else if((m=p.match(/^A(\d+)$/i)))w.atq=atqDe(+m[1]);
   else if((m=p.match(/^(?:AP|PA|Penetración)\(\+?(\d+)\)$/i)))w.ap=+m[1];
-  else{w.reglas.push(p);if((m=p.match(/^(.+?)\s*\(\+?(\d+)\+?\)$/)))w.r[m[1].trim()]=+m[2];else w.r[p]=p==="Pinchar"?2:1}});   /* «Pinchar» a secas es Pinchar(2) */
+  else{if((m=p.match(/^(.+?)\s*\(\+?(\d+)\+?\)$/)))w.r[m[1].trim()]=+m[2];else w.r[p]=p==="Pinchar"?2:1}});   /* «Pinchar» a secas es Pinchar(2) */
  if(w.r.Anticobertura)w.ap+=1;   /* Anticobertura (2026-12-09, Nacho): +1 de Penetración; en tiempo real nadie se cubre */
  w.doble=/^2x\s/i.test(w.n)||(RTR.EQUIPO.dobles||[]).includes(w.n)?1:0;return w}
 const manosDe=n=>{try{return(typeof EQ!=="undefined"&&EQ.hands(n))||1}catch(e){return 1}};
@@ -105,13 +104,13 @@ function equipo(h,A){const E=RTR.EQUIPO;let m={};try{if(typeof EQ!=="undefined"&
   respiroMas:m.blink?E.parpadeo:0,niebla:m.mist?1:0,ausencia:m.absent?1:0,
   parry:(m.parry||0)+Math.max(mx("Guardia"),mx("Parada")),riposte:m.riposte?1:0,spikes:m.spikes?1:0,last:m.last?1:0,block:m.block?1:0,
   brace:(m.brace||0)+mx("Afianzado"),impact:m.impact||0,
-  heavy:m.heavy||0,kAtqEq:((m.heavy||0)>=2?1-(E.muyPesadoAtq||0):1)*(1+(m.atq||0)),   /* Muy pesado: ataca más despacio; anillos y colgantes (atq): más deprisa */
+  kAtqEq:((m.heavy||0)>=2?1-(E.muyPesadoAtq||0):1)*(1+(m.atq||0)),   /* Muy pesado: ataca más despacio; anillos y colgantes (atq): más deprisa */
   /* 2026-12-09 (Nacho, accesorios): rec = menos recarga de habilidades · apDi = Penetración a distancia · immAt / immDe = inmune a Aturdido / Debilitado · abre = cofres más deprisa */
   veil:m.veil||0,guard:m.guard?1:0,reflect:m.reflect?1:0,defHold:m.defHold?1:0,spellWard:m.spellWard>=2&&m.spellWard<=6?(7-m.spellWard)/6:0,   /* reglas de armaduras y escudos (2026-12-09) */
   rec:Math.min(.5,m.rec||0),apDi:m.apDi||0,immAt:m.immAt?1:0,immDe:m.immDe?1:0,abre:m.abre||0,
   kVel:Math.max(.5,1-E.pesado*(m.heavy||0)+(m.runner?E.pieVeloz:0)+E.pulgadaVel*(m.move||0)),
   /* tanda 6b: runas y accesorios */
-  sixes:m.sixes||0,hitStill:m.hitStill?1:0,hitFar:m.hitFar?1:0,hitAll:m.hitAll?1:0,shotRange:m.shotRange||0,spellRange:m.spellRange||0,
+  sixes:m.sixes||0,hitStill:m.hitStill?1:0,hitFar:m.hitFar?1:0,hitAll:m.hitAll?1:0,shotRange:m.shotRange||0,
   rage:m.rage?m.rageAt||.5:0,meleeAtk:m.meleeAtk||0,impactFirst:m.impactFirst||0,startWounds:m.startWounds||0,
   immEn:m.immEn?1:0,potHeal:m.potHeal||0,noPotion:m.noPotion?1:0,   /* tanda 6c */
   heal:m.heal>=2&&m.heal<=6?(7-m.heal)/6:0,pwRoll:m.pwRoll>=1&&m.pwRoll<=6?Math.min(1,(7-m.pwRoll)/6):0,rise:m.rise||0,reroll1:m.reroll1||0,scare:m.scare||0,reDie:m.reDie||0,
@@ -167,10 +166,10 @@ function apunta(est){const h=est.heroe,C=RTR.COMBATE,medio=C.arco*Math.PI/360,cu
 /* ¿hay línea de tiro libre del héroe a (x,y)? Se mira cada 16 unidades si el punto cae dentro de un muro o de un obstáculo (rt-combate.js, tapado) */
 function aLaVista(est,x,y){const h=est.heroe,dx=x-h.x,dy=y-h.y,n=Math.ceil(Math.hypot(dx,dy)/16);
  for(let i=1;i<n;i++)if(tapado(est,h.x+dx*i/n,h.y+dy*i/n))return false;return true}
-/* UN golpe del héroe con el arma w contra e. c = {carga, dist, grupo, at, pulso}. SIEMPRE IMPACTA (2026-12-11): ya no se tira nada para acertar.
+/* UN golpe del héroe con el arma w contra e. c = {carga, dist, grupo, pulso}. SIEMPRE IMPACTA (2026-12-11): ya no se tira nada para acertar.
    Devuelve {mas, n, k}: Penetración añadida, golpes que salen de él y multiplicador del daño. Lo que antes subía el Acierto ahora sube k. */
 function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,E=RTR.EQUIPO,q=h.eq||{};
- let k=1+(w.alc?0:h.bAcC||0)+(r.Preciso||r.Certero?E.preciso:0)-(r.Impreciso?E.preciso:0)+(q.hitAll?E.preciso:0)+(h.cAc||0)+RTB.acierto(est,w,e),mas=(h.bAp||0)+(h.dPen||0);   /* árbol: Pulso de cazadora, Precisión élfica, Bendecir · dPen: don «Pulso firme» */
+ let k=1+(r.Preciso||r.Certero?E.preciso:0)-(r.Impreciso?E.preciso:0)+(q.hitAll?E.preciso:0)+(h.cAc||0)+RTB.acierto(est,w,e),mas=h.dPen||0;   /* árbol: Pulso de cazadora, Precisión élfica, Bendecir · dPen: don «Pulso firme» */
  if(w.alc){if(c.pulso)k+=E.preciso;if(q.hitFar&&c.dist>E.francotirador*C.pulgada)k+=E.preciso}
  /* 2026-12-12: lo que antes era «un golpe más» o «medio golpe más» ahora es un tanto por ciento (con un golpe por ataque, doblaba el daño) */
  if(r.Lacerar)k+=E.lacerar;if(r.Azote&&c.grupo)k+=E.azote;
@@ -181,7 +180,6 @@ function tirada(est,h,w,e,c){const az=est.azar,r=w.r,C=RTR.COMBATE,E=RTR.EQUIPO,
  if(seis){if(r.Pinchar)mas+=r.Pinchar;if(r.Desgarrador||r["Tajo certero"])mas+=4}
  if(r.Desintegrar&&e.defensa>=8)mas+=2;if(r.Aniquilar&&e.hpMax>=100)mas+=2;if(r.Destructivo&&e.hp>e.hpMax/2)mas++;
  if(r.Perforar&&(w.alc?c.dist<=w.alc*C.pulgada/2:c.carga))mas++;
- /* Colmillo / Depredador: los primeros «seises» de cada ataque (c.at.six, compartido por todo el ataque) dan un golpe más */
  let n=1+(seis&&(r.Oleada||(r.Fragmentar&&c.grupo))?1:0);if(q.sixes&&az()<(E.seises[Math.min(2,q.sixes)]||0))n++;   /* colmillo: 1 de cada 6; depredador: 1 de cada 4 */
  return{mas,n,k:Math.max(.1,k)}}
 /* un golpe ya dado contra e: el daño que hace, en golpes base (RTR.COMBATE.herida = 10 puntos), YA pasado por la Defensa del enemigo.
@@ -198,26 +196,23 @@ function defiende(est,e,w,mas,lejos,k){const h=est.heroe,C=RTR.COMBATE;let pen=(
 function impacta(est,R,w,e,mas,lejos,area,k){let x=R.get(e);if(!x){x={imp:0,her:0};R.set(e,x)}
  x.imp++;x.her+=defiende(est,e,w,mas,lejos,k);
  if(area){const X=RG(w,"Explosión")||(RG(w,"Demoler")?2:0);   /* Demoler (2026-12-09): salpica a otro Borrado a 3″, como Explosión(2) */if(X>1)for(const o of vecinos(est,e,X-1))impacta(est,R,w,o,mas,lejos,0,k)}}
-/* aplica la cuenta: golpe extra de las habilidades, Lacerar, Fractura, Purgar, daño y letreros. dir: dirección del empujón (proyectiles) */
-function resuelve(est,h,w,R,dir){const HB=RTR.HABIL,T=RTR.COMBATE.tambaleo||0;
- /* «el próximo ataque causa un golpe más» */
- if(h.bExtra)for(const[e,x]of R)if(x.imp){x.imp++;x.her+=defiende(est,e,w,(h.bAp||0)+(h.dPen||0),0,1);h.bExtra=0;h.gastaExtra=1;break}
- R.forEach((x,e)=>{if(!x.her)return;let ux,uy;if(dir){ux=dir[0];uy=dir[1]}else{const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
+/* aplica la cuenta: Fractura, Purgar, Tambaleo, Vampiro, daño y letreros. dir: dirección del empujón (proyectiles).
+   2026-12-12: cada llamada es UN ataque (un tajo con todos los enemigos que barre, o un proyectil con lo que salpique). AT es su cuenta: RTB.dano la
+   lee en est.atq para que «tu siguiente ataque» y lo de «cada golpe» se cobren una vez por ataque y no una por enemigo. */
+function resuelve(est,h,w,R,dir){const HB=RTR.HABIL,T=RTR.COMBATE.tambaleo||0,AT={};
+ R.forEach((x,e)=>{if(!x.her)return;est.atq=AT;let ux,uy;if(dir){ux=dir[0];uy=dir[1]}else{const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;ux=dx/d;uy=dy/d}
   if(RG(w,"Fractura"))e.frac=HB.ronda;if(RG(w,"Purgar"))e.sinEt=HB.ronda;
   /* TAMBALEO (2026-12-12): golpeado cuerpo a cuerpo, retrasa su siguiente golpe (sin pasar nunca de una espera entera). No el Capataz ni el jefe */
-  if(T&&!w.alc&&!dir&&!e.jefe&&e.tipo!=="capataz")e.cd=Math.min(Math.max(0,e.cd||0)+T,1/(e.velAtq||RTR.COMBATE.velAtqEnemigo));
+  if(T&&!w.alc&&!dir&&!e.jefe&&e.tipo!=="capataz"){const cd0=Math.max(0,e.cd||0);e.cd=Math.max(cd0,Math.min(cd0+T,1/(e.velAtq||RTR.COMBATE.velAtqEnemigo)))}   /* 2026-12-12: nunca ACORTA una espera que ya pasaba del tope */
   if(RG(w,"Vampiro")){const k=Math.min(x.her,RTR.EQUIPO.vampiro-h.vamp);if(k>0&&h.hp<h.hpMax){h.vamp+=k;const v=Math.min(h.hpMax-h.hp,k*RTR.COMBATE.herida*RTB.kCura(est));h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}
   /* x.her ya lleva descontada la Defensa: a hiere() se le dice que no la vuelva a contar (Penetración infinita) */
   hiere(est,e,x.her,ux,uy,grande(w)?RTR.EQUIPO.dosManosEmp:1,RTB.dano(est,h,w,e,x.her)*(RG(w,"Antirregeneración")&&(e.tipo==="capataz"||e.jefe)?RTR.EQUIPO.matagrandes:1),Infinity)})}   /* Antirregeneración: Matagrandes */
 /* REGISTRO DE GOLPES (2026-12-05, para ver de dónde sale el daño): los últimos 8 golpes que recibe el héroe, con quién, cuánto y a qué distancia
    (borde con borde, en unidades de mundo). La hoja final lo enseña si el héroe cae. */
 function registra(est,dn,quien,dist){const L=est.golpes||(est.golpes=[]);L.push({t:est.t,dn,quien,dist:Math.max(0,Math.round(dist||0))});if(L.length>8)L.shift()}
-/* Peligroso: si sale algún 1 al impactar, el héroe pierde una herida (como mucho una por ataque) */
-function peligro(est,h,w,n){if(!RG(w,"Peligroso")||!(est.azar()<1-Math.pow(5/6,n)))return;const C=RTR.COMBATE;
- h.hp-=C.danoEnemigo;h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+C.danoEnemigo,"sangre");registra(est,C.danoEnemigo,"Tu arma (regla Peligroso)",0)}
-const GOLPE_ESCUDO={n:"Impacto",alc:0,a:1,ap:0,reglas:[],r:{},manos:1};   /* los impactos de la regla Impacto(X) del escudo */
+const GOLPE_ESCUDO={n:"Impacto",alc:0,ap:0,r:{},manos:1};   /* los impactos de la regla Impacto(X) del escudo */
 function ataca1(est,o){const h=est.heroe,C=RTR.COMBATE,H=RTR.HEROE,w=o.arma,az=est.azar;if(!w)return;
- const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{},at={},n=1;h.golpe=1;
+ const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{};h.golpe=1;
  RTB.alAtacar(est,w);h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
  son(est,w.alc?"disparo":"tajo",h.x,h.y);
  /* VELOCIDAD DE ATAQUE: golpes (o disparos) por segundo del héroe; la cambian el arma (ritmo), el nivel y el equipo (kAtq) y el árbol (tAtq, tDi) */
@@ -227,14 +222,13 @@ function ataca1(est,o){const h=est.heroe,C=RTR.COMBATE,H=RTR.HEROE,w=o.arma,az=e
   /* BARRIDO (2026-12-12): el golpe alcanza a todos los enemigos del arco, del más cercano al más lejano, hasta 3 (una mano) o 5 (dos manos),
      con el Ataque entero a cada uno. Tajo amplio (árbol): un enemigo más por rango */
   const tope=(C.barrido||[1,1])[grande(w)?1:0]+RTB.amplio(est);
-  for(let i=0;i<tope&&i<B.length;i++){const e=B[i],s=tirada(est,h,w,e,{carga,dist:0,grupo:gr,at});for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,0,1,s.k)}
+  for(let i=0;i<tope&&i<B.length;i++){const e=B[i],s=tirada(est,h,w,e,{carga,dist:0,grupo:gr});for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,0,1,s.k)}
   /* Impacto(X) del escudo: al cargar, X dados; cada 2+ es un golpe más contra el primero */
   if(carga&&q.impact){const X=q.impact+(q.impactFirst&&!h.usImp?q.impactFirst:0);h.usImp=1;for(let i=0;i<X;i++)if(az()<5/6)impacta(est,R,GOLPE_ESCUDO,t,0,0,0,1)}
-  resuelve(est,h,w,R,null);peligro(est,h,w,n)}
- else{h.cd=1/((h.velAtqDist||H.velAtqDist)*(h.kAtq||1)*(h.tAtq||1)*(h.tDi||1));   /* tDi: árbol · Chispa rápida (solo el disparo) */const vida=(w.alc+(h.cAlc||0))*C.pulgada*1.12/C.proyVel,D=RTB.disparo(est,n);   /* árbol: más proyectiles, abanico, atravesar y rebotar */
+  resuelve(est,h,w,R,null)}
+ else{h.cd=1/((h.velAtqDist||H.velAtqDist)*(h.kAtq||1)*(h.tAtq||1)*(h.tDi||1));   /* tDi: árbol · Chispa rápida (solo el disparo) */const vida=(w.alc+(h.cAlc||0))*C.pulgada*1.12/C.proyVel,D=RTB.disparo(est,1);   /* árbol: más proyectiles, abanico, atravesar y rebotar */
   for(let i=0;i<D.n;i++){const a=ang+(D.abre?(i-(D.n-1)/2)*D.abre:(az()-.5)*C.dispersion),ux=Math.cos(a),uy=Math.sin(a),s=D.abre?18:18-i*16;
-   est.proy.push({x:h.x+ux*s,y:h.y+uy*s,px:h.x+ux*s,py:h.y+uy*s,vx:ux*C.proyVel,vy:uy*C.proyVel,ang:a,vida:vida+(D.abre?0:i*16/C.proyVel),w,ox:h.x,oy:h.y,at,pulso:q.hitStill&&h.quieto>=RTR.EQUIPO.quieto?1:0,pasa:D.pasa,reb:D.reb,dev:D.dev})}
-  peligro(est,h,w,n)}}
+   est.proy.push({x:h.x+ux*s,y:h.y+uy*s,px:h.x+ux*s,py:h.y+uy*s,vx:ux*C.proyVel,vy:uy*C.proyVel,ang:a,vida:vida+(D.abre?0:i*16/C.proyVel),w,ox:h.x,oy:h.y,pulso:q.hitStill&&h.quieto>=RTR.EQUIPO.quieto?1:0,pasa:D.pasa,reb:D.reb,dev:D.dev})}}}
 /* Eco del golpe: con probabilidad h.eco, el ataque se repite una vez más al instante (la repetición no vuelve a repetirse) */
 function ataca(est,o){ataca1(est,o);const h=est.heroe;
  if(h.eco&&est.azar()<h.eco){const b=o.blancos.filter(e=>!e.muerto);if(b.length)ataca1(est,Object.assign({},o,{blancos:b}))}
@@ -252,7 +246,7 @@ function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
    /* distancia del enemigo al tramo recorrido en este paso, para que un proyectil rápido no lo salte */
    const sx=p.x-p.px,sy=p.y-p.py,l2=sx*sx+sy*sy||1,u=lim(((e.x-p.px)*sx+(e.y-p.py)*sy)/l2,0,1),qx=p.px+sx*u-e.x,qy=p.py+sy*u-e.y;
    if(qx*qx+qy*qy>(e.r+4)*(e.r+4)||(p.dio&&p.dio.includes(e)))continue;fuera=true;est.arbP=p;const v=Math.hypot(p.vx,p.vy)||1;
-   const dist=Math.hypot(e.x-p.ox,e.y-p.oy),s=tirada(est,h,w,e,{carga:0,dist,grupo:enGrupo(est,e),at:p.at,pulso:p.pulso});
+   const dist=Math.hypot(e.x-p.ox,e.y-p.oy),s=tirada(est,h,w,e,{carga:0,dist,grupo:enGrupo(est,e),pulso:p.pulso});
    {const R=new Map(),lejos=dist>w.alc*C.pulgada/2;for(let j=0;j<s.n;j++)impacta(est,R,w,e,s.mas,lejos,1,s.k);resuelve(est,h,w,R,[p.vx/v,p.vy/v])}
    est.arbP=null;if(RTB.trasProy(est,p,e))fuera=false;   /* árbol: atraviesa o rebota */
    break}
@@ -275,9 +269,9 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,E=RTR.EQU
   /* SIEMPRE IMPACTA. Daño bruto: su Ataque; cargando, × rg.carga (Afianzado(X) del héroe le quita un 20 % de ese plus por punto) */
   let bruto=e.ataque!=null?e.ataque:C.ataqueEnemigo;if(carga&&rg.carga>1)bruto*=1+(rg.carga-1)*Math.max(0,1-E.afianzado*(q.brace||0));
   if(carga&&q.niebla)bruto*=1-E.niebla;   /* Colgante de la niebla: los golpes cargados hacen menos */
-  let dn=RTB.ojo(est)?0:danoHeroe(est,e,bruto,e.pen||0);   /* árbol · El ojo de la tormenta (saurio): no le hacen daño */
+  let dn=RTB.ojo(est)?0:danoHeroe(est,e,bruto,0);   /* árbol · El ojo de la tormenta (saurio): no le hacen daño */
   if(dn>0)dn=RTB.recibe(est,e,dn);
-  if(dn>0){h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro+(q.respiroMas||0);h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",dn>=10);son(est,"herido",h.x,h.y);RTS.alHerir(est,e,carga)}
+  if(dn>0){h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro+(q.respiroMas||0);h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",dn>=10);son(est,"herido",h.x,h.y)}
   else texto(est,h.x,h.y-h.r-6,"sin daño","gris");
   RTB.evitado(est,e);   /* árbol: lo que salta al recibir un golpe (antes, al esquivarlo) */
   /* Espinas (1 de cada 3) y Represalia / Reflejar (15 %): al recibir un golpe, el atacante se lleva un golpe base */
@@ -319,5 +313,5 @@ function danoHeroe(est,e,bruto,pen,o){const h=est.heroe,q=h.eq||{},E=RTR.EQUIPO;
  return Math.round(dn*10)/10}
 /* un golpe suelto (bomba, catapulta, ballesteros de la Brecha): un golpe base (10) con Penetración ap */
 function impactoSuelto(est,e,ap){const h=est.heroe,dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;hiere(est,e,1,dx/d,dy/d,1,1,ap||0)}
-return{aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,defE,defH,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
+return{aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
 })();

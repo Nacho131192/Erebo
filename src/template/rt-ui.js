@@ -1,15 +1,15 @@
 /* MOTOR EN TIEMPO REAL · INTERFAZ sobre el canvas (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
-   Rótulo, vida del héroe, control de pausa y una HOJA (el pergamino de la Tienda, img/tienda/hoja.png, NO incrustada) que sirve para tres cosas:
-     · elegir héroe antes de empezar               RTU.elige(fichas)
+   Rótulo, vida del héroe, control de pausa y una HOJA (el pergamino de la Tienda, img/tienda/hoja.png, NO incrustada) que sirve para:
      · pausa, con la casilla «Ataque automático»   RTU.pausa(on,motivo)
-     · final de la partida: victoria o caída        RTU.fin(datos)
+     · los dones (RTU.dones) y las hojas que le pasen otros módulos (RTU.hoja: la Brecha)
+     («¿Quién parte?» y el final de la expedición son de ruta.js desde el 2026-12-11; sus hojas viejas de aquí se quitaron el 2026-12-12)
    Fase 4: lista de objetivos (RTU.objetivos) y avisos de objetivo cumplido (RTU.aviso).
    Estilo de papel y tinta: los controles son texto a tinta subrayado, y la casilla, un recuadro dibujado a pluma con su aspa. Nada de botones rectangulares.
    No toca el estado del juego: avisa con las funciones que recibe en monta().
    Fase 5: Poder (gotas de tinta bajo la vida) y barra de habilidades (RTU.habil): un medallón de papel por hueco, con su tecla, su nombre,
    su coste de Poder y la recarga, que lo cubre de tinta y se va retirando. Se usan con las teclas 1 a 4 o pulsándolos.
    Al pasar el ratón por un medallón sale una nota de papel con lo que hace.
-   API: RTU.monta(el,{alPausar,alSeguir,alSalir,alElegir,alAuto}) · RTU.elige(fichas) · RTU.pausa(on,motivo) · RTU.fin(datos) · RTU.cierra()
+   API: RTU.monta(el,{alPausar,alSeguir,alSalir,alAuto}) · RTU.pausa(on,motivo) · RTU.cierra()
         · RTU.vida(heroe) · RTU.auto(on) · RTU.rotulo(titulo,sub) · RTU.ayuda(on) · RTU.dev(on,extra) · RTU.foco(). */
 const RTU=(()=>{
 /* TÁCTIL (2026-12-05, Nacho: «un menú táctil como cualquier juego, con botones semitransparentes»). Con pantalla táctil (o al primer toque)
@@ -57,10 +57,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtVelo" hidden role="dialog" aria-modal="true" aria-labelledby="rtPT"><div class="rtHoja"><img src="img/tienda/hoja.png" alt=""><div class="rtHojaIn"></div></div></div>`;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
-  else if(k==="heroe")cb.alElegir&&cb.alElegir(+b.dataset.i);
-  else if(k==="guardadon"){if(cb.alGuardaDon&&cb.alGuardaDon(b.dataset.id))E.querySelectorAll('[data-rt="guardadon"]').forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.outline=on?"2px solid #8a1c12":""})}   /* árbol: Lo que no se olvida */
   else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
-  else if(k==="tab")cb.alTaberna&&cb.alTaberna();
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
   else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
@@ -123,10 +120,6 @@ function opciones(){if(!E)return;
 <h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
 ${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
-/* antes de empezar: quién va. fichas = lo que devuelve RTC.ficha() */
-function elige(F){if(!E)return;q(".rtVida").hidden=true;verTac();objetivos(null);habil(null);
- hoja("elige",`<h2 id="rtPT">¿Quién parte?</h2><p class="rtPM">Elige al héroe de esta salida.</p>
-<div class="rtLista">${F.map((f,i)=>`<button class="rtHer" type="button" data-rt="heroe" data-i="${i}"><b>${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}</i><small>${esc(f.armas.map(w=>w.n).join(" y "))} · Vida ${Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))} · Ataque ${RTR.fmt(f.ataque)} · Defensa ${RTR.fmt(f.defensa)}</small>${f.habil&&f.habil.length?`<small>${esc(f.habil.join(" · "))}</small>`:""}</button>`).join("")}</div>`,".rtHer")}
 /* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
    pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
    «Elegir». Debajo, solo «No coger ninguno» (Nacho: sin «Otras opciones» ni «Descartar»). o = RTO.oferta(est) = {prueba, L:[{id,n,desc,txt,raro,mecha,tienes}]}.
@@ -148,20 +141,6 @@ function dones(o){if(!E||!o)return;
 <div class="rtDones">${o.L.map(d=>{const[t,c]=DTIPO(d);return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${c}"><span class="rtDonL" aria-hidden="true"><span class="rtDonD"><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span></span><b>${esc(d.n)}</b><span class="rtDonT">${t}${d.tienes?" · tienes ×"+d.tienes:""}</span><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small><span class="rtDonE">Elegir</span></button>`}).join("")}</div>
 <button class="rtLink rtMen rtDonNo" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtDon")}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
-/* lista de la hoja final: qué se cumplió de cada misión */
-const marcas=L=>L.map(o=>`<li class="${o.hecho?"hecho":"no"}">${esc(o.texto)}</li>`).join("");
-/* final de la partida. d = {motivo:"victoria"|"caido", heroe, lugar, t, bajas, resumen:{principal,secundaria,encargos,cofres}, premio}
-   FASE 8 · premio = lo que se ha cobrado (lo calcula expedicion.js): {xp,oro,mat,enc:[{titulo,gr,paga}],sube} o null si no hay recompensa. */
-function fin(d){if(!E)return;const s=Math.floor(d.t),mm=Math.floor(s/60),ss=("0"+s%60).slice(-2),gana=d.motivo==="victoria",r=d.resumen,p=d.premio;
- const enc=r&&r.encargos&&r.encargos.length?`<h3>Encargos</h3><ul>${r.encargos.map(o=>{const c=p&&p.enc.find(x=>x.id===o.id);return`<li class="${o.hecho?"hecho":"no"}">${esc(o.texto)}${c?` <b>${esc(c.paga)}</b>`:""}</li>`}).join("")}</ul>`:"";
- hoja("fin",`<h2 id="rtPT">${gana?"Misión cumplida":"Tu héroe ha caído"}</h2>
-<p class="rtPM">${esc(d.heroe)} ${gana?"vuelve de":"ha caído en"} ${esc(d.lugar||"la expedición")}.${gana?"":" La partida ha terminado."}</p>
-${r?`<div class="rtFin"><h3>Misión principal</h3><ul>${marcas(r.principal)}</ul>${r.secundaria.length?`<h3>Secundaria</h3><ul>${marcas(r.secundaria)}</ul>`:""}${enc}</div>`:""}
-<p class="rtRes"><b>${mm}:${ss}</b> · <b>${d.bajas}</b> ${d.bajas===1?"Borrado deshecho":"Borrados deshechos"}${r&&r.cofres&&r.cofres.total?` · <b>${r.cofres.n}</b> ${r.cofres.n===1?"cofre abierto":"cofres abiertos"}`:""}</p>
-${p?`<div class="rtPremio"><h3>Recompensa</h3><p><b>+${p.xp}</b> de experiencia · <b>+${p.oro}</b> de oro</p>${p.mat?`<p>${esc(p.mat)}</p>`:""}${p.nota?`<p><i>${esc(p.nota)}</i></p>`:""}</div>`:`<small>${gana?"":"Sin recompensa: lo recogido en los cofres se pierde y los encargos siguen pendientes."}</small>`}
-${d.dones&&d.dones.length?`<div class="rtFin rtGuarda"><h3>Lo que no se olvida</h3><p class="rtPM">Elige un don para empezar con él tu próxima salida.</p><div class="rtLista">${d.dones.map(x=>`<button class="rtHer" type="button" data-rt="guardadon" data-id="${esc(x.id)}" aria-pressed="false"><b>${esc(x.n)}</b><small>${esc(x.txt)}</small></button>`).join("")}</div></div>`:""}
-${!gana&&d.golpes&&d.golpes.length?`<div class="rtFin"><h3>Últimos golpes recibidos</h3><ul>${d.golpes.slice().reverse().map(g=>`<li class="no">−${RTR.fmt(g.dn)} · ${esc(g.quien)} · ${g.dist<=8?"pegado":"a "+(g.dist/16).toFixed(1).replace(".",",")+"″"} · ${(d.t-g.t).toFixed(1).replace(".",",")} s antes</li>`).join("")}</ul></div>`:""}
-${p&&p.sube?`<button class="rtLink" type="button" data-rt="tab">A la Taberna: ¡sube de nivel!</button>`:`<button class="rtLink" type="button" data-rt="sal">Volver a Varek's Hold</button>`}`,'.rtLink')}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */
 function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.innerHTML="";objV="";return}
  const f=L=>L.map(x=>`<li class="${x.estado}">${esc(x.texto)}${x.cuenta?` <b>${esc(x.cuenta)}</b>`:""}</li>`).join(""),
@@ -237,5 +216,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{hoja,textos,brecha,BLOT,HICO,tactil,esTactil:()=>TAC,ajustes,monta,elige,pausa,fin,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
 })();

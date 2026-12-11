@@ -11,6 +11,7 @@
 const EQ=(()=>{
   const NIVEL={1:1,2:6,3:12,4:18,5:24,6:29};   /* tier → nivel mínimo del héroe (tier 0 = armas iniciales). Reajustado a 30 niveles el 2026-12-03 (Nacho: tier 5 en el 24, tier 6 —aún sin objetos— en el 29) */
   const D=%%EQ_DATA%%;
+  D.reglas={};   /* 2026-12-12: el texto de cada regla se escribe aquí abajo (lo que hace en el motor en tiempo real); equipo-data.json ya no trae «reglas» */
   const tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   /* Una pieza forjada («Base [II · temple 2 · Preciso]») entra en el catálogo la primera vez que se pregunta por ella. */
   const own=(o,k)=>{if(typeof k!=="string")return null;if(!tiene(o,k)&&k.endsWith("]"))ver(k);return tiene(o,k)?o[k]:null};
@@ -268,17 +269,14 @@ const EQ=(()=>{
     return null}
   /* Precio en la tienda para un héroe: descuento de sus anillos (el mejor), redondeado hacia abajo. */
   function precio(h,base){const n=parseInt(base,10),P=h&&h.arbol&&h.arbol.p,d=Math.min(60,(h?mods(h).disc||0:0)+(P?5*(P.m10|0)+10*(P.f12|0)+(P.f11&&h.desc1?25:0)+5*(P.x14|0)+5*(P.md14|0):0));   /* + Pagar en sombras (brujo) */   /* + Contrabandista (rata) */   /* árbol · Regateo (5 % por rango), Maestro de Varek's Hold (10 %), Precio de amigo (25 % la primera compra tras salir) */return Number.isFinite(n)?{base:n,final:Math.floor(n*(100-d)/100),descuento:d}:null}
-  /* Explicación de cada regla que lleva un objeto: [{regla, texto}]. Las de armas salen del glosario del creador (HC.rg). */
+  /* Explicación de cada regla que lleva un objeto: [{regla, texto}]. Todas salen de D.reglas (2026-12-12: fuera la reserva del glosario del creador, HC.rg). */
   function reglas(n){const f=ficha(n);if(!f||D.consumibles[n])return[];
-    const rg=typeof HC!=="undefined"&&HC.rg||{};
     const toks=own(D.accesorios,n)?f.efecto.match(/\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?: [a-záéíóú]+)*\(\d+\+?\)/g)||[]:f.efecto.split(/,\s*/);
     const out=[];
     toks.forEach(t=>{t=t.trim();if(!t||/^\d+["″]$/.test(t)||/^A\d+$/.test(t))return;
       const m=t.match(/^(.*?)(?:\((\d+)(\+?)\))?( contra disparos| en cuerpo a cuerpo)?$/),base=m[1].trim(),x=m[2]||(base==="Pinchar"?"2":"");
-      const texto=own(D.reglas,base)||(own(rg,base)||[])[1];if(!texto||out.some(o=>o.regla===t))return;
+      const texto=own(D.reglas,base);if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,runa:n=>RUNA[n]||null,listaRunas:RUNAS,
-    /* Efectos de Expedición de un héroe (runas de sus armas equipadas): {xp, gold, items, tier}. Aún sin uso. */
-    expedicion:h=>{const o={};if(h&&h.eq)of(h).eq.armas.forEach(n=>runasDeArma(n).forEach(R=>{for(const k in R.exp||{})o[k]=(o[k]||0)+R.exp[k]}));return o},hands:n=>{const a=arma(n);return a?a.m:null}};
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

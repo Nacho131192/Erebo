@@ -71,5 +71,5 @@ async function entrar(usuario,clave,nuevo){if(!sb)return{error:"Todavía no hay 
 const nombre=()=>user?((user.user_metadata&&user.user_metadata.usuario)||String(user.email||"").split("@")[0]):"";
 async function salir(){if(!sb)return;await ahora();await sb.auth.signOut();user=null;listo=false;msg("Has salido. Los héroes siguen en este navegador.");avisa()}
 /* 2026-12-11: la vigilia del Muro (vigilia-nube.js) usa el mismo cliente y la misma sesión */
-return{push,entrar,salir,on:f=>subs.push(f),cliente:()=>sb,get uid(){return user?user.id:""},get listo(){return listo},get usuario(){return nombre()},get dentro(){return!!user},get disponible(){return!!sb},get estado(){return estado},get fallo(){return fallo}};
+return{push,entrar,salir,on:f=>subs.push(f),cliente:()=>sb,get uid(){return user?user.id:""},get usuario(){return nombre()},get dentro(){return!!user},get estado(){return estado},get fallo(){return fallo}};
 })();

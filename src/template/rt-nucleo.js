@@ -9,15 +9,13 @@
    - RT.termina() deja la partida parada para siempre (el héroe ha caído): ya no se puede reanudar, solo salir.
    - La lógica avanza PASOS veces por segundo, siempre con el mismo dt (decisión de Nacho: 30).
    - El dibujo va al ritmo de la pantalla y recibe «alfa» (0-1): cuánto falta para el paso siguiente, para suavizar el movimiento.
-     IMG_MAX pone un tope de imágenes por segundo (0 = sin tope).
    - En pausa NO queda ningún requestAnimationFrame corriendo.
    API: RT.arranca(o) · RT.para() · RT.pausa(motivo) · RT.sigue() · RT.pinta() · RT.enPausa() · RT.activo() · RT.est() · RT.ritmo(). */
 const RT=(()=>{
 const PASOS=30,DT=1/PASOS;
-const IMG_MAX=0;        /* tope de imágenes por segundo; 0 = las que dé la pantalla */
 const MAX_SEGUIDOS=5;   /* si la página se atasca, no intenta recuperar más de 5 pasos de golpe */
 let vel=1;   /* 9d: velocidad del juego (1, .85 o .7): el reloj real avanza más despacio, la lógica sigue con el mismo paso */
-let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0,ultImg=0;
+let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0;
 let cP=0,cI=0,cT=0,cMs=0,ritmo={pasos:0,img:0,ms:0};
 /* Azar con semilla (mulberry32): la misma semilla repite la misma partida, para buscar errores. */
 function azarDe(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -42,11 +40,11 @@ function tic(ahora){
  if(!on||parado)return;raf=requestAnimationFrame(tic);
  let d=(ahora-prev)/1000;prev=ahora;if(d>.25)d=.25;if(d<0)d=0;
  acum+=d*vel;let k=0;const m0=performance.now();
- while(acum>=DT&&k<MAX_SEGUIDOS){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}
+ while(acum>=DT&&k<MAX_SEGUIDOS&&on&&!parado){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}   /* 2026-12-12: si un paso pausa o para la partida (la hoja de dones), no se da el siguiente */
  cMs+=performance.now()-m0;
  if(k===MAX_SEGUIDOS)acum=0;
  if(!on||parado)return;   /* la lógica puede haber pausado o terminado la partida */
- if(!IMG_MAX||ahora-ultImg>=1000/IMG_MAX-1){ultImg=ahora;cI++;H.dibuja(est,acum/DT)}
+ cI++;H.dibuja(est,acum/DT);
  if(ahora-cT>=1000){ritmo={pasos:Math.round(cP*1000/(ahora-cT)),img:Math.round(cI*1000/(ahora-cT)),ms:cP?cMs/cP:0};cP=cI=0;cMs=0;cT=ahora}
 }
 function anda(){cancelAnimationFrame(raf);prev=cT=performance.now();cP=cI=0;cMs=0;raf=requestAnimationFrame(tic)}
@@ -70,5 +68,5 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},PASOS,DT,habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,entrada,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();

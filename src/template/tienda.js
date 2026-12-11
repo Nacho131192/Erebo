@@ -193,7 +193,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  q(".tdImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-return{build,fit,renovar,estado,comprador(h){comprador=h},leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
+return{build,fit,renovar,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
  show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tienda")habla(fr)},450)},
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();

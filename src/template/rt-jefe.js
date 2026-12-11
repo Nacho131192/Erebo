@@ -20,7 +20,7 @@ const lim=(v,a,b)=>v<a?a:v>b?b:v;
 function inicia(est){const d=est.mapa.jefe;est.avisos=[];
  est.jefe=d&&RTR.JEFES[d.tipo]?{d,J:RTR.JEFES[d.tipo],estado:"oculto",e:null,fase:1,t:0}:null}
 /* aparece a unos pasos del héroe, en un punto libre, formándose como una mancha */
-function llama(est){const B=est.jefe,J=B.J,h=est.heroe,C=RTR.COMBATE,d=B.d;let x=d.x,y=d.y;
+function llama(est){const B=est.jefe,J=B.J,h=est.heroe,d=B.d;let x=d.x,y=d.y;
  if(!d.fijo)for(let i=0;i<12;i++){const a=i/12*Math.PI*2+est.azar()*.4,px=h.x+Math.cos(a)*J.aparece,py=h.y+Math.sin(a)*J.aparece;
   if(![[0,0],[J.radio,0],[-J.radio,0],[0,J.radio],[0,-J.radio]].some(o=>RTC.tapado(est,px+o[0],py+o[1]))){x=px;y=py;break}}
  const hp=Math.round(J.vida*(d.vida||1));   /* d.vida: en la Brecha vuelve cada diez oleadas con más vida */
@@ -39,7 +39,7 @@ function acude(est,o){const J=RTR.JEFES.heraldo;est.avisos=est.avisos||[];
 /* un ataque del Heraldo que le alcanza: «k» de su Ataque con Penetración «pen». Siempre entra; lo rebajan la Defensa del héroe y su equipo (RTC.danoHeroe) */
 function golpea(est,k,pen,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0,e=est.jefe.e||null;   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
  let dn=RTC.danoHeroe(est,e,J.ataque*(k||1)*(est.kDano||1),pen,{sw});if(dn>0)dn=RTB.recibe(est,e,dn);
- if(dn>0){h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro;h.dol=.35;RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
+ if(dn>0){h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro+((h.eq&&h.eq.respiroMas)||0);h.dol=.35;   /* 2026-12-12: el Colgante del parpadeo también cuenta contra el Heraldo */RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"sin daño","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return dn}
 /* ¿el héroe está dentro del aviso? */

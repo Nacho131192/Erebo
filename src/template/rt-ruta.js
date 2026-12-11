@@ -197,5 +197,5 @@ function ficha(X,n){const T=TIPOS[n.tipo],U=RTR.RUTA,f={tipo:T.n,nombre:n.nombre
  else if(n.tipo==="tienda")f.rec="Gastar oro en Vida, dones y Poder";
  else{f.obj="Una decisión";f.ene="Depende de lo que elijas";f.rec="Algo a cambio de algo"}
  return f}
-return{TIPOS,ENCUENTROS,FINALES,genera,comprueba,caminos,nueva,opciones,alcanzables,dif,zona,antes,despues,guarda,sale,cae,cobro,oferta,parada,ficha,nodo};
+return{TIPOS,ENCUENTROS,genera,comprueba,caminos,nueva,opciones,alcanzables,dif,zona,antes,despues,guarda,sale,cae,cobro,oferta,parada,ficha,nodo};
 })();

@@ -1,7 +1,8 @@
 /* Creador de héroes: ventana propia #hc. Se abre con el asiento libre de la Taberna; al alistar añade el héroe a HS.
    Desde el 2026-12-09 solo deja alistar a los DIEZ HÉROES dibujados por Nacho (raza y clase fijas; Bardo y Guerrero, «Próximamente»).
-   El creador anterior (raza + senda, 2026-12-01) está en el historial de git. De él quedan los cálculos (clase, Calidad, Poder,
-   habilidades de salida) y las explicaciones de reglas (RG), que usan también el tablero y el equipo (HC.rg). */
+   El creador anterior (raza + senda, 2026-12-01) está en el historial de git. De él quedan los cálculos de la ficha inicial (clase, Calidad, Poder).
+   2026-12-12 (Nacho, limpieza): fuera el glosario de reglas del tablero (RG, HC.rg, HC.rule) y su ventanita, las ilustraciones del creador de antes
+   (img/heroes/*.webp, img/razas/) y las salidas de statsFor que nadie leía. El texto de cada regla del equipo está en equipo.js (D.reglas). */
 const HC=(function(){
 "use strict";
 const ROOT=document.getElementById("hc");
@@ -13,10 +14,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const D=HCDATA;
 const SRC={};D.facs.forEach((f,fi)=>f.races.forEach(r=>{r.fac=f;r.fi=fi;SRC[r.n]=r}));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-/* ilustraciones del creador anterior (raza-clase), por si algún héroe guardado aún las usa */
-const ART=%%HC_ART%%;
-const IMGD="img/heroes/";
-const EMB=%%HC_EMB%%;
 
 /* ---------- cálculo de la ficha inicial ---------- */
 function mods(c){
@@ -28,126 +25,11 @@ function mods(c){
   });
   return m;
 }
-const modChips=c=>{const m=mods(c),o=[];if(m.cal)o.push("Cal +"+m.cal);if(m.fue)o.push("Fue +"+m.fue);if(m.des)o.push("Des +"+m.des);if(m.vol)o.push("Vol +"+m.vol);if(m.pod)o.push("Pod +"+m.pod);if(m.lanz)o.push("Lanzador");return o};
 function statsFor(t,c){
   const m=c?mods(c):{cal:0,fue:0,des:0,vol:0,pod:0,hab:0,lanz:0};
   const v=(b,d)=>Math.max(2,b-d);
-  return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod,lanz:m.lanz,hab:m.hab,
-    dc:t.cal-v(t.cal,m.cal),df:6-v(6,m.fue),dd:6-v(6,m.des),dv:6-v(6,m.vol)};
+  return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod};
 }
-
-/* ---------- explicaciones de reglas (resumen propio; descripciones consultadas en el creador de héroes) ---------- */
-const RG={
-/* reglas de la casa para armas del catálogo (aprobadas el 2026-12-02) */
-"Pinchar":["Pinchar","Cada 6 natural al impactar da PA(+2) a ese impacto."],
-"Quebrar":["Quebrar","El objetivo no puede usar Parada contra esta arma."],
-"Lacerar":["Lacerar","Si el ataque causa al menos una herida, causa 1 más."],
-"Fragmentar":["Fragmentar","Contra unidades de 3 o más miniaturas, cada 6 natural al impactar causa 1 impacto extra."],
-"Purgar":["Purgar","Ignora la Regeneración del objetivo; si lo hiere, no puede usar Etéreo en esta ronda."],
-"Azote":["Azote","+1 ataque contra unidades con 3 o más miniaturas en pie."],
-"Desintegrar":["Desintegrar","PA(+2) contra objetivos con Defensa 3+ o mejor."],
-"Aniquilar":["Aniquilar","PA(+2) contra objetivos con Vida 9 o más."],
-"Fractura":["Fractura","Si causa herida, el objetivo tiene −1 a la Defensa hasta el final de la ronda. No se acumula."],
-"Demoler":["Demoler","Ignora la cobertura y la regla Escudado."],
-"Antirregeneración":["Antirregeneración","El objetivo no puede usar Regeneración."],
-"Perforar":["Perforar","PA(+1) a la mitad del alcance o menos; en cuerpo a cuerpo, al cargar."],
-"Diezmar":["Diezmar","+1 a impactar contra objetivos a la mitad de sus miniaturas o de su Vida, o menos."],
-"Peligroso":["Peligroso","Si sacas algún 1 al impactar, sufres 1 herida (máximo 1 por ataque)."],
-"Impreciso":["Impreciso","−1 a impactar."],
-"Engorroso":["Engorroso","−1 a impactar cuando carga."],
-/* armas */
-"AP":["AP","La víctima resta {x} a sus tiradas de Defensa al bloquear los impactos de esta arma."],
-"Imparable":["Unstoppable","Ignora la Regeneración y todos los modificadores negativos, salvo los de las reglas del propio portador."],
-"Explosión":["Blast","Ignora la cobertura. Cada impacto se multiplica por {x}, sin pasar del número de miniaturas de la unidad objetivo."],
-"Letal":["Deadly","Cada herida se asigna a una sola miniatura y se multiplica por {x}. Se resuelve primero y, si la miniatura muere, el exceso no pasa a otras."],
-"Perdición":["Bane","Ignora la Regeneración y obliga al objetivo a repetir sus 6 naturales de Defensa."],
-"Desgarrador":["Rending","Ignora la Regeneración. Cada 6 natural al impactar da AP(+4) a ese impacto."],
-"Asalto":["Assault","El arma cuenta a la vez como arma a distancia y como arma cuerpo a cuerpo."],
-"Contraataque":["Counter","Golpea primero cuando la cargan, salvo que la unidad esté fatigada."],
-"Afianzado":["Brace","Los enemigos que cargan restan {x} a sus tiradas de Impacto, salvo que la unidad esté fatigada."],
-"Aplastar":["Smash","Si ataca desde más de la mitad de su alcance, el objetivo repite los 6 naturales de Defensa."],
-"Destructivo":["Destructive","Contra unidades que conservan más de la mitad de su tamaño (o de su Vida), los impactos ganan AP(+1)."],
-"Estocada":["Thrust","Al cargar, +1 a impactar y AP(+1) en cuerpo a cuerpo."],
-"Indirecto":["Indirect","Al disparar con una acción de Mantener posición, puede apuntar a enemigos sin línea de visión e ignora la cobertura que bloquea la vista."],
-"Parada":["Parry","Al recibir impactos en cuerpo a cuerpo, tira {x} dados por miniatura (hasta tantos como impactos). Cada 6+ anula un impacto."],
-"Triturar":["Shred","Por cada 1 natural en las tiradas de bloqueo del objetivo, el arma causa 1 herida extra."],
-"Preciso":["Precise","+1 a impactar."],
-/* ficha */
-"Vida":["Tough","Puntos de vida: lo que aguanta antes de caer. Es la Vida de la ficha."],
-"Lanzador":["Caster","Puede lanzar hechizos gastando Poder. Los hechizos disponibles dependen de la facción de la raza; el número marca su nivel de lanzador."],
-/* reglas de raza */
-"Afortunado":["Lucky","Al disparar o cargar a enemigos a más de 9″ (disparo) o 6″ (carga), cada 6 natural al impactar causa 1 impacto extra."],
-"Porte señorial":["Highborn","+4″ de alcance al disparar y +2″ al cargar."],
-"Paso firme":["Strider","Ignora los efectos del terreno difícil."],
-"Arrasar":["Ravage","Una vez por ronda, en su turno de golpear en cuerpo a cuerpo y antes de atacar, tira {x} dados (si no está fatigada). Por cada 6+ el objetivo sufre 1 herida."],
-"Asalto de la unión":["Union Assault","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
-"Matagigantes":["Melee Slayer","Al cargar, sus armas ganan AP(+2) si la mayoría de la unidad objetivo tiene Vida(3) o más."],
-"Aura sagrada":["Angelic Blessing","Cada herida que recibe se tira aparte: si es de un hechizo se ignora con 2+; si no, y la disparan o cargan desde lejos (más de 9″ o 6″), se ignora con 6+."],
-"Mordida cruel":["Mordida cruel","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Puntería de corsario":["Buccaneer","+1 a impactar al disparar a enemigos a más de 9″."],
-"Piel de guardián":["Warden","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
-"Coraje bruto":["Brute Courage","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
-"Pie veloz":["Runner","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
-"Veterano de mil filos":["Battle-Hardened","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
-"Destructor":["Destroyer","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
-"Emboscada":["Ambush","Puede apartarse antes del despliegue y entrar en cualquier ronda después de la primera, a más de 9″ de los enemigos. No toma objetivos esa ronda."],
-"Enloquecido":["Crazed","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
-"Equipo exótico":["Exotic Gear","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."],
-"Escurridizo":["Scurry","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
-"Espíritu empíreo":["Empyrean Spirit","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
-"Esquiva":["Dodge","Mientras no esté fatigada, los enemigos tienen -1 a impactar contra ella en cuerpo a cuerpo."],
-"Etéreo":["Ethereal","Una vez por activación, antes de atacar, puede recolocarse hasta 6″. Si lo hace, se mueve -6″ al Avanzar y al Correr o Cargar hasta el final de esa activación."],
-"Experto versátil":["Versatile Expert","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar."],
-"Explorador":["Scout","Puede apartarse y desplegarse después de todas las demás unidades, a menos de 9″ de su zona y a más de 9″ de enemigos que no sean Exploradores."],
-"Furia de horda":["Ferocious","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
-"Ira desatada":["Furious","Al cargar, cada 6 natural al impactar causa 1 impacto extra."],
-"Escudo vivo":["Guardian","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
-"Estirpe de guerra":["Royal Warrior","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
-"Acoso":["Harassing","Una vez por ronda puede moverse hasta 3″ después de disparar o de estar en cuerpo a cuerpo."],
-"Sin miedo":["Fearless","Cuando falla un chequeo de moral, tira un dado: con 4+ cuenta como superado."],
-"Juramentado del draco":["Drakesworn","Tras desplegarse, puede recolocarse hasta 9″ de su posición, a más de 9″ de enemigos que no tengan Vanguardia."],
-"Voto de honor":["Vale Oath","Si empieza la ronda acobardada, tira un dado: con 4+ deja de estarlo."],
-"Legión real":["Royal Legion","+4″ de alcance al disparar y +2″ al cargar."],
-"Lento":["Slow","Se mueve -2″ al Avanzar y -4″ al Correr o Cargar."],
-"Ligado a la Contienda":["Warbound","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 1 natural en los bloqueos del objetivo causa 1 herida extra."],
-"Ligado al Ansia":["Lustbound","Se mueve +1″ al Avanzar y +2″ al Correr o Cargar."],
-"Ligado a la Podredumbre":["Plaguebound","Cada herida que recibe se ignora con 6+."],
-"Ligado a la Mutación":["Changebound","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
-"Luchador impredecible":["Unpredictable Fighter","En cuerpo a cuerpo tira un dado: con 1-3, AP(+1) en sus armas; con 4-6, +1 a impactar."],
-"Muro de escudos":["Hold the Line","+1 a las tiradas de moral cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
-"Miedo":["Fear","En cuerpo a cuerpo, los enemigos cuentan con +{x} a sus heridas al decidir quién gana el combate."],
-"Hijo de la penumbra":["Shadowborn","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
-"Bruma sombría":["Gloom-Mist","Los enemigos que le disparan o cargan desde lejos (más de 9″ o 6″) tienen -1 a impactar."],
-"No muerto maldito":["Cursed Undead","Cada herida que recibe se ignora con 6+."],
-"Osificado":["Ossified","Los impactos que recibe cuentan como AP(-1), con un mínimo de AP(0)."],
-"Cresta veloz":["Wave-Step","Al activarse, puede moverse hasta D3″ adicionales."],
-"Instinto salvaje":["Primal","Por cada 6 natural al impactar, +1 ataque con esa arma (los ataques nuevos no se encadenan)."],
-"Regeneración":["Regeneration","Cada herida que recibe se ignora con 5+."],
-"Resistencia a hechizos":["Spell Resistance","Las heridas de hechizos se ignoran con 2+; las demás, con 6+."],
-"Piel de roca":["Sturdy","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
-"Rápido":["Fast","Se mueve +2″ al Avanzar y +4″ al Correr o Cargar."],
-"Salvaje":["Savage","Al disparar o cargar desde lejos (más de 9″ o 6″), cada 6 natural al impactar causa 1 impacto extra."],
-"Saqueador":["Raider","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Mecanismo adaptable":["Vinci Tech","Al activarse, elige un efecto hasta el final de la activación: AP(+1) en sus armas o +1 a impactar, al disparar o cargar desde lejos."],
-"Tenaz":["Tenacious","+1 a las tiradas de Defensa cuando la disparan o cargan desde lejos (más de 9″ o 6″)."],
-"Mala uva":["Mischievous","Al atacar, el objetivo repite los 6 naturales de Defensa."],
-"Manto del bosque":["Wild Veil","Los enemigos que le disparan tienen -4″ de alcance y los que le cargan -2″ (mínimo 6″)."],
-"Volador":["Flying","Puede atravesar unidades y terreno, e ignora el terreno difícil y el peligroso."],
-/* reglas de arma con nombre nuevo (2026-12-01, petición de Nacho). Mismo inglés que las antiguas: el motor del tablero las entiende igual. Las antiguas se conservan para los héroes ya creados. */
-"Desgarro":["Shred","Cada vez que el objetivo saca un 1 natural al intentar bloquear, recibe 1 herida más."],
-"Ruina":["Bane","El objetivo no puede regenerarse y debe volver a tirar cada 6 natural que saque en Defensa."],
-"Certero":["Precise","Suma 1 a la tirada para impactar."],
-"Tajo certero":["Rending","Anula la Regeneración. Cada 6 natural al impactar atraviesa mejor la armadura: AP(+4) en ese impacto."],
-"Ineludible":["Unstoppable","Anula la Regeneración y cualquier penalizador, salvo los que vengan de las reglas de quien lo porta."],
-"Penetración":["AP","Cada impacto de esta arma reduce en {x} la Defensa de la víctima al bloquear."],
-"Embestida":["Thrust","Cuando carga, suma 1 al impacto y gana AP(+1) en cuerpo a cuerpo."],
-"Guardia":["Parry","Cuando recibe golpes en cuerpo a cuerpo, tira {x} dados por miniatura (como máximo uno por impacto). Cada 6+ detiene un golpe."],
-"Canal de poder":["Spell Amplifier","Suma 1 a todas las tiradas para lanzar hechizos."]
-};
-const rk=n=>n.replace(/\(.*\)/,"").trim();
-const rv=n=>{const m=n.match(/\((\d+)\)/);return m?m[1]:""};
-function rtext(label){const g=RG[rk(label)];return g?{n:label,en:g[0],t:g[1].replace(/\{x\}/g,rv(label)||"X")}:{n:label,en:"",t:"Todavía sin descripción."}}
-
 
 /* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
 let TEX=false;
@@ -183,44 +65,43 @@ function textures(){
    Láminas: img/heroes/diez/<id>.png y <id>-busto.png (tools/diez-laminas.ps1). Figura en movimiento: la hoja del motor, img/rt/heroes/<id>.png.
    cu / di = [nombre, perfil, qué hace]. El paladín no lleva arma a distancia: su Luz sagrada la pone el motor (RTB.LUZ). */
 const DIEZ=[
- {id:"paladin",n:"Paladín",raza:"Humano",cls:"Paladín",src:"Reino de los Ángeles",rol:"Primera línea",reglas:["Aura sagrada"],
+ {id:"paladin",n:"Paladín",raza:"Humano",cls:"Paladín",src:"Reino de los Ángeles",rol:"Primera línea",
   cu:["Espada del coro","A10","tajo con la espada larga"],di:["Luz sagrada","","estocada que lanza un destello dorado"],
   lema:"Escudo, espada larga y una fe que alumbra. Aguanta donde otros ceden.",nombres:["Aldric","Ysolde","Corvin","Bertrand","Elena","Garrick"]},
- {id:"orco",n:"Orco bárbaro",raza:"Orco",cls:"Bárbaro",src:"Orcos",rol:"Primera línea",reglas:["Matagigantes","Furia de horda"],
+ {id:"orco",n:"Orco bárbaro",raza:"Orco",cls:"Bárbaro",src:"Orcos",rol:"Primera línea",
   cu:["Hacha del clan","A10","tajo con el hacha doble"],di:["Hacha arrojadiza",'18", A10',"lanza un hacha que gira en el aire"],
   lema:"Dos hachas, mucha piel verde y ninguna prisa por esconderse.",nombres:["Grosh","Ukhar","Brakka","Murgash","Dorza","Skarn"]},
- {id:"enana",n:"Enana clériga",raza:"Enana",cls:"Clérigo",src:"Enanos",rol:"Primera línea y apoyo",reglas:["Sin miedo"],
+ {id:"enana",n:"Enana clériga",raza:"Enana",cls:"Clérigo",src:"Enanos",rol:"Primera línea y apoyo",
   cu:["Martillo de forja","A10","barrido a dos manos"],di:["Onda de choque",'18", A10',"golpea el suelo y la onda corre hasta el enemigo"],
   lema:"Reza con el martillo. Cuando golpea el suelo, la piedra le hace caso.",nombres:["Hilda","Brunna","Dagny","Sigrun","Helga","Thyra"]},
- {id:"saurio",n:"Saurio monje",raza:"Saurio",cls:"Monje",src:"Saurios",rol:"Cuerpo a cuerpo",reglas:["Paso firme"],
+ {id:"saurio",n:"Saurio monje",raza:"Saurio",cls:"Monje",src:"Saurios",rol:"Cuerpo a cuerpo",
   cu:["Bastón de monje","A10","molinete y golpe"],di:["Onda de ki",'18", A10',"golpe de palma que lanza una onda naranja"],
   lema:"Paciente como la ciénaga. Su bastón no deja de girar.",nombres:["Tzil","Ossek","Kaahz","Xotl","Ssevi","Quetzan"]},
- {id:"elfa",n:"Elfa exploradora",raza:"Elfa silvana",cls:"Explorador",src:"Elfos silvanos",rol:"A distancia",reglas:["Paso firme","Manto del bosque"],
+ {id:"elfa",n:"Elfa exploradora",raza:"Elfa silvana",cls:"Explorador",src:"Elfos silvanos",rol:"A distancia",
   cu:["Cuchillo de caza","A10","tajo rápido; el arco sigue en la otra mano"],di:["Arco largo",'18", A10',"una flecha"],
   lema:"Capucha, arco largo y paciencia de cazadora.",nombres:["Lysa","Ilvane","Neris","Aelith","Sylvra","Tirel"]},
- {id:"rata",n:"Rata pícaro",raza:"Hombre rata",cls:"Pícaro",src:"Hombres rata",rol:"Hostigador",reglas:["Escurridizo"],
+ {id:"rata",n:"Rata pícaro",raza:"Hombre rata",cls:"Pícaro",src:"Hombres rata",rol:"Hostigador",
   cu:["Dagas gemelas","A10","tajo en aspa con las dos dagas"],di:["Daga arrojadiza",'18", A10',"una daga que gira en el aire"],
   lema:"Siempre tiene otra daga. Nadie sabe dónde la guarda.",nombres:["Skrit","Vessik","Nibble","Snikk","Tazzle","Grisk"]},
- {id:"druida",n:"Bestia druida",raza:"Hombre bestia",cls:"Druida",src:"Hombres bestia",rol:"Apoyo",reglas:["Mordida cruel","Instinto salvaje"],
+ {id:"druida",n:"Bestia druida",raza:"Hombre bestia",cls:"Druida",src:"Hombres bestia",rol:"Apoyo",
   cu:["Bastón de asta","A10","barrido ascendente"],di:["Bola de espinas",'18", A10',"espinas verdes lanzadas desde el bastón"],
   lema:"Habla con el bosque, y el bosque contesta con espinas.",nombres:["Garrok","Ulmo","Bramhorn","Kesh","Thorn","Mauk"]},
- {id:"mago",n:"Mago del gremio",raza:"Humana",cls:"Mago",src:"Ducados de Vinci",rol:"A distancia",reglas:["Mecanismo adaptable"],
+ {id:"mago",n:"Mago del gremio",raza:"Humana",cls:"Mago",src:"Ducados de Vinci",rol:"A distancia",
   cu:["Guantelete mecánico","A10","puñetazo con el guantelete"],di:["Frasco alquímico",'18", A10',"ácido verde que gira en el aire y estalla"],
   lema:"Gafas, delantal de cuero y un frasco para cada problema.",nombres:["Pella","Tamsin","Quillon","Ada","Lorenza","Ottavia"]},
- {id:"demonio",n:"Demonio hechicero",raza:"Demonio",cls:"Hechicero",src:"Demonios del Cambio",rol:"A distancia",reglas:["Ligado a la Mutación"],
+ {id:"demonio",n:"Demonio hechicero",raza:"Demonio",cls:"Hechicero",src:"Demonios del Cambio",rol:"A distancia",
   cu:["Garra infernal","A10","zarpazo envuelto en fuego violeta"],di:["Bola de fuego",'18", A10',"fuego violeta lanzado con la palma"],
   lema:"Cuernos, cola y fuego violeta en la palma de la mano.",nombres:["Vessa","Zarek","Ashra","Lilith","Nyxa","Morrigan"]},
- {id:"brujo",n:"No muerto brujo",raza:"No muerto",cls:"Brujo",src:"No muertos osificados",rol:"A distancia",reglas:["Osificado"],
+ {id:"brujo",n:"No muerto brujo",raza:"No muerto",cls:"Brujo",src:"No muertos osificados",rol:"A distancia",
   cu:["Bastón de calavera","A10","golpe de arriba abajo"],di:["Fuego fatuo",'18", A10',"llama cian que sale de la calavera del bastón"],
   lema:"Lleva la corona de un reino que ya nadie recuerda.",nombres:["Morhan","Soren","Cendal","Vorlath","Osric","Malgor"]},
  /* 2026-12-09, «sprites ultimos.zip»: el bardo y el guerrero. Respaldo para la ficha: Hombres bestia (el cuervo) y Celadores eternos (el forjado, un guardián de piedra y metal) */
- {id:"cuervo",n:"Cuervo bardo",raza:"Hombre cuervo",cls:"Bardo",src:"Hombres bestia",rol:"Apoyo",reglas:["Pie veloz"],
+ {id:"cuervo",n:"Cuervo bardo",raza:"Hombre cuervo",cls:"Bardo",src:"Hombres bestia",rol:"Apoyo",
   cu:["Laúd de guerra","A10","golpe con el laúd agarrado por el mástil"],di:["Acorde sonoro",'18", A10',"una onda de sonido violeta con notas musicales"],
   lema:"Canta lo que vio volar. Si la canción no basta, el laúd pesa.",nombres:["Corvo","Nevermor","Grajo","Quillon","Erebin","Sable"]},
- {id:"forjado",n:"Forjado guerrero",raza:"Forjado",cls:"Guerrero",src:"Celadores eternos",rol:"Primera línea",reglas:["Piel de guardián"],
+ {id:"forjado",n:"Forjado guerrero",raza:"Forjado",cls:"Guerrero",src:"Celadores eternos",rol:"Primera línea",
   cu:["Mandoble del Celador","A10","tajo de arriba abajo con un espadón demasiado grande"],di:["Onda arcana",'18", A10',"un barrido del espadón que lanza una media luna violeta"],
   lema:"Lo hicieron para guardar una puerta. La puerta ya no existe; él sigue de guardia.",nombres:["Yunque","Centinela","Bastión","Ferro","Remache","Atalaya"]}];
-const PRONTO=[];   /* clases sin héroe todavía (salían como «Próximamente»); desde el 2026-12-09 ninguna */
 const DZ=Object.fromEntries(DIEZ.map(h=>[h.id,h]));
 const LAMD="img/heroes/diez/";
 const VIDA={"Bárbaro":18,"Paladín":18,"Monje":12,"Guerrero":12,"Clérigo":12,"Druida":12};   /* como el creador de antes: Bárbaro y Paladín 18; Monje 12; Clérigo y Druida de raza robusta, 12; el resto 9 */
@@ -240,12 +121,11 @@ const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 
 const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
 const DADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 L12 3.5 L19.5 7.5 L19.5 16.5 L12 20.5 L4.5 16.5 Z"/><path d="M4.5 7.5 L12 11.5 L19.5 7.5 M12 11.5 L12 20.5"/><circle cx="12" cy="7.4" r=".9"/><circle cx="8" cy="12.6" r=".9"/><circle cx="8.6" cy="16.2" r=".9"/><circle cx="15.8" cy="12.6" r=".9"/><circle cx="15.2" cy="16.2" r=".9"/></svg>';
 
-/* ---------- pliego: las doce cartas (una por clase; PRONTO, si alguna clase se queda sin héroe) ---------- */
+/* ---------- pliego: las doce cartas (una por clase) ---------- */
 function cartas(){
   return `<div class="dz-rej">${DIEZ.map(h=>{const ya=alistado(h.id);
     return `<button type="button" class="dz-c${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}" aria-pressed="${ST.sel===h.id}">
-     <span class="bu"><img src="${LAMD+h.id}-busto.png" alt=""></span><span class="tx"><b>${esc(h.n)}</b><small>${esc(h.raza)} · ${esc(h.cls)}</small><i>${ya?"Ya alistado":esc(h.rol)}</i></span></button>`}).join("")}
-   ${PRONTO.map(p=>`<div class="dz-c pronto" aria-disabled="true"><span class="bu"></span><span class="tx"><b>${esc(p.cls)}</b><small>Su héroe llegará pronto</small><i>Próximamente</i></span></div>`).join("")}</div>`;
+     <span class="bu"><img src="${LAMD+h.id}-busto.png" alt=""></span><span class="tx"><b>${esc(h.n)}</b><small>${esc(h.raza)} · ${esc(h.cls)}</small><i>${ya?"Ya alistado":esc(h.rol)}</i></span></button>`}).join("")}</div>`;
 }
 
 /* ---------- contrato: la ficha del elegido ---------- */
@@ -267,7 +147,7 @@ function ficha(){
 }
 function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
 function render(){
-  const w=$("#win");if(!w)return;hidePop();
+  const w=$("#win");if(!w)return;
   w.innerHTML=deco()+`<div class="dz-pl"><small class="kick">Nuevo héroe</small><h1>Elige a tu héroe</h1>${cartas()}</div><div class="dz-hoja" id="dzHoja">${ficha()}</div>
    <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button>`+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
   mueve();
@@ -309,21 +189,7 @@ function fit(){
   SCALE=Math.min(aw/W0,ah/H0,1.25);
   f.style.width=W0*SCALE+"px";f.style.height=H0*SCALE+"px";
   w.style.transform=`scale(${SCALE})`;
-  hidePop();
 }
-
-/* ---------- ventanita de explicación de una regla (nota clavada) ---------- */
-let POP=null;
-function showPop(el){
-  const w=$("#win");if(!w)return;let p=$("#pop",w);
-  if(!p){p=document.createElement("div");p.id="pop";p.setAttribute("role","tooltip");w.appendChild(p)}
-  const g=rtext(el.dataset.tip);p.innerHTML=`<b>${esc(g.n)}</b><p>${esc(g.t)}</p>`;
-  const wr=w.getBoundingClientRect(),er=el.getBoundingClientRect(),x=(er.left-wr.left)/SCALE,y=(er.bottom-wr.top)/SCALE,top=(er.top-wr.top)/SCALE;
-  p.style.left=Math.max(20,Math.min(x-20,W0-340))+"px";p.style.top=(y+12)+"px";
-  const hh=p.offsetHeight;if(y+12+hh>H0-16)p.style.top=Math.max(12,top-hh-12)+"px";
-  $$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));el.setAttribute("aria-expanded","true");POP={el};
-}
-function hidePop(){const p=$("#pop");if(p)p.remove();$$("#win [aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));POP=null}
 
 /* ================= ventana ================= */
 function openWin(){
@@ -333,18 +199,17 @@ function openWin(){
   render();fit();
   const x=$(".xb");if(x)x.focus({preventScroll:true});
 }
-function closeWin(){cancelAnimationFrame(RAF);ST.open=false;ST.zoom=false;ST.sealed=null;POP=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
+function closeWin(){cancelAnimationFrame(RAF);ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
 /* ---------- el héroe que se guarda (misma forma que los del creador de antes: lo leen la Taberna, el tablero y el motor) ---------- */
 function buildHero(h,nombre){
-  const c=clase(h),r=SRC[h.src],t0=r.types[0],m=mods(c),hp=vida(h);
+  const c=clase(h),r=SRC[h.src],t0=r.types[0],hp=vida(h);
   const s=statsFor({cal:t0.cal,def:t0.def,tough:hp},c);
   const sk=[];
   /* 2026-12-09 (Nacho, limpieza): el héroe ya no lleva reglas, dote de clase ni habilidades de salida de antes (eran del tablero por turnos;
      están en la rama motor-tablero-por-turnos). Sus habilidades son las de su árbol. Aquí solo quedan sus armas. */
-  const arma=a=>{const p=a[1].split(",").map(x=>x.trim()).filter(x=>!/^A\d+$/.test(x)&&!/"$/.test(x));
-    sk.push({g:"equipo",n:a[0],k:a[1],d:p.map(x=>{const g=rtext(x);return g.n+": "+g.t}).join(" ")})};
+  const arma=a=>sk.push({g:"equipo",n:a[0],k:a[1],d:""});   /* d: las armas de los doce no llevan reglas (2026-12-12: antes se sacaba del glosario RG y salía siempre vacío) */
   arma(h.cu);if(h.di[1])arma(h.di);
   return{name:nombre,raza:h.raza,spk:h.src,prof:h.cls,fig:h.id,nivel:1,pts:125,pb:1,
     cal:s.cal,def:s.def,fue:s.fue,des:s.des,vol:s.vol,hp:s.hp,hpMax:s.hp,pw:s.pod,pwMax:s.pod,pot:0,gold:0,st:[],
@@ -355,7 +220,7 @@ function buildHero(h,nombre){
 const ACT={
   close:closeWin,
   elige(b){const id=b.dataset.id;if(!DZ[id]||ST.sel===id)return;ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id]);
-    const s=$("#dzHoja");if(s){hidePop();s.innerHTML=ficha();mueve()}$$(".dz-c[data-id]").forEach(x=>{const on=x.dataset.id===id;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)})},
+    const s=$("#dzHoja");if(s){s.innerHTML=ficha();mueve()}$$(".dz-c[data-id]").forEach(x=>{const on=x.dataset.id===id;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)})},
   dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug;i.focus()}},
   zoom(){ST.zoom=true;render()},
   unzoom(){ST.zoom=false;render()},
@@ -372,9 +237,6 @@ const ACT={
 ROOT.addEventListener("click",e=>{
   const t=e.target;
   if(t.id==="veil"){closeWin();return}
-  const tip=t.closest(".htg");
-  if(tip){if(POP&&POP.el===tip)hidePop();else showPop(tip);return}
-  if(POP&&!t.closest("#pop"))hidePop();
   const b=t.closest("[data-act]");
   if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
@@ -382,15 +244,14 @@ ROOT.addEventListener("input",e=>{if(e.target.id==="hname")ST.name=e.target.valu
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||!ST.open)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(ST.zoom){ST.zoom=false;render()}else if(POP)hidePop();else closeWin();
+  if(ST.zoom){ST.zoom=false;render()}else closeWin();
 },true);
 function open(){
   const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
   Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
   openWin();
 }
-/* full(h): lámina completa del héroe para el duelo y las vistas grandes; "" si no tiene. */
-return{open,close:closeWin,isOpen:()=>ST.open,rule:rtext,rg:RG,DIEZ,
-  full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":(h&&h.art&&ART[h.art])?IMGD+h.art+".webp":""};
+/* full(h): lámina completa del héroe (uno de los doce, h.fig) para la Taberna y las vistas grandes; "" si no tiene. */
+return{open,isOpen:()=>ST.open,DIEZ,full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":""};
 })();
 

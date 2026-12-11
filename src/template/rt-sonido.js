@@ -1,20 +1,19 @@
 /* MOTOR EN TIEMPO REAL · SONIDO (fase 9b, primera tanda de prueba, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
-   Los 20 sonidos son ARCHIVOS sacados con Pollinations (src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes).
-   Debajo quedan las recetas SINTETIZADAS de la primera tanda (S): suenan mientras un archivo no ha cargado o si falla, y con
-   RTA.sintetizado(true) en la consola, para comparar.
+   Los 19 sonidos son ARCHIVOS sacados con Pollinations (src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes).
+   Debajo quedan las recetas SINTETIZADAS de la primera tanda (S): suenan mientras un archivo no ha cargado o si falla.
    La lógica apunta los sucesos en est.son ([nombre, x, y], con RTC.son) y aquí se tocan al final de cada paso: más flojos cuanto más lejos
    del héroe y ladeados a izquierda o derecha. Los del propio héroe y los de la misión suenan siempre enteros.
    Todo pasa por un eco corto de sala de piedra y un compresor (para que veinte golpes a la vez no revienten).
    Volumen y silencio: hoja de pausa (rt-ui.js); se guardan en psn-rt-v1 (expedicion.js).
    El audio del navegador solo puede arrancar tras un clic: RTA.despierta() se llama al elegir héroe.
-   API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre) · RTA.NOMBRES */
+   API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre). */
 const RTA=(()=>{
-let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false,sinte=false;const ult={};   /* sinte: fuerza las recetas sintetizadas (para comparar) */
+let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
-const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,hechizo:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
+const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
   const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
@@ -31,7 +30,7 @@ function despierta(){
    «ini»: dónde empieza de verdad el sonido (se salta el silencio del principio, para que no llegue tarde). */
 const DIR="son/rt/",B={};
 /* volumen de cada archivo (vienen todos muy altos y parejos; estos los igualan con el juego) */
-const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,hechizo:.65,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.35,
+const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.35,
  aviso:.75,estalla:.85,golpeJefe:.7,jefeFase:.8,jefeIdo:.85,recoger:.6,cofre:.7,cumplido:.7,victoria:.8};
 function carga(){const K=Object.keys(VOL);let i=0;
  const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0;
@@ -66,7 +65,6 @@ const S={
  herido:(o,t,r)=>{tono(o,t,115,68,"sine",.004,.24,.75);soplo(o,t,"lowpass",900,250,.8,.003,.12,.5);tono(grave(o,900),t,233,220,"sawtooth",.01,.2,.1)},
  cae:(o,t)=>{tono(o,t,110,52,"sine",.02,1.9,.6);soplo(o,t,"lowpass",700,90,.7,.05,1.6,.3);campana(o,t+.06,196,2.6,.22);campana(o,t+.06,233,2.6,.14)},
  habilidad:(o,t)=>{[392,494,587].forEach((f,i)=>tono(o,t+i*.06,f,f*1.01,"sine",.01,.4,.2));soplo(o,t,"bandpass",1200,4200,2,.05,.3,.14)},
- hechizo:(o,t)=>{tono(o,t,196,392,"triangle",.05,.42,.18);tono(o,t,294,587,"sine",.05,.42,.14);soplo(o,t,"bandpass",600,3200,4,.1,.4,.24);campana(o,t+.16,784,.9,.09)},
  consumible:(o,t)=>{tono(o,t,250,430,"sine",.005,.07,.38);tono(o,t+.11,235,410,"sine",.005,.07,.32);campana(o,t+.24,1046,.45,.07)},
  /* los Borrados */
  golpe:(o,t,r)=>{tono(o,t,150+r*35,55,"sine",.003,.14,.75);soplo(o,t,"lowpass",1500,300,.7,.002,.07,.55);soplo(o,t+.01,"bandpass",650+r*200,0,3,.01,.1,.25)},
@@ -98,7 +96,7 @@ const S={
 function bus(g,p,ecoK){const v=A.createGain();v.gain.value=g;let o=v;if(A.createStereoPanner){const s=A.createStereoPanner();s.pan.value=p;v.connect(s);o=s}
  o.connect(sal);const e=A.createGain();e.gain.value=ecoK==null?1:ecoK;o.connect(e);e.connect(eco);return v}
 function toca(k,g,p){const f=S[k];if((!f&&!B[k])||!A||mudo||vol<=0)return;const t=A.currentTime;if(ult[k]&&t-ult[k]<(MIN[k]||0))return;ult[k]=t;
- try{if(B[k]&&!sinte)archivo(bus(g,p,.45),t+.01,k,Math.random());else f(bus(g,p),t+.01,Math.random())}catch(e){console.warn("Sonido «"+k+"»:",e)}}   /* un sonido roto no para el juego */
+ try{if(B[k])archivo(bus(g,p,.45),t+.01,k,Math.random());else f(bus(g,p),t+.01,Math.random())}catch(e){console.warn("Sonido «"+k+"»:",e)}}   /* un sonido roto no para el juego */
 /* al final de cada paso: lo que ha pasado */
 function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="running"){const h=est.heroe;
   for(const[k,x,y]of L){if(CERCA[k]||x==null){toca(k,1,0);continue}const d=Math.hypot(x-h.x,y-h.y);if(d>=OIR)continue;
@@ -106,7 +104,6 @@ function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="runni
  L.length=0}
 function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
-return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},NOMBRES:Object.keys(S),
- fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)},
- sintetizado:on=>{sinte=!!on},cargados:()=>Object.keys(B)};
+return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
+ fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)}};
 })();

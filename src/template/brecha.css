@@ -3,16 +3,6 @@
 #exped .brNota{margin:.55em 0 .2em;font-family:var(--fell);font-size:.9em;line-height:1.32;text-align:center;color:#3a2a1a}
 #exped .brQuien{margin-top:.5em;font-size:1.12em!important;color:#2b1d12!important;font-style:normal;font-family:"IM Fell English SC",var(--fell)}
 #exped .ruPergIn .ruHer small{opacity:.82}
-/* el libro: cinco renglones con su número, el héroe y la oleada en grande */
-#exped .brLibro{flex:1;min-height:0;overflow:auto;margin-top:.7em;display:flex;flex-direction:column;justify-content:center;gap:.15em;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.45) transparent}
-#exped .brLin{display:flex;align-items:center;gap:.7em;padding:.5em .2em;border-bottom:.06em dashed rgba(60,38,18,.4)}
-#exped .brLin:last-child{border-bottom:0}
-#exped .brPos{flex:none;width:1.3em;text-align:center;font-family:"IM Fell English SC",var(--fell);font-size:1.5em;color:#7a1f14;opacity:.85}
-#exped .brQue{flex:1;min-width:0;text-align:left}
-#exped .brQue b{display:block;font-family:var(--disp);font-weight:700;font-size:1.1em;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#exped .brQue i{display:block;font-family:var(--fell);font-size:.84em;opacity:.78}
-#exped .brOla{flex:none;font-family:var(--disp);font-weight:700;font-size:1.7em;letter-spacing:.04em;color:#2b1d12}
-#exped .brPieL{margin-top:.5em;font-size:.86em!important}
 /* la campana */
 #exped .rtVelo[data-modo="campana"] .rtHojaIn{gap:calc(var(--u)*1.6)}
 #exped .rtVelo[data-modo="campana"] .rtHojaIn h2{font-size:calc(var(--u)*5.6)}

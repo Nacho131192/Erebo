@@ -175,5 +175,5 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
-return{CASILLA,inicia,paso,crea,suelta,horda,rejilla,anillo,vista,aLaVista,retira,despierta,libre};
+return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre};
 })();

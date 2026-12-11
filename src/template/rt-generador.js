@@ -400,6 +400,6 @@ function genera(semilla,op){
  for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
  r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:30,fallos:r.c.fallos};return r.m}
 
-return{VERSION,CELDA,COLS,FILAS,RES,BLOQUES,TEMAS,SUELOS,AMBIENTES,ENCARGOS,INCOMPATIBLES,PRINCIPAL,genera,choque,compatibles,
+return{VERSION,ENCARGOS,PRINCIPAL,genera,choque,compatibles,
  /* detalle: devuelve también la rejilla (R) y lo que se alcanza desde el inicio (v), para el visor de semillas */
  comprueba:(m,detalle)=>{const c=comprueba(m);return detalle?c:{ok:c.ok,fallos:c.fallos,suelo:c.suelo,conectado:c.conectado}},azarDe,mezcla}})();

@@ -15,7 +15,7 @@
    - Con «movimiento reducido» el trazo no tiembla.
    - FASE 9a (2026-12-04): lo que se ve en el juego lo pinta rt-pintura.js (RTP) con imágenes y cámara inclinada. Este archivo le presta el lienzo,
      las marcas del suelo (zona), los números y salpicaduras (efecto) y la figura del Heraldo, y queda como reserva si las imágenes no cargan.
-   API: RTD.ajusta(canvas) · RTD.pinta(est,alfa) · RTD.ASPECTO · RTD.vista(). */
+   API: RTD.ajusta(canvas) · RTD.pinta(est,alfa) · RTD.vista(). */
 const RTD=(()=>{
 const ALTO0=720,ESC_MIN=.7,ANCHO_MIN=620,TAU=Math.PI*2,TINTA="#1d150e",PAPEL="236,224,196";
 const BW=1500,BH=1100;   /* tamaño de la baldosa de suelo, en unidades de mundo */
@@ -373,5 +373,5 @@ function pinta(est,alfa){
  for(const f of F)if(f.tipo!=="muerte"&&seVe(f.x,f.y,f.m||90))efecto(f);
  c.setTransform(1,0,0,1,0,0);c.drawImage(velo,0,0);flechas(est);
 }
-return{get ALTO(){return ALTO},ajusta,pinta,ASPECTO,vista:()=>({W,H,esc,dpr,ojo})};
+return{ajusta,pinta,vista:()=>({W,H,esc,dpr,ojo})};
 })();

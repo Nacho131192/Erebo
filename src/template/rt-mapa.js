@@ -130,5 +130,5 @@ function abre(est){if(!grande||!est||!est.niebla)return;ultimo=est;abierto=true;
 function cierra(){abierto=false;if(grande)grande.hidden=true}
 function ajusta(){if(abierto&&ultimo)dibujaGrande(ultimo)}
 function oculta(){cierra();if(mini)mini.hidden=true}
-return{inicia,cuadro,abre,cierra,ajusta,oculta,abierto:()=>abierto,papel};
+return{inicia,cuadro,abre,cierra,ajusta,oculta,abierto:()=>abierto};
 })();

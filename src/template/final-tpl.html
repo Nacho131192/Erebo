@@ -27,10 +27,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* Una sola hoja de pergamino con la historia y las reglas, y un panel de juego fijo al lado (barra inferior en móvil). */
-:root{--desk:#120d0b;--paper:#ead9b4;--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--goldd:#8f6a1f;--rule:rgba(90,60,30,.38);
---pbg:#0c0a12;--pcard:#15121f;--pcard2:#1c1830;--pline:#2a2340;--pink:#ece7f5;--pmu:#a59fba;--pvio:#a78bfa;--pgold:#d9b86c;--pbad:#ec8aa0;--pok:#86d1ae;
---disp:Cinzel,Georgia,serif;--deco:"Cinzel Decorative",Cinzel,Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--hand:"IM Fell English",Georgia,serif;--ui:Inter,system-ui,sans-serif;--num:"Space Grotesk",Inter,sans-serif;
---bar:calc(72px + env(safe-area-inset-bottom,0px));color-scheme:dark}
+:root{--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--rule:rgba(90,60,30,.38);
+--pink:#ece7f5;--pgold:#d9b86c;
+--disp:Cinzel,Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--ui:Inter,system-ui,sans-serif;--num:"Space Grotesk",Inter,sans-serif;
+color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -43,25 +43,11 @@ html.lock{overflow:hidden}
 [hidden]{display:none!important}
 .view.enter{animation:vfade .5s ease-out backwards}
 .view.leave{animation:vout .24s ease-in forwards;pointer-events:none}
-@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes vfade{from{opacity:0}}
 @keyframes vout{to{opacity:0}}
-.col{min-width:0;padding:0 max(24px,env(safe-area-inset-right,0px)) 120px max(24px,env(safe-area-inset-left,0px))}
 /* ---------- creador de héroes ---------- */
 %%HC_CSS%%
-/* --- móvil apaisado (decisión de Nacho, 2026-11-26): en un móvil en vertical se pide girarlo; en Android, botón de pantalla completa que fija la horizontal --- */
-#rotOv{display:none;position:fixed;inset:0;z-index:2000;place-items:center;text-align:center;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 40%,#16203a,#070a14 70%);color:#ecdfc3}
-/* 2026-11-27 (Nacho): nunca se pide girar el móvil. En vertical todo usa el diseño apilado; si el jugador lo gira, los menús se ven en apaisado. #rotOv queda sin mostrarse. */
-.rot-c{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:300px}
-.rot-c svg{width:150px;height:150px;overflow:visible}
-.rot-ph{transform-origin:75px 75px;animation:rotPh 3.2s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes rotPh{0%,18%{transform:rotate(0)}48%,82%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-.rot-ar{opacity:0;animation:rotAr 3.2s ease infinite}
-@keyframes rotAr{10%,20%{opacity:0}30%,45%{opacity:1}55%{opacity:0}}
-.rot-t{margin:6px 0 0;font:700 26px var(--deco);letter-spacing:.04em;color:#f1e4c8}
-.rot-s{margin:0;font:italic 500 18px/1.4 var(--serif);color:#b9ad92}
-.rot-fs{margin-top:10px;padding:12px 20px;border:1px solid rgba(217,184,108,.7);border-radius:2px;background:rgba(217,184,108,.1);color:#f1d48c;font:600 12px var(--disp);letter-spacing:.2em;text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.rot-ph,.rot-ar{animation:none}}
+/* 2026-12-12 (Nacho, limpieza): fuera el aviso de «gira el móvil» (#rotOv, que no se mostraba desde el 2026-11-27) y su botón de pantalla completa. */
 
 %%HUB_CSS%%
 %%TAB_CSS%%
@@ -86,7 +72,6 @@ html.lock{overflow:hidden}
 <div class="view murov" id="muro" hidden></div>
 <div class="view filov" id="filo" hidden></div>
 <div class="view expedv" id="exped" hidden></div>
-<div id="rotOv" role="dialog" aria-modal="true" aria-label="Gira el móvil"><div class="rot-c"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="rot-ph"><rect x="50" y="22" width="50" height="96" rx="9" fill="#0f1628" stroke="#d9b86c" stroke-width="2.4"/><rect x="56" y="32" width="38" height="72" rx="3" fill="#1d2740"/><circle cx="75" cy="111" r="2.6" fill="#d9b86c"/><path d="M66 74c5-9 13-9 18 0" stroke="#e9a04a" stroke-width="2" fill="none" stroke-linecap="round"/></g><path class="rot-ar" d="M118 40a52 52 0 0 1 8 44" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round"/><path class="rot-ar" d="M120 80l6 6 5-8" fill="none" stroke="#d9b86c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="rot-t">Gira el móvil</p><p class="rot-s">Érebo se juega en horizontal.</p><button class="rot-fs" id="rotFs" type="button" hidden>Pantalla completa en horizontal</button></div></div>
 <div id="hc" hidden></div>
 
 <script>
@@ -94,7 +79,6 @@ html.lock{overflow:hidden}
 const $=s=>document.querySelector(s);
 const REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- vistas ----------
    2026-12-09 (Nacho: «estamos diseñando el sistema de juego de nuevo»): fuera la Mesa de juego (#panel) y su tablero táctico, la página
@@ -133,100 +117,19 @@ function NAV(t){
    Cada héroe se guarda aparte (HKEY): «Nueva partida» no lo borra.
    La XP de la campaña no se edita: sale del mismo cálculo que el cierre de la mesa (finalCard). */
 const HKEY="psn-heroes-v1";
-/* Diccionario de traducción (generado por tools/traducciones.py). */
-const TRAD=%%TRAD%%;
 /* Héroes de serie: ninguno (2026-12-09). Morwen (bruja de Pueblos de Alba, 2026-12-02) se retiró con todos los héroes de antes:
    desde ese día solo existen los diez héroes dibujados por Nacho y la compañía empieza vacía (se alista en la Taberna). */
-const HF_SEED=[];
 /* Máximo de héroes de la compañía: los cinco asientos de la Taberna (2026-11-30). */
 const HF_MAX=5;
-const HF_ST=[["at","Aturdido"],["en","Enfermo"],["de","Debilitado"]];
-/* Qué hace cada estado (petición de Nacho, 2026-11-20): se muestra al pasar el ratón o al enfocar la pastilla. */
-const HF_STX={at:"Aturdido: al activarse se queda quieto y pasa la activación sin hacer nada para recuperarse. Mientras dura, sus ataques solo impactan con 6.",en:"Enfermo: al activarse debe superar una tirada de Voluntad para quitárselo. Su Voluntad va en rojo mientras dura.",de:"Debilitado: al activarse debe superar una tirada de Destreza para quitárselo. Mientras dura, mueve solo la mitad."};
-const HF_STAT=[["cal","Calidad"],["def","Defensa"],["fue","Fuerza"],["des","Destreza"],["vol","Voluntad"]];
-/* Explicaciones: resumen propio de reglas comunes de OPR y las de Wakiisen traducidas del texto que dictó Nacho (2026-11-17). */
-const HF_GLOS={
- "ap":"Las tiradas de Defensa contra este ataque restan el valor indicado.",
- "rending":"Con un 6 natural al impactar, ese impacto gana AP(4) e ignora Regeneration.",
- "fear":"En cuerpo a cuerpo cuenta como si hubiera causado heridas extra para decidir quién gana.",
- "stealth":"Quien le dispare desde más de 9\" tiene −1 a impactar.",
- "regeneration":"Cuando recibe una herida, con 5+ la ignora.",
- "fast":"Mueve más de lo normal al avanzar y al cargar.",
- "strider":"Ignora los efectos del terreno difícil al moverse.",
- "scout":"Se despliega después del resto y puede recolocarse antes de empezar.",
- "ambush":"No se despliega al principio: entra más tarde en cualquier punto alejado de los enemigos.",
- "furious":"Al cargar, cada 6 natural al impactar causa un impacto extra.",
- "caster":"Puede lanzar hechizos gastando sus fichas de hechizo.",
- "barbaric frenzy":"Una vez por partida, al activarse, el héroe recupera 3 de poder.",
- "destroyer":"Cuando este héroe dispara / carga contra enemigos que están a más de 9\" / 6\", cada 1 sin modificar que saquen al bloquear los impactos de sus armas causa 1 herida extra.",
- "healing touch":"El héroe recupera 3 heridas. Puede aplicar el efecto a otro héroe que esté a 3\" o menos.",
- "rage":"El héroe sufre 1 herida y gana +2 a impactar en cuerpo a cuerpo al cargar, hasta el final de la ronda."
-};
-const hfMk=o=>Object.assign({name:"Nuevo héroe",raza:"",prof:"",nivel:1,pts:0,cal:4,def:4,fue:4,des:4,vol:4,hp:3,hpMax:3,pw:0,pwMax:0,pot:0,gold:0,st:[],img:"",sk:[],c:0},o);
+/* 2026-12-12 (Nacho, limpieza): fuera la ficha del tablero por turnos (el lector de la exportación «Qua 3+ Def 6+…», su traducción con
+   traducciones.json, los estados y el glosario HF_GLOS). Aquí solo quedan la carga, las migraciones y el guardado de los héroes. */
 function hfSplit(s){const out=[];let d=0,b="";for(const ch of s){if(ch==="(")d++;else if(ch===")")d=Math.max(0,d-1);if(ch===","&&!d){if(b.trim())out.push(b.trim());b=""}else b+=ch}if(b.trim())out.push(b.trim());return out}
-/* Lee la exportación de héroe de el creador de héroes:
-   ++ Nombre - Profesión (Raza) [EREBO 285pts] [Lvl 4] ++
-   Nombre | Qua 3+ Def 6+ Tou 18 Pow 4 | Str 3+ Dex 6+ Wil 6+ | 285pts | 9XP | reglas
-   armas · Consumables: 2x Health Potion · Skills: a, b */
-function hfParse(t){
- const lines=String(t).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- const reQ=/^(.+?)\s*\|\s*Qua\s*(\d)\+\s*Def\s*(\d)\+\s*(?:Tou\s*(\d+))?\s*(?:Pow\s*(\d+))?\s*\|\s*Str\s*(\d)\+\s*Dex\s*(\d)\+\s*Wil\s*(\d)\+\s*\|\s*(\d+)\s*pts?\s*(?:\|\s*(\d+)\s*XP)?\s*(?:\|\s*(.*))?$/i;
- const r={prof:"",raza:"",nivel:null,rules:[],weap:[],cons:[],skills:[],pot:null};let u=false;
- for(const l of lines){
-  if(/^\+\+/.test(l)){const s=l.replace(/^\+\+\s*|\s*\+\+$/g,""),lv=s.match(/\[Lvl\s*(\d+)\]/i),body=s.replace(/\[.*?\]/g,"").replace(/\(v[\d.]+\)/g,"").trim(),m=body.match(/^(.+?)\s+-\s+(.+?)(?:\s*\((.+?)\))?\s*$/);
-   if(lv)r.nivel=+lv[1];if(m){r.hname=m[1].trim();r.prof=m[2].trim();r.raza=(m[3]||"").trim()}continue}
-  let m=l.match(reQ);
-  if(m&&!u){u=true;Object.assign(r,{name:m[1].trim(),cal:+m[2],def:+m[3],hpMax:m[4]?+m[4]:null,pwMax:m[5]!=null?+m[5]:null,fue:+m[6],des:+m[7],vol:+m[8],pts:+m[9],afxp:m[10]?+m[10]:null});r.rules=hfSplit(m[11]||"");continue}
-  if(!u)continue;
-  if((m=l.match(/^Consumables?:\s*(.*)$/i))){for(const x of hfSplit(m[1])){const c=x.match(/^(\d+)\s*x\s+(.+)$/i),n=c?+c[1]:1,nm=(c?c[2]:x).trim();if(/^(health potion|poci[oó]n de salud)$/i.test(nm))r.pot=(r.pot||0)+n;else r.cons.push({n:nm,q:n})}continue}
-  if((m=l.match(/^Skills?:\s*(.*)$/i))){r.skills.push(...hfSplit(m[1]));continue}
-  r.weap.push(...hfSplit(l).map(x=>{const w=x.match(/^(.+?)\s*\((.*)\)$/);return w?{n:w[1].trim(),k:w[2].trim()}:{n:x,k:""}}));
- }
- if(!u)return{err:"No encuentro la línea del héroe. En el creador de héroes se ve así: Nombre | Qua 3+ Def 6+ Tou 18 Pow 4 | Str 3+ Dex 6+ Wil 6+ | 285pts | …"};
- r.T=hfTrad(r);
- return r;
-}
-/* Traduce lo leído del creador de héroes: raza, profesión, reglas (la palabra clave se queda en inglés, su explicación en español),
-   habilidades (nombre y explicación en español), armas y consumibles. Lo que no encuentra se anota en miss para avisar. */
-const TRK=s=>String(s||"").trim().toLowerCase().replace(/\s+/g," ");
-const TRB=s=>TRK(String(s||"").replace(/\(.*$/,""));
-function hfTrad(r){const D=(typeof TRAD!=="undefined"&&TRAD)||{reglas:{},habilidades:{},consumibles:{},razas:{},profesiones:{},armas:{}},miss=[];
- const esVals=o=>Object.values(o).map(TRK),ES=new Set([...esVals(D.razas),...esVals(D.profesiones)]);
- const raza=D.razas[TRK(r.raza)]||r.raza||"",prof=D.profesiones[TRK(r.prof)]||r.prof||"";
- if(r.raza&&!D.razas[TRK(r.raza)]&&!ES.has(TRK(r.raza)))miss.push("raza "+r.raza);
- if(r.prof&&!D.profesiones[TRK(r.prof)]&&!ES.has(TRK(r.prof)))miss.push("profesión "+r.prof);
- const rules=r.rules.filter(x=>!/^Tough\(\d+\)$/i.test(x)).map(x=>{const b=TRB(x),rt=D.reglas[b],hb=D.habilidades[b],v=(x.match(/\((.+)\)/)||[])[1];
-  /* Valor entre paréntesis (Defense(+1), Fear(6)): sustituye +X y {x} de la explicación. */
-  if(rt)return{n:x,d:v?rt.d.replace(/\+X|\+\{x\}/g,"+"+v.replace(/^\+/,"")).replace(/\{x\}/g,v.replace(/^\+/,"")):rt.d,k:"regla"};
-  if(hb)return{n:hb.n,d:hb.d,k:"hab"};
-  miss.push("regla "+x);return{n:x,d:"",k:"regla"}});
- const skills=r.skills.map(x=>{const hb=D.habilidades[TRB(x)];if(hb)return{n:hb.n,d:hb.d};miss.push("habilidad "+x);return{n:x,d:""}});
- const weap=r.weap.map(w=>{const es=D.armas[TRB(w.n)];if(!es)miss.push("arma "+w.n);
-  const d=String(w.k||"").split(/,\s*/).map(p=>{const rt=D.reglas[TRB(p)];return rt?p+": "+rt.d:""}).filter(Boolean).join(" · ");
-  return{n:es?es:w.n,k:w.k,d}});
- const cons=r.cons.map(c=>{const cb=D.consumibles[TRB(c.n)];if(!cb)miss.push("consumible "+c.n);return{n:cb?cb.n:c.n,q:c.q,d:cb?cb.d:""}});
- return{raza,prof,rules,skills,weap,cons,miss}}
-function hfClamp(h){h.hpMax=Math.max(1,+h.hpMax||1);h.pwMax=Math.max(0,+h.pwMax||0);h.hp=Math.min(Math.max(0,+h.hp||0),h.hpMax);h.pw=Math.min(Math.max(0,+h.pw||0),h.pwMax);h.pot=Math.max(0,+h.pot||0);h.gold=Math.max(0,+h.gold||0);h.nivel=Math.max(1,+h.nivel||1)}
-/* Copia lo leído a la ficha. No toca el oro ni los estados; la XP del creador de héroes no se usa (la de la campaña empieza en 0). Tough(n) ya son las heridas: no se repite en Reglas. */
-function hfApply(h,r){
- const T=r.T||hfTrad(r);
- h.name=r.name||r.hname||h.name;h.cal=r.cal;h.def=r.def;if(T.prof)h.prof=T.prof;if(T.raza)h.raza=T.raza;if(r.nivel)h.nivel=r.nivel;if(r.pts)h.pts=r.pts;
- if(r.fue)h.fue=r.fue;if(r.des)h.des=r.des;if(r.vol)h.vol=r.vol;
- if(r.hpMax){const full=h.hp===h.hpMax;h.hpMax=r.hpMax;if(full||h.hp>r.hpMax)h.hp=r.hpMax}
- if(r.pwMax!=null){const full=h.pw===h.pwMax;h.pwMax=r.pwMax;if(full||h.pw>r.pwMax)h.pw=r.pwMax}
- if(r.pot!=null)h.pot=r.pot;
- h.sk=T.rules.map(x=>({g:x.k==="hab"?"hab":"regla",n:x.n,k:"",d:x.d}))
-  .concat(T.skills.map(x=>({g:"hab",n:x.n,k:"",d:x.d})),T.weap.map(x=>({g:"equipo",n:x.n,k:x.k,d:x.d})),T.cons.map(x=>({g:"equipo",n:(x.q>1?x.q+"× ":"")+x.n,k:"Consumible",d:x.d})));
- hfClamp(h);
-}
-function hfMake(t,c){const h=hfMk({c});hfApply(h,hfParse(t));h.hp=h.hpMax;h.pw=h.pwMax;return h}
-function hfDefault(){return HF_SEED.map(h=>JSON.parse(JSON.stringify(h)))}
 let HS;try{HS=JSON.parse(localStorage.getItem(HKEY))}catch(e){HS=null}
 /* Una compañía vacía (todos eliminados en la Taberna) se respeta; solo una partida nueva empieza con los héroes de serie. */
-if(!Array.isArray(HS))HS=hfDefault();
+if(!Array.isArray(HS))HS=[];
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
 try{const sv=+localStorage.getItem("psn-heroes-seed")||0;
- if(sv<5){HS=hfDefault();localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
+ if(sv<5){HS=[];localStorage.setItem("psn-heroes-seed","5");localStorage.setItem(HKEY,JSON.stringify(HS))}}catch(e){}
 /* LOS HÉROES DE ANTES SE RETIRAN (2026-12-09, decisión de Nacho en la maqueta del creador: «se retiran»). Solo quedan en la compañía los
    que son uno de los diez héroes dibujados (llevan h.fig). Los demás no se tiran: se guardan aparte, en este navegador
    (psn-heroes-retirados-v1), por si hiciera falta recuperarlos. Lo llaman la carga de la página y nube.js al bajar los héroes de la cuenta.
@@ -258,15 +161,6 @@ addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilityc
 %%NUBE_JS%%
 %%VIGILIA_JS%%
 const hfKo=h=>h.hp<=0;
-const hfDebuff=(h,a)=>(a==="vol"&&h.st.includes("en"))||(a==="des"&&h.st.includes("de"));
-const hfKey=s=>s.n.toLowerCase().replace(/\(.*$/,"").trim();
-const hfExplain=s=>s.d||(s.g!=="equipo"&&HF_GLOS[hfKey(s)])||"";
-/* Perfil de un arma en las cuatro casillas del creador de héroes: RNG (alcance), ATK (dados), AP y SPE (reglas especiales). */
-function hfWeapon(k){let rng="",atk="",ap="";const spe=[];
- for(const p of hfSplit(k||"")){let m;if((m=p.match(/^(\d+)\s*"$/)))rng=m[1]+'"';else if((m=p.match(/^A(\d+)$/i)))atk=m[1];else if((m=p.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(p)}
- const c=(l,v)=>`<span><small>${l}</small><b class="${v?"":"no"}">${v?esc(v):"—"}</b></span>`;
- return`<div class="hf-wp">${c("RNG",rng)}${c("ATK",atk)}${c("AP",ap)}${c("SPE",spe.join(", "))}</div>`}
-
 
 const HCDATA=%%HCDATA%%;
 %%EQ_JS%%
@@ -303,10 +197,6 @@ const HCDATA=%%HCDATA%%;
 %%RUTA_JS%%
 %%EXPED_JS%%
 %%BRECHA_JS%%
-/* Móvil apaisado: en Android se puede pedir pantalla completa y fijar la horizontal (en iPhone no existe; allí solo queda pedir que lo giren). */
-(function(){const b=document.getElementById("rotFs");if(!b)return;const de=document.documentElement;
- if(!(de.requestFullscreen&&screen.orientation&&screen.orientation.lock))return;b.hidden=false;
- b.addEventListener("click",()=>{de.requestFullscreen({navigationUI:"hide"}).then(()=>screen.orientation.lock("landscape")).catch(()=>{})})})();
 HUB.show();
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")
