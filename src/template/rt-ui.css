@@ -66,7 +66,10 @@
 /* fase 9b: sonido y volumen, en la hoja de pausa */
 #exped .rtSon{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
 #exped .rtVol{width:calc(var(--u)*20);margin:0;accent-color:#7a1f14;cursor:pointer}
-#exped .rtCas[aria-checked="false"]+.rtVol{opacity:.35}
+#exped .rtVols{display:grid;gap:calc(var(--u)*.6);margin:calc(var(--u)*.8) 0 0 calc(var(--u)*2)}
+#exped .rtVolF{display:flex;align-items:center;gap:calc(var(--u)*1.4)}
+#exped .rtVolF span{min-width:calc(var(--u)*11);font-style:italic}
+#exped .rtSon:has(.rtCas[aria-checked="false"])+.rtVols{opacity:.35}
 /* elección de héroe */
 #exped .rtLink.rtMen{font-size:calc(var(--u)*3.5);background-size:0% calc(var(--u)*1.5)}
 #exped .rtLink.rtMen:hover,#exped .rtLink.rtMen:focus-visible{background-size:100% calc(var(--u)*1.5)}

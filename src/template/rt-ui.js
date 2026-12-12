@@ -62,10 +62,11 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
   else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
   else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
-  else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV)}})
+  else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV,musV,ambV)}})
  montaTac();
  /* fase 9b: el volumen se oye mientras se arrastra */
- E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;volV=+e.target.value;cb.alSonido&&cb.alSonido(sonOn,volV)})}
+ E.addEventListener("input",e=>{if(!e.target.matches(".rtVol"))return;const k=e.target.dataset.v,v=+e.target.value;if(k==="mus")musV=v;else if(k==="amb")ambV=v;else volV=v;
+  cb.alSonido&&cb.alSonido(sonOn,volV,musV,ambV,k)})}
 /* TÁCTIL: palanca que nace donde se apoya el dedo y botón de ataque. Con punteros (valen dedo, lápiz y ratón), cada uno con su dedo */
 function montaTac(){const Z=q(".rtTac"),P=q(".rtPal"),N=P.querySelector("i"),A=q(".rtAtq");let pid=null,ox=0,oy=0,aid=null;
  const radio=()=>P.offsetWidth*.42||40;
@@ -96,9 +97,10 @@ function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true;verTac()}
 function casilla(){return`<button class="rtCas" type="button" role="checkbox" aria-checked="${autoOn}" data-rt="auto">${CAJA}<span>Ataque automático</span></button>`}
 function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribute("aria-checked",autoOn)}
 /* fase 9b: sonido sí o no, y su volumen (0 a 100) */
-let sonOn=true,volV=70;
-function sonido(on,v){sonOn=!!on;volV=v==null?volV:v}
-function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button><input class="rtVol" type="range" min="0" max="100" step="5" value="${volV}" aria-label="Volumen"></div>`}
+/* 2026-12-12 (sonido de fondo): tres volúmenes, Música, Ambiente y Efectos (este es el «vol» de siempre) */
+let sonOn=true,volV=70,musV=45,ambV=60;
+function sonido(on,v,m,a){sonOn=!!on;if(v!=null)volV=v;if(m!=null)musV=m;if(a!=null)ambV=a}
+function casillaSon(){return`<div class="rtSon"><button class="rtCas" type="button" role="checkbox" aria-checked="${sonOn}" data-rt="son">${CAJA}<span>Sonido</span></button></div><div class="rtVols">${[["mus","Música",musV],["amb","Ambiente",ambV],["vol","Efectos",volV]].map(([k,t,v])=>`<label class="rtVolF"><span>${t}</span><input class="rtVol" data-v="${k}" type="range" min="0" max="100" step="5" value="${v}" aria-label="${t}"></label>`).join("")}</div>`}
 function pausa(on,motivo){if(!E)return;if(on)sueltaTac();if(on&&motivo)ultMot=motivo;
  if(!on){if(modo==="pausa"||modo==="opciones"){cierra();q(".rtPausa").hidden=false;foco()}return}
  if(modo)return;   /* no se pisa la elección de héroe ni la hoja final */

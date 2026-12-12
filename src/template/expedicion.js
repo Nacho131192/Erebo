@@ -42,6 +42,8 @@ const aplica=()=>{RTU.ajustes(opc);try{RTP.opciones({dalt:opc.dalt,contraste:opc
 const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100);if(typeof SON!=="undefined")SON.opciones(opc)};ponSonido();
 /* SONIDO DE FONDO (2026-12-12, sonido.js): el combate (con margen, SONE.combate), el zumbido del Olvido (5 veces por segundo) y la oleada de la Brecha */
 let mC={on:false,t:0},olvT=0;
+/* la campana del hub cambia los volúmenes (hub.js): aquí se copian para que guarda() no los pise */
+addEventListener("psn-sonido",e=>{const S=e.detail||{};for(const k of["son","vol","mus","amb"])if(S[k]!=null)opc[k]=S[k]});
 function sonFondo(est,dt){if(typeof SON==="undefined")return;SON.combate(!est.fin&&SONE.combate(mC,est,dt));
  if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}if(est.brecha)SON.oleada(est.brecha.L)}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
@@ -150,7 +152,7 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
  RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
-  alSonido:(on,v)=>{opc.son=on;opc.vol=v;ponSonido();guarda();if(on)RTA.prueba("recoger")}});
+  alSonido:(on,v,m,a,k)=>{opc.son=on;opc.vol=v;if(m!=null)opc.mus=m;if(a!=null)opc.amb=a;ponSonido();guarda();if(on&&(!k||k==="vol"))RTA.prueba("recoger")}});
  RUTA.monta(E);
  aplica();   /* una campanilla, para oír el volumen nuevo */
  /* el minimapa va el PRIMERO de la capa de interfaz (las hojas de pausa y de fin le quedan encima); el mapa grande, el último */
@@ -167,7 +169,7 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;if(RTD.ajusta(cv))RT.pinta();RTMA.ajusta()}
 return{build,fit,dirige(D){DIRP=D||null},
  show(){build();RT.para();X=null;DIR=DIRP;DIRP=null;RUTA.cierra();RUTA.tira(null);pruebas=/^#exped/.test(location.hash);
-  RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol);
+  RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */

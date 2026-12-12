@@ -38,7 +38,8 @@ function html(){
 ${FX.map(([x,y,r],i)=>`<i class="hbFx" style="left:${x-r}px;top:${y-r}px;width:${r*2}px;height:${r*2}px;animation-delay:-${(i*.7).toFixed(1)}s"></i>`).join("")}
 ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" style="left:${gx-rx}px;top:${gy-ry}px;width:${rx*2}px;height:${ry*2}px"></i>`}).join("")}</div>
 <div class="hbVig" aria-hidden="true"></div>
-<header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></header>
+<header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
+<div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
 <nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
 /* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
@@ -48,6 +49,20 @@ function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerW
  const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
  E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+/* LA CAMPANA (2026-12-12, elección de Nacho «C»): junto al título, abre un pergamino con muescas de diez pasos para Música, Ambiente y Efectos,
+   y «Silencio». Guarda en psn-rt-v1 (lo mismo que las Opciones del motor), lo aplica a SON y RTA y avisa a expedicion.js (evento psn-sonido). */
+const SON_F=[["mus","Música"],["amb","Ambiente"],["vol","Efectos"]];
+function sonLee(){try{return JSON.parse(localStorage.getItem("psn-rt-v1")||"{}")||{}}catch(e){return{}}}
+function sonPinta(){const E=el(),P=E&&E.querySelector(".hbSonP");if(!P||typeof SONE==="undefined")return;const S=SONE.opciones(sonLee());
+ P.querySelectorAll(".hbMu").forEach(m=>{const v=S[m.dataset.k];[...m.children].forEach((b,j)=>b.classList.toggle("on",(j+1)*10<=v+4));m.setAttribute("aria-valuenow",v);m.nextElementSibling.textContent=v});
+ const M=P.querySelector(".hbMudo");M.setAttribute("aria-checked",!S.son);P.classList.toggle("mudo",!S.son)}
+function sonPon(k,v){const o=sonLee();o[k]=v;try{localStorage.setItem("psn-rt-v1",JSON.stringify(o))}catch(e){}
+ const S=typeof SONE!=="undefined"?SONE.opciones(o):null;if(!S)return;
+ try{SON.despierta();SON.opciones(S)}catch(e){}try{RTA.mudo(!S.son);RTA.vol(S.vol/100)}catch(e){}
+ try{dispatchEvent(new CustomEvent("psn-sonido",{detail:S}))}catch(e){}
+ if(k==="vol"&&S.son)try{RTA.prueba("recoger")}catch(e){}
+ sonPinta()}
+function sonAbre(on){const E=el(),P=E.querySelector(".hbSonP"),B=E.querySelector(".hbCamp");if(!P)return;on=on==null?P.hidden:on;P.hidden=!on;B.setAttribute("aria-expanded",on);if(on)sonPinta()}
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
@@ -66,7 +81,13 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
- E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
+  if(e.target.closest(".hbCamp")){sonAbre();return}
+  const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}
+  if(e.target.closest(".hbMudo")){sonPon("son",!SONE.opciones(sonLee()).son);return}
+  if(!e.target.closest(".hbSonP"))sonAbre(false)});
+ E.addEventListener("keydown",e=>{const m=e.target.closest(".hbMu");if(e.key==="Escape"&&!E.querySelector(".hbSonP").hidden){sonAbre(false);E.querySelector(".hbCamp").focus();return}
+  if(!m)return;const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key];if(!d)return;e.preventDefault();const k=m.dataset.k;sonPon(k,Math.max(0,Math.min(100,Math.round(SONE.opciones(sonLee())[k]/10)*10+d)))});
  let pinU="";E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]"),id=b?b.dataset.hub:"";if(id&&id!==pinU)typeof SON!=="undefined"&&SON.ui("pin",.3);pinU=id;hot(id)});   /* un roce flojo al pasar por un lugar (sonido.js) */
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
  E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
