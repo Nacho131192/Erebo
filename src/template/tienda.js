@@ -68,6 +68,7 @@ const LEJOS=it=>/^\s*\d+["″]/.test(it.p||"");
 const TIPOS={armasCC:["armas",it=>!LEJOS(it)],armasDi:["armas",LEJOS],armaduras:["armaduras",()=>true],escudos:["escudos",()=>true],
  anillos:["accesorios",it=>it.j==="Anillo"],colgantes:["accesorios",it=>it.j==="Colgante"]};
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
+const cl=()=>hs().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no compra */
 /* Tier máximo: el del héroe de más nivel (sin héroes, tier 1). */
 function tierMax(){const n=Math.max(1,...hs().map(h=>+h.nivel||1));let t=1;for(let i=1;i<NIV.length;i++)if(n>=NIV[i])t=i;return t}
 const pool=(k,t)=>{const[c,ok]=TIPOS[k],D=EQ.data[c];return Object.keys(D).filter(n=>{const it=D[n];return it["g$"]&&it.t>=1&&it.t<=t&&ok(it)})};
@@ -156,7 +157,7 @@ const lista=()=>catalogo()[SEC[sec].k].filter(o=>!fil||o.f===fil);
 const dibujo=n=>`<img class="tdDib" src="img/equipo/${TAB.ico(n)}.svg" alt="" loading="lazy">`;
 /* Quién compra: el héroe elegido (comprador) o, si solo hay uno, ese. Sus anillos de descuento se aplican aquí. */
 let comprador=null;
-const buyer=()=>{const L=hs();return comprador&&L.includes(comprador)?comprador:L.length===1?L[0]:null};
+const buyer=()=>{const L=cl();return comprador&&L.includes(comprador)?comprador:L.length===1?L[0]:null};
 function precio(o){const p=EQ.precio(buyer(),o.g);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
 /* Resumen bajo el nombre: en armas, alcance, ataques, penetración y reglas; en lo demás, el efecto. */
 function resumen(o){if(!o.p)return"";
@@ -190,11 +191,11 @@ function ficha(){const s=SEC[sec],o=lista()[sel];
  ${compra(o)}`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
- if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Posada).";
+ if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`;
  if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
-function compra(o){const L=hs(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
+function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
  const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)} (${+x.gold||0} de oro)</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)} (${+h.gold||0} de oro)</span>`:"";
  return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
@@ -238,7 +239,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="fil"){fil=i;sel=-1;cat()}
   else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}
   else if(a==="comprar")comprar()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=hs()[+s.value]||null;q(".tdHojaIn").innerHTML=ficha();
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;q(".tdHojaIn").innerHTML=ficha();
   E.querySelectorAll(".tdFila").forEach((b,i)=>{const o=lista()[i],p=b.querySelector(".tdPr");if(o&&p&&!o.vend)p.innerHTML=precio(o)+" oro"})});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h&&q(".tdLy").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.zi:-1)});

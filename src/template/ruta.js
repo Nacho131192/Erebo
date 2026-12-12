@@ -25,7 +25,7 @@ const CAJA='<svg viewBox="0 0 26 26" aria-hidden="true"><path class="ruCaj" d="M
 function puerta(dentro,foco,quieto){const P=pon(`<div class="ruPerg${quieto?" quieto":""}"><img src="img/tienda/hoja.png" alt=""><div class="ruPergIn">${dentro}</div></div>`,foco,true);return P}
 /* ¿QUIÉN PARTE? d = {heroes:[{nombre,linea,datos,habil}], alElegir(i), alHub()} */
 function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
- <div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
+ ${d.heroes.length?"":`<p class="ruFell">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}<div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-ru="hub">Volver a Varek's Hold</button></div>`,".ruHer");
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}

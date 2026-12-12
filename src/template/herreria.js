@@ -40,7 +40,8 @@ const el=()=>document.getElementById("herreria");
 const q=s=>el().querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
-const heroe=()=>{const L=hs();return quien&&L.includes(quien)?quien:(quien=L[0]||null)};
+const cl=()=>hs().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no usa la forja */
+const heroe=()=>{const L=cl();return quien&&L.includes(quien)?quien:(quien=L[0]||null)};
 const matOf=h=>{const m=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});["ling","ascua","esq"].forEach(k=>m[k]=+m[k]||0);return m};
 const guarda=()=>{if(typeof hfSave==="function")hfSave()};
 const aviso=t=>{const p=q(".hrToast");if(!p)return;p.textContent=t;p.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(()=>p.classList.remove("on"),4200)};
@@ -132,9 +133,9 @@ function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.i
  const paga=!o.fundir&&z.src!=="yq"&&(o.res||o.runas);
  const btn=z.src==="yq"?(z.listo?`<button class="hrSello" type="button" data-hr="recoger"><span>${MART}</span>Recoger</button>`:""):`<button class="hrSello" type="button" data-hr="forjar" ${o.ok?"":"disabled"}><span>${MART}</span>${o.fundir?"Fundir":"Encargar"}</button>`;
  return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
-function pergamino(){const h=heroe(),L=hs();
+function pergamino(){const h=heroe(),L=cl();
  const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Posada.</div></div>`;
+ if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div></div>`;
  const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
  const para=L.length>1?`<label class="hrPara">Bolsa de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Bolsa de ${esc(h.name)}</span>`;
  return`<div class="hrIn">${cab}
@@ -206,7 +207,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;pinta()}else if(a==="fil"){S.fil=+b.dataset.i;pinta()}
   else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
   else if(a==="forjar")forjar();else if(a==="recoger")recoger()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=hs()[+s.value]||null;S.sel="";S.runa="";S.res=null;pinta()});
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;S.sel="";S.runa="";S.res=null;pinta()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".hrHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(+h.dataset.i)abrir();else habla()}});

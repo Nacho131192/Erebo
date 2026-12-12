@@ -27,9 +27,10 @@ let built=false,typ=0,fr=0,quien=0,cola=[];
 const el=()=>document.getElementById("muro"),q=s=>el().querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const H=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];
+const Hc=()=>H().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no se presenta */
 const clave=h=>String((h&&(h.id||h.name))||"prueba");
 const QK="psn-muro-quien";
-const yo=()=>{const L=H();if(!L.length)return null;if(quien>=L.length)quien=0;return L[quien]};
+const yo=()=>{const L=Hc();if(!L.length)return null;if(quien>=L.length)quien=0;return L[quien]};
 const hv=()=>{const h=yo();return h?VIG.heroe(h):null};
 const C=()=>VIGN.get();
 const n=s=>String(s).replace(/\{n\}/g,(yo()||{}).name||"");
@@ -37,7 +38,7 @@ const mi=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const rangoCia=()=>VIG.rangoCompania(H().map(h=>VIG.heroe(h)));
 const guarda=()=>{VIGN.guarda();try{if(typeof hfSave==="function")hfSave()}catch(e){}};
 /* el que se presenta: el último que bajó a la Brecha (lo apunta brecha.js) */
-function eligeQuien(){const L=H();let k="";try{k=localStorage.getItem(QK)||""}catch(e){}const i=L.findIndex(h=>clave(h)===k);quien=i>=0?i:0}
+function eligeQuien(){const L=Hc();let k="";try{k=localStorage.getItem(QK)||""}catch(e){}const i=L.findIndex(h=>clave(h)===k);quien=i>=0?i:0}
 function html(){const src="img/muro/sala.jpg?v=2";   /* ?v=2: lámina sin el guardia de la izquierda (2026-12-11); que no salga la vieja de la caché */
  return`<div class="muBg" aria-hidden="true"></div>
 <div class="muStage"><img class="muImg" src="${src}" width="${W0}" height="${H0}" alt="">
@@ -68,8 +69,8 @@ function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classLi
 function insignia(r,cl){return r?`<img class="${cl||"muIns"}" src="${IV}r${r}.png" alt="">`:""}
 /* ---------- la ventana de Orsen: el héroe que se presenta y la ceniza, arriba a la derecha ---------- */
 function cabecera(){if(!built)return;const h=yo(),v=hv(),c=C(),b=q(".muQuien");
- b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Posada</i></span>`;
- b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(H().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
+ b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${Hc().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>${H().length?"Toda la compañía está en el mar":"Crea un héroe en la Posada"}</i></span>`;
+ b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(Hc().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
  const E=VIG.D.ETAPAS[VIG.etapa(c.libro.cronica.acum)];
  q(".muCen").innerHTML=`<b>${c.ceniza}</b><span>ceniza de vigilia</span><i>El Muro: ${esc(E.n.toLowerCase())}</i>`}
 function trofeos(){const T=C().libro.trofeos,c=q(".muTrofeos");
@@ -84,7 +85,7 @@ function dice(txt,cuerpo){const D=q(".muDi"),t=q(".muDiTxt");clearInterval(typ);
  const f=D.querySelector('[data-mu="acepta"]')||D.querySelector('[data-mu="hablar"]')||D.querySelector('[data-mu="cierra"]');if(f)f.focus({preventScroll:true})}
 function cierra(){const D=q(".muDi");if(!D)return;clearInterval(typ);D.hidden=true;q(".muDiCuerpo").innerHTML=""}
 const saludo=()=>{const v=hv(),L=MUROF.orsen[v?v.rango:0];dice(n(L[fr++%L.length]))};
-function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
+function orsen(){const v=hv();if(!v){dice(H().length?"Tu gente está en el mar. Aquí no se presenta nadie que no pise tierra.":"Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
  if(!v.presentado){VIG.presenta(v);guarda();dice(n(MUROF.presenta),cuerpoOrdenes());return}
  saludo()}
 function hablar(){const v=hv();if(!v)return;const e=VIG.etapa(C().libro.cronica.acum);
@@ -106,12 +107,12 @@ function parte(){const P=VIG.parteDe(VIG.hoy()),dd=C().libro.partes[VIG.hoy()];
  <p class="muNota">La primera vigilia del día de cada héroe da ceniza de más: una por cada tres oleadas limpias.${dd&&dd.ola?` Marca de hoy: oleada ${VIG.ROM(dd.ola)}${dd.heroe?" ("+esc(dd.heroe)+")":""}.`:""}</p>`)}
 /* ---------- ceremonias al entrar: ascenso, trofeo nuevo, etapa nueva ---------- */
 function ceremonias(){cola=[];const c=C();
- for(const h of H()){const v=VIG.heroe(h);if(v.ascenso)cola.push({k:"asc",h})}
+ for(const h of Hc()){const v=VIG.heroe(h);if(v.ascenso)cola.push({k:"asc",h})}
  for(const id of c.pendiente.trofeos)cola.push({k:"tro",id});
  if(c.pendiente.etapa)cola.push({k:"eta",e:c.pendiente.etapa});
  siguiente(true)}
 function siguiente(inicio){const M=q(".muCer");const x=cola.shift();if(!x){M.hidden=true;M.innerHTML="";cabecera();trofeos();if(!inicio)orsen();return}const c=C();
- if(x.k==="asc"){const L=H();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
+ if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
   M.innerHTML=`<div class="muCerIn"><small>Ceremonia de ascenso</small>${insignia(r,"muCerIns")}<b>${esc(VIG.D.RANGOS[r].n)}</b><i>${esc(x.h.name)}</i><p>${esc(MUROF.asciende[r].replace(/\{n\}/g,x.h.name))}</p>${tinta("sigue","A la orden")}</div>`;
   M.hidden=false;try{if(typeof RTA!=="undefined"&&RTA.fanfarria)RTA.fanfarria()}catch(e){}}
  else if(x.k==="tro"){const T=VIG.D.TROFEOS.find(t=>t.id===x.id);c.pendiente.trofeos=c.pendiente.trofeos.filter(i=>i!==x.id);guarda();trofeos();
@@ -128,7 +129,7 @@ function act(k){
  else if(k==="parte")parte();
  else if(k==="acepta"){const v=hv();if(v&&VIG.acepta(v)){guarda();dice("Aceptada. Que no tenga que repetírtela.",cuerpoOrdenes())}}
  else if(k==="cierra")cierra();
- else if(k==="quien"){const L=H();if(L.length>1){quien=(quien+1)%L.length;try{localStorage.setItem(QK,clave(yo()))}catch(e){}fr=0;orsen()}}
+ else if(k==="quien"){const L=Hc();if(L.length>1){quien=(quien+1)%L.length;try{localStorage.setItem(QK,clave(yo()))}catch(e){}fr=0;orsen()}}
  else if(k==="sigue")siguiente();
  else if(k==="back")NAV("hub");
  if(built&&el())el().scrollTop=0}   /* nada debe desplazar la sala (un foco podía moverla unos píxeles) */

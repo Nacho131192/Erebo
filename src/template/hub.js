@@ -39,7 +39,7 @@ ${FX.map(([x,y,r],i)=>`<i class="hbFx" style="left:${x-r}px;top:${y-r}px;width:$
 ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" style="left:${gx-rx}px;top:${gy-ry}px;width:${rx*2}px;height:${ry*2}px"></i>`}).join("")}</div>
 <div class="hbVig" aria-hidden="true"></div>
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></header>
-<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span></button>`).join("")}</nav>
+<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
 /* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
@@ -61,7 +61,11 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
-function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
+/* TRAVESÍAS (2026-12-12, Nacho): el pin del Puerto avisa de los barcos que esperan en el muelle */
+function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==="undefined")return;let n=0;
+ try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
+ m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
+function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
  E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]");hot(b?b.dataset.hub:"")});
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
@@ -69,11 +73,11 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
- fit()}
+ fit();marca()}
 /* EL ESTADO DEL MURO (la vigilia, 2026-12-11): las oleadas limpias de toda la compañía reparan la muralla por etapas. Cada etapa añade su pieza
    pintada sobre la lámina (y se quedan las de antes): andamios, sillares nuevos, braseros y estandartes, y la Cerradura en la muralla. */
 const ETAPA=[null,["m-andamios",470,44,290],["m-sillares",585,112,140],["m-braseros",120,22,190],["m-emblema",215,170,96]];   /* [pieza, x, y, ancho] en px de la lámina */
 function muro(){const E=el(),m=E&&E.querySelector(".hbMuro");if(!m||typeof VIGN==="undefined")return;const n=VIG.etapa(VIGN.get().libro.cronica.acum);
  m.innerHTML=ETAPA.slice(1,n+1).map(([k,x,y,w])=>`<img src="img/hub/${k}.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`).join("")}
-return{build,fit,show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+return{build,fit,marca,show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
 })();

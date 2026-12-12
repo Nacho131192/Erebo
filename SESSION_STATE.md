@@ -1,10 +1,17 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## HECHO (sin commit) · Travesías del Puerto (12-12-2026, portátil)
+- **Nacho:** decidió en la maqueta y confirmó en el chat; «constrúyelo todo, enlázalo y cuando termines comprueba que no hay errores». Detalle y reglas: `docs/notas/web-diseno.md`, «Las travesías del Puerto»; diseño `docs/superpowers/specs/2026-12-12-travesias-puerto-design.md`.
+- **Tocado:** nuevo `travesias.js`, `tools/prueba-travesias.mjs`; `puerto.js`, `puerto.css`, `expedicion.js`, `hub.js`, `hub.css`, `taberna.js`, `taberna.css`, `muro.js`, `tienda.js`, `herreria.js`, `ruta.js`, `brecha.js`, `build.py`, `final-tpl.html`.
+- **Comprobado:** travesías 34, motor 130, Brecha 64, ruta, árbol, vigilia 43; en el navegador: cartas, confirmar y «Mejor no», límite de dos, sellos y bloqueo en la Posada, «¿Quién parte?» sin héroes, aviso del hub, vuelta con el reloj, mar bravo, recoger, fianza y cancelar, «hasta tu vuelta» con y sin zona superada (llamando a `TRAV.puerta`); sin errores de consola.
+- **Sin probar en pantalla:** la hoja final de una expedición de verdad con el aviso del barco (el enlace está en `expedicion.js`, `termina`); el móvil.
+- **Pendiente:** que Nacho lo juegue; commit y push cuando lo pida.
+
 ## HECHO Y SUBIDO (db1f55e) · Posada ↔ Taberna y la Taberna «El Barril Mordido» (12-12-2026, portátil)
 - **Nacho:** intercambiar Posada y Taberna en el hub (héroes en la Posada) y crear la Taberna nueva; eligió en la maqueta (sala llena, elfa, «El Encapuchado», misterioso, ventana con retrato, Odo habla, mesas con frase, «El Barril Mordido», velas que laten) y dijo «impleméntala».
 - **Hecho:** textos Posada en `hub.js`, `taberna.js`, `brecha.js`, `ruta.js`, `creador.js`, `herreria.js`, `muro.js`, `tienda.js`; sala nueva `bar.js`/`bar.css` (`#bar`), `final-tpl.html`, `build.py`, `hub.js` (pin `heroes` → `NAV("bar")`); `src/img/bar/sala.jpg` y `encapuchada.jpg`; `tools/taberna-laminas.py`. Detalle en `docs/notas/web-diseno.md`, última sección. `CLAUDE.md` al día.
 - **Comprobado:** `build.py`, `pruebas-motor` 130; en el navegador (1280×720 y 1680×900): entrar desde el hub, rótulos, ventana del Encapuchado (Hablar, Espadas de alquiler, Escape), bocadillos de Odo y de las dos mesas dentro de la pantalla, volver al hub; sin errores de consola.
-- **Pendiente:** que Nacho lo vea; el nombre «El Encapuchado» con una elfa (¿«La Encapuchada»?); menú de héroes de alquiler (más adelante); subir al artefacto (con `src/img/bar/`) cuando lo pida.
+- **Pendiente:** que Nacho lo vea; el nombre «El Encapuchado» con una elfa (¿«La Encapuchada»?); menú de héroes de alquiler (más adelante); subir al artefacto cuando lo pida (Nacho lo aparcó el 12-12: la regla `Read(**/pueblo-sin-nombre.html)` de `.claude/settings.json` impide adjuntar la página; hay que quitarla él un momento. El artefacto está muy desfasado: subir index + las 316 imágenes de `src/img/` en dos tandas, la primera con `mode: replace`).
 
 ## HECHO Y SUBIDO · El Mercado Mayor construido en la web (12-12-2026, portátil) — Nacho lo probó en PC: «todo perfecto»
 - Detalle en `docs/notas/web-diseno.md`, «El Mercado Mayor (2026-12-12)». Fondo elegido: **muro liso**. Tocado: `src/template/tienda.js`, `tienda.css`, `hub.js`, `filo.js` (`FILO.esc()`), `herreria.js`, `rt-arbol.js`, `equipo-data.json`, `CLAUDE.md`, `tools/mercado-laminas.py`; nuevas `src/img/mercado/*.jpg` (5). `py src/template/build.py` hecho; `node tools/pruebas-motor.mjs` 130 correctas.

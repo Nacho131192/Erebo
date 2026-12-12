@@ -30,7 +30,7 @@ function portada(quieto){const L=lee(),F=api.fichas(),P0=VIG.parteDe(VIG.hoy());
  const P=RUTA.pergamino(`<h4>La Brecha</h4><div class="ruFell">Oleadas sin fin al pie del Muro</div>
  <p class="brNota">Aquí no hay misión ni salida: se aguanta lo que se pueda. Cada oleada limpia da un don y ceniza de vigilia. Cuando suene la campana, retírate con todo o sigue: si caes, te llevas la mitad.</p>
  <p class="brParte"><b>El parte de hoy: ${esc(P0.n)}.</b> <i>En contra:</i> ${esc(min(P0.contra))}. <i>A favor:</i> ${esc(min(P0.favor))}.</p>
- <div class="ruFell brQuien">¿Quién baja?</div>
+ <div class="ruFell brQuien">¿Quién baja?</div>${F.length?"":`<p class="brNota">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}
  <div class="ruHeroes">${F.map((f,i)=>{const m=L.heroes[clave(f)],v=hvDe(f),R=v?VIG.rango(v):null,pr=v&&v.prueba&&v.prueba.aceptada?VIG.D.RANGOS[v.rango+1].prueba:null;
   return`<button class="ruHer" type="button" data-i="${i}"><b>${v&&v.rango?`<img class="brIns" src="img/vigilia/r${v.rango}.png" alt="">`:""}${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}${R?" · "+esc(R.n):""}</i><small>${m?"Mejor oleada: "+rom(m.ola)+" · "+tiempo(m.t)+" · "+m.bajas+" abatidos":"Aún no ha bajado"}</small>${v&&v.presentado?`<small class="brOrd">${pr?"Prueba: «"+esc(pr.n)+"» · ":""}${v.abiertas.length} órdenes abiertas</small>`:v?`<small class="brOrd">Aún no se ha presentado a Orsen, en el Muro</small>`:""}</button>`}).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-br="libro">El libro de la vigilia</button><button class="ruTinta" type="button" data-br="hub">Volver a Varek's Hold</button></div>`,".ruHer",quieto);

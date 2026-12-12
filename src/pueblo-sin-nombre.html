@@ -200,6 +200,11 @@ html.lock{overflow:hidden}
 
 /* el estado del Muro (la vigilia, 2026-12-11): piezas pintadas sobre la muralla */
 #hub .hbMuro{position:absolute;inset:0;pointer-events:none}#hub .hbMuro img{position:absolute;display:block;max-width:none}
+/* TRAVESÍAS (2026-12-12): «1 barco de vuelta» bajo el pin del Puerto */
+#hub .hbAv{margin-top:3px;padding:3px 10px;border-radius:999px;background:#8a2230;font:600 calc(13px * var(--hbs,1))/1.2 "Cinzel",Georgia,serif;font-style:normal;letter-spacing:.04em;color:#fff0d8;white-space:nowrap;box-shadow:0 0 16px rgba(255,120,90,.6);animation:hbAvL 1.6s ease-in-out infinite}
+#hub .hbAv[hidden]{display:none}
+@keyframes hbAvL{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#hub .hbAv{animation:none}}
 
 /* ---------- La Taberna de Varek's Hold (taberna.js) ---------- */
 #tab{position:fixed;inset:0;overflow:hidden;background:#06070c;--tbs:1}
@@ -496,6 +501,9 @@ html.lock{overflow:hidden}
 
 /* insignia del rango de la Guardia (la vigilia del Muro, 2026-12-11) */
 #tab .tbIns{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin-right:.25em}
+/* TRAVESÍAS (2026-12-12): el héroe en el mar, en su asiento y en su ficha */
+#tab .tbPlate em.tbMar{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font:600 13px/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.08em;white-space:nowrap;color:#eaf3fb;background:linear-gradient(#5e86a8,#33506b);padding:3px 9px;border-radius:999px;box-shadow:0 0 14px rgba(143,183,216,.55)}
+#tab .fhMar{margin:6px 0 0;padding:3px 10px;border-radius:4px;display:inline-block;font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:#2b3f55;background:rgba(94,134,168,.16);border:1px solid rgba(51,80,107,.45)}
 
 /* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A: tres estandartes. Lo abre la ficha del héroe (arbol.js). */
 #arbol{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;padding:18px 16px 40px;background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%);color:#2b1d12;font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:17px;line-height:1.3}
@@ -1018,6 +1026,82 @@ html.lock{overflow:hidden}
 /* móvil en horizontal: el botón del tablero sube a la esquina de arriba, así que la cartela va a la izquierda y más estrecha */
 @media (max-height:500px){#puerto .puBoc{left:max(16px,env(safe-area-inset-left,0px));width:min(620px,60%);padding:10px 20px 12px}#puerto .puBocQ{font-size:17px;min-height:2.6em}#puerto .puBack{top:calc(16px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){#puerto .puZ image,#puerto .puLab,#puerto .puBoc{transition:none}#puerto .puBoc::after{animation:none}}
+/* ---------- LAS TRAVESÍAS (travesias.js, 2026-12-12): cartas sobre la mesa, confirmación, flota y cobro ---------- */
+#puerto{--papel:#efe2c2;--tinta:#2b1d12;--sepia:#6e4a2c;--lacre:#8a2230;--oro2:#f3dc9a}
+#puerto .puImg{transition:filter .5s}
+#puerto.tr .puImg{filter:brightness(.42) saturate(.8) blur(1px)}
+#puerto.tr .puBack,#puerto.tr .puBoc,#puerto.tr .puLab{opacity:0;pointer-events:none}
+#puerto .puTr{position:absolute;z-index:7;inset:0;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 28px max(24px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(6,7,12,.55),rgba(6,7,12,.2) 40%,rgba(6,7,12,.65));scrollbar-width:thin}
+#puerto .puTr[hidden]{display:none}
+#puerto .puTrCab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1500px;margin:0 auto 8px}
+#puerto .puTrCab h2{margin:0;font:700 30px/1 "Cinzel Decorative","Cinzel",Georgia,serif;color:#fff4d8;text-shadow:0 0 14px #000}
+#puerto .puTrSub{margin:6px 0 0;font:italic 16px/1.3 "IM Fell English",Georgia,serif;color:#d8c9a6;text-shadow:0 0 10px #000}
+#puerto .puTrBs{display:flex;gap:10px;flex-wrap:wrap}
+#puerto .puTrBs .puTin{padding:7px 16px;border:0;border-radius:999px;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(217,184,108,.5);color:#e8dcc0}
+#puerto .puTrBs .puTin small{font:italic 13px/1 "IM Fell English",Georgia,serif;color:#bfae86}
+#puerto .puTrBs .puTin:disabled{opacity:.45;cursor:not-allowed}
+#puerto .puDi{max-width:1500px;margin:6px auto 14px;padding:10px 18px;display:flex;gap:12px;align-items:baseline;background:linear-gradient(180deg,rgba(20,14,9,.9),rgba(12,9,6,.94));border:1px solid rgba(217,184,108,.45);border-radius:4px}
+#puerto .puDi b{flex:none;font:700 13px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#puerto .puDi span{font:18px/1.35 "IM Fell English",Georgia,serif;color:#efe3c8}
+#puerto .puCartas{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px;margin:0 auto}
+#puerto .puVacio{grid-column:1/-1;text-align:center;color:#d8c9a6;font:italic 18px "IM Fell English",Georgia,serif}
+#puerto .puCarta{position:relative;display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:4px;background:var(--papel);color:var(--tinta);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 40px rgba(110,74,44,.28),inset 0 0 0 1px rgba(110,74,44,.4);animation:puEntra .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes puEntra{from{transform:translateY(16px) rotate(-1deg)}}
+#puerto .puCarta.nueva::after{content:"Nueva";position:absolute;right:-6px;top:-8px;padding:2px 9px;border-radius:3px;background:var(--lacre);color:#f3d6b0;font:700 11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg)}
+#puerto .puDur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:999px;background:rgba(43,29,18,.1);font:600 13px/1.4 "Cinzel",Georgia,serif;letter-spacing:.06em;color:var(--sepia)}
+#puerto .puDur svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#puerto .puDur.vuelta{background:rgba(138,34,48,.14);color:var(--lacre)}
+#puerto .puCarta h3{margin:8px 0 2px;font:700 19px/1.15 "Cinzel",Georgia,serif;color:var(--tinta)}
+#puerto .puLug{margin:0;font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puTx{margin:8px 0 10px;font:15.5px/1.35 "IM Fell English",Georgia,serif;color:#3b2a1b}
+#puerto .puReqs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+#puerto .puReq{padding:1px 8px;border-radius:3px;font:13px/1.5 "IM Fell English SC",Georgia,serif;border:1px solid rgba(110,74,44,.45);color:var(--sepia)}
+#puerto .puReq.ok{border-color:#3f6b3a;color:#2f5a2a;background:rgba(63,107,58,.1)}
+#puerto .puReq.no{border-color:var(--lacre);color:var(--lacre);background:rgba(138,34,48,.08)}
+#puerto .puReq.libre{border-style:dashed}
+#puerto .puBotin{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:9px;border-top:1px solid rgba(110,74,44,.3)}
+#puerto .puBt{display:flex;align-items:center;gap:4px;font:600 15px/1 "Cinzel",Georgia,serif;color:var(--tinta)}
+#puerto .puBt svg{width:19px;height:19px}
+#puerto .puBt small{font:italic 13px/1 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puBt.fz{font:italic 13px/1.2 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puManda{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#puerto .puManda>span{width:100%;font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puHb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:rgba(43,29,18,.08);box-shadow:inset 0 0 0 1px rgba(110,74,44,.4);font:14px/1 "IM Fell English",Georgia,serif;color:var(--tinta)}
+#puerto .puHb img,#puerto .puSinF{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#2b1d12}
+#puerto .puSinF{display:inline-grid;place-items:center;color:#efe2c2;font:700 13px "Cinzel",Georgia,serif}
+#puerto .puHb:hover,#puerto .puHb:focus-visible{background:var(--tinta);color:var(--papel)}
+#puerto .puHb[disabled]{cursor:not-allowed;opacity:.42}
+#puerto .puHb[disabled]:hover{background:rgba(43,29,18,.08);color:var(--tinta)}
+#puerto .puFlota{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;max-width:1500px;margin:18px auto 0}
+#puerto .puFlota h4{width:100%;margin:0;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);text-shadow:0 0 10px #000}
+#puerto .puBar{display:flex;gap:12px;align-items:center;min-width:280px;padding:10px 16px 10px 10px;border-radius:10px;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));box-shadow:inset 0 0 0 1px rgba(143,183,216,.6),0 10px 30px rgba(0,0,0,.5)}
+#puerto .puBar.vuelta{box-shadow:inset 0 0 0 2px var(--oro),0 0 26px rgba(255,200,110,.35)}
+#puerto .puBar img,#puerto .puBar .puSinF{width:54px;height:54px;border-radius:8px;object-fit:cover;object-position:50% 12%;background:#1a120a;box-shadow:0 0 0 1px rgba(217,184,108,.5)}
+#puerto .puBar b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;color:#fff4d8}
+#puerto .puBar i{display:block;margin-top:2px;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#cdbf9f}
+#puerto .puProg{display:block;height:5px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#puerto .puProg u{display:block;height:100%;background:linear-gradient(90deg,#8fb7d8,#d9b86c)}
+#puerto .puTin{all:unset;box-sizing:border-box;cursor:pointer;margin-top:6px;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.55);font:15px/1.15 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#puerto .puTin:hover,#puerto .puTin:focus-visible{color:var(--oro2)}
+#puerto .puTin.malo{color:#e3a99f;border-bottom-color:rgba(227,169,159,.55)}
+/* confirmación y cobro */
+#puerto .puConf,#puerto .puCob{position:absolute;z-index:9;inset:0;display:grid;place-items:center;padding:20px;background:rgba(6,7,12,.6)}
+#puerto .puConf[hidden],#puerto .puCob[hidden]{display:none}
+#puerto .puConfIn{width:min(560px,100%);padding:22px 26px 20px;text-align:center;background:linear-gradient(180deg,rgba(20,14,9,.97),rgba(12,9,6,.99));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:puEntra .35s cubic-bezier(.2,.8,.2,1)}
+#puerto .puConfIn>img,#puerto .puConfIn>.puSinF{width:84px;height:84px;border-radius:10px;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 1px rgba(217,184,108,.6)}
+#puerto .puConfIn h3{margin:10px 0 4px;font:700 22px/1.15 "Cinzel",Georgia,serif;color:#fff4d8}
+#puerto .puConfIn p{margin:8px 0;font:17px/1.4 "IM Fell English",Georgia,serif;color:#e3d6b8}
+#puerto .puConfX{font-style:italic;color:var(--oro2)!important}
+#puerto .puConfF{color:#f3dc9a!important}
+#puerto .puConfB{font-size:15px!important;color:#bfae86!important}
+#puerto .puConfBs{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:14px}
+#puerto .puOk{padding:10px 30px;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(180deg,#e2c27a,#b98f43);color:#1a120a;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+#puerto .puOk:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#puerto .puBotin.c{justify-content:center;border-top-color:rgba(217,184,108,.3)}
+#puerto .puBotin.c .puBt{color:var(--oro2)}#puerto .puBotin.c .puBt small{color:#bfae86}
+@media (max-width:1300px){#puerto .puCartas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){#puerto .puCartas{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){#puerto .puCarta,#puerto .puConfIn{animation:none}#puerto .puImg{transition:none}}
 
 /* ---------- El Muro · cuartel de los Custodios (muro.js) ---------- */
 #muro{position:fixed;inset:0;overflow:hidden;background:#06070c;--oro:#d9b86c}
@@ -3083,6 +3167,126 @@ const CONS={elx_hero:{n:"Trago del campeón"},
  poc_gdesc:{n:"Néctar del largo reposo"},
  poc_gsalud:{n:"Gran poción de salud"}};
 
+/* ---------- LAS TRAVESÍAS DEL PUERTO (2026-12-12) ----------
+   Se manda a UN héroe a una travesía un tiempo y vuelve con oro, materiales de la Herrería y algo de experiencia.
+   Diseño y decisiones de Nacho: docs/superpowers/specs/2026-12-12-travesias-puerto-design.md (maqueta assets/borradores/maqueta-puerto-exp/).
+   REGLAS (de la casa, cifras provisionales):
+     · Cuatro cartas a la vista, al azar entre las que la compañía tiene a su alcance (hasta ALCANCE niveles por encima del héroe más alto);
+       siempre una SIN REQUISITOS, una larga (8 h o más) y una «hasta tu vuelta». Cambian todas cuando vuelve un barco; también pagando PAGAR de oro.
+     · Requisitos: nivel, estilo (por la figura del héroe) y fianza. La fianza se paga al zarpar y SOLO se devuelve si la travesía se completa.
+       Las travesías con fianza dan el DOBLE de oro.
+     · Como mucho MAXMAR héroes en el mar a la vez. Antes de zarpar se confirma; si no zarpa, no pasa nada.
+     · Tiempo real (marca de hora al zarpar). «Hasta tu vuelta» (d = 0) acaba al volver de la Puerta, pero SOLO si la expedición superó
+       al menos una zona (si no, entrar y salir haría correr la cuenta).
+     · Mar bravo: 1 de cada MAR vuelve con la mitad del botín (la fianza sí vuelve: la travesía se ha completado).
+     · Cancelar una travesía ya zarpada: el héroe vuelve al momento SIN NADA y pierde la fianza.
+     · De vuelta, el barco espera en el muelle (el hub avisa) hasta que se recoge. Hasta entonces el héroe «se puede ver, no tocar».
+   EL HÉROE guarda su travesía en h.mar = {x, sale (ms), dura (h; 0 = hasta tu vuelta), fianza, vuelto, o (botín), mal}. Viaja con la ficha (Supabase).
+   La selección de cartas, en localStorage «psn-puerto-v1» = {gen, sel:[ids], nuevas:[ids]}.
+   API: TRAV.REP, TRAV.C, TRAV.carta(id), TRAV.estilos(h), TRAV.falta(h,x), TRAV.botin(x), TRAV.fuera(h), TRAV.enMar(h), TRAV.deVuelta(h),
+        TRAV.seleccion(), TRAV.puede(h,x), TRAV.zarpa(h,id), TRAV.tick(), TRAV.puerta(superada), TRAV.cancela(h), TRAV.cobra(h), TRAV.paga(h),
+        TRAV.flota(), TRAV.resta(h), TRAV.dura(x), TRAV.ahora/azar (se cambian en las pruebas). También en Node (tools/prueba-travesias.mjs). */
+const TRAV=(()=>{
+const C={VISTA:4,MAXMAR:2,ESCALA:1.45,XP:3,VUELTA:2,MAR:8,PAGAR:10,ALCANCE:6,FIANZA:2};
+const SKEY="psn-puerto-v1",H=3600000;
+const EST={linea:"Primera línea",dist:"A distancia",magia:"Magia",sigilo:"Sigilo"};
+/* estilo de cada figura de los doce héroes (h.fig, creador.js) */
+const FIG={paladin:["linea"],orco:["linea"],enana:["linea","magia"],forjado:["linea"],saurio:["linea","sigilo"],elfa:["dist","sigilo"],rata:["sigilo"],
+ druida:["magia"],mago:["dist","magia"],demonio:["dist","magia"],brujo:["dist","magia"],cuervo:["magia","sigilo"]};
+/* EL REPERTORIO. d = horas (0 = «hasta tu vuelta»); r = requisitos {niv, est, fianza}; b = botín base {oro, ling, ascua, esq} (antes de ESCALA) */
+const REP=[
+ {id:"redes",n:"Redes al alba",l:"La ensenada del puerto",d:.5,r:{},b:{oro:6},t:"Echar una mano a los barqueros con las redes. Poca paga, pero el pescado es fresco y nadie pregunta."},
+ {id:"recado",n:"Recado a la ensenada",l:"Calas del sur",d:1,r:{},b:{oro:10},t:"Llevar un paquete sellado a una barca fondeada. No hace falta saber qué hay dentro."},
+ {id:"guardia",n:"Guardia del muelle",l:"El propio Puerto",d:0,r:{},b:{oro:16,ling:1},t:"Mientras la compañía cruza la Puerta, alguien tiene que vigilar los almacenes de Nerevan."},
+ {id:"sal",n:"Escolta del barco de la sal",l:"Las salinas de la costa",d:2,r:{niv:2},b:{oro:20,ling:1},t:"Un mercante cargado de sal y un capitán nervioso. Dicen que algo nada debajo del casco."},
+ {id:"contra",n:"Cargamento sin papeles",l:"Una cala sin nombre",d:3,r:{fianza:20},b:{oro:48},t:"Hay que adelantar algo de oro para el soborno. Si sale bien, se multiplica. Nerevan no quiere saber nada."},
+ {id:"pecios",n:"Pecios de la Ruptura",l:"Los bajíos del norte",d:3,r:{niv:3},b:{oro:18,ling:2},t:"Desde la Ruptura del Muro, la marea escupe barcos que nadie recuerda haber perdido. Su hierro sigue sirviendo."},
+ {id:"estuario",n:"Remontar el estuario",l:"El río Gris",d:0,r:{niv:3,est:"dist"},b:{oro:18,ascua:1},t:"Cazar desde la borda mientras dure vuestra salida. Hacen falta buenos ojos y mejor pulso."},
+ {id:"faro",n:"El faro apagado",l:"Punta Vigía",d:5,r:{niv:4,est:"dist"},b:{oro:30,ling:1,ascua:1},t:"El farero no contesta desde hace tres noches. Hay que volver a encender la llama y ver por qué se apagó."},
+ {id:"minas",n:"Las minas de la costa de hierro",l:"Acantilados de Orrin",d:5,r:{niv:5,est:"linea"},b:{oro:22,ling:4},t:"Escoltar a los mineros por galerías que dan al mar. El mineral lo pagan en lingotes."},
+ {id:"patrulla",n:"Patrulla de la costa",l:"Costa este",d:0,r:{niv:5},b:{oro:28,ling:2,ascua:1},t:"Recorrer la costa en una barcaza armada mientras dure vuestra salida por la Puerta."},
+ {id:"flota",n:"Con la flota abisal",l:"Rumbo a mar abierto",d:8,r:{niv:6},b:{oro:44,ling:2},t:"Nerevan presta un puesto en una de sus naves. Se paga bien, siempre que no le hables al timonel."},
+ {id:"ceniza",n:"Las islas de ceniza",l:"El archipiélago humeante",d:8,r:{niv:7},b:{oro:36,ascua:3},t:"Volcanes dormidos y fraguas abandonadas. Las brasas de allí no se apagan ni bajo el agua."},
+ {id:"coral",n:"El arrecife de coral negro",l:"Las aguas de Nerevan",d:12,r:{niv:9,est:"magia"},b:{oro:55,ling:1,ascua:2},t:"El coral canta de noche. Hace falta alguien que entienda la canción antes de que la canción lo entienda a él."},
+ {id:"cantera",n:"La cantera de la marea baja",l:"Bajo el Muro, por mar",d:12,r:{niv:10},b:{oro:42,ling:2,esq:1},t:"Con la bajamar quedan al descubierto sillares caídos del Muro. Arrancarles esquirlas cuesta sudor y algo más."},
+ {id:"convoy",n:"El convoy del interior",l:"Por el río hasta los reinos",d:24,r:{niv:8},b:{oro:85,ling:3,ascua:1},t:"Un día entero protegiendo gabarras de grano. Aburrido, largo y muy bien pagado."},
+ {id:"biblio",n:"Las bibliotecas anegadas",l:"La ciudad hundida",d:24,r:{niv:12,est:"magia"},b:{oro:65,ascua:2,esq:1},t:"Torres de un saber anterior a la Ruptura, con el agua por las rodillas. Lo escrito allí se borra al mirarlo."},
+ {id:"aduana",n:"La aduana dormida",l:"El puerto de Dunmar",d:24,r:{niv:10,est:"sigilo"},b:{oro:110,ling:1},t:"Entrar de noche, salir antes del alba con los sellos del gobernador. Nadie debe saber que estuviste."},
+ {id:"leviatan",n:"La caza del leviatán",l:"La Fosa",d:48,r:{niv:15,est:"linea"},b:{oro:150,ling:4,ascua:3,esq:1},t:"Algo grande hunde barcos en la Fosa. Nerevan ofrece su mejor arpón y una parte del botín."},
+ {id:"bruma",n:"Más allá de la bruma",l:"Donde acaban las cartas",d:72,r:{niv:20},b:{oro:230,ling:5,ascua:3,esq:3},t:"Navegar hasta el borde del mapa y volver para contarlo. Muy pocos vuelven. Los que vuelven, lo hacen ricos."}];
+const api={ahora:()=>Date.now(),azar:()=>Math.random()};
+const carta=id=>REP.find(x=>x.id===id)||null;
+const hs=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
+const guardaH=()=>{try{if(typeof hfSave==="function")hfSave()}catch(e){}};
+const niv=h=>Math.max(1,+(h&&h.nivel)||1);
+const estilos=h=>FIG[h&&h.fig]||[];
+const libre=x=>!x.r.niv&&!x.r.est&&!x.r.fianza;
+const horas=x=>x.d||C.VUELTA;
+const dura=x=>!x.d?"Hasta tu vuelta":x.d<1?`${Math.round(x.d*60)} min`:x.d<24?`${x.d} ${x.d===1?"hora":"horas"}`:`${x.d/24} ${x.d===24?"día":"días"}`;
+/* el héroe y su travesía */
+const fuera=h=>!!(h&&h.mar&&carta(h.mar.x));
+const enMar=h=>fuera(h)&&!h.mar.vuelto;
+const deVuelta=h=>fuera(h)&&!!h.mar.vuelto;
+const flota=()=>hs().filter(enMar);
+/* lo que le falta a un héroe para una travesía (vacío = puede ir) */
+function falta(h,x){const f=[];if(x.r.niv&&niv(h)<x.r.niv)f.push(`nivel ${x.r.niv}`);if(x.r.est&&!estilos(h).includes(x.r.est))f.push(EST[x.r.est]);if(x.r.fianza&&(+h.gold||0)<x.r.fianza)f.push(`${x.r.fianza} de oro de fianza`);return f}
+/* el botín completo de una travesía (sin contar la fianza que vuelve) */
+function botin(x){const o={};for(const m of["oro","ling","ascua","esq"]){const v=x.b[m]||0;if(v)o[m]=Math.max(1,Math.round(v*C.ESCALA*(m==="oro"&&x.r.fianza?C.FIANZA:1)))}
+ o.xp=Math.max(1,Math.round(C.XP*Math.sqrt(horas(x))));return o}
+/* ---------- las cartas a la vista ---------- */
+function lee(){try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s&&Array.isArray(s.sel))return s}catch(e){}return null}
+let S=null;
+function guarda(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+function elegir(){if(!S)S=lee();const prev=S&&S.sel?S.sel:[],ocup=hs().filter(fuera).map(h=>h.mar.x),L=hs(),max=L.length?Math.max(...L.map(niv)):1;
+ /* las que ya estaban a la vista no repiten si hay de dónde elegir */
+ let pool=REP.filter(x=>!ocup.includes(x.id)&&(x.r.niv||1)<=max+C.ALCANCE);const sin=pool.filter(x=>!prev.includes(x.id));if(sin.length>=C.VISTA+2)pool=sin.concat(pool.filter(libre).filter(x=>!sin.includes(x)));
+ const sel=[],de=()=>sel.map(carta),coge=f=>{const c=pool.filter(x=>!sel.includes(x.id)&&f(x));if(c.length)sel.push(c[Math.floor(api.azar()*c.length)].id)};
+ coge(libre);if(!de().some(x=>x.d>=8))coge(x=>x.d>=8);if(!de().some(x=>!x.d))coge(x=>!x.d);
+ let g=0;while(sel.length<C.VISTA&&g++<80)coge(()=>true);
+ /* barajadas, para que la sin requisitos no salga siempre la primera */
+ for(let i=sel.length-1;i>0;i--){const j=Math.floor(api.azar()*(i+1));[sel[i],sel[j]]=[sel[j],sel[i]]}
+ S={gen:((S&&S.gen)||0)+1,sel,nuevas:prev.length?sel.filter(id=>!prev.includes(id)):[]};guarda()}
+/* las cartas de ahora. Sin cartas (o con alguna que ya no existe) se eligen de nuevo; si no queda ninguna sin requisitos (alguien zarpó con
+   ella), se añade otra sin requisitos y las demás se quedan: solo cambian todas cuando vuelve un barco o pagando */
+function seleccion(){if(!S)S=lee();const ocup=hs().filter(fuera).map(h=>h.mar.x);
+ if(!S||!S.sel.length||S.sel.some(id=>!carta(id)))elegir();
+ else{const n0=S.sel.join();S.sel=S.sel.filter(id=>!ocup.includes(id));
+  if(!S.sel.map(carta).some(libre)){const c=REP.filter(x=>libre(x)&&!ocup.includes(x.id)&&!S.sel.includes(x.id));if(c.length){const id=c[Math.floor(api.azar()*c.length)].id;S.sel.push(id);S.nuevas=[id]}}
+  if(S.sel.join()!==n0)guarda()}
+ return{sel:S.sel.map(carta),nuevas:S.nuevas||[],gen:S.gen}}
+/* ---------- zarpar, volver, cancelar, cobrar ---------- */
+/* {ok, por} */
+function puede(h,x){if(!h||!x)return{ok:false,por:"No hay travesía."};if(fuera(h))return{ok:false,por:enMar(h)?"Está en el mar.":"Su barco espera en el muelle."};
+ if(flota().length>=C.MAXMAR)return{ok:false,por:`Ya hay ${C.MAXMAR} héroes en el mar.`};const f=falta(h,x);if(f.length)return{ok:false,por:"Le falta: "+f.join(", ")+"."};return{ok:true,por:""}}
+function zarpa(h,id){const x=carta(id),p=puede(h,x);if(!p.ok)return p;if(!S)S=lee();if(S&&S.sel&&!S.sel.includes(id))return{ok:false,por:"Esa carta ya no está en la mesa."};
+ if(x.r.fianza)h.gold=(+h.gold||0)-x.r.fianza;
+ h.mar={x:id,sale:api.ahora(),dura:x.d,fianza:x.r.fianza||0};if(S&&S.sel){S.sel=S.sel.filter(i=>i!==id);S.nuevas=[];guarda()}guardaH();return{ok:true,por:""}}
+/* el barco llega: se tira el mar bravo y queda esperando en el muelle */
+function llega(h){const x=carta(h.mar.x);let o=botin(x);const mal=api.azar()<1/C.MAR;
+ if(mal)o=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Math.floor(v/2)]).filter(([,v])=>v>0));
+ if(h.mar.fianza)o.oro=(o.oro||0)+h.mar.fianza;   /* completada: la fianza vuelve */
+ h.mar.vuelto=1;h.mar.o=o;h.mar.mal=mal?1:0}
+/* el reloj: los barcos con hora que ya han cumplido. Devuelve cuántos han llegado ahora */
+function tick(){const t=api.ahora();let n=0;for(const h of hs())if(enMar(h)&&h.mar.dura&&t-h.mar.sale>=h.mar.dura*H){llega(h);n++}
+ if(n){elegir();guardaH()}return n}
+/* al volver de la Puerta. superada = la expedición superó al menos una zona. Devuelve {vueltos, pendientes} */
+function puerta(superada){const L=hs().filter(h=>enMar(h)&&!h.mar.dura);if(!L.length)return{vueltos:0,pendientes:0};
+ if(!superada)return{vueltos:0,pendientes:L.length};L.forEach(llega);elegir();guardaH();return{vueltos:L.length,pendientes:0}}
+/* cancelar: vuelve ya, sin nada, y la fianza se pierde. No cambia las cartas */
+function cancela(h){if(!enMar(h))return false;delete h.mar;guardaH();return true}
+/* recoger lo traído: va al héroe (oro, materiales, experiencia y su subida de nivel). Devuelve {o, mal, x, sube} */
+function cobra(h){if(!deVuelta(h))return null;const m=h.mar,o=m.o||{},x=carta(m.x);
+ h.gold=(+h.gold||0)+(o.oro||0);const M=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});for(const k of["ling","ascua","esq"])if(o[k])M[k]=(+M[k]||0)+o[k];
+ let sube=false;if(o.xp){try{if(typeof TAB!=="undefined")TAB.xp(h)}catch(e){}h.xpx=(+h.xpx||0)+o.xp;try{if(typeof TAB!=="undefined"&&TAB.sube)sube=TAB.sube(h)>0}catch(e){}}
+ delete h.mar;guardaH();return{o,mal:!!m.mal,x,sube}}
+/* cambiar las cartas pagando: paga el héroe dado */
+function paga(h){if(!h||fuera(h)||(+h.gold||0)<C.PAGAR)return false;h.gold-=C.PAGAR;elegir();guardaH();return true}
+/* horas que faltan (0 = ya; null = hasta tu vuelta) */
+function resta(h){if(!enMar(h))return 0;if(!h.mar.dura)return null;return Math.max(0,h.mar.dura-(api.ahora()-h.mar.sale)/H)}
+return Object.assign(api,{C,EST,REP,carta,estilos,falta,botin,dura,fuera,enMar,deVuelta,flota,seleccion,puede,zarpa,tick,puerta,cancela,cobra,paga,resta,libre,
+ /* solo pruebas: olvida las cartas guardadas */_olvida(){S=null}});
+})();
+
 
 /* ---------- Hub de Varek's Hold: «El Pie del Muro» (2026-11-30) ----------
    Primera pantalla al abrir la página y punto de partida de todo. Lámina img/hub/pie-del-muro.jpg (1792×768, no incrustada:
@@ -3125,7 +3329,7 @@ ${FX.map(([x,y,r],i)=>`<i class="hbFx" style="left:${x-r}px;top:${y-r}px;width:$
 ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" style="left:${gx-rx}px;top:${gy-ry}px;width:${rx*2}px;height:${ry*2}px"></i>`}).join("")}</div>
 <div class="hbVig" aria-hidden="true"></div>
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></header>
-<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span></button>`).join("")}</nav>
+<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
 /* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
@@ -3147,7 +3351,11 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
  if(z.go==="herreria"){NAV("herreria");return}   /* Herrería (2026-12-02): herreria.js */   /* Tienda (2026-12-01): tienda.js */   /* Taberna rediseñada (2026-11-30): taberna.js */
  toast(SOON[id]||"Próximamente.")}
-function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
+/* TRAVESÍAS (2026-12-12, Nacho): el pin del Puerto avisa de los barcos que esperan en el muelle */
+function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==="undefined")return;let n=0;
+ try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
+ m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
+function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
  E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]");hot(b?b.dataset.hub:"")});
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
@@ -3155,13 +3363,13 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
- fit()}
+ fit();marca()}
 /* EL ESTADO DEL MURO (la vigilia, 2026-12-11): las oleadas limpias de toda la compañía reparan la muralla por etapas. Cada etapa añade su pieza
    pintada sobre la lámina (y se quedan las de antes): andamios, sillares nuevos, braseros y estandartes, y la Cerradura en la muralla. */
 const ETAPA=[null,["m-andamios",470,44,290],["m-sillares",585,112,140],["m-braseros",120,22,190],["m-emblema",215,170,96]];   /* [pieza, x, y, ancho] en px de la lámina */
 function muro(){const E=el(),m=E&&E.querySelector(".hbMuro");if(!m||typeof VIGN==="undefined")return;const n=VIG.etapa(VIGN.get().libro.cronica.acum);
  m.innerHTML=ETAPA.slice(1,n+1).map(([k,x,y,w])=>`<img src="img/hub/${k}.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`).join("")}
-return{build,fit,show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+return{build,fit,marca,show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
 })();
 
 /* ---------- La Taberna de Varek's Hold ----------
@@ -3267,12 +3475,15 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 
 /* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
 function lam(h){try{const f=HC.full(h);if(f)return[f,1]}catch(e){}return[h.img||"",.5]}
+/* TRAVESÍAS (2026-12-12, Nacho): un héroe en el mar (o con su barco esperando en el muelle) «se puede ver, no tocar» */
+const fueraH=h=>typeof TRAV!=="undefined"&&TRAV.fuera(h);
+const marDe=h=>!fueraH(h)?"":TRAV.deVuelta(h)?"Barco en el muelle":"En el mar";
 function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
  SEATS.forEach((x,i)=>{const h=L[i];
   if(h){const ko=hfKo(h),[src,k]=lam(h),ht=Math.round(ALTO*k*(TALLA[h.fig]||1)),nu=visto&&!visto.includes(h.name);
    s+=`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${SUELO}px">
     <button type="button" class="tbFig${nu?" nuevo":""}" data-tb="open" data-i="${i}" style="--d:-${(i*.9).toFixed(1)}s" aria-label="${esc(h.name)}: abrir su ficha"><span class="tbCu"><img src="${esc(src)}" alt="" style="height:${ht}px"></span></button></div>`;
-   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${h.vigilia&&h.vigilia.rango?`<img class="tbIns" src="img/vigilia/r${h.vigilia.rango}.png" alt="" title="Rango de la Guardia">`:""}${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
+   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${marDe(h)?`<em class="tbMar">${marDe(h)}</em>`:libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${h.vigilia&&h.vigilia.rango?`<img class="tbIns" src="img/vigilia/r${h.vigilia.rango}.png" alt="" title="Rango de la Guardia">`:""}${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
   else{s+=`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${SUELO}px">
    <button type="button" class="tbFree" data-tb="new" aria-label="Sitio libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span></button></div>`;
    p+=`<span class="tbPlate v" style="left:${x}px;top:${PLACA}px"><b>Sitio libre</b></span>`}});
@@ -3448,7 +3659,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
  <button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
  <section class="fhA">
   <header class="fhHd"><div class="fhPor">${retrato(h,D)}${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
-   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
+   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p>${fueraH(h)?`<p class="fhMar">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto.":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar."}</p>`:""}</div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
@@ -3511,6 +3722,7 @@ function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.class
 function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
+ if(fueraH(h)&&!["tab","habi","rg","fflt","fsel"].includes(a)){toast(TRAV.deVuelta(h)?`${h.name} tiene su barco esperando en el muelle: recoge lo traído en el Puerto.`:`${h.name} está en el mar: se puede ver, no tocar.`);return}
  if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
  if(a==="tab"){delArm=false;repaint();return}
  if(a==="habi"||a==="rg"){pop(b);return}
@@ -3771,6 +3983,7 @@ const LEJOS=it=>/^\s*\d+["″]/.test(it.p||"");
 const TIPOS={armasCC:["armas",it=>!LEJOS(it)],armasDi:["armas",LEJOS],armaduras:["armaduras",()=>true],escudos:["escudos",()=>true],
  anillos:["accesorios",it=>it.j==="Anillo"],colgantes:["accesorios",it=>it.j==="Colgante"]};
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
+const cl=()=>hs().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no compra */
 /* Tier máximo: el del héroe de más nivel (sin héroes, tier 1). */
 function tierMax(){const n=Math.max(1,...hs().map(h=>+h.nivel||1));let t=1;for(let i=1;i<NIV.length;i++)if(n>=NIV[i])t=i;return t}
 const pool=(k,t)=>{const[c,ok]=TIPOS[k],D=EQ.data[c];return Object.keys(D).filter(n=>{const it=D[n];return it["g$"]&&it.t>=1&&it.t<=t&&ok(it)})};
@@ -3859,7 +4072,7 @@ const lista=()=>catalogo()[SEC[sec].k].filter(o=>!fil||o.f===fil);
 const dibujo=n=>`<img class="tdDib" src="img/equipo/${TAB.ico(n)}.svg" alt="" loading="lazy">`;
 /* Quién compra: el héroe elegido (comprador) o, si solo hay uno, ese. Sus anillos de descuento se aplican aquí. */
 let comprador=null;
-const buyer=()=>{const L=hs();return comprador&&L.includes(comprador)?comprador:L.length===1?L[0]:null};
+const buyer=()=>{const L=cl();return comprador&&L.includes(comprador)?comprador:L.length===1?L[0]:null};
 function precio(o){const p=EQ.precio(buyer(),o.g);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
 /* Resumen bajo el nombre: en armas, alcance, ataques, penetración y reglas; en lo demás, el efecto. */
 function resumen(o){if(!o.p)return"";
@@ -3893,11 +4106,11 @@ function ficha(){const s=SEC[sec],o=lista()[sel];
  ${compra(o)}`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
- if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Posada).";
+ if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`;
  if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
-function compra(o){const L=hs(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
+function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
  const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)} (${+x.gold||0} de oro)</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)} (${+h.gold||0} de oro)</span>`:"";
  return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
@@ -3941,7 +4154,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="fil"){fil=i;sel=-1;cat()}
   else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}
   else if(a==="comprar")comprar()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=hs()[+s.value]||null;q(".tdHojaIn").innerHTML=ficha();
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;q(".tdHojaIn").innerHTML=ficha();
   E.querySelectorAll(".tdFila").forEach((b,i)=>{const o=lista()[i],p=b.querySelector(".tdPr");if(o&&p&&!o.vend)p.innerHTML=precio(o)+" oro"})});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h&&q(".tdLy").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.zi:-1)});
@@ -4085,7 +4298,8 @@ const el=()=>document.getElementById("herreria");
 const q=s=>el().querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
-const heroe=()=>{const L=hs();return quien&&L.includes(quien)?quien:(quien=L[0]||null)};
+const cl=()=>hs().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no usa la forja */
+const heroe=()=>{const L=cl();return quien&&L.includes(quien)?quien:(quien=L[0]||null)};
 const matOf=h=>{const m=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});["ling","ascua","esq"].forEach(k=>m[k]=+m[k]||0);return m};
 const guarda=()=>{if(typeof hfSave==="function")hfSave()};
 const aviso=t=>{const p=q(".hrToast");if(!p)return;p.textContent=t;p.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(()=>p.classList.remove("on"),4200)};
@@ -4177,9 +4391,9 @@ function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.i
  const paga=!o.fundir&&z.src!=="yq"&&(o.res||o.runas);
  const btn=z.src==="yq"?(z.listo?`<button class="hrSello" type="button" data-hr="recoger"><span>${MART}</span>Recoger</button>`:""):`<button class="hrSello" type="button" data-hr="forjar" ${o.ok?"":"disabled"}><span>${MART}</span>${o.fundir?"Fundir":"Encargar"}</button>`;
  return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
-function pergamino(){const h=heroe(),L=hs();
+function pergamino(){const h=heroe(),L=cl();
  const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Posada.</div></div>`;
+ if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div></div>`;
  const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
  const para=L.length>1?`<label class="hrPara">Bolsa de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Bolsa de ${esc(h.name)}</span>`;
  return`<div class="hrIn">${cab}
@@ -4251,7 +4465,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;pinta()}else if(a==="fil"){S.fil=+b.dataset.i;pinta()}
   else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
   else if(a==="forjar")forjar();else if(a==="recoger")recoger()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=hs()[+s.value]||null;S.sel="";S.runa="";S.res=null;pinta()});
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;S.sel="";S.runa="";S.res=null;pinta()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".hrHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(+h.dataset.i)abrir();else habla()}});
@@ -4267,7 +4481,8 @@ return{build,fit,tick,botin,leave(){if(built){cerrar();hot(-1);clearInterval(typ
 /* EL PUERTO · EXPEDICIONES (2026-12-03). Vista #puerto, desde «El Puerto» del hub.
    Elección de Nacho sobre la maqueta (docs/notas/web-diseno.md §16): lámina III con la nave abisal s11, el muelle de madera s11
    y el barco acercado s71; capitán Nerevan Marfondo (elfo abisal, «Señor del coral»); cartela desdeñosa; los barcos responden.
-   Las expediciones todavía NO existen: el capitán solo dice que llegarán más adelante (runas ⚓ de equipo.js, sin efecto aún).
+   LAS TRAVESÍAS (2026-12-12): al pulsar los barcos se abren las cartas de travesía (la lógica en travesias.js, TRAV). Confirmar antes de zarpar,
+   la flota abajo (cuánto falta, cancelar sin nada, recoger lo traído) y Nerevan comentando arriba. Diseño: docs/superpowers/specs/2026-12-12-travesias-puerto-design.md.
    Imagen NO incrustada: img/puerto/muelle.jpg (1792×768; el capitán y el barco van pintados dentro).
    API: PUERTO.build/fit/show/leave/focus. */
 const PUERTO=(()=>{
@@ -4275,11 +4490,11 @@ const W0=1792,H0=768,VIS=[80,1700];
 const CAPITAN="Nerevan Marfondo";
 /* Zonas en px de la lámina: 0 = el capitán, 1 = la nave. Si cambia la lámina, hay que medirlas otra vez. */
 const Z=[{k:"habla",n:CAPITAN,t:"Señor del muelle",poly:"1232,58 1442,58 1458,200 1512,330 1508,620 1462,762 1212,762 1202,560 1192,270 1238,180"},
- {k:"barco",n:"Los barcos",t:"Zarpar en expedición",poly:"92,250 262,28 425,175 692,228 692,292 562,560 118,545 92,400",lab:[400,40]}];
-const FRASES=["¿Expediciones? ¿Con vosotros? Mis barcos no zarpan con cualquiera. De momento no hay travesías: volved más adelante, si el mar os tolera.",
- "Ahórrate la reverencia, no te la he pedido. Las expediciones no están disponibles… todavía. Ya os avisaré cuando seáis dignos de mi cubierta.",
- "Aparta las botas de mi cabo. Las rutas siguen cerradas y llegarán más adelante. Hasta entonces, el muelle es mío y vosotros, visitas."];
-const BARCO="Esas naves son de la flota, no barcas de pesca. Ninguna sale con vosotros hasta que se abran las expediciones, más adelante.";
+ {k:"barco",n:"Los barcos",t:"Travesías de la flota",poly:"92,250 262,28 425,175 692,228 692,292 562,560 118,545 92,400",lab:[400,40]}];
+const FRASES=["Cartas de la flota sobre la mesa. No todas son para cualquiera. Pulsa los barcos, elige y que no se te mojen las botas.",
+ "Ahórrate la reverencia, no te la he pedido. Si quieres mandar a alguien al mar, las cartas están junto a los barcos.",
+ "Aparta las botas de mi cabo. Mis barcos zarpan con quien pague el viaje con su sudor. Mira las travesías y decide."];
+const BARCO="Esas naves son de la flota, no barcas de pesca.";
 const VELA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 4l6.5 10H12zM11 6l-5 8h5M3 16h18l-2.5 4h-13zM2 21.5c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/></svg>';
 let built=false,typ=0,fr=0;
 const el=()=>document.getElementById("puerto"),q=s=>el().querySelector(s);
@@ -4292,7 +4507,12 @@ ${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0
 <div class="puLab" data-l="1" style="left:${Z[1].lab[0]}px;top:${Z[1].lab[1]}px" aria-hidden="true">${VELA}<b>${Z[1].n}</b><i>${Z[1].t}</i></div></div>
 <div class="puVig" aria-hidden="true"></div>
 <button class="puBack" type="button" data-pu="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
-<div class="puBoc" aria-live="polite"><span class="puBocN">${CAPITAN}<small>· Señor del muelle</small></span><span class="puBocQ"></span></div>`}
+<div class="puBoc" aria-live="polite"><span class="puBocN">${CAPITAN}<small>· Señor del muelle</small></span><span class="puBocQ"></span></div>
+<section class="puTr" aria-label="Travesías" hidden><header class="puTrCab"><div><h2>Travesías de hoy</h2><p class="puTrSub"></p></div>
+ <div class="puTrBs"><button class="puTin puTrPaga" type="button" data-pu="paga"></button><button class="puTin puTrX" type="button" data-pu="trx">Volver al muelle</button></div></header>
+ <p class="puDi"><b>${CAPITAN}</b><span class="puTrDi" aria-live="polite"></span></p>
+ <div class="puCartas"></div><div class="puFlota"></div></section>
+<div class="puConf" hidden></div><div class="puCob" hidden></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (de la nave al capitán). */
 function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
@@ -4303,17 +4523,91 @@ function di(h){const b=q(".puBoc"),t=q(".puBocQ");clearInterval(typ);b.classList
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length]);
-function act(k){if(k==="habla")habla();else if(k==="barco")di(BARCO);else if(k==="back")NAV("hub")}
+function act(k){if(k==="habla")habla();else if(k==="barco")abre();else if(k==="back")NAV("hub")}
+/* ---------- LAS TRAVESÍAS (2026-12-12): cartas sobre la mesa, confirmación, flota y cobro ---------- */
+const IC={oro:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>',
+ ling:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l4 9H3z" fill="#9aa3ad" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 8l2 9M17 8l-2 9" stroke="#2b1d12" stroke-width="1" fill="none"/></svg>',
+ ascua:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#e0703a" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+ esq:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2l6 8-3 12-7-9z" fill="#7d93c8" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 2l3 20M7 13l10-3" stroke="#2b1d12" stroke-width="1" fill="none"/></svg>',
+ xp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="#e9d38a" stroke="#2b1d12" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+ reloj:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+ ancla:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4.5 14a7.5 7.5 0 0015 0"/></svg>'};
+const MN={oro:["de oro","de oro"],ling:["lingote","lingotes"],ascua:["ascua","ascuas"],esq:["esquirla","esquirlas"],xp:["de exp.","de exp."]};
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hs=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
+const busto=h=>h&&h.fig?`img/heroes/diez/${h.fig}-busto.png`:"";
+const foto=h=>{const b=busto(h);return b?`<img src="${esc(b)}" alt="">`:`<span class="puSinF" aria-hidden="true">${esc((h.name||"?").charAt(0))}</span>`};
+const botinH=o=>["oro","ling","ascua","esq","xp"].filter(k=>o[k]).map(k=>`<span class="puBt">${IC[k]}<b>${o[k]}</b><small>${MN[k][o[k]===1?0:1]}</small></span>`).join("");
+const horas=t=>t<1/60?"un momento":t<59.5/60?`${Math.ceil(t*60)} min`:t<1?"1 h":t<24?`${Math.floor(t)} h${t%1>=1/60?` ${Math.round(t%1*60)} min`:""}`:`${Math.floor(t/24)} d ${Math.round(t%24)} h`;
+let abierto=false,conf=null,canc="",reloj=0,aviso="";
+function di2(t){aviso=t;const p=q(".puTrDi");if(p)p.textContent=t}
+function abre(){if(typeof TRAV==="undefined")return;abierto=true;canc="";TRAV.tick();el().classList.add("tr");q(".puTr").hidden=false;q(".puBoc").classList.remove("on");hot(-1);
+ const L=hs(),v=L.filter(TRAV.deVuelta).length;di2(!L.length?"¿Sin héroes? Mis barcos no llevan aire. Alista a alguien en la Posada y vuelve.":v?"Ha vuelto un barco tuyo. Lo traído espera en el muelle: recógelo antes de que lo cuente dos veces.":TRAV.flota().length?"Tus barcos siguen en el mar. Mira lo que queda en la mesa.":"Cartas de la flota. Elige travesía y quién sube a bordo.");
+ pinta();clearInterval(reloj);reloj=setInterval(()=>{if(!abierto)return;if(TRAV.tick())di2("Acaba de entrar un barco tuyo en el puerto. Lo traído espera en el muelle.");pinta()},20000);
+ requestAnimationFrame(()=>{const b=q(".puTr .puHb:not([disabled])")||q(".puTrX");if(b)b.focus({preventScroll:true})})}
+function cierra(){abierto=false;conf=null;clearInterval(reloj);if(!built)return;el().classList.remove("tr");q(".puTr").hidden=true;q(".puConf").hidden=true;q(".puCob").hidden=true;
+ const b=q('.puHit[data-pu="barco"]');if(b)b.focus({preventScroll:true})}
+function pinta(){if(!abierto)return;const sel=TRAV.seleccion(),L=hs(),llenos=TRAV.flota().length>=TRAV.C.MAXMAR,libres=L.filter(h=>!TRAV.fuera(h));
+ const paga=libres.filter(h=>(+h.gold||0)>=TRAV.C.PAGAR).sort((a,b)=>(+b.gold||0)-(+a.gold||0))[0];
+ q(".puTrPaga").innerHTML=`Otras cartas · ${TRAV.C.PAGAR} de oro${paga?` <small>(paga ${esc(paga.name)})</small>`:""}`;q(".puTrPaga").disabled=!paga;
+ q(".puTrPaga").title=paga?"":"Nadie en casa tiene "+TRAV.C.PAGAR+" de oro";
+ q(".puTrSub").textContent=llenos?`Ya hay ${TRAV.C.MAXMAR} héroes en el mar: no zarpa ningún barco más hasta que vuelva alguno.`:"Elige una travesía y quién sube a bordo. Las cartas cambian cada vez que vuelve un barco.";
+ q(".puCartas").innerHTML=sel.sel.map(x=>{const r=x.r,o=TRAV.botin(x),chip=(t,ok)=>`<span class="puReq ${ok?"ok":"no"}">${t}</span>`;
+  const reqs=TRAV.libre(x)?`<span class="puReq libre">Sin requisitos</span>`:[r.niv?chip("Nivel "+r.niv,libres.some(h=>(+h.nivel||1)>=r.niv)):"",r.est?chip(TRAV.EST[r.est],libres.some(h=>TRAV.estilos(h).includes(r.est))):"",r.fianza?chip(`Fianza ${r.fianza} de oro`,libres.some(h=>(+h.gold||0)>=r.fianza)):""].join("");
+  const quien=L.map(h=>{const p=TRAV.puede(h,x);return`<button class="puHb" type="button" data-pu="zarpa" data-x="${x.id}" data-h="${HS.indexOf(h)}" ${p.ok?"":"disabled"} title="${esc(p.ok?"Mandar a "+h.name:p.por)}" aria-label="${esc(h.name+(p.ok?": mandarlo a "+x.n:". "+p.por))}">${foto(h)}${esc(h.name)}</button>`}).join("");
+  const nadie=!L.some(h=>TRAV.puede(h,x).ok);
+  return`<article class="puCarta${sel.nuevas.includes(x.id)?" nueva":""}"><span class="puDur${x.d?"":" vuelta"}">${x.d?IC.reloj:IC.ancla}${TRAV.dura(x)}</span>
+<h3>${esc(x.n)}</h3><p class="puLug">${esc(x.l)}</p><p class="puTx">${esc(x.t)}</p><div class="puReqs">${reqs}</div>
+<div class="puBotin">${botinH(o)}${r.fianza?`<span class="puBt fz">y la fianza vuelve si se completa</span>`:""}</div>
+<div class="puManda"><span>${nadie?(llenos?"No zarpa ningún barco más ahora.":L.length?"Nadie de la compañía la puede hacer ahora.":"No hay héroes."):"¿Quién sube a bordo?"}</span>${quien}</div></article>`}).join("")||`<p class="puVacio">No hay cartas en la mesa.</p>`;
+ const F=L.filter(TRAV.fuera);q(".puFlota").innerHTML=F.length?`<h4>La flota</h4>`+F.map(h=>{const x=TRAV.carta(h.mar.x),i=HS.indexOf(h);
+  if(TRAV.deVuelta(h))return`<div class="puBar vuelta">${foto(h)}<div><b>${esc(h.name)}</b><i>«${esc(x.n)}» · de vuelta en el muelle</i><button class="puTin" type="button" data-pu="cobra" data-h="${i}">Recoger lo traído</button></div></div>`;
+  const t=TRAV.resta(h),pct=t==null?0:Math.min(100,(1-t/h.mar.dura)*100);
+  return`<div class="puBar">${foto(h)}<div><b>${esc(h.name)}</b><i>«${esc(x.n)}» · ${t==null?"vuelve cuando volváis de la Puerta":"vuelve en "+horas(t)}</i>${t==null?"":`<span class="puProg"><u style="width:${pct.toFixed(0)}%"></u></span>`}
+<button class="puTin malo" type="button" data-pu="cancela" data-h="${i}">${canc===String(i)?"¿Seguro? Vuelve ya, sin nada"+(h.mar.fianza?", y pierde la fianza":""):"Cancelar la travesía"}</button></div></div>`}).join(""):"";
+ q(".puDi").hidden=false}
+/* confirmar antes de zarpar: si no zarpa, no pasa nada */
+function pide(x,h){conf={x:x.id,h};const c=q(".puConf");c.hidden=false;
+ c.innerHTML=`<div class="puConfIn" role="dialog" aria-modal="true" aria-labelledby="puConfT">${foto(h)}<h3 id="puConfT">¿Zarpa ${esc(h.name)}?</h3>
+<p class="puConfX">«${esc(x.n)}» · ${TRAV.dura(x)}</p>
+<p>${x.d?`Volverá dentro de ${esc(TRAV.dura(x).toLowerCase())}, aunque cierres el juego.`:"Volverá cuando tu compañía vuelva de la Puerta habiendo superado al menos una zona."} Mientras esté fuera no podrá cruzar la Puerta, bajar a la Brecha ni presentarse en el Muro, y en la Posada se podrá ver, pero no tocar.</p>
+${x.r.fianza?`<p class="puConfF">Adelanta <b>${x.r.fianza} de oro</b> de fianza: vuelve con él si completa la travesía. Si la cancelas, se pierde.</p>`:""}
+<p class="puConfB">Si la cancelas antes de que vuelva, vuelve sin nada.</p>
+<div class="puConfBs"><button type="button" class="puOk" data-pu="si">Zarpar</button><button type="button" class="puTin" data-pu="no">Mejor no</button></div></div>`;
+ requestAnimationFrame(()=>{const b=c.querySelector(".puOk");if(b)b.focus({preventScroll:true})})}
+function noConf(){conf=null;q(".puConf").hidden=true}
+function zarpa(){if(!conf)return;const h=conf.h,x=TRAV.carta(conf.x);noConf();const r=TRAV.zarpa(h,x.id);
+ if(!r.ok){di2(r.por);pinta();return}
+ di2(`${h.name} sube a bordo. «${x.n}»… ${x.d?"Lo quiero de vuelta "+(x.d<24?"en "+TRAV.dura(x).toLowerCase():"cuando toque")+", ni un minuto más.":"Volverá cuando volváis vosotros. Si volvéis."}`);pinta();marcaHub()}
+function cobra(i){const h=HS[i],r=h&&TRAV.cobra(h);if(!r)return;const c=q(".puCob");c.hidden=false;
+ c.innerHTML=`<div class="puConfIn" role="dialog" aria-modal="true" aria-labelledby="puCobT">${foto(h)}<h3 id="puCobT">De vuelta en el muelle: ${esc(h.name)}</h3>
+<p>${r.mal?"«Mar bravo. Tu héroe vuelve entero, que ya es mucho; la mitad de la carga se la quedó el agua.»":`«${esc(r.x.n)}»: cumplido. Nerevan cuenta la parte de la flota y te pasa el resto.`}</p>
+<div class="puBotin c">${botinH(r.o)||"Nada"}</div>${r.sube?`<p class="puConfF">¡${esc(h.name)} sube de nivel! Pasa por la Posada.</p>`:""}
+<div class="puConfBs"><button type="button" class="puOk" data-pu="cobOk">Recoger</button></div></div>`;
+ requestAnimationFrame(()=>{const b=c.querySelector(".puOk");if(b)b.focus({preventScroll:true})});di2("Lo tuyo, contado. Y no vuelvas a pisar mi cabo.");pinta();marcaHub()}
+function marcaHub(){try{if(typeof HUB!=="undefined"&&HUB.marca)HUB.marca()}catch(e){}}
+function trAct(b){const a=b.dataset.pu;
+ if(a==="zarpa"){const h=HS[+b.dataset.h],x=TRAV.carta(b.dataset.x);if(h&&x&&TRAV.puede(h,x).ok)pide(x,h);return true}
+ if(a==="si"){zarpa();return true}if(a==="no"){noConf();return true}
+ if(a==="cancela"){const i=b.dataset.h,h=HS[+i];if(canc!==i){canc=i;pinta();const nb=q(`[data-pu="cancela"][data-h="${i}"]`);if(nb)nb.focus({preventScroll:true});return true}
+  canc="";if(h&&TRAV.cancela(h))di2(`${h.name} ha vuelto a tierra con las manos vacías. El mar no paga a quien se da la vuelta.`);pinta();marcaHub();return true}
+ if(a==="cobra"){cobra(+b.dataset.h);return true}
+ if(a==="cobOk"){q(".puCob").hidden=true;return true}
+ if(a==="paga"){const L=hs().filter(h=>!TRAV.fuera(h)&&(+h.gold||0)>=TRAV.C.PAGAR).sort((x,y)=>(+y.gold||0)-(+x.gold||0));if(L[0]&&TRAV.paga(L[0]))di2(`${L[0].name} paga. Nerevan baraja otras cartas sin mirarte.`);pinta();return true}
+ if(a==="trx"){cierra();return true}
+ return false}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
- E.addEventListener("click",e=>{const b=e.target.closest("[data-pu]");if(b)act(b.dataset.pu)});
- E.addEventListener("pointerover",e=>{const h=e.target.closest(".puHit");hot(h?+h.dataset.i:-1)});
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-pu]");if(!b)return;if(b.disabled)return;if(!trAct(b))act(b.dataset.pu)});
+ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||typeof VIEW==="undefined"||VIEW!=="puerto"||!abierto)return;e.preventDefault();if(!q(".puCob").hidden)q(".puCob").hidden=true;else if(conf)noConf();else cierra()});
+ E.addEventListener("pointerover",e=>{if(abierto)return;const h=e.target.closest(".puHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".puHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".puHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.pu)}});
  q(".puImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
-return{build,fit,leave(){if(built){hot(-1);clearInterval(typ);q(".puBoc").classList.remove("on")}},
- show(){build();fr=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="puerto")habla()},450)},
+return{build,fit,leave(){if(built){cierra();hot(-1);clearInterval(typ);q(".puBoc").classList.remove("on")}},
+ show(){build();fr=0;requestAnimationFrame(fit);let v=0;try{TRAV.tick();v=hs().filter(TRAV.deVuelta).length}catch(e){}
+  setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="puerto"&&!abierto){if(v)di("Ha vuelto un barco tuyo. Lo traído espera en el muelle: pulsa los barcos y recógelo.");else habla()}},450)},
  focus(){const b=q(".puBack");if(b)b.focus({preventScroll:true})}};
 })();
 
@@ -4346,9 +4640,10 @@ let built=false,typ=0,fr=0,quien=0,cola=[];
 const el=()=>document.getElementById("muro"),q=s=>el().querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const H=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];
+const Hc=()=>H().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no se presenta */
 const clave=h=>String((h&&(h.id||h.name))||"prueba");
 const QK="psn-muro-quien";
-const yo=()=>{const L=H();if(!L.length)return null;if(quien>=L.length)quien=0;return L[quien]};
+const yo=()=>{const L=Hc();if(!L.length)return null;if(quien>=L.length)quien=0;return L[quien]};
 const hv=()=>{const h=yo();return h?VIG.heroe(h):null};
 const C=()=>VIGN.get();
 const n=s=>String(s).replace(/\{n\}/g,(yo()||{}).name||"");
@@ -4356,7 +4651,7 @@ const mi=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const rangoCia=()=>VIG.rangoCompania(H().map(h=>VIG.heroe(h)));
 const guarda=()=>{VIGN.guarda();try{if(typeof hfSave==="function")hfSave()}catch(e){}};
 /* el que se presenta: el último que bajó a la Brecha (lo apunta brecha.js) */
-function eligeQuien(){const L=H();let k="";try{k=localStorage.getItem(QK)||""}catch(e){}const i=L.findIndex(h=>clave(h)===k);quien=i>=0?i:0}
+function eligeQuien(){const L=Hc();let k="";try{k=localStorage.getItem(QK)||""}catch(e){}const i=L.findIndex(h=>clave(h)===k);quien=i>=0?i:0}
 function html(){const src="img/muro/sala.jpg?v=2";   /* ?v=2: lámina sin el guardia de la izquierda (2026-12-11); que no salga la vieja de la caché */
  return`<div class="muBg" aria-hidden="true"></div>
 <div class="muStage"><img class="muImg" src="${src}" width="${W0}" height="${H0}" alt="">
@@ -4387,8 +4682,8 @@ function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classLi
 function insignia(r,cl){return r?`<img class="${cl||"muIns"}" src="${IV}r${r}.png" alt="">`:""}
 /* ---------- la ventana de Orsen: el héroe que se presenta y la ceniza, arriba a la derecha ---------- */
 function cabecera(){if(!built)return;const h=yo(),v=hv(),c=C(),b=q(".muQuien");
- b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Posada</i></span>`;
- b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(H().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
+ b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${Hc().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>${H().length?"Toda la compañía está en el mar":"Crea un héroe en la Posada"}</i></span>`;
+ b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(Hc().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
  const E=VIG.D.ETAPAS[VIG.etapa(c.libro.cronica.acum)];
  q(".muCen").innerHTML=`<b>${c.ceniza}</b><span>ceniza de vigilia</span><i>El Muro: ${esc(E.n.toLowerCase())}</i>`}
 function trofeos(){const T=C().libro.trofeos,c=q(".muTrofeos");
@@ -4403,7 +4698,7 @@ function dice(txt,cuerpo){const D=q(".muDi"),t=q(".muDiTxt");clearInterval(typ);
  const f=D.querySelector('[data-mu="acepta"]')||D.querySelector('[data-mu="hablar"]')||D.querySelector('[data-mu="cierra"]');if(f)f.focus({preventScroll:true})}
 function cierra(){const D=q(".muDi");if(!D)return;clearInterval(typ);D.hidden=true;q(".muDiCuerpo").innerHTML=""}
 const saludo=()=>{const v=hv(),L=MUROF.orsen[v?v.rango:0];dice(n(L[fr++%L.length]))};
-function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
+function orsen(){const v=hv();if(!v){dice(H().length?"Tu gente está en el mar. Aquí no se presenta nadie que no pise tierra.":"Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
  if(!v.presentado){VIG.presenta(v);guarda();dice(n(MUROF.presenta),cuerpoOrdenes());return}
  saludo()}
 function hablar(){const v=hv();if(!v)return;const e=VIG.etapa(C().libro.cronica.acum);
@@ -4425,12 +4720,12 @@ function parte(){const P=VIG.parteDe(VIG.hoy()),dd=C().libro.partes[VIG.hoy()];
  <p class="muNota">La primera vigilia del día de cada héroe da ceniza de más: una por cada tres oleadas limpias.${dd&&dd.ola?` Marca de hoy: oleada ${VIG.ROM(dd.ola)}${dd.heroe?" ("+esc(dd.heroe)+")":""}.`:""}</p>`)}
 /* ---------- ceremonias al entrar: ascenso, trofeo nuevo, etapa nueva ---------- */
 function ceremonias(){cola=[];const c=C();
- for(const h of H()){const v=VIG.heroe(h);if(v.ascenso)cola.push({k:"asc",h})}
+ for(const h of Hc()){const v=VIG.heroe(h);if(v.ascenso)cola.push({k:"asc",h})}
  for(const id of c.pendiente.trofeos)cola.push({k:"tro",id});
  if(c.pendiente.etapa)cola.push({k:"eta",e:c.pendiente.etapa});
  siguiente(true)}
 function siguiente(inicio){const M=q(".muCer");const x=cola.shift();if(!x){M.hidden=true;M.innerHTML="";cabecera();trofeos();if(!inicio)orsen();return}const c=C();
- if(x.k==="asc"){const L=H();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
+ if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
   M.innerHTML=`<div class="muCerIn"><small>Ceremonia de ascenso</small>${insignia(r,"muCerIns")}<b>${esc(VIG.D.RANGOS[r].n)}</b><i>${esc(x.h.name)}</i><p>${esc(MUROF.asciende[r].replace(/\{n\}/g,x.h.name))}</p>${tinta("sigue","A la orden")}</div>`;
   M.hidden=false;try{if(typeof RTA!=="undefined"&&RTA.fanfarria)RTA.fanfarria()}catch(e){}}
  else if(x.k==="tro"){const T=VIG.D.TROFEOS.find(t=>t.id===x.id);c.pendiente.trofeos=c.pendiente.trofeos.filter(i=>i!==x.id);guarda();trofeos();
@@ -4447,7 +4742,7 @@ function act(k){
  else if(k==="parte")parte();
  else if(k==="acepta"){const v=hv();if(v&&VIG.acepta(v)){guarda();dice("Aceptada. Que no tenga que repetírtela.",cuerpoOrdenes())}}
  else if(k==="cierra")cierra();
- else if(k==="quien"){const L=H();if(L.length>1){quien=(quien+1)%L.length;try{localStorage.setItem(QK,clave(yo()))}catch(e){}fr=0;orsen()}}
+ else if(k==="quien"){const L=Hc();if(L.length>1){quien=(quien+1)%L.length;try{localStorage.setItem(QK,clave(yo()))}catch(e){}fr=0;orsen()}}
  else if(k==="sigue")siguiente();
  else if(k==="back")NAV("hub");
  if(built&&el())el().scrollTop=0}   /* nada debe desplazar la sala (un foco podía moverla unos píxeles) */
@@ -10245,7 +10540,7 @@ const CAJA='<svg viewBox="0 0 26 26" aria-hidden="true"><path class="ruCaj" d="M
 function puerta(dentro,foco,quieto){const P=pon(`<div class="ruPerg${quieto?" quieto":""}"><img src="img/tienda/hoja.png" alt=""><div class="ruPergIn">${dentro}</div></div>`,foco,true);return P}
 /* ¿QUIÉN PARTE? d = {heroes:[{nombre,linea,datos,habil}], alElegir(i), alHub()} */
 function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
- <div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
+ ${d.heroes.length?"":`<p class="ruFell">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}<div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-ru="hub">Volver a Varek's Hold</button></div>`,".ruHer");
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}
@@ -10459,6 +10754,10 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
   h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;LLEVA=null;RUTA.tira(null);
+ /* TRAVESÍAS «hasta tu vuelta» (2026-12-12, Nacho): vuelven al volver de la Puerta, pero solo si la expedición superó al menos una zona */
+ if(real(h)&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
+  if(t.vueltos)p.nota=(p.nota?p.nota+" ":"")+(t.vueltos>1?`Han vuelto ${t.vueltos} barcos al Puerto: lo traído espera en el muelle.`:"Ha vuelto un barco al Puerto: lo traído espera en el muelle.");
+  else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
   alGuardaDon:id=>{if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},
   alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});cierre()}
@@ -10485,7 +10784,8 @@ return{build,fit,dirige(D){DIRP=D||null},
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
-  const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
+  const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
+  fichas=(L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
   if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
  leave(){if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  /* 2026-12-12: el primer botón de la hoja que se vea (las de la Puerta y la carta son de ruta.js, .ru; las del motor, .rtVelo). Antes buscaba .rtHer, que ya no existe */
@@ -10524,7 +10824,7 @@ function portada(quieto){const L=lee(),F=api.fichas(),P0=VIG.parteDe(VIG.hoy());
  const P=RUTA.pergamino(`<h4>La Brecha</h4><div class="ruFell">Oleadas sin fin al pie del Muro</div>
  <p class="brNota">Aquí no hay misión ni salida: se aguanta lo que se pueda. Cada oleada limpia da un don y ceniza de vigilia. Cuando suene la campana, retírate con todo o sigue: si caes, te llevas la mitad.</p>
  <p class="brParte"><b>El parte de hoy: ${esc(P0.n)}.</b> <i>En contra:</i> ${esc(min(P0.contra))}. <i>A favor:</i> ${esc(min(P0.favor))}.</p>
- <div class="ruFell brQuien">¿Quién baja?</div>
+ <div class="ruFell brQuien">¿Quién baja?</div>${F.length?"":`<p class="brNota">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}
  <div class="ruHeroes">${F.map((f,i)=>{const m=L.heroes[clave(f)],v=hvDe(f),R=v?VIG.rango(v):null,pr=v&&v.prueba&&v.prueba.aceptada?VIG.D.RANGOS[v.rango+1].prueba:null;
   return`<button class="ruHer" type="button" data-i="${i}"><b>${v&&v.rango?`<img class="brIns" src="img/vigilia/r${v.rango}.png" alt="">`:""}${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}${R?" · "+esc(R.n):""}</i><small>${m?"Mejor oleada: "+rom(m.ola)+" · "+tiempo(m.t)+" · "+m.bajas+" abatidos":"Aún no ha bajado"}</small>${v&&v.presentado?`<small class="brOrd">${pr?"Prueba: «"+esc(pr.n)+"» · ":""}${v.abiertas.length} órdenes abiertas</small>`:v?`<small class="brOrd">Aún no se ha presentado a Orsen, en el Muro</small>`:""}</button>`}).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-br="libro">El libro de la vigilia</button><button class="ruTinta" type="button" data-br="hub">Volver a Varek's Hold</button></div>`,".ruHer",quieto);

@@ -32,3 +32,79 @@
 /* móvil en horizontal: el botón del tablero sube a la esquina de arriba, así que la cartela va a la izquierda y más estrecha */
 @media (max-height:500px){#puerto .puBoc{left:max(16px,env(safe-area-inset-left,0px));width:min(620px,60%);padding:10px 20px 12px}#puerto .puBocQ{font-size:17px;min-height:2.6em}#puerto .puBack{top:calc(16px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){#puerto .puZ image,#puerto .puLab,#puerto .puBoc{transition:none}#puerto .puBoc::after{animation:none}}
+/* ---------- LAS TRAVESÍAS (travesias.js, 2026-12-12): cartas sobre la mesa, confirmación, flota y cobro ---------- */
+#puerto{--papel:#efe2c2;--tinta:#2b1d12;--sepia:#6e4a2c;--lacre:#8a2230;--oro2:#f3dc9a}
+#puerto .puImg{transition:filter .5s}
+#puerto.tr .puImg{filter:brightness(.42) saturate(.8) blur(1px)}
+#puerto.tr .puBack,#puerto.tr .puBoc,#puerto.tr .puLab{opacity:0;pointer-events:none}
+#puerto .puTr{position:absolute;z-index:7;inset:0;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 28px max(24px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(6,7,12,.55),rgba(6,7,12,.2) 40%,rgba(6,7,12,.65));scrollbar-width:thin}
+#puerto .puTr[hidden]{display:none}
+#puerto .puTrCab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1500px;margin:0 auto 8px}
+#puerto .puTrCab h2{margin:0;font:700 30px/1 "Cinzel Decorative","Cinzel",Georgia,serif;color:#fff4d8;text-shadow:0 0 14px #000}
+#puerto .puTrSub{margin:6px 0 0;font:italic 16px/1.3 "IM Fell English",Georgia,serif;color:#d8c9a6;text-shadow:0 0 10px #000}
+#puerto .puTrBs{display:flex;gap:10px;flex-wrap:wrap}
+#puerto .puTrBs .puTin{padding:7px 16px;border:0;border-radius:999px;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px rgba(217,184,108,.5);color:#e8dcc0}
+#puerto .puTrBs .puTin small{font:italic 13px/1 "IM Fell English",Georgia,serif;color:#bfae86}
+#puerto .puTrBs .puTin:disabled{opacity:.45;cursor:not-allowed}
+#puerto .puDi{max-width:1500px;margin:6px auto 14px;padding:10px 18px;display:flex;gap:12px;align-items:baseline;background:linear-gradient(180deg,rgba(20,14,9,.9),rgba(12,9,6,.94));border:1px solid rgba(217,184,108,.45);border-radius:4px}
+#puerto .puDi b{flex:none;font:700 13px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+#puerto .puDi span{font:18px/1.35 "IM Fell English",Georgia,serif;color:#efe3c8}
+#puerto .puCartas{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px;margin:0 auto}
+#puerto .puVacio{grid-column:1/-1;text-align:center;color:#d8c9a6;font:italic 18px "IM Fell English",Georgia,serif}
+#puerto .puCarta{position:relative;display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:4px;background:var(--papel);color:var(--tinta);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 40px rgba(110,74,44,.28),inset 0 0 0 1px rgba(110,74,44,.4);animation:puEntra .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes puEntra{from{transform:translateY(16px) rotate(-1deg)}}
+#puerto .puCarta.nueva::after{content:"Nueva";position:absolute;right:-6px;top:-8px;padding:2px 9px;border-radius:3px;background:var(--lacre);color:#f3d6b0;font:700 11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg)}
+#puerto .puDur{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:999px;background:rgba(43,29,18,.1);font:600 13px/1.4 "Cinzel",Georgia,serif;letter-spacing:.06em;color:var(--sepia)}
+#puerto .puDur svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#puerto .puDur.vuelta{background:rgba(138,34,48,.14);color:var(--lacre)}
+#puerto .puCarta h3{margin:8px 0 2px;font:700 19px/1.15 "Cinzel",Georgia,serif;color:var(--tinta)}
+#puerto .puLug{margin:0;font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puTx{margin:8px 0 10px;font:15.5px/1.35 "IM Fell English",Georgia,serif;color:#3b2a1b}
+#puerto .puReqs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+#puerto .puReq{padding:1px 8px;border-radius:3px;font:13px/1.5 "IM Fell English SC",Georgia,serif;border:1px solid rgba(110,74,44,.45);color:var(--sepia)}
+#puerto .puReq.ok{border-color:#3f6b3a;color:#2f5a2a;background:rgba(63,107,58,.1)}
+#puerto .puReq.no{border-color:var(--lacre);color:var(--lacre);background:rgba(138,34,48,.08)}
+#puerto .puReq.libre{border-style:dashed}
+#puerto .puBotin{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:9px;border-top:1px solid rgba(110,74,44,.3)}
+#puerto .puBt{display:flex;align-items:center;gap:4px;font:600 15px/1 "Cinzel",Georgia,serif;color:var(--tinta)}
+#puerto .puBt svg{width:19px;height:19px}
+#puerto .puBt small{font:italic 13px/1 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puBt.fz{font:italic 13px/1.2 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puManda{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#puerto .puManda>span{width:100%;font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--sepia)}
+#puerto .puHb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:rgba(43,29,18,.08);box-shadow:inset 0 0 0 1px rgba(110,74,44,.4);font:14px/1 "IM Fell English",Georgia,serif;color:var(--tinta)}
+#puerto .puHb img,#puerto .puSinF{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#2b1d12}
+#puerto .puSinF{display:inline-grid;place-items:center;color:#efe2c2;font:700 13px "Cinzel",Georgia,serif}
+#puerto .puHb:hover,#puerto .puHb:focus-visible{background:var(--tinta);color:var(--papel)}
+#puerto .puHb[disabled]{cursor:not-allowed;opacity:.42}
+#puerto .puHb[disabled]:hover{background:rgba(43,29,18,.08);color:var(--tinta)}
+#puerto .puFlota{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;max-width:1500px;margin:18px auto 0}
+#puerto .puFlota h4{width:100%;margin:0;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);text-shadow:0 0 10px #000}
+#puerto .puBar{display:flex;gap:12px;align-items:center;min-width:280px;padding:10px 16px 10px 10px;border-radius:10px;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));box-shadow:inset 0 0 0 1px rgba(143,183,216,.6),0 10px 30px rgba(0,0,0,.5)}
+#puerto .puBar.vuelta{box-shadow:inset 0 0 0 2px var(--oro),0 0 26px rgba(255,200,110,.35)}
+#puerto .puBar img,#puerto .puBar .puSinF{width:54px;height:54px;border-radius:8px;object-fit:cover;object-position:50% 12%;background:#1a120a;box-shadow:0 0 0 1px rgba(217,184,108,.5)}
+#puerto .puBar b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;color:#fff4d8}
+#puerto .puBar i{display:block;margin-top:2px;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#cdbf9f}
+#puerto .puProg{display:block;height:5px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#puerto .puProg u{display:block;height:100%;background:linear-gradient(90deg,#8fb7d8,#d9b86c)}
+#puerto .puTin{all:unset;box-sizing:border-box;cursor:pointer;margin-top:6px;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.55);font:15px/1.15 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#puerto .puTin:hover,#puerto .puTin:focus-visible{color:var(--oro2)}
+#puerto .puTin.malo{color:#e3a99f;border-bottom-color:rgba(227,169,159,.55)}
+/* confirmación y cobro */
+#puerto .puConf,#puerto .puCob{position:absolute;z-index:9;inset:0;display:grid;place-items:center;padding:20px;background:rgba(6,7,12,.6)}
+#puerto .puConf[hidden],#puerto .puCob[hidden]{display:none}
+#puerto .puConfIn{width:min(560px,100%);padding:22px 26px 20px;text-align:center;background:linear-gradient(180deg,rgba(20,14,9,.97),rgba(12,9,6,.99));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:puEntra .35s cubic-bezier(.2,.8,.2,1)}
+#puerto .puConfIn>img,#puerto .puConfIn>.puSinF{width:84px;height:84px;border-radius:10px;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 1px rgba(217,184,108,.6)}
+#puerto .puConfIn h3{margin:10px 0 4px;font:700 22px/1.15 "Cinzel",Georgia,serif;color:#fff4d8}
+#puerto .puConfIn p{margin:8px 0;font:17px/1.4 "IM Fell English",Georgia,serif;color:#e3d6b8}
+#puerto .puConfX{font-style:italic;color:var(--oro2)!important}
+#puerto .puConfF{color:#f3dc9a!important}
+#puerto .puConfB{font-size:15px!important;color:#bfae86!important}
+#puerto .puConfBs{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:14px}
+#puerto .puOk{padding:10px 30px;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(180deg,#e2c27a,#b98f43);color:#1a120a;font:700 14px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+#puerto .puOk:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#puerto .puBotin.c{justify-content:center;border-top-color:rgba(217,184,108,.3)}
+#puerto .puBotin.c .puBt{color:var(--oro2)}#puerto .puBotin.c .puBt small{color:#bfae86}
+@media (max-width:1300px){#puerto .puCartas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){#puerto .puCartas{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){#puerto .puCarta,#puerto .puConfIn{animation:none}#puerto .puImg{transition:none}}

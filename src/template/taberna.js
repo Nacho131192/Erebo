@@ -101,12 +101,15 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 
 /* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
 function lam(h){try{const f=HC.full(h);if(f)return[f,1]}catch(e){}return[h.img||"",.5]}
+/* TRAVESÍAS (2026-12-12, Nacho): un héroe en el mar (o con su barco esperando en el muelle) «se puede ver, no tocar» */
+const fueraH=h=>typeof TRAV!=="undefined"&&TRAV.fuera(h);
+const marDe=h=>!fueraH(h)?"":TRAV.deVuelta(h)?"Barco en el muelle":"En el mar";
 function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
  SEATS.forEach((x,i)=>{const h=L[i];
   if(h){const ko=hfKo(h),[src,k]=lam(h),ht=Math.round(ALTO*k*(TALLA[h.fig]||1)),nu=visto&&!visto.includes(h.name);
    s+=`<div class="tbSeat${i===cur?" on":""}${ko?" ko":""}" data-i="${i}" style="left:${x}px;top:${SUELO}px">
     <button type="button" class="tbFig${nu?" nuevo":""}" data-tb="open" data-i="${i}" style="--d:-${(i*.9).toFixed(1)}s" aria-label="${esc(h.name)}: abrir su ficha"><span class="tbCu"><img src="${esc(src)}" alt="" style="height:${ht}px"></span></button></div>`;
-   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${h.vigilia&&h.vigilia.rango?`<img class="tbIns" src="img/vigilia/r${h.vigilia.rango}.png" alt="" title="Rango de la Guardia">`:""}${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
+   p+=`<span class="tbPlate${ko?" ko":""}" style="left:${x}px;top:${PLACA}px">${marDe(h)?`<em class="tbMar">${marDe(h)}</em>`:libres(h)?`<em class="tbUpB">Punto de habilidad</em>`:""}<b>${h.vigilia&&h.vigilia.rango?`<img class="tbIns" src="img/vigilia/r${h.vigilia.rango}.png" alt="" title="Rango de la Guardia">`:""}${esc(h.name)}</b><i>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</i><span class="tbHp"><span style="width:${pct(h.hp,h.hpMax)}%"></span></span></span>`}
   else{s+=`<div class="tbSeat" data-i="${i}" style="left:${x}px;top:${SUELO}px">
    <button type="button" class="tbFree" data-tb="new" aria-label="Sitio libre: crear un héroe">${GH}<span class="tbMed">${IC.plus}</span></button></div>`;
    p+=`<span class="tbPlate v" style="left:${x}px;top:${PLACA}px"><b>Sitio libre</b></span>`}});
@@ -282,7 +285,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
  <button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
  <section class="fhA">
   <header class="fhHd"><div class="fhPor">${retrato(h,D)}${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
-   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p></div></header>
+   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p>${fueraH(h)?`<p class="fhMar">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto.":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar."}</p>`:""}</div></header>
   <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
   ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
   <h3 class="fhH">Atributos</h3>
@@ -345,6 +348,7 @@ function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.class
 function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
+ if(fueraH(h)&&!["tab","habi","rg","fflt","fsel"].includes(a)){toast(TRAV.deVuelta(h)?`${h.name} tiene su barco esperando en el muelle: recoge lo traído en el Puerto.`:`${h.name} está en el mar: se puede ver, no tocar.`);return}
  if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
  if(a==="tab"){delArm=false;repaint();return}
  if(a==="habi"||a==="rg"){pop(b);return}

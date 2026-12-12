@@ -115,6 +115,10 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
   h.hp=h.hpMax;if(h.pwMax!=null)h.pw=h.pwMax;try{if(typeof TAB!=="undefined"&&TAB.sube)p.sube=TAB.sube(h)>0;if(typeof hfSave==="function")hfSave();if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;LLEVA=null;RUTA.tira(null);
+ /* TRAVESÍAS «hasta tu vuelta» (2026-12-12, Nacho): vuelven al volver de la Puerta, pero solo si la expedición superó al menos una zona */
+ if(real(h)&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
+  if(t.vueltos)p.nota=(p.nota?p.nota+" ":"")+(t.vueltos>1?`Han vuelto ${t.vueltos} barcos al Puerto: lo traído espera en el muelle.`:"Ha vuelto un barco al Puerto: lo traído espera en el muelle.");
+  else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
   alGuardaDon:id=>{if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},
   alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});cierre()}
@@ -141,7 +145,8 @@ return{build,fit,dirige(D){DIRP=D||null},
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
-  const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[];fichas=(L.length?L:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
+  const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
+  fichas=(L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
   if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
  leave(){if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  /* 2026-12-12: el primer botón de la hoja que se vea (las de la Puerta y la carta son de ruta.js, .ru; las del motor, .rtVelo). Antes buscaba .rtHer, que ya no existe */

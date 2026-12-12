@@ -293,3 +293,6 @@
 
 /* insignia del rango de la Guardia (la vigilia del Muro, 2026-12-11) */
 #tab .tbIns{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin-right:.25em}
+/* TRAVESÍAS (2026-12-12): el héroe en el mar, en su asiento y en su ficha */
+#tab .tbPlate em.tbMar{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font:600 13px/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.08em;white-space:nowrap;color:#eaf3fb;background:linear-gradient(#5e86a8,#33506b);padding:3px 9px;border-radius:999px;box-shadow:0 0 14px rgba(143,183,216,.55)}
+#tab .fhMar{margin:6px 0 0;padding:3px 10px;border-radius:4px;display:inline-block;font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:#2b3f55;background:rgba(94,134,168,.16);border:1px solid rgba(51,80,107,.45)}

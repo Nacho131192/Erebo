@@ -36,3 +36,8 @@
 
 /* el estado del Muro (la vigilia, 2026-12-11): piezas pintadas sobre la muralla */
 #hub .hbMuro{position:absolute;inset:0;pointer-events:none}#hub .hbMuro img{position:absolute;display:block;max-width:none}
+/* TRAVESÍAS (2026-12-12): «1 barco de vuelta» bajo el pin del Puerto */
+#hub .hbAv{margin-top:3px;padding:3px 10px;border-radius:999px;background:#8a2230;font:600 calc(13px * var(--hbs,1))/1.2 "Cinzel",Georgia,serif;font-style:normal;letter-spacing:.04em;color:#fff0d8;white-space:nowrap;box-shadow:0 0 16px rgba(255,120,90,.6);animation:hbAvL 1.6s ease-in-out infinite}
+#hub .hbAv[hidden]{display:none}
+@keyframes hbAvL{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#hub .hbAv{animation:none}}
