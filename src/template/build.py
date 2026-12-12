@@ -15,6 +15,11 @@ out=out.replace("%%VIGILIA_JS%%",rd("vigilia.js")+"\n"+rd("campana.js")+"\n"+rd(
 # 2026-12-12 (Nacho, limpieza): fuera traducciones.json (%%TRAD%%) y las listas de ilustraciones del creador de antes (%%HC_ART%%, de src/img/heroes/*.webp,
 # y %%HC_EMB%%, de src/img/razas/ con tools/razas-laminas.py). Las láminas de los doce héroes son archivos aparte en src/img/heroes/diez/.
 # La intro (2026-12-12): el guion y la música sintetizada; sus nueve láminas son archivos aparte en src/img/intro/.
+# 2026-12-12: el sonido de fondo (música, ambiente e interfaz): son-elige.js (SONE, qué suena) y sonido.js (SON, el audio)
+import json
+SON_DIR=os.path.join(H,"..","son")
+SON_LISTA=sorted(t+"/"+f[:-4] for t in ("musica","ambiente","ui") if os.path.isdir(os.path.join(SON_DIR,t)) for f in os.listdir(os.path.join(SON_DIR,t)) if f.endswith(".mp3"))
+out=out.replace("%%SON_JS%%",rd("son-elige.js")+"\n"+rd("sonido.js")+"\nSON.LISTA="+json.dumps(SON_LISTA)+";   /* los archivos de src/son que hay (build.py) */")
 out=out.replace("%%INTRO_JS%%",rd("intro.js")).replace("%%INTRO_CSS%%",rd("intro.css"))
 open(os.path.join(H,"..","pueblo-sin-nombre.html"),"w",encoding="utf-8",newline="\n").write(out)
 print("ok",len(out))

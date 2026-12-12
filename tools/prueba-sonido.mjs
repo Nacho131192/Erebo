@@ -57,5 +57,11 @@ ok(JSON.stringify(S.opciones(undefined)) === JSON.stringify({son: true, mus: 45,
 { const o = S.opciones({mus: 250, amb: -5}); ok(o.mus === 100 && o.amb === 0, "fuera de rango: se recortan"); }
 ok(S.opciones({mus: "x"}).mus === 45, "un valor roto vuelve al de por defecto");
 
+/* 5 · el montaje: build.py junta son-elige.js y sonido.js en la plantilla */
+{ const B = fs.readFileSync(path.join(TPL, "build.py"), "utf8"), T = fs.readFileSync(path.join(TPL, "final-tpl.html"), "utf8");
+  ok(B.includes("%%SON_JS%%") && B.includes('rd("son-elige.js")') && B.includes('rd("sonido.js")'), "build.py monta el sonido de fondo");
+  ok(B.includes("SON.LISTA="), "build.py le dice al juego qué archivos de sonido hay");
+  ok(T.includes("%%SON_JS%%") && T.indexOf("%%SON_JS%%") < T.indexOf("%%RT_SONIDO_JS%%"), "la plantilla lo carga antes que los efectos del motor"); }
+
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto");
 process.exit(mal ? 1 : 0);
