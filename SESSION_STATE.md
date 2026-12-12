@@ -1,5 +1,13 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## EN MARCHA · La campaña por la Puerta (12-12-2026, portátil → sigue en el ordenador grande)
+- **Nacho:** cada salida por la Puerta es una misión de la campaña I; el avance es **de la compañía**. Adaptar las misiones 1 y 2 al motor; las 3-6, más adelante (sin avisos raros mientras no existan).
+- **Diseño cerrado y aprobado:** `docs/superpowers/specs/2026-12-12-campana-puerta-design.md` (enlazado desde `docs/campana-1.md`). Ahí está todo: color verde → gris por columna, ocho objetivos de combate sin repetir (carro: el tiempo se para, no se reinicia), pueblo sin nombre (diario → Heraldo obligatorio → salida), intro movida a la misión 1 y fuera del arranque, cinemáticas cortas, misión 2 (bosque de verdad, Olvido negro, Orwen al 70 % con diálogo, portador cultista), lista de Pollinations, cada misión un grado de amenaza más.
+- **Plan aprobado (parte 1, campaña + misión 1):** `docs/superpowers/plans/2026-12-12-campana-puerta-m1.md`, nueve tareas. **Forma de construirlo, elegida por Nacho: por agentes** (skill `superpowers:subagent-driven-development`: un agente por tarea y un revisor antes de la siguiente; revisión final de todo).
+- **Siguiente paso:** empezar por la Tarea 1. En la Tarea 2 hay una **PARADA**: Nacho elige las imágenes en una maqueta antes de pasarlas a `src/img/`.
+- **Después:** escribir el plan de la parte 2 (misión 2) con `superpowers:writing-plans`, a partir del mismo diseño.
+- **Nada implementado todavía.**
+
 ## HECHO (sin commit) · Travesías del Puerto (12-12-2026, portátil)
 - **Nacho:** decidió en la maqueta y confirmó en el chat; «constrúyelo todo, enlázalo y cuando termines comprueba que no hay errores». Detalle y reglas: `docs/notas/web-diseno.md`, «Las travesías del Puerto»; diseño `docs/superpowers/specs/2026-12-12-travesias-puerto-design.md`.
 - **Tocado:** nuevo `travesias.js`, `tools/prueba-travesias.mjs`; `puerto.js`, `puerto.css`, `expedicion.js`, `hub.js`, `hub.css`, `taberna.js`, `taberna.css`, `muro.js`, `tienda.js`, `herreria.js`, `ruta.js`, `brecha.js`, `build.py`, `final-tpl.html`.

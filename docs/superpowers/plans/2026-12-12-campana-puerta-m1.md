@@ -8,6 +8,8 @@
 
 **Tech Stack:** JavaScript sin librerías (Canvas), Python para `build.py`, Node para las pruebas (`tools/*.mjs`), Pollinations (`tools/pollinations.py`) para las imágenes.
 
+**Ejecución (Nacho, 2026-12-12):** plan aprobado; se construye **por agentes** (`superpowers:subagent-driven-development`).
+
 **Spec:** `docs/superpowers/specs/2026-12-12-campana-puerta-design.md`. La misión 2 (bosque, Olvido negro, Orwen, portador) va en un **segundo plan**, después de este.
 
 ## Global Constraints
