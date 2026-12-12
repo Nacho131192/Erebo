@@ -61,7 +61,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
  "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO,CASAS_PUEBLO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
 /* LA CAMPAÑA (2026-12-12): piezas de los objetivos nuevos y del pueblo. Se piden aparte y, si aún no están pintadas (Tarea 2 del plan: Nacho las elige
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
-const HOJAS_E=["portador-hoja","cartografo-hoja","deformado-hoja","bestia-raiz-hoja"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
+const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
  "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
@@ -129,7 +129,9 @@ const FIG={
  brujo:{dist:[3,177,104],car:[2,90,72],ef:"dr",proy:[4,112,48],imp:[5,112,112]},
  /* 2026-12-09, «sprites ultimos.zip»: el bardo (hombre cuervo) y el guerrero (forjado). El forjado va en celdas más anchas (cw, ax): su espadón llega lejos */
  cuervo:{dist:[3,138,110],car:[2,70,78],ef:"dr",proy:[4,112,64],imp:[5,112,112]},
- forjado:{dist:[3,235,120],car:[2,84,117],ef:"dr",proy:[4,112,96],imp:[5,112,112],cw:500,ax:205}};
+ forjado:{dist:[3,235,120],car:[2,84,117],ef:"dr",proy:[4,112,96],imp:[5,112,112],cw:500,ax:205},
+ /* 2026-12-12: Orwen, la aliada de la misión 2 (tools/campana-hojas.py; solo cuerpo a cuerpo: lo de disparar copia a la elfa y no se usa) */
+ orwen:{dist:[3,68,106],car:[1,114,70],ef:"",proy:[4,94,20],imp:[4,80,80]}};
 /* qué figura lleva cada clase (los héroes guardan la suya en h.fig; esto vale para los que no la tienen) */
 const FIG_CLASE={"Paladín":"paladin","Bárbaro":"orco","Clérigo":"enana","Monje":"saurio","Explorador":"elfa","Pícaro":"rata","Druida":"druida","Mago":"mago","Hechicero":"demonio","Brujo":"brujo","Bardo":"cuervo","Guerrero":"forjado"};
 const figDe=h=>h&&FIG[h.fig]?h.fig:FIG_CLASE[h&&h.prof]||"paladin";
@@ -347,7 +349,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
  /* la campaña · Orwen (rt-aliado.js): su hoja si ya está pintada; mientras, la de la elfa. Más pequeña que el héroe. De rodillas, hundida y gris */
- const AL=est.aliado&&!est.aliado.tragada?est.aliado:null;if(AL){const id=FIG.orwen&&I["fig-orwen"]&&SIL["fig-orwen"]?"orwen":(pideFig("elfa"),I["fig-elfa"]&&SIL["fig-elfa"]?"elfa":"paladin"),ax=ix(AL),ay=iy(AL);
+ const AL=est.aliado&&!est.aliado.tragada?est.aliado:null;if(AL){const id=FIG.orwen&&(pideFig("orwen"),I["fig-orwen"]&&SIL["fig-orwen"])?"orwen":(pideFig("elfa"),I["fig-elfa"]&&SIL["fig-elfa"]?"elfa":"paladin"),ax=ix(AL),ay=iy(AL);
   if(seVe(ax,ay,170))L.push({y:ay,f:()=>{if(AL.rodillas){c.save();c.globalAlpha=.55;c.filter="grayscale(1)";figura(Object.assign({},AL,{anim:null,mov:0}),ax,py(ay)+18,0,id,.72);c.restore();
     SUELO();elipse(ax,ay,AL.r+16,"#2f5d34",.35,2.4);if(AL.tLevanta>0){c.save();c.strokeStyle="#2f5d34";c.lineWidth=4;c.globalAlpha=.9;c.beginPath();c.arc(ax,ay,AL.r+16,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,AL.tLevanta/RTR.ALIADO[AL.id].levanta));c.stroke();c.restore()}DERECHO()}
    else figura(AL,ax,py(ay),t,id,.8)}})}

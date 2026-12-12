@@ -41,10 +41,9 @@ const RTR={
      NO ataca, el 60 % de la velocidad del héroe (276) */
   /* LOS ENEMIGOS DEL BOSQUE (misión 2; Nacho, 2026-12-12: los que pedía la misión de mesa). PROPUESTA de Claude hasta jugarlos.
      cartógrafo: un Errante con otra cara; al deshacerse, «mapa.prob» de soltar un mapa que vale «mapa.oro» (al botín, como un cofre).
-     deformado: un perro o un ciervo a medio borrar, muy rápido y frágil; sale en jauría de «jauria». bestia de raíz: lenta y muy dura; su golpe
+     (el animal deformado se QUITÓ el 2026-12-12: Nacho, «es más complicado sacar una lámina buena, mejor la quitamos»; la jauría de rt-ia.js queda sin usar.) bestia de raíz: lenta y muy dura; su golpe
      enraíza al héroe «rg.enraiza» segundos (velocidad × RTR.PORTADOR.raices.k) */
   cartografo:{nombre:"Cartógrafo borrado",    id:"B21",vida:15,ataque:2,defensa:3,velAtq:.67,cuerpo:8,dist:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{},mapa:{oro:3,prob:.35}},
-  deformado:{nombre:"Animal deformado",       id:"B22",vida:6, ataque:1,defensa:0,velAtq:.8, cuerpo:8,dist:0,vel:230,radio:11,esc:.8, peso:.5,asp:"borrado:menor",rg:{},jauria:3},
   "bestia-raiz":{nombre:"Bestia de raíz",     id:"B23",vida:45,ataque:5,defensa:10,velAtq:.5,cuerpo:10,dist:0,vel:60,radio:24,esc:1.4,peso:5,asp:"borrado:mayor",rg:{enraiza:1}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },

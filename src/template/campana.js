@@ -20,7 +20,7 @@ const MISIONES=[
   final:{id:"bosque",n:"El bosque del Olvido",img:"z-bosque",obj:"Recupera el diario de los cartógrafos y sal antes de que el Olvido te alcance",ene:"El portador del corazón y su escolta",temas:["bosque"]},
   temas:["bosque"],ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:1,aliado:"orwen",
   /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
-  enemigos:{errante:4,acechador:2,capataz:1,cartografo:3,deformado:2,"bestia-raiz":1},
+  enemigos:{errante:4,acechador:2,capataz:1,cartografo:3,"bestia-raiz":1},
   textos:{estandarte:"Arranca el estandarte del Culto del claro",templo:"Resiste junto al tótem del Culto"},estandarte:"estandarte-culto",cine:{inicio:"m2-inicio",fin:"m2-fin",finSin:"m2-fin-sin"}}];   /* finSin: si no se salvó el corazón */
 const mision=n=>MISIONES.find(m=>m.n===n)||null;
 function nuevo(){return{mision:1,superadas:[],vistas:{}}}

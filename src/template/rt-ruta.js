@@ -152,7 +152,7 @@ function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,
  if(mis&&n.obj)m.objCamp=n.obj;
  if(mis&&mis.textos)for(const o of O)if(mis.textos[o.id])o.texto=mis.textos[o.id];
  if(mis&&mis.estandarte&&est)est.piezaE=mis.estandarte+"-"+(1+mezcla(s,19)%3);   /* misión 2: el estandarte del Culto (una de sus tres versiones) en vez del de siempre */
- /* misión 2: sus enemigos (el cartógrafo borrado, el animal deformado, la bestia de raíz) en todas las mezclas de la zona */
+ /* misión 2: sus enemigos (el cartógrafo borrado y la bestia de raíz; el animal deformado se quitó el 2026-12-12) en todas las mezclas de la zona */
  if(mis&&mis.enemigos){const E=()=>Object.assign({},mis.enemigos);for(const o of m.oleadas)if(o.mezcla)o.mezcla=E();for(const g of m.guardias)g.mezcla=E();
   for(const o of O){if(o.oleada&&o.oleada.mezcla)o.oleada=Object.assign({},o.oleada,{mezcla:E()});if(o.oleadaAlCoger)o.oleadaAlCoger=Object.assign({},o.oleadaAlCoger,{mezcla:E()})}}   /* misión 2: el estandarte del claro y el tótem del Culto */
  return m}

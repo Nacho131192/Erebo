@@ -200,14 +200,14 @@ function avanzaQuieto(est, seg, llena = true) { const h = est.heroe, x = h.x, y 
   ok(!arranca(X2, nO, false).corazon, "sin portador en el mapa, no hay corazón"); }
 
 /* 11 · los enemigos del bosque */
-{ for (const t of ["cartografo", "deformado", "bestia-raiz"]) ok(!!M.RTR.BORRADOS[t], "existe el enemigo «" + t + "»");
+{ ok(!M.RTR.BORRADOS.deformado, "el animal deformado ya no existe (quitado el 2026-12-12)");
+  for (const t of ["cartografo", "bestia-raiz"]) ok(!!M.RTR.BORRADOS[t], "existe el enemigo «" + t + "»");
   const mezclas = z => z.oleadas.concat(z.guardias).map(o => o.mezcla).concat(z.objetivos.map(o => (o.oleada || o.oleadaAlCoger || {}).mezcla)).filter(Boolean);
   const tipos2 = new Set(); for (let s = 1; s <= 30; s++) { const Xs = U.nueva(s, M2); for (const n of Xs.ruta.nodos.filter(n => n.obj)) for (const mz of mezclas(U.zona(Xs, n, false))) for (const k in mz) tipos2.add(k); }
-  ok(["cartografo", "deformado", "bestia-raiz"].every(t => tipos2.has(t)), "en las zonas de la misión 2 salen los tres enemigos nuevos");
+  ok(["cartografo", "bestia-raiz"].every(t => tipos2.has(t)) && !tipos2.has("deformado"), "en las zonas de la misión 2 salen los dos enemigos nuevos (y no el animal)");
   const tipos1 = new Set(); for (const n of X.ruta.nodos.filter(n => n.obj)) for (const mz of mezclas(U.zona(X, n, false))) for (const k in mz) tipos1.add(k);
-  ok(!tipos1.has("cartografo") && !tipos1.has("deformado") && !tipos1.has("bestia-raiz"), "en la misión 1, no");
-  const eJ = arranca(X2, nO, false); quitaBorrados(eJ); M.RTI.suelta(eJ, {enemigo: "deformado"}, 1, "punto", {x: eJ.heroe.x + 900, y: eJ.heroe.y, r: 120});
-  ok(eJ.borrados.filter(b => !b.muerto && b.tipo === "deformado").length === 3, "el animal deformado llega en jauría de tres");
+  ok(!tipos1.has("cartografo") && !tipos1.has("bestia-raiz"), "en la misión 1, no");
+  const eJ = arranca(X2, nO, false);
   quitaBorrados(eJ); eJ.opc.auto = false; const bR = M.RTI.crea(eJ, "bestia-raiz", eJ.heroe.x + 40, eJ.heroe.y); bR.nace = 0; bR.cd = 0; eJ.heroe.inv = 0; eJ.heroe.enraizado = 0;
   for (let i = 0; i < 30 && !(eJ.heroe.enraizado > 0); i++) M.paso(eJ, {});
   ok(eJ.heroe.enraizado > 0, "la bestia de raíz pega y enraíza");
