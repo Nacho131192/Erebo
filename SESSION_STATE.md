@@ -1,10 +1,10 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
-## HECHO (sin commit) · Posada ↔ Taberna y la Taberna «El Barril Mordido» (12-12-2026, portátil)
+## HECHO Y SUBIDO (db1f55e) · Posada ↔ Taberna y la Taberna «El Barril Mordido» (12-12-2026, portátil)
 - **Nacho:** intercambiar Posada y Taberna en el hub (héroes en la Posada) y crear la Taberna nueva; eligió en la maqueta (sala llena, elfa, «El Encapuchado», misterioso, ventana con retrato, Odo habla, mesas con frase, «El Barril Mordido», velas que laten) y dijo «impleméntala».
 - **Hecho:** textos Posada en `hub.js`, `taberna.js`, `brecha.js`, `ruta.js`, `creador.js`, `herreria.js`, `muro.js`, `tienda.js`; sala nueva `bar.js`/`bar.css` (`#bar`), `final-tpl.html`, `build.py`, `hub.js` (pin `heroes` → `NAV("bar")`); `src/img/bar/sala.jpg` y `encapuchada.jpg`; `tools/taberna-laminas.py`. Detalle en `docs/notas/web-diseno.md`, última sección. `CLAUDE.md` al día.
 - **Comprobado:** `build.py`, `pruebas-motor` 130; en el navegador (1280×720 y 1680×900): entrar desde el hub, rótulos, ventana del Encapuchado (Hablar, Espadas de alquiler, Escape), bocadillos de Odo y de las dos mesas dentro de la pantalla, volver al hub; sin errores de consola.
-- **Pendiente:** que Nacho lo vea; el nombre «El Encapuchado» con una elfa (¿«La Encapuchada»?); menú de héroes de alquiler (más adelante); subir a GitHub y al artefacto (con `src/img/bar/`) cuando lo pida.
+- **Pendiente:** que Nacho lo vea; el nombre «El Encapuchado» con una elfa (¿«La Encapuchada»?); menú de héroes de alquiler (más adelante); subir al artefacto (con `src/img/bar/`) cuando lo pida.
 
 ## HECHO Y SUBIDO · El Mercado Mayor construido en la web (12-12-2026, portátil) — Nacho lo probó en PC: «todo perfecto»
 - Detalle en `docs/notas/web-diseno.md`, «El Mercado Mayor (2026-12-12)». Fondo elegido: **muro liso**. Tocado: `src/template/tienda.js`, `tienda.css`, `hub.js`, `filo.js` (`FILO.esc()`), `herreria.js`, `rt-arbol.js`, `equipo-data.json`, `CLAUDE.md`, `tools/mercado-laminas.py`; nuevas `src/img/mercado/*.jpg` (5). `py src/template/build.py` hecho; `node tools/pruebas-motor.mjs` 130 correctas.
