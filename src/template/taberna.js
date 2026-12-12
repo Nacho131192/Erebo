@@ -92,7 +92,7 @@ function html(){return`<div class="tbBg" aria-hidden="true"></div>
 <div class="tbSeats"></div><div class="tbMesa" aria-hidden="true"></div>
 ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px"></i>`).join("")}<div class="tbDim" aria-hidden="true"></div><div class="tbPlates"></div></div>
 <div class="tbVig" aria-hidden="true"></div>
-<header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
+<header class="tbBrand"><p>Varek’s Hold</p><h1>La Posada</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>

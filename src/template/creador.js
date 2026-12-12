@@ -153,7 +153,7 @@ function render(){
   mueve();
 }
 function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Taberna</button></div></div>`}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Posada</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -230,7 +230,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Taberna.`};
+    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };

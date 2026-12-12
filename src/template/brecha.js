@@ -82,7 +82,7 @@ ${D?`<small class="brDones">${esc(D)}</small>`:""}
 <div class="rtPremio"><h3>${ret?"Te lo llevas todo":"Te llevas la mitad"}</h3><p><b>+${c.xp}</b> de experiencia · <b>+${c.oro}</b> de oro${inf?` · <b>+${inf.ceniza}</b> de ceniza de vigilia`:""}</p>${ok?"":`<p><i>Héroe de prueba: no se guarda nada.</i></p>`}</div>
 ${inf&&(inf.ordenes.length||inf.prueba||inf.primera||inf.trofeos.length||inf.etapa)?`<small class="brVig">${[inf.ordenes.length?(inf.ordenes.length===1?"Orden cumplida: ":"Órdenes cumplidas: ")+inf.ordenes.map(o=>o.n).join("; "):"",inf.primera?"Primera vigilia del día: +"+inf.primera+" de ceniza":"",inf.prueba?"Prueba «"+inf.prueba.n+"» cumplida: Orsen quiere verte en el Muro":"",inf.trofeos.length?"Trofeo: "+inf.trofeos.map(t=>t.n).join(", "):"",inf.etapa?"El Muro: "+VIG.D.ETAPAS[inf.etapa].n.toLowerCase():""].filter(Boolean).map(esc).join(" · ")}</small>`:""}
 ${inf&&inf.prueba?`<button class="rtLink" type="button" data-br="muro">Al Muro: ¡ascenso!</button>`:""}
-${sube?`<button class="rtLink" type="button" data-br="tab">A la Taberna: ¡sube de nivel!</button>`:""}
+${sube?`<button class="rtLink" type="button" data-br="tab">A la Posada: ¡sube de nivel!</button>`:""}
 <button class="rtLink" type="button" data-br="otra">Volver a bajar</button>
 <button class="rtLink rtMen" type="button" data-br="hub">Volver a Varek's Hold</button>`,'[data-br="otra"]')}
 /* los enlaces de la campana y de la hoja final (los del pergamino los lleva él) */

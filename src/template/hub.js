@@ -15,19 +15,19 @@ const IC={
  filo:'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3',
  heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
  puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
-/* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
+/* Los héroes viven en LA POSADA (Nacho, 2026-12-12): es la antigua Taberna; por dentro sigue siendo id "taberna" / #tab / TAB / taberna.js. El pin id "heroes" es la TABERNA nueva, «El Barril Mordido» (bar.js, #bar). */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90],go:"brecha"},   /* La Brecha (2026-12-11): brecha.js, sobre el motor en tiempo real */
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
- {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
+ {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes"},
  {id:"mercado",n:"Mercado",t:"",p:[700,385,700,470,190,100],go:"tienda"},   /* El Mercado Mayor (2026-12-12): la Tienda ya no está en el hub, son tres puestos del Mercado (tienda.js). El rótulo, solo «Mercado» (Nacho). */
- {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
+ {id:"heroes",n:"La Taberna",t:"Barra, naipes y dados",p:[730,545,730,610,85,55],go:"bar",ic:"taberna"},
  {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={
- heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
+ };
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
 const FX=[[577,382,40],[703,378,48],[1675,470,70]];
 let built=false,sc=1,ox=0,oy=0,tT=0;
@@ -55,6 +55,7 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="brecha"){BRECHA.abre();return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="bar"){NAV("bar");return}     /* La Taberna «El Barril Mordido» (2026-12-12): bar.js */
  if(z.go==="muro"){NAV("muro");return}
  if(z.go==="filo"){NAV("filo");return}
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */

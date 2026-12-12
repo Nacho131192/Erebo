@@ -87,7 +87,7 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
   o.runas=runasDe(f);
   if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:1,ascua:t+1,esq:Math.max(0,t-1)};   /* runa de tier t (2026-12-09): 1 lingote, t+1 ascuas y t−1 esquirlas (antes t ascuas y t−2 esquirlas) */o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
- else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
+ else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Posada antes de fundirla.");
   const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.ceil(Math.max(1,f.t)/2)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=3?1:0)+RTB.oficio(h,"i18")};   /* fundir (2026-12-09): tier/2 lingotes (1, 1, 2, 2, 3) y una ascua desde el III; antes, tantos lingotes como tier: comprar piezas baratas para fundirlas salía a cuenta */return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
  if(o.oro)o.oro=Math.max(0,Math.round(o.oro*(1-.05*RTB.oficio(h,"f1")-.1*RTB.oficio(h,"f12")-((s==="temple"||s==="reforja")?.15*Math.min(1,RTB.oficio(h,"ng17")+RTB.oficio(h,"la17")+RTB.oficio(h,"ep17")):0))));   /* + Manitas del gremio, Afinador, Maestro de armas (mejorar) */   /* árbol · Mano de herrero, Maestro de Varek's Hold */
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
@@ -134,7 +134,7 @@ function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.i
  return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
 function pergamino(){const h=heroe(),L=hs();
  const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Taberna.</div></div>`;
+ if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Posada.</div></div>`;
  const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
  const para=L.length>1?`<label class="hrPara">Bolsa de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Bolsa de ${esc(h.name)}</span>`;
  return`<div class="hrIn">${cab}

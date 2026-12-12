@@ -53,6 +53,7 @@ html.lock{overflow:hidden}
 %%TAB_CSS%%
 %%ARBOL_CSS%%
 %%TIENDA_CSS%%
+%%BAR_CSS%%
 %%HERR_CSS%%
 %%PUERTO_CSS%%
 %%MURO_CSS%%
@@ -68,6 +69,7 @@ html.lock{overflow:hidden}
 <div class="view hub" id="hub"></div>
 <div class="view tabv" id="tab" hidden></div>
 <div class="view tiendav" id="tienda" hidden></div>
+<div class="view barv" id="bar" hidden></div>
 <div class="view herrv" id="herreria" hidden></div>
 <div class="view puertov" id="puerto" hidden></div>
 <div class="view murov" id="muro" hidden></div>
@@ -86,8 +88,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"
    2026-12-09 (Nacho: «estamos diseñando el sistema de juego de nuevo»): fuera la Mesa de juego (#panel) y su tablero táctico, la página
    de misión (#mis), el mapa de misiones (#home) y el selector de campañas (#camp). Siguen en la rama motor-tablero-por-turnos. */
 let VIEW="hub",swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",exped:"#exped"};
-const VMOD=()=>({hub:HUB,tab:TAB,tienda:TIENDA,herreria:HERR,puerto:PUERTO,muro:MURO,filo:FILO,exped:EXPED});
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",bar:"#bar",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",exped:"#exped"};
+const VMOD=()=>({hub:HUB,tab:TAB,tienda:TIENDA,bar:BAR,herreria:HERR,puerto:PUERTO,muro:MURO,filo:FILO,exped:EXPED});
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -173,6 +175,7 @@ const HCDATA=%%HCDATA%%;
 %%TAB_JS%%
 %%ARBOL_JS%%
 %%TIENDA_JS%%
+%%BAR_JS%%
 %%HERR_JS%%
 %%PUERTO_JS%%
 %%MURO_JS%%

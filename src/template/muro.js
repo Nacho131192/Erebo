@@ -68,7 +68,7 @@ function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classLi
 function insignia(r,cl){return r?`<img class="${cl||"muIns"}" src="${IV}r${r}.png" alt="">`:""}
 /* ---------- la ventana de Orsen: el héroe que se presenta y la ceniza, arriba a la derecha ---------- */
 function cabecera(){if(!built)return;const h=yo(),v=hv(),c=C(),b=q(".muQuien");
- b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Taberna</i></span>`;
+ b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Posada</i></span>`;
  b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(H().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
  const E=VIG.D.ETAPAS[VIG.etapa(c.libro.cronica.acum)];
  q(".muCen").innerHTML=`<b>${c.ceniza}</b><span>ceniza de vigilia</span><i>El Muro: ${esc(E.n.toLowerCase())}</i>`}
@@ -84,7 +84,7 @@ function dice(txt,cuerpo){const D=q(".muDi"),t=q(".muDiTxt");clearInterval(typ);
  const f=D.querySelector('[data-mu="acepta"]')||D.querySelector('[data-mu="hablar"]')||D.querySelector('[data-mu="cierra"]');if(f)f.focus({preventScroll:true})}
 function cierra(){const D=q(".muDi");if(!D)return;clearInterval(typ);D.hidden=true;q(".muDiCuerpo").innerHTML=""}
 const saludo=()=>{const v=hv(),L=MUROF.orsen[v?v.rango:0];dice(n(L[fr++%L.length]))};
-function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Taberna y vuelve.");return}
+function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
  if(!v.presentado){VIG.presenta(v);guarda();dice(n(MUROF.presenta),cuerpoOrdenes());return}
  saludo()}
 function hablar(){const v=hv();if(!v)return;const e=VIG.etapa(C().libro.cronica.acum);

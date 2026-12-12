@@ -190,7 +190,7 @@ function ficha(){const s=SEC[sec],o=lista()[sel];
  ${compra(o)}`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
- if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Taberna).";
+ if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`;
  if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}

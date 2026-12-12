@@ -773,6 +773,66 @@ html.lock{overflow:hidden}
 /* móvil (pantalla baja o estrecha): no cabe el tendero al lado; el catálogo vuelve a ocupar todo el ancho, sobre la lámina de cerca oscurecida */
 @media (max-height:520px),(max-width:900px){#tienda .tdCat{padding-left:max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,10,.78)}#tienda .tdPl{width:min(560px,48vw)}#tienda .tdHoja{width:min(520px,44vw)}#tienda .tdTen{display:none}#tienda .tdFeria{white-space:normal}}
 
+/* ---------- La Taberna «El Barril Mordido» de Varek's Hold (bar.js, 2026-12-12) ----------
+   Bar medieval: barra con Odo Barrilete, la Encapuchada en la barra (héroes de alquiler, más adelante) y mesas de naipes y dados. */
+#bar{position:fixed;inset:0;overflow:hidden;background:#06070c;--bms:1;--bm-oro:#d9b86c}
+#bar[hidden]{display:none}
+#bar .bmBg{position:absolute;inset:-40px;background:url(img/bar/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#bar .bmStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#bar .bmImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .6s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#bar.foco .bmImg{filter:brightness(.72) saturate(.9)}
+#bar .bmVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* velas y fuego que laten (como las forjas del hub) */
+#bar .bmFx{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,196,110,.34),rgba(255,160,70,.12) 55%,transparent);animation:bmLate 3.4s ease-in-out infinite}
+@keyframes bmLate{0%,100%{opacity:.55;transform:scale(.96)}38%{opacity:1;transform:scale(1.04)}62%{opacity:.7;transform:scale(.99)}}
+/* zonas que se pulsan: la lámina se ilumina por dentro de la forma */
+#bar .bmZ{position:absolute;inset:0;width:1792px;height:768px}
+#bar .bmZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#bar .bmZ g.on image{opacity:1}
+#bar .bmHit{fill:transparent;cursor:pointer;outline:none}
+#bar .bmLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#bar .bmLab.on{opacity:1;transform:translate(-50%,0)}
+#bar .bmLab b{display:block;font:700 32px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#bar .bmLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#bar .bmLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+#bar .bmLab.amb{padding:6px 14px 7px;border-radius:6px;background:rgba(10,13,24,.8);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45),0 6px 18px rgba(0,0,0,.5)}
+#bar .bmLab.amb b{font-size:22px;letter-spacing:.06em;text-shadow:none}
+#bar .bmLab.amb i{margin-top:2px;font-size:17px;text-shadow:none}
+#bar .bmLab.amb::after{display:none}
+/* cabecera y vuelta */
+#bar .bmBrand{position:absolute;z-index:5;left:50%;top:calc(20px + env(safe-area-inset-top,0px));transform:translateX(-50%);margin:0;text-align:center;pointer-events:none;text-shadow:0 0 16px #000,0 0 5px #000;transition:opacity .3s}
+#bar .bmBrand p{margin:0;font:15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.24em;color:var(--bm-oro)}
+#bar .bmBrand h1{margin:5px 0 0;font:700 calc(30px*var(--bms))/1 "Cinzel Decorative","Cinzel",Georgia,serif;color:#fff4d8}
+#bar.foco .bmBrand{opacity:0}
+#bar .bmBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:16px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:#e8dcc0;transition:color .2s,box-shadow .2s}
+#bar .bmBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#bar .bmBack:hover,#bar .bmBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* bocadillo sobre Odo y las mesas (dentro de la lámina: se escala con ella) */
+#bar .bmGlobo{position:absolute;z-index:4;width:420px;padding:14px 22px 16px;border-radius:16px;background:#efe2c2;color:#2b1d12;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px #8a6a3a;transform:translate(-50%,calc(-100% - 6px)) scale(.94);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;cursor:pointer}
+#bar .bmGlobo.on{opacity:1;transform:translate(-50%,calc(-100% - 18px)) scale(1);pointer-events:auto}
+#bar .bmGlobo::after{content:"";position:absolute;left:var(--px,50%);bottom:-13px;width:26px;height:26px;margin-left:-13px;background:#efe2c2;transform:rotate(45deg);box-shadow:2px 2px 0 0 #8a6a3a}
+#bar .bmGloboN{display:block;font:700 15px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#7a2a22}
+#bar .bmGloboN small{margin-left:10px;font:italic 16px/1 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#6e4a2c}
+#bar .bmGloboQ{display:block;margin-top:6px;font:23px/1.35 "IM Fell English",Georgia,serif;color:#2b1d12}
+/* la Encapuchada: ventana con retrato (como Orsen en el Muro y Lysa en el Mercado) */
+#bar .bmEn{position:absolute;z-index:8;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translateX(-50%);width:min(900px,calc(100% - 48px));display:flex;gap:20px;align-items:flex-start;padding:16px 26px 16px 16px;box-sizing:border-box;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:bmAbre .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes bmAbre{from{opacity:0;transform:translate(-50%,14px)}}
+#bar .bmEn[hidden]{display:none}
+#bar .bmEnFoto{flex:none;width:132px;height:132px;border-radius:6px;background:#1a120a 50% 22%/150% no-repeat;box-shadow:0 0 0 1px rgba(217,184,108,.6),0 0 0 4px rgba(13,9,6,.9),0 0 0 5px rgba(217,184,108,.3)}
+#bar .bmEnDer{flex:1;min-width:0}
+#bar .bmEnN b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bm-oro)}
+#bar .bmEnN i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+#bar .bmEnTxt{margin:8px 0 4px;min-height:2.8em;font:21px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#bar .bmEnOpc{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}
+#bar .bmTin{all:unset;cursor:pointer;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.5);font:18px/1.2 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#bar .bmTin:hover,#bar .bmTin:focus-visible{color:#f3dc9a;border-bottom-color:#f3dc9a}
+#bar.en .bmGlobo{opacity:0;pointer-events:none}
+@media (max-height:520px){
+ #bar .bmBack{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px}
+ #bar .bmEn{padding:8px 14px 8px 8px;gap:12px}#bar .bmEnFoto{width:64px;height:64px}#bar .bmEnTxt{font-size:16px;min-height:2.4em}#bar .bmBrand{display:none}
+}
+@media (prefers-reduced-motion:reduce){#bar .bmFx{animation:none}#bar .bmImg,#bar .bmLab,#bar .bmGlobo,#bar .bmZ image{transition:none}#bar .bmEn{animation:none}}
+
 /* ---------- La Herrería de Varek's Hold (herreria.js) ---------- */
 #herreria{position:fixed;inset:0;overflow:hidden;background:#06070c;--tinta:#2b1d12;--sepia:#6e4a2c;--lacre:#8a2230;--oro:#d9b86c}
 #herreria[hidden]{display:none}
@@ -1830,6 +1890,7 @@ html.lock{overflow:hidden}
 <div class="view hub" id="hub"></div>
 <div class="view tabv" id="tab" hidden></div>
 <div class="view tiendav" id="tienda" hidden></div>
+<div class="view barv" id="bar" hidden></div>
 <div class="view herrv" id="herreria" hidden></div>
 <div class="view puertov" id="puerto" hidden></div>
 <div class="view murov" id="muro" hidden></div>
@@ -1848,8 +1909,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"
    2026-12-09 (Nacho: «estamos diseñando el sistema de juego de nuevo»): fuera la Mesa de juego (#panel) y su tablero táctico, la página
    de misión (#mis), el mapa de misiones (#home) y el selector de campañas (#camp). Siguen en la rama motor-tablero-por-turnos. */
 let VIEW="hub",swapT=0;
-const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",exped:"#exped"};
-const VMOD=()=>({hub:HUB,tab:TAB,tienda:TIENDA,herreria:HERR,puerto:PUERTO,muro:MURO,filo:FILO,exped:EXPED});
+const VW={hub:"#hub",tab:"#tab",tienda:"#tienda",bar:"#bar",herreria:"#herreria",puerto:"#puerto",muro:"#muro",filo:"#filo",exped:"#exped"};
+const VMOD=()=>({hub:HUB,tab:TAB,tienda:TIENDA,bar:BAR,herreria:HERR,puerto:PUERTO,muro:MURO,filo:FILO,exped:EXPED});
 function swapView(from,to,after){
  clearTimeout(swapT);
  const go=()=>{from.hidden=true;from.classList.remove("leave","enter");to.hidden=false;to.classList.remove("leave");to.classList.add("enter");after&&after()};
@@ -2897,7 +2958,7 @@ function render(){
   mueve();
 }
 function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Taberna</button></div></div>`}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Posada</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -2974,7 +3035,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Taberna.`};
+    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
@@ -3040,19 +3101,19 @@ const IC={
  filo:'M4 4l11 11M15 15l3 1-1 3-3-1zM20 4L9 15M9 15l-3 1 1 3 3-1M4 4h3M4 4v3M20 4h-3M20 4v3',
  heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
  puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
-/* Taberna = fichas de héroe (decisión de Nacho, 2026-11-30): el acceso a los héroes ya no está en la misión. */
+/* Los héroes viven en LA POSADA (Nacho, 2026-12-12): es la antigua Taberna; por dentro sigue siendo id "taberna" / #tab / TAB / taberna.js. El pin id "heroes" es la TABERNA nueva, «El Barril Mordido» (bar.js, #bar). */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
  {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90],go:"brecha"},   /* La Brecha (2026-12-11): brecha.js, sobre el motor en tiempo real */
  {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
  {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
  {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
- {id:"taberna",n:"La Taberna",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"taberna"},
+ {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes"},
  {id:"mercado",n:"Mercado",t:"",p:[700,385,700,470,190,100],go:"tienda"},   /* El Mercado Mayor (2026-12-12): la Tienda ya no está en el hub, son tres puestos del Mercado (tienda.js). El rótulo, solo «Mercado» (Nacho). */
- {id:"heroes",n:"La Posada",t:"Descanso de la compañía",p:[730,545,730,610,85,55]},
+ {id:"heroes",n:"La Taberna",t:"Barra, naipes y dados",p:[730,545,730,610,85,55],go:"bar",ic:"taberna"},
  {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={
- heroes:"La Posada abrirá más adelante. Las fichas de los héroes están en la Taberna."};
+ };
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
 const FX=[[577,382,40],[703,378,48],[1675,470,70]];
 let built=false,sc=1,ox=0,oy=0,tT=0;
@@ -3080,6 +3141,7 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
  if(z.go==="brecha"){BRECHA.abre();return}
  if(z.go==="tab"){NAV("tab");return}
  if(z.go==="tienda"){NAV("tienda");return}
+ if(z.go==="bar"){NAV("bar");return}     /* La Taberna «El Barril Mordido» (2026-12-12): bar.js */
  if(z.go==="muro"){NAV("muro");return}
  if(z.go==="filo"){NAV("filo");return}
  if(z.go==="puerto"){NAV("puerto");return}     /* Puerto · Expediciones (2026-12-03): puerto.js */
@@ -3196,7 +3258,7 @@ function html(){return`<div class="tbBg" aria-hidden="true"></div>
 <div class="tbSeats"></div><div class="tbMesa" aria-hidden="true"></div>
 ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px"></i>`).join("")}<div class="tbDim" aria-hidden="true"></div><div class="tbPlates"></div></div>
 <div class="tbVig" aria-hidden="true"></div>
-<header class="tbBrand"><p>Varek’s Hold</p><h1>La Taberna</h1></header>
+<header class="tbBrand"><p>Varek’s Hold</p><h1>La Posada</h1></header>
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>
@@ -3831,7 +3893,7 @@ function ficha(){const s=SEC[sec],o=lista()[sel];
  ${compra(o)}`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
- if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Taberna).";
+ if(!h)return hs().length?"Elige para qué héroe es la compra.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`;
  if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
@@ -3891,6 +3953,94 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
 return{build,fit,renovar,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}},
  show(){build();requestAnimationFrame(fit)},
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
+})();
+
+/* ---------- La Taberna de Varek's Hold: «El Barril Mordido» (2026-12-12) ----------
+   Desde el 2026-12-12 los héroes viven en LA POSADA (la antigua Taberna: taberna.js, #tab, TAB). Esta es LA TABERNA nueva del hub
+   (pin id "heroes" en hub.js): un bar medieval. Maqueta elegida por Nacho (assets/borradores/maqueta-taberna-bar/): lámina «La sala llena»,
+   bajo la capucha la elfa de pelo blanco, «El Encapuchado», tono misterioso, ventana con retrato, Odo Barrilete habla, las mesas sueltan
+   una frase, el local se llama «El Barril Mordido» y velas y fuego laten.
+   Lámina img/bar/sala.jpg (1792×768) y retrato img/bar/encapuchada.jpg (768×768), Pollinations flux.2-klein-4b (tools/taberna-laminas.py
+   final, semilla 61; retrato «elfo», semilla 11). No incrustadas: hay que subirlas con la página. Si cambia la lámina, medir otra vez Z y FX.
+   EL ENCAPUCHADO: más adelante abrirá un menú de héroes de alquiler para las misiones de la Puerta. Hoy solo dice que aún no tiene nada.
+   Odo Barrilete es el mismo tabernero que firma un encargo del tablón del Filo (filo.js, «Algo araña bajo la bodega»). */
+const BAR=(()=>{
+const W0=1792,H0=768,VIS=[40,1752],LAM="img/bar/sala.jpg";
+const ENC={n:"El Encapuchado",c:"en la barra, siempre en la misma banqueta",img:"img/bar/encapuchada.jpg"};
+const ENF=["Conozco a gente que sabe cruzar la Puerta y volver. Aún no es momento de presentártela.",
+ "Hay nombres que todavía no puedo decir en voz alta. Vuelve más adelante.",
+ "Te he visto partir más de una vez. Cuando te haga falta una espada de más, lo sabrás."];
+const ENA="Espadas de alquiler… Sí, existen. Pero todavía no tengo ninguna que ofrecerte. Habla conmigo más adelante.";
+/* zonas: [x, y, rx, ry] de una elipse, o poly; lab = dónde sale el rótulo (px de la lámina, arriba-centro); g = punta del bocadillo */
+const Z=[
+ {a:"enc",poly:"640,300 690,276 745,300 770,380 800,450 820,560 810,690 610,690 600,560 615,430 625,350",lab:[715,150],n:ENC.n,t:"Siempre en la misma banqueta",aria:"Hablar con "+ENC.n},
+ {a:"odo",e:[205,300,105,135],lab:[205,445],g:[215,215],n:"Odo Barrilete",t:"Tabernero",amb:1,aria:"Odo Barrilete, tabernero",
+  q:["Aquí se paga antes de beber, que luego la gente se olvida. Y en este pueblo, olvidarse es mala señal.",
+     "Al de negro no le preguntes. Paga, calla y no se quita la capucha ni para dormir.",
+     "Naipes, dados y tablas. Lo que pierdas en mi casa, al menos lo pierdes bajo techo.",
+     "¿La bodega? No bajo. Desde lo de los barriles mordidos, el vino bueno lo sube otro."]},
+ {a:"mesa",e:[930,420,165,125],lab:[930,560],g:[930,300],n:"Naipes",t:"",amb:1,aria:"Mesa de naipes",
+  q:["—¡Envido! —Tú no has visto un as en tu vida.","Reparte otra vez. Y esta vez, con las mangas subidas.","Ese rey estaba marcado. Lo juro por la Puerta."]},
+ {a:"mesa",e:[1310,465,300,195],lab:[1310,665],g:[1310,320],n:"Dados y tablas",t:"",amb:1,aria:"Mesa de dados y tablas",
+  q:["Tres seises. Otra vez. Enséñame ese cubilete.","Mueve de una vez, que se enfría la sopa.","¡Doble o nada! …Bueno, nada. Otra ronda, Odo."]}];
+/* velas, farolillos y la chimenea que laten: [x, y, radio] */
+const FX=[[1700,420,140],[945,385,60],[1322,460,60],[935,115,70],[1375,150,70],[548,160,60],[297,135,60]];
+let built=false,sc=1,ox=0,oy=0,typ=0,tz=0,ne=0;const tq=Z.map(()=>0);
+const el=()=>document.getElementById("bar");
+const q=s=>el().querySelector(s);
+const forma=(z,at)=>z.poly?`<polygon points="${z.poly}" ${at}/>`:`<ellipse cx="${z.e[0]}" cy="${z.e[1]}" rx="${z.e[2]}" ry="${z.e[3]}" ${at}/>`;
+function html(){
+ return`<div class="bmBg" aria-hidden="true"></div>
+<div class="bmStage"><img class="bmImg" src="${LAM}" width="${W0}" height="${H0}" alt="">
+${FX.map(([x,y,r],i)=>`<i class="bmFx" aria-hidden="true" style="left:${x-r}px;top:${y-r}px;width:${r*2}px;height:${r*2}px;animation-delay:-${(i*.9).toFixed(1)}s"></i>`).join("")}
+<svg class="bmZ" viewBox="0 0 ${W0} ${H0}"><defs><filter id="bmLit"><feComponentTransfer><feFuncR type="linear" slope="1.2"/><feFuncG type="linear" slope="1.15"/><feFuncB type="linear" slope="1.04"/></feComponentTransfer></filter><filter id="bmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+${Z.map((z,i)=>`<mask id="bmCp${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}">${forma(z,'fill="#fff" filter="url(#bmSoft)"')}</mask>`).join("")}
+${Z.map((z,i)=>`<g data-z="${i}"><image href="${LAM}" width="${W0}" height="${H0}" mask="url(#bmCp${i})" filter="url(#bmLit)"/>${forma(z,`class="bmHit" data-zi="${i}" tabindex="0" role="button" aria-label="${z.aria}"`)}</g>`).join("")}</svg>
+${Z.map((z,i)=>`<div class="bmLab${z.amb?" amb":""}" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true"><b>${z.n}</b>${z.t?`<i>${z.t}</i>`:""}</div>`).join("")}
+<div class="bmGlobo" aria-live="polite"><span class="bmGloboN"></span><span class="bmGloboQ"></span></div></div>
+<div class="bmVig" aria-hidden="true"></div>
+<header class="bmBrand" aria-hidden="true"><p>Varek’s Hold</p><h1>El Barril Mordido</h1></header>
+<button class="bmBack" type="button" data-bm="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<div class="bmEn" role="dialog" aria-label="${ENC.n}" hidden><i class="bmEnFoto" style="background-image:url(${ENC.img})" aria-hidden="true"></i><div class="bmEnDer">
+ <span class="bmEnN"><b>${ENC.n}</b><i>${ENC.c}</i></span>
+ <p class="bmEnTxt" aria-live="polite"></p>
+ <div class="bmEnOpc"><button class="bmTin" type="button" data-bm="habla">Hablar</button><button class="bmTin" type="button" data-bm="alq">Espadas de alquiler</button><button class="bmTin" type="button" data-bm="adios">Despedirse</button></div></div></div>`}
+/* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Posada y el Mercado). */
+function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+ sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ q(".bmStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ E.style.setProperty("--bms",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+/* i = índice en Z (−1 = ninguna). Odo y las mesas se iluminan sin apagar el resto; el Encapuchado, sí. */
+function hot(i){const E=el();E.classList.toggle("foco",i>=0&&!Z[i].amb);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".bmLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
+function escribe(t,h){clearInterval(typ);if(!t)return;if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}
+ let k=0;t.textContent="";typ=setInterval(()=>{k+=2;if(k>=h.length){t.textContent=h;clearInterval(typ)}else t.textContent=h.slice(0,k)},22)}
+/* bocadillo sobre Odo o una mesa: se va solo */
+function globo(i){const z=Z[i],b=q(".bmGlobo"),[cx,top]=z.g,x=Math.max(VIS[0]+250,Math.min(VIS[1]-250,cx));   /* sin salirse de la franja VIS ni tapar «El Pie del Muro» */
+ b.style.left=x+"px";b.style.top=top+"px";b.style.setProperty("--px",Math.max(30,Math.min(390,210+cx-x))+"px");
+ q(".bmGloboN").innerHTML=`${z.n}<small>${z.a==="odo"?"tabernero":"en la mesa"}</small>`;
+ b.classList.remove("on");void b.offsetWidth;b.classList.add("on");escribe(q(".bmGloboQ"),z.q[tq[i]++%z.q.length]);
+ clearTimeout(tz);tz=setTimeout(()=>b.classList.remove("on"),6500)}
+function calla(){clearTimeout(tz);const b=q(".bmGlobo");if(b)b.classList.remove("on")}
+/* el Encapuchado: ventana con retrato. Hoy no tiene nada que ofrecer (héroes de alquiler, más adelante). */
+function enc(txt){const D=q(".bmEn");calla();hot(-1);D.hidden=false;el().classList.add("en");escribe(q(".bmEnTxt"),txt||ENF[ne++%ENF.length])}
+function encCierra(){const D=q(".bmEn");if(!D||D.hidden)return;D.hidden=true;el().classList.remove("en");clearInterval(typ);
+ const h=q('.bmHit[data-zi="0"]');if(h)h.focus({preventScroll:true})}
+function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
+ E.addEventListener("click",e=>{const h=e.target.closest(".bmHit");
+  if(h){const i=+h.dataset.zi;if(Z[i].a==="enc")enc();else{encCierra();globo(i)}return}
+  const b=e.target.closest("[data-bm]");if(!b){if(e.target.closest(".bmGlobo"))calla();else if(!e.target.closest(".bmEn"))encCierra();return}
+  const a=b.dataset.bm;if(a==="back")NAV("hub");else if(a==="habla")enc();else if(a==="alq")enc(ENA);else if(a==="adios")encCierra()});
+ E.addEventListener("pointerover",e=>{const h=e.target.closest(".bmHit");hot(h&&q(".bmEn").hidden?+h.dataset.zi:-1)});
+ E.addEventListener("focusin",e=>{const h=e.target.closest(".bmHit");hot(h?+h.dataset.zi:-1)});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".bmHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||VIEW!=="bar")return;if(!q(".bmEn").hidden){e.preventDefault();encCierra()}else calla()});
+ q(".bmImg").addEventListener("load",fit);
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ fit()}
+return{build,fit,leave(){if(built){encCierra();calla();hot(-1);clearInterval(typ)}},
+ show(){build();requestAnimationFrame(fit)},
+ focus(){const b=q(".bmBack");if(b)b.focus({preventScroll:true})}};
 })();
 
 /* LA HERRERÍA DE VAREK'S HOLD (2026-12-02). Vista #herreria, desde «La Herrería» del hub.
@@ -3982,7 +4132,7 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
   if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
   o.runas=runasDe(f);
   if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:1,ascua:t+1,esq:Math.max(0,t-1)};   /* runa de tier t (2026-12-09): 1 lingote, t+1 ascuas y t−1 esquirlas (antes t ascuas y t−2 esquirlas) */o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
- else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Taberna antes de fundirla.");
+ else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Posada antes de fundirla.");
   const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.ceil(Math.max(1,f.t)/2)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=3?1:0)+RTB.oficio(h,"i18")};   /* fundir (2026-12-09): tier/2 lingotes (1, 1, 2, 2, 3) y una ascua desde el III; antes, tantos lingotes como tier: comprar piezas baratas para fundirlas salía a cuenta */return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
  if(o.oro)o.oro=Math.max(0,Math.round(o.oro*(1-.05*RTB.oficio(h,"f1")-.1*RTB.oficio(h,"f12")-((s==="temple"||s==="reforja")?.15*Math.min(1,RTB.oficio(h,"ng17")+RTB.oficio(h,"la17")+RTB.oficio(h,"ep17")):0))));   /* + Manitas del gremio, Afinador, Maestro de armas (mejorar) */   /* árbol · Mano de herrero, Maestro de Varek's Hold */
  if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
@@ -4029,7 +4179,7 @@ function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.i
  return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
 function pergamino(){const h=heroe(),L=hs();
  const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Taberna.</div></div>`;
+ if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>Primero hay que tener un héroe: se alistan en la Posada.</div></div>`;
  const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
  const para=L.length>1?`<label class="hrPara">Bolsa de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Bolsa de ${esc(h.name)}</span>`;
  return`<div class="hrIn">${cab}
@@ -4237,7 +4387,7 @@ function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classLi
 function insignia(r,cl){return r?`<img class="${cl||"muIns"}" src="${IV}r${r}.png" alt="">`:""}
 /* ---------- la ventana de Orsen: el héroe que se presenta y la ceniza, arriba a la derecha ---------- */
 function cabecera(){if(!built)return;const h=yo(),v=hv(),c=C(),b=q(".muQuien");
- b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Taberna</i></span>`;
+ b.innerHTML=h?`${insignia(v.rango)}<span><small>Se presenta</small><b>${esc(h.name)}</b><i>${esc(VIG.rango(v).n)}${v.ascenso?" · ascenso pendiente":""}</i></span>${H().length>1?`<em aria-hidden="true">⇄</em>`:""}`:`<span><small>Se presenta</small><b>Nadie</b><i>Crea un héroe en la Posada</i></span>`;
  b.setAttribute("aria-label",h?"Se presenta "+h.name+", "+VIG.rango(v).n+(H().length>1?". Pulsa para cambiar de héroe":""):"No hay héroes en la compañía");
  const E=VIG.D.ETAPAS[VIG.etapa(c.libro.cronica.acum)];
  q(".muCen").innerHTML=`<b>${c.ceniza}</b><span>ceniza de vigilia</span><i>El Muro: ${esc(E.n.toLowerCase())}</i>`}
@@ -4253,7 +4403,7 @@ function dice(txt,cuerpo){const D=q(".muDi"),t=q(".muDiTxt");clearInterval(typ);
  const f=D.querySelector('[data-mu="acepta"]')||D.querySelector('[data-mu="hablar"]')||D.querySelector('[data-mu="cierra"]');if(f)f.focus({preventScroll:true})}
 function cierra(){const D=q(".muDi");if(!D)return;clearInterval(typ);D.hidden=true;q(".muDiCuerpo").innerHTML=""}
 const saludo=()=>{const v=hv(),L=MUROF.orsen[v?v.rango:0];dice(n(L[fr++%L.length]))};
-function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Taberna y vuelve.");return}
+function orsen(){const v=hv();if(!v){dice("Sin nombre no hay guardia. Busca a alguien en la Posada y vuelve.");return}
  if(!v.presentado){VIG.presenta(v);guarda();dice(n(MUROF.presenta),cuerpoOrdenes());return}
  saludo()}
 function hablar(){const v=hv();if(!v)return;const e=VIG.etapa(C().libro.cronica.acum);
@@ -10181,7 +10331,7 @@ function resumen(d){const X=d.X,T=X.total,p=d.premio,jug=X.zonas.filter(z=>RTRU.
  ${X.dones.length?`<div class="ruFila"><b>Dones</b><span>${esc(dones(X.dones))}</span></div>`:""}${p.enc?`<div class="ruFila"><b>Encargos del Filo</b><span>${p.enc===1?"Uno cobrado":p.enc+" cobrados"}</span></div>`:""}
  <div style="text-align:center;margin-top:.6em"><span class="ruPc" style="color:var(--red)">${Math.round(d.pct*100)} %</span><div class="ruFell">${nota}${p.nota?" "+esc(p.nota):""}</div></div>
  ${d.guardaDon&&X.dones.length?`<div class="ruFell" style="margin-top:.6em">Lo que no se olvida: guarda un don para la próxima salida.</div><div class="ruBots" style="margin-top:.4em">${[...new Set(X.dones)].map(id=>`<button class="ruBtn claro" type="button" data-don="${esc(id)}" style="font-size:.8em">${esc(don(id))}</button>`).join("")}</div>`:""}
- <div class="ruBots">${p.sube?`<button class="ruBtn claro" type="button" data-ru="tab">¡Sube de nivel! A la Taberna</button>`:""}<button class="ruBtn claro" type="button" data-ru="hub">Volver al pueblo</button><button class="ruBtn" type="button" data-ru="otra">Otra expedición</button></div></div>`,'[data-ru="otra"]');
+ <div class="ruBots">${p.sube?`<button class="ruBtn claro" type="button" data-ru="tab">¡Sube de nivel! A la Posada</button>`:""}<button class="ruBtn claro" type="button" data-ru="hub">Volver al pueblo</button><button class="ruBtn" type="button" data-ru="otra">Otra expedición</button></div></div>`,'[data-ru="otra"]');
  P.onclick=e=>{const g=e.target.closest("[data-don]");if(g){if(d.alGuardaDon(g.dataset.don)){P.querySelectorAll("[data-don]").forEach(b=>{b.disabled=true;b.style.opacity=b===g?1:.35});g.textContent="Guardado: "+g.textContent}return}
   const b=e.target.closest("[data-ru]");if(!b)return;if(b.dataset.ru==="hub")d.alHub();else if(b.dataset.ru==="tab")d.alTaberna();else d.alOtra()}}
 
@@ -10426,7 +10576,7 @@ ${D?`<small class="brDones">${esc(D)}</small>`:""}
 <div class="rtPremio"><h3>${ret?"Te lo llevas todo":"Te llevas la mitad"}</h3><p><b>+${c.xp}</b> de experiencia · <b>+${c.oro}</b> de oro${inf?` · <b>+${inf.ceniza}</b> de ceniza de vigilia`:""}</p>${ok?"":`<p><i>Héroe de prueba: no se guarda nada.</i></p>`}</div>
 ${inf&&(inf.ordenes.length||inf.prueba||inf.primera||inf.trofeos.length||inf.etapa)?`<small class="brVig">${[inf.ordenes.length?(inf.ordenes.length===1?"Orden cumplida: ":"Órdenes cumplidas: ")+inf.ordenes.map(o=>o.n).join("; "):"",inf.primera?"Primera vigilia del día: +"+inf.primera+" de ceniza":"",inf.prueba?"Prueba «"+inf.prueba.n+"» cumplida: Orsen quiere verte en el Muro":"",inf.trofeos.length?"Trofeo: "+inf.trofeos.map(t=>t.n).join(", "):"",inf.etapa?"El Muro: "+VIG.D.ETAPAS[inf.etapa].n.toLowerCase():""].filter(Boolean).map(esc).join(" · ")}</small>`:""}
 ${inf&&inf.prueba?`<button class="rtLink" type="button" data-br="muro">Al Muro: ¡ascenso!</button>`:""}
-${sube?`<button class="rtLink" type="button" data-br="tab">A la Taberna: ¡sube de nivel!</button>`:""}
+${sube?`<button class="rtLink" type="button" data-br="tab">A la Posada: ¡sube de nivel!</button>`:""}
 <button class="rtLink" type="button" data-br="otra">Volver a bajar</button>
 <button class="rtLink rtMen" type="button" data-br="hub">Volver a Varek's Hold</button>`,'[data-br="otra"]')}
 /* los enlaces de la campana y de la hoja final (los del pergamino los lleva él) */

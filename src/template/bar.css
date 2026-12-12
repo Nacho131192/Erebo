@@ -1,0 +1,59 @@
+/* ---------- La Taberna «El Barril Mordido» de Varek's Hold (bar.js, 2026-12-12) ----------
+   Bar medieval: barra con Odo Barrilete, la Encapuchada en la barra (héroes de alquiler, más adelante) y mesas de naipes y dados. */
+#bar{position:fixed;inset:0;overflow:hidden;background:#06070c;--bms:1;--bm-oro:#d9b86c}
+#bar[hidden]{display:none}
+#bar .bmBg{position:absolute;inset:-40px;background:url(img/bar/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#bar .bmStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
+#bar .bmImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .6s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
+#bar.foco .bmImg{filter:brightness(.72) saturate(.9)}
+#bar .bmVig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 92% at 50% 55%,rgba(6,7,12,0) 55%,rgba(6,7,12,.6) 100%)}
+/* velas y fuego que laten (como las forjas del hub) */
+#bar .bmFx{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,196,110,.34),rgba(255,160,70,.12) 55%,transparent);animation:bmLate 3.4s ease-in-out infinite}
+@keyframes bmLate{0%,100%{opacity:.55;transform:scale(.96)}38%{opacity:1;transform:scale(1.04)}62%{opacity:.7;transform:scale(.99)}}
+/* zonas que se pulsan: la lámina se ilumina por dentro de la forma */
+#bar .bmZ{position:absolute;inset:0;width:1792px;height:768px}
+#bar .bmZ image{opacity:0;transition:opacity .5s;pointer-events:none}
+#bar .bmZ g.on image{opacity:1}
+#bar .bmHit{fill:transparent;cursor:pointer;outline:none}
+#bar .bmLab{position:absolute;transform:translate(-50%,10px);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s,transform .3s}
+#bar .bmLab.on{opacity:1;transform:translate(-50%,0)}
+#bar .bmLab b{display:block;font:700 32px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
+#bar .bmLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
+#bar .bmLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
+#bar .bmLab.amb{padding:6px 14px 7px;border-radius:6px;background:rgba(10,13,24,.8);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45),0 6px 18px rgba(0,0,0,.5)}
+#bar .bmLab.amb b{font-size:22px;letter-spacing:.06em;text-shadow:none}
+#bar .bmLab.amb i{margin-top:2px;font-size:17px;text-shadow:none}
+#bar .bmLab.amb::after{display:none}
+/* cabecera y vuelta */
+#bar .bmBrand{position:absolute;z-index:5;left:50%;top:calc(20px + env(safe-area-inset-top,0px));transform:translateX(-50%);margin:0;text-align:center;pointer-events:none;text-shadow:0 0 16px #000,0 0 5px #000;transition:opacity .3s}
+#bar .bmBrand p{margin:0;font:15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.24em;color:var(--bm-oro)}
+#bar .bmBrand h1{margin:5px 0 0;font:700 calc(30px*var(--bms))/1 "Cinzel Decorative","Cinzel",Georgia,serif;color:#fff4d8}
+#bar.foco .bmBrand{opacity:0}
+#bar .bmBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:16px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:#e8dcc0;transition:color .2s,box-shadow .2s}
+#bar .bmBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#bar .bmBack:hover,#bar .bmBack:focus-visible{color:#f3dc9a;box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+/* bocadillo sobre Odo y las mesas (dentro de la lámina: se escala con ella) */
+#bar .bmGlobo{position:absolute;z-index:4;width:420px;padding:14px 22px 16px;border-radius:16px;background:#efe2c2;color:#2b1d12;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px #8a6a3a;transform:translate(-50%,calc(-100% - 6px)) scale(.94);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;cursor:pointer}
+#bar .bmGlobo.on{opacity:1;transform:translate(-50%,calc(-100% - 18px)) scale(1);pointer-events:auto}
+#bar .bmGlobo::after{content:"";position:absolute;left:var(--px,50%);bottom:-13px;width:26px;height:26px;margin-left:-13px;background:#efe2c2;transform:rotate(45deg);box-shadow:2px 2px 0 0 #8a6a3a}
+#bar .bmGloboN{display:block;font:700 15px/1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#7a2a22}
+#bar .bmGloboN small{margin-left:10px;font:italic 16px/1 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#6e4a2c}
+#bar .bmGloboQ{display:block;margin-top:6px;font:23px/1.35 "IM Fell English",Georgia,serif;color:#2b1d12}
+/* la Encapuchada: ventana con retrato (como Orsen en el Muro y Lysa en el Mercado) */
+#bar .bmEn{position:absolute;z-index:8;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translateX(-50%);width:min(900px,calc(100% - 48px));display:flex;gap:20px;align-items:flex-start;padding:16px 26px 16px 16px;box-sizing:border-box;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:bmAbre .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes bmAbre{from{opacity:0;transform:translate(-50%,14px)}}
+#bar .bmEn[hidden]{display:none}
+#bar .bmEnFoto{flex:none;width:132px;height:132px;border-radius:6px;background:#1a120a 50% 22%/150% no-repeat;box-shadow:0 0 0 1px rgba(217,184,108,.6),0 0 0 4px rgba(13,9,6,.9),0 0 0 5px rgba(217,184,108,.3)}
+#bar .bmEnDer{flex:1;min-width:0}
+#bar .bmEnN b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bm-oro)}
+#bar .bmEnN i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+#bar .bmEnTxt{margin:8px 0 4px;min-height:2.8em;font:21px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#bar .bmEnOpc{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}
+#bar .bmTin{all:unset;cursor:pointer;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.5);font:18px/1.2 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#bar .bmTin:hover,#bar .bmTin:focus-visible{color:#f3dc9a;border-bottom-color:#f3dc9a}
+#bar.en .bmGlobo{opacity:0;pointer-events:none}
+@media (max-height:520px){
+ #bar .bmBack{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px}
+ #bar .bmEn{padding:8px 14px 8px 8px;gap:12px}#bar .bmEnFoto{width:64px;height:64px}#bar .bmEnTxt{font-size:16px;min-height:2.4em}#bar .bmBrand{display:none}
+}
+@media (prefers-reduced-motion:reduce){#bar .bmFx{animation:none}#bar .bmImg,#bar .bmLab,#bar .bmGlobo,#bar .bmZ image{transition:none}#bar .bmEn{animation:none}}
