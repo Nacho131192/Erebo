@@ -20,9 +20,11 @@
    API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
    Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
 const RTG=(()=>{
-const VERSION=8;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
+const VERSION=9;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
                       7: 18 piezas grandes y 10 suelos más; cada barrio elige su suelo entre los de su tema (2026-12-07)
-                      8: una AMBIENTACIÓN por zona con pocos suelos de claridad parecida; sin manchas de papel frío sueltas (2026-12-09) */
+                      8: una AMBIENTACIÓN por zona con pocos suelos de claridad parecida; sin manchas de papel frío sueltas (2026-12-09)
+                      9: la campaña puede fijar la ambientación y los temas (genera(s,{ambiente,temas})); tema «pueblo» y tres ambientaciones nuevas;
+                         sin esas opciones, los mapas salen igual que en la 8 (2026-12-12) */
 const CELDA=480,COLS=30,FILAS=20,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
 const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
 const ANCHO_CAMINO=150;
@@ -142,9 +144,26 @@ const BLOQUES=[
   {tomar:[480,480]}),
  B("templo",2,2,[[80,80,320,40],[560,80,320,40],[80,840,320,40],[560,840,320,40],[80,80,40,320],[80,560,40,320],[840,80,40,320],[840,560,40,320]],
   [[250,250,28,null,"columna"],[710,250,28,null,"columna"],[250,710,28,null,"columna"],[710,710,28,null,"columna"],[480,300,28,"altar"]],
-  {aguantar:[480,540]})
+  {aguantar:[480,540]}),
+ /* la campaña (2026-12-12): en el pueblo sin nombre, la plaza y el templo se cambian por la era y la plazuela del pozo (sin muros ni columnas) */
+ B("era",2,2,[],[[300,300,32,"heno"],[680,290,18,"espantapajaros"],[290,680,32,"carro"],[680,680,32,"heno"]],{tomar:[480,480]}),
+ /* piezas del pueblo que eligió Nacho (2026-12-12); las que tienen variantes (VARIAS) sacan una al azar */
+ B("pajar-b",1,1,[],[[240,230,50,"pajar"],[110,385,30,"heno"],[385,390,24,"barriles"]]),
+ B("taller-b",1,1,[],[[240,230,50,"taller"],[110,110,30,"lena"],[385,385,24,"barriles"]]),
+ B("huerto-p",1,1,[],[[240,230,45,"huerto-pueblo"],[105,395,30,"cerca"],[390,110,36,"tendedero"]]),
+ B("tendedero-b",1,1,[[160,140,160,110,"CASA"]],[[300,370,36,"tendedero"],[110,385,30,"cerca"]]),
+ B("pozo-p",1,1,[],[[240,240,34,"pozo-pueblo"],[110,110,30,"cerca"],[385,385,26,"tinajas"]]),
+ /* EL BOSQUE (misión 2, 2026-12-12): bosque de verdad, casi sin casas. Con las piezas que eligió Nacho (las tres versiones de cada una, VARIAS) */
+ B("espesura",1,1,[],[[150,150,28,"arbol-grande"],[340,170,26,"arbol-grande-musgo"],[230,350,22,"helechos"],[400,390,20,"roble-verde"]]),
+ B("claro",1,1,[],[[120,120,20,"flores"],[380,380,22,"helechos"],[360,120,22,"roca-musgo-verde"]]),
+ B("raices-b",1,1,[],[[240,240,32,"raices"],[110,380,26,"tronco-caido"],[380,120,22,"helechos"]]),
+ B("helechal",1,1,[],[[160,180,22,"helechos"],[330,300,22,"helechos"],[200,390,20,"flores"],[390,110,22,"arbol-grande-musgo"]]),
+ B("sendero-b",1,1,[],[[100,240,28,"arbol-grande"],[380,240,26,"arbol-grande-musgo"],[100,410,24,"tronco-caido"],[380,70,20,"helechos"]]),
+ B("claro-estandarte",2,2,[],[[250,250,28,"arbol-grande"],[710,250,26,"arbol-grande-musgo"],[250,710,22,"helechos"],[710,710,22,"roca-musgo-verde"],[140,480,24,"tronco-caido"]],{tomar:[480,480]}),
+ B("claro-totem",2,2,[],[[480,330,26,"totem-culto"],[250,250,28,"arbol-grande"],[710,250,26,"arbol-grande-musgo"],[250,720,22,"helechos"],[710,720,30,"raices"]],{aguantar:[480,580]}),
+ B("plazuela",2,2,[],[[480,380,34,"pozo-pueblo"],[250,250,24,"barriles"],[710,250,30,"tinajas"],[250,720,30,"lena"],[710,720,28,"arbusto"]],{aguantar:[480,580]})
 ];
-const MISION={plaza:1,templo:1};
+const MISION={plaza:1,templo:1,era:1,plazuela:1,"claro-estandarte":1,"claro-totem":1};
 /* temas de barrio: peso de cada bloque y cuántas celdas se quedan de campo abierto */
 /* s: piezas sueltas que se esparcen por el campo abierto de ese barrio */
 const TEMAS={
@@ -161,11 +180,32 @@ const TEMAS={
  campo:{campo:.6,b:{atalaya:1,"muro-roto":1,campamento:1,huerto:1,arboleda:3,pinar:3,granja:1,molino:1.5,noria:1,granero:1,charca:2.5,vigia:1,coloso:1,vivac:1},
   s:[["arbol-otono",24],["arbol-seco",22],["pino",20],["arbusto",28],["matorral",26],["juncos",20],["tocon",24],["roca-musgo",30],["penasco",30],["sauce",45],["arbol-retorcido",28]]},
  ruinas:{campo:.2,b:{casa:1,esquina:2,"muro-roto":2,columnata:1,nave:1,muralla:1,atalaya:1,santuario:1,fortin:1,ruptura:2,arboleda:1,obelisco:2.5,arco:2,coloso:2.5,cuervos:1},
-  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26],["obelisco",30],["cabeza-gigante",60],["arco-hiedra",50]]}};
+  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26],["obelisco",30],["cabeza-gigante",60],["arco-hiedra",50]]},
+ /* la campaña (2026-12-12, Nacho): EL PUEBLO SIN NOMBRE, final de la misión 1. Muchas casas y cosas de pueblo; sin camposantos, campamentos,
+    templos ni ruinas. No sale en el sorteo normal (TEMAS_SORTEO): solo cuando se pide (RTG.genera(s,{temas:["pueblo"]})).
+    plazas: los bloques que sustituyen a la plaza y al templo. Las piezas propias del pueblo (casas, tendedero…) llegan con la Tarea 2 del plan. */
+ pueblo:{campo:.1,plazas:["era","plazuela"],casas:["casa-adobe-1","casa-adobe-2","casa-adobe-3","casa-paja-1","casa-paja-2","casa-paja-3","casa-dos-plantas-1","casa-dos-plantas-2","casa-dos-plantas-3","casa-abierta"],
+  b:{casa:4,"casas-v":3,"tendedero-b":3,"pajar-b":2,"taller-b":2,"huerto-p":2.5,"pozo-p":1.5,granja:1.5,granero:1,mercadillo:1,fuente:.8,fragua:.8,molino:.6,botica:.6},
+  s:[["cerca",30],["heno",32],["tinajas",30],["lena",30],["barriles",24],["tendedero",36],["arbusto",28]]},
+ /* EL BOSQUE DE ERYN (misión 2, Nacho: «bosque de verdad»): claros, sendas, arboledas, raíces; ningún bloque con casas */
+ bosque:{campo:.3,plazas:["claro-estandarte","claro-totem"],
+  b:{espesura:4,claro:2,"raices-b":2,helechal:2,"sendero-b":2,arboleda:1.5,pinar:2,charca:1,cuervos:1,vigia:.8,vivac:.8},
+  s:[["arbol-grande",28],["arbol-grande-musgo",26],["roble-verde",26],["helechos",22],["tronco-caido",26],["flores",20],["roca-musgo-verde",28]]}};
+/* piezas con varias versiones pintadas (<pieza>-1 … -n): cada vez que sale una se elige cuál */
+const VARIAS={pajar:3,taller:3,"huerto-pueblo":3,tendedero:3,"arbol-frondoso":3,"roble-verde":3,seto:3,flores:3,"roca-musgo-verde":3,
+ /* misión 2, el bosque de Eryn (Nacho: «puede usarse los 3») */
+ "arbol-grande":3,"arbol-grande-musgo":3,raices:3,helechos:3,"tronco-caido":3,"totem-culto":3,"estandarte-culto":3,"campamento-cartografos":3};
+const variante=(p,az)=>VARIAS[p]?p+"-"+(1+Math.floor(az()*VARIAS[p])):p;
+/* LO VERDE (campaña, 2026-12-12): en las ambientaciones verdes, los árboles de otoño, los matorrales y las rocas se cambian por sus versiones
+   verdes (las eligió Nacho). Con «verde» < 1, solo esa parte. No toca la planta: solo el dibujo de cada pieza. */
+const VERDE={"arbol-otono":["arbol-frondoso","roble-verde"],"arbol-seco":["arbol-frondoso"],matorral:["seto"],arbusto:["seto","flores"],"roca-musgo":["roca-musgo-verde"]};
+const TEMAS_SORTEO=["aldea","camposanto","murallas","templos","campamento","campo","ruinas"];   /* los de siempre, en su orden (no cambia ningún mapa de antes) */
 /* SUELO por barrio (2026-12-06, Nacho: «que no sea todo tan gris»). Baldosas en src/img/rt/suelos/<suelo>-1.jpg y -2.jpg; los pinta rt-pintura.js
    encima del papel frío, con los bordes difuminados. La plaza va empedrada y el templo enlosado; alguna celda suelta se queda en papel frío. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",
- "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"];   /* 2026-12-07: diez más */
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos",   /* 2026-12-07: diez más */
+ "prado","prado-flores","trebol","mantillo"];   /* 2026-12-12, la campaña: los prados de las zonas verdes y el mantillo del bosque de Eryn */
+const N_BASE=17;   /* los suelos de antes: una zona que no usa los nuevos lleva la lista de siempre (m.suelo.tipos), igual que antes */
 /* AMBIENTACIÓN (2026-12-09; Nacho: «demasiados cambios de color bruscos… que todos tengan una ambientación similar»).
    Cada zona sortea UNA ambientación; dentro de ella cada tema tiene uno o dos suelos y la zona fija UNO por tema (todos los barrios de ese tema igual).
    Los suelos de cada ambientación tienen una claridad parecida (medida en las baldosas: ceniza 86, musgo 88, ciénaga 90, charcos 100, barro 129,
@@ -176,11 +216,22 @@ const AMBIENTES={
  seca:   {nombre:"Tierra seca",peso:3,p:"adoquin",t:"losas",i:"tierra",
           aldea:["tierra"],campo:["hierba","grava"],camposanto:["grava","hierba"],murallas:["losas"],templos:["adoquin","losas"],campamento:["tierra","grava"],ruinas:["ruptura"]},
  otono:  {nombre:"Otoño",peso:3,p:"grava",t:"mosaico",i:"rastrojo",
-          aldea:["rastrojo","barro"],campo:["hojarasca","rastrojo"],camposanto:["hojarasca"],murallas:["grava","tablas"],templos:["mosaico"],campamento:["barro","tablas"],ruinas:["barro","grava"]},
+          aldea:["rastrojo","barro"],campo:["hojarasca","rastrojo"],camposanto:["hojarasca"],murallas:["grava","tablas"],templos:["mosaico"],campamento:["barro","tablas"],ruinas:["barro","grava"],bosque:["hojarasca"]},
  helada: {nombre:"Helada",peso:1.5,p:"grava",t:"sillar-runas",i:"nieve",
           aldea:["nieve","grava"],campo:["nieve"],camposanto:["nieve","sillar-runas"],murallas:["sillar-runas"],templos:["grava","sillar-runas"],campamento:["grava","tablas"],ruinas:["ruptura","sillar-runas"]},
  sombria:{nombre:"Ciénaga sombría",peso:2,p:"charcos",t:"sillar-runas",i:"barro",
-          aldea:["charcos","barro"],campo:["musgo","cienaga"],camposanto:["musgo","cienaga"],murallas:["sillar-runas","charcos"],templos:["charcos","sillar-runas"],campamento:["barro","ceniza"],ruinas:["ceniza"]}};
+          aldea:["charcos","barro"],campo:["musgo","cienaga"],camposanto:["musgo","cienaga"],murallas:["sillar-runas","charcos"],templos:["charcos","sillar-runas"],campamento:["barro","ceniza"],ruinas:["ceniza"],
+          pueblo:["charcos","barro"],bosque:["musgo","cienaga"]},
+ /* la campaña (2026-12-12, Nacho): la carta va del verde al gris por columnas. Peso 0: no salen en el sorteo normal, solo cuando se piden.
+    Los suelos de prado (prado, prado-flores, trébol) se pintan en la Tarea 2; mientras no estén en SUELOS, se pinta «hierba» (SUSTITUTO). */
+ verde:  {nombre:"Campo verde",peso:0,verde:1,p:"adoquin",t:"losas",i:"tierra",
+          aldea:["prado","tierra"],campo:["prado","prado-flores","trebol"],camposanto:["hierba"],murallas:["grava"],templos:["adoquin"],campamento:["tierra"],ruinas:["hierba","grava"],pueblo:["tierra"],bosque:["prado","mantillo"]},
+ "verde-otono":{nombre:"Verde y ocre",peso:0,verde:.5,p:"grava",t:"losas",i:"rastrojo",
+          aldea:["rastrojo","tierra"],campo:["hierba","prado"],camposanto:["hojarasca"],murallas:["grava"],templos:["losas"],campamento:["tierra"],ruinas:["grava"],pueblo:["rastrojo"],bosque:["mantillo","prado"]},
+ "otono-apagado":{nombre:"Otoño apagado",peso:0,p:"grava",t:"sillar-runas",i:"barro",
+          aldea:["barro"],campo:["hojarasca","rastrojo"],camposanto:["barro"],murallas:["grava"],templos:["sillar-runas"],campamento:["barro"],ruinas:["grava","barro"],pueblo:["barro","rastrojo"],bosque:["mantillo","barro"]}};
+const SUSTITUTO={};   /* 2026-12-12: los prados ya están pintados (los eligió Nacho); aquí iría el suelo de reserva de uno que aún no lo esté */
+const suelo=n=>SUELOS.includes(n)?n:SUSTITUTO[n]||"hierba";
 const CASAS=["casa-piedra","casa-madera","casa-teja","casa-entramado","cobertizo"];
 const SUELTAS=[["penasco",30],["roca-musgo",30],["escombros",28],["losa",34],[null,22],[null,34],["menhir",24],["columna-tumbada",32]];
 const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44],
@@ -190,11 +241,11 @@ const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["car
 function libre(P,cx,cy,w,h){if(cx<0||cy<0||cx+w>P.C||cy+h>P.F)return false;for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)if(P.oc[y*P.C+x])return false;return true}
 function ocupa(P,cx,cy,w,h,v){for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)P.oc[y*P.C+x]=v}
 /* pone un bloque en el mundo: volteado (vx, vy) y movido hasta ±20 dentro de su caja */
-function pon(m,b,cx,cy,az,deco){
+function pon(m,b,cx,cy,az,deco,casas){
  const W=b.w*CELDA,H=b.h*CELDA,vx=az()<.5,vy=az()<.5,ox=cx*CELDA+entre(az,-20,20),oy=cy*CELDA+entre(az,-20,20);
  const X=(x,w)=>ox+(vx?W-x-(w||0):x),Y=(y,h)=>oy+(vy?H-y-(h||0):y);
- for(const w of b.m){const r=[X(w[0],w[2]),Y(w[1],w[3]),w[2],w[3]];if(w[4])r.push(w[4]==="CASA"?elige(deco,CASAS):w[4]);m.muros.push(r)}
- for(const o of b.o){const q={x:X(o[0]),y:Y(o[1]),r:o[2],asp:o[4]||"roca"};if(o[3])q.pieza=o[3];m.obstaculos.push(q)}
+ for(const w of b.m){const r=[X(w[0],w[2]),Y(w[1],w[3]),w[2],w[3]];if(w[4])r.push(w[4]==="CASA"?elige(deco,casas||CASAS):w[4]);m.muros.push(r)}
+ for(const o of b.o){const q={x:X(o[0]),y:Y(o[1]),r:o[2],asp:o[4]||"roca"};if(o[3])q.pieza=variante(o[3],deco);m.obstaculos.push(q)}
  const a={};for(const k in b.a)a[k]=[X(b.a[k][0]),Y(b.a[k][1])];return a}
 const centro=(cx,cy)=>[cx*CELDA+CELDA/2,cy*CELDA+CELDA/2];
 /* distancia de un punto a una polilínea */
@@ -205,7 +256,7 @@ function aCamino(x,y,L){let d=1e9;for(const c of L){const p=c.p;for(let i=1;i<p.
 const nBarrios=(C,F)=>Math.max(7,Math.min(16,Math.round(C*F/40))),paso=(C,F)=>Math.sqrt(C*F/nBarrios(C,F));   /* paso: lado medio de un barrio, en celdas */
 function barrios(sem,P){const az=flujo(sem,"barrios"),C=P.C,F=P.F,sd=[],K=nBarrios(C,F),sep=paso(C,F)*.75;
  for(let t=0;t<3000&&sd.length<K;t++){const x=entre(az,1,C-2),y=entre(az,1,F-2);if(sd.every(s=>Math.hypot(s[0]-x,s[1]-y)>=sep))sd.push([x,y])}
- const temas=baraja(az,Object.keys(TEMAS));
+ const temas=baraja(az,(P.temasOp||TEMAS_SORTEO).slice());   /* baraja desordena en su sitio: siempre una copia */
  P.barrio=new Array(C*F);P.temas=sd.map((s,i)=>temas[i%temas.length]);P.semillas=sd;
  for(let y=0;y<F;y++)for(let x=0;x<C;x++){let mj=1e9,bi=0;sd.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-y)+az()*1.3;if(d<mj){mj=d;bi=i}});P.barrio[y*C+x]=bi}}
 
@@ -228,8 +279,11 @@ function caminos(sem,P,m,nodos){const az=flujo(sem,"caminos"),C=P.C,F=P.F,coste=
   for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n++){const a=p[n],b=p[n+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
   m.caminos.push({w:ANCHO_CAMINO,p:p.map(v=>[Math.round(v[0]),Math.round(v[1])])})}}
 
-function planta(sem,m,C,F){
+/* op (la campaña, 2026-12-12): {ambiente, temas}. Sin ellas, todo exactamente como antes */
+function planta(sem,m,C,F,op){
  const az=flujo(sem,"planta"),deco=flujo(sem,"decorado"),P={C,F,oc:new Array(C*F).fill(0),esCamino:new Uint8Array(C*F)},usos={},lista=[];
+ const TO=op&&Array.isArray(op.temas)?op.temas.filter(t=>TEMAS[t]):[];if(TO.length)P.temasOp=TO;
+ const PZ=TO.length&&TO.every(t=>TEMAS[t].plazas)?TEMAS[TO[0]].plazas:["plaza","templo"];   /* los bloques de la plaza y del templo */
  /* inicio a la izquierda; la salida en una celda vecina (se vuelve a ella al acabar) */
  const fi=entre(az,2,F-3);ocupa(P,0,fi,1,1,"inicio");
  const fs=fi+(az()<.5?-1:1);ocupa(P,0,fs,1,1,"salida");
@@ -238,9 +292,9 @@ function planta(sem,m,C,F){
  /* la plaza, lejos (último cuarto); el templo, por el medio y separado de la plaza */
  const anc={},rango=(a,b)=>{const l=[];for(let x=a;x<=b;x++)for(let y=0;y<=F-2;y++)l.push([x,y]);return l};
  const pc=baraja(az,rango(Math.round(C*.72),C-2)).find(c=>libre(P,c[0],c[1],2,2));
- ocupa(P,pc[0],pc[1],2,2,"plaza");lista.push(["plaza",pc[0],pc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="plaza"),pc[0],pc[1],az,deco));
+ ocupa(P,pc[0],pc[1],2,2,"plaza");lista.push([PZ[0],pc[0],pc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id===PZ[0]),pc[0],pc[1],az,deco));
  const tc=baraja(az,rango(Math.round(C*.33),Math.round(C*.58))).find(c=>libre(P,c[0],c[1],2,2)&&Math.abs(c[0]-pc[0])+Math.abs(c[1]-pc[1])>=4);
- ocupa(P,tc[0],tc[1],2,2,"templo");lista.push(["templo",tc[0],tc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="templo"),tc[0],tc[1],az,deco));
+ ocupa(P,tc[0],tc[1],2,2,"templo");lista.push([PZ[1],tc[0],tc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id===PZ[1]),tc[0],tc[1],az,deco));
  barrios(sem,P);
  /* nodos de los caminos: el inicio, una celda pegada a la plaza y otra al templo, y el centro de cada barrio */
  const pegada=c=>{const l=[];for(let y=c[1]-1;y<=c[1]+2;y++)for(let x=c[0]-1;x<=c[0]+2;x++){if(x<0||y<0||x>=C||y>=F)continue;if(x>=c[0]&&x<=c[0]+1&&y>=c[1]&&y<=c[1]+1)continue;if(!P.oc[y*C+x])l.push(y*C+x)}return elige(az,l)};
@@ -255,10 +309,10 @@ function planta(sem,m,C,F){
   /* caben los bloques de su tema; se prefieren los menos usados, para que no se repita siempre el mismo */
   const caben=BLOQUES.filter(b=>!MISION[b.id]&&T.b[b.id]&&libre(P,cx,cy,b.w,b.h));if(!caben.length){P.oc[i]="campo";campo.push([cx,cy]);continue}
   const b=porPeso(az,caben,b=>T.b[b.id]*(b.w*b.h>1?1.4:1)/(1+(usos[b.id]||0)*.35));
-  usos[b.id]=(usos[b.id]||0)+1;ocupa(P,cx,cy,b.w,b.h,b.id);lista.push([b.id,cx,cy,b.w,b.h]);pon(m,b,cx,cy,az,deco)}
+  usos[b.id]=(usos[b.id]||0)+1;ocupa(P,cx,cy,b.w,b.h,b.id);lista.push([b.id,cx,cy,b.w,b.h]);pon(m,b,cx,cy,az,deco,T.casas)}
  /* campo: unas pocas piezas sueltas; orilla de los caminos: alguna cosa abandonada, sin pisar el camino */
  const suelta=(x,y,s)=>{if(m.obstaculos.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+s[1]+90))return;if(aCamino(x,y,m.caminos)<ANCHO_CAMINO/2+s[1]+30)return;
-  const q={x,y,r:s[1],asp:"roca"};if(s[0])q.pieza=s[0];m.obstaculos.push(q)};
+  const q={x,y,r:s[1],asp:"roca"};if(s[0])q.pieza=variante(s[0],deco);m.obstaculos.push(q)};
  for(const[cx,cy]of campo){const T=TEMAS[P.temas[P.barrio[cy*C+cx]]],L=deco()<.75&&T.s?T.s:SUELTAS,n=entre(deco,1,3);for(let k=0;k<n;k++)suelta(cx*CELDA+entre(deco,90,390),cy*CELDA+entre(deco,90,390),elige(deco,L))}
  for(let k=0;k<C*F;k++)if(P.oc[k]==="camino"&&deco()<.45){const cx=k%C,cy=k/C|0;suelta(cx*CELDA+elige(deco,[70,410]),cy*CELDA+elige(deco,[70,410]),elige(deco,ORILLA))}
  /* el claro del Heraldo: la celda de campo más céntrica (lejos del inicio); si no hay, el centro del mapa */
@@ -267,10 +321,14 @@ function planta(sem,m,C,F){
  m.obstaculos=m.obstaculos.filter(o=>Math.hypot(o.x-anc.jefe[0],o.y-anc.jefe[1])>o.r+130);
  m.barrios=P.semillas.map((s,i)=>({tema:P.temas[i],celda:s}));
  /* suelo de cada celda: índice en m.suelo.tipos, o -1 = papel frío (flujo propio: no cambia la planta) */
- const az2=flujo(sem,"suelo"),c=new Array(C*F),amb=porPeso(az2,Object.keys(AMBIENTES),k=>AMBIENTES[k].peso),A=AMBIENTES[amb],de={};
- for(const t of Object.keys(TEMAS))de[t]=SUELOS.indexOf(elige(az2,A[t]));
+ /* la ambientación se sortea entre las de peso > 0; la campaña la puede fijar (op.ambiente) */
+ const az2=flujo(sem,"suelo"),c=new Array(C*F),sorteo=porPeso(az2,Object.keys(AMBIENTES).filter(k=>AMBIENTES[k].peso>0),k=>AMBIENTES[k].peso),
+  amb=op&&op.ambiente&&AMBIENTES[op.ambiente]?op.ambiente:sorteo,A=AMBIENTES[amb],de={};
+ for(const t of Object.keys(TEMAS))de[t]=SUELOS.indexOf(suelo(elige(az2,A[t]||A.aldea)));
  for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=SUELOS.indexOf(o==="plaza"?A.p:o==="templo"?A.t:o==="inicio"||o==="salida"?A.i:null);if(c[k]<0)c[k]=de[P.temas[P.barrio[k]]]}
- m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c,ambiente:A.nombre};
+ m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(0,c.some(v=>v>=N_BASE)?SUELOS.length:N_BASE),c,ambiente:A.nombre};
+ /* lo verde: con su propio flujo, después de todo (no cambia nada de lo anterior) */
+ if(A.verde){const az3=flujo(sem,"verde");for(const o of m.obstaculos)if(o.pieza&&VERDE[o.pieza]&&az3()<A.verde)o.pieza=variante(elige(az3,VERDE[o.pieza]),az3)}
  return{anc,lista}}
 
 /* ---------- comprobación ---------- */
@@ -316,11 +374,11 @@ function comprueba(m){
  return{ok:!fallos.length,fallos,suelo:libres/R.g.length,conectado,R,v}}
 
 /* ---------- puntos de la misión (solo donde se llega) ---------- */
-function puntos(sem,m,R,v,anc){
+function puntos(sem,m,R,v,anc,extra){
  const pts=[];
  /* casillas a las que se llega y con hueco alrededor (no pegadas a un muro) */
  for(let j=3;j<R.ch-3;j+=2)for(let i=3;i<R.cw-3;i+=2){let ok=1;for(let dj=-2;dj<=2&&ok;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di]){ok=0;break}if(ok)pts.push([(i+.5)*RES|0,(j+.5)*RES|0])}
- const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe],zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
+ const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe].concat(extra||[]),zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
  const lejos=(p,sep,ini)=>Math.hypot(p[0]-m.inicio[0],p[1]-m.inicio[1])>=ini&&usados.every(u=>Math.hypot(u[0]-p[0],u[1]-p[1])>=sep)&&zonas.every(z=>Math.hypot(z[0][0]-p[0],z[0][1]-p[1])>=z[1]);
  /* uno al azar a «sep» de todo lo usado y a «ini» del inicio; r: con un círculo despejado alrededor (zonas de tomar o aguantar) */
  /* con(nombre): otro «toma» con su propio flujo (los guardias), que respeta lo ya usado */
@@ -335,7 +393,7 @@ function puntos(sem,m,R,v,anc){
  const cerca=(x,y)=>{const i0=Math.floor(x/RES),j0=Math.floor(y/RES);for(let k=0;k<120;k++){let mej=null,md=1e9;
   for(let j=j0-k;j<=j0+k;j++){const borde=j===j0-k||j===j0+k;for(let i=i0-k;i<=i0+k;i+=borde?1:2*k||1){if(!hueco(i,j))continue;const q=[(i+.5)*RES|0,(j+.5)*RES|0],d=Math.hypot(q[0]-x,q[1]-y);if(d<md){md=d;mej=q}}}
   if(mej)return mej}return pts[0]};
- return{toma,lejanos,cerca,con:nombre=>hazToma(flujo(sem,nombre))}}
+ return{toma,lejanos,cerca,pts,con:nombre=>hazToma(flujo(sem,nombre))}}
 
 /* ---------- guardias (2026-12-07) ----------
    Grupos dormidos desde el principio (los despierta rt-ia.js al ver al héroe o al recibir un golpe). Quietos: en el estandarte, el templo
@@ -367,10 +425,10 @@ function guardias(sem,m,P,anc){
  return L}
 
 /* ---------- la zona entera ---------- */
-function intento(sem,id,C,F){
+function intento(sem,id,C,F,op){
  const m={id,nombre:"Ruinas del Muro",lema:"Zona nueva en cada salida",ruptura:"muro",tam:[C*CELDA,F*CELDA],
   muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[],guardias:[]};
- const{anc,lista}=planta(sem,m,C,F);m.bloques=lista;
+ const{anc,lista}=planta(sem,m,C,F,op);m.bloques=lista;
  /* la PRINCIPAL de hoy */
  m.objetivos.push({id:"estandarte",mision:"principal",tipo:"tomar",x:anc.tomar[0],y:anc.tomar[1],r:75,seg:5,asp:"estandarte",texto:"Arranca la bandera del estandarte borrado"});
  m.objetivos.push({id:"templo",mision:"principal",tipo:"aguantar",tras:"estandarte",x:anc.aguantar[0],y:anc.aguantar[1],r:172,seg:20,texto:"Resiste en el templo",
@@ -394,12 +452,22 @@ function intento(sem,id,C,F){
  m.guardias=guardias(sem,m,P,anc);   /* al final y con sus flujos: no cambia nada de lo de antes */
  return{m,c:comprueba(m)}}
 
+/* SITIOS de una zona ya hecha (la campaña, 2026-12-12): para poner objetivos nuevos donde se llega, lejos de la salida, del estandarte, del templo,
+   del claro del jefe, de los cofres y de los encargos. Devuelve {toma(sep,ini,r,cand), lejanos, cerca}, como los puntos de la misión. */
+function sitios(m,sem){const c=comprueba(m),O=m.objetivos||[],e=O.find(o=>o.id==="estandarte"),t=O.find(o=>o.id==="templo"),j=m.jefe;
+ const cen=[m.tam[0]/2,m.tam[1]/2],anc={tomar:e?[e.x,e.y]:cen,aguantar:t?[t.x,t.y]:cen,jefe:j?[j.x,j.y]:cen},ex=(m.cofres||[]).slice();
+ for(const k in m.encargos||{}){const q=m.encargos[k];if(q.x!=null)ex.push([q.x,q.y]);if(q.puntos)for(const p of q.puntos)ex.push(p)}
+ /* lejos de los bordes (300): que no queden debajo de los rótulos ni pegados al filo del mapa */
+ const P=puntos(sem>>>0,m,c.R,c.v,anc,ex),B=300,dentro=p=>p[0]>=B&&p[1]>=B&&p[0]<=m.tam[0]-B&&p[1]<=m.tam[1]-B,
+  inter=P.pts.filter(dentro),lej=P.lejanos.filter(dentro);
+ return{toma:(sep,ini,r,cand)=>P.toma(sep,ini,r,cand||inter),lejanos:lej.length?lej:P.lejanos,cerca:P.cerca,pts:inter}}
+
 /* Genera la zona de una semilla. Si un intento no pasa la comprobación, prueba con la semilla derivada siguiente (hasta 30). */
 function genera(semilla,op){
  const s=semilla>>>0,C=Math.max(10,(op&&op.cols)||COLS),F=Math.max(6,(op&&op.filas)||FILAS),id="zona-"+s+(C!==COLS||F!==FILAS?"-"+C+"x"+F:"");let r=null;
- for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
+ for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F,op);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
  r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:30,fallos:r.c.fallos};return r.m}
 
-return{VERSION,ENCARGOS,PRINCIPAL,genera,choque,compatibles,
+return{VERSION,ENCARGOS,PRINCIPAL,genera,sitios,choque,compatibles,
  /* detalle: devuelve también la rejilla (R) y lo que se alcanza desde el inicio (v), para el visor de semillas */
  comprueba:(m,detalle)=>{const c=comprueba(m);return detalle?c:{ok:c.ok,fallos:c.fallos,suelo:c.suelo,conectado:c.conectado}},azarDe,mezcla}})();

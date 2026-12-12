@@ -38,7 +38,9 @@ function inicia(est,id,f){
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
  est.esp={cols,fil,cab:new Int32Array(cols*fil),sig:new Int32Array(256)};
- RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);
+ RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);if(typeof RTOL!=="undefined")RTOL.inicia(est);
+ est.aliado=null;if(est.aliadoCfg&&typeof RTAL!=="undefined")RTAL.inicia(est,est.aliadoCfg);
+ if(typeof RTPO!=="undefined")RTPO.inicia(est);   /* la campaña: el portador del corazón (rt-portador.js) */   /* la campaña: Orwen (rt-aliado.js) */   /* la campaña: el Olvido negro (rt-olvido.js) */
  if(m.brecha)RTBR.inicia(est)}   /* la Brecha (2026-12-11): otro director, solo si el mapa lo trae (rt-brecha.js) */
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
@@ -81,11 +83,13 @@ function paso(est,dt,ent){
  h.px=h.x;h.py=h.y;h.pang=h.ang;cam.px=cam.x;cam.py=cam.y;
  /* entrada: en diagonal no se corre más */
  let ix=ent?ent.x:0,iy=ent?ent.y:0;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
- const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst);   /* kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
+ const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst)*(h.enraizado>0?RTR.PORTADOR.raices.k:1);if(h.enraizado>0)h.enraizado-=dt;   /* enraizado: las raíces del portador y la bestia de raíz (misión 2) · kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
- RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
+ RTI.paso(est,dt);empuja(est);
+ /* misión 2: la primera vez que se ve un cartógrafo borrado, una línea de la narración (docs/mision-2.md) */
+ if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;

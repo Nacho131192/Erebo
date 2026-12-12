@@ -6,7 +6,11 @@
    opciones del motor (localStorage psn-rt-v1, solo lectura). Los navegadores no dejan sonar nada antes de un gesto: por eso la intro
    espera a que el jugador pulse «Comenzar».
    No se enseña con ?sinintro en la dirección (pruebas y capturas) ni con el atajo #exped de las pruebas del motor.
-   API: INTRO.show() · INTRO.salta(). */
+   LA CAMPAÑA (2026-12-12, Nacho): la intro YA NO sale al abrir el juego (abre en el hub); se ve al empezar la misión 1 por primera vez, entera,
+   y desde la segunda con «Saltar». Ahora reproduce GUIONES de cinemática (la intro es «m1-inicio»; el final de la misión 1, «m1-fin»).
+   Cada escena: [lámina, frase1, frase2]. Lámina: número (e<n>.jpg) o nombre (<nombre>.jpg); con una segunda lámina de reserva
+   ([nombre, reserva]) si la primera todavía no está pintada.
+   API: INTRO.show(id,{saltar,alFin}) · INTRO.salta() · INTRO.GUIONES. saltar:false = sin «Saltar» ni Escape; alFin() al acabar o al saltar. */
 const INTRO=(()=>{
 const ESCENAS=[
  [1,"Hubo un tiempo en que los Primordiales respondían.","Eran siete, y el mundo tenía forma porque ellos la sostenían."],
@@ -18,8 +22,35 @@ const ESCENAS=[
  [7,"De lo que se olvida queda algo. Camina. No tiene rostro.","Los llamamos Borrados."],
  [8,"Y alguien los guía: un heraldo con una hoz.","Anuncia a quien aguarda en el umbral."],
  [9,"El Filo busca gente que cruce la Puerta y vuelva. Que recuerde.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* textos de «m1-fin»: propuesta de Claude; Nacho los revisa al verlos */
+const GUIONES={
+ "m1-inicio":{escenas:ESCENAS,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
+ "m1-fin":{escenas:[
+   [["m1-fin-1","e9"],"El Heraldo se desvanece. En el polvo queda un diario abierto.","La última página no está en blanco: es un camino."],
+   [["m1-fin-2","e5"],"El camino lleva al bosque de Eryn.","Alguien lo dibujó para que no se olvidara."]],
+  titulo:"El pueblo vacío",sub:"Misión 1 · cumplida",boton:"Volver a Varek’s Hold"},
+ /* MISIÓN 2 (2026-12-12): textos de Claude a partir de docs/mision-2.md (prólogo y finales); Nacho los revisa. Láminas de reserva hasta que elija las suyas */
+ "m2-inicio":{escenas:[
+   [["m2-inicio-1",5],"El diario no se ha borrado. Su última página dibuja un camino que cruza el bosque de Eryn.","Al final del trazo, alguien pintó un círculo vacío."],
+   [["m2-inicio-2",6],"A vuestra espalda, la hierba pierde el color. Después, el sitio.","El Olvido ha encontrado el rastro."],
+   [["m2-inicio-3",3],"Una fila de capuchas camina en sentido contrario, hacia la ceniza.","El primero lleva una caja de hierro contra el pecho."],
+   [["m2-inicio-4",9],"En el límite de la Senda os espera una mujer con un bastón de caminante.","En la capa, el emblema del Muro. Ella no sabe qué es."]],
+  titulo:"El camino de las raíces",sub:"Misión 2",boton:"Entrar en el bosque"},
+ "m2-fin":{escenas:[
+   [["m2-fin-1",6],"Detrás, el bosque ya no se mueve: ha dejado de estar.","Delante, el camino sigue."],
+   [["m2-fin-2",5],"El diario de los cartógrafos pesa más de lo que debería.","Dentro, un mapa y una sola marca en tinta roja: Ceniza Mansa."],
+   [["m2-fin-3",9],"Entre vuestras manos, algo late despacio.","Orwen lo mira como a alguien que la ha llamado por su nombre."]],
+  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"},
+ "m2-fin-sin":{escenas:[
+   [["m2-fin-1",6],"Detrás, el bosque ya no se mueve: ha dejado de estar.","Delante, el camino sigue."],
+   [["m2-fin-2",5],"El diario de los cartógrafos pesa más de lo que debería.","Dentro, un mapa y una sola marca en tinta roja: Ceniza Mansa."],
+   [["m2-fin-sin-3",9],"A vuestra espalda, en algún punto de lo borrado,","el bosque entero se inclina hacia un lugar que ya no está."]],
+  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"}};
 const SEG=4.6,LETRA=34,DIR="img/intro/";   /* segundos por frase · milisegundos por letra */
-let el=null,vez=0,capa=0,T=[],viva=false;
+let el=null,vez=0,capa=0,T=[],viva=false,G=GUIONES["m1-inicio"],OP={};
+/* la lámina de una escena: e<n>.jpg, <nombre>.jpg o, si la primera no carga, su reserva */
+const lam=v=>{const a=Array.isArray(v)?v:[v];return a.map(x=>DIR+(typeof x==="number"?"e"+x:x)+".jpg")};
+function fondo(b,v){const L=lam(v);b.style.backgroundImage=`url(${L[0]})`;if(L[1]){const im=new Image();im.onerror=()=>{b.style.backgroundImage=`url(${L[1]})`};im.src=L[0]}}
 const q=s=>el.querySelector(s);
 const luego=(f,ms)=>{const v=vez,id=setTimeout(()=>{if(v===vez)f()},ms);T.push(id);return id};
 const limpia=()=>{T.forEach(clearTimeout);T=[]};
@@ -49,36 +80,39 @@ function calla(){if(lazo){clearInterval(lazo);lazo=null}if(!AC||!MG)return;const
 /* ---------- las escenas ---------- */
 /* una frase, letra a letra (entera de golpe si el jugador pide menos movimiento) */
 function escribe(s,txt){if(REDUCE){s.textContent=txt;return}let n=0;const v=vez,id=setInterval(()=>{if(v!==vez){clearInterval(id);return}s.textContent=txt.slice(0,++n);if(n>=txt.length)clearInterval(id)},LETRA);T.push(id)}
-function escena(k){const E=ESCENAS[k];if(!E){titulo();return}
+function escena(k){const S=G.escenas,E=S[k];if(!E){titulo();return}
  const a=q("#inC"+capa),b=q("#inC"+(capa^=1)),dur=(E.length-1)*SEG+1.6,dx=(k%2?-1:1)*1.6,dy=(k%3-1)*1.1;
- b.style.backgroundImage=`url(${DIR}e${E[0]}.jpg)`;
+ fondo(b,E[0]);
  if(REDUCE)b.style.transform="none";
  else{b.style.transition="none";b.style.transform=`scale(1.02) translate(${-dx}%,${-dy}%)`;b.offsetWidth;b.style.transition=`opacity 1.6s ease, transform ${dur+2}s linear`;b.style.transform=`scale(1.1) translate(${dx}%,${dy}%)`}
  b.classList.add("on");a.classList.remove("on");q(".inNegro").classList.add("off");
  if(AC&&MG)try{soplo(AC.currentTime,1.8,.05,1500)}catch(e){}   /* un soplo al pasar de lámina */
- if(ESCENAS[k+1])new Image().src=DIR+"e"+ESCENAS[k+1][0]+".jpg";   /* la siguiente lámina, ya pedida */
+ if(S[k+1])new Image().src=lam(S[k+1][0])[0];   /* la siguiente lámina, ya pedida */
  const X=q(".inTexto");X.innerHTML="";
  E.slice(1).forEach((txt,j)=>luego(()=>{[...X.children].forEach(o=>o.classList.add("ida"));const s=document.createElement("span");X.appendChild(s);escribe(s,txt)},j*SEG*1000+900));
  luego(()=>escena(k+1),dur*1000)}
 function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
  luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
-function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=false;musica();luego(()=>escena(0),900)}
-/* fuera la intro: se funde y deja el pueblo */
+function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
+/* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
 function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
- setTimeout(()=>{el.hidden=true;el.innerHTML="";try{HUB.focus()}catch(e){}},950)}
-function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();salta()}
+ const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
+ setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
+/* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
+function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();if(OP.saltar||q("#inFin").classList.contains("on"))salta()}
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
-function show(){el=document.getElementById("intro");if(!el)return;
- if(/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash))return;
+function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
+ if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
+ G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};
  vez++;viva=false;capa=0;
  el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
-  <div class="inCentro on" id="inIni"><i>Érebo</i><button class="inBot" id="inEmpezar">Comenzar</button><button class="inLigero" data-in="salta">Saltar la introducción</button></div>
-  <div class="inCentro" id="inFin"><b>El Pueblo Sin Nombre</b><i>Érebo</i><button class="inBot" id="inEntrar" data-in="salta">Entrar en Varek’s Hold</button></div>
+  <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
+  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEntrar" data-in="salta">${G.boton}</button></div>
   <button class="inSalta" data-in="salta" hidden>Saltar ›</button>`;
  el.hidden=false;el.classList.remove("fuera");document.documentElement.classList.add("lock");
- new Image().src=DIR+"e1.jpg";
+ new Image().src=lam(G.escenas[0][0])[0];
  el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.id==="inEmpezar")empieza();else if(b.dataset.in==="salta")salta()};
  addEventListener("keydown",tecla,true);
  try{q("#inEmpezar").focus()}catch(e){}}
-return{show,salta};
+return{show,salta,GUIONES};
 })();

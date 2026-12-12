@@ -131,3 +131,8 @@
 #exped .ruPerg.quieto{animation:none}
 @keyframes ruPerg{from{opacity:0;transform:translateY(-1.2em) rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){#exped .ruPerg{animation:none}#exped .ruHer,#exped .ruTinta{transition:none}}
+
+/* la ventana de un personaje (la campaña, 2026-12-12: Orwen) */
+.ru .ruDial{left:50%;top:50%;transform:translate(-50%,-50%);width:min(46em,90vw);display:flex;gap:1.4em;align-items:flex-start}
+.ru .ruRetrato{width:13em;height:13em;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);flex:none}
+.ru .ruDialT{flex:1;min-width:0}.ru .ruDialT p{margin:.45em 0;font-style:italic;line-height:1.45}

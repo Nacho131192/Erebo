@@ -48,9 +48,23 @@ const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tum
  atalaya:[4.3,.95],obelisco:[5,.93],"arco-hiedra":[4.6,.9],santuario:[4.4,.88],alquimista:[4.4,.9],barricada:[4.3,.86],noria:[3.9,.88],
  "cabeza-gigante":[4.3,.84],sarcofago:[4.4,.86],granero:[3.8,.88],campamento:[4,.84],
  /* 2026-12-11, la Brecha: piezas que ya existían y que su patio pide por su nombre (antes solo salían como objeto de encargo o al azar) */
- brasero:[2.25,.88],campana:[2.85,.88],estandarte:[4.6,.88],rocas:[2.9,.88],"columna-rota":[4.2,.88]};
+ brasero:[2.25,.88],campana:[2.85,.88],estandarte:[4.6,.88],rocas:[2.9,.88],"columna-rota":[4.2,.88],
+ /* 2026-12-12, la campaña: el pueblo sin nombre y lo verde (Nacho las eligió en assets/borradores/maqueta-campana/). Las de tres versiones, abajo (VARIAS) */
+ "pozo-pueblo":[3.4,.85],cerca:[4.6,.8]};
+const VARIAS={pajar:[4.4,.88],taller:[4.6,.86],"huerto-pueblo":[4.6,.8],tendedero:[4.6,.86],"arbol-frondoso":[8.5,.92],"roble-verde":[9,.93],seto:[3.8,.8],flores:[4.4,.75],"roca-musgo-verde":[3.2,.8],
+ /* misión 2, el bosque de Eryn (las eligió Nacho; las tres versiones de cada una). El tótem, como columna: choca por su pie */
+ "arbol-grande":[9.5,.93],"arbol-grande-musgo":[9.5,.93],raices:[4.4,.82],helechos:[4.2,.8],"tronco-caido":[4.6,.78],"totem-culto":[3.4,.95],"estandarte-culto":[4,.9],
+ "campamento-cartografos":[5.4,.84],"corazon-raiz":[2.4,.8],"raices-brotan":[4.4,.7]};   /* las dos últimas no son decorado: las pinta el portador (abajo) */
+for(const k in VARIAS)for(const n of[1,2,3])DECO[k+"-"+n]=VARIAS[k];
+const CASAS_PUEBLO=["casa-adobe","casa-paja","casa-dos-plantas"].flatMap(k=>[1,2,3].map(n=>k+"-"+n)).concat("casa-abierta");
 const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
- "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
+ "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO,CASAS_PUEBLO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
+/* LA CAMPAÑA (2026-12-12): piezas de los objetivos nuevos y del pueblo. Se piden aparte y, si aún no están pintadas (Tarea 2 del plan: Nacho las elige
+   antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
+const HOJAS_E=["portador-hoja","cartografo-hoja","deformado-hoja","bestia-raiz-hoja"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
+const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
+const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
+ "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
@@ -61,7 +75,11 @@ function pide(){estado=1;const L={"fig-paladin":"heroes/paladin.png","figp-palad
   const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+L[k]}};
    im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
    im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
- for(let q=0;q<3;q++)sig()}
+ for(let q=0;q<3;q++)sig();
+ /* las opcionales, sin reintentos ni error: si falta una, se usa su reserva */
+ {const im=new Image();im.onload=()=>{I.olvido=im};im.src=DIR+"olvido.jpg"}   /* la textura del Olvido negro (misión 2); si falta, se pinta la ceniza oscurecida */
+ for(const p of HOJAS_E){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+p+".png"}
+ for(const p of OPCIONALES){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+"piezas/"+p+".png"}}
 function prepara(){try{for(const k of["fig-paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
 function listo(){if(estado===0)pide();return estado===2}
 
@@ -121,14 +139,15 @@ const PIDE={};
 function pideFig(id){if(I["fig-"+id]||PIDE[id])return;PIDE[id]=1;let n=0;const va=(k,f,fin)=>{const im=new Image();im.onload=()=>{I[k]=im;fin&&fin(im)};im.onerror=()=>{if(++n<5)setTimeout(()=>va(k,f,fin),400*n)};im.src=DIR+"heroes/"+f+(n?"?r="+n:"")};
  va("fig-"+id,id+".png",im=>{SIL["fig-"+id]=tenida(im,LUZ.tono)});va("figp-"+id,id+"-proy.png");va("figi-"+id,id+"-imp.png")}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
-function figura(h,x,y,t){const id=figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
+/* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
+function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
  const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
  else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
  else if(anda)col=4+((paso%4)+4)%4;
  else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
- const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
+ const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,h.dOculto?.4:null);if(capa)pon(I,1)}   /* dOculto: la elfa con el Manto umbrío, medio transparente */
 /* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
    por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
@@ -158,7 +177,7 @@ function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1
  const d=b.dDir;
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda("borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
 const MU={e:.49,cara:.42,lomo:.2,ci:150,cd:618,margen:26};
@@ -192,6 +211,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
+ if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))T.push([est.corazon.x,est.corazon.y,0]);   /* misión 2: el portador o el corazón en el suelo */
  {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -205,7 +225,8 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
    en un bloque de SN2 × SN2 que se repite. El mapa trae qué suelo lleva cada celda (mapa.suelo, de rt-generador.js); de cada suelo se hace una
    MÁSCARA a 24 px por celda, difuminada 10 px, para que los barrios se fundan unos con otros. Desde la versión 8 del generador cada zona tiene una sola ambientación (pocos suelos de claridad parecida). En cada fotograma solo se pintan los suelos que se ven. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",   /* 2026-12-07: diez más */
- "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos",
+ "prado","prado-flores","trebol","mantillo"],SN2=4   /* 2026-12-12, la campaña: los prados de las zonas verdes (los eligió Nacho) */,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
 function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+"-2"]];if(!L[0]||!L[1])return null;
  const m=Math.round(ST2*.22),S=ST2+m*2,o=lienzo(ST2*SN2,ST2*SN2),g=o.getContext("2d");
  const B=L.map(im=>{const b=lienzo(S,S),q=b.getContext("2d");q.drawImage(im,0,0,S,S);q.globalCompositeOperation="destination-in";
@@ -252,6 +273,19 @@ function caminos(m){let R=CAM.get(m);if(R)return R;const s=Math.min(.25,3000/Mat
  R={cv,s};CAM.set(m,R);return R}
 
 /* ---------- una imagen ---------- */
+/* EL OLVIDO NEGRO (misión 2): lo que queda más allá de la orilla, con su textura (o la ceniza muy oscura) y la orilla fundida.
+   Por código solo el avance y la fusión (Nacho: la textura sale de Pollinations). Se pinta en el plano del suelo */
+let patOlv=null,patSrc=null;
+function olvido(est,t,vw,vh){const y0=Math.max(0,ojo.y0-80),y1=Math.min(est.mapa.tam[1],ojo.y0+vh+80),W=est.mapa.tam[0],paso=40,L=[];
+ for(let y=y0;y<=y1+paso;y+=paso)L.push([RTOL.borde(est,Math.min(y,y1)),Math.min(y,y1)]);
+ if(Math.min(...L.map(p=>p[0]))>ojo.x0+vw+60)return;
+ const src=I.olvido||I["su-ceniza-1"];if(src&&src!==patSrc){patOlv=c.createPattern(src,"repeat");patSrc=src}
+ const zona=()=>{c.beginPath();c.moveTo(W+40,y0);for(const p of L)c.lineTo(p[0],p[1]);c.lineTo(W+40,y1);c.closePath()};
+ c.save();zona();c.fillStyle="#0b0a0e";c.fill();if(patOlv){c.globalAlpha=I.olvido?.9:.55;c.fillStyle=patOlv;c.fill()}c.restore();
+ /* la orilla: varias pasadas anchas y transparentes que la funden con el suelo, con un leve latido */
+ const lat=OPC.quieto?0:Math.sin(t*1.7)*6;c.save();c.lineJoin="round";c.strokeStyle="#0b0a0e";
+ for(const[w,a]of[[90,.16],[54,.24],[26,.4]]){c.lineWidth=w+lat;c.globalAlpha=a;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
+ c.restore()}
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
  F=Math.floor(t*FPS);
  let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
@@ -269,6 +303,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  /* la Brecha (2026-12-11): bruma tras la muralla y mancha de la Ruptura (rt-pintura-brecha.js), solo en su patio y con sus láminas ya cargadas */
  const BP=m.brecha&&typeof RTPB!=="undefined"&&RTPB.listo()?RTPB:null,BX=BP&&{c,py,t,ojo,vw,vh,SUELO,DERECHO,bloque:bloqueDe,quieto:OPC.quieto};
  if(BP){BP.suelo(est,BX);SUELO()}
+ if(est.olvido&&typeof RTOL!=="undefined")olvido(est,t,vw,vh);
  c.save();c.fillStyle="rgba(24,28,36,.86)";c.beginPath();c.rect(ojo.x0-9,ojo.y0-9,vw+18,vh+18);c.rect(0,0,tam[0],tam[1]);c.fill("evenodd");c.strokeStyle=TINTA;c.lineWidth=5;c.globalAlpha=.7;c.strokeRect(0,0,tam[0],tam[1]);c.restore();
  /* 2 · las marcas del suelo */
  for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
@@ -291,20 +326,38 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   else if(w[2]>=w[3])L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroH(D,w[0],w[0]+w[2],py(base)))});
   else L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroV(D,w[0]+w[2]/2,py(w[1]),py(base),w[2]))})}
  if(BP)BP.alzado(est,L,BX);
- est.deco.forEach((o,i)=>{if(!o.r||o.pieza==="-"||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
+ const OLV=est.olvido&&typeof RTOL!=="undefined";   /* misión 2: lo que el Olvido ya ha tragado no se pinta (el negro va por encima del suelo, no de lo alzado) */
+ est.deco.forEach((o,i)=>{if(!o.r||o.pieza==="-"||!seVe(o.x,o.y,160)||OLV&&RTOL.dentro(est,o.x,o.y))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
   if(P)L.push({y:o.y+o.r*.6,f:()=>pieza(o.pieza,o.x,py(o.y)+o.r*.45,o.r*P[0],P[1])});
   else L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
  for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});
- for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
-  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]?[hay(ENC[d.enc][0],"fragmento"),ENC[d.enc][1]]:["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+ for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":d.piezaE&&I[d.piezaE]?d.piezaE:"estandarte",d.x,py(d.y)+6,TAM.estandarte)});   /* piezaE: el del Culto (misión 2) */
+  /* campaña: la pieza de cada punto (el rastro, el diario, las hogueras) o la del objetivo de zona (la atalaya, el carro) */
+  const pz=k=>OBJ_P[k]?[hay(k,OBJ_P[k][1]),OBJ_P[k][0]]:["fragmento",TAM.fragmento];
+  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]?[hay(ENC[d.enc][0],"fragmento"),ENC[d.enc][1]]:d.pieza?pz(d.pieza):["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+    const Q=d.piezas&&d.piezas[i]?pz(d.piezas[i]):P;
     /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
-    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(Q[0],p[0],py(p[1])+6,Q[1])}})})}
+  if(d.piezaHecha&&o.cog)d.puntos.forEach((p,i)=>{if(o.cog[i]&&seVe(p[0],p[1],100)){const Q=pz(d.piezaHecha);L.push({y:p[1],f:()=>pieza(Q[0],p[0],py(p[1])+6,Q[1])})}});
+  if(d.tipo==="aguantar"&&d.pieza&&seVe(d.x,d.y,260)){const Q=pz(d.pieza),yy=d.y-d.r*.55;L.push({y:yy,f:()=>pieza(Q[0],d.x,py(yy)+6,Q[1])})}}
  /* lo que marca la zona de un encargo (la campana, el arcón, el mojón…), mientras está activo */
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
+ /* la campaña · Orwen (rt-aliado.js): su hoja si ya está pintada; mientras, la de la elfa. Más pequeña que el héroe. De rodillas, hundida y gris */
+ const AL=est.aliado&&!est.aliado.tragada?est.aliado:null;if(AL){const id=FIG.orwen&&I["fig-orwen"]&&SIL["fig-orwen"]?"orwen":(pideFig("elfa"),I["fig-elfa"]&&SIL["fig-elfa"]?"elfa":"paladin"),ax=ix(AL),ay=iy(AL);
+  if(seVe(ax,ay,170))L.push({y:ay,f:()=>{if(AL.rodillas){c.save();c.globalAlpha=.55;c.filter="grayscale(1)";figura(Object.assign({},AL,{anim:null,mov:0}),ax,py(ay)+18,0,id,.72);c.restore();
+    SUELO();elipse(ax,ay,AL.r+16,"#2f5d34",.35,2.4);if(AL.tLevanta>0){c.save();c.strokeStyle="#2f5d34";c.lineWidth=4;c.globalAlpha=.9;c.beginPath();c.arc(ax,ay,AL.r+16,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,AL.tLevanta/RTR.ALIADO[AL.id].levanta));c.stroke();c.restore()}DERECHO()}
+   else figura(AL,ax,py(ay),t,id,.8)}})}
+ /* misión 2 · el portador (rt-portador.js): el corazón de raíz en el suelo, con su relicario abierto al lado, latiendo en su cerco rojo;
+    y las raíces que brotan a su alrededor cada vez que sujeta (se desvanecen en un segundo y medio) */
+ const CZ=est.corazon;if(CZ&&CZ.estado==="suelo"&&seVe(CZ.x,CZ.y,120))L.push({y:CZ.y,f:()=>{const v="corazon-raiz-"+(1+(Math.abs(CZ.x|0)%3)),lat=OPC.quieto?0:Math.sin(t*3);
+  SUELO();elipse(CZ.x,CZ.y,30+lat*3,ROJO(),.5,1.8);if(OPC.dalt)elipse(CZ.x,CZ.y,37,ROJO(),.6,1.8);DERECHO();
+  if(I.relicario)pieza("relicario",CZ.x+38,py(CZ.y)+16,44);pieza(v,CZ.x,py(CZ.y)+8,56+lat*2)}});
+ const RZ=est.raices;if(RZ&&est.t-RZ.t<1.6&&seVe(RZ.x,RZ.y,300)){const k=1-(est.t-RZ.t)/1.6,v="raices-brotan-"+(1+(Math.floor(RZ.t*10)%3)),w=RTR.PORTADOR.raices.r*2.1;
+  L.push({y:RZ.y-RTR.PORTADOR.raices.r,f:()=>{c.save();c.globalAlpha=Math.min(.85,k*1.6);pieza(v,RZ.x,py(RZ.y),w*(.85+.15*(1-k)),.5);c.restore()}})}
  /* lo que el árbol deja en el suelo (2026-12-09): redes de la elfa y estandarte del orco, con las piezas ya pintadas; zarzas y Andanada, cercos de tinta */
  const AS=typeof RTB!=="undefined"&&RTB.suelo?RTB.suelo(est):null;h.dOculto=!!(AS&&AS.manto);
  if(AS){for(const r of AS.redes)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("red","marca"),r.x,py(r.y)+8,50,.6)});
@@ -328,6 +381,13 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
  for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
+ /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
+ if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo,x=ix(AL),y=py(iy(AL))-118,f=22;c.save();c.font="italic "+f+"px Georgia,serif";
+  const L2=[],pal=b.txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
+  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=Math.min(1,(b.dura-(t-b.t))*2,1);
+  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
+  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
+  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
  disparos(est,alfa,t,py);
  /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */

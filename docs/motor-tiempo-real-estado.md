@@ -584,3 +584,13 @@ Diseño: `docs/superpowers/specs/2026-12-11-la-brecha-design.md` · plan: `docs/
 
 - **Manda sobre lo de arriba:** fórmula con 20; cada arma da un Ataque («A16») y un solo golpe por ataque; el cuerpo a cuerpo barre 3 o 5 enemigos; Capataz 30 de vida y Defensa 12; Heraldo 360 y 16. Detalle: `docs/notas/motor-tiempo-real.md`, última sección, y `docs/propuesta-equilibrio-equipo.md`.
 - **Pendiente:** pruebas de Node y simulador al día, curva de la Brecha y jugarlo.
+
+## La campaña por la Puerta, misión 1 (2026-12-12)
+
+- La Puerta abre la misión de la campaña que toca (`campana.js`); la carta de la misión tiene un solo final y va del verde al gris por columnas; ocho objetivos de combate sin repetir; el pueblo sin nombre como final (diario → Heraldo → salida). Generador versión 9 (sin opciones, mapas idénticos a la 8). Detalle: `docs/notas/web-diseno.md`, última sección. Pruebas: `node tools/prueba-campana.mjs`.
+- **Pendiente:** las imágenes (Nacho elige en `assets/borradores/maqueta-campana/`) y la parte 2 (misión 2) con su propio plan.
+
+## La campaña por la Puerta, misión 2 (2026-12-12)
+
+- Bosque de verdad, Orwen de aliada (`rt-aliado.js`), el Olvido negro (`rt-olvido.js`), el portador del corazón (`rt-portador.js`) y tres enemigos nuevos (cartógrafo borrado, animal deformado, bestia de raíz). El héroe puede quedar **enraizado** (`h.enraizado`). Detalle: `docs/notas/web-diseno.md`, última sección.
+- **Pendiente:** las imágenes (Nacho elige en `assets/borradores/maqueta-campana-2/`), las figuras fotograma a fotograma y jugarla (cifras provisionales).

@@ -1,16 +1,16 @@
 # El Pueblo Sin Nombre — Misión 2: El camino de las raíces
 
-*Campaña para Age of Fantasy: Quest (One Page Rules), ambientada en Érebo · 2 a 4 héroes · Mesa de 122 x 122 cm*
+*Segunda misión de la campaña I. Se juega por la Puerta del hub, en el motor en tiempo real: un héroe, con Orwen Savia a su lado.*
 
-> **Estado (2026-11-27):** Nacho revisó la misión y la dio por buena: el rastro es la **expedición de los cartógrafos**, la guía es **Orwen Savia** (de la patrulla del Muro) y la misión es una **contrarreloj** del Olvido. **Pendiente de probar en mesa:** la contrarreloj, quién controla a Orwen y la tabla de eventos. Las cifras (avance de 6", XP) se ajustarán más adelante. Los textos y las reglas de la casa siguen siendo propuesta hasta esas pruebas. Las palabras clave de reglas (Ambush, Caster, Fast, Tough, AP…) se dejan en inglés.
+> **Estado (2026-12-12):** adaptada al motor en tiempo real. Diseño: `docs/superpowers/specs/2026-12-12-campana-puerta-design.md` (§8) · plan: `docs/superpowers/plans/2026-12-12-campana-puerta-m2.md`. Todo es **regla de la casa** y las cifras son **provisionales** hasta jugarla. Lo de la mesa de juego (dados, pulgadas, rondas, perfiles, Alertness, fichas de búsqueda, tabla de eventos del bosque) se quitó el 2026-12-12 (Nacho): ya no se usa, tampoco más adelante.
 >
-> La misión no se basa en la Ruptura de Eryn: la amenaza es el borrado, el mismo de la Misión 1. **La pista de Eryn (DECIDIDO, 2026-11-27):** el Culto del Umbral ha arrancado del bosque **algo vivo de la Ruptura de Eryn**, el **corazón de raíz**, y se lo lleva; recuperarlo es la mitad del secundario (secundario doble con «la guía a salvo»). Para qué lo quiere el Culto queda **ABIERTO** hasta las misiones 5 o 6. Las reglas y los textos del corazón son **PROPUESTA**.
+> La amenaza es el borrado, la misma de la Misión 1. **La pista de Eryn (DECIDIDO, 2026-11-27):** el Culto del Umbral ha arrancado del bosque **algo vivo de la Ruptura de Eryn**, el **corazón de raíz**, y se lo lleva; recuperarlo es la mitad de la secundaria (secundaria doble con «Orwen a salvo»). Para qué lo quiere el Culto queda **ABIERTO** hasta las misiones 5 o 6.
 >
-> El bosque pone el escenario y a la guía. El nombre de Neth no aparece. No usa los ganchos del Heraldo vivo ni de la semilla negra de la Misión 1.
+> El bosque pone el escenario y a la guía. El nombre del Primordial de la Ruptura del Muro no aparece. No usa los ganchos del Heraldo vivo ni de la semilla negra de la Misión 1.
 
 ## Prólogo: La guía de la Senda
 
-*Léelo antes de colocar las miniaturas.*
+*Es la base de la cinemática de entrada (cuatro láminas). La primera vez se ve entera; después, con «Saltar».*
 
 El pueblo ha desaparecido a vuestra espalda, pero el diario del olvidado no. Sus páginas siguen intactas y su letra os suena, aunque no sabéis decir de quién es. En la última hay un camino dibujado que cruza el bosque de Eryn, y al final del trazo alguien ha pintado un círculo vacío.
 
@@ -22,156 +22,74 @@ En el límite de la Senda de Eryn os espera una mujer con un bastón de caminant
 
 Al pisar el primer sendero, la hierba que dejáis atrás pierde el color, y luego el sitio.
 
-## Reglas especiales de la misión
+## Cómo se juega
 
-### El Olvido avanza *(regla de la casa)*
+- **La carta:** como en la Misión 1, una carta de ruta con entrada, cuatro columnas y **un solo final**, el bosque del Olvido. El color se apaga según se avanza: las primeras zonas verdes, después ocre y otoño, y el final gris. Todo es **bosque de verdad**: claros, sendas, arboledas, raíces y helechos, casi sin casas.
+- **Más dura que la Misión 1:** empieza con **un grado más de amenaza** (Borrados con más vida y oleadas mayores desde la primera zona).
+- **Zonas de combate:** los mismos **ocho objetivos** de la campaña, sin repetirse en la misma carta. En el bosque, el templo es un **tótem del Culto** y el estandarte está **en un claro**; la atalaya es la de madera de la patrulla.
+- **Los demás nodos** (élite, cofre, refugio, buhonero, encuentro) funcionan como en cualquier salida.
+- **Orwen va con el héroe en todas las zonas** de la misión (ver abajo).
+- **Caer o volver** sigue las reglas de la carta (cobro del 100 % al volver, el 50 % al caer con la principal de esa zona cumplida y nada si no). Caer no hace avanzar la campaña: la misión se repite con otra carta.
 
-El borrado entra en el bosque por un borde de la mesa y se lo va comiendo.
+## El Olvido avanza *(regla de la casa, solo en el final)*
 
-- **Borde del Olvido:** tira un dado y numera los bordes del 1 al 4 en sentido horario empezando por el norte. Con 1-4 el Olvido entra por el borde con ese número, y con 5-6 eliges tú. El borde opuesto es la **Salida**.
-- **Avance:** al final de cada ronda, la zona borrada crece **6"** desde el borde del Olvido (3" en una mesa de 24"x24"). Márcala con una cinta o una tira de papel. Con 48" de mesa, en la ronda 8 ya no queda bosque.
-- **Zona borrada:** nadie puede entrar en ella ni cuenta para objetivos. Los marcadores que queden dentro se pierden.
-- **Olvidados:** al final de cada ronda, cualquier héroe cuya peana toque la zona borrada queda **olvidado**: se retira de la mesa y cuenta como inconsciente durante esa ronda.
-  - **Reaparece** al empezar la ronda siguiente a 6" o menos de la **Salida**, Aturdido, sin poder y con las heridas que tuviera.
-  - Si llevaba el diario, este **se pierde con él** (cae dentro de la zona borrada), salvo que antes de que acabe la ronda se lo haya pasado a un héroe a 1" con una acción de habilidad.
-  - Un héroe olvidado **no sufre herida duradera** si el principal se cumple.
-- **Enemigos en la zona:** los que queden dentro se retiran de la mesa sin contar como bajas.
-- **Eventos:** el Olvido no se detiene por un efecto, salvo las excepciones de la tabla de eventos.
+El borrado entra en el bosque por un borde y se lo va comiendo, a la vista.
 
-*Nota de diseño: ser olvidado adelanta al héroe hasta la Salida, así que tiene que costar caro (sin poder, Aturdido y el diario perdido). Si en las pruebas resulta un atajo, se endurece.*
+- **Por dónde:** entra por el borde **contrario a la salida** y avanza como un frente de suelo negro. **La zona de la salida nunca se borra.**
+- **Ritmo:** tarda unos **8 minutos** en llegar hasta la salida.
+- **Dentro del negro:** el héroe **pierde un 4 % de su vida máxima por segundo** (y Orwen también). No se «olvida» ni reaparece: o sale a tiempo o cae.
+- **Enemigos:** los Borrados que quedan dentro desaparecen **sin contar como bajas**.
+- **Lo que se traga:** un objeto que queda en el suelo dentro del negro se pierde: el diario (si aún no se ha cogido), el corazón (si está en el suelo) y Orwen si está de rodillas.
 
-### Orwen Savia, la guía *(regla de la casa)*
+## Orwen Savia, la guía *(regla de la casa)*
 
-Orwen es una aliada, no un héroe: no gana XP ni oro.
+Orwen es una aliada, no un héroe: **no gana experiencia ni oro** y **no usa habilidades**.
 
-**Quién la controla (PENDIENTE de decidir tras las pruebas, Nacho):**
+- **Fuerza:** tiene el **70 %** de la vida, el daño y la defensa del héroe que se juega. Va a **su misma velocidad**, para no quedarse atrás.
+- **Imita al héroe:** siempre a su alrededor; si corre, corre; si se para, se para; si ataca, **ataca al mismo enemigo** con su **bastón de caminante** (cuerpo a cuerpo).
+- **Si cae:** se queda **de rodillas** (no se mueve ni ataca). Con el héroe **3 segundos** a su lado, se levanta. Si una zona termina con ella de rodillas, empieza la siguiente con **la mitad de su vida**.
+- **Su voz:** al empezar la primera zona, una **ventana con su retrato** en la que se presenta y avisa de que el bosque «se retira» ante algo. Después, **bocadillos cortos** en los momentos clave: ve el negro por primera vez, avista al portador («¡Eso no es suyo, es del bosque!»), cae, la levantan y se recupera el corazón.
+- **Figura:** sencilla y pequeña, con los mismos fotogramas de movimiento que el héroe.
 
-- **Modo A, la controla el jugador:** se activa como una unidad más del grupo, después de los héroes, y el grupo decide cómo se mueve y a quién ataca.
-- **Modo B, la controla la IA:** se activa después de los héroes y antes de la IA enemiga. Avanza o corre hacia el objetivo activo (primero el campamento, luego la Salida) y evita el combate. Solo ataca si la cargan.
+## El corazón de raíz y su portador *(regla de la casa)*
 
-| | |
-|---|---|
-| **Perfil** | Calidad 4+, Defensa 4+, *Tough(6)* |
-| **Arma** | Bastón de caminante: Ataques 2, AP(0) |
-| **Camino de raíces** | Al empezar cada ronda, un héroe a 3" o menos de ella ignora el terreno difícil durante esa ronda. |
-| **Caída** | Si queda a 0 heridas, queda inconsciente y no puede usar *Camino de raíces*. Un héroe a 1" puede revivirla con una acción de habilidad. Si queda en la zona borrada al final de la ronda, reaparece como un héroe olvidado (ver arriba), sin Aturdimiento ni daño extra. |
+Un nudo de raíces del tamaño de un puño que late despacio, arrancado del Enraizado. Es un pedazo vivo de la Ruptura de Eryn. Los cultistas lo llevan en un relicario de hierro y caminan con él **hacia el Olvido**, en sentido contrario al héroe.
 
-### El corazón de raíz *(regla de la casa, PROPUESTA)*
+- **El portador:** un **cultista del Umbral** con el relicario, escoltado por **4 Errantes**. Empieza entre el campamento y el Olvido: obliga a elegir entre ir a por el diario o cortarle el paso.
+- **Cómo es:** lento (el **60 %** de la velocidad del héroe), **no ataca** y aguanta **vida y media de Capataz**.
+- **Llama a su escolta:** al perder un tercio y dos tercios de su vida, llegan **3 Errantes más**.
+- **Raíces del corazón:** cada **8 segundos** brotan raíces a su alrededor que **frenan al héroe 1,5 segundos** si está cerca.
+- **Aviso:** al empezar la zona, «¡Se llevan el corazón!», con una flecha hacia él y su icono en el minimapa.
+- **Si cae:** suelta el corazón; se recoge pasando por encima. Mientras el héroe lo lleva, los Borrados van primero a por él.
+- **Se pierde:** si el portador entra en el negro con el corazón, o si el corazón se queda en el suelo dentro del negro.
+- Es la **primera figura de cultista**; servirá para la Misión 3.
 
-Un nudo de raíces del tamaño de un puño que late despacio, arrancado del Enraizado. Es un pedazo vivo de la Ruptura de Eryn. Los cultistas lo llevan en un relicario de hierro y caminan con él **hacia el Olvido**, en sentido contrario a los héroes.
+## El final: el bosque del Olvido
 
-- **El portador:** una unidad de cultistas con *Caster* sale entre los centinelas (ver Preparación). Lleva el corazón. En su activación **no corre ni carga**: Avanza por el camino más corto hacia el **borde del Olvido** y puede lanzar sus hechizos. Si está en combate, lucha con normalidad. Si queda Aturdido, no se mueve.
-- **Se pierde:** si el portador entra en la zona borrada, desaparece con el corazón y esa parte del secundario ya no se puede cumplir.
-- **Cae al suelo:** cuando el portador queda destruido (o huye de la mesa por la moral), deja el marcador del corazón donde estaba su última miniatura.
-- **Recogerlo:** un héroe a 1" gasta una acción de habilidad, sin tirada. Si quien lo lleva cae, el corazón queda en el suelo y otro héroe puede recogerlo. Si el marcador está dentro de la zona borrada al final de una ronda, se pierde.
-- **El bosque lo llama:** el héroe que lleva el corazón **cuenta como Objetivo de IA** (los enemigos también van a por él).
+- **Lo que hay:** el **campamento de los cartógrafos** (tiendas, una mesa con mapas, un fuego apagado y papeles pisados) con el **diario**; el **portador** con su escolta; la **salida**. Sin Heraldo.
+- **Principal: el diario de los cartógrafos.** Se coge en el campamento y hay que **llegar con él a la salida**.
+- **Secundaria doble: Orwen y el corazón.** Se comprueba al cruzar la salida:
+  - **Orwen a salvo:** en pie (no de rodillas) y junto al héroe.
+  - **El corazón recuperado:** lo lleva el héroe.
+  - Con una sola de las dos, **la mitad** de la recompensa de la secundaria.
+- **Si el Olvido se traga el diario** antes de cogerlo, la zona se pierde: cuenta como caer sin la principal (**DECIDIDO, Nacho, 2026-12-12**).
 
-*Nota de diseño: el portador obliga a elegir entre correr hacia la Salida o volver hacia el Olvido para cortarle el paso. Con el campamento a 30" y el Olvido avanzando 6" por ronda, el portador llega al borde en dos o tres rondas si nadie lo frena. Se ajusta en las pruebas.*
+## Recompensas
 
-## Objetivos y recompensas
+Las de cualquier salida por la Puerta (experiencia, oro, materiales y cofres según la amenaza y lo cumplido; cifras en `RTR.RECOMPENSA` y `RTR.RUTA`, provisionales). Superar la misión por primera vez **solo abre la siguiente**: no hay premio aparte. Repetirla paga como una carta nueva.
 
-- **Objetivo principal: el diario de los cartógrafos.** El diario de campo del jefe de la expedición lleva **el mapa dentro**. Coloca el marcador del **campamento** en el centro de la mesa más cercano a la Salida (a 30" del borde del Olvido en una mesa de 48"). Un héroe a 1" del marcador gasta una acción de habilidad y pasa una tirada de Voluntad: recoge el diario. Quien lo lleve lo guarda mientras esté consciente y en la mesa; si cae, el diario queda en el suelo y otro héroe puede cogerlo. El objetivo se cumple cuando **todos los héroes conscientes, con el diario, están a 6" o menos de la Salida** sin enemigos alrededor al final de una ronda. El marcador del campamento es el Objetivo de IA.
-- **Objetivo secundario (doble): la guía y el corazón.** Tiene dos partes, y cada una se comprueba al cumplirse el principal:
-  - **La guía a salvo:** Orwen está con los héroes a 6" o menos de la Salida, consciente.
-  - **El corazón recuperado:** uno de los héroes que salen lleva el corazón de raíz.
-  - Con las dos partes se gana el XP completo del secundario; con una sola, la mitad (redondeando hacia arriba).
-- **Fin de la misión:** con el principal cumplido. El secundario no es obligatorio.
-- **Sin jefe:** esta misión no tiene pelea de jefe.
-- **Al terminar:** los héroes recuperan 3 heridas y 3 de poder, pero no las condiciones ni las heridas duraderas. Un héroe inconsciente al terminar cuenta como muerto y sufre una herida duradera, salvo los héroes **olvidados** si el principal se cumple.
-- **Derrota:** si todos los héroes quedan inconscientes u olvidados a la vez, todos cuentan como muertos, sufren heridas duraderas y repiten el capítulo.
+**Cofres:** los del motor (se abren quedándose a su lado; lo que dan está en `RTR.COFRES`).
 
-## Recompensas y XP
+## Enemigos
 
-Cada héroe recibe el XP y el oro de la misión. D es el nivel de dificultad (de 1 a 4). *Provisional: se ajustará más adelante.*
-
-| Recompensa | Fórmula | Nv. 1 | Nv. 2 | Nv. 3 | Nv. 4 |
-|---|---|---|---|---|---|
-| Principal: el diario de los cartógrafos | 2 × D de XP | 2 | 4 | 6 | 8 |
-| Secundario: la guía y el corazón (las dos partes) | D de XP | 1 | 2 | 3 | 4 |
-| Secundario: solo una de las dos partes | D ÷ 2, hacia arriba | 1 | 1 | 2 | 2 |
-| Máximo de XP | 3 × D | 3 | 6 | 9 | 12 |
-| Paga de riesgo (oro) | 5 × D | 5 | 10 | 15 | 20 |
-
-Las fórmulas son las del Campaign Builder v2.1.0 de OPR.
-
-## Preparación
-
-- **Mesa:** tamaño estándar, 48"x48" (122 x 122 cm), con más de 20 piezas de terreno: árboles (cobertura), troncos caídos y **raíces** (terreno difícil), y claros abiertos. También puede jugarse en 24"x24" con todas las distancias a la mitad. Deja un claro con el **campamento** de los cartógrafos: tiendas, un fuego apagado y papeles pisados.
-- **1. Borde del Olvido y Salida:** determínalos como se explica arriba.
-- **2. Objetivos:** coloca el marcador del campamento.
-- **3. Fichas de búsqueda:** coloca D3 + el número de héroes. Reparte la mitad por cuadrantes y la otra mitad por esquinas, numéralos de 1 a 4 y tira un dado por ficha: con 1-4 va a 6" o menos del centro de ese cuadrante (o esquina), y con 5-6 eliges tú. Cada ficha es un cofre (**tablas en la Misión 1**).
-- **4. Despliegue enemigo:** ver Oleadas y sorpresas. El **portador del corazón** (una unidad de cultistas con *Caster*, que cuenta para el valor de los centinelas) se despliega a 6" del campamento, del lado de la Salida.
-- **5. Despliegue de héroes:** a 6" o menos del **borde del Olvido**, con Orwen. Corren con el Olvido pegado a los talones.
-- **6. Desafíos opcionales:** la misión empieza de **noche** (-1 a impactar al disparar y visión limitada a 12"). Pasa a **alba** cuando llegan los primeros refuerzos, y a día después. También se usan los eventos del bosque.
-
-## Cofres
-
-Usa las tablas de **cofres, peligros y objetos de la Misión 1** (`docs/mision-1.md`): abrir una ficha, contenido (1d6), Peligro, elixires, bombas, pociones y tesoro maldito. En el tesoro maldito, el Borrado débil sale a 6" del héroe que lo abrió, hacia el borde del Olvido.
-
-## Oleadas y sorpresas
-
-- **Colección de enemigos:** Borrados (espectros o muertos vivientes, algunos con la forma de cartógrafos), animales deformados con *Fast*, bestias de raíz y cultistas del Umbral con un *Caster*. Ten al menos 2 o 3 veces más unidades que héroes.
-- **Tamaño de oleada:** porcentaje de los puntos totales de los héroes: nivel 1 = 25%, nivel 2 = 50%, nivel 3 = 100% y nivel 4 = 200%.
-- **Centinelas:** antes de empezar, se despliegan en el centro de un cuadrante al azar (un dado por unidad: con 1-4 va al cuadrante con ese número, y con 5-6 eliges). Usa el tamaño de una oleada.
-- **Alertness:** al final de cada ronda sube 1, o 2 si no queda ningún enemigo en la mesa. Al llegar a 6 entra una oleada de refuerzos y la Alertness vuelve a 0.
-- **Refuerzos:** cada unidad entra a 6" o menos de una de las **dos esquinas del lado de la Salida**, al azar. Así el camino de salida siempre está disputado.
-- **Eventos del bosque:** tira en la tabla al empezar la ronda 1 y cada vez que entren refuerzos.
-
-| Oleada | Composición | Sorpresa |
-|---|---|---|
-| Centinelas | El portador del corazón (cultistas con *Caster*), Borrados y animales deformados con *Fast* | El evento del bosque de la ronda 1. El portador camina hacia el Olvido. |
-| Refuerzos 1 | Cultistas con un *Caster* y su escolta | Mientras el *Caster* no esté Aturdido, los Borrados a 6" de él ganan +1 a impactar en cuerpo a cuerpo. |
-| Refuerzos 2 | Bestias de raíz y una unidad con *Ambush* | La unidad con *Ambush* entra D3 rondas después, al empezar la ronda, a 6" o menos de un Objetivo de IA (al azar si hay varios). |
-| Refuerzos 3 en adelante | Alterna los refuerzos 1 y 2 | Un evento del bosque cada vez. |
-
-## Eventos del bosque
-
-*Tira 2d6 de uno en uno: el primer dado son las decenas y el segundo las unidades (de 11 a 66). Se tira al empezar la ronda 1 y cada vez que entren refuerzos. Los efectos con duración terminan en el siguiente evento. Es la tabla de la Misión 1 con otro ambiente, más dos eventos propios del Olvido (36 y 41).*
-
-> **Pendiente (Nacho):** estas 36 entradas se mantienen de momento con la misma mecánica que la Misión 1. Más adelante se listarán y se modificarán algunas, **empezando por la 36 y la 41**.
-
-| 2d6 | Evento | Efecto |
-|---|---|---|
-| 11 | Rama que cae | Un héroe al azar queda Aturdido. |
-| 12 | Savia pegajosa | Un héroe al azar queda Debilitado. |
-| 13 | Raíz en la memoria | Un héroe al azar tiene -1 a las tiradas de Fuerza hasta el siguiente evento. |
-| 14 | Derrumbe de ramas | Un héroe al azar sufre D3 heridas. |
-| 15 | Zarzas secas | Un héroe al azar queda Debilitado. |
-| 16 | Memoria falsa | Un héroe al azar tiene -1 a las tiradas de Voluntad hasta el siguiente evento. |
-| 21 | Trampa de raíces | Un héroe al azar sufre D3 impactos. |
-| 22 | Susurros sin voz | Un héroe al azar pierde D3 de poder. |
-| 23 | Polen maldito | Un héroe al azar queda Enfermo. |
-| 24 | Enjambre de sombras | Un héroe al azar queda Aturdido. |
-| 25 | Hilos de olvido | Un héroe al azar tiene -1 a las tiradas de Destreza hasta el siguiente evento. |
-| 26 | Moho gris | Un héroe al azar queda Enfermo. |
-| 31 | Tierra que se borra | Un cuadrante al azar cuenta como terreno peligroso hasta el siguiente evento. |
-| 32 | Corteza quebradiza | Todos los héroes y enemigos tienen -1 a las tiradas de Defensa hasta el siguiente evento. |
-| 33 | Bruma que aturde | Todos los héroes y enemigos tienen -1 a impactar hasta el siguiente evento. |
-| 34 | Lluvia de hojas muertas | Un cuadrante al azar cuenta como terreno difícil hasta el siguiente evento. |
-| 35 | Niebla espesa | Todos los héroes y enemigos tienen -6" de alcance al disparar hasta el siguiente evento. |
-| 36 | **El Olvido se adelanta** | La zona borrada avanza **3"** más ahora mismo. |
-| 41 | **El Olvido vacila** | El próximo avance de la zona borrada es de **3"** en vez de 6". |
-| 42 | Perro fiel | Un héroe al azar tiene +1 a las tiradas de Destreza hasta el siguiente evento. |
-| 43 | Hoja de un mapa | Coloca D3 fichas de búsqueda, cada una a 6" del centro de cuadrantes distintos. |
-| 44 | Cuervo vigía | Un héroe al azar tiene +6" de alcance al disparar hasta el siguiente evento. |
-| 45 | Eco de un cartógrafo | Un héroe al azar restaura D3 de poder. |
-| 46 | Sumidero | Una unidad enemiga al azar queda Aturdida. |
-| 51 | Niebla de lucidez | Un héroe al azar tiene +1 a las tiradas de Voluntad hasta el siguiente evento. |
-| 52 | Bayas veloces | Un héroe al azar se mueve +2" al Avanzar y +4" al Correr o Cargar hasta el siguiente evento. |
-| 53 | Arma encantada | Un héroe al azar tiene +1 a impactar en cuerpo a cuerpo hasta el siguiente evento. |
-| 54 | Espíritu de apoyo | Un héroe al azar tiene +1 a las tiradas de Fuerza hasta el siguiente evento. |
-| 55 | Vientos encantados | Un héroe al azar tiene +1 a impactar al disparar hasta el siguiente evento. |
-| 56 | Espíritu guardián | Un héroe al azar tiene +1 a las tiradas de Defensa hasta el siguiente evento. |
-| 61 | Bolsa de elixires | Un héroe al azar recibe un Elixir del temple. |
-| 62 | Visión profética | Revela el contenido de D3 fichas de búsqueda al azar que aún no se hayan revelado. |
-| 63 | Bolsa de bombas | Un héroe al azar recibe una Vasija del zumbido. |
-| 64 | Montón de oro | Un héroe al azar recibe 15 de oro. |
-| 65 | Caja de pociones | Un héroe al azar recibe una Poción de salud. |
-| 66 | Claridad súbita | Un héroe al azar recibe D3 de XP. |
+- Los Borrados del motor: **Errantes, Acechadores y Capataces**, en guardias, patrullas y oleadas, que crecen con la amenaza.
+- **Tres enemigos nuevos, propios del bosque** (Nacho, 2026-12-12: se hacen con la misión 2; plan, tarea 7). Salen en todas las zonas de la misión, mezclados con los de siempre. Cifras y reglas, propuesta hasta jugarlas:
+  - **El cartógrafo borrado:** un Borrado con la forma de uno de los cartógrafos perdidos (sombrero, cartera de mapas, la cara de nadie). Como un Errante, pero **suelta un mapa** al deshacerse (un poco de oro).
+  - **El animal deformado:** un perro o un ciervo a medio borrar, **muy rápido** y frágil; llega en jauría.
+  - **La bestia de raíz:** un bulto de raíces y tierra que anda; **lenta y muy dura**, y su golpe **enraíza** al héroe un momento.
+- El **portador del corazón** y su escolta (en el final).
 
 ## Orwen Savia
-
-*Esto es lo que se cuenta de ella; su perfil de juego está en las reglas especiales.*
 
 **Lo que se cuenta:** Nadie en la Senda de Eryn recuerda cuándo llegó. Una mujer que viste como si no hubiera decidido aún si pertenece a algún sitio, con un bastón de caminante y, en la capa, un broche con el emblema de las patrullas del Muro que lleva sin saber qué es. Dicen que las raíces se apartan para ella. Ella dice que no lo hace a propósito. Tararea una canción que no recuerda y se detiene siempre en el mismo verso.
 
@@ -181,7 +99,7 @@ Usa las tablas de **cofres, peligros y objetos de la Misión 1** (`docs/mision-1
 
 ## El diario de los cartógrafos
 
-*El objeto del objetivo principal. Se lee cuando los héroes lo recogen y al final de la misión. Todo es PROPUESTA: contiene información relacionada con la historia.*
+*El objeto de la principal. Se lee al cogerlo y al final de la misión. Todo es PROPUESTA: contiene información relacionada con la historia.*
 
 Es un cuaderno de campo de tapas de cuero. Dentro, doblado en cuatro, está **el mapa** de la expedición. En la primera página, el nombre de su dueño ha sido tachado. Entradas sueltas:
 
@@ -194,55 +112,56 @@ Es un cuaderno de campo de tapas de cuero. Dentro, doblado en cuatro, está **el
 
 ## Narración
 
-*Lee cada texto cuando ocurra el momento indicado.*
+*Los textos de siempre, ahora atados a momentos del juego (cinemáticas, la ventana de Orwen, avisos y bocadillos). Lo que no cabe en un bocadillo se queda como fuente para las láminas.*
 
-### Antes de empezar
+### Al entrar en el bosque *(cinemática de entrada, y la ventana de Orwen en la primera zona)*
 
 El sendero se estrecha entre troncos tan anchos como casas. Orwen camina delante sin mirar el suelo, y las raíces se levantan un palmo para dejarla pasar y vuelven a bajar detrás. A vuestra espalda, la hierba va perdiendo el color, y después el sitio. No queda nada que mirar, así que seguís hacia delante.
 
-### Ronda 1
+### El portador a la vista *(final; cuando el portador aparece en pantalla)*
 
 Un crujido largo, como de madera vieja que no quiere romperse. Algo se mueve entre los árboles, rápido y bajo. Orwen levanta una mano y dice, sin volverse, que no es el bosque. Más allá, una fila de capuchas camina despacio en sentido contrario, hacia la ceniza. El que va delante lleva una caja de hierro contra el pecho, y las ramas se tuercen a su paso, como si quisieran alcanzarla.
 
-### Cae el portador del corazón
+### Cae el portador del corazón *(final; al soltar el corazón)*
 
 La caja de hierro rueda por el suelo y se abre. Dentro hay un nudo de raíces del tamaño de un puño, caliente, que late despacio. Las raíces de alrededor se levantan un palmo hacia él y se quedan quietas, esperando. Orwen lo mira como se mira a alguien que te ha llamado por tu nombre. —Eso no es suyo —dice—. Ni nuestro.
 
-### Ronda 2
+### Un cartógrafo borrado *(la primera vez que aparece un cartógrafo borrado)*
 
 El aire huele a ceniza fría. Una figura de contornos grises hace como si midiera el claro con un compás que no tiene. Lleva el sombrero de un cartógrafo y la cara de nadie. Cuando os ve, deja caer el compás sin ruido.
 
-### Ronda 3
+### Orwen encuentra el camino *(bocadillo, en una zona de la carta)*
 
 Las raíces de delante se abren en abanico. Orwen se detiene, tararea tres notas de su canción y se calla justo donde siempre se calla. —Por aquí —dice—. Lo sabía antes de saber cómo.
 
-### Ronda 4
+### Los encapuchados *(élite o encuentro de la carta; fuente para una lámina)*
 
 Voces cantando una sola nota, larga y apagada. Hombres encapuchados avanzan en fila, con el signo del Umbral cosido en las mangas. Sobre sus cabezas, un árbol deja caer todas sus hojas a la vez, y en el suelo no hacen ruido.
 
-### Ronda 5
+### El negro, cerca *(final; cuando el frente se ve por primera vez)*
 
 Detrás de vosotros, el bosque ya no se mueve: ha dejado de estar. No es oscuro ni es vacío. Es la clase de nada que ocurre cuando alguien pierde el hilo de lo que estaba pensando. Orwen os mira por primera vez en toda la misión. —No os giréis —dice—. Corred.
 
-### Se cumple el objetivo principal
+### El diario *(final; al cogerlo)*
 
 En un claro bajo, las tiendas siguen en pie y el fuego sigue apagado. Entre papeles pisados hay un cuaderno de tapas de cuero que no tiene ni una gota de barro. Lo abrís: dentro, doblado en cuatro, hay un mapa lleno de huecos blancos, como si alguien hubiera borrado el bosque con el dedo. Las páginas están escritas con una letra que cambia a mitad de frase. Orwen dice que ya está, y que lo que sea que sigue viniendo, no se va a cansar.
 
 ## Finales
 
+*La cinemática de salida (dos o tres láminas) elige su texto según lo que se haya salvado.*
+
 - **Misión cumplida:** salís del bosque con el diario y con el Olvido a un paso de vuestros talones. Cuando por fin os paráis, lo abrís. Los huecos blancos del mapa rodean una sola marca en tinta roja sobre un nombre, **Ceniza Mansa**. En la última página, con otra letra, alguien ha escrito «ya no hablan». Orwen lo lee dos veces y se lleva la mano al broche de la capa, sin mirarlo. —Conozco ese nombre —dice, aunque no sabe de qué—. Vamos.
 - **Con el corazón de raíz** (se añade a cualquier final cumplido): en el borde del bosque, el corazón late más deprisa y luego se calma, como quien llega a casa y no encuentra a nadie. Quien lo lleva nota que pesa un poco más que antes. Los cultistas querían llevárselo a algún sitio. Todavía no sabéis adónde.
 - **Sin el corazón:** a vuestra espalda, en algún punto de lo borrado, el bosque entero se inclina hacia un lugar que ya no está, y se queda así.
 - **Misión cumplida sin Orwen:** salís del bosque con el diario, sin la guía, y con el Olvido cerrándose a vuestra espalda. Lo abrís: unos huecos blancos rodean una marca en tinta roja sobre un nombre, **Ceniza Mansa**, y en la última página, con otra letra, alguien ha escrito «ya no hablan». Nadie recuerda haber oído ese nombre. Pero todos sienten, con una claridad extraña, que quien lo escribió lo dijo en voz baja.
-- **Derrota:** el bosque os devuelve al sendero por el que entrasteis. El camino ha cambiado, y la hierba de allí tiene otro color. No recordáis qué buscabais, pero sí que alguien os esperaba al final.
+- **Si el héroe cae** *(hoja de caída)*: el bosque os devuelve al sendero por el que entrasteis. El camino ha cambiado, y la hierba de allí tiene otro color. No recordáis qué buscabais, pero sí que alguien os esperaba al final.
 
 ## Notas
 
-- Son **reglas de la casa**: El Olvido avanza (zona borrada, olvidados y su reaparición), Orwen Savia (perfil y *Camino de raíces*; quién la controla está por decidir), la Salida y el despliegue, el diario como objeto de misión, el corazón de raíz y su portador, el secundario doble, el contenido de la tabla de eventos del bosque y los dos eventos propios (36 y 41). Todo lo demás sigue el Campaign Builder v2.1.0 y las Core Rules v2.1.0 de OPR.
-- Son **oficiales**: Alertness, refuerzos por esquinas, tamaño de oleada por dificultad, fichas de búsqueda y XP por objetivos (fórmulas de arriba).
-- **Sin probar en mesa:** el ritmo del avance (6" por ronda), el perfil de Orwen, quién la controla, la reaparición de los olvidados y la dificultad de escapar con el diario. Probar con 2 y con 4 héroes antes de fijarlo.
+- Todo es **regla de la casa** y las cifras son provisionales hasta jugarla.
+- **Por decidir jugando:** el ritmo del Olvido (8 minutos), el daño dentro (4 % por segundo), la fuerza de Orwen (70 %), el portador (vida, velocidad, raíces) y las cifras de los tres enemigos nuevos.
 - **No se usan** los ganchos del Heraldo vivo ni de la semilla negra de la Misión 1.
-- **No confundir:** el *diario del olvidado* es el de la Misión 1 (los héroes lo llevan); el *diario de los cartógrafos* es el de esta misión. El *corazón de raíz* (Eryn, esta misión) no es la *semilla negra* del final de la Misión 1.
+- **No confundir:** el *diario del olvidado* es el de la Misión 1 (el héroe lo trae); el *diario de los cartógrafos* es el de esta misión. El *corazón de raíz* (Eryn, esta misión) no es la *semilla negra* del final de la Misión 1.
 - **DECIDIDO (Nacho, 2026-11-27):** el corazón de raíz y la secundaria doble se quedan así. **Enlace con la Misión 5:** en la cripta primordial aparecen **otros corazones de Ruptura, ya secos**; así se entiende que el Umbral los colecciona y las dos misiones quedan unidas.
 - **ABIERTO:** para qué colecciona el Umbral los corazones y qué hacen los héroes con el de Eryn después de la misión.
 - **Enlace con la Misión 3:** el mapa del diario termina en **Ceniza Mansa**, la aldea tomada por el Culto del Umbral (*La aldea de los callados*).

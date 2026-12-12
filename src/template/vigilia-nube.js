@@ -22,7 +22,10 @@ function push(){clearTimeout(t);t=setTimeout(subir,1500)}
 async function bajar(){const sb=NUBE.cliente();listo=false;
  const r=await sb.from("vigilias").select("datos").eq("jugador",uid).maybeSingle();
  if(r.error){estado="No se pudo cargar la vigilia de tu cuenta. Sigue la del navegador.";avisa();return}
- if(r.data&&r.data.datos){C=VIG.lee(r.data.datos);local();ultimo=JSON.stringify(C);listo=true;estado="";avisa()}
+ /* la campaña (2026-12-12): no se pierde el avance de ninguno de los dos; manda el mayor y se juntan las cinemáticas vistas */
+ if(r.data&&r.data.datos){const loc=C.campana;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+  if(typeof CAMP!=="undefined"&&(loc||C.campana)){const m=CAMP.mezcla(loc,C.campana);if(JSON.stringify(m)!==JSON.stringify(C.campana)){C.campana=m;ultimo=""}}
+  local();listo=true;estado="";avisa();if(!ultimo)push()}
  else{listo=true;await subir()}}
 /* cambia la sesión de la cuenta (entrar, salir, otro jugador) */
 function mira(){if(typeof NUBE==="undefined")return;const u=NUBE.uid||"";if(u===uid)return;uid=u;listo=false;ultimo="";if(uid&&NUBE.cliente())bajar().catch(()=>{estado="Sin conexión: la vigilia se guarda solo en este navegador.";avisa()})}

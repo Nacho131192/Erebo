@@ -30,12 +30,16 @@ function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">E
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
-function preparar(d){let sem=d.semilla>>>0,msg="",ya=false;const lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+/* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
+   con una sola, sin fila. alCruzar(semilla, lleva, misión) */
+function preparar(d){let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+ const nomMis=n=>{const m=MS.find(x=>x.n===n);return m?"Misión "+m.n+" · "+m.nombre:"Más allá del Muro"};
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")
   :`<div class="ruFell ruNada">No lleváis ningún encargo. Se arrancan en el tablón del Filo.</div>`;
-  const P=puerta(`<h4>Expedición</h4><div class="ruFell">Más allá del Muro</div>
+  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>
  <div class="ruFilas">
+  ${MS.length>1?`<div class="ruFila"><b>Misión</b><span>${MS.map(m=>m.n===mis?`<strong>${m.n}</strong>`:`<u data-mis="${m.n}" role="button" tabindex="0" title="${esc(m.nombre)}">${m.n}</u>`).join(" · ")} · <i>${esc((MS.find(m=>m.n===mis)||{}).nombre||"")}</i></span></div>`:""}
   <div class="ruFila"><b>Héroe</b><span>${esc(d.heroe.nombre)} · ${esc([d.heroe.clase,"nivel "+d.heroe.nivel].filter(Boolean).join(" · "))}</span></div>
   <div class="ruFila"><b>Cinturón</b><span>${d.cinto.length?esc(d.cinto.join(" · ")):"Vacío"}</span></div>
   ${d.don?`<div class="ruFila"><b>Lo que no se olvida</b><span>${esc(don(d.don))}</span></div>`:""}
@@ -45,12 +49,13 @@ function preparar(d){let sem=d.semilla>>>0,msg="",ya=false;const lleva=new Set(d
  </div>
  <div class="ruFell ruLetra">Cinco zonas y un final. La primera es siempre la entrada; a partir de ahí eliges tú. Al acabar cada zona puedes volver con todo; si vuelves a mitad de una zona, lo pierdes.</div>
  <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">Elegir otro héroe</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
-  P.onclick=e=>{const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
+  P.onclick=e=>{const mu=e.target.closest("[data-mis]");if(mu){mis=+mu.dataset.mis;pinta();return}
+   const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
     const v=P.querySelector(`[data-enc="${id}"]`);if(v)try{v.focus({preventScroll:true})}catch(x){}return}
    const b=e.target.closest("[data-ru]");if(!b)return;const k=b.dataset.ru;
-   if(k==="cruza")d.alCruzar(sem,[...lleva]);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
+   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
    else if(k==="pon"){const v=prompt("Semilla de la expedición (un número):",sem);if(v!=null&&/^\d+$/.test(v.trim())){sem=(+v.trim())>>>0;pinta()}}};
-  P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru]")){e.preventDefault();e.target.click()}}};pinta()}
+  P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru],u[data-mis]")){e.preventDefault();e.target.click()}}};pinta()}
 
 /* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver()} */
 function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X),y=v=>v*.5625;
@@ -119,5 +124,12 @@ function resumen(d){const X=d.X,T=X.total,p=d.premio,jug=X.zonas.filter(z=>RTRU.
 function tira(d){if(!T)return;if(!d){T.hidden=true;T.innerHTML="";return}
  T.innerHTML=d.tipos.map(t=>`<span class="ruNodo hecho">${sello(t)}</span>`).join("")+`<span class="ruNodo aqui">${sello(d.actual)}</span><span>${esc(d.texto)}</span>`;T.hidden=false}
 /* pergamino(html,foco,quieto): el mismo pergamino sobre la lámina del hub, con otro contenido (la Brecha, 2026-12-11). Devuelve su elemento */
-return{pergamino:(html,foco,quieto)=>puerta(html,foco,quieto),monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,abierta:()=>!!E&&!E.hidden};
+/* LA VENTANA DE UN PERSONAJE (la campaña, 2026-12-12: Orwen al empezar la misión 2). Como la de Lysa en el Mercado y la de Orsen en el Muro: el retrato
+   a la izquierda y lo que dice al lado. d = {retrato, reserva (si el retrato aún no está pintado), fondo, nombre, quien, lineas:[…], alSeguir} */
+function dialogo(d){const P=pon(`<img class="ruFondo" src="${DIR}${d.fondo||"z-bosque"}.jpg" alt=""><div class="ruVelo" style="background:rgba(8,7,14,.55)"></div>
+<div class="ruHoja ruDial"><img class="ruRetrato" src="${esc(d.retrato)}" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(d.reserva||"")}'}">
+<div class="ruDialT"><h4>${esc(d.nombre)}</h4>${d.quien?`<div class="ruFell">${esc(d.quien)}</div>`:""}${d.lineas.map(l=>`<p>${esc(l)}</p>`).join("")}
+<div class="ruBots"><button class="ruBtn" type="button" data-ru="sigue">Seguir</button></div></div></div>`,'[data-ru="sigue"]');
+ P.onclick=e=>{if(e.target.closest('[data-ru="sigue"]'))d.alSeguir()};P.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();d.alSeguir()}}}
+return{pergamino:(html,foco,quieto)=>puerta(html,foco,quieto),monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,dialogo,abierta:()=>!!E&&!E.hidden};
 })();

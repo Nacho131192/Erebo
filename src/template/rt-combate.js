@@ -142,7 +142,8 @@ function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Mat
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){const kE=(k||1)*(h&&h.kEmp||1);e.x+=ux*C.empujon*kE/e.peso;e.y+=uy*C.empujon*kE/e.peso}   /* árbol · Peso del hacha: kEmp */
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>=2);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
- if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);RTS.alDeshacer(est,e);   /* a veces suelta una carga de bomba */
+ if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);RTS.alDeshacer(est,e);
+  {const Mp=(RTR.BORRADOS[e.tipo]||{}).mapa;if(Mp&&est.botin&&est.azar()<Mp.prob){est.botin.oro+=Mp.oro;texto(est,e.x,e.y-e.r-20,"Un mapa · +"+Mp.oro+" de oro","cura")}}   /* el cartógrafo borrado (misión 2) */   /* a veces suelta una carga de bomba */
   if(h&&h.eq&&h.eq.ausencia)h.ausT=RTR.EQUIPO.ausencia[1];   /* Colgante de la ausencia: Defensa de más un rato tras deshacer a un Borrado */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
   if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
@@ -212,7 +213,7 @@ function resuelve(est,h,w,R,dir){const HB=RTR.HABIL,T=RTR.COMBATE.tambaleo||0,AT
 function registra(est,dn,quien,dist){const L=est.golpes||(est.golpes=[]);L.push({t:est.t,dn,quien,dist:Math.max(0,Math.round(dist||0))});if(L.length>8)L.shift()}
 const GOLPE_ESCUDO={n:"Impacto",alc:0,ap:0,r:{},manos:1};   /* los impactos de la regla Impacto(X) del escudo */
 function ataca1(est,o){const h=est.heroe,C=RTR.COMBATE,H=RTR.HEROE,w=o.arma,az=est.azar;if(!w)return;
- const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{};h.golpe=1;
+ const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{};h.golpe=1;est.tAtq=est.t;if(t)est.ultBlanco=t;   /* para Orwen (rt-aliado.js): a quién ataca el héroe */
  RTB.alAtacar(est,w);h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
  son(est,w.alc?"disparo":"tajo",h.x,h.y);
  /* VELOCIDAD DE ATAQUE: golpes (o disparos) por segundo del héroe; la cambian el arma (ritmo), el nivel y el equipo (kAtq) y el árbol (tAtq, tDi) */
@@ -254,10 +255,14 @@ function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
 function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,E=RTR.EQUIPO,az=est.azar,q=h.eq||{};
  for(const e of est.borrados){if(e.gol>0)e.gol-=dt;if(e.emb>0)e.emb-=dt;if(e.frac>0)e.frac-=dt;if(e.sinEt>0)e.sinEt-=dt;
   if(e.nace>0||e.muerto)continue;if(e.cd>0)e.cd-=dt;
-  if(e.jefe||RTS.quieto(e))continue;   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
+  if(e.jefe||e.portador||RTS.quieto(e))continue;   /* el portador del corazón no ataca */   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
   if(RTB.noAtacan(est)){e.fuera=(e.fuera||0)+dt;continue}   /* árbol · Manto umbrío (elfa) y Protección sagrada (enana): no le atacan */
   const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1,rg=e.rg||{};
-  if(d>e.r+h.r+(e.cuerpo!=null?e.cuerpo:C.toque)){e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}   /* su alcance cuerpo a cuerpo */
+  if(d>e.r+h.r+(e.cuerpo!=null?e.cuerpo:C.toque)){
+   /* la campaña · Orwen: el que la toca a ella (y no al héroe) le pega a ella; de rodillas no la atacan */
+   const a=est.aliado;if(a&&!a.rodillas&&!e.dormido&&e.cd<=0&&Math.hypot(e.x-a.x,e.y-a.y)<=e.r+a.r+(e.cuerpo!=null?e.cuerpo:C.toque)){
+    e.cd=(.85+az()*.3)/(e.velAtq||C.velAtqEnemigo);e.emb=C.embDura;son(est,"zarpazo",e.x,e.y);RTAL.recibe(est,e,e.ataque!=null?e.ataque:C.ataqueEnemigo);continue}
+   e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}   /* su alcance cuerpo a cuerpo */
   RTB.toca(est,e);
   if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo);continue}   /* un guardia dormido no pega: al tocar al héroe despierta con su grupo (2026-12-07) */
   const carga=(e.fuera||0)>=K.cargaEnemigo;
@@ -271,6 +276,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,E=RTR.EQU
   if(carga&&q.niebla)bruto*=1-E.niebla;   /* Colgante de la niebla: los golpes cargados hacen menos */
   let dn=RTB.ojo(est)?0:danoHeroe(est,e,bruto,0);   /* árbol · El ojo de la tormenta (saurio): no le hacen daño */
   if(dn>0)dn=RTB.recibe(est,e,dn);
+  if(dn>0&&rg.enraiza)h.enraizado=Math.max(h.enraizado||0,rg.enraiza);   /* la bestia de raíz (misión 2) */
   if(dn>0){h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro+(q.respiroMas||0);h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",dn>=10);son(est,"herido",h.x,h.y)}
   else texto(est,h.x,h.y-h.r-6,"sin daño","gris");
   RTB.evitado(est,e);   /* árbol: lo que salta al recibir un golpe (antes, al esquivarlo) */

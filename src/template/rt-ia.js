@@ -64,9 +64,9 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
   nombre:B.nombre,ataque:(B.ataque!=null?B.ataque:RTR.COMBATE.ataqueEnemigo)*(est.kDano||1),defensa:B.defensa||0,velAtq:B.velAtq||RTR.COMBATE.velAtqEnemigo,cuerpo:B.cuerpo!=null?B.cuerpo:RTR.COMBATE.toque,dist:B.dist||0,   /* kDano: la Brecha sube el daño por oleada */hp:vidaB(est,B),hpMax:vidaB(est,B),cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
   /* sus reglas (rg), su Vida de ficha, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
   vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);/* plazas pendientes de un encargo de señalados (se fueron al aparecer un jefe): las hereda el siguiente que aparece */
- if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;o.pend--;break}
+ if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;if(o.d.huye)b.huye=o.d.huye;o.pend--;break}
  return b}
-const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
+const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;if(est.olvido&&typeof RTOL!=="undefined"&&RTOL.dentro(est,x+120,y))return false;   /* misión 2: nadie aparece en el negro (ni pegado a la orilla) */const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
 /* LO QUE SE VE (2026-12-07): el trozo del mundo que pinta la cámara (est.vista {x0,y0,vw,vh}, lo pone expedicion.js en cada paso: ya recortado en
    los bordes del mapa, con la cámara inclinada y su adelanto). Sin él (Node): est.pantalla (o 1280 × 720) centrada en el héroe, con el alto
@@ -94,7 +94,8 @@ function sitio(est,donde,p){if(est.brecha&&donde!=="punto")return RTBR.sitio(est
 function tipoDe(est,o){if(!o.mezcla)return o.enemigo||"errante";let t=0;for(const k in o.mezcla)t+=o.mezcla[k];let r=est.azar()*t;for(const k in o.mezcla){r-=o.mezcla[k];if(r<=0)return k}return"errante"}
 function suelta(est,o,n,donde,p){n=RTB.oleada(est,n);   /* árbol: Nombre recordado */
  for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
-  const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(s)crea(est,tipoDe(est,o),s[0],s[1])}}
+  const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(!s)continue;const t=tipoDe(est,o),J=(RTR.BORRADOS[t]||{}).jauria||1;
+  crea(est,t,s[0],s[1]);for(let k=1;k<J;k++){const a=k*2.1;if(est.borrados.length<RTR.APARICION.tope)crea(est,t,s[0]+Math.cos(a)*40,s[1]+Math.sin(a)*40)}}}   /* misión 2: el animal deformado llega en jauría */
 function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"alrededor")}
 
 function inicia(est){const m=est.mapa;
@@ -150,12 +151,13 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
  const gi=1-Math.exp(-I.giro*dt),{cols,fil,bloq,dist}=g;
  for(const e of est.borrados){e.px=e.x;e.py=e.y;e.pang=e.ang;
   if(e.nace>0){e.nace-=dt;e.brote=Math.max(0,e.nace/RTR.APARICION.dura);continue}
-  if(e.dormido){ronda(est,e,dt,gi);continue}   /* guardias que aún no han visto al héroe */
+  if(e.dormido){ronda(est,e,dt,gi);continue}
+  if(e.portador)continue;   /* el portador del corazón (misión 2) no persigue: lo mueve rt-portador.js */   /* guardias que aún no han visto al héroe */
   const hx=h.x-e.x,hy=h.y-e.y,dh=Math.hypot(hx,hy)||1e-6;let ux=hx/dh,uy=hy/dh,v=e.vel;
   /* fase 6a · Etéreo (de la casa): cada cierto tiempo se desvanece y reaparece unas pulgadas más cerca del héroe; después anda más despacio un momento */
   if(e.lento>0){e.lento-=dt;v*=RTR.REGLAS.etereoLento}
   if(e===h)continue;   /* el cebo no se persigue a sí mismo */
-  if(e.rg.etereo&&!RTS.quieto(e)&&(e.et-=dt)<=0){const K=RTR.REGLAS,P=RTR.COMBATE.pulgada;e.et=1;
+  if(e.rg.etereo&&!e.huye&&!RTS.quieto(e)&&(e.et-=dt)<=0){   /* los vigías que huyen no saltan hacia el héroe */const K=RTR.REGLAS,P=RTR.COMBATE.pulgada;e.et=1;
    if(!(e.sinEt>0)&&dh>K.etereoMin*P&&dh<K.etereoMax*P){const s=Math.min(K.etereoSalto*P,dh-e.r-h.r-24),tx=e.x+ux*s,ty=e.y+uy*s;
     if(s>P&&![[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,tx+o[0],ty+o[1]))){
      RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:e.r+10,tono:"#4b3a6e",m:120,v:1,dura:.45});RTC.fx(est,{tipo:"onda",x:tx,y:ty,r:e.r+16,tono:"#4b3a6e",m:120,v:1,dura:.55});
@@ -165,6 +167,8 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
    for(let q=0;q<8;q++){const nx=cx+DX[q],ny=cy+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
+  /* campaña · los vigías del camino (2026-12-12): vigilan quietos y, si el héroe se acerca a menos de «huye», escapan en línea contraria */
+  if(e.huye){if(dh<e.huye){ux=-hx/dh;uy=-hy/dh;v=e.vel*RTR.IA.huye}else v=0}
   /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;
   /* tiene delante a otro que está parado (lo apunta rt-mundo.js al empujarse): no empuja. Si solo le estorba por un lado, lo rodea

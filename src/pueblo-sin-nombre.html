@@ -1912,6 +1912,11 @@ html.lock{overflow:hidden}
 @keyframes ruPerg{from{opacity:0;transform:translateY(-1.2em) rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){#exped .ruPerg{animation:none}#exped .ruHer,#exped .ruTinta{transition:none}}
 
+/* la ventana de un personaje (la campaña, 2026-12-12: Orwen) */
+.ru .ruDial{left:50%;top:50%;transform:translate(-50%,-50%);width:min(46em,90vw);display:flex;gap:1.4em;align-items:flex-start}
+.ru .ruRetrato{width:13em;height:13em;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);flex:none}
+.ru .ruDialT{flex:1;min-width:0}.ru .ruDialT p{margin:.45em 0;font-style:italic;line-height:1.45}
+
 /* LA BRECHA · pantallas (2026-12-11): pergamino de entrada, libro de la vigilia, campana y hoja final. El marcador de la partida va en rt-ui.css.
    Sobre papel viejo: tinta, sin botones rectangulares. Usa las variables del pergamino (.ru) y de las hojas del motor (.exUi, --u). */
 #exped .brNota{margin:.55em 0 .2em;font-family:var(--fell);font-size:.9em;line-height:1.32;text-align:center;color:#3a2a1a}
@@ -2288,14 +2293,16 @@ const etapa=n=>{let i=0;for(let k=0;k<ETAPAS.length;k++)if(n>=ETAPAS[k].desde)i=
 function nuevo(){return{v:1,ceniza:0,fort:{},prov:{},ador:{},usa:{},
  libro:{heroes:{},mejores:[],partes:{},ordenes:[],trofeos:{},memorial:[],dias:[],
   cronica:{acum:0,vigilias:0,bajas:0,heraldos:0,seg:0,ceniza:0,ordenes:0,etapas:{}}},
- pendiente:{trofeos:[],etapa:0}}}
+ pendiente:{trofeos:[],etapa:0},campana:null}}
 /* lee lo guardado (o el libro viejo de la Brecha, «psn-brecha-v1»: {heroes, mejores}) y lo completa sin perder nada */
 function lee(x,viejo){const C=nuevo();const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null;
  if(o){for(const k of["ceniza"])C[k]=Math.max(0,Math.floor(+o[k]||0));for(const k of["fort","prov","ador","usa"])if(o[k]&&typeof o[k]==="object")C[k]=Object.assign({},o[k]);
   const L=o.libro||{};for(const k of["heroes","partes","trofeos"])if(L[k]&&typeof L[k]==="object"&&!Array.isArray(L[k]))C.libro[k]=Object.assign({},L[k]);
   for(const k of["mejores","ordenes","memorial","dias"])if(Array.isArray(L[k]))C.libro[k]=L[k].slice();
   if(L.cronica)C.libro.cronica=Object.assign(C.libro.cronica,L.cronica,{etapas:Object.assign({},L.cronica.etapas||{})});
-  if(o.pendiente)C.pendiente={trofeos:Array.isArray(o.pendiente.trofeos)?o.pendiente.trofeos.slice():[],etapa:+o.pendiente.etapa||0}}
+  if(o.pendiente)C.pendiente={trofeos:Array.isArray(o.pendiente.trofeos)?o.pendiente.trofeos.slice():[],etapa:+o.pendiente.etapa||0};
+  /* la campaña por la Puerta (2026-12-12): el avance de la compañía viaja dentro de la vigilia; campana.js (CAMP.lee) la completa */
+  if(o.campana&&typeof o.campana==="object"&&!Array.isArray(o.campana))C.campana=JSON.parse(JSON.stringify(o.campana))}
  if(viejo&&typeof viejo==="object"){if(viejo.heroes&&typeof viejo.heroes==="object")for(const k in viejo.heroes)if(!C.libro.heroes[k])C.libro.heroes[k]=viejo.heroes[k];
   if(Array.isArray(viejo.mejores)&&!C.libro.mejores.length)C.libro.mejores=viejo.mejores.slice()}
  return C}
@@ -2392,6 +2399,52 @@ function revisa(C,hvs,quien,f){const L=C.libro,N=[];for(const T of TROFEOS)if(!L
 return{D,ROM,nuevo,lee,heroe,rango,rangoCompania,reparte,ofrecePrueba,presenta,acepta,asciende,parteDe,hoy,fecha,racha,etapa,orden,puede,compra,usaAdorno,mods,cierra,revisa};
 })();
 
+/* LA CAMPAÑA POR LA PUERTA (2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md · plan: docs/superpowers/plans/2026-12-12-campana-puerta-m1.md
+   Todo es regla DE LA CASA y las cifras son PROVISIONALES.
+   Cada salida por la Puerta es una misión de la campaña I. El avance es DE LA COMPAÑÍA (Nacho), no de cada héroe: lo juega cualquier héroe.
+   Se guarda dentro de la vigilia (VIGN.get().campana → «psn-vigilia-v1» y la tabla vigilias de Supabase); si el navegador y la nube no coinciden,
+   manda el avance mayor y se juntan las cinemáticas vistas (vigilia-nube.js, bajar()).
+   Caer o volver al hub no hace avanzar. Repetir una misión superada no cambia la actual ni obliga a ver cinemáticas.
+   Mientras no existan las misiones 3-6, al acabar la última escrita no se enseña nada especial (Nacho): la Puerta ofrece las superadas.
+   Estado: {mision, superadas:[n], vistas:{idCinematica:1}}
+   API: CAMP.MISIONES · nuevo() · lee(x) · mezcla(a,b) · disponibles(C) · supera(C,n) · vista(C,id) · yaVista(C,id) · mision(n) · get() · guarda(C) */
+const CAMP=(()=>{
+/* ambientes: la ambientación de cada columna de la carta (0 = entrada … última = final), del verde al gris (Nacho).
+   amenaza0: grado de amenaza con el que empieza (cada misión, uno más que la anterior). final: el nodo de la misión (rt-ruta.js). */
+const MISIONES=[
+ {n:1,nombre:"El pueblo vacío",
+  final:{id:"pueblo",n:"El pueblo sin nombre",img:"z-aldea",obj:"Encuentra el diario y haz que el Heraldo del Umbral se desvanezca",ene:"El Heraldo del Umbral",temas:["pueblo"]},
+  ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:0,cine:{inicio:"m1-inicio",fin:"m1-fin"}},
+ /* MISIÓN 2 (2026-12-12; diseño §8, plan docs/superpowers/plans/2026-12-12-campana-puerta-m2.md): bosque de verdad en todas las columnas (temas),
+    Orwen Savia en todas las zonas (aliado), el Olvido negro en el final. textos: lo que dicen el estandarte y el templo en el bosque */
+ {n:2,nombre:"El camino de las raíces",
+  final:{id:"bosque",n:"El bosque del Olvido",img:"z-bosque",obj:"Recupera el diario de los cartógrafos y sal antes de que el Olvido te alcance",ene:"El portador del corazón y su escolta",temas:["bosque"]},
+  temas:["bosque"],ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:1,aliado:"orwen",
+  /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
+  enemigos:{errante:4,acechador:2,capataz:1,cartografo:3,deformado:2,"bestia-raiz":1},
+  textos:{estandarte:"Arranca el estandarte del Culto del claro",templo:"Resiste junto al tótem del Culto"},estandarte:"estandarte-culto",cine:{inicio:"m2-inicio",fin:"m2-fin",finSin:"m2-fin-sin"}}];   /* finSin: si no se salvó el corazón */
+const mision=n=>MISIONES.find(m=>m.n===n)||null;
+function nuevo(){return{mision:1,superadas:[],vistas:{}}}
+/* normaliza lo guardado; lo que no valga vuelve al principio */
+function lee(x){const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null,C=nuevo();if(!o)return C;
+ const m=Math.floor(+o.mision);if(!(m>=1)||!Array.isArray(o.superadas))return C;
+ C.mision=m;C.superadas=[...new Set(o.superadas.map(v=>Math.floor(+v)).filter(v=>v>=1))].sort((a,b)=>a-b);
+ if(o.vistas&&typeof o.vistas==="object"&&!Array.isArray(o.vistas))for(const k in o.vistas)if(o.vistas[k])C.vistas[k]=1;
+ return C}
+/* navegador y nube: manda la misión mayor; superadas y vistas se juntan */
+function mezcla(a,b){const A=lee(a),B=lee(b),C=nuevo();C.mision=Math.max(A.mision,B.mision);
+ C.superadas=[...new Set(A.superadas.concat(B.superadas))].sort((x,y)=>x-y);C.vistas=Object.assign({},A.vistas,B.vistas);return C}
+/* lo que ofrece la Puerta: la actual (si ya está escrita) y las superadas, sin repetir, en orden */
+function disponibles(C){const L=[];if(mision(C.mision))L.push(C.mision);for(const n of C.superadas)if(mision(n)&&!L.includes(n))L.push(n);return L.sort((a,b)=>a-b)}
+/* superar la misión n: se apunta; si era la actual, se abre la siguiente. Devuelve si avanzó */
+function supera(C,n){if(!C.superadas.includes(n)){C.superadas.push(n);C.superadas.sort((a,b)=>a-b)}if(n!==C.mision)return false;C.mision=n+1;return true}
+const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&C.vistas[id]);
+/* dónde vive: en el navegador, dentro de la vigilia; en Node (pruebas), en memoria */
+let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
+function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
+function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
+return{MISIONES,mision,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
+
 /* LA VIGILIA DEL MURO · guardado (2026-12-11). Diseño: docs/superpowers/specs/2026-12-11-muro-vigilia-design.md §10.
    Lo de la COMPAÑÍA (ceniza, Intendencia, libro de la vigilia, estado del Muro) vive siempre en el navegador («psn-vigilia-v1») y, con la cuenta
    abierta, en Supabase: tabla public.vigilias, una fila por jugador (jugador = auth.uid(), datos jsonb), con RLS como la de los héroes.
@@ -2416,7 +2469,10 @@ function push(){clearTimeout(t);t=setTimeout(subir,1500)}
 async function bajar(){const sb=NUBE.cliente();listo=false;
  const r=await sb.from("vigilias").select("datos").eq("jugador",uid).maybeSingle();
  if(r.error){estado="No se pudo cargar la vigilia de tu cuenta. Sigue la del navegador.";avisa();return}
- if(r.data&&r.data.datos){C=VIG.lee(r.data.datos);local();ultimo=JSON.stringify(C);listo=true;estado="";avisa()}
+ /* la campaña (2026-12-12): no se pierde el avance de ninguno de los dos; manda el mayor y se juntan las cinemáticas vistas */
+ if(r.data&&r.data.datos){const loc=C.campana;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+  if(typeof CAMP!=="undefined"&&(loc||C.campana)){const m=CAMP.mezcla(loc,C.campana);if(JSON.stringify(m)!==JSON.stringify(C.campana)){C.campana=m;ultimo=""}}
+  local();listo=true;estado="";avisa();if(!ultimo)push()}
  else{listo=true;await subir()}}
 /* cambia la sesión de la cuenta (entrar, salir, otro jugador) */
 function mira(){if(typeof NUBE==="undefined")return;const u=NUBE.uid||"";if(u===uid)return;uid=u;listo=false;ultimo="";if(uid&&NUBE.cliente())bajar().catch(()=>{estado="Sin conexión: la vigilia se guarda solo en este navegador.";avisa()})}
@@ -5144,8 +5200,21 @@ const RTR={
      El Capataz es «el acorazado»: Defensa 12 y vida 30 (antes 8 y 38), para que la Penetración sirva contra él. Siguen siendo 1, 2 y 5 golpes
      del arma inicial: Acechador recibe 10 de 8 · Errante 8,7 de 15 · Capataz 6,25 de 30. */
   acechador:{nombre:"Acechador de la Ruptura",id:"B11",vida:8, ataque:1,defensa:0,velAtq:.67,cuerpo:8,dist:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{carga:3,etereo:1}},
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:30,ataque:6,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}}
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:30,ataque:6,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}},
+  /* LA CAMPAÑA · misión 2 (2026-12-12, diseño §8.4; rt-portador.js): el cultista con el corazón. Vida y media de Capataz, la Defensa del Capataz,
+     NO ataca, el 60 % de la velocidad del héroe (276) */
+  /* LOS ENEMIGOS DEL BOSQUE (misión 2; Nacho, 2026-12-12: los que pedía la misión de mesa). PROPUESTA de Claude hasta jugarlos.
+     cartógrafo: un Errante con otra cara; al deshacerse, «mapa.prob» de soltar un mapa que vale «mapa.oro» (al botín, como un cofre).
+     deformado: un perro o un ciervo a medio borrar, muy rápido y frágil; sale en jauría de «jauria». bestia de raíz: lenta y muy dura; su golpe
+     enraíza al héroe «rg.enraiza» segundos (velocidad × RTR.PORTADOR.raices.k) */
+  cartografo:{nombre:"Cartógrafo borrado",    id:"B21",vida:15,ataque:2,defensa:3,velAtq:.67,cuerpo:8,dist:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{},mapa:{oro:3,prob:.35}},
+  deformado:{nombre:"Animal deformado",       id:"B22",vida:6, ataque:1,defensa:0,velAtq:.8, cuerpo:8,dist:0,vel:230,radio:11,esc:.8, peso:.5,asp:"borrado:menor",rg:{},jauria:3},
+  "bestia-raiz":{nombre:"Bestia de raíz",     id:"B23",vida:45,ataque:5,defensa:10,velAtq:.5,cuerpo:10,dist:0,vel:60,radio:24,esc:1.4,peso:5,asp:"borrado:mayor",rg:{enraiza:1}},
+  portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
+ /* el portador del corazón (misión 2): escolta al salir · Errantes que llama al perder un tercio y dos tercios · raíces: cada cuántos segundos, cuánto
+    enraízan, a qué distancia y cuánto frenan (velocidad × k) · coger: a qué distancia se coge el corazón del suelo */
+ PORTADOR:{escolta:4,llama:3,raices:{cada:8,frena:1.5,r:220,k:.3},coger:40},
  COMBATE:{
   /* LA FÓRMULA (Nacho, 2026-12-11). Todo golpe impacta siempre, de héroe o de enemigo, cuerpo a cuerpo o a distancia: no hay Acierto ni Esquiva.
      Daño = Ataque × defK / (defK + Defensa del que lo recibe). Con Defensa 0 entra entero; con Defensa 3, un 9 % menos; con 10, un 25 %; con 30, la mitad.
@@ -5356,7 +5425,18 @@ const RTR={
   cofre:{seg:25,oro:40,m:{ling:1,ascua:1}},   /* 2026-12-09: un lingote menos (antes 2) */
   oleada:{seg:45,n:6,cada:8},   /* 2026-12-12: 6 cada 8 s (antes 9 cada 7 s: entraban 58 Borrados en 45 s; ahora unos 36) */
   refugio:{cura:.4,escudo:.25},
-  buhonero:{cura:[30,.3],don:80,poder:20}
+  buhonero:{cura:[30,.3],don:80,poder:20},
+  /* LA CAMPAÑA (2026-12-12): los ocho objetivos de combate de las cartas de misión (rt-ruta.js, objetivo). DE LA CASA y PROVISIONAL.
+     vigias.huye: huyen si el héroe está a menos de eso · hogueras.oleada: la que llama cada hoguera al encenderse ·
+     carro: con un Borrado dentro del círculo el tiempo se para, pero no vuelve a cero (Nacho) */
+  campana:{
+   templo:{seg:30}, limpia:{n:40},
+   rastro:{n:4,piezas:["muneca","zapato","carta-perdida","farol"]},
+   vigias:{n:3,huye:520},
+   hogueras:{n:4,oleada:{n:3,mezcla:{errante:4,acechador:1}}},
+   atalaya:{seg:20,r:150,oleada:{n:4,cada:8,mezcla:{errante:6,acechador:3,capataz:1}}},
+   carro:{seg:25,r:140,oleada:{n:4,cada:9,mezcla:{errante:6,acechador:3,capataz:1}}}
+  }
  },
  RECOMPENSA:{
   dif:3,           /* Experto, la ficha del Heraldo: todavía no hay selector de dificultad */
@@ -5441,7 +5521,16 @@ const RTR={
    velPatrulla:.5 /* la patrulla anda a esta parte de su velocidad */
   }
  },
+ /* LA CAMPAÑA · EL OLVIDO NEGRO (misión 2, 2026-12-12, Nacho; rt-olvido.js). DE LA CASA y PROVISIONAL.
+    seg: segundos hasta llegar delante de la salida · dano: parte de la vida máxima por segundo dentro · margen: lo que siempre queda libre delante
+    de la salida · onda: cuánto se ondula la orilla */
+ OLVIDO:{seg:480,dano:.04,margen:500,onda:70},
+ /* LA CAMPAÑA · EL ALIADO (misión 2, Nacho; rt-aliado.js). k: parte de la vida, el daño y la defensa del héroe · levanta: segundos al lado para
+    levantarla · radioLevanta: «al lado» · sigue: [a qué distancia se para, cuánto detrás del héroe va] · alcance: el bastón · lejos: no persigue
+    al blanco del héroe si está más lejos que esto de él */
+ ALIADO:{orwen:{nombre:"Orwen Savia",k:.7,levanta:3,radioLevanta:90,sigue:[70,120],alcance:60,lejos:700,arma:"Bastón de caminante"}},
  IA:{
+  huye:1,         /* la campaña (2026-12-12): parte de su velocidad con la que huyen los vigías del camino (el Acechador va a 185; el héroe, a 276) */
   cadaRuta:6,     /* cada cuántos pasos se recalcula el mapa de rutas (6 pasos = 5 veces por segundo) */
   alcance:75,     /* hasta cuántas casillas de camino (de 40) desde el héroe llega el mapa de rutas: 3000 unidades. Más lejos van derechos (2026-12-06) */
   vista:900,      /* a menos de esta distancia, si no hay muros por medio, va derecho al héroe en vez de seguir el mapa de rutas */
@@ -5511,9 +5600,11 @@ const RTR={
    API: RTG.genera(semilla,{cols,filas}) → mapa · RTG.comprueba(mapa[,detalle]) · RTG.choque(llevados,id) → «» o el motivo · RTG.ENCARGOS · RTG.PRINCIPAL
    Barrido de semillas: node tools/barrido-zonas.mjs [n] [--motor]. Visor (borrador): assets/borradores/zonas/visor.html. */
 const RTG=(()=>{
-const VERSION=8;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
+const VERSION=9;   /* 3: piezas de entorno con color · 4: suelo por barrio · 5: 30 × 20 (2026-12-06) · 6: sin puntos fijos de aparición, con guardias y su comprobación (2026-12-07)
                       7: 18 piezas grandes y 10 suelos más; cada barrio elige su suelo entre los de su tema (2026-12-07)
-                      8: una AMBIENTACIÓN por zona con pocos suelos de claridad parecida; sin manchas de papel frío sueltas (2026-12-09) */
+                      8: una AMBIENTACIÓN por zona con pocos suelos de claridad parecida; sin manchas de papel frío sueltas (2026-12-09)
+                      9: la campaña puede fijar la ambientación y los temas (genera(s,{ambiente,temas})); tema «pueblo» y tres ambientaciones nuevas;
+                         sin esas opciones, los mapas salen igual que en la 8 (2026-12-12) */
 const CELDA=480,COLS=30,FILAS=20,RADIO=18;   /* RADIO: el del héroe (14) y un poco de holgura */
 const RES=16;                                 /* lado de la casilla de la rejilla de comprobación */
 const ANCHO_CAMINO=150;
@@ -5633,9 +5724,26 @@ const BLOQUES=[
   {tomar:[480,480]}),
  B("templo",2,2,[[80,80,320,40],[560,80,320,40],[80,840,320,40],[560,840,320,40],[80,80,40,320],[80,560,40,320],[840,80,40,320],[840,560,40,320]],
   [[250,250,28,null,"columna"],[710,250,28,null,"columna"],[250,710,28,null,"columna"],[710,710,28,null,"columna"],[480,300,28,"altar"]],
-  {aguantar:[480,540]})
+  {aguantar:[480,540]}),
+ /* la campaña (2026-12-12): en el pueblo sin nombre, la plaza y el templo se cambian por la era y la plazuela del pozo (sin muros ni columnas) */
+ B("era",2,2,[],[[300,300,32,"heno"],[680,290,18,"espantapajaros"],[290,680,32,"carro"],[680,680,32,"heno"]],{tomar:[480,480]}),
+ /* piezas del pueblo que eligió Nacho (2026-12-12); las que tienen variantes (VARIAS) sacan una al azar */
+ B("pajar-b",1,1,[],[[240,230,50,"pajar"],[110,385,30,"heno"],[385,390,24,"barriles"]]),
+ B("taller-b",1,1,[],[[240,230,50,"taller"],[110,110,30,"lena"],[385,385,24,"barriles"]]),
+ B("huerto-p",1,1,[],[[240,230,45,"huerto-pueblo"],[105,395,30,"cerca"],[390,110,36,"tendedero"]]),
+ B("tendedero-b",1,1,[[160,140,160,110,"CASA"]],[[300,370,36,"tendedero"],[110,385,30,"cerca"]]),
+ B("pozo-p",1,1,[],[[240,240,34,"pozo-pueblo"],[110,110,30,"cerca"],[385,385,26,"tinajas"]]),
+ /* EL BOSQUE (misión 2, 2026-12-12): bosque de verdad, casi sin casas. Con las piezas que eligió Nacho (las tres versiones de cada una, VARIAS) */
+ B("espesura",1,1,[],[[150,150,28,"arbol-grande"],[340,170,26,"arbol-grande-musgo"],[230,350,22,"helechos"],[400,390,20,"roble-verde"]]),
+ B("claro",1,1,[],[[120,120,20,"flores"],[380,380,22,"helechos"],[360,120,22,"roca-musgo-verde"]]),
+ B("raices-b",1,1,[],[[240,240,32,"raices"],[110,380,26,"tronco-caido"],[380,120,22,"helechos"]]),
+ B("helechal",1,1,[],[[160,180,22,"helechos"],[330,300,22,"helechos"],[200,390,20,"flores"],[390,110,22,"arbol-grande-musgo"]]),
+ B("sendero-b",1,1,[],[[100,240,28,"arbol-grande"],[380,240,26,"arbol-grande-musgo"],[100,410,24,"tronco-caido"],[380,70,20,"helechos"]]),
+ B("claro-estandarte",2,2,[],[[250,250,28,"arbol-grande"],[710,250,26,"arbol-grande-musgo"],[250,710,22,"helechos"],[710,710,22,"roca-musgo-verde"],[140,480,24,"tronco-caido"]],{tomar:[480,480]}),
+ B("claro-totem",2,2,[],[[480,330,26,"totem-culto"],[250,250,28,"arbol-grande"],[710,250,26,"arbol-grande-musgo"],[250,720,22,"helechos"],[710,720,30,"raices"]],{aguantar:[480,580]}),
+ B("plazuela",2,2,[],[[480,380,34,"pozo-pueblo"],[250,250,24,"barriles"],[710,250,30,"tinajas"],[250,720,30,"lena"],[710,720,28,"arbusto"]],{aguantar:[480,580]})
 ];
-const MISION={plaza:1,templo:1};
+const MISION={plaza:1,templo:1,era:1,plazuela:1,"claro-estandarte":1,"claro-totem":1};
 /* temas de barrio: peso de cada bloque y cuántas celdas se quedan de campo abierto */
 /* s: piezas sueltas que se esparcen por el campo abierto de ese barrio */
 const TEMAS={
@@ -5652,11 +5760,32 @@ const TEMAS={
  campo:{campo:.6,b:{atalaya:1,"muro-roto":1,campamento:1,huerto:1,arboleda:3,pinar:3,granja:1,molino:1.5,noria:1,granero:1,charca:2.5,vigia:1,coloso:1,vivac:1},
   s:[["arbol-otono",24],["arbol-seco",22],["pino",20],["arbusto",28],["matorral",26],["juncos",20],["tocon",24],["roca-musgo",30],["penasco",30],["sauce",45],["arbol-retorcido",28]]},
  ruinas:{campo:.2,b:{casa:1,esquina:2,"muro-roto":2,columnata:1,nave:1,muralla:1,atalaya:1,santuario:1,fortin:1,ruptura:2,arboleda:1,obelisco:2.5,arco:2,coloso:2.5,cuervos:1},
-  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26],["obelisco",30],["cabeza-gigante",60],["arco-hiedra",50]]}};
+  s:[["cristales",28],["escombros",28],["arbol-seco",22],["losa",34],["matorral",26],["obelisco",30],["cabeza-gigante",60],["arco-hiedra",50]]},
+ /* la campaña (2026-12-12, Nacho): EL PUEBLO SIN NOMBRE, final de la misión 1. Muchas casas y cosas de pueblo; sin camposantos, campamentos,
+    templos ni ruinas. No sale en el sorteo normal (TEMAS_SORTEO): solo cuando se pide (RTG.genera(s,{temas:["pueblo"]})).
+    plazas: los bloques que sustituyen a la plaza y al templo. Las piezas propias del pueblo (casas, tendedero…) llegan con la Tarea 2 del plan. */
+ pueblo:{campo:.1,plazas:["era","plazuela"],casas:["casa-adobe-1","casa-adobe-2","casa-adobe-3","casa-paja-1","casa-paja-2","casa-paja-3","casa-dos-plantas-1","casa-dos-plantas-2","casa-dos-plantas-3","casa-abierta"],
+  b:{casa:4,"casas-v":3,"tendedero-b":3,"pajar-b":2,"taller-b":2,"huerto-p":2.5,"pozo-p":1.5,granja:1.5,granero:1,mercadillo:1,fuente:.8,fragua:.8,molino:.6,botica:.6},
+  s:[["cerca",30],["heno",32],["tinajas",30],["lena",30],["barriles",24],["tendedero",36],["arbusto",28]]},
+ /* EL BOSQUE DE ERYN (misión 2, Nacho: «bosque de verdad»): claros, sendas, arboledas, raíces; ningún bloque con casas */
+ bosque:{campo:.3,plazas:["claro-estandarte","claro-totem"],
+  b:{espesura:4,claro:2,"raices-b":2,helechal:2,"sendero-b":2,arboleda:1.5,pinar:2,charca:1,cuervos:1,vigia:.8,vivac:.8},
+  s:[["arbol-grande",28],["arbol-grande-musgo",26],["roble-verde",26],["helechos",22],["tronco-caido",26],["flores",20],["roca-musgo-verde",28]]}};
+/* piezas con varias versiones pintadas (<pieza>-1 … -n): cada vez que sale una se elige cuál */
+const VARIAS={pajar:3,taller:3,"huerto-pueblo":3,tendedero:3,"arbol-frondoso":3,"roble-verde":3,seto:3,flores:3,"roca-musgo-verde":3,
+ /* misión 2, el bosque de Eryn (Nacho: «puede usarse los 3») */
+ "arbol-grande":3,"arbol-grande-musgo":3,raices:3,helechos:3,"tronco-caido":3,"totem-culto":3,"estandarte-culto":3,"campamento-cartografos":3};
+const variante=(p,az)=>VARIAS[p]?p+"-"+(1+Math.floor(az()*VARIAS[p])):p;
+/* LO VERDE (campaña, 2026-12-12): en las ambientaciones verdes, los árboles de otoño, los matorrales y las rocas se cambian por sus versiones
+   verdes (las eligió Nacho). Con «verde» < 1, solo esa parte. No toca la planta: solo el dibujo de cada pieza. */
+const VERDE={"arbol-otono":["arbol-frondoso","roble-verde"],"arbol-seco":["arbol-frondoso"],matorral:["seto"],arbusto:["seto","flores"],"roca-musgo":["roca-musgo-verde"]};
+const TEMAS_SORTEO=["aldea","camposanto","murallas","templos","campamento","campo","ruinas"];   /* los de siempre, en su orden (no cambia ningún mapa de antes) */
 /* SUELO por barrio (2026-12-06, Nacho: «que no sea todo tan gris»). Baldosas en src/img/rt/suelos/<suelo>-1.jpg y -2.jpg; los pinta rt-pintura.js
    encima del papel frío, con los bordes difuminados. La plaza va empedrada y el templo enlosado; alguna celda suelta se queda en papel frío. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",
- "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"];   /* 2026-12-07: diez más */
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos",   /* 2026-12-07: diez más */
+ "prado","prado-flores","trebol","mantillo"];   /* 2026-12-12, la campaña: los prados de las zonas verdes y el mantillo del bosque de Eryn */
+const N_BASE=17;   /* los suelos de antes: una zona que no usa los nuevos lleva la lista de siempre (m.suelo.tipos), igual que antes */
 /* AMBIENTACIÓN (2026-12-09; Nacho: «demasiados cambios de color bruscos… que todos tengan una ambientación similar»).
    Cada zona sortea UNA ambientación; dentro de ella cada tema tiene uno o dos suelos y la zona fija UNO por tema (todos los barrios de ese tema igual).
    Los suelos de cada ambientación tienen una claridad parecida (medida en las baldosas: ceniza 86, musgo 88, ciénaga 90, charcos 100, barro 129,
@@ -5667,11 +5796,22 @@ const AMBIENTES={
  seca:   {nombre:"Tierra seca",peso:3,p:"adoquin",t:"losas",i:"tierra",
           aldea:["tierra"],campo:["hierba","grava"],camposanto:["grava","hierba"],murallas:["losas"],templos:["adoquin","losas"],campamento:["tierra","grava"],ruinas:["ruptura"]},
  otono:  {nombre:"Otoño",peso:3,p:"grava",t:"mosaico",i:"rastrojo",
-          aldea:["rastrojo","barro"],campo:["hojarasca","rastrojo"],camposanto:["hojarasca"],murallas:["grava","tablas"],templos:["mosaico"],campamento:["barro","tablas"],ruinas:["barro","grava"]},
+          aldea:["rastrojo","barro"],campo:["hojarasca","rastrojo"],camposanto:["hojarasca"],murallas:["grava","tablas"],templos:["mosaico"],campamento:["barro","tablas"],ruinas:["barro","grava"],bosque:["hojarasca"]},
  helada: {nombre:"Helada",peso:1.5,p:"grava",t:"sillar-runas",i:"nieve",
           aldea:["nieve","grava"],campo:["nieve"],camposanto:["nieve","sillar-runas"],murallas:["sillar-runas"],templos:["grava","sillar-runas"],campamento:["grava","tablas"],ruinas:["ruptura","sillar-runas"]},
  sombria:{nombre:"Ciénaga sombría",peso:2,p:"charcos",t:"sillar-runas",i:"barro",
-          aldea:["charcos","barro"],campo:["musgo","cienaga"],camposanto:["musgo","cienaga"],murallas:["sillar-runas","charcos"],templos:["charcos","sillar-runas"],campamento:["barro","ceniza"],ruinas:["ceniza"]}};
+          aldea:["charcos","barro"],campo:["musgo","cienaga"],camposanto:["musgo","cienaga"],murallas:["sillar-runas","charcos"],templos:["charcos","sillar-runas"],campamento:["barro","ceniza"],ruinas:["ceniza"],
+          pueblo:["charcos","barro"],bosque:["musgo","cienaga"]},
+ /* la campaña (2026-12-12, Nacho): la carta va del verde al gris por columnas. Peso 0: no salen en el sorteo normal, solo cuando se piden.
+    Los suelos de prado (prado, prado-flores, trébol) se pintan en la Tarea 2; mientras no estén en SUELOS, se pinta «hierba» (SUSTITUTO). */
+ verde:  {nombre:"Campo verde",peso:0,verde:1,p:"adoquin",t:"losas",i:"tierra",
+          aldea:["prado","tierra"],campo:["prado","prado-flores","trebol"],camposanto:["hierba"],murallas:["grava"],templos:["adoquin"],campamento:["tierra"],ruinas:["hierba","grava"],pueblo:["tierra"],bosque:["prado","mantillo"]},
+ "verde-otono":{nombre:"Verde y ocre",peso:0,verde:.5,p:"grava",t:"losas",i:"rastrojo",
+          aldea:["rastrojo","tierra"],campo:["hierba","prado"],camposanto:["hojarasca"],murallas:["grava"],templos:["losas"],campamento:["tierra"],ruinas:["grava"],pueblo:["rastrojo"],bosque:["mantillo","prado"]},
+ "otono-apagado":{nombre:"Otoño apagado",peso:0,p:"grava",t:"sillar-runas",i:"barro",
+          aldea:["barro"],campo:["hojarasca","rastrojo"],camposanto:["barro"],murallas:["grava"],templos:["sillar-runas"],campamento:["barro"],ruinas:["grava","barro"],pueblo:["barro","rastrojo"],bosque:["mantillo","barro"]}};
+const SUSTITUTO={};   /* 2026-12-12: los prados ya están pintados (los eligió Nacho); aquí iría el suelo de reserva de uno que aún no lo esté */
+const suelo=n=>SUELOS.includes(n)?n:SUSTITUTO[n]||"hierba";
 const CASAS=["casa-piedra","casa-madera","casa-teja","casa-entramado","cobertizo"];
 const SUELTAS=[["penasco",30],["roca-musgo",30],["escombros",28],["losa",34],[null,22],[null,34],["menhir",24],["columna-tumbada",32]];
 const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["carro",32],["farol-piedra",18],["lena",30],["arbusto",28],["matorral",26],["tinajas",30],["juncos",20],["carreta",44],
@@ -5681,11 +5821,11 @@ const ORILLA=[["barriles",24],[null,22],["escombros",28],["roca-musgo",30],["car
 function libre(P,cx,cy,w,h){if(cx<0||cy<0||cx+w>P.C||cy+h>P.F)return false;for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)if(P.oc[y*P.C+x])return false;return true}
 function ocupa(P,cx,cy,w,h,v){for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)P.oc[y*P.C+x]=v}
 /* pone un bloque en el mundo: volteado (vx, vy) y movido hasta ±20 dentro de su caja */
-function pon(m,b,cx,cy,az,deco){
+function pon(m,b,cx,cy,az,deco,casas){
  const W=b.w*CELDA,H=b.h*CELDA,vx=az()<.5,vy=az()<.5,ox=cx*CELDA+entre(az,-20,20),oy=cy*CELDA+entre(az,-20,20);
  const X=(x,w)=>ox+(vx?W-x-(w||0):x),Y=(y,h)=>oy+(vy?H-y-(h||0):y);
- for(const w of b.m){const r=[X(w[0],w[2]),Y(w[1],w[3]),w[2],w[3]];if(w[4])r.push(w[4]==="CASA"?elige(deco,CASAS):w[4]);m.muros.push(r)}
- for(const o of b.o){const q={x:X(o[0]),y:Y(o[1]),r:o[2],asp:o[4]||"roca"};if(o[3])q.pieza=o[3];m.obstaculos.push(q)}
+ for(const w of b.m){const r=[X(w[0],w[2]),Y(w[1],w[3]),w[2],w[3]];if(w[4])r.push(w[4]==="CASA"?elige(deco,casas||CASAS):w[4]);m.muros.push(r)}
+ for(const o of b.o){const q={x:X(o[0]),y:Y(o[1]),r:o[2],asp:o[4]||"roca"};if(o[3])q.pieza=variante(o[3],deco);m.obstaculos.push(q)}
  const a={};for(const k in b.a)a[k]=[X(b.a[k][0]),Y(b.a[k][1])];return a}
 const centro=(cx,cy)=>[cx*CELDA+CELDA/2,cy*CELDA+CELDA/2];
 /* distancia de un punto a una polilínea */
@@ -5696,7 +5836,7 @@ function aCamino(x,y,L){let d=1e9;for(const c of L){const p=c.p;for(let i=1;i<p.
 const nBarrios=(C,F)=>Math.max(7,Math.min(16,Math.round(C*F/40))),paso=(C,F)=>Math.sqrt(C*F/nBarrios(C,F));   /* paso: lado medio de un barrio, en celdas */
 function barrios(sem,P){const az=flujo(sem,"barrios"),C=P.C,F=P.F,sd=[],K=nBarrios(C,F),sep=paso(C,F)*.75;
  for(let t=0;t<3000&&sd.length<K;t++){const x=entre(az,1,C-2),y=entre(az,1,F-2);if(sd.every(s=>Math.hypot(s[0]-x,s[1]-y)>=sep))sd.push([x,y])}
- const temas=baraja(az,Object.keys(TEMAS));
+ const temas=baraja(az,(P.temasOp||TEMAS_SORTEO).slice());   /* baraja desordena en su sitio: siempre una copia */
  P.barrio=new Array(C*F);P.temas=sd.map((s,i)=>temas[i%temas.length]);P.semillas=sd;
  for(let y=0;y<F;y++)for(let x=0;x<C;x++){let mj=1e9,bi=0;sd.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-y)+az()*1.3;if(d<mj){mj=d;bi=i}});P.barrio[y*C+x]=bi}}
 
@@ -5719,8 +5859,11 @@ function caminos(sem,P,m,nodos){const az=flujo(sem,"caminos"),C=P.C,F=P.F,coste=
   for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n++){const a=p[n],b=p[n+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
   m.caminos.push({w:ANCHO_CAMINO,p:p.map(v=>[Math.round(v[0]),Math.round(v[1])])})}}
 
-function planta(sem,m,C,F){
+/* op (la campaña, 2026-12-12): {ambiente, temas}. Sin ellas, todo exactamente como antes */
+function planta(sem,m,C,F,op){
  const az=flujo(sem,"planta"),deco=flujo(sem,"decorado"),P={C,F,oc:new Array(C*F).fill(0),esCamino:new Uint8Array(C*F)},usos={},lista=[];
+ const TO=op&&Array.isArray(op.temas)?op.temas.filter(t=>TEMAS[t]):[];if(TO.length)P.temasOp=TO;
+ const PZ=TO.length&&TO.every(t=>TEMAS[t].plazas)?TEMAS[TO[0]].plazas:["plaza","templo"];   /* los bloques de la plaza y del templo */
  /* inicio a la izquierda; la salida en una celda vecina (se vuelve a ella al acabar) */
  const fi=entre(az,2,F-3);ocupa(P,0,fi,1,1,"inicio");
  const fs=fi+(az()<.5?-1:1);ocupa(P,0,fs,1,1,"salida");
@@ -5729,9 +5872,9 @@ function planta(sem,m,C,F){
  /* la plaza, lejos (último cuarto); el templo, por el medio y separado de la plaza */
  const anc={},rango=(a,b)=>{const l=[];for(let x=a;x<=b;x++)for(let y=0;y<=F-2;y++)l.push([x,y]);return l};
  const pc=baraja(az,rango(Math.round(C*.72),C-2)).find(c=>libre(P,c[0],c[1],2,2));
- ocupa(P,pc[0],pc[1],2,2,"plaza");lista.push(["plaza",pc[0],pc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="plaza"),pc[0],pc[1],az,deco));
+ ocupa(P,pc[0],pc[1],2,2,"plaza");lista.push([PZ[0],pc[0],pc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id===PZ[0]),pc[0],pc[1],az,deco));
  const tc=baraja(az,rango(Math.round(C*.33),Math.round(C*.58))).find(c=>libre(P,c[0],c[1],2,2)&&Math.abs(c[0]-pc[0])+Math.abs(c[1]-pc[1])>=4);
- ocupa(P,tc[0],tc[1],2,2,"templo");lista.push(["templo",tc[0],tc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id==="templo"),tc[0],tc[1],az,deco));
+ ocupa(P,tc[0],tc[1],2,2,"templo");lista.push([PZ[1],tc[0],tc[1],2,2]);Object.assign(anc,pon(m,BLOQUES.find(b=>b.id===PZ[1]),tc[0],tc[1],az,deco));
  barrios(sem,P);
  /* nodos de los caminos: el inicio, una celda pegada a la plaza y otra al templo, y el centro de cada barrio */
  const pegada=c=>{const l=[];for(let y=c[1]-1;y<=c[1]+2;y++)for(let x=c[0]-1;x<=c[0]+2;x++){if(x<0||y<0||x>=C||y>=F)continue;if(x>=c[0]&&x<=c[0]+1&&y>=c[1]&&y<=c[1]+1)continue;if(!P.oc[y*C+x])l.push(y*C+x)}return elige(az,l)};
@@ -5746,10 +5889,10 @@ function planta(sem,m,C,F){
   /* caben los bloques de su tema; se prefieren los menos usados, para que no se repita siempre el mismo */
   const caben=BLOQUES.filter(b=>!MISION[b.id]&&T.b[b.id]&&libre(P,cx,cy,b.w,b.h));if(!caben.length){P.oc[i]="campo";campo.push([cx,cy]);continue}
   const b=porPeso(az,caben,b=>T.b[b.id]*(b.w*b.h>1?1.4:1)/(1+(usos[b.id]||0)*.35));
-  usos[b.id]=(usos[b.id]||0)+1;ocupa(P,cx,cy,b.w,b.h,b.id);lista.push([b.id,cx,cy,b.w,b.h]);pon(m,b,cx,cy,az,deco)}
+  usos[b.id]=(usos[b.id]||0)+1;ocupa(P,cx,cy,b.w,b.h,b.id);lista.push([b.id,cx,cy,b.w,b.h]);pon(m,b,cx,cy,az,deco,T.casas)}
  /* campo: unas pocas piezas sueltas; orilla de los caminos: alguna cosa abandonada, sin pisar el camino */
  const suelta=(x,y,s)=>{if(m.obstaculos.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+s[1]+90))return;if(aCamino(x,y,m.caminos)<ANCHO_CAMINO/2+s[1]+30)return;
-  const q={x,y,r:s[1],asp:"roca"};if(s[0])q.pieza=s[0];m.obstaculos.push(q)};
+  const q={x,y,r:s[1],asp:"roca"};if(s[0])q.pieza=variante(s[0],deco);m.obstaculos.push(q)};
  for(const[cx,cy]of campo){const T=TEMAS[P.temas[P.barrio[cy*C+cx]]],L=deco()<.75&&T.s?T.s:SUELTAS,n=entre(deco,1,3);for(let k=0;k<n;k++)suelta(cx*CELDA+entre(deco,90,390),cy*CELDA+entre(deco,90,390),elige(deco,L))}
  for(let k=0;k<C*F;k++)if(P.oc[k]==="camino"&&deco()<.45){const cx=k%C,cy=k/C|0;suelta(cx*CELDA+elige(deco,[70,410]),cy*CELDA+elige(deco,[70,410]),elige(deco,ORILLA))}
  /* el claro del Heraldo: la celda de campo más céntrica (lejos del inicio); si no hay, el centro del mapa */
@@ -5758,10 +5901,14 @@ function planta(sem,m,C,F){
  m.obstaculos=m.obstaculos.filter(o=>Math.hypot(o.x-anc.jefe[0],o.y-anc.jefe[1])>o.r+130);
  m.barrios=P.semillas.map((s,i)=>({tema:P.temas[i],celda:s}));
  /* suelo de cada celda: índice en m.suelo.tipos, o -1 = papel frío (flujo propio: no cambia la planta) */
- const az2=flujo(sem,"suelo"),c=new Array(C*F),amb=porPeso(az2,Object.keys(AMBIENTES),k=>AMBIENTES[k].peso),A=AMBIENTES[amb],de={};
- for(const t of Object.keys(TEMAS))de[t]=SUELOS.indexOf(elige(az2,A[t]));
+ /* la ambientación se sortea entre las de peso > 0; la campaña la puede fijar (op.ambiente) */
+ const az2=flujo(sem,"suelo"),c=new Array(C*F),sorteo=porPeso(az2,Object.keys(AMBIENTES).filter(k=>AMBIENTES[k].peso>0),k=>AMBIENTES[k].peso),
+  amb=op&&op.ambiente&&AMBIENTES[op.ambiente]?op.ambiente:sorteo,A=AMBIENTES[amb],de={};
+ for(const t of Object.keys(TEMAS))de[t]=SUELOS.indexOf(suelo(elige(az2,A[t]||A.aldea)));
  for(let k=0;k<C*F;k++){const o=P.oc[k];c[k]=SUELOS.indexOf(o==="plaza"?A.p:o==="templo"?A.t:o==="inicio"||o==="salida"?A.i:null);if(c[k]<0)c[k]=de[P.temas[P.barrio[k]]]}
- m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(),c,ambiente:A.nombre};
+ m.suelo={celda:CELDA,cols:C,filas:F,tipos:SUELOS.slice(0,c.some(v=>v>=N_BASE)?SUELOS.length:N_BASE),c,ambiente:A.nombre};
+ /* lo verde: con su propio flujo, después de todo (no cambia nada de lo anterior) */
+ if(A.verde){const az3=flujo(sem,"verde");for(const o of m.obstaculos)if(o.pieza&&VERDE[o.pieza]&&az3()<A.verde)o.pieza=variante(elige(az3,VERDE[o.pieza]),az3)}
  return{anc,lista}}
 
 /* ---------- comprobación ---------- */
@@ -5807,11 +5954,11 @@ function comprueba(m){
  return{ok:!fallos.length,fallos,suelo:libres/R.g.length,conectado,R,v}}
 
 /* ---------- puntos de la misión (solo donde se llega) ---------- */
-function puntos(sem,m,R,v,anc){
+function puntos(sem,m,R,v,anc,extra){
  const pts=[];
  /* casillas a las que se llega y con hueco alrededor (no pegadas a un muro) */
  for(let j=3;j<R.ch-3;j+=2)for(let i=3;i<R.cw-3;i+=2){let ok=1;for(let dj=-2;dj<=2&&ok;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di]){ok=0;break}if(ok)pts.push([(i+.5)*RES|0,(j+.5)*RES|0])}
- const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe],zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
+ const usados=[m.inicio,[m.salida.x,m.salida.y],anc.tomar,anc.aguantar,anc.jefe].concat(extra||[]),zonas=[[anc.tomar,300],[anc.aguantar,420],[anc.jefe,260]];
  const lejos=(p,sep,ini)=>Math.hypot(p[0]-m.inicio[0],p[1]-m.inicio[1])>=ini&&usados.every(u=>Math.hypot(u[0]-p[0],u[1]-p[1])>=sep)&&zonas.every(z=>Math.hypot(z[0][0]-p[0],z[0][1]-p[1])>=z[1]);
  /* uno al azar a «sep» de todo lo usado y a «ini» del inicio; r: con un círculo despejado alrededor (zonas de tomar o aguantar) */
  /* con(nombre): otro «toma» con su propio flujo (los guardias), que respeta lo ya usado */
@@ -5826,7 +5973,7 @@ function puntos(sem,m,R,v,anc){
  const cerca=(x,y)=>{const i0=Math.floor(x/RES),j0=Math.floor(y/RES);for(let k=0;k<120;k++){let mej=null,md=1e9;
   for(let j=j0-k;j<=j0+k;j++){const borde=j===j0-k||j===j0+k;for(let i=i0-k;i<=i0+k;i+=borde?1:2*k||1){if(!hueco(i,j))continue;const q=[(i+.5)*RES|0,(j+.5)*RES|0],d=Math.hypot(q[0]-x,q[1]-y);if(d<md){md=d;mej=q}}}
   if(mej)return mej}return pts[0]};
- return{toma,lejanos,cerca,con:nombre=>hazToma(flujo(sem,nombre))}}
+ return{toma,lejanos,cerca,pts,con:nombre=>hazToma(flujo(sem,nombre))}}
 
 /* ---------- guardias (2026-12-07) ----------
    Grupos dormidos desde el principio (los despierta rt-ia.js al ver al héroe o al recibir un golpe). Quietos: en el estandarte, el templo
@@ -5858,10 +6005,10 @@ function guardias(sem,m,P,anc){
  return L}
 
 /* ---------- la zona entera ---------- */
-function intento(sem,id,C,F){
+function intento(sem,id,C,F,op){
  const m={id,nombre:"Ruinas del Muro",lema:"Zona nueva en cada salida",ruptura:"muro",tam:[C*CELDA,F*CELDA],
   muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[],guardias:[]};
- const{anc,lista}=planta(sem,m,C,F);m.bloques=lista;
+ const{anc,lista}=planta(sem,m,C,F,op);m.bloques=lista;
  /* la PRINCIPAL de hoy */
  m.objetivos.push({id:"estandarte",mision:"principal",tipo:"tomar",x:anc.tomar[0],y:anc.tomar[1],r:75,seg:5,asp:"estandarte",texto:"Arranca la bandera del estandarte borrado"});
  m.objetivos.push({id:"templo",mision:"principal",tipo:"aguantar",tras:"estandarte",x:anc.aguantar[0],y:anc.aguantar[1],r:172,seg:20,texto:"Resiste en el templo",
@@ -5885,13 +6032,23 @@ function intento(sem,id,C,F){
  m.guardias=guardias(sem,m,P,anc);   /* al final y con sus flujos: no cambia nada de lo de antes */
  return{m,c:comprueba(m)}}
 
+/* SITIOS de una zona ya hecha (la campaña, 2026-12-12): para poner objetivos nuevos donde se llega, lejos de la salida, del estandarte, del templo,
+   del claro del jefe, de los cofres y de los encargos. Devuelve {toma(sep,ini,r,cand), lejanos, cerca}, como los puntos de la misión. */
+function sitios(m,sem){const c=comprueba(m),O=m.objetivos||[],e=O.find(o=>o.id==="estandarte"),t=O.find(o=>o.id==="templo"),j=m.jefe;
+ const cen=[m.tam[0]/2,m.tam[1]/2],anc={tomar:e?[e.x,e.y]:cen,aguantar:t?[t.x,t.y]:cen,jefe:j?[j.x,j.y]:cen},ex=(m.cofres||[]).slice();
+ for(const k in m.encargos||{}){const q=m.encargos[k];if(q.x!=null)ex.push([q.x,q.y]);if(q.puntos)for(const p of q.puntos)ex.push(p)}
+ /* lejos de los bordes (300): que no queden debajo de los rótulos ni pegados al filo del mapa */
+ const P=puntos(sem>>>0,m,c.R,c.v,anc,ex),B=300,dentro=p=>p[0]>=B&&p[1]>=B&&p[0]<=m.tam[0]-B&&p[1]<=m.tam[1]-B,
+  inter=P.pts.filter(dentro),lej=P.lejanos.filter(dentro);
+ return{toma:(sep,ini,r,cand)=>P.toma(sep,ini,r,cand||inter),lejanos:lej.length?lej:P.lejanos,cerca:P.cerca,pts:inter}}
+
 /* Genera la zona de una semilla. Si un intento no pasa la comprobación, prueba con la semilla derivada siguiente (hasta 30). */
 function genera(semilla,op){
  const s=semilla>>>0,C=Math.max(10,(op&&op.cols)||COLS),F=Math.max(6,(op&&op.filas)||FILAS),id="zona-"+s+(C!==COLS||F!==FILAS?"-"+C+"x"+F:"");let r=null;
- for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
+ for(let k=0;k<30;k++){r=intento(k?mezcla(s,k):s,id,C,F,op);if(r.c.ok){r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:k+1};return r.m}}
  r.m.gen={version:VERSION,semilla:s,cols:C,filas:F,intentos:30,fallos:r.c.fallos};return r.m}
 
-return{VERSION,ENCARGOS,PRINCIPAL,genera,choque,compatibles,
+return{VERSION,ENCARGOS,PRINCIPAL,genera,sitios,choque,compatibles,
  /* detalle: devuelve también la rejilla (R) y lo que se alcanza desde el inicio (v), para el visor de semillas */
  comprueba:(m,detalle)=>{const c=comprueba(m);return detalle?c:{ok:c.ok,fallos:c.fallos,suelo:c.suelo,conectado:c.conectado}},azarDe,mezcla}})();
 
@@ -5935,7 +6092,9 @@ function inicia(est,id,f){
  est.cam={x,y,px:x,py:y};
  const cols=Math.ceil(m.tam[0]/CEL)+1,fil=Math.ceil(m.tam[1]/CEL)+1;
  est.esp={cols,fil,cab:new Int32Array(cols*fil),sig:new Int32Array(256)};
- RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);
+ RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);if(typeof RTOL!=="undefined")RTOL.inicia(est);
+ est.aliado=null;if(est.aliadoCfg&&typeof RTAL!=="undefined")RTAL.inicia(est,est.aliadoCfg);
+ if(typeof RTPO!=="undefined")RTPO.inicia(est);   /* la campaña: el portador del corazón (rt-portador.js) */   /* la campaña: Orwen (rt-aliado.js) */   /* la campaña: el Olvido negro (rt-olvido.js) */
  if(m.brecha)RTBR.inicia(est)}   /* la Brecha (2026-12-11): otro director, solo si el mapa lo trae (rt-brecha.js) */
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
@@ -5978,11 +6137,13 @@ function paso(est,dt,ent){
  h.px=h.x;h.py=h.y;h.pang=h.ang;cam.px=cam.x;cam.py=cam.y;
  /* entrada: en diagonal no se corre más */
  let ix=ent?ent.x:0,iy=ent?ent.y:0;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
- const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst);   /* kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
+ const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst)*(h.enraizado>0?RTR.PORTADOR.raices.k:1);if(h.enraizado>0)h.enraizado-=dt;   /* enraizado: las raíces del portador y la bestia de raíz (misión 2) · kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
- RTI.paso(est,dt);empuja(est);RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
+ RTI.paso(est,dt);empuja(est);
+ /* misión 2: la primera vez que se ve un cartógrafo borrado, una línea de la narración (docs/mision-2.md) */
+ if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;
@@ -6347,9 +6508,9 @@ function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=e
   nombre:B.nombre,ataque:(B.ataque!=null?B.ataque:RTR.COMBATE.ataqueEnemigo)*(est.kDano||1),defensa:B.defensa||0,velAtq:B.velAtq||RTR.COMBATE.velAtqEnemigo,cuerpo:B.cuerpo!=null?B.cuerpo:RTR.COMBATE.toque,dist:B.dist||0,   /* kDano: la Brecha sube el daño por oleada */hp:vidaB(est,B),hpMax:vidaB(est,B),cd:.3+est.azar()*.6,emb:0,gol:0,muerto:0,
   /* sus reglas (rg), su Vida de ficha, cuánto lleva sin tocar al héroe y cuándo puede usar Etéreo */
   vida:B.vida,rg:B.rg||{},fuera:9,frac:0,sinEt:0,lento:0,et:RTR.REGLAS.etereoCada[0]*est.azar()+4};b.pang=b.ang;e.push(b);/* plazas pendientes de un encargo de señalados (se fueron al aparecer un jefe): las hereda el siguiente que aparece */
- if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;o.pend--;break}
+ if(est.obj)for(const o of est.obj.L)if(o.d.tipo==="marcados"&&o.estado==="activo"&&o.pend>0){b.enc=o.id;if(o.d.huye)b.huye=o.d.huye;o.pend--;break}
  return b}
-const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
+const libre=(est,x,y)=>{const m=est.mapa,g=est.ia.rj;if(x<30||y<30||x>m.tam[0]-30||y>m.tam[1]-30)return false;if(est.olvido&&typeof RTOL!=="undefined"&&RTOL.dentro(est,x+120,y))return false;   /* misión 2: nadie aparece en el negro (ni pegado a la orilla) */const c=casilla(g,x,y);return!g.bloq[c]&&g.conex[c]===1};
 /* busca un sitio libre y alcanzable según «donde»; si no lo encuentra, devuelve null */
 /* LO QUE SE VE (2026-12-07): el trozo del mundo que pinta la cámara (est.vista {x0,y0,vw,vh}, lo pone expedicion.js en cada paso: ya recortado en
    los bordes del mapa, con la cámara inclinada y su adelanto). Sin él (Node): est.pantalla (o 1280 × 720) centrada en el héroe, con el alto
@@ -6377,7 +6538,8 @@ function sitio(est,donde,p){if(est.brecha&&donde!=="punto")return RTBR.sitio(est
 function tipoDe(est,o){if(!o.mezcla)return o.enemigo||"errante";let t=0;for(const k in o.mezcla)t+=o.mezcla[k];let r=est.azar()*t;for(const k in o.mezcla){r-=o.mezcla[k];if(r<=0)return k}return"errante"}
 function suelta(est,o,n,donde,p){n=RTB.oleada(est,n);   /* árbol: Nombre recordado */
  for(let i=0;i<n;i++){if(est.borrados.length>=RTR.APARICION.tope)return;
-  const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(s)crea(est,tipoDe(est,o),s[0],s[1])}}
+  const s=sitio(est,donde,p)||(donde!=="punto"&&sitio(est,donde==="bordes"?"alrededor":"bordes"));if(!s)continue;const t=tipoDe(est,o),J=(RTR.BORRADOS[t]||{}).jauria||1;
+  crea(est,t,s[0],s[1]);for(let k=1;k<J;k++){const a=k*2.1;if(est.borrados.length<RTR.APARICION.tope)crea(est,t,s[0]+Math.cos(a)*40,s[1]+Math.sin(a)*40)}}}   /* misión 2: el animal deformado llega en jauría */
 function horda(est,n){suelta(est,{mezcla:{errante:6,acechador:3,capataz:1}},n,"alrededor")}
 
 function inicia(est){const m=est.mapa;
@@ -6433,12 +6595,13 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
  const gi=1-Math.exp(-I.giro*dt),{cols,fil,bloq,dist}=g;
  for(const e of est.borrados){e.px=e.x;e.py=e.y;e.pang=e.ang;
   if(e.nace>0){e.nace-=dt;e.brote=Math.max(0,e.nace/RTR.APARICION.dura);continue}
-  if(e.dormido){ronda(est,e,dt,gi);continue}   /* guardias que aún no han visto al héroe */
+  if(e.dormido){ronda(est,e,dt,gi);continue}
+  if(e.portador)continue;   /* el portador del corazón (misión 2) no persigue: lo mueve rt-portador.js */   /* guardias que aún no han visto al héroe */
   const hx=h.x-e.x,hy=h.y-e.y,dh=Math.hypot(hx,hy)||1e-6;let ux=hx/dh,uy=hy/dh,v=e.vel;
   /* fase 6a · Etéreo (de la casa): cada cierto tiempo se desvanece y reaparece unas pulgadas más cerca del héroe; después anda más despacio un momento */
   if(e.lento>0){e.lento-=dt;v*=RTR.REGLAS.etereoLento}
   if(e===h)continue;   /* el cebo no se persigue a sí mismo */
-  if(e.rg.etereo&&!RTS.quieto(e)&&(e.et-=dt)<=0){const K=RTR.REGLAS,P=RTR.COMBATE.pulgada;e.et=1;
+  if(e.rg.etereo&&!e.huye&&!RTS.quieto(e)&&(e.et-=dt)<=0){   /* los vigías que huyen no saltan hacia el héroe */const K=RTR.REGLAS,P=RTR.COMBATE.pulgada;e.et=1;
    if(!(e.sinEt>0)&&dh>K.etereoMin*P&&dh<K.etereoMax*P){const s=Math.min(K.etereoSalto*P,dh-e.r-h.r-24),tx=e.x+ux*s,ty=e.y+uy*s;
     if(s>P&&![[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,tx+o[0],ty+o[1]))){
      RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:e.r+10,tono:"#4b3a6e",m:120,v:1,dura:.45});RTC.fx(est,{tipo:"onda",x:tx,y:ty,r:e.r+16,tono:"#4b3a6e",m:120,v:1,dura:.55});
@@ -6448,6 +6611,8 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
    for(let q=0;q<8;q++){const nx=cx+DX[q],ny=cy+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
+  /* campaña · los vigías del camino (2026-12-12): vigilan quietos y, si el héroe se acerca a menos de «huye», escapan en línea contraria */
+  if(e.huye){if(dh<e.huye){ux=-hx/dh;uy=-hy/dh;v=e.vel*RTR.IA.huye}else v=0}
   /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;
   /* tiene delante a otro que está parado (lo apunta rt-mundo.js al empujarse): no empuja. Si solo le estorba por un lado, lo rodea
@@ -6605,7 +6770,8 @@ function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Mat
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){const kE=(k||1)*(h&&h.kEmp||1);e.x+=ux*C.empujon*kE/e.peso;e.y+=uy*C.empujon*kE/e.peso}   /* árbol · Peso del hacha: kEmp */
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>=2);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
- if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);RTS.alDeshacer(est,e);   /* a veces suelta una carga de bomba */
+ if(e.hp<=0&&!e.muerto){e.muerto=1;est.bajas++;RTB.baja(est,e,ux,uy);RTS.alDeshacer(est,e);
+  {const Mp=(RTR.BORRADOS[e.tipo]||{}).mapa;if(Mp&&est.botin&&est.azar()<Mp.prob){est.botin.oro+=Mp.oro;texto(est,e.x,e.y-e.r-20,"Un mapa · +"+Mp.oro+" de oro","cura")}}   /* el cartógrafo borrado (misión 2) */   /* a veces suelta una carga de bomba */
   if(h&&h.eq&&h.eq.ausencia)h.ausT=RTR.EQUIPO.ausencia[1];   /* Colgante de la ausencia: Defensa de más un rato tras deshacer a un Borrado */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
   if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
@@ -6675,7 +6841,7 @@ function resuelve(est,h,w,R,dir){const HB=RTR.HABIL,T=RTR.COMBATE.tambaleo||0,AT
 function registra(est,dn,quien,dist){const L=est.golpes||(est.golpes=[]);L.push({t:est.t,dn,quien,dist:Math.max(0,Math.round(dist||0))});if(L.length>8)L.shift()}
 const GOLPE_ESCUDO={n:"Impacto",alc:0,ap:0,r:{},manos:1};   /* los impactos de la regla Impacto(X) del escudo */
 function ataca1(est,o){const h=est.heroe,C=RTR.COMBATE,H=RTR.HEROE,w=o.arma,az=est.azar;if(!w)return;
- const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{};h.golpe=1;
+ const t=o.blancos[0],ang=t?Math.atan2(t.y-h.y,t.x-h.x):h.ang,gr=t?enGrupo(est,t):false,q=h.eq||{};h.golpe=1;est.tAtq=est.t;if(t)est.ultBlanco=t;   /* para Orwen (rt-aliado.js): a quién ataca el héroe */
  RTB.alAtacar(est,w);h.anim={q:w.alc?"arco":"tajo",t:est.t,ang};   /* fase 9a: para los fotogramas pintados (rt-pintura.js) */
  son(est,w.alc?"disparo":"tajo",h.x,h.y);
  /* VELOCIDAD DE ATAQUE: golpes (o disparos) por segundo del héroe; la cambian el arma (ritmo), el nivel y el equipo (kAtq) y el árbol (tAtq, tDi) */
@@ -6717,10 +6883,14 @@ function proyectiles(est,dt){const P=est.proy,h=est.heroe,C=RTR.COMBATE;
 function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,E=RTR.EQUIPO,az=est.azar,q=h.eq||{};
  for(const e of est.borrados){if(e.gol>0)e.gol-=dt;if(e.emb>0)e.emb-=dt;if(e.frac>0)e.frac-=dt;if(e.sinEt>0)e.sinEt-=dt;
   if(e.nace>0||e.muerto)continue;if(e.cd>0)e.cd-=dt;
-  if(e.jefe||RTS.quieto(e))continue;   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
+  if(e.jefe||e.portador||RTS.quieto(e))continue;   /* el portador del corazón no ataca */   /* el jefe ataca por su cuenta (rt-jefe.js); Aturdido o Acobardado: no ataca */
   if(RTB.noAtacan(est)){e.fuera=(e.fuera||0)+dt;continue}   /* árbol · Manto umbrío (elfa) y Protección sagrada (enana): no le atacan */
   const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1,rg=e.rg||{};
-  if(d>e.r+h.r+(e.cuerpo!=null?e.cuerpo:C.toque)){e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}   /* su alcance cuerpo a cuerpo */
+  if(d>e.r+h.r+(e.cuerpo!=null?e.cuerpo:C.toque)){
+   /* la campaña · Orwen: el que la toca a ella (y no al héroe) le pega a ella; de rodillas no la atacan */
+   const a=est.aliado;if(a&&!a.rodillas&&!e.dormido&&e.cd<=0&&Math.hypot(e.x-a.x,e.y-a.y)<=e.r+a.r+(e.cuerpo!=null?e.cuerpo:C.toque)){
+    e.cd=(.85+az()*.3)/(e.velAtq||C.velAtqEnemigo);e.emb=C.embDura;son(est,"zarpazo",e.x,e.y);RTAL.recibe(est,e,e.ataque!=null?e.ataque:C.ataqueEnemigo);continue}
+   e.fuera=(e.fuera||0)+dt;e.ctr=0;continue}   /* su alcance cuerpo a cuerpo */
   RTB.toca(est,e);
   if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo);continue}   /* un guardia dormido no pega: al tocar al héroe despierta con su grupo (2026-12-07) */
   const carga=(e.fuera||0)>=K.cargaEnemigo;
@@ -6734,6 +6904,7 @@ function enemigos(est,dt){const h=est.heroe,C=RTR.COMBATE,K=RTR.REGLAS,E=RTR.EQU
   if(carga&&q.niebla)bruto*=1-E.niebla;   /* Colgante de la niebla: los golpes cargados hacen menos */
   let dn=RTB.ojo(est)?0:danoHeroe(est,e,bruto,0);   /* árbol · El ojo de la tormenta (saurio): no le hacen daño */
   if(dn>0)dn=RTB.recibe(est,e,dn);
+  if(dn>0&&rg.enraiza)h.enraizado=Math.max(h.enraizado||0,rg.enraiza);   /* la bestia de raíz (misión 2) */
   if(dn>0){h.hp-=dn;registra(est,dn,(e.nombre||"Un Borrado")+(carga?", cargando":""),Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r);h.inv=C.respiro+(q.respiroMas||0);h.dol=.3;texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",dn>=10);son(est,"herido",h.x,h.y)}
   else texto(est,h.x,h.y-h.r-6,"sin daño","gris");
   RTB.evitado(est,e);   /* árbol: lo que salta al recibir un golpe (antes, al esquivarlo) */
@@ -8866,7 +9037,9 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
  /* los avisos se llenan aunque el Heraldo ya no esté */
  for(let i=A.length-1;i>=0;i--){const a=A[i];a.t-=dt;if(a.t<=0){A.splice(i,1);if(B&&B.estado==="lucha")estalla(est,a)}}
  if(!B||est.fin)return;const h=est.heroe,J=B.J,d=B.d,P=RTR.COMBATE.pulgada;
- if(B.estado==="oculto"){if(est.obj.principal||(d.ya&&est.obj.L.every(o=>o.mis!=="principal"||o.d.tipo==="jefe"||o.estado==="hecho"))){   /* d.ya (ruta, final del Heraldo): el jefe ES la principal */B.estado="llamada";est.obj.ver++}return}
+ if(B.estado==="oculto"){if(est.obj.principal||(d.ya&&est.obj.L.every(o=>o.mis!=="principal"||o.d.tipo==="jefe"||o.estado==="hecho"))){   /* d.ya (ruta, final del Heraldo): el jefe ES la principal */B.estado="llamada";est.obj.ver++;
+  if(d.solo)llama(est)}   /* d.solo (campaña, el pueblo sin nombre): al coger el diario aparece él solo, sin círculo que pisar */
+  return}
  if(B.estado==="llamada"){if((h.x-d.x)*(h.x-d.x)+(h.y-d.y)*(h.y-d.y)<=d.r*d.r)llama(est);return}
  if(B.estado!=="lucha")return;
  const e=B.e;B.t+=dt;
@@ -8938,7 +9111,7 @@ function inicia(est){const m=est.mapa,s=m.salida;
  const h=est.heroe;est.dones={base:{hp:h.hpMax,atq:h.kAtq||1,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
-  for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
+  for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.huye)b.huye=o.d.huye;   /* campaña: los vigías huyen (rt-ia.js) */if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
   o.total=est.borrados.length-n0}}
 /* fase 8: lo que guarda un cofre. Devuelve el texto del aviso */
 const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
@@ -9010,22 +9183,36 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
  for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
   if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
  for(const o of O.L){if(o.estado!=="activo")continue;const d=o.d;
-  if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro;o.dentro=dentro(h,d.x,d.y,d.r);
-   if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
+  if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro,q0=o.parado;o.dentro=dentro(h,d.x,d.y,d.r);
+   /* campaña · el carro volcado (Nacho): con algún Borrado dentro del círculo el tiempo se PARA, pero no vuelve a cero; sigue al despejarse */
+   o.parado=!!(d.pausa&&est.borrados.some(b=>!b.muerto&&!b.jefe&&!(b.nace>0)&&dentro(b,d.x,d.y,d.r)));
+   if(o.parado){if(!q0)O.ver++}
+   else if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
+   if(q0&&!o.parado)O.ver++;
    if(d.oleada&&o.dentro){o.tOl-=dt;if(o.tOl<=0){o.tOl=d.oleada.cada||10;RTI.suelta(est,d.oleada,Math.max(1,Math.round((d.oleada.n||5)*masDones(est))),d.oleada.donde||"alrededor")}}
    if(e0!==o.dentro||Math.ceil(d.seg-o.prog)!==Math.ceil(d.seg-p0))O.ver++;
    if(o.prog>=d.seg)cumple(est,o)}
   else if(d.tipo==="llegar"){if(dentro(h,d.x,d.y,d.r))cumple(est,o)}
-  else if(d.tipo==="recoger"){d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
-    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
+  else if(d.tipo==="recoger"){
+   /* misión 2: lo que el Olvido se traga antes de cogerlo (el diario) pierde la zona (Nacho, 2026-12-12) */
+   if(d.traga&&est.olvido&&typeof RTOL!=="undefined"&&d.puntos.some((p,i)=>!o.cog[i]&&RTOL.traga(est,p[0],p[1]))){avisa(est,"El Olvido se ha tragado el diario");RTC.son(est,"cae",h.x,h.y);est.fin={motivo:"caido",olvido:1,t:est.t,bajas:est.bajas,heroe:h.nombre};return}
+   d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
+    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length);
+    /* campaña · las hogueras de aviso: cada una encendida llama a una oleada allí mismo */
+    if(d.oleadaAlCoger){const W=d.oleadaAlCoger;RTI.suelta(est,W,Math.max(1,Math.round((W.n||3)*masDones(est))),W.donde||"punto",{x:p[0],y:p[1],r:W.r||260})}}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="jefe"){const j=est.jefe;if(j&&j.estado==="ido")cumple(est,o)}   /* ruta: final del Heraldo */
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
   else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
- const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
+ const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){
+  /* misión 2 · la secundaria doble se mira al cruzar la salida: Orwen en pie y a su lado; el corazón, en manos del héroe */
+  for(const o of O.L){if(o.estado!=="activo")continue;const a=est.aliado;
+   if(o.d.tipo==="orwen"&&a&&!a.rodillas&&!a.tragada&&Math.hypot(a.x-h.x,a.y-h.y)<400)o.estado="hecho";
+   if(o.d.tipo==="corazon"&&est.corazon&&est.corazon.estado==="heroe")o.estado="hecho"}
+  RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
- if(d.tipo==="tomar"||d.tipo==="aguantar")return o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
+ if(d.tipo==="tomar"||d.tipo==="aguantar")return o.parado?"¡despéjalo!":o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
  if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
@@ -9044,6 +9231,136 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
 return{inicia,paso,modelo,resumen,elige,oferta,masDones};
+})();
+
+/* MOTOR EN TIEMPO REAL · EL OLVIDO NEGRO (la campaña, misión 2; 2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md §8.3.
+   Todo DE LA CASA y PROVISIONAL. Solo LÓGICA (la pintura, en rt-pintura.js y rt-mapa.js). Solo actúa si el mapa trae «olvido» (el final de la misión 2).
+   Decisiones de Nacho (12-12-2026):
+     · Un frente de suelo negro entra por el borde CONTRARIO A LA SALIDA y se come la zona poco a poco, a la vista. La zona de salida nunca se borra.
+     · Dentro, el héroe pierde vida poco a poco (no «se olvida»): RTR.OLVIDO.dano de su vida máxima por segundo; tarda RTR.OLVIDO.seg en llegar.
+     · Los Borrados que quedan dentro desaparecen SIN contar como bajas. Lo que se queda tragado se pierde (el diario, el corazón, Orwen de rodillas:
+       eso lo miran rt-ruta / rt-portador / rt-aliado con RTOL.traga).
+   API: RTOL.inicia(est) · RTOL.paso(est,dt) · RTOL.borde(est,y) · RTOL.dentro(est,x,y) · RTOL.traga(est,x,y) */
+const RTOL=(()=>{
+/* hoy las zonas tienen la salida a la izquierda: el frente entra por la derecha y avanza hacia la izquierda */
+function inicia(est){const m=est.mapa;est.olvido=null;if(!m||!m.olvido)return;const K=RTR.OLVIDO,s=m.salida,x0=m.olvido.x0!=null?m.olvido.x0:m.tam[0],
+  xFin=m.olvido.xFin!=null?m.olvido.xFin:s.x+s.r+K.margen;
+ est.olvido={x:x0,x0,xFin,visto:false,sem:((m.gen&&m.gen.semilla)||7)%997,acum:0,tReg:0}}
+/* la orilla a la altura y: ondulada (fija para cada zona), nunca más acá de xFin */
+function borde(est,y){const O=est.olvido;if(!O)return Infinity;const A=RTR.OLVIDO.onda;
+ return Math.max(O.xFin,O.x+A*(Math.sin(y/310+O.sem)*.6+Math.sin(y/97+O.sem*2)*.4))}
+const dentro=(est,x,y)=>!!est.olvido&&x>borde(est,y);
+const traga=dentro;
+function paso(est,dt){const O=est.olvido;if(!O||est.fin)return;const K=RTR.OLVIDO,h=est.heroe;
+ O.x=Math.max(O.xFin,O.x0-(O.x0-O.xFin)*Math.min(1,est.t/K.seg));
+ /* el héroe dentro: pierde vida (sin Defensa) */
+ if(dentro(est,h.x,h.y)){const dn=h.hpMax*K.dano*dt;h.hp-=dn;O.acum+=dn;h.dol=Math.max(h.dol||0,.2)}
+ if((O.tReg+=dt)>=1){O.tReg=0;if(O.acum>0){RTC.registra(est,Math.round(O.acum*10)/10,"El Olvido",0);O.acum=0}}
+ /* Orwen dentro (de pie): también pierde vida; de rodillas, la mira rt-aliado.js */
+ const a=est.aliado;if(a&&!a.rodillas&&dentro(est,a.x,a.y))a.hp-=a.hpMax*K.dano*dt;
+ /* los Borrados tragados se van, sin contar como bajas (el portador y el jefe, no: los lleva su módulo) */
+ for(const b of est.borrados)if(!b.muerto&&!b.jefe&&!b.portador&&!(b.nace>0)&&dentro(est,b.x,b.y)){b.muerto=1;b.ido=1}
+ /* se ve por primera vez: lo usa Orwen para avisar */
+ if(!O.visto){const v=est.vista;if(v?borde(est,h.y)<v.x0+v.vw:borde(est,h.y)-h.x<1200)O.visto=true}}
+return{inicia,paso,borde,dentro,traga};
+})();
+
+/* MOTOR EN TIEMPO REAL · EL ALIADO: ORWEN SAVIA, LA GUÍA (la campaña, misión 2; 2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md §8.2.
+   Todo DE LA CASA y PROVISIONAL. Solo LÓGICA (su figura y su bocadillo, en rt-pintura.js). Solo existe si la misión lo trae (CAMP: aliado:"orwen").
+   Decisiones de Nacho (12-12-2026):
+     · Va con el héroe en todas las zonas de la misión 2. Tiene el 70 % de la vida, el daño y la defensa del héroe, pero su MISMA velocidad.
+     · IMITA lo que hace el héroe: siempre a su alrededor; si corre, corre; si ataca, ataca AL MISMO enemigo, con su bastón de caminante (cuerpo a cuerpo).
+       No usa habilidades. No gana experiencia ni oro (lo que ella deshace cuenta como baja normal).
+     · Si cae, queda DE RODILLAS; con el héroe RTR.ALIADO.<id>.levanta segundos a su lado, se levanta (con la mitad de su vida).
+       Si acaba una zona de rodillas, empieza la siguiente con la mitad de su vida.
+     · Habla: ventana con su retrato al empezar (expedicion.js, RUTA.dialogo) y bocadillos cortos en los momentos clave (RTAL.dice).
+   API: RTAL.inicia(est,{id,prev}) · RTAL.paso(est,dt) · RTAL.recibe(est,e,bruto) · RTAL.dice(est,clave) · RTAL.guarda(est) · RTAL.FRASES */
+const RTAL=(()=>{
+/* FRASES: propuesta de Claude a partir de docs/mision-2.md; Nacho las revisa */
+const FRASES={
+ presenta:["Orwen Savia. La patrulla me mandó a vigilar la Senda… eso creo.","El bosque lleva semanas retirándose de algo. Viene detrás de vosotros.","(Se toca el broche de la capa sin mirarlo.) Esto me lo dieron en algún sitio. No recuerdo dónde."],
+ presentaCorta:["Otra vez la Senda. Las raíces se apartan para mí. No sé por qué."],
+ negro:"No miréis atrás. No queda nada que mirar.",portador:"¡Eso no es suyo, es del bosque!",cae:"Seguid… ya os alcanzo.",
+ levantada:"Las raíces me sostienen. Vamos.",corazon:"Late. Todavía late."};
+const REPITE={cae:1,levantada:1};   /* estas, cada vez; las demás, una vez por zona */
+const K=id=>RTR.ALIADO[id]||RTR.ALIADO.orwen;
+function inicia(est,o){const h=est.heroe,A=K(o.id),hpMax=Math.round(h.hpMax*A.k),p=o.prev;
+ let hp=hpMax;if(p&&p.hp!=null)hp=p.rodillas?Math.round(hpMax/2):Math.max(1,Math.min(hpMax,p.hp));
+ est.aliado={id:o.id,nombre:A.nombre,x:h.x-70,y:h.y+40,px:h.x-70,py:h.y+40,r:Math.round(h.r*.85),vx:0,vy:0,ang:0,pang:0,fase:0,mov:0,
+  hp,hpMax,defensa:(h.defensa||0)*A.k,kDan:A.k,cd:0,golpe:0,anim:null,rodillas:false,tLevanta:0,levantada:0,dichas:{},bocadillo:null,tragada:false}}
+const vivo=e=>e&&!e.muerto&&e.hp>0&&!(e.nace>0);
+function dice(est,clave){const a=est.aliado;if(!a)return;if(!REPITE[clave]&&a.dichas[clave])return;a.dichas[clave]=1;
+ const f=FRASES[clave];a.bocadillo={txt:Array.isArray(f)?f[0]:f,t:est.t,dura:4}}
+/* un golpe de un Borrado: su Defensa con la fórmula de siempre (RTC.reduce) */
+function recibe(est,e,bruto){const a=est.aliado;if(!a||a.rodillas)return 0;const dn=Math.round(bruto*RTC.reduce(a.defensa,0)*10)/10;a.hp-=dn;a.dol=.3;
+ RTC.fx(est,{tipo:"num",x:a.x,y:a.y-a.r-14,txt:"-"+RTR.fmt(dn),tono:"sangre",grande:0,v:1,dura:.85});return dn}
+function paso(est,dt){const a=est.aliado;if(!a||est.fin)return;const h=est.heroe,A=K(a.id),H=RTR.HEROE;
+ if(a.tragada)return;a.px=a.x;a.py=a.y;a.pang=a.ang;if(a.cd>0)a.cd-=dt;if(a.dol>0)a.dol-=dt;if(a.golpe>0)a.golpe=Math.max(0,a.golpe-dt*3);
+ if(a.bocadillo&&est.t-a.bocadillo.t>a.bocadillo.dura)a.bocadillo=null;
+ /* los momentos clave: el negro a la vista, el portador a la vista, el corazón recuperado (cada uno, una vez por zona) */
+ if(!a.rodillas){if(est.olvido&&est.olvido.visto)dice(est,"negro");if(est.portadorVisto)dice(est,"portador");if(est.corazon&&est.corazon.estado==="heroe")dice(est,"corazon")}
+ /* de rodillas: quieta; el héroe a su lado la levanta */
+ if(!a.rodillas&&a.hp<=0){a.hp=0;a.rodillas=true;a.tLevanta=0;a.vx=a.vy=0;a.mov=0;dice(est,"cae");RTC.son(est,"cae",a.x,a.y)}
+ if(a.rodillas){if(Math.hypot(h.x-a.x,h.y-a.y)<=A.radioLevanta+h.r){a.tLevanta+=dt;if(a.tLevanta>=A.levanta){a.rodillas=false;a.hp=Math.round(a.hpMax/2);a.tLevanta=0;a.levantada++;dice(est,"levantada")}}else a.tLevanta=0;
+  if(!a.tragada&&typeof RTOL!=="undefined"&&RTOL.traga(est,a.x,a.y)){a.tragada=true;est.aviso={txt:"El Olvido se ha tragado a Orwen",n:est.n}}   /* esa parte de la secundaria se pierde */
+  return}
+ /* imita: si el héroe ha atacado hace poco, va a por su blanco; si no, a su sitio detrás de él */
+ const b=est.ultBlanco,ataca=vivo(b)&&est.t-(est.tAtq||-9)<2&&Math.hypot(b.x-h.x,b.y-h.y)<A.lejos;
+ let tx,ty,cerca=A.sigue[0];
+ if(ataca){tx=b.x;ty=b.y;cerca=a.r+b.r+A.alcance*.8}
+ else{const v=Math.hypot(h.vx,h.vy),ux=v>20?h.vx/v:Math.cos(h.ang),uy=v>20?h.vy/v:Math.sin(h.ang);tx=h.x-ux*A.sigue[1]+uy*40;ty=h.y-uy*A.sigue[1]-ux*40}
+ const dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy),vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst),   /* su misma velocidad */
+  q=d>cerca?Math.min(1,(d-cerca)/60):0,k=1-Math.exp(-H.arranque*dt);
+ a.vx+=((d?dx/d:0)*vel*q-a.vx)*k;a.vy+=((d?dy/d:0)*vel*q-a.vy)*k;const x0=a.x,y0=a.y;a.x+=a.vx*dt;a.y+=a.vy*dt;RTM.choca(est,a);
+ a.vx=(a.x-x0)/dt;a.vy=(a.y-y0)/dt;const sp=Math.hypot(a.vx,a.vy);a.mov=Math.min(1,sp/H.vel);a.fase+=sp*dt*H.zancada;
+ if(sp>12)a.ang=Math.atan2(a.vy,a.vx);
+ /* el bastón: al alcance de su blanco, al ritmo de ataque del héroe */
+ if(ataca&&a.cd<=0&&Math.hypot(b.x-a.x,b.y-a.y)<=a.r+b.r+A.alcance){const w=h.cuerpo||h.dist||{},atq=(w.atq||h.ataque||H.ataque)*(h.kAtq||1),ux=(b.x-a.x)/(Math.hypot(b.x-a.x,b.y-a.y)||1),uy=(b.y-a.y)/(Math.hypot(b.x-a.x,b.y-a.y)||1);
+  a.cd=1/((h.velAtq||H.velAtq)*(h.kAtq||1));a.golpe=1;a.ang=Math.atan2(uy,ux);a.anim={q:"tajo",t:est.t,ang:a.ang};
+  RTC.hiere(est,b,a.kDan*atq/RTR.COMBATE.herida,ux,uy,1,1,0);RTC.fx(est,{tipo:"tajo",x:a.x,y:a.y,ang:a.ang,r:a.r+A.alcance,v:1,dura:.26})}}
+/* lo que pasa a la zona siguiente */
+const guarda=est=>{const a=est.aliado;return a?{hp:a.hp,hpMax:a.hpMax,rodillas:a.rodillas}:null};
+return{FRASES,inicia,paso,recibe,dice,guarda};
+})();
+
+/* MOTOR EN TIEMPO REAL · EL PORTADOR DEL CORAZÓN (la campaña, misión 2; 2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md §8.4.
+   Todo DE LA CASA y PROVISIONAL (cifras en RTR.BORRADOS.portador y RTR.PORTADOR). Solo LÓGICA. Solo si el mapa trae «portador» (el final de la misión 2).
+   · Un cultista del Umbral con el corazón de raíz en un relicario de hierro, escoltado por 4 Errantes. Camina HACIA EL NEGRO (en sentido contrario al
+     héroe), lento (60 % de la velocidad del héroe), NO ataca y aguanta vida y media de Capataz.
+   · Al perder un tercio y dos tercios de su vida, llama a 3 Errantes más. Cada 8 s brotan raíces a su alrededor que ENRAÍZAN al héroe 1,5 s si está cerca.
+   · Si cae, suelta el corazón; se coge pasando por encima. Si el portador entra en el negro, o el corazón se queda en el suelo dentro, se pierde.
+   · Mientras el héroe lleva el corazón, los Borrados van a por él: ya lo hacen (persiguen al héroe, no a Orwen).
+   est.corazon = {x, y, estado: "portador" | "suelo" | "heroe" | "perdido"} · est.portador = el Borrado · est.portadorVisto
+   API: RTPO.inicia(est) · RTPO.paso(est,dt) */
+const RTPO=(()=>{
+const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
+function inicia(est){const m=est.mapa;est.portador=null;est.corazon=null;est.portadorVisto=false;if(!m||!m.portador)return;const K=RTR.PORTADOR,p=m.portador;
+ const P=RTI.crea(est,"portador",p.x,p.y);if(!P)return;P.nace=0;P.brote=0;P.portador=1;P.enc="corazon";P.tRaiz=K.raices.cada;P.llamadas=0;est.portador=P;
+ RTI.suelta(est,{enemigo:"errante"},K.escolta,"punto",{x:p.x,y:p.y,r:160});
+ for(const b of est.borrados)if(b!==P&&Math.hypot(b.x-p.x,b.y-p.y)<400){b.nace=0;b.brote=0}
+ est.corazon={x:p.x,y:p.y,estado:"portador",avisar:1}}   /* el aviso, en el primer paso (RTRU.despues borra los avisos al empezar) */
+function paso(est,dt){const C=est.corazon;if(!C||est.fin)return;const K=RTR.PORTADOR,P=est.portador,h=est.heroe,ve=(x,y)=>{const v=est.vista;return v?x>v.x0&&x<v.x0+v.vw&&y>v.y0&&y<v.y0+v.vh:Math.hypot(x-h.x,y-h.y)<1100};
+ if(C.avisar){C.avisar=0;avisa(est,"¡Se llevan el corazón!")}
+ if(C.estado==="portador"){
+  if(P.muerto&&!P.ido){C.estado="suelo";C.x=P.x;C.y=P.y;avisa(est,"El relicario rueda por el suelo: el corazón late a la vista");return}
+  C.x=P.x;C.y=P.y;if(!est.portadorVisto&&ve(P.x,P.y))est.portadorVisto=true;
+  /* camina hacia el negro: hacia la orilla, por su fila */
+  const fx=typeof RTOL!=="undefined"&&est.olvido?RTOL.borde(est,P.y)+200:est.mapa.tam[0],dx=fx-P.x,d=Math.abs(dx)||1,v=P.vel*Math.max(0,RTS.velB(est,P));
+  P.px=P.x;P.py=P.y;P.x+=Math.sign(dx)*Math.min(d,v*dt);RTM.choca(est,P);P.ang=dx>=0?0:Math.PI;P.vx=(P.x-P.px)/dt;P.vy=(P.y-P.py)/dt;
+  if(typeof RTOL!=="undefined"&&RTOL.traga(est,P.x,P.y)){P.muerto=1;P.ido=1;C.estado="perdido";avisa(est,"El Olvido se ha tragado el corazón");return}
+  /* llama a su escolta al perder un tercio y dos tercios */
+  const umbral=P.hp<=P.hpMax/3?2:P.hp<=P.hpMax*2/3?1:0;
+  while(P.llamadas<umbral){P.llamadas++;RTI.suelta(est,{enemigo:"errante"},K.llama,"punto",{x:P.x,y:P.y,r:180})}
+  /* raíces del corazón */
+  if((P.tRaiz-=dt)<=0){P.tRaiz=K.raices.cada;est.fx.push({tipo:"onda",x:P.x,y:P.y,r:K.raices.r,tono:"#4a3a1c",m:K.raices.r+40,v:1,dura:.8});est.raices={x:P.x,y:P.y,t:est.t};
+   if(Math.hypot(h.x-P.x,h.y-P.y)<=K.raices.r+h.r){h.enraizado=Math.max(h.enraizado||0,K.raices.frena);est.aviso={txt:"¡Las raíces te sujetan!",n:est.n}}}
+  return}
+ if(C.estado==="suelo"){
+  if(typeof RTOL!=="undefined"&&RTOL.traga(est,C.x,C.y)){C.estado="perdido";avisa(est,"El Olvido se ha tragado el corazón");return}
+  if(Math.hypot(h.x-C.x,h.y-C.y)<=K.coger+h.r){C.estado="heroe";avisa(est,"Llevas el corazón de raíz");RTC.son(est,"recoger",C.x,C.y)}
+  return}
+ if(C.estado==="heroe"){C.x=h.x;C.y=h.y}}
+return{inicia,paso};
 })();
 
 /* MOTOR EN TIEMPO REAL · DIBUJO (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
@@ -9474,9 +9791,23 @@ const DECO={"columna-estriada":[2.7,.88],"columna-hiedra":[2.8,.88],"columna-tum
  atalaya:[4.3,.95],obelisco:[5,.93],"arco-hiedra":[4.6,.9],santuario:[4.4,.88],alquimista:[4.4,.9],barricada:[4.3,.86],noria:[3.9,.88],
  "cabeza-gigante":[4.3,.84],sarcofago:[4.4,.86],granero:[3.8,.88],campamento:[4,.84],
  /* 2026-12-11, la Brecha: piezas que ya existían y que su patio pide por su nombre (antes solo salían como objeto de encargo o al azar) */
- brasero:[2.25,.88],campana:[2.85,.88],estandarte:[4.6,.88],rocas:[2.9,.88],"columna-rota":[4.2,.88]};
+ brasero:[2.25,.88],campana:[2.85,.88],estandarte:[4.6,.88],rocas:[2.9,.88],"columna-rota":[4.2,.88],
+ /* 2026-12-12, la campaña: el pueblo sin nombre y lo verde (Nacho las eligió en assets/borradores/maqueta-campana/). Las de tres versiones, abajo (VARIAS) */
+ "pozo-pueblo":[3.4,.85],cerca:[4.6,.8]};
+const VARIAS={pajar:[4.4,.88],taller:[4.6,.86],"huerto-pueblo":[4.6,.8],tendedero:[4.6,.86],"arbol-frondoso":[8.5,.92],"roble-verde":[9,.93],seto:[3.8,.8],flores:[4.4,.75],"roca-musgo-verde":[3.2,.8],
+ /* misión 2, el bosque de Eryn (las eligió Nacho; las tres versiones de cada una). El tótem, como columna: choca por su pie */
+ "arbol-grande":[9.5,.93],"arbol-grande-musgo":[9.5,.93],raices:[4.4,.82],helechos:[4.2,.8],"tronco-caido":[4.6,.78],"totem-culto":[3.4,.95],"estandarte-culto":[4,.9],
+ "campamento-cartografos":[5.4,.84],"corazon-raiz":[2.4,.8],"raices-brotan":[4.4,.7]};   /* las dos últimas no son decorado: las pinta el portador (abajo) */
+for(const k in VARIAS)for(const n of[1,2,3])DECO[k+"-"+n]=VARIAS[k];
+const CASAS_PUEBLO=["casa-adobe","casa-paja","casa-dos-plantas"].flatMap(k=>[1,2,3].map(n=>k+"-"+n)).concat("casa-abierta");
 const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","estandarte","mastil","salida","fragmento","casa-madera","casa-piedra","cajon","hongos","farol","pesa","gato","marca","circulo",
- "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
+ "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO,CASAS_PUEBLO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
+/* LA CAMPAÑA (2026-12-12): piezas de los objetivos nuevos y del pueblo. Se piden aparte y, si aún no están pintadas (Tarea 2 del plan: Nacho las elige
+   antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
+const HOJAS_E=["portador-hoja","cartografo-hoja","deformado-hoja","bestia-raiz-hoja"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
+const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
+const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
+ "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
@@ -9487,7 +9818,11 @@ function pide(){estado=1;const L={"fig-paladin":"heroes/paladin.png","figp-palad
   const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+L[k]}};
    im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
    im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
- for(let q=0;q<3;q++)sig()}
+ for(let q=0;q<3;q++)sig();
+ /* las opcionales, sin reintentos ni error: si falta una, se usa su reserva */
+ {const im=new Image();im.onload=()=>{I.olvido=im};im.src=DIR+"olvido.jpg"}   /* la textura del Olvido negro (misión 2); si falta, se pinta la ceniza oscurecida */
+ for(const p of HOJAS_E){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+p+".png"}
+ for(const p of OPCIONALES){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+"piezas/"+p+".png"}}
 function prepara(){try{for(const k of["fig-paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
 function listo(){if(estado===0)pide();return estado===2}
 
@@ -9547,14 +9882,15 @@ const PIDE={};
 function pideFig(id){if(I["fig-"+id]||PIDE[id])return;PIDE[id]=1;let n=0;const va=(k,f,fin)=>{const im=new Image();im.onload=()=>{I[k]=im;fin&&fin(im)};im.onerror=()=>{if(++n<5)setTimeout(()=>va(k,f,fin),400*n)};im.src=DIR+"heroes/"+f+(n?"?r="+n:"")};
  va("fig-"+id,id+".png",im=>{SIL["fig-"+id]=tenida(im,LUZ.tono)});va("figp-"+id,id+"-proy.png");va("figi-"+id,id+"-imp.png")}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
-function figura(h,x,y,t){const id=figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
+/* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
+function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
  const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
  else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
  else if(anda)col=4+((paso%4)+4)%4;
  else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
- const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
+ const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,h.dOculto?.4:null);if(capa)pon(I,1)}   /* dOculto: la elfa con el Manto umbrío, medio transparente */
 /* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
    por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
@@ -9584,7 +9920,7 @@ function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1
  const d=b.dDir;
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda("borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
 const MU={e:.49,cara:.42,lomo:.2,ci:150,cd:618,margen:26};
@@ -9618,6 +9954,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.d.tipo==="marcados")for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)T.push([b.x,b.y,0]);
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
+ if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))T.push([est.corazon.x,est.corazon.y,0]);   /* misión 2: el portador o el corazón en el suelo */
  {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -9631,7 +9968,8 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
    en un bloque de SN2 × SN2 que se repite. El mapa trae qué suelo lleva cada celda (mapa.suelo, de rt-generador.js); de cada suelo se hace una
    MÁSCARA a 24 px por celda, difuminada 10 px, para que los barrios se fundan unos con otros. Desde la versión 8 del generador cada zona tiene una sola ambientación (pocos suelos de claridad parecida). En cada fotograma solo se pintan los suelos que se ven. */
 const SUELOS=["tierra","hierba","musgo","losas","adoquin","barro","ruptura",   /* 2026-12-07: diez más */
- "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos"],SN2=4,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
+ "hojarasca","nieve","grava","tablas","ceniza","rastrojo","mosaico","cienaga","sillar-runas","charcos",
+ "prado","prado-flores","trebol","mantillo"],SN2=4   /* 2026-12-12, la campaña: los prados de las zonas verdes (los eligió Nacho) */,ST2=192,BLQ={},MSK=new WeakMap();let CAPA=null;
 function bloqueDe(n){if(BLQ[n])return BLQ[n];const L=[I["su-"+n+"-1"],I["su-"+n+"-2"]];if(!L[0]||!L[1])return null;
  const m=Math.round(ST2*.22),S=ST2+m*2,o=lienzo(ST2*SN2,ST2*SN2),g=o.getContext("2d");
  const B=L.map(im=>{const b=lienzo(S,S),q=b.getContext("2d");q.drawImage(im,0,0,S,S);q.globalCompositeOperation="destination-in";
@@ -9678,6 +10016,19 @@ function caminos(m){let R=CAM.get(m);if(R)return R;const s=Math.min(.25,3000/Mat
  R={cv,s};CAM.set(m,R);return R}
 
 /* ---------- una imagen ---------- */
+/* EL OLVIDO NEGRO (misión 2): lo que queda más allá de la orilla, con su textura (o la ceniza muy oscura) y la orilla fundida.
+   Por código solo el avance y la fusión (Nacho: la textura sale de Pollinations). Se pinta en el plano del suelo */
+let patOlv=null,patSrc=null;
+function olvido(est,t,vw,vh){const y0=Math.max(0,ojo.y0-80),y1=Math.min(est.mapa.tam[1],ojo.y0+vh+80),W=est.mapa.tam[0],paso=40,L=[];
+ for(let y=y0;y<=y1+paso;y+=paso)L.push([RTOL.borde(est,Math.min(y,y1)),Math.min(y,y1)]);
+ if(Math.min(...L.map(p=>p[0]))>ojo.x0+vw+60)return;
+ const src=I.olvido||I["su-ceniza-1"];if(src&&src!==patSrc){patOlv=c.createPattern(src,"repeat");patSrc=src}
+ const zona=()=>{c.beginPath();c.moveTo(W+40,y0);for(const p of L)c.lineTo(p[0],p[1]);c.lineTo(W+40,y1);c.closePath()};
+ c.save();zona();c.fillStyle="#0b0a0e";c.fill();if(patOlv){c.globalAlpha=I.olvido?.9:.55;c.fillStyle=patOlv;c.fill()}c.restore();
+ /* la orilla: varias pasadas anchas y transparentes que la funden con el suelo, con un leve latido */
+ const lat=OPC.quieto?0:Math.sin(t*1.7)*6;c.save();c.lineJoin="round";c.strokeStyle="#0b0a0e";
+ for(const[w,a]of[[90,.16],[54,.24],[26,.4]]){c.lineWidth=w+lat;c.globalAlpha=a;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
+ c.restore()}
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
  F=Math.floor(t*FPS);
  let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
@@ -9695,6 +10046,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  /* la Brecha (2026-12-11): bruma tras la muralla y mancha de la Ruptura (rt-pintura-brecha.js), solo en su patio y con sus láminas ya cargadas */
  const BP=m.brecha&&typeof RTPB!=="undefined"&&RTPB.listo()?RTPB:null,BX=BP&&{c,py,t,ojo,vw,vh,SUELO,DERECHO,bloque:bloqueDe,quieto:OPC.quieto};
  if(BP){BP.suelo(est,BX);SUELO()}
+ if(est.olvido&&typeof RTOL!=="undefined")olvido(est,t,vw,vh);
  c.save();c.fillStyle="rgba(24,28,36,.86)";c.beginPath();c.rect(ojo.x0-9,ojo.y0-9,vw+18,vh+18);c.rect(0,0,tam[0],tam[1]);c.fill("evenodd");c.strokeStyle=TINTA;c.lineWidth=5;c.globalAlpha=.7;c.strokeRect(0,0,tam[0],tam[1]);c.restore();
  /* 2 · las marcas del suelo */
  for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
@@ -9717,20 +10069,38 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   else if(w[2]>=w[3])L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroH(D,w[0],w[0]+w[2],py(base)))});
   else L.push({y:base,f:()=>conSombra(w[0]+w[2]/2,py(base),D=>muroV(D,w[0]+w[2]/2,py(w[1]),py(base),w[2]))})}
  if(BP)BP.alzado(est,L,BX);
- est.deco.forEach((o,i)=>{if(!o.r||o.pieza==="-"||!seVe(o.x,o.y,160))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
+ const OLV=est.olvido&&typeof RTOL!=="undefined";   /* misión 2: lo que el Olvido ya ha tragado no se pinta (el negro va por encima del suelo, no de lo alzado) */
+ est.deco.forEach((o,i)=>{if(!o.r||o.pieza==="-"||!seVe(o.x,o.y,160)||OLV&&RTOL.dentro(est,o.x,o.y))return;const col=o.asp==="decorado:columna",P=DECO[o.pieza];
   if(P)L.push({y:o.y+o.r*.6,f:()=>pieza(o.pieza,o.x,py(o.y)+o.r*.45,o.r*P[0],P[1])});
   else L.push({y:o.y+o.r*.6,f:()=>col?pieza(i%3===2?"columna-rota":"columna",o.x,py(o.y)+o.r*.5,o.r*(i%3===2?4.2:3.1)):pieza(o.r<27?"rocas":"roca",o.x,py(o.y)+o.r*.45,o.r*2.9)})});
  for(const q of est.cofres||[])if(seVe(q.x,q.y,90))L.push({y:q.y,f:()=>pieza(q.abierto?"cofre-abierto":"cofre-cerrado",q.x,py(q.y)+10,TAM.cofre)});
- for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":"estandarte",d.x,py(d.y)+6,TAM.estandarte)});
-  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]?[hay(ENC[d.enc][0],"fragmento"),ENC[d.enc][1]]:["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+ for(const o of O.L){const d=o.d;if(d.asp==="estandarte"&&seVe(d.x,d.y,160))L.push({y:d.y,f:()=>pieza(o.estado==="hecho"?"mastil":d.piezaE&&I[d.piezaE]?d.piezaE:"estandarte",d.x,py(d.y)+6,TAM.estandarte)});   /* piezaE: el del Culto (misión 2) */
+  /* campaña: la pieza de cada punto (el rastro, el diario, las hogueras) o la del objetivo de zona (la atalaya, el carro) */
+  const pz=k=>OBJ_P[k]?[hay(k,OBJ_P[k][1]),OBJ_P[k][0]]:["fragmento",TAM.fragmento];
+  if(d.tipo==="recoger"&&o.estado==="activo"){const P=ENC[d.enc]?[hay(ENC[d.enc][0],"fragmento"),ENC[d.enc][1]]:d.pieza?pz(d.pieza):["fragmento",TAM.fragmento];d.puntos.forEach((p,i)=>{if(!o.cog[i]&&seVe(p[0],p[1],80))L.push({y:p[1],f:()=>{
+    const Q=d.piezas&&d.piezas[i]?pz(d.piezas[i]):P;
     /* lo que se puede recoger late dentro de un cerco rojo, para que se vea de lejos */
-    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(P[0],p[0],py(p[1])+6,P[1])}})})}}
+    SUELO();elipse(p[0],p[1],24+(OPC.quieto?0:Math.sin(t*3+i*2)*3),ROJO(),.5,1.8);if(OPC.dalt)elipse(p[0],p[1],31,ROJO(),.6,1.8);DERECHO();pieza(Q[0],p[0],py(p[1])+6,Q[1])}})})}
+  if(d.piezaHecha&&o.cog)d.puntos.forEach((p,i)=>{if(o.cog[i]&&seVe(p[0],p[1],100)){const Q=pz(d.piezaHecha);L.push({y:p[1],f:()=>pieza(Q[0],p[0],py(p[1])+6,Q[1])})}});
+  if(d.tipo==="aguantar"&&d.pieza&&seVe(d.x,d.y,260)){const Q=pz(d.pieza),yy=d.y-d.r*.55;L.push({y:yy,f:()=>pieza(Q[0],d.x,py(yy)+6,Q[1])})}}
  /* lo que marca la zona de un encargo (la campana, el arcón, el mojón…), mientras está activo */
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
+ /* la campaña · Orwen (rt-aliado.js): su hoja si ya está pintada; mientras, la de la elfa. Más pequeña que el héroe. De rodillas, hundida y gris */
+ const AL=est.aliado&&!est.aliado.tragada?est.aliado:null;if(AL){const id=FIG.orwen&&I["fig-orwen"]&&SIL["fig-orwen"]?"orwen":(pideFig("elfa"),I["fig-elfa"]&&SIL["fig-elfa"]?"elfa":"paladin"),ax=ix(AL),ay=iy(AL);
+  if(seVe(ax,ay,170))L.push({y:ay,f:()=>{if(AL.rodillas){c.save();c.globalAlpha=.55;c.filter="grayscale(1)";figura(Object.assign({},AL,{anim:null,mov:0}),ax,py(ay)+18,0,id,.72);c.restore();
+    SUELO();elipse(ax,ay,AL.r+16,"#2f5d34",.35,2.4);if(AL.tLevanta>0){c.save();c.strokeStyle="#2f5d34";c.lineWidth=4;c.globalAlpha=.9;c.beginPath();c.arc(ax,ay,AL.r+16,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,AL.tLevanta/RTR.ALIADO[AL.id].levanta));c.stroke();c.restore()}DERECHO()}
+   else figura(AL,ax,py(ay),t,id,.8)}})}
+ /* misión 2 · el portador (rt-portador.js): el corazón de raíz en el suelo, con su relicario abierto al lado, latiendo en su cerco rojo;
+    y las raíces que brotan a su alrededor cada vez que sujeta (se desvanecen en un segundo y medio) */
+ const CZ=est.corazon;if(CZ&&CZ.estado==="suelo"&&seVe(CZ.x,CZ.y,120))L.push({y:CZ.y,f:()=>{const v="corazon-raiz-"+(1+(Math.abs(CZ.x|0)%3)),lat=OPC.quieto?0:Math.sin(t*3);
+  SUELO();elipse(CZ.x,CZ.y,30+lat*3,ROJO(),.5,1.8);if(OPC.dalt)elipse(CZ.x,CZ.y,37,ROJO(),.6,1.8);DERECHO();
+  if(I.relicario)pieza("relicario",CZ.x+38,py(CZ.y)+16,44);pieza(v,CZ.x,py(CZ.y)+8,56+lat*2)}});
+ const RZ=est.raices;if(RZ&&est.t-RZ.t<1.6&&seVe(RZ.x,RZ.y,300)){const k=1-(est.t-RZ.t)/1.6,v="raices-brotan-"+(1+(Math.floor(RZ.t*10)%3)),w=RTR.PORTADOR.raices.r*2.1;
+  L.push({y:RZ.y-RTR.PORTADOR.raices.r,f:()=>{c.save();c.globalAlpha=Math.min(.85,k*1.6);pieza(v,RZ.x,py(RZ.y),w*(.85+.15*(1-k)),.5);c.restore()}})}
  /* lo que el árbol deja en el suelo (2026-12-09): redes de la elfa y estandarte del orco, con las piezas ya pintadas; zarzas y Andanada, cercos de tinta */
  const AS=typeof RTB!=="undefined"&&RTB.suelo?RTB.suelo(est):null;h.dOculto=!!(AS&&AS.manto);
  if(AS){for(const r of AS.redes)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("red","marca"),r.x,py(r.y)+8,50,.6)});
@@ -9754,6 +10124,13 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
  for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
+ /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
+ if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo,x=ix(AL),y=py(iy(AL))-118,f=22;c.save();c.font="italic "+f+"px Georgia,serif";
+  const L2=[],pal=b.txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
+  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=Math.min(1,(b.dura-(t-b.t))*2,1);
+  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
+  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
+  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
  disparos(est,alfa,t,py);
  /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */
@@ -9862,11 +10239,11 @@ const RTMA=(()=>{
 const S=.1,NB=120,REV=760,RADIO_MINI=2600,TINTA="#1d150e",ROJO="#8a1c12",VIOLETA="#5d3f8e",ORO="#a8781e",PAPEL="#e6dabd";
 const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc",
  hojarasca:"#c98a52",nieve:"#e6e8ea",grava:"#c9bfa8",tablas:"#9c9384",ceniza:"#5e5650",rastrojo:"#b79a6c",mosaico:"#c99a6e",cienaga:"#6f7458",
- "sillar-runas":"#a9a8ab",charcos:"#6e737a"};
-const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas"};
+ "sillar-runas":"#a9a8ab",charcos:"#6e737a",prado:"#8fae6a","prado-flores":"#9db574",trebol:"#7fa363",mantillo:"#6f5c43"};   /* prados: la campaña (2026-12-12) */
+const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn"};   /* pueblo: la campaña (2026-12-12) */
 const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura",
  hojarasca:"Hojarasca",nieve:"Nieve",grava:"Grava",tablas:"Tablas",ceniza:"Tierra quemada",rastrojo:"Rastrojo",mosaico:"Mosaico",cienaga:"Ciénaga",
- "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado"};
+ "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado",prado:"Prado","prado-flores":"Prado con flores",trebol:"Trébol",mantillo:"Mantillo"};
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=Math.max(1,Math.round(w));o.height=Math.max(1,Math.round(h));return o};
 const hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);n^=n>>>16;return(n>>>0)/4294967296};
 let mini=null,grande=null,abierto=false,cuenta=0,ultimo=null;
@@ -9906,6 +10283,7 @@ function marcas(est){const L=[],O=est.obj;
  for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&(O.salida.activa||RTB.atajo(est)))L.push([O.salida.x,O.salida.y,"salida"]);   /* árbol · Atajo: se ve desde el principio */
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
+ if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))L.push([est.corazon.x,est.corazon.y,"encargo"]);   /* misión 2: el corazón */
  return L}
 function icono(q,tipo,x,y,k,tenue){q.save();q.translate(x,y);q.scale(k,k);q.lineCap=q.lineJoin="round";if(tenue)q.globalAlpha=.45;
  if(tipo==="estandarte"){q.strokeStyle=TINTA;q.lineWidth=2;q.beginPath();q.moveTo(0,8);q.lineTo(0,-12);q.stroke();q.fillStyle=TINTA;q.beginPath();q.moveTo(0,-12);q.lineTo(11,-8);q.lineTo(0,-3);q.fill()}
@@ -9923,6 +10301,9 @@ function lugar(est){const m=est.mapa,U=m.suelo;if(!m.barrios||!U)return m.nombre
  const v=U.c[Math.min(U.filas-1,h.y/U.celda|0)*U.cols+Math.min(U.cols-1,h.x/U.celda|0)];
  return(b?NOMBRE[b.tema]:"")+(v>=0?" · "+SUELO_DE[U.tipos[v]]:"")}
 
+/* el Olvido negro (misión 2) en los mapas: lo tragado, en tinta */
+function negro(g,est,toW){if(!est.olvido||typeof RTOL==="undefined")return;const H=est.mapa.tam[1],W=est.mapa.tam[0];g.save();g.fillStyle="rgba(11,10,14,.85)";g.beginPath();
+ let[a,b]=toW(W,0);g.moveTo(a,b);for(let y=0;y<=H;y+=150){[a,b]=toW(RTOL.borde(est,y),y);g.lineTo(a,b)}[a,b]=toW(W,H);g.lineTo(a,b);g.closePath();g.fill();g.restore()}
 /* ---------- minimapa ---------- */
 function dibujaMini(est){const cv=mini,dpr=Math.min(2,window.devicePixelRatio||1),lado=cv.clientWidth*dpr;if(!lado)return;
  if(cv.width!==Math.round(lado)){cv.width=cv.height=Math.round(lado)}const g=cv.getContext("2d"),W=cv.width,R=W*.43,cx=W/2,cy=W*.46,k=R/RADIO_MINI,h=est.heroe,m=est.mapa;
@@ -9931,7 +10312,7 @@ function dibujaMini(est){const cv=mini,dpr=Math.min(2,window.devicePixelRatio||1
  const N=est.niebla;g.imageSmoothingEnabled=true;g.drawImage(N.cv,(h.x-RADIO_MINI)/NB,(h.y-RADIO_MINI)/NB,RADIO_MINI*2/NB,RADIO_MINI*2/NB,cx-R,cy-R,R*2,R*2);
  /* fuera del mapa, oscuro */
  g.fillStyle="rgba(40,32,24,.55)";const ox=cx-h.x*k,oy=cy-h.y*k;g.beginPath();g.rect(0,0,W,W);g.rect(ox,oy,m.tam[0]*k,m.tam[1]*k);g.fill("evenodd");
- const toW=(x,y)=>[cx+(x-h.x)*k,cy+(y-h.y)*k],fuera=[];
+ const toW=(x,y)=>[cx+(x-h.x)*k,cy+(y-h.y)*k],fuera=[];negro(g,est,toW);
  for(const[x,y,t,tenue]of marcas(est)){if(Math.hypot(x-h.x,y-h.y)>RADIO_MINI*.96){if(t!=="cofre")fuera.push([x,y,t]);continue}const[a,b]=toW(x,y);icono(g,t,a,b,W/300,tenue)}
  icono(g,"heroe",cx,cy,W/260);
  const gr=g.createRadialGradient(cx,cy,R*.72,cx,cy,R);gr.addColorStop(0,"rgba(60,40,20,0)");gr.addColorStop(1,"rgba(60,40,20,.45)");g.fillStyle=gr;g.fillRect(0,0,W,W);g.restore();
@@ -9959,6 +10340,7 @@ function dibujaGrande(est){const cv=grande,dpr=Math.min(2,window.devicePixelRati
   for(const z of m.barrios){const x=(z.celda[0]+.5)*m.suelo.celda,y=(z.celda[1]+.5)*m.suelo.celda,[a,b]=toW(x,y),ok=est.niebla.v.some((v,q)=>v&&Math.hypot((q%est.niebla.cols+.5)*NB-x,(((q/est.niebla.cols)|0)+.5)*NB-y)<900);
    g.globalAlpha=ok?.85:.3;g.fillStyle=TINTA;g.fillText(ok?NOMBRE[z.tema]:"?",a,b);g.globalAlpha=1}}
  /* rastro */
+ negro(g,est,toW);
  const Rr=est.niebla.rastro.concat([[est.heroe.x,est.heroe.y]]);g.setLineDash([2*u,5*u]);g.strokeStyle="rgba(29,21,14,.7)";g.lineWidth=2*u;g.beginPath();Rr.forEach((p,i)=>{const[a,b]=toW(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke();g.setLineDash([]);
  for(const[x,y,t,tenue]of marcas(est)){const[a,b]=toW(x,y);icono(g,t,a,b,1.15*u,tenue)}
  const[hx,hy]=toW(est.heroe.x,est.heroe.y);icono(g,"heroe",hx,hy,1.5*u);
@@ -10363,6 +10745,18 @@ const ENCUENTROS=[
  {id:"cuervos",n:"El árbol de los cuervos",txt:"Cien cuervos en un árbol seco. Todos miran hacia donde vas.",
   op:[{t:"Seguirlos",d:"La amenaza baja un grado; pierdes un 10 % de la Vida",e:{amenaza:-1,vida:-.1}},{t:"Espantarlos",d:"20 de experiencia",e:{xp:20}},{t:"Darles de comer",d:"Pagas 10 de oro; un don",e:{oro:-10,don:1},pide:{oro:10}}]}];
 
+/* LA CAMPAÑA (2026-12-12; docs/superpowers/specs/2026-12-12-campana-puerta-design.md). Con misión (CAMP.MISIONES):
+     · la carta tiene UN SOLO final, el de la misión, y todas las columnas desembocan en él;
+     · cada columna tiene su ambientación (del verde al gris, mis.ambientes) y el final, además, sus temas (el pueblo sin nombre);
+     · cada zona de combate (y la entrada) lleva uno de los OCHO objetivos, sin repetir ninguno en la misma carta. Se reparten al hacer la carta
+       (n.obj), así que no dependen del orden en que se jueguen;
+     · la expedición empieza con la amenaza de la misión (mis.amenaza0).
+   Sin misión, todo como antes. */
+const OBJETIVOS=["estandarte","templo","limpia","rastro","vigias","hogueras","atalaya","carro"];
+const OBJ_TXT={estandarte:"Derriba el estandarte y purifica el templo",templo:"Resiste en el templo",limpia:"Derriba el estandarte y deshaz a los Borrados del camino",
+ rastro:"Recoge el rastro de los olvidados",vigias:"Deshaz a los vigías del camino",hogueras:"Enciende las hogueras de aviso",atalaya:"Toma la atalaya",carro:"Defiende el carro volcado"};
+const misDe=X=>X&&X.mis&&typeof CAMP!=="undefined"?CAMP.mision(X.mis):null;
+
 /* ---------- el mapa ---------- */
 const X0=26.5,X1=70.3,Y0=24,Y1=78;   /* la hoja del pergamino, en % de la pantalla (lámina mesa.jpg) */
 function aristas(az,a,b){const E=[],cruza=(i,j)=>E.some(e=>(e[0]<i&&e[1]>j)||(e[0]>i&&e[1]<j)),mete=(i,j)=>{if(!E.some(e=>e[0]===i&&e[1]===j))E.push([i,j])};
@@ -10371,9 +10765,9 @@ function aristas(az,a,b){const E=[],cruza=(i,j)=>E.some(e=>(e[0]<i&&e[1]>j)||(e[
  for(let i=0;i<a&&a>1;i++){const j0=Math.round(i*(b-1)/(a-1));for(const j of[j0-1,j0+1])if(j>=0&&j<b&&az()<.55&&!cruza(i,j))mete(i,j)}
  for(let j=0;j<b;j++)if(!E.some(e=>e[1]===j)){const i0=b===1?0:Math.round(j*(a-1)/(b-1));let k=[i0,i0-1,i0+1].find(i=>i>=0&&i<a&&!cruza(i,j));mete(k==null?i0:k,j)}
  return E}
-function intento(sem){const az=azarDe(sem),K=RTR.RUTA,P=K.pasos,tam=[1];for(let c=1;c<=P;c++)tam.push(az()<.5?3:4);tam.push(3);
+function intento(sem,mis){const az=azarDe(sem),K=RTR.RUTA,P=K.pasos,tam=[1];for(let c=1;c<=P;c++)tam.push(az()<.5?3:4);tam.push(mis?1:3);
  for(let c=2;c<=P;c++)if(tam[c]===tam[c-1]&&az()<.6)tam[c]=tam[c]===3?4:3;
- const N=[],E=[],id=(c,i)=>"c"+c+"n"+i,C=tam.length,fin=FINALES.map((f,i)=>[az(),f]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const N=[],E=[],id=(c,i)=>"c"+c+"n"+i,C=tam.length,fs=FINALES.map((f,i)=>[az(),f]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fin=mis?[mis.final]:fs;
  const saco=()=>{const r=az();return r<.4?"combate":r<.53?"elite":r<.64?"tesoro":r<.77?"evento":r<.89?"tienda":"descanso"};
  for(let c=0;c<C;c++)for(let i=0;i<tam[c];i++){
   let tipo=c===0?"puerta":c===C-1?"final":saco();if(c===1&&tipo==="elite")tipo="combate";   /* el primer paso, sin élite */
@@ -10392,16 +10786,22 @@ function comprueba(R){const fallos=[],C=caminos(R),vistos=new Set;
   for(let i=1;i<T.length;i++)if(!TIPOS[T[i]].juega&&T[i]===T[i-1])fallos.push("dos paradas iguales seguidas")}
  if(vistos.size!==R.nodos.length)fallos.push("nodos sin camino");
  for(let c=1;c<R.cols-1;c++){const t=new Set(R.nodos.filter(n=>n.col===c).map(n=>n.tipo));if(t.size<2)fallos.push("columna de un solo tipo")}
+ /* con misión: caben los ocho objetivos sin repetir (la entrada y los combates) */
+ if(R.mis&&R.nodos.filter(n=>n.tipo==="combate"||n.tipo==="puerta").length>OBJETIVOS.length)fallos.push("más zonas de combate que objetivos");
  return{ok:!fallos.length,fallos:[...new Set(fallos)]}}
-function genera(semilla){const s=semilla>>>0;let r=null;
- for(let k=0;k<400;k++){r=intento(k?mezcla(s,k):s);r.semilla=s;if(comprueba(r).ok){r.intentos=k+1;return r}}
+/* reparte los objetivos de combate de la carta de una misión: barajados con la semilla, uno distinto en cada zona */
+function reparte(r){const az=azarDe(mezcla(r.semilla,991)),L=OBJETIVOS.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(az()*(i+1));const t=L[i];L[i]=L[j];L[j]=t}
+ let k=0;for(const n of r.nodos)if(n.tipo==="combate"||n.tipo==="puerta")n.obj=L[k++%L.length];return r}
+function genera(semilla,mis){const s=semilla>>>0;let r=null;
+ for(let k=0;k<400;k++){r=intento(k?mezcla(s,k):s,mis);r.semilla=s;if(mis)r.mis=mis.n;if(comprueba(r).ok){r.intentos=k+1;return mis?reparte(r):r}}
  /* no debería pasar: se arregla a mano el último (columnas alternas de combate y parada) */
  for(const n of r.nodos)if(n.col>0&&n.col<r.cols-1){const juega=n.col%2===1,L=juega?["combate","elite","tesoro"]:["evento","tienda","descanso"];n.tipo=L[n.fila%3];if(n.col===1&&n.tipo==="elite")n.tipo="combate";const l=LUGARES[n.tipo][0];n.nombre=l[0];n.img=l[1];n.enc=n.tipo==="evento"?ENCUENTROS[n.fila%ENCUENTROS.length].id:""}
- r.intentos=401;return r}
+ r.intentos=401;return mis?reparte(r):r}
 
 /* ---------- el estado de la expedición ---------- */
-function nueva(semilla){return{ruta:genera(semilla),pos:"",camino:[],veces:{},amenaza:0,hp:null,hpMax:null,pw:null,dones:[],cola:0,escudo:0,
-  total:{xp:0,oro:0,m:{ling:0,ascua:0,esq:0},cofres:0},enc:[],zonas:[],t:0,bajas:0,jefe:false}}
+function nueva(semilla,mis){const X={ruta:genera(semilla,mis),pos:"",camino:[],veces:{},amenaza:mis?mis.amenaza0||0:0,hp:null,hpMax:null,pw:null,dones:[],cola:0,escudo:0,
+  total:{xp:0,oro:0,m:{ling:0,ascua:0,esq:0},cofres:0},enc:[],zonas:[],t:0,bajas:0,jefe:false};
+ if(mis){X.mis=mis.n;X.objUsados=X.ruta.nodos.filter(n=>n.obj).map(n=>n.obj)}return X}
 /* a dónde se puede ir: avanzar (los que salen del nodo actual) y repetir (zonas jugadas del propio camino) */
 function opciones(X){if(!X.pos)return{avanzar:["c0n0"],repetir:[]};
  return{avanzar:sig(X.ruta,X.pos),repetir:X.camino.filter(id=>{const t=nodo(X.ruta,id).tipo;return TIPOS[t].juega&&t!=="final"})}}
@@ -10410,11 +10810,30 @@ function alcanzables(X){const S=new Set,va=id=>{for(const t of sig(X.ruta,id))if
 const dif=X=>Math.max(1,Math.min(5,1+Math.floor(X.amenaza/RTR.RUTA.difCada)));
 
 /* la zona de un nodo: la genera RTG y aquí se le cambia la misión según el tipo */
-function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,100+v):n.sem,m=RTG.genera(s,K.zona),az=azarDe(mezcla(s,7));
+function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,100+v):n.sem,mis=misDe(X);
+ /* con misión: la ambientación de su columna (el final, la última) y, en el final, los temas de la misión */
+ let op=K.zona;if(mis){const A=mis.ambientes,fin=n.tipo==="final",T=fin?mis.final.temas||mis.temas:mis.temas;op=Object.assign({},K.zona,{ambiente:A[fin?A.length-1:Math.min(n.col,A.length-2)]});if(T)op.temas=T}
+ const m=RTG.genera(s,op),az=azarDe(mezcla(s,7));
  const O=m.objetivos,est=O.find(o=>o.id==="estandarte"),tem=O.find(o=>o.id==="templo"),caza=O.find(o=>o.id==="caza"),j=m.jefe,quita=o=>{const i=O.indexOf(o);if(i>=0)O.splice(i,1)};
  m.id="ruta-"+n.id+"-"+s;m.nombre=n.nombre;m.lema="";if(caza){caza.n=K.bajas;caza.texto="Deshaz "+K.bajas+" Borrados"}
  let t=n.tipo;
- if(t==="combate"){const var_=Math.floor(az()*3);
+ if(mis&&n.obj&&(t==="combate"||t==="puerta"))objetivo(m,n.obj,s,est,tem,quita);
+ else if(mis&&t==="final"&&n.final==="pueblo"){
+  /* EL PUEBLO SIN NOMBRE (Nacho): encontrar el diario del olvidado → el Heraldo aparece solo (obligatorio) → cuando se desvanece, se abre la salida */
+  const P=RTG.sitios(m,mezcla(s,13)),p=P.toma(500,2000,0,P.lejanos);quita(est);quita(tem);
+  O.unshift({id:"diario",mision:"principal",tipo:"recoger",r:34,puntos:[p],pieza:"diario",texto:"Encuentra el diario del olvidado"},
+   {id:"jefe",mision:"principal",tipo:"jefe",tras:"diario",texto:"Haz que el Heraldo del Umbral se desvanezca"});
+  j.ya=1;j.solo=1;j.texto="";j.aviso="El diario se abre solo. El aire se vuelve gris: el Heraldo del Umbral ha venido a por él."}
+ else if(mis&&t==="final"&&n.final==="bosque"){
+  /* EL BOSQUE DEL OLVIDO (misión 2, Nacho): el campamento de los cartógrafos con el diario a media distancia; el portador entre el campamento y el negro;
+     el Olvido negro entra por el borde contrario a la salida. Principal: el diario (y salir con él). Secundaria doble: Orwen en pie y el corazón */
+  const P=RTG.sitios(m,mezcla(s,17)),W=m.tam[0],en=(a,b)=>P.pts.filter(p=>p[0]>=W*a&&p[0]<=W*b);quita(est);quita(tem);quita(caza);
+  const cmp=P.toma(500,1500,120,en(.35,.55).length?en(.35,.55):null),por=P.toma(500,1500,0,en(.6,.78).length?en(.6,.78):null);
+  m.obstaculos.push({x:cmp[0]+150,y:cmp[1]-90,r:30,asp:"roca",pieza:"campamento-cartografos-"+(1+mezcla(s,19)%3)});
+  m.olvido={};m.portador={x:por[0],y:por[1]};m.salida.texto="Sal del bosque con el diario";
+  O.unshift({id:"diario",mision:"principal",tipo:"recoger",r:34,puntos:[cmp],pieza:"diario-campo",traga:1,texto:"Recupera el diario de los cartógrafos"});
+  O.push({id:"orwen",mision:"secundaria",tipo:"orwen",texto:"Que Orwen salga contigo, en pie"},{id:"corazon",mision:"secundaria",tipo:"corazon",texto:"Recupera el corazón de raíz"})}
+ else if(t==="combate"){const var_=Math.floor(az()*3);
   if(var_===1){quita(est);delete tem.tras;tem.seg=30;tem.texto="Resiste en el templo"}
   else if(var_===2){quita(tem);O.push({id:"limpia",mision:"principal",tipo:"bajas",tras:"estandarte",n:40,texto:"Deshaz 40 Borrados"})}}
  else if(t==="elite"){quita(est);quita(tem);O.unshift({id:"elite",mision:"principal",tipo:"marcados",x:j.x,y:j.y,r:90,n:K.elite.n,enemigo:"capataz",elite:K.elite.vida,texto:"Deshaz a los dos Capataces mayores"})}
@@ -10423,11 +10842,30 @@ function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,
   if(n.final==="heraldo"){quita(tem);O.push({id:"jefe",mision:"principal",tipo:"jefe",tras:"estandarte",texto:"Haz que el Heraldo del Umbral se desvanezca"});j.ya=1;j.texto="Llama al Heraldo del Umbral"}
   else if(n.final==="oleada"){Object.assign(tem,{seg:K.oleada.seg,texto:"Resiste la gran oleada"});tem.oleada=Object.assign({},tem.oleada,{n:K.oleada.n,cada:K.oleada.cada})}
   else{quita(tem);O.push({id:"mayor",mision:"principal",tipo:"marcados",tras:"estandarte",x:j.x,y:j.y,r:90,n:K.mayor.n,enemigo:"capataz",elite:K.mayor.vida,texto:"Deshaz a los tres Capataces mayores"})}}
- if(!(t==="final"&&n.final==="heraldo"))m.jefe=null;   /* el Heraldo solo sale en su final */
+ if(!(t==="final"&&(n.final==="heraldo"||n.final==="pueblo")))m.jefe=null;   /* el Heraldo solo sale en su final (y en el pueblo sin nombre) */
  if(rep)m.cofres=[];   /* repetida: sin cofres */
+ if(mis&&n.obj)m.objCamp=n.obj;
+ if(mis&&mis.textos)for(const o of O)if(mis.textos[o.id])o.texto=mis.textos[o.id];
+ if(mis&&mis.estandarte&&est)est.piezaE=mis.estandarte+"-"+(1+mezcla(s,19)%3);   /* misión 2: el estandarte del Culto (una de sus tres versiones) en vez del de siempre */
+ /* misión 2: sus enemigos (el cartógrafo borrado, el animal deformado, la bestia de raíz) en todas las mezclas de la zona */
+ if(mis&&mis.enemigos){const E=()=>Object.assign({},mis.enemigos);for(const o of m.oleadas)if(o.mezcla)o.mezcla=E();for(const g of m.guardias)g.mezcla=E();
+  for(const o of O){if(o.oleada&&o.oleada.mezcla)o.oleada=Object.assign({},o.oleada,{mezcla:E()});if(o.oleadaAlCoger)o.oleadaAlCoger=Object.assign({},o.oleadaAlCoger,{mezcla:E()})}}   /* misión 2: el estandarte del claro y el tótem del Culto */
  return m}
+/* los ocho objetivos de combate de la campaña (Nacho y Claude, 2026-12-12). Cifras en RTR.RUTA.campana (provisionales) */
+function objetivo(m,id,s,est,tem,quita){const O=m.objetivos,C=RTR.RUTA.campana,pr=o=>{o.mision="principal";O.unshift(o)};
+ if(id==="estandarte")return;   /* derribar el estandarte y, después, purificar el templo: la zona de siempre */
+ if(id==="templo"){quita(est);delete tem.tras;tem.seg=C.templo.seg;tem.texto="Resiste en el templo";return}
+ if(id==="limpia"){quita(tem);O.push({id:"limpia",mision:"principal",tipo:"bajas",tras:"estandarte",n:C.limpia.n,texto:"Deshaz "+C.limpia.n+" Borrados"});return}
+ const P=RTG.sitios(m,mezcla(s,29));quita(est);quita(tem);
+ if(id==="rastro"){const R=C.rastro,pts=[];for(let i=0;i<R.n;i++)pts.push(P.toma(700,900));
+  pr({id:"rastro",tipo:"recoger",r:32,puntos:pts,piezas:R.piezas.slice(0,R.n),texto:"Recoge el rastro de los olvidados"})}
+ else if(id==="vigias"){const V=C.vigias,p=P.toma(800,1800);pr({id:"vigias",tipo:"marcados",x:p[0],y:p[1],r:120,n:V.n,enemigo:"acechador",huye:V.huye,texto:"Deshaz a los vigías del camino"})}
+ else if(id==="hogueras"){const H=C.hogueras,pts=[];for(let i=0;i<H.n;i++)pts.push(P.toma(800,900));
+  pr({id:"hogueras",tipo:"recoger",r:36,puntos:pts,pieza:"hoguera-aviso",piezaHecha:"hoguera-viva",oleadaAlCoger:Object.assign({donde:"punto",r:260},H.oleada),texto:"Enciende las hogueras de aviso"})}
+ else if(id==="atalaya"){const A=C.atalaya,p=P.toma(800,1400,A.r);pr({id:"atalaya",tipo:"aguantar",x:p[0],y:p[1],r:A.r,seg:A.seg,pieza:"atalaya",oleada:Object.assign({donde:"alrededor"},A.oleada),texto:"Toma la atalaya"})}
+ else if(id==="carro"){const A=C.carro,p=P.toma(800,1400,A.r);pr({id:"carro",tipo:"aguantar",x:p[0],y:p[1],r:A.r,seg:A.seg,pausa:true,pieza:"carro-supervivientes",oleada:Object.assign({donde:"alrededor"},A.oleada),texto:"Defiende el carro volcado"})}}
 /* antes de RTM.inicia: lo que necesita el mundo al nacer (los guardias y los señalados aparecen ahí) */
-function antes(est,X,n,rep){const A=RTR.RUTA.amenaza;est.kVida=1+A.vida*X.amenaza;est.kOleada=1+A.oleada*X.amenaza;est.sinDones=rep?1:0;est.ruta={nodo:n.id,rep:!!rep,amenaza:X.amenaza};
+function antes(est,X,n,rep){const A=RTR.RUTA.amenaza,M=misDe(X);est.aliadoCfg=M&&M.aliado?{id:M.aliado,prev:X.aliado||null}:null;   /* la campaña: Orwen */est.kVida=1+A.vida*X.amenaza;est.kOleada=1+A.oleada*X.amenaza;est.sinDones=rep?1:0;est.ruta={nodo:n.id,rep:!!rep,amenaza:X.amenaza};
  est.enc0=(est.enc0||[]).filter(e=>!X.enc.includes(e.id))}
 /* después de RTM.inicia: el héroe llega como salió de la zona anterior (dones, Vida, Poder) y con lo que le dieron las paradas */
 function despues(est,X){const h=est.heroe,D=est.dones;
@@ -10436,7 +10874,7 @@ function despues(est,X){const h=est.heroe,D=est.dones;
  if(X.escudo>0&&est.arb){const v=Math.round(h.hpMax*X.escudo);est.arb.escudo=(est.arb.escudo||0)+v;h.aEsc=est.arb.escudo;X.escudo=0}
  if(!est.sinDones&&X.cola>0){D.cola+=X.cola;X.cola=0}}
 /* el héroe tal como queda (se llama al salir de una zona, y al caer para la hoja final) */
-function guarda(est,X){const h=est.heroe;X.hp=h.hp;X.hpMax=h.hpMax;X.pw=h.pw!=null?h.pw:null;X.dones=est.dones.tiene.slice();if(est.bomba)X.bombas=est.bomba.n}
+function guarda(est,X){const h=est.heroe;if(est.aliado&&typeof RTAL!=="undefined")X.aliado=RTAL.guarda(est);X.hp=h.hp;X.hpMax=h.hpMax;X.pw=h.pw!=null?h.pw:null;X.dones=est.dones.tiene.slice();if(est.bomba)X.bombas=est.bomba.n}
 /* al salir por la salida de una zona: se suma lo ganado y sube la amenaza. r = RTO.resumen(est); mat = materiales de la Herrería (los pone la vista).
    parcial: cayó con la principal cumplida (cuenta lo hecho, sin lo de la salida) */
 function sale(est,X,n,rep,r,mat,parcial){const K=RTR.RECOMPENSA,U=RTR.RUTA,D=dif(X),B=est.botin,g={xp:0,oro:0,m:{ling:0,ascua:0,esq:0},cofres:0,D};
@@ -10502,15 +10940,16 @@ function parada(X,n,id,oroHeroe,azar){const U=RTR.RUTA,az=azar||Math.random,r={o
  return r}
 /* la ficha de un nodo para la carta: qué hay, sin jugarlo */
 function ficha(X,n){const T=TIPOS[n.tipo],U=RTR.RUTA,f={tipo:T.n,nombre:n.nombre,img:n.img,juega:!!T.juega,obj:"Sin combate",ene:"Ninguno",rec:""};
- if(n.tipo==="puerta"||n.tipo==="combate"){f.obj="Cumplir la misión de la zona";f.ene="Errantes, Acechadores y algún Capataz";f.rec="Dones al cumplir objetivos y abrir cofres · oro"}
+ if(n.tipo==="puerta"||n.tipo==="combate"){f.obj=n.obj&&OBJ_TXT[n.obj]||"Cumplir la misión de la zona";f.ene="Errantes, Acechadores y algún Capataz";f.rec="Dones al cumplir objetivos y abrir cofres · oro"}
  else if(n.tipo==="elite"){f.obj="Deshacer a los dos Capataces mayores";f.ene="Capataces mayores con escolta";f.rec="Un don más al salir · "+U.elite.oro+" de oro"}
  else if(n.tipo==="tesoro"){f.obj="Forzar el cofre grande y aguantar "+U.cofre.seg+" s";f.ene="Oleadas mientras se abre";f.rec=U.cofre.oro+" de oro y materiales"}
- else if(n.tipo==="final"){const F=FINALES.find(x=>x.id===n.final);f.obj=F.obj;f.ene=F.ene;f.rec="Fin de la expedición: cobras el 100 %"}
+ else if(n.tipo==="final"){const M=misDe(X),F=FINALES.find(x=>x.id===n.final)||(M&&M.final)||FINALES[0];f.obj=F.obj;f.ene=F.ene;f.rec=M?"Fin de la misión: cobras el 100 %":"Fin de la expedición: cobras el 100 %"}
  else if(n.tipo==="descanso")f.rec="Curar, repetir un don o un escudo";
  else if(n.tipo==="tienda")f.rec="Gastar oro en Vida, dones y Poder";
  else{f.obj="Una decisión";f.ene="Depende de lo que elijas";f.rec="Algo a cambio de algo"}
+ {const M=misDe(X);if(M&&M.aliado&&f.juega)f.ene+=" · Orwen Savia va contigo"}   /* misión 2 */
  return f}
-return{TIPOS,ENCUENTROS,genera,comprueba,caminos,nueva,opciones,alcanzables,dif,zona,antes,despues,guarda,sale,cae,cobro,oferta,parada,ficha,nodo};
+return{TIPOS,ENCUENTROS,OBJETIVOS,OBJ_TXT,genera,comprueba,caminos,nueva,opciones,alcanzables,dif,zona,antes,despues,guarda,sale,cae,cobro,oferta,parada,ficha,nodo};
 })();
 
 /* MAPA DE RUTA Y PANTALLAS DE LA EXPEDICIÓN (fase 4, 2026-12-08). Solo PANTALLAS: la lógica es de rt-ruta.js (RTRU) y quien manda es expedicion.js.
@@ -10545,12 +10984,16 @@ function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">E
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
-function preparar(d){let sem=d.semilla>>>0,msg="",ya=false;const lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+/* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
+   con una sola, sin fila. alCruzar(semilla, lleva, misión) */
+function preparar(d){let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+ const nomMis=n=>{const m=MS.find(x=>x.n===n);return m?"Misión "+m.n+" · "+m.nombre:"Más allá del Muro"};
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")
   :`<div class="ruFell ruNada">No lleváis ningún encargo. Se arrancan en el tablón del Filo.</div>`;
-  const P=puerta(`<h4>Expedición</h4><div class="ruFell">Más allá del Muro</div>
+  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>
  <div class="ruFilas">
+  ${MS.length>1?`<div class="ruFila"><b>Misión</b><span>${MS.map(m=>m.n===mis?`<strong>${m.n}</strong>`:`<u data-mis="${m.n}" role="button" tabindex="0" title="${esc(m.nombre)}">${m.n}</u>`).join(" · ")} · <i>${esc((MS.find(m=>m.n===mis)||{}).nombre||"")}</i></span></div>`:""}
   <div class="ruFila"><b>Héroe</b><span>${esc(d.heroe.nombre)} · ${esc([d.heroe.clase,"nivel "+d.heroe.nivel].filter(Boolean).join(" · "))}</span></div>
   <div class="ruFila"><b>Cinturón</b><span>${d.cinto.length?esc(d.cinto.join(" · ")):"Vacío"}</span></div>
   ${d.don?`<div class="ruFila"><b>Lo que no se olvida</b><span>${esc(don(d.don))}</span></div>`:""}
@@ -10560,12 +11003,13 @@ function preparar(d){let sem=d.semilla>>>0,msg="",ya=false;const lleva=new Set(d
  </div>
  <div class="ruFell ruLetra">Cinco zonas y un final. La primera es siempre la entrada; a partir de ahí eliges tú. Al acabar cada zona puedes volver con todo; si vuelves a mitad de una zona, lo pierdes.</div>
  <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">Elegir otro héroe</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
-  P.onclick=e=>{const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
+  P.onclick=e=>{const mu=e.target.closest("[data-mis]");if(mu){mis=+mu.dataset.mis;pinta();return}
+   const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
     const v=P.querySelector(`[data-enc="${id}"]`);if(v)try{v.focus({preventScroll:true})}catch(x){}return}
    const b=e.target.closest("[data-ru]");if(!b)return;const k=b.dataset.ru;
-   if(k==="cruza")d.alCruzar(sem,[...lleva]);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
+   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
    else if(k==="pon"){const v=prompt("Semilla de la expedición (un número):",sem);if(v!=null&&/^\d+$/.test(v.trim())){sem=(+v.trim())>>>0;pinta()}}};
-  P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru]")){e.preventDefault();e.target.click()}}};pinta()}
+  P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru],u[data-mis]")){e.preventDefault();e.target.click()}}};pinta()}
 
 /* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver()} */
 function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X),y=v=>v*.5625;
@@ -10634,7 +11078,14 @@ function resumen(d){const X=d.X,T=X.total,p=d.premio,jug=X.zonas.filter(z=>RTRU.
 function tira(d){if(!T)return;if(!d){T.hidden=true;T.innerHTML="";return}
  T.innerHTML=d.tipos.map(t=>`<span class="ruNodo hecho">${sello(t)}</span>`).join("")+`<span class="ruNodo aqui">${sello(d.actual)}</span><span>${esc(d.texto)}</span>`;T.hidden=false}
 /* pergamino(html,foco,quieto): el mismo pergamino sobre la lámina del hub, con otro contenido (la Brecha, 2026-12-11). Devuelve su elemento */
-return{pergamino:(html,foco,quieto)=>puerta(html,foco,quieto),monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,abierta:()=>!!E&&!E.hidden};
+/* LA VENTANA DE UN PERSONAJE (la campaña, 2026-12-12: Orwen al empezar la misión 2). Como la de Lysa en el Mercado y la de Orsen en el Muro: el retrato
+   a la izquierda y lo que dice al lado. d = {retrato, reserva (si el retrato aún no está pintado), fondo, nombre, quien, lineas:[…], alSeguir} */
+function dialogo(d){const P=pon(`<img class="ruFondo" src="${DIR}${d.fondo||"z-bosque"}.jpg" alt=""><div class="ruVelo" style="background:rgba(8,7,14,.55)"></div>
+<div class="ruHoja ruDial"><img class="ruRetrato" src="${esc(d.retrato)}" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(d.reserva||"")}'}">
+<div class="ruDialT"><h4>${esc(d.nombre)}</h4>${d.quien?`<div class="ruFell">${esc(d.quien)}</div>`:""}${d.lineas.map(l=>`<p>${esc(l)}</p>`).join("")}
+<div class="ruBots"><button class="ruBtn" type="button" data-ru="sigue">Seguir</button></div></div></div>`,'[data-ru="sigue"]');
+ P.onclick=e=>{if(e.target.closest('[data-ru="sigue"]'))d.alSeguir()};P.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();d.alSeguir()}}}
+return{pergamino:(html,foco,quieto)=>puerta(html,foco,quieto),monta,elegir,preparar,carta,decide,parada,resumen,tira,cierra,dialogo,abierta:()=>!!E&&!E.hidden};
 })();
 
 /* EXPEDICIONES · vista #exped (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md. Todo DE LA CASA.
@@ -10682,7 +11133,7 @@ const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 /* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
-function alternar(){if(RTMA.abierto()){cierraMapa();return}if(RT.motivo()==="don"||RT.motivo()==="campana")return;if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
+function alternar(){if(RTMA.abierto()){cierraMapa();return}if(RT.motivo()==="don"||RT.motivo()==="campana"||RT.motivo()==="dialogo")return;if(RT.enPausa())RT.sigue();else RT.pausa("jugador")}
 /* ORIENTACIÓN (2026-12-06, elección de Nacho «B y C juntas»): minimapa abajo a la derecha y mapa grande con M o pinchando el minimapa (rt-mapa.js).
    El mapa grande pausa la partida con el motivo "mapa", que no enseña la hoja de pausa. */
 let mini=null,grande=null;
@@ -10715,7 +11166,7 @@ function elegir(){RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RT
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
  movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=DIR?[]:(typeof FILO!=="undefined"?FILO.enMision():[]).filter(x=>!LLEVA||LLEVA.includes(x.id));try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);if(DIR&&DIR.sinMapa)RTMA.oculta();else RTMA.inicia(e,mini,grande)},paso,
-  dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"))return;RTU.pausa(p,m)}});
+  dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"))return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 /* una partida de otro director (la Brecha): su mapa y su rótulo, sin expedición alrededor */
 function partidaDir(f,o){cur=f;X=null;PUERTA(false);RUTA.cierra();RUTA.tira(null);RT.para();MAPA=o.mapa;RTA.despierta();RTU.rotulo(o.rotulo[0],o.rotulo[1]);arranca(f,null,null,!!o.ayuda);fit()}
@@ -10723,15 +11174,27 @@ const API={fichas:()=>fichas,partida:partidaDir,est:()=>RT.est(),termina(){acaba
 /* ---------- FASE 4 · la expedición por zonas ---------- */
 const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
 /* «Expedición»: encargos = los arrancados del tablón del Filo que se pueden cumplir fuera del Muro; el jugador elige cuáles lleva */
+/* LA CAMPAÑA (2026-12-12, Nacho): cada salida por la Puerta es una misión de la campaña I (campana.js). La Puerta ofrece la actual y las superadas;
+   al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
+   la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
+const hayCamp=()=>typeof CAMP!=="undefined";
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
- RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
+ const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
+ RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
   cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0,
-  alCruzar:(s,lleva)=>{LLEVA=lleva.slice();X=RTRU.nueva(s);X.of=RTB.ruta(h);juega("c0n0",false)}   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */,alAtras:elegir})}
+  alCruzar:(s,lleva,mn)=>{LLEVA=lleva.slice();const M=hayCamp()&&mn?CAMP.mision(mn):null;
+   const sal=()=>{X=RTRU.nueva(s,M);X.of=RTB.ruta(h);juega("c0n0",false)};   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */
+   if(!M||typeof INTRO==="undefined"){sal();return}
+   const id=M.cine.inicio,C=CAMP.get();INTRO.show(id,{saltar:CAMP.yaVista(C,id),alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:elegir})}
 function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,n,rep);NODO=n;REP=!!rep;
  for(let i=RTM.MAPAS.length-1;i>=0;i--)if(/^(zona|ruta)-/.test(RTM.MAPAS[i].id))RTM.MAPAS.splice(i,1);RTM.MAPAS.push(z);MAPA=z.id;
  const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();RTU.rotulo(n.nombre,(rep?"Repetición · ":"")+"Zona "+num+" · amenaza "+X.amenaza);
  arranca(cur,e=>RTRU.antes(e,X,n,rep),e=>RTRU.despues(e,X),!X.pos);
- RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Paso "+(n.col+1)+" de "+X.ruta.cols});fit()}
+ RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Paso "+(n.col+1)+" de "+X.ruta.cols});fit();
+ /* la campaña · Orwen se presenta al empezar la misión 2 (la primera vez entera; después, corta) */
+ const M=hayCamp()&&X.mis?CAMP.mision(X.mis):null;if(M&&M.aliado&&n.id==="c0n0"&&!rep&&typeof RTAL!=="undefined"){const C=CAMP.get(),ya=CAMP.yaVista(C,"orwen"),A=RTR.ALIADO[M.aliado];
+  RT.pausa("dialogo");RUTA.dialogo({retrato:"img/bosque/orwen.jpg",reserva:"img/ruta/z-bosque.jpg",nombre:A.nombre,quien:"La guía de la Senda",lineas:ya?RTAL.FRASES.presentaCorta:RTAL.FRASES.presenta,
+   alSeguir:()=>{if(!ya&&real(cur&&cur.src)){const C2=CAMP.get();CAMP.vista(C2,"orwen");CAMP.guarda(C2)}RUTA.cierra();RT.sigue();RTU.foco()}})}}
 /* la zona ha terminado: por la salida (se suma lo ganado y se decide) o cayendo (se cobra según la regla y se acaba) */
 function finZona(est){const r=RTO.resumen(est),n=NODO,rep=REP;ult=est;RUTA.tira(null);RTMA.oculta();
  if(est.fin.motivo==="victoria"){const base={};if(!rep&&typeof HERR!=="undefined")try{HERR.botin(base,RTRU.dif(X),r.jefe)}catch(e){}
@@ -10758,9 +11221,17 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
  if(real(h)&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
   if(t.vueltos)p.nota=(p.nota?p.nota+" ":"")+(t.vueltos>1?`Han vuelto ${t.vueltos} barcos al Puerto: lo traído espera en el muelle.`:"Ha vuelto un barco al Puerto: lo traído espera en el muelle.");
   else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
- RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
+ const hoja=()=>RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
   alGuardaDon:id=>{if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},
-  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});cierre()}
+  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});
+ /* la campaña: ganar el final de la misión la da por superada; si era la actual, se abre la siguiente y antes de la hoja se ve su cinemática */
+ let cine=null;
+ if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
+ /* misión 2: lo que se salvó, en la hoja de cierre */
+ if(motivo==="final"&&ult&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
+ if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
+ else hoja();
+ cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
  RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>RT.ataca(v),alOpcion:(k,v)=>{opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
@@ -10906,7 +11377,11 @@ return{abre(){EXPED.dirige(DIRECTOR);NAV("exped")}};
    opciones del motor (localStorage psn-rt-v1, solo lectura). Los navegadores no dejan sonar nada antes de un gesto: por eso la intro
    espera a que el jugador pulse «Comenzar».
    No se enseña con ?sinintro en la dirección (pruebas y capturas) ni con el atajo #exped de las pruebas del motor.
-   API: INTRO.show() · INTRO.salta(). */
+   LA CAMPAÑA (2026-12-12, Nacho): la intro YA NO sale al abrir el juego (abre en el hub); se ve al empezar la misión 1 por primera vez, entera,
+   y desde la segunda con «Saltar». Ahora reproduce GUIONES de cinemática (la intro es «m1-inicio»; el final de la misión 1, «m1-fin»).
+   Cada escena: [lámina, frase1, frase2]. Lámina: número (e<n>.jpg) o nombre (<nombre>.jpg); con una segunda lámina de reserva
+   ([nombre, reserva]) si la primera todavía no está pintada.
+   API: INTRO.show(id,{saltar,alFin}) · INTRO.salta() · INTRO.GUIONES. saltar:false = sin «Saltar» ni Escape; alFin() al acabar o al saltar. */
 const INTRO=(()=>{
 const ESCENAS=[
  [1,"Hubo un tiempo en que los Primordiales respondían.","Eran siete, y el mundo tenía forma porque ellos la sostenían."],
@@ -10918,8 +11393,35 @@ const ESCENAS=[
  [7,"De lo que se olvida queda algo. Camina. No tiene rostro.","Los llamamos Borrados."],
  [8,"Y alguien los guía: un heraldo con una hoz.","Anuncia a quien aguarda en el umbral."],
  [9,"El Filo busca gente que cruce la Puerta y vuelva. Que recuerde.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* textos de «m1-fin»: propuesta de Claude; Nacho los revisa al verlos */
+const GUIONES={
+ "m1-inicio":{escenas:ESCENAS,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
+ "m1-fin":{escenas:[
+   [["m1-fin-1","e9"],"El Heraldo se desvanece. En el polvo queda un diario abierto.","La última página no está en blanco: es un camino."],
+   [["m1-fin-2","e5"],"El camino lleva al bosque de Eryn.","Alguien lo dibujó para que no se olvidara."]],
+  titulo:"El pueblo vacío",sub:"Misión 1 · cumplida",boton:"Volver a Varek’s Hold"},
+ /* MISIÓN 2 (2026-12-12): textos de Claude a partir de docs/mision-2.md (prólogo y finales); Nacho los revisa. Láminas de reserva hasta que elija las suyas */
+ "m2-inicio":{escenas:[
+   [["m2-inicio-1",5],"El diario no se ha borrado. Su última página dibuja un camino que cruza el bosque de Eryn.","Al final del trazo, alguien pintó un círculo vacío."],
+   [["m2-inicio-2",6],"A vuestra espalda, la hierba pierde el color. Después, el sitio.","El Olvido ha encontrado el rastro."],
+   [["m2-inicio-3",3],"Una fila de capuchas camina en sentido contrario, hacia la ceniza.","El primero lleva una caja de hierro contra el pecho."],
+   [["m2-inicio-4",9],"En el límite de la Senda os espera una mujer con un bastón de caminante.","En la capa, el emblema del Muro. Ella no sabe qué es."]],
+  titulo:"El camino de las raíces",sub:"Misión 2",boton:"Entrar en el bosque"},
+ "m2-fin":{escenas:[
+   [["m2-fin-1",6],"Detrás, el bosque ya no se mueve: ha dejado de estar.","Delante, el camino sigue."],
+   [["m2-fin-2",5],"El diario de los cartógrafos pesa más de lo que debería.","Dentro, un mapa y una sola marca en tinta roja: Ceniza Mansa."],
+   [["m2-fin-3",9],"Entre vuestras manos, algo late despacio.","Orwen lo mira como a alguien que la ha llamado por su nombre."]],
+  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"},
+ "m2-fin-sin":{escenas:[
+   [["m2-fin-1",6],"Detrás, el bosque ya no se mueve: ha dejado de estar.","Delante, el camino sigue."],
+   [["m2-fin-2",5],"El diario de los cartógrafos pesa más de lo que debería.","Dentro, un mapa y una sola marca en tinta roja: Ceniza Mansa."],
+   [["m2-fin-sin-3",9],"A vuestra espalda, en algún punto de lo borrado,","el bosque entero se inclina hacia un lugar que ya no está."]],
+  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"}};
 const SEG=4.6,LETRA=34,DIR="img/intro/";   /* segundos por frase · milisegundos por letra */
-let el=null,vez=0,capa=0,T=[],viva=false;
+let el=null,vez=0,capa=0,T=[],viva=false,G=GUIONES["m1-inicio"],OP={};
+/* la lámina de una escena: e<n>.jpg, <nombre>.jpg o, si la primera no carga, su reserva */
+const lam=v=>{const a=Array.isArray(v)?v:[v];return a.map(x=>DIR+(typeof x==="number"?"e"+x:x)+".jpg")};
+function fondo(b,v){const L=lam(v);b.style.backgroundImage=`url(${L[0]})`;if(L[1]){const im=new Image();im.onerror=()=>{b.style.backgroundImage=`url(${L[1]})`};im.src=L[0]}}
 const q=s=>el.querySelector(s);
 const luego=(f,ms)=>{const v=vez,id=setTimeout(()=>{if(v===vez)f()},ms);T.push(id);return id};
 const limpia=()=>{T.forEach(clearTimeout);T=[]};
@@ -10949,42 +11451,45 @@ function calla(){if(lazo){clearInterval(lazo);lazo=null}if(!AC||!MG)return;const
 /* ---------- las escenas ---------- */
 /* una frase, letra a letra (entera de golpe si el jugador pide menos movimiento) */
 function escribe(s,txt){if(REDUCE){s.textContent=txt;return}let n=0;const v=vez,id=setInterval(()=>{if(v!==vez){clearInterval(id);return}s.textContent=txt.slice(0,++n);if(n>=txt.length)clearInterval(id)},LETRA);T.push(id)}
-function escena(k){const E=ESCENAS[k];if(!E){titulo();return}
+function escena(k){const S=G.escenas,E=S[k];if(!E){titulo();return}
  const a=q("#inC"+capa),b=q("#inC"+(capa^=1)),dur=(E.length-1)*SEG+1.6,dx=(k%2?-1:1)*1.6,dy=(k%3-1)*1.1;
- b.style.backgroundImage=`url(${DIR}e${E[0]}.jpg)`;
+ fondo(b,E[0]);
  if(REDUCE)b.style.transform="none";
  else{b.style.transition="none";b.style.transform=`scale(1.02) translate(${-dx}%,${-dy}%)`;b.offsetWidth;b.style.transition=`opacity 1.6s ease, transform ${dur+2}s linear`;b.style.transform=`scale(1.1) translate(${dx}%,${dy}%)`}
  b.classList.add("on");a.classList.remove("on");q(".inNegro").classList.add("off");
  if(AC&&MG)try{soplo(AC.currentTime,1.8,.05,1500)}catch(e){}   /* un soplo al pasar de lámina */
- if(ESCENAS[k+1])new Image().src=DIR+"e"+ESCENAS[k+1][0]+".jpg";   /* la siguiente lámina, ya pedida */
+ if(S[k+1])new Image().src=lam(S[k+1][0])[0];   /* la siguiente lámina, ya pedida */
  const X=q(".inTexto");X.innerHTML="";
  E.slice(1).forEach((txt,j)=>luego(()=>{[...X.children].forEach(o=>o.classList.add("ida"));const s=document.createElement("span");X.appendChild(s);escribe(s,txt)},j*SEG*1000+900));
  luego(()=>escena(k+1),dur*1000)}
 function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
  luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
-function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=false;musica();luego(()=>escena(0),900)}
-/* fuera la intro: se funde y deja el pueblo */
+function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
+/* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
 function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
- setTimeout(()=>{el.hidden=true;el.innerHTML="";try{HUB.focus()}catch(e){}},950)}
-function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();salta()}
+ const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
+ setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
+/* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
+function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();if(OP.saltar||q("#inFin").classList.contains("on"))salta()}
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
-function show(){el=document.getElementById("intro");if(!el)return;
- if(/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash))return;
+function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
+ if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
+ G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};
  vez++;viva=false;capa=0;
  el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
-  <div class="inCentro on" id="inIni"><i>Érebo</i><button class="inBot" id="inEmpezar">Comenzar</button><button class="inLigero" data-in="salta">Saltar la introducción</button></div>
-  <div class="inCentro" id="inFin"><b>El Pueblo Sin Nombre</b><i>Érebo</i><button class="inBot" id="inEntrar" data-in="salta">Entrar en Varek’s Hold</button></div>
+  <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
+  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEntrar" data-in="salta">${G.boton}</button></div>
   <button class="inSalta" data-in="salta" hidden>Saltar ›</button>`;
  el.hidden=false;el.classList.remove("fuera");document.documentElement.classList.add("lock");
- new Image().src=DIR+"e1.jpg";
+ new Image().src=lam(G.escenas[0][0])[0];
  el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.id==="inEmpezar")empieza();else if(b.dataset.in==="salta")salta()};
  addEventListener("keydown",tecla,true);
  try{q("#inEmpezar").focus()}catch(e){}}
-return{show,salta};
+return{show,salta,GUIONES};
 })();
 
 HUB.show();
-INTRO.show();   /* 2026-12-12 (Nacho): la intro, encima del pueblo, cada vez que se abre el juego (no con ?sinintro ni con #exped) */
+/* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")
 </script>

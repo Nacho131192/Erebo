@@ -29,7 +29,7 @@ function inicia(est){const m=est.mapa,s=m.salida;
  const h=est.heroe;est.dones={base:{hp:h.hpMax,atq:h.kAtq||1,vel:h.kEq||1,pw:h.pwMax||0},tiene:[],cola:0,oferta:null,ver:0};{const d0=RTB.donInicial(est);if(d0)elige(est,d0,1)}   /* árbol: Lo que no se olvida */
  /* los Borrados señalados de un encargo aparecen ya, juntos, en su punto */
  for(const o of est.obj.L)if(o.d.tipo==="marcados"){const n0=est.borrados.length;RTI.suelta(est,{enemigo:o.d.enemigo||"capataz"},o.d.n,"punto",o.d);
-  for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
+  for(let i=n0;i<est.borrados.length;i++){const b=est.borrados[i];b.enc=o.id;if(o.d.huye)b.huye=o.d.huye;   /* campaña: los vigías huyen (rt-ia.js) */if(o.d.elite){b.hp*=o.d.elite;b.hpMax*=o.d.elite;b.esc*=1.25;b.r*=1.15;b.nombre=o.d.nombreElite||"Capataz mayor"}}   /* ruta: élites */
   o.total=est.borrados.length-n0}}
 /* fase 8: lo que guarda un cofre. Devuelve el texto del aviso */
 const MAT={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]};
@@ -101,22 +101,36 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
  for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
   if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
  for(const o of O.L){if(o.estado!=="activo")continue;const d=o.d;
-  if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro;o.dentro=dentro(h,d.x,d.y,d.r);
-   if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
+  if(d.tipo==="tomar"||d.tipo==="aguantar"){const p0=o.prog,e0=o.dentro,q0=o.parado;o.dentro=dentro(h,d.x,d.y,d.r);
+   /* campaña · el carro volcado (Nacho): con algún Borrado dentro del círculo el tiempo se PARA, pero no vuelve a cero; sigue al despejarse */
+   o.parado=!!(d.pausa&&est.borrados.some(b=>!b.muerto&&!b.jefe&&!(b.nace>0)&&dentro(b,d.x,d.y,d.r)));
+   if(o.parado){if(!q0)O.ver++}
+   else if(o.dentro)o.prog+=dt;else o.prog=Math.max(0,o.prog-dt*(d.tipo==="tomar"?R.pierdeTomar:R.pierdeAguantar));
+   if(q0&&!o.parado)O.ver++;
    if(d.oleada&&o.dentro){o.tOl-=dt;if(o.tOl<=0){o.tOl=d.oleada.cada||10;RTI.suelta(est,d.oleada,Math.max(1,Math.round((d.oleada.n||5)*masDones(est))),d.oleada.donde||"alrededor")}}
    if(e0!==o.dentro||Math.ceil(d.seg-o.prog)!==Math.ceil(d.seg-p0))O.ver++;
    if(o.prog>=d.seg)cumple(est,o)}
   else if(d.tipo==="llegar"){if(dentro(h,d.x,d.y,d.r))cumple(est,o)}
-  else if(d.tipo==="recoger"){d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
-    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length)}});
+  else if(d.tipo==="recoger"){
+   /* misión 2: lo que el Olvido se traga antes de cogerlo (el diario) pierde la zona (Nacho, 2026-12-12) */
+   if(d.traga&&est.olvido&&typeof RTOL!=="undefined"&&d.puntos.some((p,i)=>!o.cog[i]&&RTOL.traga(est,p[0],p[1]))){avisa(est,"El Olvido se ha tragado el diario");RTC.son(est,"cae",h.x,h.y);est.fin={motivo:"caido",olvido:1,t:est.t,bajas:est.bajas,heroe:h.nombre};return}
+   d.puntos.forEach((p,i)=>{if(!o.cog[i]&&dentro(h,p[0],p[1],(d.r||30)+h.r)){o.cog[i]=1;o.prog++;O.ver++;
+    est.fx.push({tipo:"salpica",x:p[0],y:p[1],sem:est.n+i,v:1,dura:.5});RTC.son(est,"recoger",p[0],p[1]);if(o.prog<d.puntos.length)avisa(est,o.prog+" de "+d.puntos.length);
+    /* campaña · las hogueras de aviso: cada una encendida llama a una oleada allí mismo */
+    if(d.oleadaAlCoger){const W=d.oleadaAlCoger;RTI.suelta(est,W,Math.max(1,Math.round((W.n||3)*masDones(est))),W.donde||"punto",{x:p[0],y:p[1],r:W.r||260})}}});
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="jefe"){const j=est.jefe;if(j&&j.estado==="ido")cumple(est,o)}   /* ruta: final del Heraldo */
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
   else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
- const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
+ const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){
+  /* misión 2 · la secundaria doble se mira al cruzar la salida: Orwen en pie y a su lado; el corazón, en manos del héroe */
+  for(const o of O.L){if(o.estado!=="activo")continue;const a=est.aliado;
+   if(o.d.tipo==="orwen"&&a&&!a.rodillas&&!a.tragada&&Math.hypot(a.x-h.x,a.y-h.y)<400)o.estado="hecho";
+   if(o.d.tipo==="corazon"&&est.corazon&&est.corazon.estado==="heroe")o.estado="hecho"}
+  RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
- if(d.tipo==="tomar"||d.tipo==="aguantar")return o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
+ if(d.tipo==="tomar"||d.tipo==="aguantar")return o.parado?"¡despéjalo!":o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
  if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});

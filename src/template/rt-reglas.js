@@ -36,8 +36,21 @@ const RTR={
      El Capataz es «el acorazado»: Defensa 12 y vida 30 (antes 8 y 38), para que la Penetración sirva contra él. Siguen siendo 1, 2 y 5 golpes
      del arma inicial: Acechador recibe 10 de 8 · Errante 8,7 de 15 · Capataz 6,25 de 30. */
   acechador:{nombre:"Acechador de la Ruptura",id:"B11",vida:8, ataque:1,defensa:0,velAtq:.67,cuerpo:8,dist:0,vel:185,radio:10,esc:.66,peso:.5,asp:"borrado:menor",rg:{carga:3,etereo:1}},
-  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:30,ataque:6,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}}
+  capataz:  {nombre:"Capataz del Olvido",     id:"B03",vida:30,ataque:6,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:74, radio:26,esc:1.7,peso:4, asp:"borrado:mayor",rg:{carga:1.25}},
+  /* LA CAMPAÑA · misión 2 (2026-12-12, diseño §8.4; rt-portador.js): el cultista con el corazón. Vida y media de Capataz, la Defensa del Capataz,
+     NO ataca, el 60 % de la velocidad del héroe (276) */
+  /* LOS ENEMIGOS DEL BOSQUE (misión 2; Nacho, 2026-12-12: los que pedía la misión de mesa). PROPUESTA de Claude hasta jugarlos.
+     cartógrafo: un Errante con otra cara; al deshacerse, «mapa.prob» de soltar un mapa que vale «mapa.oro» (al botín, como un cofre).
+     deformado: un perro o un ciervo a medio borrar, muy rápido y frágil; sale en jauría de «jauria». bestia de raíz: lenta y muy dura; su golpe
+     enraíza al héroe «rg.enraiza» segundos (velocidad × RTR.PORTADOR.raices.k) */
+  cartografo:{nombre:"Cartógrafo borrado",    id:"B21",vida:15,ataque:2,defensa:3,velAtq:.67,cuerpo:8,dist:0,vel:120,radio:15,esc:1,  peso:1, asp:"borrado:prueba",rg:{},mapa:{oro:3,prob:.35}},
+  deformado:{nombre:"Animal deformado",       id:"B22",vida:6, ataque:1,defensa:0,velAtq:.8, cuerpo:8,dist:0,vel:230,radio:11,esc:.8, peso:.5,asp:"borrado:menor",rg:{},jauria:3},
+  "bestia-raiz":{nombre:"Bestia de raíz",     id:"B23",vida:45,ataque:5,defensa:10,velAtq:.5,cuerpo:10,dist:0,vel:60,radio:24,esc:1.4,peso:5,asp:"borrado:mayor",rg:{enraiza:1}},
+  portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
+ /* el portador del corazón (misión 2): escolta al salir · Errantes que llama al perder un tercio y dos tercios · raíces: cada cuántos segundos, cuánto
+    enraízan, a qué distancia y cuánto frenan (velocidad × k) · coger: a qué distancia se coge el corazón del suelo */
+ PORTADOR:{escolta:4,llama:3,raices:{cada:8,frena:1.5,r:220,k:.3},coger:40},
  COMBATE:{
   /* LA FÓRMULA (Nacho, 2026-12-11). Todo golpe impacta siempre, de héroe o de enemigo, cuerpo a cuerpo o a distancia: no hay Acierto ni Esquiva.
      Daño = Ataque × defK / (defK + Defensa del que lo recibe). Con Defensa 0 entra entero; con Defensa 3, un 9 % menos; con 10, un 25 %; con 30, la mitad.
@@ -248,7 +261,18 @@ const RTR={
   cofre:{seg:25,oro:40,m:{ling:1,ascua:1}},   /* 2026-12-09: un lingote menos (antes 2) */
   oleada:{seg:45,n:6,cada:8},   /* 2026-12-12: 6 cada 8 s (antes 9 cada 7 s: entraban 58 Borrados en 45 s; ahora unos 36) */
   refugio:{cura:.4,escudo:.25},
-  buhonero:{cura:[30,.3],don:80,poder:20}
+  buhonero:{cura:[30,.3],don:80,poder:20},
+  /* LA CAMPAÑA (2026-12-12): los ocho objetivos de combate de las cartas de misión (rt-ruta.js, objetivo). DE LA CASA y PROVISIONAL.
+     vigias.huye: huyen si el héroe está a menos de eso · hogueras.oleada: la que llama cada hoguera al encenderse ·
+     carro: con un Borrado dentro del círculo el tiempo se para, pero no vuelve a cero (Nacho) */
+  campana:{
+   templo:{seg:30}, limpia:{n:40},
+   rastro:{n:4,piezas:["muneca","zapato","carta-perdida","farol"]},
+   vigias:{n:3,huye:520},
+   hogueras:{n:4,oleada:{n:3,mezcla:{errante:4,acechador:1}}},
+   atalaya:{seg:20,r:150,oleada:{n:4,cada:8,mezcla:{errante:6,acechador:3,capataz:1}}},
+   carro:{seg:25,r:140,oleada:{n:4,cada:9,mezcla:{errante:6,acechador:3,capataz:1}}}
+  }
  },
  RECOMPENSA:{
   dif:3,           /* Experto, la ficha del Heraldo: todavía no hay selector de dificultad */
@@ -333,7 +357,16 @@ const RTR={
    velPatrulla:.5 /* la patrulla anda a esta parte de su velocidad */
   }
  },
+ /* LA CAMPAÑA · EL OLVIDO NEGRO (misión 2, 2026-12-12, Nacho; rt-olvido.js). DE LA CASA y PROVISIONAL.
+    seg: segundos hasta llegar delante de la salida · dano: parte de la vida máxima por segundo dentro · margen: lo que siempre queda libre delante
+    de la salida · onda: cuánto se ondula la orilla */
+ OLVIDO:{seg:480,dano:.04,margen:500,onda:70},
+ /* LA CAMPAÑA · EL ALIADO (misión 2, Nacho; rt-aliado.js). k: parte de la vida, el daño y la defensa del héroe · levanta: segundos al lado para
+    levantarla · radioLevanta: «al lado» · sigue: [a qué distancia se para, cuánto detrás del héroe va] · alcance: el bastón · lejos: no persigue
+    al blanco del héroe si está más lejos que esto de él */
+ ALIADO:{orwen:{nombre:"Orwen Savia",k:.7,levanta:3,radioLevanta:90,sigue:[70,120],alcance:60,lejos:700,arma:"Bastón de caminante"}},
  IA:{
+  huye:1,         /* la campaña (2026-12-12): parte de su velocidad con la que huyen los vigías del camino (el Acechador va a 185; el héroe, a 276) */
   cadaRuta:6,     /* cada cuántos pasos se recalcula el mapa de rutas (6 pasos = 5 veces por segundo) */
   alcance:75,     /* hasta cuántas casillas de camino (de 40) desde el héroe llega el mapa de rutas: 3000 unidades. Más lejos van derechos (2026-12-06) */
   vista:900,      /* a menos de esta distancia, si no hay muros por medio, va derecho al héroe en vez de seguir el mapa de rutas */

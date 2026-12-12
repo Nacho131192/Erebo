@@ -15,11 +15,11 @@ const RTMA=(()=>{
 const S=.1,NB=120,REV=760,RADIO_MINI=2600,TINTA="#1d150e",ROJO="#8a1c12",VIOLETA="#5d3f8e",ORO="#a8781e",PAPEL="#e6dabd";
 const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc",
  hojarasca:"#c98a52",nieve:"#e6e8ea",grava:"#c9bfa8",tablas:"#9c9384",ceniza:"#5e5650",rastrojo:"#b79a6c",mosaico:"#c99a6e",cienaga:"#6f7458",
- "sillar-runas":"#a9a8ab",charcos:"#6e737a"};
-const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas"};
+ "sillar-runas":"#a9a8ab",charcos:"#6e737a",prado:"#8fae6a","prado-flores":"#9db574",trebol:"#7fa363",mantillo:"#6f5c43"};   /* prados: la campaña (2026-12-12) */
+const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn"};   /* pueblo: la campaña (2026-12-12) */
 const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura",
  hojarasca:"Hojarasca",nieve:"Nieve",grava:"Grava",tablas:"Tablas",ceniza:"Tierra quemada",rastrojo:"Rastrojo",mosaico:"Mosaico",cienaga:"Ciénaga",
- "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado"};
+ "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado",prado:"Prado","prado-flores":"Prado con flores",trebol:"Trébol",mantillo:"Mantillo"};
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=Math.max(1,Math.round(w));o.height=Math.max(1,Math.round(h));return o};
 const hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);n^=n>>>16;return(n>>>0)/4294967296};
 let mini=null,grande=null,abierto=false,cuenta=0,ultimo=null;
@@ -59,6 +59,7 @@ function marcas(est){const L=[],O=est.obj;
  for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&(O.salida.activa||RTB.atajo(est)))L.push([O.salida.x,O.salida.y,"salida"]);   /* árbol · Atajo: se ve desde el principio */
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
+ if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))L.push([est.corazon.x,est.corazon.y,"encargo"]);   /* misión 2: el corazón */
  return L}
 function icono(q,tipo,x,y,k,tenue){q.save();q.translate(x,y);q.scale(k,k);q.lineCap=q.lineJoin="round";if(tenue)q.globalAlpha=.45;
  if(tipo==="estandarte"){q.strokeStyle=TINTA;q.lineWidth=2;q.beginPath();q.moveTo(0,8);q.lineTo(0,-12);q.stroke();q.fillStyle=TINTA;q.beginPath();q.moveTo(0,-12);q.lineTo(11,-8);q.lineTo(0,-3);q.fill()}
@@ -76,6 +77,9 @@ function lugar(est){const m=est.mapa,U=m.suelo;if(!m.barrios||!U)return m.nombre
  const v=U.c[Math.min(U.filas-1,h.y/U.celda|0)*U.cols+Math.min(U.cols-1,h.x/U.celda|0)];
  return(b?NOMBRE[b.tema]:"")+(v>=0?" · "+SUELO_DE[U.tipos[v]]:"")}
 
+/* el Olvido negro (misión 2) en los mapas: lo tragado, en tinta */
+function negro(g,est,toW){if(!est.olvido||typeof RTOL==="undefined")return;const H=est.mapa.tam[1],W=est.mapa.tam[0];g.save();g.fillStyle="rgba(11,10,14,.85)";g.beginPath();
+ let[a,b]=toW(W,0);g.moveTo(a,b);for(let y=0;y<=H;y+=150){[a,b]=toW(RTOL.borde(est,y),y);g.lineTo(a,b)}[a,b]=toW(W,H);g.lineTo(a,b);g.closePath();g.fill();g.restore()}
 /* ---------- minimapa ---------- */
 function dibujaMini(est){const cv=mini,dpr=Math.min(2,window.devicePixelRatio||1),lado=cv.clientWidth*dpr;if(!lado)return;
  if(cv.width!==Math.round(lado)){cv.width=cv.height=Math.round(lado)}const g=cv.getContext("2d"),W=cv.width,R=W*.43,cx=W/2,cy=W*.46,k=R/RADIO_MINI,h=est.heroe,m=est.mapa;
@@ -84,7 +88,7 @@ function dibujaMini(est){const cv=mini,dpr=Math.min(2,window.devicePixelRatio||1
  const N=est.niebla;g.imageSmoothingEnabled=true;g.drawImage(N.cv,(h.x-RADIO_MINI)/NB,(h.y-RADIO_MINI)/NB,RADIO_MINI*2/NB,RADIO_MINI*2/NB,cx-R,cy-R,R*2,R*2);
  /* fuera del mapa, oscuro */
  g.fillStyle="rgba(40,32,24,.55)";const ox=cx-h.x*k,oy=cy-h.y*k;g.beginPath();g.rect(0,0,W,W);g.rect(ox,oy,m.tam[0]*k,m.tam[1]*k);g.fill("evenodd");
- const toW=(x,y)=>[cx+(x-h.x)*k,cy+(y-h.y)*k],fuera=[];
+ const toW=(x,y)=>[cx+(x-h.x)*k,cy+(y-h.y)*k],fuera=[];negro(g,est,toW);
  for(const[x,y,t,tenue]of marcas(est)){if(Math.hypot(x-h.x,y-h.y)>RADIO_MINI*.96){if(t!=="cofre")fuera.push([x,y,t]);continue}const[a,b]=toW(x,y);icono(g,t,a,b,W/300,tenue)}
  icono(g,"heroe",cx,cy,W/260);
  const gr=g.createRadialGradient(cx,cy,R*.72,cx,cy,R);gr.addColorStop(0,"rgba(60,40,20,0)");gr.addColorStop(1,"rgba(60,40,20,.45)");g.fillStyle=gr;g.fillRect(0,0,W,W);g.restore();
@@ -112,6 +116,7 @@ function dibujaGrande(est){const cv=grande,dpr=Math.min(2,window.devicePixelRati
   for(const z of m.barrios){const x=(z.celda[0]+.5)*m.suelo.celda,y=(z.celda[1]+.5)*m.suelo.celda,[a,b]=toW(x,y),ok=est.niebla.v.some((v,q)=>v&&Math.hypot((q%est.niebla.cols+.5)*NB-x,(((q/est.niebla.cols)|0)+.5)*NB-y)<900);
    g.globalAlpha=ok?.85:.3;g.fillStyle=TINTA;g.fillText(ok?NOMBRE[z.tema]:"?",a,b);g.globalAlpha=1}}
  /* rastro */
+ negro(g,est,toW);
  const Rr=est.niebla.rastro.concat([[est.heroe.x,est.heroe.y]]);g.setLineDash([2*u,5*u]);g.strokeStyle="rgba(29,21,14,.7)";g.lineWidth=2*u;g.beginPath();Rr.forEach((p,i)=>{const[a,b]=toW(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke();g.setLineDash([]);
  for(const[x,y,t,tenue]of marcas(est)){const[a,b]=toW(x,y);icono(g,t,a,b,1.15*u,tenue)}
  const[hx,hy]=toW(est.heroe.x,est.heroe.y);icono(g,"heroe",hx,hy,1.5*u);
