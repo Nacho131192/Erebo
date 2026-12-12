@@ -1,0 +1,61 @@
+/* PRUEBA DEL SONIDO DE FONDO (2026-12-12). node tools/prueba-sonido.mjs
+   Plan: docs/superpowers/plans/2026-12-12-musica-ambiente-sonidos.md. Comprueba la lógica sin audio (SONE, src/template/son-elige.js):
+   qué música y qué ambiente tocan en cada lugar, misión y oleada; la entrada y salida del combate con margen; el zumbido del Olvido;
+   y las opciones de volumen. */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import {fileURLToPath} from "node:url";
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), TPL = path.join(AQUI, "..", "src", "template");
+let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLO  " + t); } else console.log("correcto  " + t); };
+const ctx = {console, Math, JSON, Object, Array, Set, Map, Number, String, isNaN}; ctx.globalThis = ctx; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(TPL, "son-elige.js"), "utf8"), ctx, {filename: "son-elige.js"});
+const S = vm.runInContext("SONE", ctx);
+const par = (r, m, a) => r && r.mus === m && r.amb === a;
+
+/* 1 · qué suena */
+ok(par(S.elige({vista: "tab"}), "pueblo", "posada"), "la Posada: música del pueblo y su ambiente");
+ok(S.elige({vista: "hub"}).mus === "pueblo" && S.elige({vista: "hub"}).amb === "hub", "el hub: música del pueblo");
+for (const [v, a] of [["bar", "taberna"], ["tienda", "mercado"], ["herreria", "herreria"], ["puerto", "puerto"], ["muro", "muro"], ["filo", "filo"]])
+  ok(par(S.elige({vista: v}), "pueblo", a), "vista " + v + " → ambiente " + a);
+ok(par(S.elige({vista: "exped", partida: {mision: 1}}), "calma", "pueblo"), "misión 1 en calma");
+ok(par(S.elige({vista: "exped", partida: {mision: 1}, combate: true}), "combate", "pueblo"), "misión 1 en combate");
+ok(par(S.elige({vista: "exped", partida: {mision: 2}}), "bosque", "bosque"), "misión 2: el bosque");
+ok(par(S.elige({vista: "exped", partida: {brecha: true}, oleada: 5}), "brecha", "muro"), "la Brecha, oleada 5");
+ok(S.elige({vista: "exped", partida: {brecha: true}, oleada: 6, hay: new Set(["musica/brecha2"])}).mus === "brecha2", "la Brecha desde la oleada 6, si hay brecha2");
+ok(S.elige({vista: "exped", partida: {brecha: true}, oleada: 6, hay: new Set(["musica/brecha"])}).mus === "brecha", "sin brecha2, sigue la de la Brecha");
+ok(S.elige({vista: "exped", partida: {brecha: true}, oleada: 2, combate: true}).mus === "brecha", "en la Brecha el combate no cambia la música");
+ok(par(S.elige({vista: "exped", partida: {mision: 9}}), "calma", null), "una misión sin ambiente propio");
+ok(par(S.elige({vista: "exped", partida: null}), null, null), "la Puerta sin partida: no cambia nada");
+ok(par(S.elige({vista: "exped"}), null, null), "la Puerta sin partida (sin campo): no cambia nada");
+
+/* 2 · el combate, con margen */
+const est = (d, o = {}) => ({heroe: {x: 0, y: 0}, borrados: [Object.assign({x: d, y: 0, r: 0}, o)]});
+const DT = 1 / 30, pasos = (m, e, s) => { let r; for (let i = 0; i < Math.round(s / DT); i++) r = S.combate(m, e, DT); return r; };
+{ const m = {on: false, t: 0}; ok(S.combate(m, est(500), DT) === true, "un Borrado a 500: combate");
+  ok(pasos(m, est(700), 10) === true, "a 700 durante 10 s: sigue el combate");
+  ok(pasos(m, est(900), 5.9) === true, "lejos 5,9 s: aún combate");
+  ok(pasos(m, est(900), 0.2) === false, "lejos 6,1 s: vuelve la calma"); }
+ok(S.combate({on: false, t: 0}, est(100, {muerto: 1}), DT) === false, "un Borrado muerto no cuenta");
+ok(S.combate({on: false, t: 0}, est(100, {nace: 1}), DT) === false, "uno que aún está naciendo no cuenta");
+{ const m = {on: false, t: 0}; S.combate(m, est(510), DT); let siempre = true;
+  for (let i = 0; i < 90; i++) if (!S.combate(m, est(i % 2 ? 510 : 530), DT)) siempre = false;
+  ok(siempre, "oscilar en el borde no hace saltar la música"); }
+ok(S.combate({on: false, t: 0}, {heroe: {x: 0, y: 0}}, DT) === false, "sin lista de Borrados: calma");
+ok(S.combate({on: false, t: 0}, {borrados: [{x: 0, y: 0}]}, DT) === false, "sin héroe: calma");
+
+/* 3 · el Olvido */
+ok(S.olvido({heroe: {x: 0, y: 0}}) === 0, "sin Olvido: nada");
+ok(S.olvido({heroe: {x: 0, y: 0}, olvido: {}}, () => 100) === 1, "al lado del Olvido: a tope");
+ok(S.olvido({heroe: {x: 0, y: 0}, olvido: {}}, () => 5000) === 0.15, "lejos: un hilo");
+ok(Math.abs(S.olvido({heroe: {x: 0, y: 0}, olvido: {}}, () => 950) - 0.575) < 0.001, "a medio camino: 0,575");
+
+/* 4 · las opciones */
+ok(JSON.stringify(S.opciones(undefined)) === JSON.stringify({son: true, mus: 45, amb: 60, vol: 70}), "sin datos: los volúmenes por defecto");
+{ const o = S.opciones({son: false, vol: 30}); ok(o.son === false && o.vol === 30 && o.mus === 45 && o.amb === 60, "opciones antiguas: se respetan y se completan"); }
+{ const o = S.opciones({mus: 250, amb: -5}); ok(o.mus === 100 && o.amb === 0, "fuera de rango: se recortan"); }
+ok(S.opciones({mus: "x"}).mus === 45, "un valor roto vuelve al de por defecto");
+
+console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto");
+process.exit(mal ? 1 : 0);
