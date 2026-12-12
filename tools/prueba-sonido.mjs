@@ -86,5 +86,16 @@ ok(S.opciones({mus: "x"}).mus === 45, "un valor roto vuelve al de por defecto");
   /* el objetivo del diseño era unos 15 MB (orientativo); con lo que eligió Nacho son ~22: el tope de la prueba es 25 */
   ok(peso < 25, "música y ambiente pesan " + peso.toFixed(1) + " MB (tope 25)"); }
 
+/* 8 · los efectos de combate (rt-sonido.js): cada uno con su archivo, o con sus N versiones si está en VAR (2026-12-12, CC0 elegidos por Nacho) */
+{ const R = fs.readFileSync(path.join(TPL, "rt-sonido.js"), "utf8"), RT = path.join(AQUI, "..", "src", "son", "rt");
+  const obj = n => { const m = R.match(new RegExp("const " + n + "=\\{([^}]*)\\}")); return m ? Object.fromEntries(m[1].split(",").map(p => p.split(":")).filter(p => p.length === 2).map(([k, v]) => [k.trim(), +v])) : null; };
+  const VOL = obj("VOL"), VAR = obj("VAR");
+  ok(VOL && Object.keys(VOL).length === 19, "rt-sonido.js tiene los 19 efectos");
+  ok(VAR && VAR.tajo === 10 && VAR.consumible === 5 && VAR.deshace === 8 && VAR.recoger === 2, "las series: tajo 10, consumible 5, deshace 8, recoger 2");
+  const faltan = []; for (const k of Object.keys(VOL || {})) { const L = VAR && VAR[k] ? Array.from({length: VAR[k]}, (_, i) => k + "-" + (i + 1)) : [k]; for (const n of L) if (!fs.existsSync(path.join(RT, n + ".mp3"))) faltan.push(n); }
+  ok(!faltan.length, "todos los archivos de combate están" + (faltan.length ? " (faltan " + faltan.join(", ") + ")" : ""));
+  const sobran = fs.readdirSync(RT).filter(f => VAR && VAR[f.replace(/\.mp3$/, "")]);
+  ok(!sobran.length, "no queda el archivo suelto viejo de una serie" + (sobran.length ? " (" + sobran.join(", ") + ")" : "")); }
+
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto");
 process.exit(mal ? 1 : 0);

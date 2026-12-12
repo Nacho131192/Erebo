@@ -4,6 +4,7 @@
 - Diseño `docs/superpowers/specs/2026-12-12-musica-ambiente-sonidos-design.md` · plan `docs/superpowers/plans/2026-12-12-musica-ambiente-sonidos.md` · nota «Sonido de fondo» en `docs/notas/web-diseno.md`.
 - **Hecho:** `son-elige.js` (SONE) + `sonido.js` (SON), enganches, tres volúmenes y la campana del hub. Las 27 piezas CC0 que eligió Nacho están en `src/son/{musica,ambiente,ui}`, preparadas con `tools/prepara-audio.py`; créditos en `src/son/CREDITOS.md`. Prueba: `node tools/prueba-sonido.mjs`. Recorrido completo en el navegador sin errores.
 - **Commits:** seis en local en main (diseño, plan, SONE, SON, enganches+interfaz, volúmenes+campana). **Sin commit todavía:** los archivos de audio, `prepara-audio.py`, CREDITOS, notas y la bajada de volumen de la interfaz. Nada subido a GitHub: esperar a que Nacho lo diga.
+- **Efectos de combate CC0 (después):** los 19 de `src/son/rt/` cambiados por los que eligió Nacho (series al azar con `VAR` en `rt-sonido.js`); créditos en `src/son/CREDITOS.md`. Sin commit.
 - **Pendiente:** Nacho lo oye jugando y ajusta volúmenes; Mercado (8 s) y pueblo vacío (5,6 s) se repiten mucho (ofrecido mezclar con viento); 21,5 MB de música+ambiente.
 
 ## ▶ LO QUE TOCA AHORA (para seguir en el portátil, 12-12-2026)

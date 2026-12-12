@@ -335,6 +335,7 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
   - `intro.js` llama a `SON.cine`.
   - Sonidos de interfaz en `tienda.js`, `ruta.js`, `libro.js`, `intendencia.js`, `taberna.js`, `muro.js`, `creador.js` y `hub.js`. La interfaz suena a la mitad del volumen de efectos.
 - **Volúmenes:** Música, Ambiente y Efectos (el «vol» de siempre) más Silencio, en `psn-rt-v1` (`mus`, `amb`, `vol`, `son`). Están en la hoja de pausa del motor y en **la campana del hub** (junto al título, muescas de diez pasos; Nacho eligió la maqueta C). La campana avisa a `expedicion.js` con el evento `psn-sonido`.
+- **Efectos de combate (2026-12-12, después):** los 19 de `src/son/rt/` también son ya CC0 elegidos por Nacho, con series de versiones al azar (`VAR` en `rt-sonido.js`); la tabla `VOL` de `rt-sonido.js` sigue mandando en el volumen de cada uno. Página para elegirlos: `assets/borradores/sonidos-cc0/combate.html`.
 - **Pendiente:**
   - Que Nacho lo oiga jugando y ajuste volúmenes relativos.
   - El Mercado (8 s) y el pueblo vacío (5,6 s) se repiten mucho: se podría mezclar el crujido con viento.

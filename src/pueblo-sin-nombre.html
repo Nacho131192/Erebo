@@ -10526,7 +10526,7 @@ return api})();
 
 SON.LISTA=["ambiente/bosque", "ambiente/filo", "ambiente/herreria", "ambiente/hub", "ambiente/mercado", "ambiente/muro", "ambiente/olvido", "ambiente/posada", "ambiente/pueblo", "ambiente/puerto", "ambiente/taberna", "musica/bosque", "musica/brecha", "musica/brecha2", "musica/calma", "musica/combate", "musica/pueblo", "ui/ceniza", "ui/libro", "ui/monedas", "ui/nopuede", "ui/pagina", "ui/pergamino", "ui/pin", "ui/puerta", "ui/sello", "ui/sube"];   /* los archivos de src/son que hay (build.py) */
 /* MOTOR EN TIEMPO REAL · SONIDO (fase 9b, primera tanda de prueba, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
-   Los 19 sonidos son ARCHIVOS sacados con Pollinations (src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes).
+   Los 19 sonidos son ARCHIVOS CC0 elegidos por Nacho el 2026-12-12 (antes, de Pollinations); src/son/rt/, sin incrustar: al publicar hay que subirlos como las imágenes.
    Debajo quedan las recetas SINTETIZADAS de la primera tanda (S): suenan mientras un archivo no ha cargado o si falla.
    La lógica apunta los sucesos en est.son ([nombre, x, y], con RTC.son) y aquí se tocan al final de cada paso: más flojos cuanto más lejos
    del héroe y ladeados a izquierda o derecha. Los del propio héroe y los de la misión suenan siempre enteros.
@@ -10556,17 +10556,22 @@ function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){} 
    Se cargan de uno en uno al despertar el audio; mientras uno no esté (o si no carga), suena su receta sintetizada de abajo.
    «ini»: dónde empieza de verdad el sonido (se salta el silencio del principio, para que no llegue tarde). */
 const DIR="son/rt/",B={};
-/* volumen de cada archivo (vienen todos muy altos y parejos; estos los igualan con el juego) */
-const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.35,
- aviso:.75,estalla:.85,golpeJefe:.7,jefeFase:.8,jefeIdo:.85,recoger:.6,cofre:.7,cumplido:.7,victoria:.8};
-function carga(){const K=Object.keys(VOL);let i=0;
- const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0;
-  const va=()=>fetch(DIR+k+".mp3").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>A.decodeAudioData(b)).then(buf=>{
-    const d=buf.getChannelData(0);let s=0;while(s<d.length&&Math.abs(d[s])<.012)s++;B[k]={buf,ini:Math.max(0,s/buf.sampleRate-.004)};sig()})
+/* volumen de cada archivo según su papel en el combate (2026-12-12: los CC0 vienen igualados a unos -19 LUFS; choca, aviso, recoger y cofre salen más flojos y se suben) */
+const VOL={tajo:.55,disparo:.6,herido:.8,cae:.8,habilidad:.6,consumible:.7,golpe:.55,zarpazo:.5,deshace:.55,choca:.6,
+ aviso:.95,estalla:.85,golpeJefe:.7,jefeFase:.8,jefeIdo:.85,recoger:.8,cofre:.9,cumplido:.7,victoria:.8};
+/* 2026-12-12 (Nacho cambió los 19 por sonidos CC0, src/son/CREDITOS.md): estos tienen varias versiones, NOMBRE-1.mp3 … NOMBRE-N.mp3,
+   y cada vez suena una al azar (nunca la misma dos veces seguidas). Los demás, NOMBRE.mp3. */
+const VAR={tajo:10,consumible:5,deshace:8,recoger:2};
+function carga(){const L=[];for(const k of Object.keys(VOL)){if(VAR[k])for(let j=1;j<=VAR[k];j++)L.push([k,k+"-"+j]);else L.push([k,k])}let i=0;
+ const sig=()=>{if(i>=L.length)return;const[k,f]=L[i++];let n=0;
+  const va=()=>fetch(DIR+f+".mp3").then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>A.decodeAudioData(b)).then(buf=>{
+    const d=buf.getChannelData(0);let s=0;while(s<d.length&&Math.abs(d[s])<.012)s++;(B[k]=B[k]||[]).push({buf,ini:Math.max(0,s/buf.sampleRate-.004)});sig()})
    .catch(()=>{if(++n<3)setTimeout(va,300*n);else sig()});va()};
  sig()}
+const ultV={};   /* la última versión que sonó de cada efecto */
 /* toca el archivo, con un poco de azar en el tono para que veinte golpes seguidos no suenen idénticos */
-function archivo(o,t,k,r){const x=B[k],s=A.createBufferSource(),v=A.createGain();s.buffer=x.buf;s.playbackRate.value=.94+r*.12;v.gain.value=VOL[k];
+function archivo(o,t,k,r){const L=B[k];let j=Math.floor(Math.random()*L.length);if(L.length>1&&j===ultV[k])j=(j+1)%L.length;ultV[k]=j;
+ const x=L[j],s=A.createBufferSource(),v=A.createGain();s.buffer=x.buf;s.playbackRate.value=.94+r*.12;v.gain.value=VOL[k];
  s.connect(v);v.connect(o);s.start(t,x.ini)}
 
 /* ---------- piezas sueltas ---------- */

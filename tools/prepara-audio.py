@@ -2,7 +2,7 @@
 # Uso: py tools/prepara-audio.py <entrada> <salida.mp3> --tipo musica|ambiente|ui [--inicio s] [--fin s] [--funde s]
 #   musica / ambiente: recorta (inicio/fin), funde el final sobre el principio para que el bucle no salte (1,5 s la música, 3 s el ambiente),
 #                      iguala la sonoridad (loudnorm: -20 LUFS la música, -24 el ambiente) y guarda en mp3 estéreo a 96 kbps.
-#   ui: quita el silencio del principio, -18 LUFS, mono, 96 kbps.
+#   ui: quita el silencio del principio (con --fin, corta y funde la cola), -18 LUFS, mono, 96 kbps. También los efectos de combate (src/son/rt).
 # Cómo se hace el bucle: salida = pista[X..fin] y, en sus últimos X segundos, fundida con pista[0..X]. Al acabar, lo que suena es pista[X],
 # que es justo por donde empieza la salida: el salto desaparece. Necesita ffmpeg y ffprobe (winget Gyan.FFmpeg; refrescar el PATH si no aparecen).
 import argparse, json, shutil, subprocess, sys
@@ -28,7 +28,8 @@ def main():
     recorte = f"atrim=start={a.inicio}" + (f":end={a.fin}" if a.fin else "") + ",asetpts=PTS-STARTPTS"
     norma = f"loudnorm=I={LUFS[a.tipo]}:TP=-1.5:LRA=11"
     if a.tipo == "ui":
-        filtro = f"[0:a]{recorte},silenceremove=start_periods=1:start_threshold=-50dB,{norma},aformat=channel_layouts=mono[o]"
+        cola = f",afade=t=out:st={max(0, a.fin - a.inicio - .4)}:d=0.4" if a.fin else ""   # con --fin, un fundido corto de salida (sin chasquido)
+        filtro = f"[0:a]{recorte},silenceremove=start_periods=1:start_threshold=-50dB{cola},{norma},aformat=channel_layouts=mono[o]"
     else:
         largo = (a.fin or dura(a.entrada)) - a.inicio
         x = a.funde or FUNDE[a.tipo]
