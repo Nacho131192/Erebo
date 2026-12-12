@@ -141,7 +141,7 @@ function pergamino(){const h=heroe(),L=hs();
 <div class="hrCol a"><div class="hrFil">${FIL.map((f,i)=>`<button type="button" data-hr="fil" data-i="${i}" aria-pressed="${i===S.fil}">${f}</button>`).join("")}</div><div class="hrFilas">${rejilla(h)}</div></div>
 ${z?`<div class="hrCol b">${yunque(h,z)}<div class="hrOrla" aria-hidden="true"></div><p class="hrExpl">${z.src==="yq"?(z.listo?"El trabajo está hecho. Recógela y volverá a la mochila.":"Grumnir trabaja en ella. Vuelve cuando hayáis terminado la próxima misión."):EXPL[S.srv]}</p></div>
 <div class="hrCol c"><div class="hrSrv" role="tablist">${Object.keys(SRV).map(k=>`<button type="button" role="tab" data-hr="srv" data-k="${k}" aria-selected="${k===S.srv}"${z.src==="yq"?" disabled":""}>${SRV[k]}</button>`).join("")}</div><div class="hrEnc">${encargo(h,z)}</div></div>`
- :`<div class="hrCol b" style="grid-column:2/4"><div class="hrNada"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. La Tienda queda a dos calles.</div></div>`}
+ :`<div class="hrCol b" style="grid-column:2/4"><div class="hrNada"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. El Mercado queda a dos calles.</div></div>`}
 <div class="hrPie">${para}<span class="hrNiv">nivel ${+h.nivel||1}</span>${bolsa(h)}</div></div>`}
 /* ---------- escena ---------- */
 function html(){const src="img/herreria/sala.jpg";

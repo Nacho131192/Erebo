@@ -476,7 +476,7 @@ const RAMAS=[
  ["x11","Dedos largos","P",2,"bolsa",4,1,"","5 % de probabilidad, por rango, de robar 3 de oro al deshacer a un Borrado."],
  ["x12","Abrojos duraderos","P",1,"cadena",4,2,"x7","Los Abrojos duran el doble."],
  ["x13","Bomba de brea","A",1,"llama",5,0,"","Un frasco que deja el suelo pegajoso (frena un 50 %) y, al acabar, arde. Recarga: 14 s."],
- ["x14","Contrabandista","P",2,"bolsa",5,1,"","Un 5 % menos de precio por rango en la Tienda y en el buhonero de las expediciones."],
+ ["x14","Contrabandista","P",2,"bolsa",5,1,"","Un 5 % menos de precio por rango en el Mercado y en el buhonero de las expediciones."],
  ["x15","Trampas de más","P",1,"cadena",5,2,"x9","Puedes tener 2 cepos puestos a la vez."],
  ["x16","Lluvia de dagas","A",1,"estrella",6,0,"","Durante 3 s caen dagas sobre una zona alrededor del enemigo más cercano. Recarga: 16 s."],
  ["x17","Ojo de tasador","P",2,"bolsa",6,1,"","+5 % de oro por rango al volver de cada salida."],
@@ -655,7 +655,7 @@ const RAMAS=[
  ["md11","Ojo del abismo","P",2,"ojo",4,1,"","+10 % de daño por rango contra los malditos."],
  ["md12","Susurros que se extienden","P",1,"viento",4,2,"md7","Los Susurros feéricos alcanzan a 4 enemigos."],
  ["md13","Hechizo de sueño","A",1,"circulo",5,0,"","Los enemigos a 6″ o menos quedan Aturdidos 2 s. Gasta 2 de Poder. Recarga: 18 s."],
- ["md14","Pagar en sombras","P",2,"bolsa",5,1,"","Un 5 % menos de precio por rango en la Tienda."],
+ ["md14","Pagar en sombras","P",2,"bolsa",5,1,"","Un 5 % menos de precio por rango en el Mercado."],
  ["md15","Sueño profundo","P",1,"reloj",5,2,"md13","El Hechizo de sueño dura el doble."],
  ["md16","Marca del brujo","A",1,"estrella",6,0,"","Maldices a todos los enemigos a la vista durante 4 s. Gasta 2 de Poder. Recarga: 16 s."],
  ["md17","Lazos feéricos","P",2,"cadena",6,1,"","Los malditos van un 10 % más lentos por rango."],
@@ -869,11 +869,11 @@ const RAMAS=[
  ["f5","Encargo urgente","P",1,"reloj",3,2,"","Los encargos de la Herrería quedan listos al momento, sin esperar a la siguiente salida."],
  ["f6","Contactos en el Filo","P",2,"pluma",4,1,"","10 % de probabilidad, por rango, de que un encargo del Filo cumplido pague el doble."],
  ["f7","Runa sin coste","P",2,"llave",5,0,"","15 % de probabilidad, por rango, de que grabar una runa no gaste materiales."],
- ["f8","Cliente de la casa","P",2,"bolsa",5,2,"","La Tienda pone a la venta 1 objeto más en cada sección, por rango (cuenta el mejor de la compañía)."],
+ ["f8","Cliente de la casa","P",2,"bolsa",5,2,"","Los puestos del Mercado ponen a la venta 1 objeto más en cada sección, por rango (cuenta el mejor de la compañía)."],
  ["f9","Recompensa de élite","P",2,"estrella",6,1,"","En la expedición, los nodos de élite y de cofre pagan un 15 % más de oro por rango."],
  ["f10","Buhonero amigo","P",2,"bolsa",7,0,"","En la expedición, el buhonero te cobra un 15 % menos por rango."],
- ["f11","Precio de amigo","P",1,"llave",7,2,"","La primera compra en la Tienda tras cada salida o expedición te cuesta un 25 % menos."],
- ["f12","Maestro de Varek's Hold","R",1,"torre",8,1,"f9","La Tienda y la Herrería te cobran un 10 % menos y los encargos del Filo te pagan un 10 % más."]]}];
+ ["f11","Precio de amigo","P",1,"llave",7,2,"","La primera compra en el Mercado tras cada salida o expedición te cuesta un 25 % menos."],
+ ["f12","Maestro de Varek's Hold","R",1,"torre",8,1,"f9","El Mercado y la Herrería te cobran un 10 % menos y los encargos del Filo te pagan un 10 % más."]]}];
 const DOTE={id:"p0",n:"Grito del paladín",t:"D",r:1,g:"sol",f:0,c:1,req:[],d:"Dote de clase, tuya desde el nivel 1. Una vez por salida: un grito que empuja a los enemigos cercanos, los deja Aturdidos 2 s y te devuelve un cuarto de la Vida. Se recarga al vencer a un jefe o cada 3 dones que elijas."};
 /* la dote de cada árbol de clase (la del paladín es DOTE, p0) */
 const DOTES={pal:DOTE,

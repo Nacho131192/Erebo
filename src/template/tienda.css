@@ -1,7 +1,7 @@
-/* ---------- La Tienda de Varek's Hold (tienda.js) ---------- */
+/* ---------- El Mercado Mayor de Varek's Hold (tienda.js): la antigua Tienda, ahora tres puestos del Mercado (2026-12-12) ---------- */
 #tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
 #tienda[hidden]{display:none}
-#tienda .tdBg{position:absolute;inset:-40px;background:url(img/tienda/sala.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
+#tienda .tdBg{position:absolute;inset:-40px;background:url(img/mercado/calle.jpg) center/cover no-repeat;filter:blur(24px) brightness(.38) saturate(.8)}
 #tienda .tdStage{position:absolute;left:0;top:0;width:1792px;height:768px;transform-origin:0 0}
 #tienda .tdImg{display:block;width:1792px;height:768px;max-width:none;transition:filter .6s;-webkit-mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(130% 125% at 50% 50%,#000 64%,transparent 100%)}
 #tienda.foco .tdImg{filter:brightness(.8) saturate(.92)}
@@ -17,11 +17,20 @@
 #tienda .tdLab b{display:block;font:700 34px/1.05 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4d8;text-shadow:0 0 20px #000,0 0 5px #000}
 #tienda .tdLab i{display:block;margin-top:4px;font:italic 21px/1.2 "IM Fell English",Georgia,serif;color:#f6deb0;text-shadow:0 0 14px #000,0 0 4px #000}
 #tienda .tdLab::after{content:"";display:block;height:6px;width:70%;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(240,179,87,.95),transparent)}
-/* vendedora (capa al doble de resolución) */
-#tienda .tdVend{all:unset;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
-#tienda .tdVend img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
-#tienda .tdVend:hover,#tienda .tdVend:focus-visible{filter:brightness(1.06) drop-shadow(0 0 1px rgba(255,216,144,.7)) drop-shadow(0 0 10px rgba(255,200,110,.4))}
-#tienda.foco .tdVend{filter:brightness(.8)}
+/* puestos de ambiente: rótulo pequeño sobre una tablilla oscura */
+#tienda .tdLab.amb{padding:6px 14px 7px;border-radius:6px;background:rgba(10,13,24,.8);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45),0 6px 18px rgba(0,0,0,.5)}
+#tienda .tdLab.amb b{font-size:22px;letter-spacing:.06em;text-shadow:none}
+#tienda .tdLab.amb i{margin-top:2px;font-size:17px;text-shadow:none}
+#tienda .tdLab.amb::after{display:none}
+/* la lámina de cerca del puesto: entra cuando la calle ya se ha acercado. Se amplía un poco para que no se vea el borde del papel. */
+#tienda .tdCerca{position:absolute;inset:0;background:#06070c 30% 50%/auto 112% no-repeat;opacity:0;pointer-events:none;transition:opacity .4s}
+#tienda.cerca .tdCerca{opacity:1;transition:opacity .55s .3s}
+#tienda.cerca .tdLab{opacity:0}
+/* rótulo de la sala */
+#tienda .tdBrand{position:absolute;z-index:5;left:50%;top:calc(20px + env(safe-area-inset-top,0px));transform:translateX(-50%);margin:0;text-align:center;pointer-events:none;text-shadow:0 0 16px #000,0 0 5px #000;transition:opacity .3s}
+#tienda .tdBrand p{margin:0;font:15px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.24em;color:var(--td-oro)}
+#tienda .tdBrand h1{margin:5px 0 0;font:700 calc(30px*var(--tds))/1 "Cinzel Decorative","Cinzel",Georgia,serif;color:#fff4d8}
+#tienda.cat .tdBrand,#tienda.foco .tdBrand{opacity:0}
 /* volver */
 #tienda .tdBack{all:unset;box-sizing:border-box;position:absolute;z-index:6;left:max(28px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;cursor:pointer;background:rgba(10,13,24,.72);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font:400 16px/1 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
 #tienda .tdBack svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -147,3 +156,38 @@
 }
 @media (prefers-reduced-motion:reduce){#tienda .tdDup,#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
 /* con el catálogo abierto, el botón del tablero no tapa el pliego */
+
+/* ---------- El Mercado (2026-12-12): el catálogo sale a la derecha, junto al tendero de la lámina de cerca ---------- */
+#tienda .tdCat{padding-left:max(31vw,16px);background:linear-gradient(90deg,rgba(5,6,10,0) 18%,rgba(5,6,10,.72) 36%,rgba(5,6,10,.9) 72%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#tienda .tdDup{gap:clamp(6px,1.2vw,22px)}
+#tienda .tdPl{width:min(540px,33vw)}
+#tienda .tdHoja{width:min(500px,30vw)}
+/* cartela del tendero, bajo su figura: al pulsarla dice otra frase */
+#tienda .tdTen{all:unset;box-sizing:border-box;position:absolute;z-index:2;left:max(22px,env(safe-area-inset-left,0px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(29vw,440px);display:grid;gap:2px;padding:12px 20px 14px;cursor:pointer;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:tdAbre .45s cubic-bezier(.2,.8,.2,1)}
+#tienda .tdTen:hover,#tienda .tdTen:focus-visible{border-color:#f3dc9a}
+#tienda .tdTen b{font:700 14px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--td-oro)}
+#tienda .tdTen i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+#tienda .tdTenQ{margin-top:6px;min-height:2.7em;font:19px/1.35 "IM Fell English",Georgia,serif;color:#efe3c8}
+/* Lysa Brannoc: ventana con retrato (como Orsen en el Muro) */
+#tienda .tdLy{position:absolute;z-index:8;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translateX(-50%);width:min(960px,calc(100% - 48px));display:flex;gap:20px;align-items:flex-start;padding:16px 26px 16px 16px;box-sizing:border-box;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:tdLyAbre .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes tdLyAbre{from{opacity:0;transform:translate(-50%,14px)}}
+#tienda .tdLy[hidden]{display:none}
+#tienda .tdLyFoto{flex:none;width:132px;height:132px;border-radius:6px;background:#1a120a 50% 20%/158% no-repeat;box-shadow:0 0 0 1px rgba(217,184,108,.6),0 0 0 4px rgba(13,9,6,.9),0 0 0 5px rgba(217,184,108,.3)}
+#tienda .tdLyDer{flex:1;min-width:0}
+#tienda .tdLyCab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#tienda .tdLyN b{display:block;font:700 15px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--td-oro)}
+#tienda .tdLyN i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
+#tienda .tdLyEsc{display:grid;grid-template-columns:auto auto;gap:1px 10px;justify-content:end;align-items:baseline;text-align:right}
+#tienda .tdLyEsc b{font:400 12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:#bfae86}
+#tienda .tdLyEsc em{font:700 15px/1.2 "Cinzel",Georgia,serif;font-style:normal;color:#f3dc9a;font-variant-numeric:tabular-nums}
+#tienda .tdLyEsc i{grid-column:1/-1;font:italic 13px/1.2 "IM Fell English",Georgia,serif;color:#9f9273}
+#tienda .tdLyTxt{margin:8px 0 4px;min-height:2.8em;font:21px/1.4 "IM Fell English",Georgia,serif;color:#efe3c8}
+#tienda .tdLyOpc{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}
+#tienda .tdTin{all:unset;cursor:pointer;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.5);font:18px/1.2 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
+#tienda .tdTin:hover,#tienda .tdTin:focus-visible{color:#f3dc9a;border-bottom-color:#f3dc9a}
+#tienda.ly .tdBoc{opacity:0}
+@media (max-height:520px){#tienda .tdLy{padding:8px 14px 8px 8px;gap:12px}#tienda .tdLyFoto{width:64px;height:64px}#tienda .tdLyTxt{font-size:16px;min-height:2.4em}#tienda .tdLyEsc i,#tienda .tdBrand{display:none}#tienda .tdTen{padding:8px 12px}#tienda .tdTenQ{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#tienda .tdLy,#tienda .tdTen{animation:none}#tienda .tdCerca,#tienda.cerca .tdCerca,#tienda .tdBrand{transition:none}}
+#tienda .tdFeria{font-size:12px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* móvil (pantalla baja o estrecha): no cabe el tendero al lado; el catálogo vuelve a ocupar todo el ancho, sobre la lámina de cerca oscurecida */
+@media (max-height:520px),(max-width:900px){#tienda .tdCat{padding-left:max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,10,.78)}#tienda .tdPl{width:min(560px,48vw)}#tienda .tdHoja{width:min(520px,44vw)}#tienda .tdTen{display:none}#tienda .tdFeria{white-space:normal}}

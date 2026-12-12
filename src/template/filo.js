@@ -53,7 +53,7 @@ const CLAVO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M12 4v13
    la propia expedición. Por debajo de la banda, los que por su historia pagan poco (Nela, el pastor, el herrero que paga en hierro).
    Los de gremio no pagan más: su premio aparte es el escalafón. */
 const ENC=[
- {id:"cajon",t:"Un cajón que no llegó",de:"Brunna",rol:"tendera de La Tienda",sg:"tienda",pap:"libro",
+ {id:"cajon",t:"Un cajón que no llegó",de:"Brunna",rol:"armera del Mercado",sg:"tienda",pap:"libro",
   ob:"Recuperar el cajón de hebillas perdido en el camino de la frontera.",
   tx:"Tres semanas esperando un cajón de hebillas y correas. El carretero volvió sin carro y sin recordar haber salido. Quien me lo traiga, cobra. Quien lo abra, no.",
   oro:25,m:{ling:2},pel:1,modo:"m",cad:3},
@@ -265,6 +265,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  fit()}
 /* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
 const enMision=()=>{carga();const ok=typeof RTG!=="undefined"?RTG.compatibles(S.tom):S.tom;return ok.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
-return{build,fit,focus,tick,cumplir,enMision,leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
+return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
  show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();
