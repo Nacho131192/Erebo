@@ -11,7 +11,8 @@
    API: SON.despierta() · SON.lugar(vista) · SON.partida(p|null) · SON.combate(on) · SON.oleada(n) · SON.olvido(g) · SON.cine(on)
         SON.ui(k,g?) · SON.opciones(o) · SON.depura() · SON.DIR */
 const SON=(()=>{
-const FUNDE=2,CINE=1.4,UI_MIN=.08,UI=["pagina","pergamino","monedas","puerta","sello","nopuede","pin","libro","ceniza","sube"];
+const FUNDE=2,CINE=1.4,UI_MIN=.08,UI_BASE=.5,   /* la interfaz, discreta: la mitad del volumen de efectos */
+ UI=["pagina","pergamino","monedas","puerta","sello","nopuede","pin","libro","ceniza","sube"];
 let A=null,sal=null;const bus={},vivas=new Set(),B={},falta=new Set(),ultUi={};
 let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0;
 const cap={mus:{k:null,src:null,g:null,b:"mus"},amb:{k:null,src:null,g:null,b:"amb"},olv:{k:null,src:null,g:null,b:"amb"}};
@@ -65,7 +66,7 @@ function olvido(g){g=Math.max(0,Math.min(1,+g||0));const antes=olvG>0;olvG=g;
 function ponCine(on){on=!!on;if(on===cine)return;cine=on;aplicaVol(CINE)}
 
 function ui(k,g){if(!A||nivel("ui")<=0||!k)return;const t=A.currentTime;if(ultUi[k]!=null&&t-ultUi[k]<UI_MIN)return;ultUi[k]=t;
- carga("ui/"+k).then(buf=>{if(!buf||!A)return;try{const s=A.createBufferSource(),v=A.createGain();s.buffer=buf;v.gain.value=g==null?1:g;
+ carga("ui/"+k).then(buf=>{if(!buf||!A)return;try{const s=A.createBufferSource(),v=A.createGain();s.buffer=buf;v.gain.value=UI_BASE*(g==null?1:g);
   s.connect(v);v.connect(bus.ui);s.onended=()=>{vivas.delete(s);try{v.disconnect()}catch(e){}};vivas.add(s);s.start()}catch(e){}})}
 
 function opciones(o){op=SONE.opciones(Object.assign({},op,o||{}));aplicaVol();actualiza()}

@@ -1,5 +1,11 @@
 # SESSION_STATE — El Pueblo Sin Nombre (Érebo)
 
+## ▶ SONIDO DE FONDO (música, ambiente e interfaz) — HECHO, FALTA QUE NACHO LO OIGA JUGANDO (12-12-2026, portátil)
+- Diseño `docs/superpowers/specs/2026-12-12-musica-ambiente-sonidos-design.md` · plan `docs/superpowers/plans/2026-12-12-musica-ambiente-sonidos.md` · nota «Sonido de fondo» en `docs/notas/web-diseno.md`.
+- **Hecho:** `son-elige.js` (SONE) + `sonido.js` (SON), enganches, tres volúmenes y la campana del hub. Las 27 piezas CC0 que eligió Nacho están en `src/son/{musica,ambiente,ui}`, preparadas con `tools/prepara-audio.py`; créditos en `src/son/CREDITOS.md`. Prueba: `node tools/prueba-sonido.mjs`. Recorrido completo en el navegador sin errores.
+- **Commits:** seis en local en main (diseño, plan, SONE, SON, enganches+interfaz, volúmenes+campana). **Sin commit todavía:** los archivos de audio, `prepara-audio.py`, CREDITOS, notas y la bajada de volumen de la interfaz. Nada subido a GitHub: esperar a que Nacho lo diga.
+- **Pendiente:** Nacho lo oye jugando y ajusta volúmenes; Mercado (8 s) y pueblo vacío (5,6 s) se repiten mucho (ofrecido mezclar con viento); 21,5 MB de música+ambiente.
+
 ## ▶ LO QUE TOCA AHORA (para seguir en el portátil, 12-12-2026)
 - **Subido a GitHub (Nacho: «sube a github»):** la parte 1 (misión 1) y la parte 2 (misión 2) enteras, con todas las imágenes que eligió Nacho. Los bocetos y las maquetas (`assets/pruebas/`, `assets/borradores/`) NO se suben: **en el portátil no están**; si hacen falta, se repintan con `py tools/campana-laminas.py …` (las semillas elegidas están abajo).
 - **Lámina «El corazón late» (m2-fin-3):** ronda 2, Nacho eligió la **semilla 83** (encargo nuevo en `tools/campana-laminas.py`). Ya está en `src/img/intro/m2-fin-3.jpg`.

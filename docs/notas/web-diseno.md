@@ -313,3 +313,29 @@ Decisión de Nacho: entrar con el correo (enlace mágico; **cambiado a usuario y
 - **Cómo se pintan:** `py tools/campana-hojas.py prueba|hoja|monta` (con `tools/jpg-crudo.ps1` para leer los JPG sin Pillow). Cada fotograma, con dos referencias: la silueta gris de la celda del motor (la pose) y el personaje. **La referencia del personaje tiene que estar de pie, quieta y en tres cuartos**: si está de perfil o a media zancada, el modelo calca su postura y no anda. Lo demás, en la cabecera del script.
 - **Bocetos** (no se suben): `assets/pruebas/campana/m2/` (`c-*`, `c2-*`, `c3-*` conceptos; `fig/` fotogramas) y la maqueta `assets/borradores/maqueta-figuras/` (servidor `raiz`).
 - **Pendiente:** que Nacho las vea jugando; los brazos de la bestia se cortan un poco en el borde de la celda al dar el zarpazo; el cartógrafo sale muy pálido (su cuerpo gris claro se vuelve translúcido al quitar el papel).
+
+## Sonido de fondo: música, ambiente e interfaz (2026-12-12)
+- **Qué es:** el juego entero suena, no solo el combate. Diseño en `docs/superpowers/specs/2026-12-12-musica-ambiente-sonidos-design.md` y plan en `docs/superpowers/plans/2026-12-12-musica-ambiente-sonidos.md`.
+- **Fuente: solo CC0** (decisión de Nacho). Las piezas las eligió Nacho en páginas de prueba (`assets/borradores/sonidos-cc0/`: `index.html` para la música, `ambiente.html` y `ui.html`; no se suben). Créditos en `src/son/CREDITOS.md`.
+- **Archivos:** `src/son/musica/` (pueblo, calma, bosque, combate, brecha, brecha2), `src/son/ambiente/` (hub, posada, taberna, mercado, herreria, puerto, muro, filo, pueblo, bosque, olvido) y `src/son/ui/` (pagina, pergamino, monedas, puerta, sello, nopuede, pin, libro, ceniza, sube). Van sin incrustar: **al publicar como artefacto hay que subir `src/son/**`**. Se preparan con `py tools/prepara-audio.py <entrada> <salida> --tipo musica|ambiente|ui [--funde s]`: fundido del final sobre el principio para que el bucle no salte, loudnorm y mp3 a 96 kbps. Necesita ffmpeg.
+- **Código:**
+  - `son-elige.js` (`SONE`, la lógica sin audio, con su prueba `node tools/prueba-sonido.mjs`).
+  - `sonido.js` (`SON`, el audio): tres buses, bucles sin salto y fundidos de 2 s.
+  - `build.py` pone en `SON.LISTA` los archivos que hay, y lo que no está ni se pide.
+- **Qué suena:**
+  - Todo el pueblo comparte la música «pueblo», que no vuelve a empezar al cambiar de lugar; cada lugar tiene su ambiente.
+  - Misión 1: calma + pueblo vacío. Misión 2: bosque + bosque, y el zumbido del Olvido sube al acercarse a su orilla.
+  - Con Borrados a ≤ 520 entra «combate»; vuelve la calma tras 6 s sin ninguno a ≤ 780.
+  - La Brecha: «brecha» y, desde la oleada 6, «brecha2», con el viento del Muro.
+  - Durante una cinemática solo suena «Vigilia».
+- **Enganches:**
+  - `NAV` llama a `SON.lugar` y hace sonar la puerta al entrar en un lugar desde el hub.
+  - Un primer gesto (clic o tecla) despierta el audio.
+  - `expedicion.js` avisa de la partida, el combate, el Olvido y la oleada.
+  - `intro.js` llama a `SON.cine`.
+  - Sonidos de interfaz en `tienda.js`, `ruta.js`, `libro.js`, `intendencia.js`, `taberna.js`, `muro.js`, `creador.js` y `hub.js`. La interfaz suena a la mitad del volumen de efectos.
+- **Volúmenes:** Música, Ambiente y Efectos (el «vol» de siempre) más Silencio, en `psn-rt-v1` (`mus`, `amb`, `vol`, `son`). Están en la hoja de pausa del motor y en **la campana del hub** (junto al título, muescas de diez pasos; Nacho eligió la maqueta C). La campana avisa a `expedicion.js` con el evento `psn-sonido`.
+- **Pendiente:**
+  - Que Nacho lo oiga jugando y ajuste volúmenes relativos.
+  - El Mercado (8 s) y el pueblo vacío (5,6 s) se repiten mucho: se podría mezclar el crujido con viento.
+  - Música y ambiente pesan 21,5 MB (el objetivo orientativo era 15).

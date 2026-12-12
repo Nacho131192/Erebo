@@ -76,5 +76,15 @@ ok(S.opciones({mus: "x"}).mus === 45, "un valor roto vuelve al de por defecto");
   for (const k of ["pagina", "pergamino", "monedas", "puerta", "sello", "nopuede", "pin", "libro", "ceniza", "sube"])
     ok(todo.includes('SON.ui("' + k + '"'), "el sonido de interfaz «" + k + "» está enganchado"); }
 
+/* 7 · los archivos que eligió Nacho están todos en src/son, y no pesan de más */
+{ const SON = path.join(AQUI, "..", "src", "son"), hay = (t, k) => fs.existsSync(path.join(SON, t, k + ".mp3"));
+  const PIDE = {musica: ["pueblo", "calma", "bosque", "combate", "brecha", "brecha2"],
+    ambiente: ["hub", "posada", "taberna", "mercado", "herreria", "puerto", "muro", "filo", "pueblo", "bosque", "olvido"],
+    ui: ["pagina", "pergamino", "monedas", "puerta", "sello", "nopuede", "pin", "libro", "ceniza", "sube"]};
+  for (const [t, L] of Object.entries(PIDE)) { const f = L.filter(k => !hay(t, k)); ok(!f.length, t + ": están los " + L.length + " archivos" + (f.length ? " (faltan " + f.join(", ") + ")" : "")); }
+  const peso = ["musica", "ambiente"].flatMap(t => fs.readdirSync(path.join(SON, t)).map(n => fs.statSync(path.join(SON, t, n)).size)).reduce((a, b) => a + b, 0) / 1048576;
+  /* el objetivo del diseño era unos 15 MB (orientativo); con lo que eligió Nacho son ~22: el tope de la prueba es 25 */
+  ok(peso < 25, "música y ambiente pesan " + peso.toFixed(1) + " MB (tope 25)"); }
+
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto");
 process.exit(mal ? 1 : 0);

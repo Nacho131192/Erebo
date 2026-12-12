@@ -208,7 +208,7 @@ const HCDATA=%%HCDATA%%;
 %%INTRO_JS%%
 HUB.show();
 /* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */
-(()=>{const d=()=>{removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true);try{SON.despierta();SON.lugar(VIEW)}catch(e){}};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();
+(()=>{const d=()=>{try{SON.despierta();SON.lugar(VIEW);if(SON.depura().estado!=="running")return}catch(e){return}removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true)};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();   /* Escape no cuenta como gesto: se reintenta en cada gesto hasta que el audio arranca */
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")
