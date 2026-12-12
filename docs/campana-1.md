@@ -2,6 +2,8 @@
 
 > Estado: plan dictado por Nacho el 2026-11-27. Lo que dijo Nacho está marcado como **DECIDIDO**; lo que Claude propone o deduce, como **PROPUESTA**; lo que falta, como **ABIERTO**. Sustituye a la tabla de misiones anterior de `CLAUDE.md` (que tenía Kael, Orum y Vael como ejes).
 
+> **Cómo se juega en la web (2026-12-12):** cada salida por la Puerta es una misión; diseño de las misiones 1 y 2 en el motor: `docs/superpowers/specs/2026-12-12-campana-puerta-design.md`.
+
 ## Premisa
 
 - **DECIDIDO:** la campaña I está basada en **la primera Ruptura, la del borrado** (la del Muro, la de Neth). **Todas las misiones se relacionan con ella.**
