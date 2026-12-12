@@ -57,11 +57,24 @@ ok(JSON.stringify(S.opciones(undefined)) === JSON.stringify({son: true, mus: 45,
 { const o = S.opciones({mus: 250, amb: -5}); ok(o.mus === 100 && o.amb === 0, "fuera de rango: se recortan"); }
 ok(S.opciones({mus: "x"}).mus === 45, "un valor roto vuelve al de por defecto");
 
+/* 4b · una partida de verdad del motor: con Borrados alrededor llega el combate; sin ellos, a los 6 s vuelve la calma (nada se queda pegado) */
+{ const {motor} = await import("./motor-node.mjs"); const M = motor(), e = M.partida({semilla: 7}); e.heroe.hp = e.heroe.hpMax = 1e9;
+  const m = {on: false, t: 0}; let hubo = false;
+  for (let i = 0; i < 20 * 30 && !e.fin; i++) { M.paso(e, {}); if (S.combate(m, e, M.DT)) hubo = true; }
+  ok(hubo, "en una partida de 20 s con Borrados se entra en combate");
+  e.borrados = []; for (let i = 0; i < Math.round(6.1 / M.DT); i++) S.combate(m, e, M.DT);
+  ok(m.on === false, "sin Borrados, a los 6,1 s vuelve la calma"); }
+
 /* 5 · el montaje: build.py junta son-elige.js y sonido.js en la plantilla */
 { const B = fs.readFileSync(path.join(TPL, "build.py"), "utf8"), T = fs.readFileSync(path.join(TPL, "final-tpl.html"), "utf8");
   ok(B.includes("%%SON_JS%%") && B.includes('rd("son-elige.js")') && B.includes('rd("sonido.js")'), "build.py monta el sonido de fondo");
   ok(B.includes("SON.LISTA="), "build.py le dice al juego qué archivos de sonido hay");
   ok(T.includes("%%SON_JS%%") && T.indexOf("%%SON_JS%%") < T.indexOf("%%RT_SONIDO_JS%%"), "la plantilla lo carga antes que los efectos del motor"); }
+
+/* 6 · cada sonido de interfaz suena en algún sitio del juego */
+{ const todo = fs.readdirSync(TPL).filter(n => /\.(js|html)$/.test(n)).map(n => fs.readFileSync(path.join(TPL, n), "utf8")).join("\n");
+  for (const k of ["pagina", "pergamino", "monedas", "puerta", "sello", "nopuede", "pin", "libro", "ceniza", "sube"])
+    ok(todo.includes('SON.ui("' + k + '"'), "el sonido de interfaz «" + k + "» está enganchado"); }
 
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto");
 process.exit(mal ? 1 : 0);

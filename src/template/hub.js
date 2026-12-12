@@ -67,7 +67,7 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
- E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]");hot(b?b.dataset.hub:"")});
+ let pinU="";E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]"),id=b?b.dataset.hub:"";if(id&&id!==pinU)typeof SON!=="undefined"&&SON.ui("pin",.3);pinU=id;hot(id)});   /* un roce flojo al pasar por un lugar (sonido.js) */
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
  E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
  E.addEventListener("focusout",()=>hot(""));

@@ -14,7 +14,7 @@ const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye 
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
-function despierta(){
+function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
   const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
   sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);

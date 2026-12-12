@@ -76,7 +76,7 @@ function recursoDe(h){const P=RTR.PODER,p=(h.arbol&&h.arbol.p)||{};let tipo=null
  const ep=(h.eqBonus&&h.eqBonus.pw)||0;usa=usa||ep>0;   /* túnicas: Poder extra (2026-12-09) */
  return usa?["Poder",P.base+(+h.pwMax||0)+(tipo==="demonio"?2:0)+(p.v2|0)+(p.e2|0)+(p.w3|0)+(p.sv2|0)+(p.ar2|0)+(p.ca2|0)+(p.o2|0),ep?`+${ep} equipo`:""]:null}   /* el demonio, 2 más; Llama pequeña, Fe honda, Pacto menor y Reserva ya sumados */
 function sube(h){let n=0;while(pend(h)>0&&lvl(h)<NMAX){h.nivel=lvl(h)+1;h.nvA=(+h.nvA||0)+1;h.lvH=(h.lvH||[]).concat({n:h.nivel,t:"Vida +"+Math.round(VN()*100)+" % · 1 punto de habilidad"});n++}return n}
-function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length)try{hfSave()}catch(e){}return L}
+function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length){try{hfSave()}catch(e){}typeof SON!=="undefined"&&SON.ui("sube")}return L}
 const libres=h=>{try{return ARB.libres(h)}catch(e){return 0}};
 
 const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 12.5h5"/></svg>',

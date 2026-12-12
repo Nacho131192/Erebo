@@ -2012,6 +2012,7 @@ function PUERTA(on){const H=$("#hub"),X=$("#exped");H.classList.toggle("hbPuerta
 function NAV(t){
  try{hfSave()}catch(e){}   /* guarda los héroes antes de cambiar de pantalla */
  if(!VW[t]||t===VIEW)return;
+ if(typeof SON!=="undefined"){SON.lugar(t);if(VIEW==="hub"&&t!=="exped")SON.ui("puerta")}   /* el sonido de fondo de cada lugar (sonido.js) */
  const from=$(VW[VIEW]),to=$(VW[t]),M=VMOD();
  /* del hub a la Puerta y de la Puerta al hub: sin fundido, el hub no se mueve */
  if((VIEW==="hub"&&t==="exped")||(VIEW==="exped"&&t==="hub"&&to.classList.contains("hbPuerta"))){clearTimeout(swapT);
@@ -2606,14 +2607,14 @@ function cronica(L){const c=L.cronica,E=VIG.D.ETAPAS,i=VIG.etapa(c.acum),s=E[i+1
  <li><b>${horas(c.seg)}</b><span>de guardia</span></li><li><b>${c.ceniza}</b><span>ceniza ganada</span></li><li><b>${c.ordenes}</b><span>órdenes cumplidas</span></li></ul>`}
 const PINTA={marcas,compania,partes,ordenes,trofeos,memorial,cronica};
 function capa(){let V=document.getElementById("libroV");if(V)return V;V=document.createElement("div");V.id="libroV";V.hidden=true;V.setAttribute("role","dialog");V.setAttribute("aria-modal","true");V.setAttribute("aria-label","El libro de la vigilia");
- V.addEventListener("click",e=>{const c=e.target.closest("[data-lb]");if(c){const k=c.dataset.lb;if(k==="cierra")cierra();else{cap=k;pinta()}return}if(e.target===V)cierra()});
+ V.addEventListener("click",e=>{const c=e.target.closest("[data-lb]");if(c){const k=c.dataset.lb;if(k==="cierra")cierra();else{if(k!==cap)typeof SON!=="undefined"&&SON.ui("pagina");cap=k;pinta()}return}if(e.target===V)cierra()});
  V.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();cierra()}});document.body.appendChild(V);return V}
 function pinta(){const V=capa(),C=VIGN.get(),t=(C.usa.tapas||"tapas-negro").replace("tapas-","");
  V.innerHTML=`<div class="lbLibro" data-tapa="${t}"><div class="lbCintas">${CAP.map(([k,n])=>`<button type="button" class="lbCinta${k===cap?" on":""}" data-lb="${k}">${n}</button>`).join("")}</div>
  <div class="lbPag"><div class="lbTxt"><div class="lbCol"><div class="lbTit"><small>El libro de la vigilia</small><b>${CAP.find(c=>c[0]===cap)[1]}</b></div>${PINTA[cap](C.libro)}</div></div></div>
  <button type="button" class="lbCierra" data-lb="cierra">Cerrar el libro</button></div>`;
  const b=V.querySelector(".lbCinta.on");if(b)b.focus({preventScroll:true})}
-function abre(k){ant=document.activeElement;if(k&&PINTA[k])cap=k;const V=capa();pinta();V.hidden=false}
+function abre(k){typeof SON!=="undefined"&&SON.ui("libro");ant=document.activeElement;if(k&&PINTA[k])cap=k;const V=capa();pinta();V.hidden=false}
 function cierra(){const V=document.getElementById("libroV");if(!V||V.hidden)return;V.hidden=true;V.innerHTML="";try{if(ant&&ant.focus)ant.focus({preventScroll:true})}catch(e){}}
 return{abre,cierra};
 })();
@@ -2643,7 +2644,7 @@ const TABS=[["fort","Fortificaciones",fort],["prov","Provisiones",prov],["ador",
 function capa(){let V=document.getElementById("intendV");if(V)return V;V=document.createElement("div");V.id="intendV";V.hidden=true;V.setAttribute("role","dialog");V.setAttribute("aria-label","La Intendencia del Muro");
  V.addEventListener("click",e=>{const b=e.target.closest("[data-in]");if(!b){if(e.target===V)cierra();return}const[k,id]=b.dataset.in.split(":");
   if(k==="tab"){tab=id;pide=""}else if(k==="compra")pide=id;else if(k==="no")pide="";
-  else if(k==="si"){const q=VIG.compra(VIGN.get(),id,o.hv?o.hv.rango:0,o.rangoCia);pide="";if(q.ok&&o.alCambiar)o.alCambiar()}
+  else if(k==="si"){const q=VIG.compra(VIGN.get(),id,o.hv?o.hv.rango:0,o.rangoCia);pide="";if(typeof SON!=="undefined"){if(q.ok)SON.ui("ceniza");else SON.ui("nopuede")}if(q.ok&&o.alCambiar)o.alCambiar()}
   else if(k==="usa"){VIG.usaAdorno(VIGN.get(),id);if(o.alCambiar)o.alCambiar()}
   else if(k==="cierra"){cierra();return}
   pinta()});
@@ -3175,7 +3176,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
+    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
@@ -3413,7 +3414,7 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub)});
- E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]");hot(b?b.dataset.hub:"")});
+ let pinU="";E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]"),id=b?b.dataset.hub:"";if(id&&id!==pinU)typeof SON!=="undefined"&&SON.ui("pin",.3);pinU=id;hot(id)});   /* un roce flojo al pasar por un lugar (sonido.js) */
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
  E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
  E.addEventListener("focusout",()=>hot(""));
@@ -3506,7 +3507,7 @@ function recursoDe(h){const P=RTR.PODER,p=(h.arbol&&h.arbol.p)||{};let tipo=null
  const ep=(h.eqBonus&&h.eqBonus.pw)||0;usa=usa||ep>0;   /* túnicas: Poder extra (2026-12-09) */
  return usa?["Poder",P.base+(+h.pwMax||0)+(tipo==="demonio"?2:0)+(p.v2|0)+(p.e2|0)+(p.w3|0)+(p.sv2|0)+(p.ar2|0)+(p.ca2|0)+(p.o2|0),ep?`+${ep} equipo`:""]:null}   /* el demonio, 2 más; Llama pequeña, Fe honda, Pacto menor y Reserva ya sumados */
 function sube(h){let n=0;while(pend(h)>0&&lvl(h)<NMAX){h.nivel=lvl(h)+1;h.nvA=(+h.nvA||0)+1;h.lvH=(h.lvH||[]).concat({n:h.nivel,t:"Vida +"+Math.round(VN()*100)+" % · 1 punto de habilidad"});n++}return n}
-function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length)try{hfSave()}catch(e){}return L}
+function subeTodos(){const L=[];for(const h of HS){const n=sube(h);if(n)L.push(h.name+" sube a nivel "+lvl(h))}if(L.length){try{hfSave()}catch(e){}typeof SON!=="undefined"&&SON.ui("sube")}return L}
 const libres=h=>{try{return ARB.libres(h)}catch(e){return 0}};
 
 const IC={bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 12.5h5"/></svg>',
@@ -4170,8 +4171,8 @@ function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&
  const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)} (${+x.gold||0} de oro)</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)} (${+h.gold||0} de oro)</span>`:"";
  return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
-function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h))return;
- const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
+function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
+ const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
  if(typeof hfSave==="function")hfSave();ITEMS=null;
  const cs=q(".tdFilas"),y=cs?cs.scrollTop:0;cat();const c2=q(".tdFilas");if(c2)c2.scrollTop=y;
@@ -4781,7 +4782,7 @@ function ceremonias(){cola=[];const c=C();
  if(c.pendiente.etapa)cola.push({k:"eta",e:c.pendiente.etapa});
  siguiente(true)}
 function siguiente(inicio){const M=q(".muCer");const x=cola.shift();if(!x){M.hidden=true;M.innerHTML="";cabecera();trofeos();if(!inicio)orsen();return}const c=C();
- if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
+ if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);if(r)typeof SON!=="undefined"&&SON.ui("sube");VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
   M.innerHTML=`<div class="muCerIn"><small>Ceremonia de ascenso</small>${insignia(r,"muCerIns")}<b>${esc(VIG.D.RANGOS[r].n)}</b><i>${esc(x.h.name)}</i><p>${esc(MUROF.asciende[r].replace(/\{n\}/g,x.h.name))}</p>${tinta("sigue","A la orden")}</div>`;
   M.hidden=false;try{if(typeof RTA!=="undefined"&&RTA.fanfarria)RTA.fanfarria()}catch(e){}}
  else if(x.k==="tro"){const T=VIG.D.TROFEOS.find(t=>t.id===x.id);c.pendiente.trofeos=c.pendiente.trofeos.filter(i=>i!==x.id);guarda();trofeos();
@@ -10495,7 +10496,7 @@ const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye 
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
-function despierta(){
+function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
   const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
   sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);
@@ -11095,7 +11096,7 @@ const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.
 const CAJA='<svg viewBox="0 0 26 26" aria-hidden="true"><path class="ruCaj" d="M4 5c6-1.4 12-1.2 18-.4 1 6 .9 11.5 0 17.4-6 .9-12 1-17.6 0C3.3 16 3.2 10.5 4 5z"/><path class="ruAsp" d="M6.5 7c4 3.5 8 7.5 12.5 12.5M19.5 6.5c-4.5 4-8.5 8.5-13 13"/></svg>';
 function puerta(dentro,foco,quieto){const P=pon(`<div class="ruPerg${quieto?" quieto":""}"><img src="img/tienda/hoja.png" alt=""><div class="ruPergIn">${dentro}</div></div>`,foco,true);return P}
 /* ¿QUIÉN PARTE? d = {heroes:[{nombre,linea,datos,habil}], alElegir(i), alHub()} */
-function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
+function elegir(d){typeof SON!=="undefined"&&SON.ui("pergamino");const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
  ${d.heroes.length?"":`<p class="ruFell">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}<div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-ru="hub">Volver a Varek's Hold</button></div>`,".ruHer");
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
@@ -11103,7 +11104,7 @@ function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">E
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
 /* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
    con una sola, sin fila. alCruzar(semilla, lleva, misión) */
-function preparar(d){let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
  const nomMis=n=>{const m=MS.find(x=>x.n===n);return m?"Misión "+m.n+" · "+m.nombre:"Más allá del Muro"};
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")
@@ -11241,12 +11242,16 @@ const OKEY="psn-rt-v1";
 let DIR=null,DIRP=null;
 let LLEVA=null,X=null,NODO=null,REP=false,ult=null;   /* fase 4: la expedición en curso, el nodo que se juega y la última partida */
 let MAPA="",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
-const opc={auto:false,son:true,vol:70,texto:1,contraste:false,dalt:false,quieto:false,vel:1};   /* 9b: sonido y volumen · 9d: accesibilidad */
+const opc={auto:false,son:true,vol:70,mus:45,amb:60,texto:1,contraste:false,dalt:false,quieto:false,vel:1};   /* 9b: sonido y volumen · 9d: accesibilidad */
 try{const o=JSON.parse(localStorage.getItem(OKEY)||"{}");opc.auto=!!(o&&o.auto);if(o&&o.son===false)opc.son=false;if(o&&o.vol!=null)opc.vol=Math.max(0,Math.min(100,+o.vol||0));
- for(const k of["contraste","dalt","quieto"])opc[k]=!!(o&&o[k]);if(o&&[1,1.15,1.3].includes(+o.texto))opc.texto=+o.texto;if(o&&[1,.85,.7].includes(+o.vel))opc.vel=+o.vel}catch(e){}
+ for(const k of["contraste","dalt","quieto"])opc[k]=!!(o&&o[k]);if(o&&[1,1.15,1.3].includes(+o.texto))opc.texto=+o.texto;if(o&&[1,.85,.7].includes(+o.vel))opc.vel=+o.vel;const So=SONE.opciones(o);opc.mus=So.mus;opc.amb=So.amb}catch(e){}
 /* 9d: aplica las opciones de accesibilidad a la interfaz, al dibujo y al reloj */
 const aplica=()=>{RTU.ajustes(opc);try{RTP.opciones({dalt:opc.dalt,contraste:opc.contraste,quieto:opc.quieto})}catch(e){}RT.velocidad(opc.vel)};
-const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100)};ponSonido();
+const ponSonido=()=>{RTA.mudo(!opc.son);RTA.vol(opc.vol/100);if(typeof SON!=="undefined")SON.opciones(opc)};ponSonido();
+/* SONIDO DE FONDO (2026-12-12, sonido.js): el combate (con margen, SONE.combate), el zumbido del Olvido (5 veces por segundo) y la oleada de la Brecha */
+let mC={on:false,t:0},olvT=0;
+function sonFondo(est,dt){if(typeof SON==="undefined")return;SON.combate(!est.fin&&SONE.combate(mC,est,dt));
+ if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}if(est.brecha)SON.oleada(est.brecha.L)}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 /* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
@@ -11264,7 +11269,7 @@ let donV=-1;
 function pantalla(est){const v=typeof RTD!=="undefined"&&RTD.vista&&RTD.vista();if(v&&v.W>0&&v.H>0&&v.esc>0)est.pantalla={w:v.W/v.esc,h:v.H/v.esc};
  const o=v&&v.ojo;if(o&&o.vw>0&&o.vh>0)est.vista={x0:o.x0,y0:o.y0,vw:o.vw,vh:o.vh}}
 function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
- if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTA.oye(est);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
+ if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTA.oye(est);sonFondo(est,dt);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));
  if(!DIR&&est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(DIR&&DIR.alPaso)DIR.alPaso(est);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
@@ -11274,19 +11279,20 @@ const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
 /* LA PUERTA (2026-12-11): «¿Quién parte?» en el pergamino, sobre la lámina del hub. Al elegir, la hoja «Expedición» (prepara) */
-function elegir(){RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
+function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta al pergamino de la Puerta: suena el pueblo */
+ RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
  RUTA.elegir({heroes:fichas.map(f=>({nombre:f.nombre,linea:[f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "),
    datos:f.armas.map(w=>w.n).join(" y ")+" · Vida "+Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))+" · Ataque "+RTR.fmt(f.ataque)+" · Defensa "+RTR.fmt(f.defensa),habil:(f.habil||[]).join(" · ")})),
   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();prepara()},   /* el audio solo arranca tras un clic: este */
   alHub:()=>NAV("hub")})}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
- movido=!ayuda;donV=-1;acabada=false;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
+ movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.ayuda(!!ayuda);
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=DIR?[]:(typeof FILO!=="undefined"?FILO.enMision():[]).filter(x=>!LLEVA||LLEVA.includes(x.id));try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);if(DIR&&DIR.sinMapa)RTMA.oculta();else RTMA.inicia(e,mini,grande)},paso,
   dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e)},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"))return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit()}
 /* una partida de otro director (la Brecha): su mapa y su rótulo, sin expedición alrededor */
-function partidaDir(f,o){cur=f;X=null;PUERTA(false);RUTA.cierra();RUTA.tira(null);RT.para();MAPA=o.mapa;RTA.despierta();RTU.rotulo(o.rotulo[0],o.rotulo[1]);arranca(f,null,null,!!o.ayuda);fit()}
+function partidaDir(f,o){cur=f;X=null;PUERTA(false);RUTA.cierra();RUTA.tira(null);RT.para();MAPA=o.mapa;RTA.despierta();if(typeof SON!=="undefined")SON.partida(o.mapa==="brecha"?{brecha:true}:{mision:0});RTU.rotulo(o.rotulo[0],o.rotulo[1]);arranca(f,null,null,!!o.ayuda);fit()}
 const API={fichas:()=>fichas,partida:partidaDir,est:()=>RT.est(),termina(){acabada=true;RT.termina();RTU.ayuda(false)}};
 /* ---------- FASE 4 · la expedición por zonas ---------- */
 const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
@@ -11300,7 +11306,7 @@ function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMisio
  RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
   cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0,
   alCruzar:(s,lleva,mn)=>{LLEVA=lleva.slice();const M=hayCamp()&&mn?CAMP.mision(mn):null;
-   const sal=()=>{X=RTRU.nueva(s,M);X.of=RTB.ruta(h);juega("c0n0",false)};   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */
+   const sal=()=>{if(typeof SON!=="undefined")SON.partida({mision:M?M.n:0});X=RTRU.nueva(s,M);X.of=RTB.ruta(h);juega("c0n0",false)};   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */
    if(!M||typeof INTRO==="undefined"){sal();return}
    const id=M.cine.inicio,C=CAMP.get();INTRO.show(id,{saltar:CAMP.yaVista(C,id),alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:elegir})}
 function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,n,rep);NODO=n;REP=!!rep;
@@ -11545,7 +11551,7 @@ const limpia=()=>{T.forEach(clearTimeout);T=[]};
 
 /* ---------- música «Vigilia» ---------- */
 let AC=null,MG=null,lazo=null,osc=[];
-const opcSon=()=>{let son=true,vol=.7;try{const o=JSON.parse(localStorage.getItem("psn-rt-v1")||"{}");if(o&&o.son===false)son=false;if(o&&o.vol!=null)vol=Math.max(0,Math.min(100,+o.vol||0))/100}catch(e){}return{son,vol}};
+const opcSon=()=>{let son=true,vol=.7;try{const o=JSON.parse(localStorage.getItem("psn-rt-v1")||"{}");if(o&&o.son===false)son=false;const v=o&&o.mus!=null?o.mus:o&&o.vol;if(v!=null)vol=Math.max(0,Math.min(100,+v||0))/100}catch(e){}return{son,vol}};
 const nota=n=>440*Math.pow(2,(n-69)/12);
 function tono(f,t,d,tipo,vol,at,corte){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=tipo;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=corte||2400;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(at||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.1)}
@@ -11583,7 +11589,7 @@ function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remov
  luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
 function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
 /* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
-function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
+function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();try{SON.cine(false)}catch(e){}el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
  const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
  setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
 /* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
@@ -11591,7 +11597,7 @@ function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefa
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
 function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
  if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
- G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};
+ G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
  vez++;viva=false;capa=0;
  el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
   <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
@@ -11606,6 +11612,8 @@ return{show,salta,GUIONES};
 })();
 
 HUB.show();
+/* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */
+(()=>{const d=()=>{removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true);try{SON.despierta();SON.lugar(VIEW)}catch(e){}};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")

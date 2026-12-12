@@ -112,7 +112,7 @@ function ceremonias(){cola=[];const c=C();
  if(c.pendiente.etapa)cola.push({k:"eta",e:c.pendiente.etapa});
  siguiente(true)}
 function siguiente(inicio){const M=q(".muCer");const x=cola.shift();if(!x){M.hidden=true;M.innerHTML="";cabecera();trofeos();if(!inicio)orsen();return}const c=C();
- if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
+ if(x.k==="asc"){const L=Hc();quien=Math.max(0,L.indexOf(x.h));const v=VIG.heroe(x.h),r=VIG.asciende(v);if(r)typeof SON!=="undefined"&&SON.ui("sube");VIG.revisa(c,L.map(h=>VIG.heroe(h)),x.h.name,VIG.hoy());guarda();cabecera();
   M.innerHTML=`<div class="muCerIn"><small>Ceremonia de ascenso</small>${insignia(r,"muCerIns")}<b>${esc(VIG.D.RANGOS[r].n)}</b><i>${esc(x.h.name)}</i><p>${esc(MUROF.asciende[r].replace(/\{n\}/g,x.h.name))}</p>${tinta("sigue","A la orden")}</div>`;
   M.hidden=false;try{if(typeof RTA!=="undefined"&&RTA.fanfarria)RTA.fanfarria()}catch(e){}}
  else if(x.k==="tro"){const T=VIG.D.TROFEOS.find(t=>t.id===x.id);c.pendiente.trofeos=c.pendiente.trofeos.filter(i=>i!==x.id);guarda();trofeos();

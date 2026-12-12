@@ -24,7 +24,7 @@ const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.
 const CAJA='<svg viewBox="0 0 26 26" aria-hidden="true"><path class="ruCaj" d="M4 5c6-1.4 12-1.2 18-.4 1 6 .9 11.5 0 17.4-6 .9-12 1-17.6 0C3.3 16 3.2 10.5 4 5z"/><path class="ruAsp" d="M6.5 7c4 3.5 8 7.5 12.5 12.5M19.5 6.5c-4.5 4-8.5 8.5-13 13"/></svg>';
 function puerta(dentro,foco,quieto){const P=pon(`<div class="ruPerg${quieto?" quieto":""}"><img src="img/tienda/hoja.png" alt=""><div class="ruPergIn">${dentro}</div></div>`,foco,true);return P}
 /* ¿QUIÉN PARTE? d = {heroes:[{nombre,linea,datos,habil}], alElegir(i), alHub()} */
-function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
+function elegir(d){typeof SON!=="undefined"&&SON.ui("pergamino");const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">Elige al héroe de esta salida</div>
  ${d.heroes.length?"":`<p class="ruFell">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}<div class="ruHeroes">${d.heroes.map((h,i)=>`<button class="ruHer" type="button" data-i="${i}"><b>${esc(h.nombre)}</b><i>${esc(h.linea)}</i><small>${esc(h.datos)}</small>${h.habil?`<small>${esc(h.habil)}</small>`:""}</button>`).join("")}</div>
  <div class="ruPie"><button class="ruTinta" type="button" data-ru="hub">Volver a Varek's Hold</button></div>`,".ruHer");
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
@@ -32,7 +32,7 @@ function elegir(d){const P=puerta(`<h4>¿Quién parte?</h4><div class="ruFell">E
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
 /* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
    con una sola, sin fila. alCruzar(semilla, lleva, misión) */
-function preparar(d){let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
+function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
  const nomMis=n=>{const m=MS.find(x=>x.n===n);return m?"Misión "+m.n+" · "+m.nombre:"Más allá del Muro"};
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")

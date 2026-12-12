@@ -102,6 +102,7 @@ function PUERTA(on){const H=$("#hub"),X=$("#exped");H.classList.toggle("hbPuerta
 function NAV(t){
  try{hfSave()}catch(e){}   /* guarda los héroes antes de cambiar de pantalla */
  if(!VW[t]||t===VIEW)return;
+ if(typeof SON!=="undefined"){SON.lugar(t);if(VIEW==="hub"&&t!=="exped")SON.ui("puerta")}   /* el sonido de fondo de cada lugar (sonido.js) */
  const from=$(VW[VIEW]),to=$(VW[t]),M=VMOD();
  /* del hub a la Puerta y de la Puerta al hub: sin fundido, el hub no se mueve */
  if((VIEW==="hub"&&t==="exped")||(VIEW==="exped"&&t==="hub"&&to.classList.contains("hbPuerta"))){clearTimeout(swapT);
@@ -206,6 +207,8 @@ const HCDATA=%%HCDATA%%;
 %%BRECHA_JS%%
 %%INTRO_JS%%
 HUB.show();
+/* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */
+(()=>{const d=()=>{removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true);try{SON.despierta();SON.lugar(VIEW)}catch(e){}};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped")

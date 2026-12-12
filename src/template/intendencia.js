@@ -23,7 +23,7 @@ const TABS=[["fort","Fortificaciones",fort],["prov","Provisiones",prov],["ador",
 function capa(){let V=document.getElementById("intendV");if(V)return V;V=document.createElement("div");V.id="intendV";V.hidden=true;V.setAttribute("role","dialog");V.setAttribute("aria-label","La Intendencia del Muro");
  V.addEventListener("click",e=>{const b=e.target.closest("[data-in]");if(!b){if(e.target===V)cierra();return}const[k,id]=b.dataset.in.split(":");
   if(k==="tab"){tab=id;pide=""}else if(k==="compra")pide=id;else if(k==="no")pide="";
-  else if(k==="si"){const q=VIG.compra(VIGN.get(),id,o.hv?o.hv.rango:0,o.rangoCia);pide="";if(q.ok&&o.alCambiar)o.alCambiar()}
+  else if(k==="si"){const q=VIG.compra(VIGN.get(),id,o.hv?o.hv.rango:0,o.rangoCia);pide="";if(typeof SON!=="undefined"){if(q.ok)SON.ui("ceniza");else SON.ui("nopuede")}if(q.ok&&o.alCambiar)o.alCambiar()}
   else if(k==="usa"){VIG.usaAdorno(VIGN.get(),id);if(o.alCambiar)o.alCambiar()}
   else if(k==="cierra"){cierra();return}
   pinta()});

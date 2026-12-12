@@ -199,8 +199,8 @@ function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&
  const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)} (${+x.gold||0} de oro)</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)} (${+h.gold||0} de oro)</span>`:"";
  return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
-function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h))return;
- const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
+function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
+ const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
  if(typeof hfSave==="function")hfSave();ITEMS=null;
  const cs=q(".tdFilas"),y=cs?cs.scrollTop:0;cat();const c2=q(".tdFilas");if(c2)c2.scrollTop=y;

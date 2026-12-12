@@ -42,14 +42,14 @@ function cronica(L){const c=L.cronica,E=VIG.D.ETAPAS,i=VIG.etapa(c.acum),s=E[i+1
  <li><b>${horas(c.seg)}</b><span>de guardia</span></li><li><b>${c.ceniza}</b><span>ceniza ganada</span></li><li><b>${c.ordenes}</b><span>órdenes cumplidas</span></li></ul>`}
 const PINTA={marcas,compania,partes,ordenes,trofeos,memorial,cronica};
 function capa(){let V=document.getElementById("libroV");if(V)return V;V=document.createElement("div");V.id="libroV";V.hidden=true;V.setAttribute("role","dialog");V.setAttribute("aria-modal","true");V.setAttribute("aria-label","El libro de la vigilia");
- V.addEventListener("click",e=>{const c=e.target.closest("[data-lb]");if(c){const k=c.dataset.lb;if(k==="cierra")cierra();else{cap=k;pinta()}return}if(e.target===V)cierra()});
+ V.addEventListener("click",e=>{const c=e.target.closest("[data-lb]");if(c){const k=c.dataset.lb;if(k==="cierra")cierra();else{if(k!==cap)typeof SON!=="undefined"&&SON.ui("pagina");cap=k;pinta()}return}if(e.target===V)cierra()});
  V.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();cierra()}});document.body.appendChild(V);return V}
 function pinta(){const V=capa(),C=VIGN.get(),t=(C.usa.tapas||"tapas-negro").replace("tapas-","");
  V.innerHTML=`<div class="lbLibro" data-tapa="${t}"><div class="lbCintas">${CAP.map(([k,n])=>`<button type="button" class="lbCinta${k===cap?" on":""}" data-lb="${k}">${n}</button>`).join("")}</div>
  <div class="lbPag"><div class="lbTxt"><div class="lbCol"><div class="lbTit"><small>El libro de la vigilia</small><b>${CAP.find(c=>c[0]===cap)[1]}</b></div>${PINTA[cap](C.libro)}</div></div></div>
  <button type="button" class="lbCierra" data-lb="cierra">Cerrar el libro</button></div>`;
  const b=V.querySelector(".lbCinta.on");if(b)b.focus({preventScroll:true})}
-function abre(k){ant=document.activeElement;if(k&&PINTA[k])cap=k;const V=capa();pinta();V.hidden=false}
+function abre(k){typeof SON!=="undefined"&&SON.ui("libro");ant=document.activeElement;if(k&&PINTA[k])cap=k;const V=capa();pinta();V.hidden=false}
 function cierra(){const V=document.getElementById("libroV");if(!V||V.hidden)return;V.hidden=true;V.innerHTML="";try{if(ant&&ant.focus)ant.focus({preventScroll:true})}catch(e){}}
 return{abre,cierra};
 })();

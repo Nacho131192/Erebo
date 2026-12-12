@@ -230,7 +230,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
+    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };

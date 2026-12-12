@@ -57,7 +57,7 @@ const limpia=()=>{T.forEach(clearTimeout);T=[]};
 
 /* ---------- música «Vigilia» ---------- */
 let AC=null,MG=null,lazo=null,osc=[];
-const opcSon=()=>{let son=true,vol=.7;try{const o=JSON.parse(localStorage.getItem("psn-rt-v1")||"{}");if(o&&o.son===false)son=false;if(o&&o.vol!=null)vol=Math.max(0,Math.min(100,+o.vol||0))/100}catch(e){}return{son,vol}};
+const opcSon=()=>{let son=true,vol=.7;try{const o=JSON.parse(localStorage.getItem("psn-rt-v1")||"{}");if(o&&o.son===false)son=false;const v=o&&o.mus!=null?o.mus:o&&o.vol;if(v!=null)vol=Math.max(0,Math.min(100,+v||0))/100}catch(e){}return{son,vol}};
 const nota=n=>440*Math.pow(2,(n-69)/12);
 function tono(f,t,d,tipo,vol,at,corte){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=tipo;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=corte||2400;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(at||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.1)}
@@ -95,7 +95,7 @@ function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remov
  luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
 function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
 /* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
-function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
+function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();try{SON.cine(false)}catch(e){}el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
  const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
  setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
 /* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
@@ -103,7 +103,7 @@ function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefa
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
 function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
  if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
- G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};
+ G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
  vez++;viva=false;capa=0;
  el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
   <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
