@@ -1,5 +1,7 @@
 # Motor en tiempo real de Érebo · estado del trabajo
 
+> **26-12-2026: combate asistido, luz, mando, carga y Heraldo pintado** → `docs/notas/combate-asistido.md`. Donde este documento hable de atacar con la barra espaciadora, es el combate clásico.
+>
 > **Actualizado: 2026-12-04.** Fases 0 a 7 hechas y subidas a GitHub (`efecaf8`); fases 8 y 9 sin empezar.
 > Este documento es la **foto de dónde estamos**: qué incluye cada fase, cuáles están hechas, qué hay programado y qué ha decidido Nacho.
 >
