@@ -330,6 +330,9 @@ const RTR={
   {id:"cadena",n:"Cadena de nombres",desc:"Un nombre borrado tira del siguiente.",txt:"Si un golpe fuerte deshace a un Borrado, el siguiente golpe también es fuerte.",nuevo:1,max:1,raro:1}]},
  /* COMBATE ASISTIDO (2026-12-26; decidido por Nacho el 2026-12-25 en dos pruebas jugables). Solo cuenta con la opción «Combate: asistido»: lo lee
     rt-nuevo.js (RTN). Con el clásico nada de esto se usa. DE LA CASA. */
+/* EL HERALDO PINTADO (2026-12-26). Es una hoja NUEVA (tools/pinta-combate.py), no la que Nacho rechazó el 12-12-2026 por el movimiento. Falta que la vea:
+   si tampoco le vale, con false vuelve el Heraldo dibujado por código y no cambia nada más */
+HERALDO_PINTADO:true,
  NUEVO:{
   esquiva:{cargas:1,rec:1.2,dist:150,dura:.18,gracia:.07,guarda:.15},   /* rec: segundos por carga · dist: lo que avanza · gracia: intocable un poco más de lo que dura · guarda: la pulsación hecha un poco antes de tiempo no se pierde */
   justa:{t:.14,k:2},              /* al golpe le queda esto o menos para caer · el siguiente golpe del héroe hace × k */

@@ -387,7 +387,8 @@ function puntos(sem,m,R,v,anc,extra){
   for(let t=0;t<600;t++){const p=pts[Math.floor(az()*pts.length)];if(r&&abierto(R,v,p[0],p[1],r+30)<.75)continue;usados.push(p);return p}
   const p=pts[Math.floor(az()*pts.length)];usados.push(p);return p},toma=hazToma(flujo(sem,"puntos"));
  /* para «llegar lejos»: entre el 15 % de puntos más alejados del inicio */
- const lejanos=pts.slice().sort((a,b)=>Math.hypot(b[0]-m.inicio[0],b[1]-m.inicio[1])-Math.hypot(a[0]-m.inicio[0],a[1]-m.inicio[1])).slice(0,Math.max(10,pts.length*.15|0));
+ /* 2026-12-26: las distancias se calculan una vez y no en cada comparación (era dos tercios de lo que tardaba en hacerse una zona). Sale el mismo orden */
+ const lejanos=pts.map((p,i)=>[Math.hypot(p[0]-m.inicio[0],p[1]-m.inicio[1]),i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(10,pts.length*.15|0)).map(q=>pts[q[1]]);
  /* el punto con hueco (como los de pts) más cercano a (x,y), buscando en cuadros cada vez más anchos */
  const hueco=(i,j)=>{if(i<3||j<3||i>=R.cw-3||j>=R.ch-3)return 0;for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++)if(!v[(j+dj)*R.cw+i+di])return 0;return 1};
  const cerca=(x,y)=>{const i0=Math.floor(x/RES),j0=Math.floor(y/RES);for(let k=0;k<120;k++){let mej=null,md=1e9;

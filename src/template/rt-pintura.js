@@ -95,7 +95,7 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
   for(const o of m.objetivos||[]){if(o.asp==="estandarte"){pon(o.piezaE||"estandarte");pon("mastil")}for(const p of[o.pieza,o.piezaHecha].concat(o.piezas||[]))if(p){pon(OBJ_P[p]?p:null);pon(OBJ_P[p]&&OBJ_P[p][1])}}
   for(const k in m.encargos||{})if(ENC[k])pon(ENC[k][0]);const t=JSON.stringify([m.oleadas,m.guardias,m.objetivos,m.apariciones,m.portador]);
   for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");
-  if(m.jefe||m.brecha){pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja")}
+  if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja")}
  return[...S]}
 function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"]);for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
  sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
@@ -391,7 +391,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
-  if(b.jefe&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});

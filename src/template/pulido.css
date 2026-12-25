@@ -68,7 +68,7 @@ html{scrollbar-gutter:auto}
 #exped .rtOpc>.rtEl{margin-top:calc(var(--u)*.4)}
 
 /* 10 · ficha del héroe: el valor de «Cuerpo a cuerpo» se salía de la columna */
-#tab .tbAt b,#tab .tbAtr b{min-width:0}
+#tab .fhLed b{min-width:0;white-space:normal;text-align:right}#tab .fhLed span{flex:none}#tab .fhLed i{min-width:10px}
 
 /* 11 · mando: el control elegido se tiene que ver desde el sofá */
 .mando-foco{outline:3px solid #d9b86c!important;outline-offset:4px!important;border-radius:6px}

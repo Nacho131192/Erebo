@@ -2,9 +2,9 @@
 
 Entrada: láminas sueltas sobre papel blanco, pintadas con Pollinations (flux.2-klein-4b; tools/pinta-combate.py). Son bocetos: van a
 assets/pruebas/combate/ y NO se suben. Salida, lo único que va al juego:
-  src/img/rt/heraldo-hoja.png            13 celdas de 330 x 300, mirando a la IZQUIERDA:
+  src/img/rt/heraldo-hoja.png            14 celdas de 540 x 520, mirando a la IZQUIERDA:
       0-2 reposo · 3-6 anda · 7 alza la hoz · 8 siega · 9 remata · 10 conjura · 11 Silencio · 12-13 quebrado
-  src/img/rt/tirador-hoja.png            8 celdas de 200 x 264, mirando a la IZQUIERDA: 0 quieto · 1-4 anda · 5 tensa · 6 suelta · 7 baja el arco
+  src/img/rt/tirador-hoja.png            8 celdas de 400 x 528, mirando a la IZQUIERDA: 0 quieto · 1-4 anda · 5 tensa · 6 suelta · 7 baja el arco
   src/img/rt/heroes/esquiva.png          12 celdas de 390 x 264 (el orden de ESQ_FIG en rt-pintura.js), mirando a la DERECHA
   src/img/rt/ef-tajo.png · ef-estallido.png · ef-bruma.png   pinceladas (negro con transparencia)
 
