@@ -1,0 +1,33 @@
+# Pruebas en cada subida (2026-12-26). La lógica y los recursos, sin instalar nada; el humo abre el juego de verdad en Chromium.
+name: Pruebas
+on:
+  push:
+    branches: [main, "aaa/**"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  logica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/pruebas.mjs
+  humo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/humo.mjs --fotos capturas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturas, path: capturas, retention-days: 7 }
