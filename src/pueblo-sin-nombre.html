@@ -10233,7 +10233,8 @@ const RUTA_DE={"fig-paladin":"heroes/paladin.png","figp-paladin":"heroes/paladin
 const CLAVES=Object.keys(RUTA_DE).filter(k=>k!=="olvido"),IMPRES=["fig-paladin","borrado","fin","mancha","s0","s1","s2","s3"];   /* sin estas no se puede pintar: se cae a los dibujos de reserva */
 const rutaDe=k=>{const f=/^fig([pi]?)-(.+)$/.exec(k);return RUTA_DE[k]||(f?"heroes/"+f[2]+({p:"-proy",i:"-imp"}[f[1]]||"")+".png":k.startsWith("su-")?"suelos/"+k.slice(3)+".jpg":k.endsWith("-hoja")?k+".png":"piezas/"+k+".png")};
 const conSombraDe=k=>!/^(su-|s\d$|fig[pi]-|fin$|mancha$|olvido$|tajo$|estallido$|bruma$|circulo$)/.test(k);
-function trae(k,prisa){if(PED[k])return;PED[k]=1;prisa?COLA.unshift(k):COLA.push(k);bombea()}
+function trae(k,prisa){if(PED[k]){const i=prisa&&PED[k]===1?COLA.indexOf(k):-1;if(i>0){COLA.splice(i,1);COLA.unshift(k)}return}   /* si ya esperaba turno y ahora corre prisa, pasa delante */
+ PED[k]=1;prisa?COLA.unshift(k):COLA.push(k);bombea()}
 function bombea(){while(volando<6&&COLA.length){const k=COLA.shift(),base=DIR+rutaDe(k),L=[base.replace(/\.(png|jpg)$/,".webp"),base,base+"?r=1",base+"?r=2"];volando++;let n=0,reloj=0,ya=false;
   const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono);PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
   const va=()=>{const im=new Image();clearTimeout(reloj);reloj=setTimeout(otra,9000);function otra(){im.onload=im.onerror=null;if(ya)return;if(++n<L.length)setTimeout(va,120*n);else acaba(null)}im.onload=()=>acaba(im);im.onerror=otra;im.src=L[n]};va()}}
@@ -10250,8 +10251,8 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
  return[...S]}
 function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"]);for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
  sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
-/* al entrar en el pueblo: lo de siempre, por adelantado y sin estorbar */
-function adelanta(){if(estado===0)prepara(null,{soloBase:1})}
+/* al entrar en el pueblo: lo de siempre y, detrás, el decorado, los enemigos y las figuras de la compañía, para que la salida no espere. Con «ahorro de datos» en el navegador, solo lo de siempre */
+function adelanta(heroes){if(estado!==0)return;const poco=navigator.connection&&navigator.connection.saveData;prepara(null,poco?{soloBase:1}:null);if(!poco)for(const f of new Set((heroes||[]).map(figDe)))pideFig(f)}
 const carga=()=>{const n=NEC.length;return estado===2?1:n?NEC.filter(k=>PED[k]>1).length/n:0};
 function listo(){if(estado===0)prepara(null);return estado===2}
 
@@ -12287,7 +12288,7 @@ return{show,salta,GUIONES};
 
 HUB.show();COFRE.ensena();
 /* 2026-12-26: las láminas del combate se van trayendo mientras se está en el pueblo, para que la primera salida no espere */
-setTimeout(()=>{try{RTP.adelanta()}catch(e){}},2500);
+setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 /* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */
 (()=>{const d=()=>{try{SON.despierta();SON.lugar(VIEW);if(SON.depura().estado!=="running")return}catch(e){return}removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true)};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();   /* Escape no cuenta como gesto: se reintenta en cada gesto hasta que el audio arranca */
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
