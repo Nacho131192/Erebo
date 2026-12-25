@@ -59,7 +59,7 @@ function unidad(est,t,incluye){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=in
 function libre(est,x,y,ux,uy,d){for(let s=d;s>8;s-=8)if(!RTC.tapado(est,x+ux*s,y+uy*s))return[x+ux*s,y+uy*s];return[x,y]}
 const onda=(est,x,y,r,tono)=>RTC.fx(est,{tipo:"onda",x,y,r,tono,m:160,v:1,dura:.6});
 function aplica(est,d){const h=est.heroe,c=est.cons,C=RTR.COMBATE,HB=RTR.HABIL,P=C.pulgada,dur=(d.rondas||1)*HB.ronda*RTB.duraCons(est);   /* árbol: Estómago de hierro */
- const ux=Math.cos(h.ang),uy=Math.sin(h.ang);
+ const mir=est.nuevo&&h.angMov!=null?h.angMov:h.ang,ux=Math.cos(mir),uy=Math.sin(mir);   /* combate asistido: mira al enemigo, así que salta hacia donde camina */
  switch(d.k){
   case"mejora":c.buffs.push({t:dur,ac:d.ac||0,esq:d.esq||0,vel:d.vel||0,alc:d.masAlc||0});onda(est,h.x,h.y,60,d.tono);return true;
   case"vino":c.vino=dur;c.bajas0=est.bajas;onda(est,h.x,h.y,60,d.tono);return true;

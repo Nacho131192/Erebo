@@ -57,7 +57,8 @@ function rutas(est){const g=est.ia.rj,{cols,fil,bloq,dist,md,mi}=g;dist.fill(LEJ
 /* VIDA DE UN BORRADO (2026-12-11): la de su ficha, en puntos (RTR.BORRADOS), por la amenaza de la ruta o la oleada de la Brecha (est.kVida).
    Con el arma inicial: Acechador 1 golpe, Errante 2, Capataz 5; desde el segundo grado de amenaza (+30 %) el Errante ya pide 3. */
 const vidaB=(est,B)=>Math.round(B.vida*(est.kVida||1)*10)/10;
-function crea(est,tipo,x,y){const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=est.borrados;
+function crea(est,tipo,x,y){if(est.nuevo)tipo=RTN.tipo(est,tipo);   /* combate asistido: parte de los Errantes son tiradores */
+ const B=RTR.BORRADOS[tipo]||RTR.BORRADOS.errante,e=est.borrados;
  if(e.length>=RTR.APARICION.tope)return null;
  const b={tipo,asp:B.asp,x,y,px:x,py:y,vx:0,vy:0,ang:Math.atan2(est.heroe.y-y,est.heroe.x-x),r:B.radio,esc:B.esc,peso:B.peso,vel:B.vel*(.92+est.azar()*.16),
   sem:1+(est.ia.cuenta++*17)%9973,nace:RTR.APARICION.dura,brote:1,ux:0,uy:0,tap:0,fren:0,
@@ -162,12 +163,13 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
     if(s>P&&![[0,0],[e.r,0],[-e.r,0],[0,e.r],[0,-e.r]].some(o=>RTC.tapado(est,tx+o[0],ty+o[1]))){
      RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:e.r+10,tono:"#4b3a6e",m:120,v:1,dura:.45});RTC.fx(est,{tipo:"onda",x:tx,y:ty,r:e.r+16,tono:"#4b3a6e",m:120,v:1,dura:.55});
      e.x=e.px=tx;e.y=e.py=ty;e.vx=e.vy=0;e.lento=K.etereoDura;e.et=K.etereoCada[0]+est.azar()*(K.etereoCada[1]-K.etereoCada[0]);continue}}}
-  if(dh<e.r+h.r+I.contacto)v=0;                                   /* ya le ha alcanzado: se queda a su lado */
+  if(e.prep>0||e.roto>0||dh<e.r+h.r+I.contacto+(e.guarda||0))v=0;                                   /* ya le ha alcanzado: se queda a su lado */
   else if(dh>CASILLA*1.6&&!(dh<I.vista&&despejado(g,e.x,e.y,h.x,h.y,dh))){   /* si le ve en línea recta, va derecho; si no, por el mapa de rutas */const ci=casilla(g,e.x,e.y),cx=ci%cols,cy=(ci/cols)|0,mio=bloq[ci];let mej=mio?LEJOS:dist[ci],bj=-1;
    for(let q=0;q<8;q++){const nx=cx+DX[q],ny=cy+DY[q];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
   /* campaña · los vigías del camino (2026-12-12): vigilan quietos y, si el héroe se acerca a menos de «huye», escapan en línea contraria */
+  if(e.tipo==="tirador"&&est.nuevo){const R=RTN.mueve(est,e,dh,hx/dh,hy/dh);if(R){ux=R[0];uy=R[1];v=e.vel*R[2]}}   /* combate asistido: guarda la distancia */
   if(e.huye){if(dh<e.huye){ux=-hx/dh;uy=-hy/dh;v=e.vel*RTR.IA.huye}else v=0}
   /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;

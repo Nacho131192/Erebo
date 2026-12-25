@@ -71,7 +71,7 @@ const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5]},
    La vista (expedicion.js) ve est.dones.oferta, pausa y enseña la hoja; al elegir llama a RTO.elige. */
 function ofrece(est){const D=est.dones,R=RTR.DONES;if(!D||!R||D.oferta||D.cola<=0)return;if(est.sinDones){D.cola=0;return}   /* ruta: zona repetida, sin dones */
  const h=est.heroe,veces=id=>D.tiene.filter(x=>x===id).length,
-  libres=R.L.filter(d=>!(est.vetaDon&&est.vetaDon[d.id])&&veces(d.id)<(d.max||R.maxVeces||1)&&!lleno(h,d.id)&&(d.sirve!=="poder"||h.pwMax>0)&&(d.sirve!=="habil"||(h.todas||[]).some(s=>s.d.rec>0)));   /* se repiten hasta maxVeces; los de Poder y habilidad, solo a quien los usa */
+  libres=R.L.filter(d=>(!d.nuevo||est.nuevo)&&!(est.vetaDon&&est.vetaDon[d.id])&&veces(d.id)<(d.max||R.maxVeces||1)&&!lleno(h,d.id)&&(d.sirve!=="poder"||h.pwMax>0)&&(d.sirve!=="habil"||(h.todas||[]).some(s=>s.d.rec>0)));   /* se repiten hasta maxVeces; los de Poder y habilidad, solo a quien los usa */
  if(!libres.length){D.cola=0;return}D.cola--;
  const n=est.donesN||R.n||3,kr=1-.15*RTB.raro(est);D.oferta=libres.map(d=>[est.azar()*(d.raro?kr:1),d])   /* siempre 3, sin excepción (Nacho, 2026-12-10: «Cuarta opción» ya no suma) · árbol: Buen ojo para los dones */.sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1].id);D.ver++}
 /* aplica el don elegido: suma «pct» de la estadística BASE (no de lo que ya lleva sumado). Cada vez que se repite suma otra vez */
