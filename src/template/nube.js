@@ -47,9 +47,10 @@ function init(){if(!window.supabase||sb)return;
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>sesion(s),0)});
  sb.auth.getSession().then(({data})=>sesion(data&&data.session));
  avisa()}
-(function cargar(){if(!/^https?:$/.test(location.protocol))return;if(window.supabase){init();return}
- const s=document.createElement("script");s.src=LIB;s.integrity=SRI;s.crossOrigin="anonymous";s.async=true;s.onload=init;
- s.onerror=()=>{msg("Sin conexión con el servidor: los héroes se guardan solo en este navegador.");avisa()};document.head.appendChild(s)})();
+/* 2026-12-26: la biblioteca va en el proyecto (src/lib/supabase.js, la del paquete oficial de npm); jsDelivr queda de reserva */
+(function cargar(otro){if(!/^https?:$/.test(location.protocol))return;if(window.supabase){init();return}
+ const s=document.createElement("script");if(!otro)s.src="lib/supabase.js";else{s.src=LIB;s.integrity=SRI;s.crossOrigin="anonymous"}s.async=true;s.onload=init;
+ s.onerror=()=>{if(!otro){cargar(true);return}msg("Sin conexión con el servidor: los héroes se guardan solo en este navegador.");avisa()};document.head.appendChild(s)})();
 addEventListener("visibilitychange",()=>{if(document.hidden)ahora()});
 /* Usuario: 3-20 letras sin tilde, números, punto, guion o guion bajo; sin distinguir mayúsculas. */
 const USU=/^[a-z0-9._-]{3,20}$/;
