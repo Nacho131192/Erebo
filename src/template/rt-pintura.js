@@ -26,7 +26,8 @@ const LUZ={dx:.62,dy:.4,tono:"#161c27",alfa:.34}
 const OPC={dalt:0,contraste:0,quieto:0,figura:"paladin"};   /* figura: cuál de los diez héroes se pinta (FIG, más abajo); lo pone expedicion.js con RTP.figura(héroe) */
 const ROJO=()=>OPC.dalt?"#1f5fa8":"#8a1c12";
 /* tamaños, en unidades de mundo */
-const TAM={heroe:84,borrado:88,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
+const MARGEN=[60,150];   /* cuánto se asoma la cámara por arriba y por abajo del mapa, en unidades de mundo */
+const TAM={heroe:84,borrado:88,heraldo:196,cofre:58,estandarte:92,salida:176,fragmento:36,casa:1.5};
 const ENC={cajon:["cajon",56],gato:["gato",42],sinfirma:["marca",52],hongos:["hongos",46],faroles:["farol",70],pesas:["pesa",42],
  /* 2026-12-06: encargos rehechos y nuevos (piezas de assets/pruebas/de3, en ENCARGO). Si alguna no carga se ve «fragmento» o «marca». */
  red:["red",60],huesped:["llave",36],carga:["caja",54],aceite:["brasero",58],nombres:["lapida-nombre",56],banderines:["banderin",62],rastro:["pisada",44],
@@ -61,27 +62,47 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
  "casa-teja","casa-entramado","cobertizo"].concat(Object.keys(DECO),ENCARGO,CASAS_PUEBLO).filter((p,i,A)=>A.indexOf(p)===i);   /* sin repetidos */
 /* LA CAMPAÑA (2026-12-12): piezas de los objetivos nuevos y del pueblo. Se piden aparte y, si aún no están pintadas (Tarea 2 del plan: Nacho las elige
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
-const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
+const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"],
+ /* hojas con su propia rejilla (tools/monta-combate.py), mirando a la izquierda: celda, punto de apoyo y cuánto mide la figura en la hoja */
+ HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:540,ch:520,x:310,y:512,alto:393}},
+ ESQ_FIG=["paladin","orco","enana","saurio","elfa","rata","druida","mago","demonio","brujo","cuervo","forjado"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
  "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
-function pide(){estado=1;const L={"fig-paladin":"heroes/paladin.png","figp-paladin":"heroes/paladin-proy.png","figi-paladin":"heroes/paladin-imp.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg"};
- for(const p of PIEZAS)L[p]="piezas/"+p+".png";for(const n of SUELOS)for(const i of[1,2])L["su-"+n+"-"+i]="suelos/"+n+"-"+i+".jpg";faltan=Object.keys(L).length;
- /* de una en una y con reintentos: un servidor sencillo corta la conexión si se le piden treinta imágenes a la vez */
- const K=Object.keys(L);let i=0;const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
-  const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+L[k]}};
-   im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)prepara();sig()};im.onerror=otra;reloj=setTimeout(otra,9000);   /* si se queda colgada, se vuelve a pedir */
-   im.src=DIR+L[k]+(n?"?r="+n:"")};va()};
- for(let q=0;q<3;q++)sig();
- /* las opcionales, sin reintentos ni error: si falta una, se usa su reserva */
- {const im=new Image();im.onload=()=>{I.olvido=im};im.src=DIR+"olvido.jpg"}   /* la textura del Olvido negro (misión 2); si falta, se pinta la ceniza oscurecida */
- for(const p of HOJAS_E){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+p+".png"}
- for(const p of OPCIONALES){const im=new Image();im.onload=()=>{I[p]=im;try{SIL[p]=tenida(im,LUZ.tono)}catch(e){delete I[p]}};im.src=DIR+"piezas/"+p+".png"}}
-function prepara(){try{for(const k of["fig-paladin","borrado"].concat(PIEZAS.filter(p=>p!=="circulo")))SIL[k]=tenida(I[k],LUZ.tono);claro=tenida(I.borrado,"#e6e9ec");sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e)}}
-function listo(){if(estado===0)pide();return estado===2}
+/* CARGA (rehecha el 2026-12-26). Antes se pedían las 180 láminas (50 MB) antes de pintar la primera y, mientras tanto, se jugaba con los dibujos de reserva.
+   Ahora: (a) cada lámina se pide en su copia ligera .webp y, si falta, en el original (tools/optimiza-imagenes.py); (b) solo se espera a las que usa el
+   mapa (prepara); el resto se trae después, sin prisa; (c) expedicion.js no deja empezar hasta que listo() es verdad y enseña cuánto falta (carga).
+   PED[k]: 1 pidiéndose · 2 lista · 3 no hay. NEC = las que hacen falta ahora mismo. */
+const PED={},COLA=[];let NEC=[],volando=0,sinPrisa=[];
+const RUTA_DE={"fig-paladin":"heroes/paladin.png","figp-paladin":"heroes/paladin-proy.png","figi-paladin":"heroes/paladin-imp.png",borrado:"borrado-hoja.png",fin:"borrado-fin.png",mancha:"mancha.png",
+ s0:"suelo-a.jpg",s1:"suelo-a2.jpg",s2:"suelo-a3.jpg",s3:"suelo-a4.jpg",olvido:"olvido.jpg",esquiva:"heroes/esquiva.png",tajo:"ef-tajo.png",estallido:"ef-estallido.png",bruma:"ef-bruma.png"};
+const CLAVES=Object.keys(RUTA_DE).filter(k=>k!=="olvido"),IMPRES=["fig-paladin","borrado","fin","mancha","s0","s1","s2","s3"];   /* sin estas no se puede pintar: se cae a los dibujos de reserva */
+const rutaDe=k=>{const f=/^fig([pi]?)-(.+)$/.exec(k);return RUTA_DE[k]||(f?"heroes/"+f[2]+({p:"-proy",i:"-imp"}[f[1]]||"")+".png":k.startsWith("su-")?"suelos/"+k.slice(3)+".jpg":k.endsWith("-hoja")?k+".png":"piezas/"+k+".png")};
+const conSombraDe=k=>!/^(su-|s\d$|fig[pi]-|fin$|mancha$|olvido$|tajo$|estallido$|bruma$|circulo$)/.test(k);
+function trae(k,prisa){if(PED[k])return;PED[k]=1;prisa?COLA.unshift(k):COLA.push(k);bombea()}
+function bombea(){while(volando<6&&COLA.length){const k=COLA.shift(),base=DIR+rutaDe(k),L=[base.replace(/\.(png|jpg)$/,".webp"),base,base+"?r=1",base+"?r=2"];volando++;let n=0,reloj=0,ya=false;
+  const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono);PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
+  const va=()=>{const im=new Image();clearTimeout(reloj);reloj=setTimeout(otra,9000);function otra(){im.onload=im.onerror=null;if(ya)return;if(++n<L.length)setTimeout(va,120*n);else acaba(null)}im.onload=()=>acaba(im);im.onerror=otra;im.src=L[n]};va()}}
+/* ¿están ya las que hacen falta? Entonces se monta el suelo y se puede pintar; después, a por el resto */
+function mira(){if(estado!==1||NEC.some(k=>PED[k]===1))return;try{if(!claro)claro=tenida(I.borrado,"#e6e9ec");if(!sup)sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e);return}
+ const L=sinPrisa;sinPrisa=[];L.forEach(k=>trae(k))}
+/* las que usa un mapa: casas, decorado, suelos, objetivos, cofres, enemigos y jefe. Sin mapa, solo las de siempre */
+function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","salida","fragmento","marca"].forEach(pon);
+ if(m){for(const w of m.muros||[])pon(w[4]);for(const o of m.obstaculos||[])pon(o.pieza);const Z=m.suelo;if(Z)Z.tipos.forEach((n,i)=>{if(Z.c.includes(i)){pon("su-"+n+"-1");pon("su-"+n+"-2")}});
+  for(const o of m.objetivos||[]){if(o.asp==="estandarte"){pon(o.piezaE||"estandarte");pon("mastil")}for(const p of[o.pieza,o.piezaHecha].concat(o.piezas||[]))if(p){pon(OBJ_P[p]?p:null);pon(OBJ_P[p]&&OBJ_P[p][1])}}
+  for(const k in m.encargos||{})if(ENC[k])pon(ENC[k][0]);const t=JSON.stringify([m.oleadas,m.guardias,m.objetivos,m.apariciones,m.portador]);
+  for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");
+  if(m.jefe||m.brecha){pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja")}
+ return[...S]}
+function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"]);for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
+ sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
+/* al entrar en el pueblo: lo de siempre, por adelantado y sin estorbar */
+function adelanta(){if(estado===0)prepara(null,{soloBase:1})}
+const carga=()=>{const n=NEC.length;return estado===2?1:n?NEC.filter(k=>PED[k]>1).length/n:0};
+function listo(){if(estado===0)prepara(null);return estado===2}
 
 /* ---------- suelo: cuatro baldosas de papel frío, mezcladas ---------- */
 /* En cada bloque de 2 x 2 entran las cuatro, en un orden distinto; cada una va girada 0, 90, 180 o 270 grados y a veces volteada, y se pinta un poco más
@@ -101,10 +122,14 @@ const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m
 /* una imagen con su sombra: primero la silueta tumbada hacia atrás y a la derecha, después la imagen. (x,y) = punto del suelo, ya en pantalla */
 function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
  if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
-function pieza(k,x,y,ancho,pie){const im=I[k],w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h))}
+function pieza(k,x,y,ancho,pie){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h))}
 /* una celda de una hoja de fotogramas; «esp» = reflejada */
 function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
+/* una celda de una hoja con rejilla propia (el tirador y el Heraldo). «claro»: la silueta clara del destello al recibir un golpe, hecha la primera vez */
+const CLARO={};
+function celdaM(hoja,col,x,y,alto,esp,alfa,destello){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*M.cw,0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
+ conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
 /* LOS DOCE HÉROES DE NACHO (2026-12-09: diez y, el mismo día, el bardo y el guerrero; antes solo el paladín, 2026-12-07, y el brujo de los Elfos oscuros, 2026-12-04).
@@ -137,12 +162,11 @@ const FIG_CLASE={"Paladín":"paladin","Bárbaro":"orco","Clérigo":"enana","Monj
 const figDe=h=>h&&FIG[h.fig]?h.fig:FIG_CLASE[h&&h.prof]||"paladin";
 const HC_={cw:390,ax:165,k:1.16,cuerpo:[9,10,11,12,13],dist:[15,16,17,18],car:[19,20,21,22],rep:[0,0,0,0,1,1,1,2,2,2,2,3,3,3]};   /* rep: 4, 3, 4 y 3 tiempos */
 /* la hoja de un héroe se pide al elegirlo (no todas al entrar: son casi 1 MB cada una); mientras llega, se pinta la del paladín, que siempre se carga */
-const PIDE={};
-function pideFig(id){if(I["fig-"+id]||PIDE[id])return;PIDE[id]=1;let n=0;const va=(k,f,fin)=>{const im=new Image();im.onload=()=>{I[k]=im;fin&&fin(im)};im.onerror=()=>{if(++n<5)setTimeout(()=>va(k,f,fin),400*n)};im.src=DIR+"heroes/"+f+(n?"?r="+n:"")};
- va("fig-"+id,id+".png",im=>{SIL["fig-"+id]=tenida(im,LUZ.tono)});va("figp-"+id,id+"-proy.png");va("figi-"+id,id+"-imp.png")}
+function pideFig(id){for(const q of["fig-","figp-","figi-"])trae(q+id,true)}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
 /* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
 function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
+ if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);c.drawImage(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
  const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
@@ -177,9 +201,19 @@ function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1
  if(b.dAnda){if(b.dV<12)b.dAnda=0}else if(b.dV>30)b.dAnda=1;
  if(b.dDir==null)b.dDir=dir8(b.ang);else{let q=b.ang-b.dDir*Math.PI/4;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)>Math.PI/8+.21)b.dDir=dir8(b.ang)}
  const d=b.dDir;
+ if(b.tipo==="tirador"&&I["tirador-hoja"]&&SIL["tirador-hoja"]){const mr=b.dDir;if(b.dEsp==null)b.dEsp=0;const cx=Math.cos(b.prep>0||b.emb>0?b.ang:mr*Math.PI/4);if(cx>.3)b.dEsp=1;else if(cx<-.3)b.dEsp=0;
+  const cT=b.prep>0?5:b.emb>0?6:b.cd>1.9?7:b.dAnda?1+((Math.floor(b.dPaso)%4)+4)%4:0;celdaM("tirador-hoja",cT,x,y,al,b.dEsp,b.brote>0?Math.max(.05,1-b.brote):null,b.gol);return}
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
+ else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
  celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+/* EL HERALDO (2026-12-26): pintado por fin, con el diseño que ya tenía en la ficha de la misión. Celdas: 0-2 reposo · 3-6 anda · 7 alza la hoz · 8 siega ·
+   9 remata · 10 conjura · 11 Silencio · 12-13 quebrado. Qué hace lo dicen sus avisos (rt-jefe.js); si la hoja no está, se pinta el de reserva (rt-dibujo.js) */
+const ANDA_H=[3,4,5,6],REPOSO_H=[0,1,2,1];
+function heraldoFig(est,e,x,y,t){const B=est.jefe,v=Math.hypot(e.x-e.px,e.y-e.py)*30,dt=e.dT==null?0:Math.max(0,Math.min(.2,t-e.dT));e.dT=t;e.dV=(e.dV||0)+(v-(e.dV||0))*(1-Math.exp(-dt*8));e.dPaso=(e.dPaso||0)+v*dt/30;
+ const cx=Math.cos(e.ang);if(cx>.2)e.dEsp=1;else if(cx<-.2)e.dEsp=0;const av=B&&B.accion?(est.avisos||[]).find(a=>!a.de):null;if(av)e.dQue=av.que;
+ const col=e.roto>0?12+Math.floor(t*2.5)%2:av?(av.que==="hoz"?7:av.que==="silencio"?11:10):e.golpe>.45?8:e.golpe>0||B&&B.accion&&e.dQue==="hoz"?9:B&&B.accion?10:e.dV>14?ANDA_H[Math.floor(e.dPaso)%4]:REPOSO_H[Math.floor(t*3)%4];
+ celdaM("heraldo-hoja",col,x,y,TAM.heraldo,e.dEsp||0,e.brote>0?Math.max(.05,1-e.brote):null,e.gol)}
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
 const MU={e:.49,cara:.42,lomo:.2,ci:150,cd:618,margen:26};
@@ -195,6 +229,17 @@ function muroV(D,x,y0,y1,g){const iv=D["muro-v"],ih=D["muro-h"],ph=256*MU.e,sube
  c.drawImage(iv,0,0,206,ca,izq,arr,pw,ha);let y=arr+ha,k=0;
  while(y<fin-.5){const h=Math.min(hm,fin-y),sh=h/e;if(k%2){c.save();c.translate(izq,y+h);c.scale(1,-1);c.drawImage(iv,0,cb-sh,206,sh,0,0,pw,h);c.restore()}else c.drawImage(iv,0,ca,206,sh,izq,y,pw,h);y+=h;k++}
  const med=(g+8)/(2*MU.e),mw=med*MU.e,top=y1-ph*.88;c.drawImage(ih,MU.margen,0,med,256,x-mw,top,mw,ph);c.drawImage(ih,768-MU.margen-med,0,med,256,x,top,mw,ph)}
+
+/* ---------- pinceladas (2026-12-26): efectos con tinta de verdad, de tools/monta-combate.py ---------- */
+let TINTE=null;
+/* devuelve true si la ha pintado; si la lámina no está, se queda el trazo de siempre (rt-dibujo.js) */
+function pincelada(f){const p=1-Math.max(0,f.v);
+ if(f.tipo==="tajo"&&I.tajo){if(f.fuerte&&!TINTE)TINTE=tenida(I.tajo,"#3c2a66");const r=f.r*(f.fuerte?1.34:1.12)*(.86+.2*Math.sqrt(p));c.save();c.translate(f.x,f.y);c.rotate(f.ang-(OPC.quieto?0:.75*(1-Math.min(1,p*2.6))));c.globalAlpha=Math.min(1,f.v*1.7)*(f.fuerte?.92:.68);
+  c.drawImage(f.fuerte?TINTE:I.tajo,-r*1.02,-r,r*2,r*2);c.restore();return true}
+ if(f.tipo==="estallido"&&I.estallido){const r=f.r*(.45+.75*Math.sqrt(p));c.save();c.translate(f.x,f.y);c.rotate((f.sem||0)*1.7);c.globalAlpha=Math.min(1,f.v*1.5)*.9;c.drawImage(I.estallido,-r,-r,r*2,r*2);c.restore();return true}
+ return f.tipo==="estallido"}
+/* el polvo que levanta la esquiva */
+function polvo(f,py){if(!I.bruma)return;const p=1-Math.max(0,f.v),w=70+90*p,h=w*I.bruma.naturalHeight/I.bruma.naturalWidth;c.save();c.globalAlpha=f.v*.55;c.drawImage(I.bruma,f.x-w/2-(f.ux||0)*26*p,py(f.y)-h*.8,w,h);c.restore()}
 
 /* ---------- lo que va pintado en el suelo ---------- */
 const FR=[.15,.27,.78,.8,.85];   /* cuánto ocupa la tinta en cada uno de los cinco pasos de mancha.png */
@@ -291,7 +336,7 @@ function olvido(est,t,vw,vh){const y0=Math.max(0,ojo.y0-80),y1=Math.min(est.mapa
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
  F=Math.floor(t*FPS);
  let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
- cx=tam[0]<=vw?tam[0]/2:Math.max(vw/2,Math.min(tam[0]-vw/2,cx));cy=tam[1]<=vh?tam[1]/2:Math.max(vh/2,Math.min(tam[1]-vh/2,cy));
+ cx=tam[0]<=vw?tam[0]/2:Math.max(vw/2,Math.min(tam[0]-vw/2,cx));cy=tam[1]<=vh?tam[1]/2:Math.max(vh/2-MARGEN[0],Math.min(tam[1]-vh/2+MARGEN[1],cy));   /* en el borde de abajo se ve un poco más allá, para que la barra de habilidades no tape al héroe */
  ojo={x:cx,y:cy,x0:cx-vw/2,y0:cy-vh/2,vw,vh};X.ojo(ojo);
  const ox=Math.round(-ojo.x0*k),oy=Math.round(-ojo.y0*k*KY);
  const SUELO=()=>c.setTransform(k,0,0,k*KY,ox,oy),DERECHO=()=>c.setTransform(k,0,0,k,ox,oy),py=y=>y*KY;
@@ -313,11 +358,11 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(est.jefe&&est.jefe.estado==="llamada"){const d=est.jefe.d;if(seVe(d.x,d.y,d.r+20)){c.save();c.globalAlpha=.92;c.drawImage(I.circulo,d.x-d.r,d.y-d.r,d.r*2,d.r*2);c.restore()}}
  if(est.avisos)for(const a of est.avisos)aviso(a);
  for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle=ROJO();c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
- const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo")&&seVe(f.x,f.y,f.m||120))X.efecto(f);
+ const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo"||f.tipo==="estallido")&&seVe(f.x,f.y,f.m||f.r||120))pincelada(f)||X.efecto(f);
  /* cercos bajo el héroe (daño, respiro, mejora) y bajo los Borrados señalados */
  const hx=ix(h),hy=iy(h);
  if(h.dol>0&&!OPC.quieto){c.save();c.fillStyle=ROJO();c.globalAlpha=Math.min(.4,h.dol*1.5);c.beginPath();c.arc(hx,hy,30,0,TAU);c.fill();c.restore()}
- if(h.inv>0)elipse(hx,hy,30,ROJO(),Math.min(.65,h.inv*1.5),2.6,[7,5]);
+ if(h.inv>0&&!(h.rueda>0))elipse(hx,hy,30,ROJO(),Math.min(.65,h.inv*1.5),2.6,[7,5]);
  if(h.aura)elipse(hx,hy,35,h.aura,.6,2.4);
  for(const b of est.borrados){if(b.muerto||!(b.enc||b.estC))continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,60))continue;
   if(b.estC)elipse(bx,by,b.r+7,b.estC,.8,2.6);if(b.enc){elipse(bx,by,b.r+14,ROJO(),.85,2.6,[4,5]);if(OPC.dalt)elipse(bx,by,b.r+20,ROJO(),.85,2.6)}}
@@ -346,7 +391,9 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
-  if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
+  if(b.jefe&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
+ /* la estela de la esquiva: su propia figura, desvaneciéndose */
+ for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
  /* la campaña · Orwen (rt-aliado.js): su hoja si ya está pintada; mientras, la de la elfa. Más pequeña que el héroe. De rodillas, hundida y gris */
  const AL=est.aliado&&!est.aliado.tragada?est.aliado:null;if(AL){const id=FIG.orwen&&(pideFig("orwen"),I["fig-orwen"]&&SIL["fig-orwen"])?"orwen":(pideFig("elfa"),I["fig-elfa"]&&SIL["fig-elfa"]?"elfa":"paladin"),ax=ix(AL),ay=iy(AL);
@@ -395,11 +442,15 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */
  if(AS&&AS.boom.length&&I["figp-orco"]){const k=TAM.heroe*HC_.k/(CH*.8),al=(240-100)*k;for(const b of AS.boom){if(!seVe(b.x,b.y,60))continue;
   c.save();c.translate(b.x,py(b.y)-al);c.rotate(b.giro||0);c.drawImage(I["figp-orco"],(Math.floor((b.giro||0)*1.3)%8)*80,0,80,80,-40*k*1.2,-40*k*1.2,80*k*1.2,80*k*1.2);c.restore()}}
- for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||!seVe(f.x,f.y,f.m||90))continue;
+ for(const f of FX)if(f.tipo==="polvo"&&seVe(f.x,f.y,120))polvo(f,py);
+ for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||f.tipo==="estallido"||f.tipo==="polvo"||!seVe(f.x,f.y,f.m||90))continue;
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
+ const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr};
+ if(typeof RTL!=="undefined")RTL.pinta(est,PX);        /* luces y ambiente (rt-luz.js) */
+ if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
  figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG};
 })();

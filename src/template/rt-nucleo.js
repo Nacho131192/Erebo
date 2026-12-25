@@ -14,6 +14,7 @@
 const RT=(()=>{
 const PASOS=30,DT=1/PASOS;
 const MAX_SEGUIDOS=5;   /* si la página se atasca, no intenta recuperar más de 5 pasos de golpe */
+let hielo=0,lentoK=1,lentoH=0;   /* rt-tacto.js: micropausa (ms que faltan) y cámara lenta (factor y hasta cuándo) */
 let vel=1;   /* 9d: velocidad del juego (1, .85 o .7): el reloj real avanza más despacio, la lógica sigue con el mismo paso */
 let est=null,H=null,on=false,parado=false,motivo="",raf=0,prev=0,acum=0;
 let cP=0,cI=0,cT=0,cMs=0,ritmo={pasos:0,img:0,ms:0};
@@ -27,19 +28,32 @@ const HAB={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Num
  /* fase 6c: Q, E, R y F = consumibles del cinturón (10 a 13) · 2026-12-10: G = la bomba (20) */
  KeyQ:10,KeyE:11,KeyR:12,KeyF:13,KeyG:20,KeyZ:30,KeyX:31};   /* 2026-12-11: Z y X = provisiones de la vigilia (la Brecha) */let cola=[];
 let eje=null,dedo=false;   /* táctil: palanca y botón de ataque */
-function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}if(eje&&!x&&!y){x=eje.x;y=eje.y}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:dedo||teclas.has("Space"),hab:cola.length?cola.shift():-1}}
+/* 2026-12-26 · combate asistido: Espacio o Mayúsculas = esquivar. Cada pulsación cuenta una vez (la lee la lógica en el paso siguiente; rt-nuevo.js la
+   guarda un poco si llega antes de tiempo). Con el clásico, Espacio sigue siendo atacar */
+const ESQ={Space:1,ShiftLeft:1,ShiftRight:1};let esq=false;
+/* MANDO (disposición estándar): palanca izquierda = moverse · A = esquivar (atacar, en el clásico) · X, Y, B y RB = habilidades 1 a 4 · LB = bomba ·
+   cruceta = cinturón · gatillos = provisiones de la Brecha. Pausa, mapa y menús los lleva mando.js */
+const PAD={2:0,3:1,1:2,5:3,4:20,12:10,15:11,13:12,14:13,6:30,7:31};let padAntes=[];
+function pad(){try{for(const p of navigator.getGamepads?navigator.getGamepads():[])if(p&&p.connected&&p.buttons.length>=10)return p}catch(e){}return null}
+const ZONA=.22;   /* zona muerta, sobre el largo de la palanca y no sobre cada eje */
+function lee(){const p=pad();if(!p){padAntes=[];return null}const o={x:0,y:0,atq:false};let x=p.axes[0]||0,y=p.axes[1]||0;const l=Math.hypot(x,y);
+ if(l>ZONA){const k=Math.min(1,(l-ZONA)/(.92-ZONA))/l;o.x=x*k;o.y=y*k}
+ p.buttons.forEach((b,i)=>{const v=!!b.pressed;if(v&&!padAntes[i]){if(i===0)esq=true;else if(PAD[i]!=null&&cola.length<4)cola.push(PAD[i])}padAntes[i]=v});o.atq=!!padAntes[0];return o}
+function entrada(){let x=0,y=0;for(const k of teclas){const d=TECLA[k];if(d){x+=d[0];y+=d[1]}}if(eje&&!x&&!y){x=eje.x;y=eje.y}const m=lee();if(m&&!x&&!y){x=m.x;y=m.y}const q=esq;esq=false;return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y)),atq:dedo||teclas.has("Space")||!!(m&&m.atq),esq:q,hab:cola.length?cola.shift():-1}}
 function palanca(x,y){eje=on&&!parado&&(x||y)?{x:+x||0,y:+y||0}:null}
 function ataca(v){dedo=!!v&&on&&!parado}
-addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||e.code==="Space"||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
+addEventListener("keydown",e=>{if(!on||parado||!(TECLA[e.code]||ESQ[e.code]||HAB[e.code]!=null)||e.ctrlKey||e.metaKey||e.altKey)return;
  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
  if(HAB[e.code]!=null){if(!e.repeat)cola.push(HAB[e.code]);e.preventDefault();return}
+ if(ESQ[e.code]&&!e.repeat)esq=true;if(e.code!=="Space"&&ESQ[e.code])return;
  teclas.add(e.code);e.preventDefault()});
 /* al soltar la barra se anula también su efecto de «pulsar el botón que tenga el foco» */
 addEventListener("keyup",e=>{if(e.code==="Space"&&on&&!parado)e.preventDefault();teclas.delete(e.code)});
 function tic(ahora){
  if(!on||parado)return;raf=requestAnimationFrame(tic);
  let d=(ahora-prev)/1000;prev=ahora;if(d>.25)d=.25;if(d<0)d=0;
- acum+=d*vel;let k=0;const m0=performance.now();
+ if(hielo>0){hielo-=d*1000;d=hielo>0?0:-hielo/1000}   /* micropausa: el mundo espera unas centésimas; se sigue pintando y las pulsaciones se guardan */
+ acum+=d*vel*(ahora<lentoH?lentoK:1);let k=0;const m0=performance.now();
  while(acum>=DT&&k<MAX_SEGUIDOS&&on&&!parado){est.t+=DT;est.n++;H.paso(est,DT,entrada());acum-=DT;k++;cP++}   /* 2026-12-12: si un paso pausa o para la partida (la hoja de dones), no se da el siguiente */
  cMs+=performance.now()-m0;
  if(k===MAX_SEGUIDOS)acum=0;
@@ -47,7 +61,7 @@ function tic(ahora){
  cI++;H.dibuja(est,acum/DT);
  if(ahora-cT>=1000){ritmo={pasos:Math.round(cP*1000/(ahora-cT)),img:Math.round(cI*1000/(ahora-cT)),ms:cP?cMs/cP:0};cP=cI=0;cMs=0;cT=ahora}
 }
-function anda(){cancelAnimationFrame(raf);prev=cT=performance.now();cP=cI=0;cMs=0;raf=requestAnimationFrame(tic)}
+function anda(){hielo=0;lentoH=0;esq=false;{const p=pad();padAntes=p?p.buttons.map(b=>!!b.pressed):[]}cancelAnimationFrame(raf);prev=cT=performance.now();cP=cI=0;cMs=0;raf=requestAnimationFrame(tic)}
 function pinta(){if(on&&H)H.dibuja(est,parado?1:acum/DT)}
 function arranca(o){
  para();H={paso:o.paso,dibuja:o.dibuja,alCambiar:o.alCambiar||(()=>{})};
@@ -68,5 +82,5 @@ addEventListener("blur",()=>pausa("foco"));
 addEventListener("pagehide",()=>pausa("oculta"));
 /* usar una habilidad desde la interfaz (pulsando su hueco) */
 function habil(i){if(on&&!parado&&cola.length<4)cola.push(i)}
-return{velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
+return{micro(ms){hielo=Math.min(160,Math.max(hielo,ms||0))},lento(k,ms){lentoK=k;lentoH=performance.now()+ms},esquiva(){if(on&&!parado)esq=true},pad,velocidad:v=>{vel=Math.max(.5,Math.min(1,+v||1))},habil,palanca,ataca,arranca,para,pausa,sigue,termina,pinta,enPausa:()=>on&&parado,activo:()=>on,motivo:()=>motivo,est:()=>est,ritmo:()=>ritmo};
 })();

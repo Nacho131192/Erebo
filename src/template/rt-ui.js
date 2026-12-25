@@ -40,8 +40,8 @@ const HICO={rayo:"M37 13 23 34h10l-6 17 16-23H33z",
 const BARRA="M3 5c42-2.2 88-2 127-1.4S218 3.200 257 5c1.2 3.4 1.2 7 0 10.5-40 1.8-88 1.2-127 1S43 17 3 15.500C1.9 12 1.9 8.5 3 5z";
 function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
  E.innerHTML=`<div class="rtCab" aria-hidden="true"><b>Expedición</b><i></i></div>
-<div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><rect class="rtVE" x="0" y="3.5" width="0" height="6" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span></div>
-<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para atacar · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>G</b>, bomba · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · mantén la <b>mancha grande</b> para atacar · toca las pequeñas para tus habilidades · abajo, tu <b>bomba</b> y tu <b>cinturón</b></span></p>
+<div class="rtVida" hidden><span class="rtVN"></span><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtVc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtVR" x="0" y="0" width="260" height="21" clip-path="url(#rtVc)"/><rect class="rtVE" x="0" y="3.5" width="0" height="6" clip-path="url(#rtVc)"/><path class="rtVM" d="${BARRA}"/></svg><span class="rtVT" role="status"></span><span class="rtPod" hidden></span><span class="rtEsq" hidden><span>Esquiva</span><i></i></span></div>
+<p class="rtAyuda fuera"><span class="rtAyK">Muévete con <b>W A S D</b> o las <b>flechas</b> · <b>Espacio</b> para <span class="rtAcc">atacar</span> · <b>1</b> a <b>4</b>, habilidades · <b>Q E R F</b>, cinturón · <b>G</b>, bomba · <b>Esc</b> para pausar</span><span class="rtAyD">Arrastra el dedo por la <b>izquierda</b> para moverte · <span class="rtAccD">mantén la <b>mancha grande</b> para atacar</span> · toca las pequeñas para tus habilidades · abajo, tu <b>bomba</b> y tu <b>cinturón</b></span></p>
 <div class="rtTac" hidden aria-hidden="true"><div class="rtPal"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><i><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg></i></div></div>
 <button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
 <div class="rtHab" hidden></div>
@@ -54,14 +54,17 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtVig" hidden><b class="rtVigN">0</b><span class="rtVigA">abatidos</span><i class="rtVigT">0:00</i><small class="rtVigM"></small><small class="rtVigP"></small></div>
 <p class="rtAviso" role="status"></p>
 <div class="rtDev" hidden aria-hidden="true"></div>
+<div class="rtGolpe" aria-hidden="true"></div>
+<div class="rtPrim" role="status" hidden></div>
+<div class="rtCarga" hidden role="status"><b></b><p></p><i><u></u></i></div>
 <div class="rtVelo" hidden role="dialog" aria-modal="true" aria-labelledby="rtPT"><div class="rtHoja"><img src="img/tienda/hoja.png" alt=""><div class="rtHojaIn"></div></div></div>`;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
   else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
-  else if(k==="opciones")opciones();else if(k==="volver"){modo="";pausa(true,ultMot)}
-  else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v;cb.alOpcion&&cb.alOpcion(c,v==null?!AJ[c]:+v);opciones()}
+  else if(k==="opciones")opciones();else if(k==="consejos"){cb.alOpcion&&cb.alOpcion("consejos");b.textContent="Volverán a salir";b.disabled=true}else if(k==="volver"){modo="";pausa(true,ultMot)}
+  else if(k==="opc"){const c=b.dataset.c,v=b.dataset.v,t=b.dataset.t;cb.alOpcion&&cb.alOpcion(c,t!=null?t:v==null?!AJ[c]:+v);if(c==="combate"){modo="";pausa(true,ultMot);const f=q('[data-t="'+t+'"]');if(f)f.focus({preventScroll:true})}else opciones()}
   else if(k==="son"){sonOn=!sonOn;b.setAttribute("aria-checked",sonOn);cb.alSonido&&cb.alSonido(sonOn,volV,musV,ambV)}})
  montaTac();
  /* fase 9b: el volumen se oye mientras se arrastra */
@@ -94,6 +97,26 @@ function verTac(){if(!E)return;const v=!TAC||!!modo||q(".rtVida").hidden;q(".rtT
 function hoja(tipo,html,foco){modo=tipo;const v=q(".rtVelo");q(".rtHojaIn").innerHTML=html;v.dataset.modo=tipo;v.hidden=false;q(".rtPausa").hidden=true;verTac();
  const f=foco&&q(foco);if(f)f.focus({preventScroll:true})}
 function cierra(){if(!E)return;modo="";q(".rtVelo").hidden=true;verTac()}
+/* COMBATE ASISTIDO (2026-12-26): el interruptor está en la pausa, a la vista. Con el clásico vuelve la casilla «Ataque automático» */
+let COMB="asistido";
+function eligeCombate(){return`<div class="rtTri rtComb" role="group" aria-label="Combate">${[["asistido","Combate asistido"],["clasico","Clásico"]].map(([v,t])=>`<button class="rtEl" type="button" data-rt="opc" data-c="combate" data-t="${v}" aria-pressed="${COMB===v}">${t}</button>`).join("")}</div>${COMB==="clasico"?casilla():""}`}
+function combate(m){COMB=m;AJ.combate=m;if(!E)return;const a=m==="asistido";q(".rtAcc").textContent=a?"esquivar":"atacar";q(".rtAccD").innerHTML=a?"toca la <b>mancha grande</b> para esquivar":"mantén la <b>mancha grande</b> para atacar";
+ const A=q(".rtAtq");A.setAttribute("aria-label",a?"Esquivar":"Atacar");A.querySelector(".rtAtI").setAttribute("d",a?DICO.vel:HICO.filo);if(!a)esquiva(null)}
+/* las cargas de la esquiva, bajo la vida: rombos que se llenan de tinta. m = RTN.modelo(est) */
+let esqV="";
+function esquiva(m){if(!E)return;const S=q(".rtEsq");if(!m){if(esqV){esqV="";S.hidden=true}return}const v=m.n+"/"+m.max+"/"+Math.round(m.rec*12);if(v===esqV)return;esqV=v;S.hidden=false;
+ S.querySelector("i").innerHTML=Array.from({length:m.max},(_,i)=>`<b style="--l:${i<m.n?1:i===m.n?(m.rec*.8).toFixed(2):0}"></b>`).join("")}
+/* la hoja de carga: mientras llegan las láminas de la zona. p de 0 a 1; null la quita */
+const FRASES=["El golpe fuerte es uno de cada tres. Mira los rombos a tus pies y colócate antes de que salga.","Si sales de un golpe en el último instante, el siguiente tuyo hace el doble.","Un Capataz no cae a golpes sueltos: quiébralo.",
+ "Los tiradores guardan la distancia. Ve a por ellos o pon una piedra en medio.","Volver con todo también es ganar.","Al otro lado del Muro, los nombres pesan menos.","Quien olvida el camino, vuelve por donde lo olvidó.","La ceniza no quema. Recuerda haber quemado."];
+let carV=false;
+function carga(p){if(!E)return;const C=q(".rtCarga");if(p==null){if(carV){carV=false;C.classList.add("va");setTimeout(()=>{if(!carV)C.hidden=true},320)}return}
+ if(!carV){carV=true;C.hidden=false;C.classList.remove("va");C.querySelector("b").textContent=q(".rtCab b").textContent;C.querySelector("p").textContent=FRASES[Math.floor(Math.random()*FRASES.length)]}
+ C.querySelector("u").style.width=Math.round(p*100)+"%"}
+/* un consejo de los primeros pasos (primeros-pasos.js); null lo quita */
+function consejo(t){if(!E)return;const P=q(".rtPrim");if(!t){P.hidden=true;return}P.innerHTML=t;P.hidden=false;P.classList.remove("on");void P.offsetWidth;P.classList.add("on")}
+/* el HUD crece con la pantalla (2026-12-26): medido para 1280 × 720, a partir de ahí se amplía en proporción */
+function escala(w,h){if(E)E.style.setProperty("--e",Math.max(1,Math.min(2.6,Math.min(w/1280,h/720))).toFixed(3))}
 function casilla(){return`<button class="rtCas" type="button" role="checkbox" aria-checked="${autoOn}" data-rt="auto">${CAJA}<span>Ataque automático</span></button>`}
 function auto(on){autoOn=!!on;const c=E&&q('[data-rt="auto"]');if(c)c.setAttribute("aria-checked",autoOn)}
 /* fase 9b: sonido sí o no, y su volumen (0 a 100) */
@@ -108,10 +131,10 @@ function pausa(on,motivo){if(!E)return;if(on)sueltaTac();if(on&&motivo)ultMot=mo
 <button class="rtLink" type="button" data-rt="sigue">Seguir</button>
 <button class="rtLink" type="button" data-rt="sal">${esc(TX.sal)}</button>
 <button class="rtLink" type="button" data-rt="opciones">Opciones</button>
-${casilla()}${casillaSon()}<small>Sin marcar, se ataca con ${TAC?"la mancha grande de la derecha":"la barra espaciadora"}.<br>${esc(TX.nota)}</small>`,'[data-rt="sigue"]')}
+${eligeCombate()}${casillaSon()}<small>${COMB==="asistido"?"Asistido: el héroe ataca solo; tú te colocas y esquivas.":"Clásico: atacas tú, hacia donde caminas."}<br>${esc(TX.nota)}</small>`,'[data-rt="sigue"]')}
 /* 9d · ACCESIBILIDAD (2026-12-05): hoja «Opciones», que se abre desde la pausa. AJ = opciones actuales (las guarda expedicion.js en psn-rt-v1).
    ajustes(o) las aplica a la interfaz: --k (tamaño del texto del HUD) y atributos data-contraste, data-dalt y data-quieto en .exUi. */
-let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1},ultMot="jugador";
+let AJ={texto:1,contraste:false,dalt:false,quieto:false,vel:1,impacto:1,luces:true},ultMot="jugador";
 function ajustes(o){AJ=Object.assign({},AJ,o||{});if(!E)return;E.style.setProperty("--k",AJ.texto||1);
  for(const k of["contraste","dalt","quieto"])if(AJ[k])E.dataset[k]="1";else delete E.dataset[k]}
 function opciones(){if(!E)return;
@@ -120,7 +143,8 @@ function opciones(){if(!E)return;
  hoja("opciones",`<h2 id="rtPT">Opciones</h2><div class="rtOpc">
 <h3>Tamaño del texto</h3>${tri("texto",[[1,"Normal"],[1.15,"Grande"],[1.3,"Muy grande"]])}
 <h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
-${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}</div>
+<h3>Impacto de los golpes</h3>${tri("impacto",[[0,"Nada"],[1,"Suave"],[2,"Fuerte"]])}
+${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}${cas("luces","Luces y ambiente")}<button class="rtEl" type="button" data-rt="consejos">Volver a ver los consejos</button></div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
    pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
@@ -136,7 +160,11 @@ const DICO={vida:"M32 51S14 41 14 27a9 9 0 0 1 18-5 9 9 0 0 1 18 5c0 14-18 24-18
  eco:"M24 32a8 8 0 1 0 16 0 8 8 0 1 0-16 0M16 20c-8 7-8 17 0 24M48 20c8 7 8 17 0 24",
  mBrea:"M32 52c-9 0-14-6-14-13 0-8 7-12 8-21 6 4 9 9 8 15 3-2 4-5 4-8 5 5 8 9 8 14 0 7-5 13-14 13zM32 52c-4 0-6-3-6-6 0-4 4-6 5-10 3 3 5 6 5 9 0 4-2 7-4 7z",
  mZumbido:"M18 42h28M22 42c0-13 3-22 10-22s10 9 10 22M29 48h6M32 14v6",mBilis:"M27 12h10M29 12v10c-7 3-11 9-11 16a14 14 0 0 0 28 0c0-7-4-13-11-16V12M21 38h22",
- mTrueno:"M37 13 23 34h10l-6 17 16-23H33zM12 24l6 4M52 24l-6 4"};
+ mTrueno:"M37 13 23 34h10l-6 17 16-23H33zM12 24l6 4M52 24l-6 4",
+ /* dones del combate asistido (2026-12-26) */
+ doble:"M14 44c4-14 10-20 20-22M24 50c4-14 10-20 20-22M34 22l-3-8 10 7-9 7M44 28l-3-8 10 7-9 7",estela:"M12 46c8 2 12-4 20-2s12-4 20-2M20 38c-2-6 3-8 3-14 5 3 7 8 5 14M36 36c-2-7 4-9 4-16 6 4 8 10 5 16",
+ compas:"M16 46 28 34M26 46l12-12M38 46 52 18M46 16l8 1 0 8",onda:"M32 27a5 5 0 1 0 .1 0zM18 20c-7 8-7 16 0 24M46 20c7 8 7 16 0 24M25 24c-4 5-4 11 0 16M39 24c4 5 4 11 0 16",
+ siega:"M14 20c14-10 32-6 36 10-10-8-22-9-36-10zM44 26 22 54",espejo:"M32 10c10 0 15 8 15 19S42 48 32 48s-15-8-15-19 5-19 15-19zM32 48v8M26 22l10-4M25 31l14-6",cadena:"M22 26a7 9 0 1 0 .1 0zM32 26a7 9 0 1 0 .1 0zM42 26a7 9 0 1 0 .1 0z"};
 const DTIPO=d=>d.mecha?["Mecha · bomba","#8a1c12"]:d.raro?["Don raro","#4b3a6e"]:["Don","#a0782a"];
 function dones(o){if(!E||!o)return;
  hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${esc(TX.don)}${o.prueba?" (Dones de prueba.)":""}</p>
@@ -218,5 +246,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null)}};
+return{combate,esquiva,carga,consejo,escala,hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null);esqV="x";esquiva(null);consejo(null)}};
 })();

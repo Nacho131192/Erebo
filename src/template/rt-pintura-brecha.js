@@ -22,7 +22,7 @@ function pide(){if(estado===1||estado===2)return;estado=1;error="";const K=Objec
  const sig=()=>{if(i>=K.length)return;const k=K[i++];let n=0,hecho=false;
   const va=()=>{const im=new Image();let reloj=0;const otra=()=>{clearTimeout(reloj);if(hecho)return;im.onload=im.onerror=null;if(++n<5)setTimeout(va,250*n);else{estado=3;error="no carga "+LAM[k]}};
    im.onload=()=>{clearTimeout(reloj);if(hecho)return;hecho=true;I[k]=im;if(--faltan===0&&estado===1)estado=2;sig()};im.onerror=otra;reloj=setTimeout(otra,9000);
-   im.src=DIR+LAM[k]+(n?"?r="+n:"")};va()};
+   im.src=DIR+(n?LAM[k]+"?r="+n:LAM[k].replace(/\.\w+$/,".webp"))};va()};   /* primero la copia ligera */
  for(let q=0;q<3;q++)sig()}
 const listo=()=>estado===2;
 /* la muralla entera en un lienzo. s = unidades de mundo por píxel de la lámina */

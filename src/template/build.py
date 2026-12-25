@@ -21,5 +21,13 @@ SON_DIR=os.path.join(H,"..","son")
 SON_LISTA=sorted(t+"/"+f[:-4] for t in ("musica","ambiente","ui") if os.path.isdir(os.path.join(SON_DIR,t)) for f in os.listdir(os.path.join(SON_DIR,t)) if f.endswith(".mp3"))
 out=out.replace("%%SON_JS%%",rd("son-elige.js")+"\n"+rd("sonido.js")+"\nSON.LISTA="+json.dumps(SON_LISTA)+";   /* los archivos de src/son que hay (build.py) */")
 out=out.replace("%%INTRO_JS%%",rd("intro.js")).replace("%%INTRO_CSS%%",rd("intro.css"))
+# 2026-12-26: combate asistido (reglas, marcas, tacto), luz y ambiente, mando en los menús, primeros pasos, guardado seguro y registro local
+for mk,arch in {"RT_NUEVO_JS":"rt-nuevo.js","RT_LUZ_JS":"rt-luz.js","RT_PINTURA_NUEVO_JS":"rt-pintura-nuevo.js","RT_TACTO_JS":"rt-tacto.js","MANDO_JS":"mando.js","PASOS1_JS":"primeros-pasos.js","REGISTRO_JS":"registro.js","PULIDO_CSS":"pulido.css","FUENTES_CSS":"fuentes.css"}.items():
+    assert out.count("%%"+mk+"%%")==1,"falta (o sobra) el marcador "+mk
+    out=out.replace("%%"+mk+"%%",rd(arch))
+# ningún marcador puede quedarse sin rellenar: antes salía una página rota sin avisar
+import re
+sueltos=sorted(set(re.findall(r"%%[A-Z][A-Z0-9_]*%%",re.sub(r"/\*.*?\*/","",out,flags=re.S))))
+assert not sueltos,"marcadores sin rellenar: "+", ".join(sueltos)
 open(os.path.join(H,"..","pueblo-sin-nombre.html"),"w",encoding="utf-8",newline="\n").write(out)
 print("ok",len(out))
