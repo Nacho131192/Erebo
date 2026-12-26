@@ -2,14 +2,13 @@
 
 > Corto a propósito. Lo anterior al 26-12-2026 está entero en `docs/notas/estado-sesiones-2026-12.md` (buscar con `grep`, no leer entero).
 
-## ▶ EN MARCHA · Auditoría y mejora general (26-12-2026), rama `aaa/overhaul-audit`
+## ▶ EN MARCHA · Auditoría y mejora general (26-12-2026), ya en `main`
 - **Encargo de Nacho:** auditar, planificar, ejecutar, probar y subir, sin preguntas. Plan con estados: `AUDIT_AAA_PLAN.md`. Motor: `docs/motor-decision-2026-12.md`. Cómo funciona lo nuevo: `docs/notas/combate-asistido.md`.
-- **Hecho y subido a la rama** (`main` sin tocar, sin petición de fusión): combate asistido con interruptor, Heraldo y tirador pintados, luz y ambiente, carga ligera, HUD, mando, primeros pasos, guardado con copia, registro local, letras dentro del proyecto, pruebas en un comando y en GitHub.
+- **En `main` desde el 26-12-2026** (Nacho: «haz merge de todas las ramas en main para seguir con ese proyecto como rama principal»). Se sigue trabajando desde `main`. Las otras ramas, `copia-seguridad-2026-12-03` y `motor-tablero-por-turnos`, ya estaban enteras dentro; no se borran. Hecho: combate asistido con interruptor, Heraldo y tirador pintados, luz y ambiente, carga ligera, HUD, mando, primeros pasos, guardado con copia, registro local, letras dentro del proyecto, pruebas en un comando y en GitHub.
 - **Falta Nacho:**
   1. Jugarlo (diez partidas) y decir qué falla.
   2. Ver en movimiento el **tirador** y las **esquivas** de los doce héroes. El **Heraldo** ya está: rehecho (27 dibujos, `tools/heraldo/`) y aprobado el 26-12.
-  3. Decidir si se fusiona con `main`.
-  4. Los dos PDF de OPR en un repositorio público: quitarlos y limpiar el historial, o hacer privado el repositorio.
+  3. Los dos PDF de OPR en un repositorio público: quitarlos y limpiar el historial, o hacer privado el repositorio.
 - **Tres enemigos nuevos en el juego (26-12):** Lamento de Varek, Espectro del Pozo y Jinete del Vacío (`rt-especiales.js`; nota en `docs/notas/combate-asistido.md`). Nacho eligió los diseños y vio el GIF. Falta que los juegue.
 - **Siguiente en el plan:** equilibrio de los doce héroes (A11) y misiones 3 a 6 (A10).
 

@@ -1,6 +1,6 @@
 # Auditoría y plan · Érebo (26-12-2026)
 
-Rama: `aaa/overhaul-audit`. `main` no se ha tocado. Las notas son una **estimación de quien audita**: nadie ha jugado todavía esta versión a mano, y sin eso ninguna nota de «se siente bien» vale como prueba.
+Hecho en la rama `aaa/overhaul-audit` y fusionado en `main` el mismo 26-12-2026. Las notas son una **estimación de quien audita**: nadie ha jugado todavía esta versión a mano, y sin eso ninguna nota de «se siente bien» vale como prueba.
 
 **Qué significa aquí «AAA».** Un estudio AAA son cientos de personas y años de contenido; este proyecto no va a tener eso, y perseguirlo lo hundiría. La meta útil es otra: **que lo que hay no se distinga en acabado de un buen roguelite independiente de pago** (respuesta al golpe, legibilidad, carga, estabilidad, enseñar jugando). Todo el plan se mide contra eso.
 
@@ -25,7 +25,7 @@ Rama: `aaa/overhaul-audit`. `main` no se ha tocado. Las notas son una **estimaci
 
 ## 2. Plan
 
-Estado: ✅ hecho en esta rama · ⬜ pendiente · 🧑 depende de Nacho.
+Estado: ✅ hecho · ⬜ pendiente · 🧑 depende de Nacho.
 
 ### Crítico
 
