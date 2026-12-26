@@ -52,6 +52,11 @@ const RTR={
   lamento:  {nombre:"Lamento de Varek",       id:"B15",vida:20,ataque:0,defensa:0,velAtq:.3,cuerpo:8,dist:0,vel:125,radio:14,esc:1.15,peso:1.4,asp:"borrado:prueba",rg:{}},
   jinete:   {nombre:"Jinete del Vacío",       id:"B12",vida:44,ataque:6,defensa:8,velAtq:.3,cuerpo:8,dist:0,vel:128,radio:24,esc:1.55,peso:7, asp:"borrado:mayor",rg:{}},
   espectro: {nombre:"Espectro del Pozo",      id:"B13",vida:18,ataque:4,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:60, radio:18,esc:1.2, peso:9, asp:"borrado:prueba",rg:{}},
+  /* MISIÓN 3 · CENIZA MANSA (2026-12-26, rt-aldea.js; docs/mision-3.md). El tótem es un blanco que ni se mueve ni pega. Acólito: dos golpes seguidos.
+     Oficiante: no ataca, borra vecinos */
+  totem:    {nombre:"Tótem del Culto",        id:"CU0",vida:150,ataque:0,defensa:5,velAtq:.1,cuerpo:0,dist:0,vel:0,  radio:30,esc:1,  peso:1e6,asp:"borrado:mayor",rg:{}},
+  acolito:  {nombre:"Acólito del Umbral",     id:"CU2",vida:18, ataque:2,defensa:3,velAtq:.5,cuerpo:8,dist:0,vel:150,radio:15,esc:1.02,peso:1.2,asp:"borrado:prueba",rg:{}},
+  oficiante:{nombre:"Oficiante del Umbral",   id:"CU3",vida:30, ataque:0,defensa:3,velAtq:.1,cuerpo:0,dist:0,vel:112,radio:16,esc:1.12,peso:2,asp:"borrado:prueba",rg:{}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
  /* el portador del corazón (misión 2): escolta al salir · Errantes que llama al perder un tercio y dos tercios · raíces: cada cuántos segundos, cuánto
@@ -344,9 +349,10 @@ HERALDO_PINTADO:true,
   fuerte:{cada:3,k:2,arco:210,mas:5,emp:3,atraviesa:4,poder:1,recarga:1.5},   /* mas: enemigos de más que barre · poder: lo que devuelve · recarga: lo que quita a quien no usa Poder */
   quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],jinete:[3,2.6],mayor:[3,2.6],heraldo:[4,3],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
   vida:{capataz:2.2,"bestia-raiz":1.6,mayor:1.5,jinete:1.4,lamento:1.3,espectro:1.4},   /* aguantan más, para que dé tiempo a quebrarlos */
-  aviso:{errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
+  aviso:{acolito:{t:.46,r:80,arco:100,cerca:14,dos:[.14,.34]},   /* dos: pausa y aviso del segundo golpe */
+   errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
    capataz:{t:.75,r:132,arco:140,cerca:44},"bestia-raiz":{t:.8,r:126,arco:150,cerca:40}},   /* t: segundos de aviso · cerca: a qué distancia del héroe empieza a prepararlo */
-  fuerza:{errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
+  fuerza:{acolito:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
   fuerzaBrecha:.55,               /* en la Brecha el daño ya crece con cada oleada: medido con tools/sim-brecha.mjs --asistido, para que dure lo mismo que con el clásico */
   aLaVez:4,cerca:6,               /* cuántos preparan golpe a la vez · cuántos se acercan del todo (el resto espera alrededor) */
   tirador:{t:.85,largo:560,ancho:38,alcance:470,lejos:430,corta:330,juntos:2,parte:.12,masParte:.03,tope:5,desde:45,oleada:3},

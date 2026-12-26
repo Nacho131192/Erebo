@@ -181,5 +181,7 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
-return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre};
+/* los muros han cambiado: se vuelve a hacer la rejilla de rutas */
+function rehaz(est){REJ.delete(est.mapa);est.ia.rj=rejilla(est.mapa);rutas(est)}
+return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz};
 })();

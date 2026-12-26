@@ -12,6 +12,7 @@ const TAU=Math.PI*2,hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=
 const AMB={"Tierra seca":{tinte:"#fff1d6",noche:0,bruma:0,aire:["polvo",22]},"Otoño":{tinte:"#ffe9c8",noche:.06,bruma:0,aire:["hoja",20]},
  "Helada":{tinte:"#dde8f8",noche:.08,bruma:.18,aire:["nieve",46]},"Ciénaga sombría":{tinte:"#c4c9de",noche:.46,bruma:.42,aire:["ceniza",34]},
  "Campo verde":{tinte:"#fbfbe6",noche:0,bruma:0,aire:["polen",22]},"Verde y ocre":{tinte:"#fff3d2",noche:.05,bruma:0,aire:["hoja",16]},
+ "Ceniza Mansa":{tinte:"#fff0d8",noche:.1,bruma:.1,aire:["ceniza",26]},
  "Otoño apagado":{tinte:"#e6dfd2",noche:.2,bruma:.16,aire:["ceniza",16]}},
  NADA={tinte:"",noche:0,bruma:0,aire:["polvo",14]},BRECHA={tinte:"#d3cfe2",noche:.36,bruma:.22,aire:["ceniza",30]};
 const FUEGO={hoguera:260,"hoguera-viva":270,brasero:210,campamento:200,"farol-piedra":170,herreria:200,"campamento-cartografos":200};

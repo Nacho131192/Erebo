@@ -121,17 +121,19 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="jefe"){const j=est.jefe;if(j&&j.estado==="ido")cumple(est,o)}   /* ruta: final del Heraldo */
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
-  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
+  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}
+  else if(est.aldea)RTCM.objetivo(est,o,cumple)}   /* misión 3: tótems, plaza y vecinos (rt-aldea.js) */
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){
   /* misión 2 · la secundaria doble se mira al cruzar la salida: Orwen en pie y a su lado; el corazón, en manos del héroe */
   for(const o of O.L){if(o.estado!=="activo")continue;const a=est.aliado;
    if(o.d.tipo==="orwen"&&a&&!a.rodillas&&!a.tragada&&Math.hypot(a.x-h.x,a.y-h.y)<400)o.estado="hecho";
+   if(o.d.tipo==="vecinos"&&est.aldea)RTCM.cierra(est,o);
    if(o.d.tipo==="corazon"&&est.corazon&&est.corazon.estado==="heroe")o.estado="hecho"}
   RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="tomar"||d.tipo==="aguantar")return o.parado?"¡despéjalo!":o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
- if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);return""}
+ if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);if(typeof RTCM!=="undefined"&&(d.tipo==="totems"||d.tipo==="vecinos"))return RTCM.cuenta(o);return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
@@ -145,7 +147,7 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada"&&!O.L.some(o=>o.d.tipo==="jefe"))s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
  /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
  const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
- return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),
+ return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
 return{inicia,paso,modelo,resumen,elige,oferta,masDones};

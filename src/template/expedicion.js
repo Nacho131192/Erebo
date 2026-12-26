@@ -32,6 +32,7 @@ const OKEY="psn-rt-v1";
    al salir de la vista se olvida y la Puerta vuelve a abrir la expedición de siempre. Con director: sin encargos del Filo, sin lista de objetivos,
    sin minimapa, y al acabar no se renuevan la Tienda ni el tablón (eso lo decide él). api = {fichas(), partida(f,{mapa,rotulo:[a,b],ayuda}), termina(), est()} */
 let DIR=null,DIRP=null;
+let PRU=null;   /* PUERTA DE OBRAS (2026-12-26): {mis, amenaza} de una misión sin estrenar (CAMP.borrador). Se entra con #aldea; se juega con copias de los héroes y no se guarda nada */
 let LLEVA=null,X=null,NODO=null,REP=false,ult=null;   /* fase 4: la expedición en curso, el nodo que se juega y la última partida */
 let MAPA="",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
 const opc={auto:false,son:true,vol:70,mus:45,amb:60,texto:1,contraste:false,dalt:false,quieto:false,vel:1,combate:"asistido",impacto:1,luces:true,visto:0};   /* combate, impacto, luces y visto (primeros pasos): 2026-12-26 · 9b: sonido y volumen · 9d: accesibilidad */
@@ -46,7 +47,9 @@ let mC={on:false,t:0},olvT=0;
 /* la campana del hub cambia los volúmenes (hub.js): aquí se copian para que guarda() no los pise */
 addEventListener("psn-sonido",e=>{const S=e.detail||{};for(const k of["son","vol","mus","amb"])if(S[k]!=null)opc[k]=S[k]});
 function sonFondo(est,dt){if(typeof SON==="undefined")return;SON.combate(!est.fin&&SONE.combate(mC,est,dt));
- if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}if(est.brecha)SON.oleada(est.brecha.L)}
+ if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}
+ if(est.aldea){const v=est.aldea.rotos?Math.max(.02,est.aldea.tapa):0;SON.tapa(v);if((est.aldea.tR=(est.aldea.tR||0)-dt)<=0){est.aldea.tR=.5;RTA.tapa(v>.97?1:v)}}   /* Ceniza Mansa: el sonido vuelve con el color */
+ if(est.brecha)SON.oleada(est.brecha.L)}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 /* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
@@ -64,12 +67,15 @@ let donV=-1;
 function pantalla(est){const v=typeof RTD!=="undefined"&&RTD.vista&&RTD.vista();if(v&&v.W>0&&v.H>0&&v.esc>0)est.pantalla={w:v.W/v.esc,h:v.H/v.esc};
  const o=v&&v.ojo;if(o&&o.vw>0&&o.vh>0)est.vista={x0:o.x0,y0:o.y0,vw:o.vw,vh:o.vh}}
 function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
- if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTT.oye(est);RTA.oye(est);if(typeof PASOS1!=="undefined")PASOS1.mira(est);sonFondo(est,dt);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));RTU.esquiva(est.nuevo?RTN.modelo(est):null);
+ if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}
+ else if(est.aldea&&est.aldea.dialogo&&!est.fin&&!RT.enPausa())hablan(est);RTT.oye(est);RTA.oye(est);if(typeof PASOS1!=="undefined")PASOS1.mira(est);sonFondo(est,dt);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));RTU.esquiva(est.nuevo?RTN.modelo(est):null);
  if(!DIR&&est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(DIR&&DIR.alPaso)DIR.alPaso(est);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada&&(X||DIR)){acabada=true;RT.termina();RTU.ayuda(false);if(DIR)DIR.alFin(est);else finZona(est)}}
+/* misión 3: los de Ceniza Mansa cuentan su trozo, con su retrato */
+function hablan(est){const d=est.aldea.dialogo;est.aldea.dialogo=null;RT.pausa("dialogo");RUTA.dialogo({retrato:"img/aldea/"+d.fig+".jpg",reserva:"img/ruta/z-aldea.jpg",fondo:"z-aldea",nombre:d.nombre,quien:d.quien,lineas:d.lineas,alSeguir(){RUTA.cierra();RT.sigue();RTU.foco()}})}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
@@ -78,11 +84,11 @@ function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta a
  RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
  RUTA.elegir({heroes:fichas.map(f=>({nombre:f.nombre,linea:[f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "),
    datos:f.armas.map(w=>w.n).join(" y ")+" · Vida "+Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))+" · Ataque "+RTR.fmt(f.ataque)+" · Defensa "+RTR.fmt(f.defensa),habil:(f.habil||[]).join(" · ")})),
-   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}prepara()},   /* el audio solo arranca tras un clic: este */
+   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()},   /* el audio solo arranca tras un clic: este */
   alHub:()=>NAV("hub")})}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
- movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.combate(opc.combate);RTU.ayuda(!!ayuda&&(opc.combate!=="asistido"||!!(opc.visto&1)));RTL.reinicia();RTT.reinicia();
+ movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTA.tapa(1);RTU.combate(opc.combate);RTU.ayuda(!!ayuda&&(opc.combate!=="asistido"||!!(opc.visto&1)));RTL.reinicia();RTT.reinicia();
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=DIR?[]:(typeof FILO!=="undefined"?FILO.enMision():[]).filter(x=>!LLEVA||LLEVA.includes(x.id));try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);if(DIR&&DIR.sinMapa)RTMA.oculta();else RTMA.inicia(e,mini,grande)},paso,
   dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e);RTT.cuadro()},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"||m==="carga"))return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit();cargaArte()}
@@ -103,6 +109,7 @@ const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
    al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
    la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
 const hayCamp=()=>typeof CAMP!=="undefined";
+function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · figuras prestadas · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
  RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
@@ -121,7 +128,7 @@ function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,
   RT.pausa("dialogo");RUTA.dialogo({retrato:"img/bosque/orwen.jpg",reserva:"img/ruta/z-bosque.jpg",nombre:A.nombre,quien:"La guía de la Senda",lineas:ya?RTAL.FRASES.presentaCorta:RTAL.FRASES.presenta,
    alSeguir:()=>{if(!ya&&real(cur&&cur.src)){const C2=CAMP.get();CAMP.vista(C2,"orwen");CAMP.guarda(C2)}RUTA.cierra();RT.sigue();RTU.foco()}})}}
 /* la zona ha terminado: por la salida (se suma lo ganado y se decide) o cayendo (se cobra según la regla y se acaba) */
-function finZona(est){try{REG.deEst(est,{modo:"zona",mis:X&&X.mis||0,amenaza:X?X.amenaza:0,nodo:NODO&&NODO.tipo||"",fin:est.fin.motivo,dones:est.dones?est.dones.tiene.length:0})}catch(e){}const r=RTO.resumen(est),n=NODO,rep=REP;ult=est;RUTA.tira(null);RTMA.oculta();
+function finZona(est){if(!(X&&X.prueba))try{REG.deEst(est,{modo:"zona",mis:X&&X.mis||0,amenaza:X?X.amenaza:0,nodo:NODO&&NODO.tipo||"",fin:est.fin.motivo,dones:est.dones?est.dones.tiene.length:0})}catch(e){}const r=RTO.resumen(est),n=NODO,rep=REP;ult=est;RUTA.tira(null);RTMA.oculta();
  if(est.fin.motivo==="victoria"){const base={};if(!rep&&typeof HERR!=="undefined")try{HERR.botin(base,RTRU.dif(X),r.jefe)}catch(e){}
   const g=RTRU.sale(est,X,n,rep,r,base.mat||{});if(n.tipo==="final"){termina("final");return}
   RUTA.decide({X,nombre:n.nombre,gana:g,rep,alVolver:()=>termina("vuelve"),alSeguir:carta});return}
@@ -143,7 +150,7 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;LLEVA=null;RUTA.tira(null);
  /* TRAVESÍAS «hasta tu vuelta» (2026-12-12, Nacho): vuelven al volver de la Puerta, pero solo si la expedición superó al menos una zona */
- if(real(h)&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
+ if(real(h)&&!Xf.prueba&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
   if(t.vueltos)p.nota=(p.nota?p.nota+" ":"")+(t.vueltos>1?`Han vuelto ${t.vueltos} barcos al Puerto: lo traído espera en el muelle.`:"Ha vuelto un barco al Puerto: lo traído espera en el muelle.");
   else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  const hoja=()=>RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
@@ -153,10 +160,11 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
  let cine=null;
  if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
- if(motivo==="final"&&ult&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
+ if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de 12. Tótems rotos: "+ult.aldea.rotos+" de 4.";
+ if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
  if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
  else hoja();
- cierre()}
+ if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
  RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>{const e=RT.est();if(e&&e.nuevo){if(v)RT.esquiva()}else RT.ataca(v)},alOpcion:(k,v)=>{if(k==="consejos"){PASOS1.olvida();return}opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica();if(k==="impacto"&&opc.impacto)RTT.reinicia()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
@@ -182,9 +190,11 @@ return{build,fit,dirige(D){DIRP=D||null},
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
-  fichas=(L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
+  fichas=(PRU?(L.length?JSON.parse(JSON.stringify(L)):[Object.assign({},RTR.HEROE_PRUEBA,{prof:"Paladín",nivel:6,nvA:5})]):L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
   if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
- leave(){if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
+ /* o = {mis, amenaza}: la próxima entrada en la vista abre esa misión en obras; al salir se olvida */
+ prueba(o){PRU=o||null},
+ leave(){PRU=null;RTA.tapa(1);if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  /* 2026-12-12: el primer botón de la hoja que se vea (las de la Puerta y la carta son de ruta.js, .ru; las del motor, .rtVelo). Antes buscaba .rtHer, que ya no existe */
  focus(){const E=built&&el(),b=E&&(E.querySelector(".ru:not([hidden]) .ruHer")||E.querySelector(".ru:not([hidden]) button:not([disabled])")||E.querySelector(".rtVelo:not([hidden]) button"));if(b)b.focus({preventScroll:true})}};
 })();

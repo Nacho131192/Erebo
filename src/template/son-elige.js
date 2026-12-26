@@ -3,6 +3,7 @@
    - Todo el pueblo (hub y sus lugares) comparte la música «pueblo»; cada lugar tiene su ambiente.
    - En una partida: misión 1 → calma + pueblo vacío; misión 2 → bosque + bosque; otra → calma sin ambiente; en combate, «combate».
      La Brecha → «brecha» (y «brecha2» desde la oleada 6 si existe), con el viento del Muro; el combate no la cambia.
+   - Ceniza Mansa (misión 3) → tapa: 0 = silencio total; de 0 a 1, «calma» + pueblo cada vez más limpios.
    - La vista «exped» sin partida (el pergamino de la Puerta sobre el hub) no cambia nada: {mus:null, amb:null}.
    - Combate con margen: entra con un Borrado a ≤ 520; sale tras 6 s sin ninguno a ≤ 780.
    - Olvido: 1 a ≤ 200 de su orilla, 0,15 a ≥ 1700, lineal entre medias.
@@ -16,6 +17,8 @@ const DEF={son:true,mus:45,amb:60,vol:70};
 
 function elige(c){c=c||{};const P=c.partida;
  if(P){if(P.brecha){const h=c.hay,dos=(c.oleada||0)>=6&&(!h||h.has("musica/brecha2"));return{mus:dos?"brecha2":"brecha",amb:"muro"}}
+  /* misión 3, Ceniza Mansa: callada hasta el primer tótem; después, siempre la misma música, que se va destapando (SON.tapa). Combate, solo cuando ya se oye todo */
+ if(c.tapa!=null)return c.tapa<=0?{mus:null,amb:null}:{mus:c.combate&&c.tapa>.97?"combate":"calma",amb:"pueblo"};
   const M=MIS[P.mision]||["calma",null];return{mus:c.combate?"combate":M[0],amb:M[1]}}
  const a=AMB_VISTA[c.vista];return a?{mus:"pueblo",amb:a}:{mus:null,amb:null}}
 

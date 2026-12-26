@@ -34,6 +34,7 @@ Los nombres son del ejército de Nacho; lo que hacen es DE LA CASA y el aspecto 
 | `rt-reglas.js` → `RTR.NUEVO` | **Todas las cifras** |
 | `rt-nuevo.js` (`RTN`) | Las reglas. `est.nuevo` existe solo con el combate asistido; con el clásico es `null` y nada de esto corre |
 | `rt-especiales.js` (`RTES`) · `rt-pintura-especiales.js` (`RTPE`) | Los tres Borrados nuevos: reglas y dibujo |
+| `rt-aldea.js` (`RTCM`) · `rt-pintura-aldea.js` (`RTPA`) | Ceniza Mansa, la misión 3 en obras (`docs/mision-3.md`) |
 | `rt-pintura-nuevo.js` (`RTPN`) | Rombos del ritmo, marcas de quiebre, avisos por encima de las figuras |
 | `rt-tacto.js` (`RTT`) | Sacudida, micropausa, vibración, borde rojo. Opción «Impacto de los golpes» |
 | `rt-luz.js` (`RTL`) | Luz, bruma y motas por ambiente. Baja de calidad sola si va lento. Opción «Luces y ambiente» |

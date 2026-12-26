@@ -8,7 +8,7 @@
    El audio del navegador solo puede arrancar tras un clic: RTA.despierta() se llama al elegir héroe.
    API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre). */
 const RTA=(()=>{
-let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
+let A=null,filtro=null,tap=1,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
@@ -16,7 +16,7 @@ const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
-  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
+  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;filtro=A.createBiquadFilter();filtro.type="lowpass";comp.connect(filtro);filtro.connect(A.destination);tapa(tap);   /* apagados en la aldea callada (misión 3) */
   sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);
   /* eco de sala de piedra: ruido que se apaga en 1,6 s */
   const n=Math.floor(A.sampleRate*1.6),b=A.createBuffer(2,n,A.sampleRate);
@@ -24,6 +24,9 @@ function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){} 
   const cv=A.createConvolver();cv.buffer=b;eco=A.createGain();eco.gain.value=.2;eco.connect(cv);cv.connect(sal);
   const m=A.sampleRate*2,r=A.createBuffer(1,m,A.sampleRate),rd=r.getChannelData(0);for(let i=0;i<m;i++)rd[i]=Math.random()*2-1;ruido=r;carga()}
  if(A.state==="suspended")A.resume()}
+
+/* 1 = como siempre; 0 = apagados, como con la cabeza debajo del agua */
+function tapa(v){tap=v;if(filtro)try{filtro.frequency.setTargetAtTime(v>=1?20000:900*Math.pow(22,v),A.currentTime,.25)}catch(e){filtro.frequency.value=20000}}
 
 /* ---------- los sonidos pintados con Pollinations (src/son/rt/NOMBRE.mp3; ElevenLabs, de pago, autorizado por Nacho el 2026-12-04) ----------
    Se cargan de uno en uno al despertar el audio; mientras uno no esté (o si no carga), suena su receta sintetizada de abajo.
@@ -113,6 +116,6 @@ function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="runni
  L.length=0}
 function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
-return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
+return{despierta,tapa,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
  fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)}};
 })();

@@ -2601,7 +2601,11 @@ const MISIONES=[
   /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
   enemigos:{errante:4,acechador:2,capataz:1,cartografo:3,"bestia-raiz":1},
   textos:{estandarte:"Arranca el estandarte del Culto del claro",templo:"Resiste junto al tótem del Culto"},estandarte:"estandarte-culto",cine:{inicio:"m2-inicio",fin:"m2-fin",finSin:"m2-fin-sin"}}];   /* finSin: si no se salvó el corazón */
-const mision=n=>MISIONES.find(m=>m.n===n)||null;
+/* EN OBRAS: misiones que se pueden probar pero que la Puerta todavía no ofrece. Para estrenar una, se pasa a MISIONES.
+   La 3 (docs/mision-3.md): de momento solo su final, la aldea; se entra con #aldea en la dirección (expedicion.js) */
+const BORRADORES=[{n:3,nombre:"La aldea de los callados",final:{id:"aldea",n:"Ceniza Mansa",img:"z-aldea",obj:"Rompe los tótems, vence a quien guarda la plaza y que no se pierda ningún vecino",ene:"El Culto del Umbral"},
+  ambientes:["verde-otono","otono","otono","otono-apagado","otono-apagado","sombria"],amenaza0:2,aliado:"orwen",cine:{}}];
+const mision=n=>MISIONES.find(m=>m.n===n)||null,borrador=n=>BORRADORES.find(m=>m.n===n)||null;
 function nuevo(){return{mision:1,superadas:[],vistas:{}}}
 /* normaliza lo guardado; lo que no valga vuelve al principio */
 function lee(x){const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null,C=nuevo();if(!o)return C;
@@ -2621,7 +2625,7 @@ const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&C.vistas[id
 let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
 function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
-return{MISIONES,mision,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
+return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
 
 /* LA VIGILIA DEL MURO · guardado (2026-12-11). Diseño: docs/superpowers/specs/2026-12-11-muro-vigilia-design.md §10.
    Lo de la COMPAÑÍA (ceniza, Intendencia, libro de la vigilia, estado del Muro) vive siempre en el navegador («psn-vigilia-v1») y, con la cuenta
@@ -5429,6 +5433,11 @@ const RTR={
   lamento:  {nombre:"Lamento de Varek",       id:"B15",vida:20,ataque:0,defensa:0,velAtq:.3,cuerpo:8,dist:0,vel:125,radio:14,esc:1.15,peso:1.4,asp:"borrado:prueba",rg:{}},
   jinete:   {nombre:"Jinete del Vacío",       id:"B12",vida:44,ataque:6,defensa:8,velAtq:.3,cuerpo:8,dist:0,vel:128,radio:24,esc:1.55,peso:7, asp:"borrado:mayor",rg:{}},
   espectro: {nombre:"Espectro del Pozo",      id:"B13",vida:18,ataque:4,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:60, radio:18,esc:1.2, peso:9, asp:"borrado:prueba",rg:{}},
+  /* MISIÓN 3 · CENIZA MANSA (2026-12-26, rt-aldea.js; docs/mision-3.md). El tótem es un blanco que ni se mueve ni pega. Acólito: dos golpes seguidos.
+     Oficiante: no ataca, borra vecinos */
+  totem:    {nombre:"Tótem del Culto",        id:"CU0",vida:150,ataque:0,defensa:5,velAtq:.1,cuerpo:0,dist:0,vel:0,  radio:30,esc:1,  peso:1e6,asp:"borrado:mayor",rg:{}},
+  acolito:  {nombre:"Acólito del Umbral",     id:"CU2",vida:18, ataque:2,defensa:3,velAtq:.5,cuerpo:8,dist:0,vel:150,radio:15,esc:1.02,peso:1.2,asp:"borrado:prueba",rg:{}},
+  oficiante:{nombre:"Oficiante del Umbral",   id:"CU3",vida:30, ataque:0,defensa:3,velAtq:.1,cuerpo:0,dist:0,vel:112,radio:16,esc:1.12,peso:2,asp:"borrado:prueba",rg:{}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
  /* el portador del corazón (misión 2): escolta al salir · Errantes que llama al perder un tercio y dos tercios · raíces: cada cuántos segundos, cuánto
@@ -5721,9 +5730,10 @@ HERALDO_PINTADO:true,
   fuerte:{cada:3,k:2,arco:210,mas:5,emp:3,atraviesa:4,poder:1,recarga:1.5},   /* mas: enemigos de más que barre · poder: lo que devuelve · recarga: lo que quita a quien no usa Poder */
   quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],jinete:[3,2.6],mayor:[3,2.6],heraldo:[4,3],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
   vida:{capataz:2.2,"bestia-raiz":1.6,mayor:1.5,jinete:1.4,lamento:1.3,espectro:1.4},   /* aguantan más, para que dé tiempo a quebrarlos */
-  aviso:{errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
+  aviso:{acolito:{t:.46,r:80,arco:100,cerca:14,dos:[.14,.34]},   /* dos: pausa y aviso del segundo golpe */
+   errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
    capataz:{t:.75,r:132,arco:140,cerca:44},"bestia-raiz":{t:.8,r:126,arco:150,cerca:40}},   /* t: segundos de aviso · cerca: a qué distancia del héroe empieza a prepararlo */
-  fuerza:{errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
+  fuerza:{acolito:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
   fuerzaBrecha:.55,               /* en la Brecha el daño ya crece con cada oleada: medido con tools/sim-brecha.mjs --asistido, para que dure lo mismo que con el clásico */
   aLaVez:4,cerca:6,               /* cuántos preparan golpe a la vez · cuántos se acercan del todo (el resto espera alrededor) */
   tirador:{t:.85,largo:560,ancho:38,alcance:470,lejos:430,corta:330,juntos:2,parte:.12,masParte:.03,tope:5,desde:45,oleada:3},
@@ -6352,6 +6362,7 @@ function inicia(est,id,f){
  RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);if(typeof RTOL!=="undefined")RTOL.inicia(est);
  est.aliado=null;if(est.aliadoCfg&&typeof RTAL!=="undefined")RTAL.inicia(est,est.aliadoCfg);
  if(typeof RTPO!=="undefined")RTPO.inicia(est);   /* la campaña: el portador del corazón (rt-portador.js) */   /* la campaña: Orwen (rt-aliado.js) */   /* la campaña: el Olvido negro (rt-olvido.js) */
+ est.aldea=null;if(m.aldea&&typeof RTCM!=="undefined")RTCM.inicia(est);   /* la campaña, misión 3: Ceniza Mansa (rt-aldea.js) */
  if(typeof RTN!=="undefined")RTN.inicia(est);   /* combate asistido (2026-12-26), si está puesto en las opciones */
  if(m.brecha)RTBR.inicia(est)}   /* la Brecha (2026-12-11): otro director, solo si el mapa lo trae (rt-brecha.js) */
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
@@ -6403,7 +6414,7 @@ function pasoBase(est,dt,ent){
  /* los enemigos deciden y se mueven; después todos se empujan */
  RTI.paso(est,dt);empuja(est);
  /* misión 2: la primera vez que se ve un cartógrafo borrado, una línea de la narración (docs/mision-2.md) */
- if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
+ if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.aldea)RTCM.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;
@@ -6414,7 +6425,8 @@ function pasoBase(est,dt,ent){
  for(const u of est.huellas)u.v-=dt/4;while(est.huellas.length&&est.huellas[0].v<=0)est.huellas.shift();
  /* cámara */
  const k=1-Math.exp(-C.suavidad*dt);cam.x+=(h.x+h.vx/H.vel*C.adelanto-cam.x)*k;cam.y+=(h.y+h.vy/H.vel*C.adelanto-cam.y)*k}
-return{MAPAS,mapa,inicia,paso,choca,cerca};
+/* rehaz: cuando cambian los muros a mitad de partida (la plaza de Ceniza Mansa se abre) */
+return{MAPAS,mapa,inicia,paso,choca,cerca,rehaz:fijo};
 })();
 
 /* MOTOR EN TIEMPO REAL · LA BRECHA (2026-12-11). Diseño: docs/superpowers/specs/2026-12-11-la-brecha-design.md. Todo DE LA CASA y PROVISIONAL.
@@ -6885,7 +6897,9 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
-return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre};
+/* los muros han cambiado: se vuelve a hacer la rejilla de rutas */
+function rehaz(est){REJ.delete(est.mapa);est.ia.rj=rejilla(est.mapa);rutas(est)}
+return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz};
 })();
 
 /* MOTOR EN TIEMPO REAL · COMBATE (fase 3, 2026-12-03; REHECHO el 2026-12-11). Encargo: docs/motor-tiempo-real.md, apartado 4. Todo DE LA CASA y PROVISIONAL.
@@ -7369,7 +7383,7 @@ function dentro(h,A){const dx=h.x-A.x,dy=h.y-A.y,d=Math.hypot(dx,dy);
  if(A.forma==="circulo")return d<=A.r+h.r*.5;
  if(A.forma==="raya"){const ux=Math.cos(A.ang),uy=Math.sin(A.ang),u=lim(dx*ux+dy*uy,0,A.largo);return Math.hypot(dx-ux*u,dy-uy*u)<=A.ancho/2+h.r*.7}
  let g=Math.atan2(dy,dx)-A.ang;g=Math.abs(Math.atan2(Math.sin(g),Math.cos(g)));return d<=A.r+h.r*.4&&(g<=A.medio||d<h.r+10)}
-function quitaAviso(est,e){e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
+function quitaAviso(est,e){e.dos=0;e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
 const espera=(est,e)=>(.85+est.azar()*.3)*RTJ.prisa(est,e)/(e.velAtq||RTR.COMBATE.velAtqEnemigo);
 const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&(b.tipo==="tirador")===tira)n++;return n};
 const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
@@ -7378,11 +7392,13 @@ const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
 function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(est,e,dt);   /* los tres de rt-especiales.js van a lo suyo */
  if(e.prep>0){e.prep-=dt;if(e.prep>0)return false;e.prep=0;const A=e.av;e.av=null;if(!A)return false;
   if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
+  const D2=!A.dos&&avisoDe(e).dos;if(D2)e.dos=D2[0];   /* el Acólito: le queda el segundo golpe */
   if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(e.tipo!=="tirador")RTC.son(est,"zarpazo",e.x,e.y);return false}
   e.cd=0;e.pega=1;return true}
  e.pega=0;const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy);
  if(e.tipo==="tirador"){const T=K().tirador;if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
   const ang=Math.atan2(dy,dx);e.prep=T.t;e.ang=ang;e.av={forma:"raya",x:e.x,y:e.y,ang,largo:T.largo,ancho:T.ancho,dura:T.t,t:T.t,de:e};est.avisos.push(e.av);return false}
+ if(e.dos>0){if((e.dos-=dt)>0)return false;e.dos=0;const D=avisoDe(e),a2=Math.atan2(dy,dx);e.prep=D.dos[1];e.ang=a2;e.av={forma:"cono",x:e.x,y:e.y,ang:a2,r:D.r,medio:D.arco*Math.PI/360,dura:D.dos[1],t:D.dos[1],de:e,dos:1};est.avisos.push(e.av);return false}
  const A=avisoDe(e),z=Math.max(1,e.r/((RTR.BORRADOS[e.tipo]||{}).radio||e.r));
  if(d>e.r+h.r+A.cerca)return true;   /* lejos del héroe: que el motor mire a la aliada y cuente la carga */
  if(e.dormido)return true;           /* un guardia dormido despierta al tocarlo (lo hace el motor) */
@@ -7418,7 +7434,7 @@ function golpe(est,w,B){const h=est.heroe,luz=!!w.alc&&w.n===RTB.LUZ.n;if(!B||!B
  h.ritmo++;return k>1?{k,fuerte:0,atrav:0}:null}
 /* un golpe fuerte ha dado: R = Map(enemigo -> cuenta). Poder o recarga una vez por golpe; marca de quiebre a cada uno */
 function alDar(est,F,R){const h=est.heroe,N=est.nuevo;if(!N||!F.fuerte)return;let cae=0,uno=null;
- R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);quiebra(est,e)}});if(!uno)return;
+ R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);if(e.of)RTCM.corta(est,e);quiebra(est,e)}});if(!uno)return;
  if(cae&&hayDon(est,"cadena"))h.ritmo=cada(est)-1;
  if(F.dado)return;F.dado=1;
  if(h.pwMax>0){if(h.pw<h.pwMax){const g=K().fuerte.poder*(h.kPod||1);h.pw=Math.min(h.pwMax,h.pw+g);RTC.texto(est,h.x,h.y-h.r-26,"+"+RTR.fmt(g)+(h.rabia?" Rabia":h.ki?" Ki":" Poder"),"cura")}}
@@ -9729,17 +9745,19 @@ function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,
    if(o.prog>=d.puntos.length)cumple(est,o)}
   else if(d.tipo==="jefe"){const j=est.jefe;if(j&&j.estado==="ido")cumple(est,o)}   /* ruta: final del Heraldo */
   else if(d.tipo==="bajas"){const b=Math.min(d.n,est.bajas);if(b!==o.prog){o.prog=b;O.ver++}if(o.prog>=d.n)cumple(est,o)}
-  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}}
+  else if(d.tipo==="marcados"){let v=0;for(const b of est.borrados)if(b.enc===o.id&&!b.muerto)v++;const p=(o.total||0)-v-(o.pend||0);   /* pend: plazas de señalados que se fueron con el jefe */if(p!==o.prog){o.prog=p;O.ver++}if(o.prog>=(o.total||0))cumple(est,o)}
+  else if(est.aldea)RTCM.objetivo(est,o,cumple)}   /* misión 3: tótems, plaza y vecinos (rt-aldea.js) */
  const s=O.salida;if(s&&s.activa&&!est.fin&&dentro(h,s.x,s.y,s.r)){
   /* misión 2 · la secundaria doble se mira al cruzar la salida: Orwen en pie y a su lado; el corazón, en manos del héroe */
   for(const o of O.L){if(o.estado!=="activo")continue;const a=est.aliado;
    if(o.d.tipo==="orwen"&&a&&!a.rodillas&&!a.tragada&&Math.hypot(a.x-h.x,a.y-h.y)<400)o.estado="hecho";
+   if(o.d.tipo==="vecinos"&&est.aldea)RTCM.cierra(est,o);
    if(o.d.tipo==="corazon"&&est.corazon&&est.corazon.estado==="heroe")o.estado="hecho"}
   RTC.son(est,"victoria",h.x,h.y);est.fin={motivo:"victoria",t:est.t,bajas:est.bajas,heroe:h.nombre}}}
 /* lo que cuenta de cada objetivo: «3 s», «2 de 3», «12 de 25» */
 function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
  if(d.tipo==="tomar"||d.tipo==="aguantar")return o.parado?"¡despéjalo!":o.prog>0||o.dentro?Math.max(0,Math.ceil(d.seg-o.prog))+" s":d.seg+" s";
- if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);return""}
+ if(d.tipo==="recoger")return d.puntos.length>1?o.prog+" de "+d.puntos.length:"";if(d.tipo==="bajas")return o.prog+" de "+d.n;if(d.tipo==="marcados")return o.prog+" de "+(o.total||d.n);if(typeof RTCM!=="undefined"&&(d.tipo==="totems"||d.tipo==="vecinos"))return RTCM.cuenta(o);return""}
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
@@ -9753,7 +9771,7 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada"&&!O.L.some(o=>o.d.tipo==="jefe"))s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
  /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
  const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
- return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.filter(o=>o.estado==="hecho").length/S.length:0,jefe:!!(j&&j.estado==="ido"),
+ return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
 return{inicia,paso,modelo,resumen,elige,oferta,masDones};
@@ -9887,6 +9905,196 @@ function paso(est,dt){const C=est.corazon;if(!C||est.fin)return;const K=RTR.PORT
   return}
  if(C.estado==="heroe"){C.x=h.x;C.y=h.y}}
 return{inicia,paso};
+})();
+
+/* MOTOR EN TIEMPO REAL · CENIZA MANSA, LA ALDEA DE LOS CALLADOS (campaña, misión 3; 2026-12-26). Diseño: docs/mision-3.md. Todo DE LA CASA y PROVISIONAL.
+   PASO 2 DEL DISEÑO: la aldea jugable con FIGURAS PRESTADAS. No está en la campaña: solo se entra con #aldea en la dirección (expedicion.js).
+   Aquí va solo la LÓGICA; cómo se ve, en rt-pintura-aldea.js. Solo existe si el mapa trae «aldea».
+   DECIDIDO POR NACHO (26-12-2026): la aldea está callada y sin color; cuatro TÓTEMS la mantienen así y al romper cada uno su barrio lo recupera; el
+     ojo del estandarte del OFICIANTE se va cerrando mientras borra a un vecino; Orwen nació aquí. El resto es propuesta de Claude que él aprobó.
+   · EL MAPA es siempre el mismo (es un pueblo con nombre, no un sitio al azar): cuatro barrios en las esquinas y una plaza cerrada en el centro.
+   · TÓTEM: un enemigo más para el héroe (lo ataca solo), pero no se mueve ni pega. Al perder un tercio y dos tercios de su vida llama a los suyos.
+     Al romperse: el color sale de él hacia fuera, los cultistas del barrio quedan vendidos un momento, los vecinos se sueltan y llega un don.
+     Los tótems que quedan se defienden mejor (GENTE).
+   · VECINOS: doce sin nombre (tres por barrio) y uno con nombre en cada barrio, que cuenta su trozo de la historia. El héroe no puede hacerles daño y
+     los Borrados no los tocan: solo el Oficiante, y nunca a uno con nombre.
+   · OFICIANTE: elige a un vecino, va hasta él, planta el estandarte y lo borra en «borra» segundos. Lo cortan un golpe fuerte, un aturdimiento, el
+     quiebre o quitarle mucha vida. Si termina, el vecino se pierde y se vuelve un Errante. Solo empieza con el héroe cerca, para que dé tiempo a llegar.
+   · ACÓLITO: pega dos veces seguidas, cada una con su aviso (rt-nuevo.js, aviso.acolito.dos).
+   · LA PLAZA se abre con el cuarto tótem. El Pregonero aún no está (paso 4): en su sitio hay un Capataz mayor.
+   · Tótem y Oficiante llevan b.portador=1: para el motor es «ni persigue ni ataca, lo mueve otro» (como el portador del corazón).
+   est.aldea = {b:[barrios], vec:[vecinos], rotos, color:[{x,y,r,max}], tapa (0 = silencio, 1 = todo se oye), dialogo, ans, plaza, jefe}
+   API: RTCM.mapa(id) · inicia(est) · paso(est,dt) · corta(est,e) · objetivo(est,o,cumple) · cuenta(est,o) · flechas(est) · marcas(est) · salvados(est) · CIFRAS */
+const RTCM=(()=>{
+const TAU=Math.PI*2,CIFRAS={
+ borra:7,                      /* segundos que tarda el Oficiante en borrar a un vecino */
+ olvida:5,                     /* si lo cortan, lo borrado se recupera a este ritmo (segundos para volver de lleno a nada) */
+ cortado:3,descansa:5,         /* lo que tarda en volver a empezar: si lo cortan · si ha terminado con uno */
+ quita:.4,                     /* con esta parte de su vida perdida mientras borra, también se corta */
+ cerca:950,                    /* solo empieza si el héroe está a menos de esto del vecino */
+ puebla:1250,                  /* a esta distancia del tótem aparece la gente del barrio (fuera de la vista) */
+ llama:[2,1],                  /* cultistas que llama el tótem a un tercio y dos tercios: 2, y uno más por cada tótem ya roto */
+ vendidos:2.6,                 /* segundos que quedan vendidos los cultistas del barrio al romperse su tótem */
+ don:2.2,                      /* segundos entre que se rompe y se ofrece el don: antes hay que ver volver el color */
+ color:620,                    /* a qué velocidad se extiende el color */
+ jefe:3.2};                    /* vida del Capataz mayor de la plaza, en Capataces */
+/* lo que guarda un barrio según los tótems ya rotos: [acólitos, Borrados, tiradores, oficiantes] */
+const GENTE=[[3,2,0,1],[4,2,1,1],[4,3,1,2],[5,3,2,2]];
+const BARRIOS=[{id:"horno",n:"El horno",x:1320,y:900},{id:"pozo",n:"El pozo",x:4440,y:900},{id:"camposanto",n:"El camposanto",x:4440,y:3420},{id:"viejas",n:"Las casas viejas",x:1320,y:3420}];
+const PLAZA={x:2880,y:2160,w:1120,h:860};
+/* TEXTOS: propuesta de Claude, de docs/mision-3.md; Nacho los revisa */
+const TXT={
+ anselmo:["Bajad la voz. No, da igual: no os va a contestar nadie.","Son esos palos. Desde que los clavaron, aquí se les cayó el habla. Hay cuatro, uno en cada barrio.","Yo estaba de camino. A mí no me tocó."],
+ toribio:["Pan. Trajeron pan. ¿Sabe usted lo que es que alguien venga con pan ese invierno?","Solo pedían un nombre. Yo les di el de mi hermano.","Dolía menos. Eso es lo que no le perdono a nadie: que dolía menos."],
+ iria:["En mi casa hay cinco sillas y somos dos. Nadie sabe de quién son las otras.","Primero la gente les daba los nombres de los muertos. Luego los de las cosas. Cuando quisieron decir que no, ya no les salía la palabra.","Yo cuento las sillas todas las noches. Por si vuelve a faltar una."],
+ bram:["Yo grabé cada una de estas piedras. Mire: lisas.","Por la noche sacan cajas de hierro. Una latía.","Yo de lo que late no entiendo. A mí me llega todo cuando ya no."],
+ maela:["Buscan a quien sepa la nana entera. Dicen que, mientras alguien la recuerde, algo no termina de apagarse.","Yo la canté cien veces y ese verso siempre estuvo ahí. Se lo juro.","¿Han visto a una niña que cantaba? Se fue al Muro."],
+ maelaOrwen:["(Le toca la cara a Orwen con las dos manos.) Ysel. Has tardado.","(Orwen no conoce ese nombre. Pero tararea, y Maela la sigue, y las dos se callan en el mismo verso.)","Es esa la que buscan. La nana entera. Dicen que, mientras alguien la recuerde, algo no termina de apagarse."],
+ roto:["En algún sitio, un gallo canta a deshora.","Un perro ladra dos veces, como si preguntara.","Alguien se ríe detrás de una ventana, y se asusta de haberse reído.","Las puertas de la plaza se abren."],
+ perdido:"Nadie recuerda quién estaba en esa puerta.",borra:"¡Están borrando a un vecino! Un golpe fuerte lo corta.",borraClasico:"¡Están borrando a un vecino! Ve a por el Oficiante.",llama:"El tótem llama a los suyos.",
+ libre:["¿Qué día es?","Mi nombre… ¡Mi nombre!","No me suelte.","¿Cuánto llevo aquí?","Tenía la palabra en la boca.","Había alguien más en casa.","¿Eso era mi voz?","Gracias. Gracias. Gracias.","¿Quién ha barrido la plaza?","Se me había olvidado llorar.","Dígame algo. Lo que sea.","Yo antes silbaba."],
+ anselmoBarrio:{horno:"Ese palo de ahí. Yo no me acerco más.",pozo:"El del pozo. Cuidado, que ese mira.",camposanto:"Entre las tumbas. Yo os espero aquí.",viejas:"Aquí vive la vieja Maela. Tratadla bien."}};
+/* los de nombre: figura, quién es y dónde está respecto al tótem de su barrio */
+const NOMBRES={horno:["toribio","Toribio Horno","El panadero",-235,-150],pozo:["iria","Iria","Nueve años",-225,130],camposanto:["bram","Bram Ledo","El sepulturero",235,-130],viejas:["maela","Maela Cardo","La nodriza",230,-140]};
+/* dónde espera Anselmo en cada barrio: junto al camino por el que se llega */
+const ANSELMO={horno:[240,335],pozo:[-240,335],camposanto:[-230,-250],viejas:[290,-250]};
+/* los tres sin nombre de cada barrio: figura (1 a 4) y sitio */
+const GENTES={horno:[[1,250,-190],[3,300,150],[2,-120,285]],pozo:[[2,265,-150],[4,-90,-275],[1,170,280]],camposanto:[[3,-280,-90],[1,-150,265],[4,230,215]],viejas:[[4,-270,-120],[2,-190,240],[3,215,225]]};
+
+/* ---------- el mapa ---------- */
+/* casas y cosas de cada barrio, respecto a su tótem. Una casa es un muro con el nombre de su lámina; lo demás, [x, y, radio, pieza] */
+const PLANO={
+ horno:{casas:[[-560,-430,"casa-paja-1"],[-250,-600,"casa-adobe-1"],[330,-590,"casa-dos-plantas-1"],[640,-330,"casa-paja-3"],[-700,-70,"casa-adobe-2"],[-640,330,"casa-dos-plantas-2"],[-240,560,"casa-paja-2"],[640,420,"casa-adobe-3"]],
+  cosas:[[20,-390,60,"herreria"],[200,-400,30,"lena"],[-170,-400,24,"barriles"],[430,-120,44,"puesto"],[-430,60,32,"heno"],[-420,250,30,"tinajas"],[430,300,36,"tendedero-1"],[60,520,30,"cerca"]]},
+ pozo:{casas:[[-640,-400,"casa-dos-plantas-3"],[-300,-600,"casa-paja-2"],[260,-610,"casa-adobe-2"],[600,-440,"casa-paja-1"],[720,-40,"casa-dos-plantas-1"],[640,380,"casa-adobe-1"],[-660,360,"casa-paja-3"]],
+  cosas:[[150,-330,34,"pozo-pueblo"],[-430,-150,45,"huerto-pueblo-1"],[430,120,45,"huerto-pueblo-3"],[-420,240,30,"cerca"],[400,-250,24,"barriles"],[-120,470,28,"seto-1"],[330,460,30,"tinajas"],[-380,-420,22,"arbol-otono"]]},
+ camposanto:{casas:[[-700,-380,"casa-adobe-3"],[-690,300,"casa-paja-2"],[-330,620,"casa-dos-plantas-3"]],
+  cosas:[[60,-520,75,"capilla"],[430,-420,65,"mausoleo"],[-330,-380,30,"lapidas"],[-420,-160,30,"lapidas"],[400,-90,30,"lapidas"],[470,130,30,"lapidas"],[-400,130,30,"lapidas"],[60,420,30,"lapidas"],[260,480,30,"lapidas"],
+   [-90,-330,18,"farol-piedra"],[610,-180,28,"arbol-retorcido"],[560,420,28,"arbol-retorcido"],[-180,470,28,"verja"],[-560,-20,28,"verja"]]},
+ viejas:{casas:[[-520,-470,"casa-adobe-1"],[-200,-590,"casa-dos-plantas-2"],[250,-560,"casa-paja-1"],[-690,-140,"casa-paja-3"],[-650,280,"casa-adobe-2"],[-330,520,"casa-dos-plantas-1"],[120,570,"casa-adobe-3"],[540,430,"casa-paja-2"]],
+  cosas:[[60,-380,36,"tendedero-2"],[430,-330,45,"huerto-pueblo-2"],[-430,60,30,"lena"],[440,60,24,"barriles"],[-400,-300,30,"cerca"],[400,250,30,"tinajas"],[-110,410,28,"seto-2"]]}};
+function mapa(id){const m={id:id||"ruta-ceniza-mansa",nombre:"Ceniza Mansa",lema:"",ruptura:"muro",tam:[5760,4320],muros:[],obstaculos:[],objetivos:[],apariciones:[],oleadas:[],cofres:[],encargos:{},caminos:[],guardias:[],jefe:null,aldea:1,
+  inicio:[270,2160],salida:{x:230,y:2330,r:85,texto:"Vuelve al carro de Anselmo"}};
+ const casa=(x,y,k)=>m.muros.push([Math.round(x-80),Math.round(y-55),160,110,k]),cosa=(x,y,r,k,asp)=>m.obstaculos.push({x:Math.round(x),y:Math.round(y),r,asp:asp||"roca",pieza:k});
+ for(const b of BARRIOS){const P=PLANO[b.id];for(const c of P.casas)casa(b.x+c[0],b.y+c[1],c[2]);for(const c of P.cosas)cosa(b.x+c[0],b.y+c[1],c[2],c[3])}
+ /* la plaza: muro de piedra y dos puertas cerradas con barricadas (el quinto dato dice la lámina; el sexto, que es una puerta) */
+ const x0=PLAZA.x-PLAZA.w/2,y0=PLAZA.y-PLAZA.h/2,x1=x0+PLAZA.w,y1=y0+PLAZA.h,g=100;
+ for(const y of[y0,y1-40]){m.muros.push([x0,y,PLAZA.w/2-g,40],[PLAZA.x+g,y,PLAZA.w/2-g,40],[PLAZA.x-g,y,g*2,40,"barricada","puerta"])}
+ m.muros.push([x0,y0,40,PLAZA.h],[x1-40,y0,40,PLAZA.h]);
+ cosa(x0+110,y0+120,24,"barriles");cosa(x1-120,y0+130,44,"puesto");cosa(x0+130,y1-130,44,"puesto");cosa(x1-110,y1-130,30,"tinajas");
+ /* la entrada: el camino, el carro de Anselmo y las primeras casas */
+ cosa(430,1960,44,"carreta");casa(900,1900,"casa-paja-2");casa(1250,2470,"casa-adobe-1");casa(1680,1830,"casa-dos-plantas-3");cosa(720,2420,30,"cerca");cosa(1080,2330,32,"heno");cosa(1500,2300,30,"lena");cosa(1500,1960,24,"barriles");
+ /* calles entre barrios */
+ casa(2460,900,"casa-adobe-3");casa(2900,760,"casa-paja-1");casa(3330,920,"casa-dos-plantas-2");cosa(2700,1080,30,"tinajas");cosa(3130,1090,30,"cerca");
+ casa(2470,3400,"casa-dos-plantas-3");casa(2900,3560,"casa-adobe-2");casa(3340,3390,"casa-paja-3");cosa(2690,3250,44,"carro-volcado");cosa(3120,3250,24,"barriles");
+ casa(4330,1900,"casa-adobe-2");casa(4700,2380,"casa-paja-2");casa(5180,1960,"casa-dos-plantas-1");cosa(4520,2230,36,"tendedero-3");cosa(5000,2160,30,"heno");cosa(4180,2420,30,"cerca");
+ const R=[[2080,2160],[2120,1560],[2880,1450],[3640,1560],[3690,2160],[3640,2760],[2880,2870],[2120,2760],[2080,2160]],V=(...p)=>m.caminos.push({w:150,p:suave(p)});
+ V([0,2160],[600,2170],[1300,2140],[2080,2160]);V(...R);V(R[1],[1760,1230],[1320,1010]);V(R[3],[4000,1230],[4440,1010]);V(R[5],[4000,3090],[4440,3310]);V(R[7],[1760,3090],[1320,3310]);V([2880,1450],[2880,1690]);V([2880,2870],[2880,2630]);V(R[4],[4400,2120],[5760,2170]);
+ /* árboles y matas donde quede sitio: siempre los mismos */
+ const az=RTG.azarDe(7741),L=[["arbol-otono",24],["arbol-otono",24],["arbol-seco",22],["pino",20],["matorral",26],["arbusto",28],["tocon",24],["roca-musgo",30]],
+  aCam=(x,y)=>{let d=1e9;for(const c of m.caminos)for(const p of c.p)d=Math.min(d,Math.hypot(p[0]-x,p[1]-y));return d};
+ for(let i=0,n=0;i<900&&n<72;i++){const x=70+az()*(m.tam[0]-140),y=70+az()*(m.tam[1]-140),q=L[Math.floor(az()*L.length)];
+  if(aCam(x,y)<190||BARRIOS.some(b=>Math.hypot(b.x-x,b.y-y)<560)||Math.abs(x-PLAZA.x)<PLAZA.w/2+140&&Math.abs(y-PLAZA.y)<PLAZA.h/2+140||m.obstaculos.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+q[1]+95)||m.muros.some(w=>x>w[0]-130&&x<w[0]+w[2]+130&&y>w[1]-130&&y<w[1]+w[3]+150))continue;cosa(x,y,q[1],q[0]);n++}
+ /* suelos: uno por barrio, y las calles de rastrojo */
+ const T=["rastrojo","tierra","prado","hojarasca","grava","adoquin"],c=[];for(let j=0;j<9;j++)for(let i=0;i<12;i++){const x=(i+.5)*480,y=(j+.5)*480;let v=0;BARRIOS.forEach((b,k)=>{if(Math.hypot(b.x-x,b.y-y)<900)v=k+1});if(Math.abs(x-PLAZA.x)<620&&Math.abs(y-PLAZA.y)<500)v=5;c.push(v)}
+ m.suelo={celda:480,cols:12,filas:9,tipos:T,c,ambiente:"Ceniza Mansa"};
+ m.barrios=BARRIOS.map(b=>({tema:"cm-"+b.id,celda:[b.x/480-.5,b.y/480-.5]})).concat({tema:"cm-plaza",celda:[5.5,4]},{tema:"cm-entrada",celda:[1,4]});
+ m.cofres=[[5480,620],[5420,3900],[330,3760],[300,560],[2880,330],[5450,2420]];
+ m.objetivos=[{id:"totems",mision:"principal",tipo:"totems",n:4,texto:"Rompe los tótems del Culto"},{id:"plaza",mision:"principal",tipo:"plaza",tras:"totems",texto:"Vence a quien guarda la plaza"},
+  {id:"vecinos",mision:"secundaria",tipo:"vecinos",n:12,texto:"Que no se pierda ningún vecino"}];
+ m.oleadas=[{t:45,cada:34,n:2,crece:.5,donde:"alrededor",mezcla:{errante:4,acechador:2,acolito:3}}];
+ return m}
+/* un camino con las esquinas suavizadas y un punto cada poco (lo usan el dibujo y la distancia de los árboles) */
+function suave(p){for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n++){const a=p[n],b=p[n+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
+ const o=[p[0]];for(let n=1;n<p.length;n++){const a=o[o.length-1],b=p[n],d=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(d/160));for(let i=1;i<=k;i++)o.push([Math.round(a[0]+(b[0]-a[0])*i/k),Math.round(a[1]+(b[1]-a[1])*i/k)])}return o}
+
+/* ---------- arranque ---------- */
+const avisa=(est,txt)=>{est.aviso={txt,n:est.n}},cambia=est=>{if(est.obj)est.obj.ver++};
+const callados=A=>A.vec.filter(v=>!v.nombre);
+const salvados=est=>callados(est.aldea).filter(v=>v.estado!=="perdido").length;
+function inicia(est){est.aldea=null;const m=est.mapa;if(!m||!m.aldea)return;const A=est.aldea={b:[],vec:[],rotos:0,color:[],tapa:0,dialogo:null,plaza:0,jefe:null,donT:0,avisado:0,ans:{x:430,y:2100,b:-1,globo:null}};
+ BARRIOS.forEach((B,i)=>{const e=RTI.crea(est,"totem",B.x,B.y);if(e){e.nace=e.brote=0;e.portador=1;e.enc="totem";e.barrio=i;e.x0=B.x;e.y0=B.y}
+  A.b.push({id:B.id,n:B.n,x:B.x,y:B.y,totem:e,roto:0,gente:0,grupo:-1,llamadas:0});
+  const N=NOMBRES[B.id];A.vec.push({fig:N[0],nombre:N[1],quien:N[2],b:i,x:B.x+N[3],y:B.y+N[4],estado:"callado",prog:0,hablado:0,globo:null});
+  for(const q of GENTES[B.id])A.vec.push({fig:"vecino-"+q[0],b:i,x:B.x+q[1],y:B.y+q[2],estado:"callado",prog:0,globo:null})});
+ A.dialogo={fig:"anselmo",nombre:"Anselmo Rueda",quien:"El carretero",lineas:TXT.anselmo}}
+/* la gente del barrio, dormida, cuando el héroe se acerca (aún no se ve) */
+function puebla(est,i){const A=est.aldea,b=A.b[i],G=GENTE[Math.min(3,A.rotos)],L=[],az=est.azar,tipos=[];b.gente=1;
+ for(let k=0;k<G[0];k++)tipos.push("acolito");for(let k=0;k<G[1];k++)tipos.push("errante");for(let k=0;k<G[2];k++)tipos.push(est.nuevo?"tirador":"errante");for(let k=0;k<G[3];k++)tipos.push("oficiante");
+ b.grupo=est.ia.gu.length;
+ tipos.forEach((t,k)=>{let p=null;for(let j=0;j<30&&!p;j++){const a=k/tipos.length*TAU+az()*.5,d=120+az()*(170+j*6),x=b.x+Math.cos(a)*d,y=b.y+Math.sin(a)*d;if(RTI.libre(est,x,y))p=[x,y]}
+  if(!p)return;const e=RTI.crea(est,t,p[0],p[1]);if(!e)return;e.nace=e.brote=0;e.llamado=1;e.barrio=i;if(t==="oficiante"){e.portador=1;e.of={fase:0,v:null,t:.8+az()*1.5}}else{e.dormido=1;e.grupo=b.grupo;L.push(e)}});
+ est.ia.gu.push({L,dormido:1,t:0})}
+
+/* ---------- el Oficiante ---------- */
+const suelta=(e,seg)=>{const o=e.of;if(o.v){if(o.v.of===e)o.v.of=null;if(o.v.estado==="borrando")o.v.estado="callado"}o.v=null;o.fase=3;o.t=seg};
+/* lo cortan: golpe fuerte (rt-nuevo.js), aturdido, vendido o mucha vida perdida */
+function corta(est,e){if(!est.aldea||!e.of||e.of.fase!==2)return;suelta(e,CIFRAS.cortado);RTC.texto(est,e.x,e.y-e.r-40,"¡Cortado!","hab",1);RTC.son(est,"choca",e.x,e.y);est.aldea.cortes=(est.aldea.cortes||0)+1}
+function oficiante(est,e,dt){const A=est.aldea,o=e.of,h=est.heroe;if(e.nace>0||e.muerto)return;
+ if(RTS.quieto(e)||e.roto>0){if(o.fase===2)corta(est,e);else if(o.fase===1)suelta(e,1);return}
+ const G=est.ia.gu[A.b[e.barrio].grupo],alerta=!G||!G.dormido||Math.hypot(h.x-e.x,h.y-e.y)<560;
+ const anda=(x,y)=>{const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy)||1,v=Math.min(e.vel*Math.max(0,RTS.velB(est,e)),d/dt),px=e.x,py=e.y;e.x+=dx/d*v*dt;e.y+=dy/d*v*dt;RTM.choca(est,e);e.vx=(e.x-px)/dt;e.vy=(e.y-py)/dt;e.ang=Math.atan2(dy,dx);return d};
+ if(o.fase===3){e.vx=e.vy=0;if((o.t-=dt)<=0){o.fase=0;o.t=0}return}
+ if(o.fase===0){e.vx=e.vy=0;if((o.t-=dt)>0||!alerta||A.b[e.barrio].roto)return;let mj=null,md=1e9;
+  for(const v of callados(A)){if(v.b!==e.barrio||v.estado!=="callado"||v.of||Math.hypot(v.x-h.x,v.y-h.y)>CIFRAS.cerca)continue;const d=Math.hypot(v.x-e.x,v.y-e.y);if(d<md){md=d;mj=v}}
+  if(!mj){o.t=.5;return}o.v=mj;mj.of=e;o.fase=1;o.t=0;return}
+ const v=o.v;if(!v||v.estado==="libre"||v.estado==="perdido"){suelta(e,1);return}
+ if(o.fase===1){o.t+=dt;const a=Math.atan2(e.y-v.y,e.x-v.x),d=anda(v.x+Math.cos(a)*70,v.y+Math.sin(a)*70);
+  if(d<14||o.t>4&&Math.hypot(e.x-v.x,e.y-v.y)<300){o.fase=2;o.t=0;o.hp=e.hp;e.vx=e.vy=0;v.estado="borrando";RTC.son(est,"aviso",e.x,e.y);if(!A.avisado){A.avisado=1;avisa(est,est.nuevo?TXT.borra:TXT.borraClasico)}}
+  else if(o.t>7)suelta(e,1);return}
+ /* borrando */
+ e.vx=e.vy=0;e.ang=Math.atan2(v.y-e.y,v.x-e.x);if(e.hp<=o.hp-e.hpMax*CIFRAS.quita){corta(est,e);return}
+ v.prog=Math.min(1,v.prog+dt/CIFRAS.borra);if(v.prog<1)return;
+ v.estado="perdido";v.of=null;v.tPerdido=est.t;o.v=null;o.fase=3;o.t=CIFRAS.descansa;avisa(est,TXT.perdido);RTC.son(est,"deshace",v.x,v.y);RTC.fx(est,{tipo:"estallido",x:v.x,y:v.y,r:70,sem:est.n,v:1,dura:.6});
+ const s=[est.sinTiradores,est.sinEspeciales];est.sinTiradores=est.sinEspeciales=1;const b=RTI.crea(est,"errante",v.x,v.y);[est.sinTiradores,est.sinEspeciales]=s;if(b)b.llamado=1;cambia(est)}   /* siempre un Errante: era una persona */
+
+/* ---------- se rompe un tótem ---------- */
+function rompe(est,i){const A=est.aldea,b=A.b[i];b.roto=1;b.tRoto=est.t;A.rotos++;A.color.push({x:b.x,y:b.y,r:0,max:A.rotos>=4?7000:1500});if(A.rotos<A.b.length)A.donT=CIFRAS.don;avisa(est,TXT.roto[A.rotos-1]);RTC.son(est,"jefeIdo",b.x,b.y);cambia(est);
+ RTC.fx(est,{tipo:"onda",x:b.x,y:b.y,r:520,tono:"#c9973a",m:560,v:1,dura:1.1});RTC.fx(est,{tipo:"estallido",x:b.x,y:b.y,r:150,sem:i,v:1,dura:.7});
+ for(const e of est.borrados){if(e.muerto||e.jefe||e.nace>0||Math.hypot(e.x-b.x,e.y-b.y)>900||e.tipo==="totem")continue;if(e.dormido)RTI.despierta(est,e.grupo);if(est.nuevo){e.marcas=0;e.roto=e.rotoDe=CIFRAS.vendidos;e.prep=0;e.av=null}}
+ if(est.avisos)est.avisos=est.avisos.filter(a=>!a.de||!(a.de.roto>0));
+ let n=0;for(const v of A.vec)if(v.b===i&&v.estado!=="perdido"){v.estado="libre";v.prog=0;v.of=null;if(!v.nombre)v.globo={txt:TXT.libre[(i*3+n++)%TXT.libre.length],t:est.t+.6+n*.8,dura:3.4}}
+ if(A.rotos>=A.b.length)abre(est)}
+/* la plaza: fuera las dos barricadas, y el que la guarda */
+function abre(est){const A=est.aldea,m=est.mapa;A.plaza=1;m.muros=m.muros.filter(w=>w[5]!=="puerta");RTM.rehaz(est);RTI.rehaz(est);
+ for(const y of[PLAZA.y-PLAZA.h/2+20,PLAZA.y+PLAZA.h/2-20])RTC.fx(est,{tipo:"estallido",x:PLAZA.x,y,r:130,sem:y,v:1,dura:.7});
+ const j=RTI.crea(est,"capataz",PLAZA.x,PLAZA.y);if(!j)return;j.hp*=CIFRAS.jefe;j.hpMax*=CIFRAS.jefe;j.esc*=1.3;j.r*=1.2;j.elite=1;j.nombre="Capataz mayor";j.enc="plaza";j.llamado=1;j.nace=j.brote=0;j.dormido=1;A.jefe=j;
+ const L=[j];for(const[x,y]of[[-180,60],[180,60],[0,170]]){const e=RTI.crea(est,"acolito",PLAZA.x+x,PLAZA.y+y);if(e){e.nace=e.brote=0;e.dormido=1;e.llamado=1;L.push(e)}}for(const e of L)e.grupo=est.ia.gu.length;est.ia.gu.push({L,dormido:1,t:0})}
+
+/* ---------- un paso ---------- */
+const enemigoCerca=(est,x,y,r)=>est.borrados.some(e=>!e.muerto&&!e.dormido&&e.tipo!=="totem"&&Math.hypot(e.x-x,e.y-y)<r);
+function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
+ A.tapa+=(A.rotos/A.b.length-A.tapa)*(1-Math.exp(-dt*1.2));
+ for(const c of A.color)if(c.r<c.max)c.r=Math.min(c.max,c.r+CIFRAS.color*(c.max>3000?2.2:1)*dt);
+ if(A.donT>0&&(A.donT-=dt)<=0&&est.dones)est.dones.cola++;
+ A.b.forEach((b,i)=>{const T=b.totem;if(b.roto)return;if(!b.gente&&Math.hypot(h.x-b.x,h.y-b.y)<CIFRAS.puebla)puebla(est,i);if(!T)return;
+  if(T.muerto){rompe(est,i);return}T.x=T.x0;T.y=T.y0;T.vx=T.vy=0;if(T.roto>0)T.roto=0;T.marcas=0;
+  if(T.hp<T.hpMax&&b.grupo>=0)RTI.despierta(est,b.grupo);
+  const u=T.hp<=T.hpMax/3?2:T.hp<=T.hpMax*2/3?1:0;while(b.llamadas<u){b.llamadas++;avisa(est,TXT.llama);RTC.son(est,"canto",T.x,T.y);RTI.suelta(est,{mezcla:{acolito:3,errante:2}},CIFRAS.llama[0]+CIFRAS.llama[1]*A.rotos,"alrededor")}});
+ for(const e of est.borrados)if(e.of){if(e.muerto){if(e.of.v)suelta(e,9)}else oficiante(est,e,dt)}
+ for(const v of A.vec){if(v.estado==="callado"&&v.prog>0)v.prog=Math.max(0,v.prog-dt/CIFRAS.olvida);
+  /* los salvados van a la plaza cuando ya no se les ve (todavía no hay dibujos de vecinos andando) */
+  if(v.estado==="libre"&&A.plaza&&!(v.nombre&&!v.hablado)&&!RTI.aLaVista(est,v.x,v.y)){const L=A.vec.filter(q=>q.estado==="plaza").length,a=L/16;v.estado="plaza";v.x=PLAZA.x+(a<.5?-1:1)*(430-(L%2)*70);v.y=PLAZA.y-230+(L%8)*62}
+  if(v.nombre&&v.estado==="libre"&&!v.hablado&&!A.dialogo&&est.t-A.b[v.b].tRoto>1.6&&Math.hypot(v.x-h.x,v.y-h.y)<130&&!enemigoCerca(est,h.x,h.y,420)){v.hablado=1;const O=v.fig==="maela"&&est.aliado&&est.aliado.id==="orwen";A.dialogo={fig:v.fig,nombre:v.nombre,quien:v.quien,lineas:TXT[O?"maelaOrwen":v.fig]};cambia(est)}}
+ /* Anselmo: siempre a la entrada del barrio más cercano que siga en pie. Se mueve solo cuando no se le ve; ningún enemigo le hace caso */
+ let mj=-1,md=1500;A.b.forEach((b,i)=>{if(b.roto)return;const d=Math.hypot(h.x-b.x,h.y-b.y);if(d<md){md=d;mj=i}});const S=A.ans;
+ if(mj>=0&&S.b!==mj){const b=A.b[mj],[ax,ay]=ANSELMO[b.id],x=b.x+ax,y=b.y+ay;if(!RTI.aLaVista(est,S.x,S.y)&&!RTI.aLaVista(est,x,y)){S.x=x;S.y=y;S.b=mj;S.dicho=0}}
+ else if(A.obj&&A.obj.salida&&A.obj.salida.activa&&S.b!==9&&!RTI.aLaVista(est,S.x,S.y)&&!RTI.aLaVista(est,430,2100)){S.x=430;S.y=2100;S.b=9}
+ if(S.b>=0&&S.b<9&&!S.dicho&&Math.hypot(S.x-h.x,S.y-h.y)<330){S.dicho=1;S.globo={txt:TXT.anselmoBarrio[A.b[S.b].id],t:est.t,dura:4}}}
+
+/* ---------- objetivos, flechas y mapa (rt-objetivos.js, rt-pintura.js, rt-mapa.js) ---------- */
+function objetivo(est,o,cumple){const A=est.aldea;if(!A)return;const O=est.obj;A.obj=O;
+ if(o.d.tipo==="totems"){if(o.prog!==A.rotos){o.prog=A.rotos;O.ver++}if(o.prog>=o.d.n)cumple(est,o)}
+ else if(o.d.tipo==="plaza"){if(A.jefe&&A.jefe.muerto)cumple(est,o)}
+ else if(o.d.tipo==="vecinos"){const n=salvados(est);if(n!==o.prog){o.prog=n;O.ver++}}}
+const cuenta=o=>o.d.tipo==="plaza"?"":o.prog+" de "+o.d.n;
+/* al cruzar la salida: los doce, la recompensa entera; con ocho o más, la mitad */
+function cierra(est,o){const n=salvados(est);o.prog=n;if(n>=o.d.n)o.estado="hecho";else if(n>=8)o.medio=1}
+/* [x, y, clase]: 1 grande, 0 roja (con prisa), 2 violeta */
+function flechas(est){const A=est.aldea,L=[],h=est.heroe;let mj=null,md=1e9;for(const b of A.b)if(!b.roto){const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<md){md=d;mj=b}}
+ if(mj)L.push([mj.x,mj.y,1]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,1]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,0]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,2])}return L}
+function marcas(est){const A=est.aldea,L=[];for(const b of A.b)if(!b.roto)L.push([b.x,b.y,"estandarte"]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,"templo"]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,"encargo"]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,"punto"])}return L}
+return{CIFRAS,GENTE,BARRIOS,PLAZA,TXT,mapa,inicia,paso,corta,objetivo,cuenta,cierra,flechas,marcas,salvados};
 })();
 
 /* MOTOR EN TIEMPO REAL · DIBUJO (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
@@ -10311,6 +10519,60 @@ function marcas(est,X){if(!est.nuevo)return;const{c,t,ix,iy,SUELO,OPC}=X,g=OPC.c
 return{HOJAS,figura,mancha,muerte,marcas};
 })();
 
+/* MOTOR EN TIEMPO REAL · CÓMO SE VE CENIZA MANSA (campaña, misión 3; 2026-12-26). Solo dibujo; las reglas son de rt-aldea.js. Diseño: docs/mision-3.md.
+   PASO 2: FIGURAS PRESTADAS. Los vecinos son los diseños que eligió Nacho, recortados y quietos (están callados: miran y no hablan); los sin nombre, los
+   diseños que no eligió. El Acólito y el Oficiante andando son el portador del corazón; plantado, el Oficiante es su diseño. Lo monta tools/aldea/recorta.py.
+   EL COLOR (gris): el mundo se pinta entero en color y encima se le quita con el modo de fusión «saturation» y una máscara pequeña con agujeros: uno por cada
+     tótem roto (est.aldea.color, crecen) y otro, pequeño, alrededor del héroe. Lo que hay que leer deprisa (el ojo, los cercos, los bocadillos) va después.
+   EL OJO del estandarte: la lámina pintada, aplastada según lo que lleve borrado el vecino. Sale en la tela y, grande, sobre el vecino.
+   API: RTPA.PIEZAS · RTPA.figura(est,b,x,y,t,P) · RTPA.alzado(est,L,X) · RTPA.gris(est,PX) · RTPA.encima(est,PX) */
+const RTPA=(()=>{
+const TAU=Math.PI*2,FIGS=["maela","toribio","iria","bram","anselmo","vecino-1","vecino-2","vecino-3","vecino-4"],PIEZAS=FIGS.map(f=>"vec-"+f).concat("oficiante","ojo-culto","portador-hoja","totem-culto-1","totem-culto-2","totem-culto-3");
+/* alto en el mundo; los diseños miran a la izquierda menos los de DER */
+const ALTO={maela:88,toribio:102,iria:76,bram:101,anselmo:104,"vecino-1":96,"vecino-2":76,"vecino-3":100,"vecino-4":106},DER={maela:1,toribio:1,bram:1,"vecino-1":1,"vecino-2":1,"vecino-3":1,"vecino-4":1,anselmo:1};
+const OFI=152;   /* alto del Oficiante con su estandarte */
+const ojoEn={x:.79,y:.225};   /* dónde cae el ojo en su lámina, en partes de ancho y alto */
+/* devuelve la función que lo pinta, o null si es un Borrado como los demás */
+function figura(est,b,x,y,t,P){
+ if(b.tipo==="totem")return()=>{const g=b.gol>0?Math.sin(t*70)*3:0;P.pieza("totem-culto-"+(1+(b.barrio||0)%3),x+g,y+8,104,.95)};
+ if(b.tipo==="oficiante"&&b.of&&b.of.fase!==1&&P.hay("oficiante"))return()=>{const v=b.of.v,h=est.heroe,iz=(v?v.x:h.x)<b.x,I=P.im("oficiante"),w=OFI*I.naturalWidth/I.naturalHeight,av=b.roto>0||b.of.fase===3?Math.sin(t*22)*1.6:0;b.dIz=iz;P.pieza("oficiante",x+av,y+6,w,.985,!iz,b.gol>0?.72:null)};
+ return null}
+/* los vecinos y Anselmo entran en la cola de lo que se levanta, para que tapen y se dejen tapar */
+function alzado(est,L,X){const A=est.aldea,h=est.heroe,{P,py,t,seVe}=X,pon=(f,x,y,al)=>{const k="vec-"+f;if(!P.hay(k)||!seVe(x,y,170))return;const I=P.im(k),w=ALTO[f]*I.naturalWidth/I.naturalHeight,der=h.x>x;L.push({y,f:()=>P.pieza(k,x,py(y)+5,w,.985,der===!DER[f],al)})};
+ for(const v of A.vec)if(v.estado!=="perdido")pon(v.fig,v.x,v.y,v.prog>0?1-v.prog*.75:null);pon("anselmo",A.ans.x,A.ans.y,null)}
+/* ---------- el gris ---------- */
+let cvG=null;
+function gris(est,X){const A=est.aldea,{c,cv,k,ox,oy,ojo,ix,iy,KY,t,OPC}=X;if(A.color.some(q=>q.max>3000&&q.r>=q.max))return;
+ const e=8,w=Math.ceil(cv.width/e),h=Math.ceil(cv.height/e);if(!cvG||cvG.width!==w||cvG.height!==h){cvG=document.createElement("canvas");cvG.width=w;cvG.height=h}
+ const g=cvG.getContext("2d");g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,w,h);g.fillStyle="#808080";g.fillRect(0,0,w,h);g.globalCompositeOperation="destination-out";
+ const agujero=(x,y,r,b)=>{if(r<4||x+r<ojo.x0||x-r>ojo.x0+ojo.vw||y+r<ojo.y0-200||y-r>ojo.y0+ojo.vh+200)return;g.setTransform(k/e,0,0,k*KY/e,ox/e,oy/e);const q=g.createRadialGradient(x,y,Math.max(0,r-b),x,y,r);q.addColorStop(0,"rgba(0,0,0,1)");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+ for(const q of A.color)agujero(q.x,q.y,q.r,260);
+ const H=est.heroe;agujero(ix(H),iy(H)-46,118,96);
+ c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.globalCompositeOperation="saturation";c.drawImage(cvG,0,0,cv.width,cv.height);
+ /* y un velo frío, para que el gris no sea solo «sin color» */
+ c.globalCompositeOperation="multiply";c.globalAlpha=OPC.contraste?.2:.5;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#b4bccb";g.fillRect(0,0,w,h);c.drawImage(cvG,0,0,cv.width,cv.height);c.restore();
+ /* el borde del color mientras avanza: una orla de oro viejo a ras de suelo */
+ for(const q of A.color)if(q.r<q.max&&!OPC.quieto){X.SUELO();c.save();c.strokeStyle="#d9ab4a";for(const[an,al]of[[26,.16],[10,.3],[3,.6]]){c.lineWidth=an;c.globalAlpha=al*Math.min(1,(q.max-q.r)/300+.2);c.beginPath();c.arc(q.x,q.y,Math.max(1,q.r-120),0,TAU);c.stroke()}c.restore()}}
+/* ---------- lo que se lee por encima del gris ---------- */
+function ojo_(X,x,y,w,abierto,al){const I=X.I["ojo-culto"];if(!I)return;const h=w*I.naturalHeight/I.naturalWidth,c=X.c;c.save();c.globalAlpha=al==null?1:al;c.translate(x,y);const k=Math.max(.09,abierto);c.drawImage(I,-w/2,-h*k/2,w,h*k);c.restore()}
+function encima(est,X){const A=est.aldea,{c,t,py,ix,iy,OPC,ROJO,SUELO,DERECHO,I,seVe,globo}=X,g=OPC.contraste?1.5:1;c.save();
+ /* la vida del tótem, en un aro a su pie */
+ for(const b of A.b){const T=b.totem;if(b.roto||!T||!seVe(b.x,b.y,160))continue;SUELO();c.lineCap="round";c.strokeStyle="#1d150e";c.globalAlpha=.35;c.lineWidth=9*g;c.beginPath();c.arc(b.x,b.y,T.r+20,0,TAU);c.stroke();c.strokeStyle=ROJO();c.globalAlpha=.9;c.lineWidth=5.5*g;c.beginPath();c.arc(b.x,b.y,T.r+20,-Math.PI/2,-Math.PI/2+TAU*Math.max(0,T.hp/T.hpMax));c.stroke();
+  /* y su mirada: un ascua que late en el ojo tallado */
+  if(!OPC.quieto){DERECHO();const y=py(b.y)-86,r=15+Math.sin(t*2.2)*4,q=c.createRadialGradient(b.x-10,y,0,b.x-10,y,r);q.addColorStop(0,"rgba(190,40,24,.55)");q.addColorStop(1,"rgba(190,40,24,0)");c.globalAlpha=1;c.fillStyle=q;c.fillRect(b.x-10-r,y-r,r*2,r*2)}}
+ /* el Oficiante: el ojo de la tela, el hilo de ceniza y el ojo grande sobre el vecino */
+ for(const b of est.borrados){if(b.muerto||!b.of||b.nace>0||b.of.fase===1||!seVe(b.x,b.y,300))continue;DERECHO();const im=I.oficiante;if(!im)continue;const x=ix(b),y=py(iy(b))+6,w=OFI*im.naturalWidth/im.naturalHeight,iz=b.dIz!==false,v=b.of.fase===2?b.of.v:null,ab=v?1-v.prog:b.of.fase===3?.12:1,ex=x+(iz?1:-1)*(ojoEn.x-.5)*w,ey=y-OFI*(.985-ojoEn.y);
+  ojo_(X,ex,ey,25,ab);if(!v)continue;const vx=v.x,vy=py(v.y),al=ALTO[v.fig]||140;SUELO();c.strokeStyle=ROJO();c.lineWidth=3*g;c.globalAlpha=.75;c.setLineDash([9,8]);c.lineDashOffset=OPC.quieto?0:t*30;c.beginPath();c.arc(v.x,v.y,34,0,TAU);c.stroke();c.setLineDash([]);DERECHO();
+  /* motas de ceniza que se le van al vecino hacia la tela */
+  c.fillStyle="#2a2630";for(let i=0;i<16;i++){const p=OPC.quieto?i/16:(t*.55+i/16)%1,a=Math.sin(i*7.3)*22,px=vx+a*(1-p)+(ex-vx)*p,py2=vy-al*(.25+.55*((i*37%16)/16))*(1-p)+(ey-vy)*p-Math.sin(p*Math.PI)*34,s=2.6-1.4*p;c.globalAlpha=.75*Math.min(1,p*6,(1-p)*4);c.fillRect(px-s,py2-s*.7,s*2,s*1.4)}
+  const by=vy-al-30;c.globalAlpha=.9;const q=c.createRadialGradient(vx,by,4,vx,by,56);q.addColorStop(0,"rgba(236,228,206,.95)");q.addColorStop(.6,"rgba(236,228,206,.6)");q.addColorStop(1,"rgba(236,228,206,0)");c.fillStyle=q;c.save();c.translate(vx,by);c.scale(1,.62);c.translate(-vx,-by);c.fillRect(vx-56,by-56,112,112);c.restore();ojo_(X,vx,by,74,ab)}
+ /* quién quiere contar algo: su bocadillo con puntos suspensivos */
+ for(const v of A.vec){if(v.estado==="perdido"||!seVe(v.x,v.y,220))continue;DERECHO();const y=py(v.y)-(ALTO[v.fig]||140)-10;if(v.nombre&&v.estado==="libre"&&!v.hablado)globo("Acércate…",v.x,y+(OPC.quieto?0:Math.sin(t*3)*3),1);else if(v.globo&&t>v.globo.t&&t<v.globo.t+v.globo.dura)globo(v.globo.txt,v.x,y,Math.min(1,(t-v.globo.t)*4,(v.globo.t+v.globo.dura-t)*2))}
+ const S=A.ans;if(S.globo&&t>S.globo.t&&t<S.globo.t+S.globo.dura&&seVe(S.x,S.y,300)){DERECHO();globo(S.globo.txt,S.x,py(S.y)-ALTO.anselmo-10,Math.min(1,(S.globo.t+S.globo.dura-t)*2))}
+ c.restore()}
+return{PIEZAS,FIGS,figura,alzado,gris,encima};
+})();
+
 /* MOTOR EN TIEMPO REAL · PINTURA (fase 9a, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
    El juego visto con la CÁMARA INCLINADA y pintado con imágenes: nada de figuras ni decorado dibujados por código (decisión de Nacho).
    Todo sale de Pollinations, en tinta china, y está en src/img/rt/ (NO va incrustado en la página: se carga al entrar en la expedición).
@@ -10408,7 +10670,7 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
  if(m){for(const w of m.muros||[])pon(w[4]);for(const o of m.obstaculos||[])pon(o.pieza);const Z=m.suelo;if(Z)Z.tipos.forEach((n,i)=>{if(Z.c.includes(i)){pon("su-"+n+"-1");pon("su-"+n+"-2")}});
   for(const o of m.objetivos||[]){if(o.asp==="estandarte"){pon(o.piezaE||"estandarte");pon("mastil")}for(const p of[o.pieza,o.piezaHecha].concat(o.piezas||[]))if(p){pon(OBJ_P[p]?p:null);pon(OBJ_P[p]&&OBJ_P[p][1])}}
   for(const k in m.encargos||{})if(ENC[k])pon(ENC[k][0]);const t=JSON.stringify([m.oleadas,m.guardias,m.objetivos,m.apariciones,m.portador]);
-  for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");
+  for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");if(m.aldea)RTPA.PIEZAS.forEach(pon);
   if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja");for(const k of op&&op.trio||[])pon(k+"-hoja")}
  return[...S]}
 function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"],Object.keys(RTPE.HOJAS));for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
@@ -10436,7 +10698,8 @@ const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m
 /* una imagen con su sombra: primero la silueta tumbada hacia atrás y a la derecha, después la imagen. (x,y) = punto del suelo, ya en pantalla */
 function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
  if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
-function pieza(k,x,y,ancho,pie){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h))}
+/* esp: reflejada · alfa: medio transparente */
+function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
 /* una celda de una hoja de fotogramas; «esp» = reflejada */
 function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
@@ -10508,7 +10771,7 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
    2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
    3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
-const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k])};   /* lo que se le presta a rt-pintura-especiales.js */
+const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k]),pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
 function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
  if(est&&est.nuevo&&RTES.es(b.tipo)&&RTPE.figura(est,b,x,y,t,al,PE))return;
  /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
@@ -10522,7 +10785,8 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ const hj=(b.tipo==="acolito"||b.tipo==="oficiante"?"portador":b.tipo)+"-hoja";   /* misión 3: de prestado, el portador */
+ celda(HOJAS_E.includes(hj)&&I[hj]&&SIL[hj]?hj:"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -10583,6 +10847,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
  if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))T.push([est.corazon.x,est.corazon.y,0]);   /* misión 2: el portador o el corazón en el suelo */
+ if(est.aldea)T.push(...RTCM.flechas(est));
  {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -10657,6 +10922,13 @@ function olvido(est,t,vw,vh){const y0=Math.max(0,ojo.y0-80),y1=Math.min(est.mapa
  const lat=OPC.quieto?0:Math.sin(t*1.7)*6;c.save();c.lineJoin="round";c.strokeStyle="#0b0a0e";
  for(const[w,a]of[[90,.16],[54,.24],[26,.4]]){c.lineWidth=w+lat;c.globalAlpha=a;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
  c.restore()}
+/* un bocadillo: tinta sobre papel, con la punta en (x,y) ya en pantalla. Lo usan Orwen y los vecinos de Ceniza Mansa */
+function globo(txt,x,y,alfa){const f=22;c.save();c.font="italic "+f+"px Georgia,serif";
+  const L2=[],pal=txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
+  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=alfa;
+  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
+  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
+  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
  F=Math.floor(t*FPS);
  let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
@@ -10715,7 +10987,8 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
-  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:RTPE.mancha(b)?-1e9:by,f:()=>borrado(b,bx,py(by),t,est)})}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
+ if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe});
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
@@ -10752,15 +11025,10 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
- if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo,x=ix(AL),y=py(iy(AL))-118,f=22;c.save();c.font="italic "+f+"px Georgia,serif";
-  const L2=[],pal=b.txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
-  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=Math.min(1,(b.dura-(t-b.t))*2,1);
-  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
-  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
-  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
+ if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo;globo(b.txt,ix(AL),py(iy(AL))-118,Math.min(1,(b.dura-(t-b.t))*2,1))}
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
  disparos(est,alfa,t,py);
  /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */
@@ -10770,9 +11038,10 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||f.tipo==="estallido"||f.tipo==="polvo"||!seVe(f.x,f.y,f.m||90))continue;
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
- const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr};
+ const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr,seVe,globo};
  if(typeof RTL!=="undefined")RTL.pinta(est,PX);        /* luces y ambiente (rt-luz.js) */
- if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
+ if(est.aldea)RTPA.gris(est,PX);                       /* misión 3: el color que le falta a la aldea (rt-pintura-aldea.js) */
+ if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);if(est.aldea)RTPA.encima(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
 return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
@@ -10870,6 +11139,7 @@ const TAU=Math.PI*2,hz=n=>{n=Math.imul((n|0)^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=
 const AMB={"Tierra seca":{tinte:"#fff1d6",noche:0,bruma:0,aire:["polvo",22]},"Otoño":{tinte:"#ffe9c8",noche:.06,bruma:0,aire:["hoja",20]},
  "Helada":{tinte:"#dde8f8",noche:.08,bruma:.18,aire:["nieve",46]},"Ciénaga sombría":{tinte:"#c4c9de",noche:.46,bruma:.42,aire:["ceniza",34]},
  "Campo verde":{tinte:"#fbfbe6",noche:0,bruma:0,aire:["polen",22]},"Verde y ocre":{tinte:"#fff3d2",noche:.05,bruma:0,aire:["hoja",16]},
+ "Ceniza Mansa":{tinte:"#fff0d8",noche:.1,bruma:.1,aire:["ceniza",26]},
  "Otoño apagado":{tinte:"#e6dfd2",noche:.2,bruma:.16,aire:["ceniza",16]}},
  NADA={tinte:"",noche:0,bruma:0,aire:["polvo",14]},BRECHA={tinte:"#d3cfe2",noche:.36,bruma:.22,aire:["ceniza",30]};
 const FUEGO={hoguera:260,"hoguera-viva":270,brasero:210,campamento:200,"farol-piedra":170,herreria:200,"campamento-cartografos":200};
@@ -11017,7 +11287,7 @@ const S=.1,NB=120,REV=760,RADIO_MINI=2600,TINTA="#1d150e",ROJO="#8a1c12",VIOLETA
 const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc",
  hojarasca:"#c98a52",nieve:"#e6e8ea",grava:"#c9bfa8",tablas:"#9c9384",ceniza:"#5e5650",rastrojo:"#b79a6c",mosaico:"#c99a6e",cienaga:"#6f7458",
  "sillar-runas":"#a9a8ab",charcos:"#6e737a",prado:"#8fae6a","prado-flores":"#9db574",trebol:"#7fa363",mantillo:"#6f5c43"};   /* prados: la campaña (2026-12-12) */
-const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn"};   /* pueblo: la campaña (2026-12-12) */
+const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn","cm-horno":"El horno","cm-pozo":"El pozo","cm-camposanto":"El camposanto","cm-viejas":"Las casas viejas","cm-plaza":"La plaza","cm-entrada":"Ceniza Mansa"};   /* pueblo: la campaña (2026-12-12) */
 const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura",
  hojarasca:"Hojarasca",nieve:"Nieve",grava:"Grava",tablas:"Tablas",ceniza:"Tierra quemada",rastrojo:"Rastrojo",mosaico:"Mosaico",cienaga:"Ciénaga",
  "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado",prado:"Prado","prado-flores":"Prado con flores",trebol:"Trébol",mantillo:"Mantillo"};
@@ -11060,6 +11330,7 @@ function marcas(est){const L=[],O=est.obj;
  for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&(O.salida.activa||RTB.atajo(est)))L.push([O.salida.x,O.salida.y,"salida"]);   /* árbol · Atajo: se ve desde el principio */
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
+ if(est.aldea)L.push(...RTCM.marcas(est));   /* misión 3: tótems, vecinos en apuros y quien quiere contar algo */
  if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))L.push([est.corazon.x,est.corazon.y,"encargo"]);   /* misión 2: el corazón */
  return L}
 function icono(q,tipo,x,y,k,tenue){q.save();q.translate(x,y);q.scale(k,k);q.lineCap=q.lineJoin="round";if(tenue)q.globalAlpha=.45;
@@ -11144,6 +11415,7 @@ return{inicia,cuadro,abre,cierra,ajusta,oculta,abierto:()=>abierto};
    - Todo el pueblo (hub y sus lugares) comparte la música «pueblo»; cada lugar tiene su ambiente.
    - En una partida: misión 1 → calma + pueblo vacío; misión 2 → bosque + bosque; otra → calma sin ambiente; en combate, «combate».
      La Brecha → «brecha» (y «brecha2» desde la oleada 6 si existe), con el viento del Muro; el combate no la cambia.
+   - Ceniza Mansa (misión 3) → tapa: 0 = silencio total; de 0 a 1, «calma» + pueblo cada vez más limpios.
    - La vista «exped» sin partida (el pergamino de la Puerta sobre el hub) no cambia nada: {mus:null, amb:null}.
    - Combate con margen: entra con un Borrado a ≤ 520; sale tras 6 s sin ninguno a ≤ 780.
    - Olvido: 1 a ≤ 200 de su orilla, 0,15 a ≥ 1700, lineal entre medias.
@@ -11157,6 +11429,8 @@ const DEF={son:true,mus:45,amb:60,vol:70};
 
 function elige(c){c=c||{};const P=c.partida;
  if(P){if(P.brecha){const h=c.hay,dos=(c.oleada||0)>=6&&(!h||h.has("musica/brecha2"));return{mus:dos?"brecha2":"brecha",amb:"muro"}}
+  /* misión 3, Ceniza Mansa: callada hasta el primer tótem; después, siempre la misma música, que se va destapando (SON.tapa). Combate, solo cuando ya se oye todo */
+ if(c.tapa!=null)return c.tapa<=0?{mus:null,amb:null}:{mus:c.combate&&c.tapa>.97?"combate":"calma",amb:"pueblo"};
   const M=MIS[P.mision]||["calma",null];return{mus:c.combate?"combate":M[0],amb:M[1]}}
  const a=AMB_VISTA[c.vista];return a?{mus:"pueblo",amb:a}:{mus:null,amb:null}}
 
@@ -11194,19 +11468,19 @@ const SON=(()=>{
 const FUNDE=2,CINE=1.4,UI_MIN=.08,UI_BASE=.5,   /* la interfaz, discreta: la mitad del volumen de efectos */
  UI=["pagina","pergamino","monedas","puerta","sello","nopuede","pin","libro","ceniza","sube"];
 let A=null,sal=null;const bus={},vivas=new Set(),B={},falta=new Set(),ultUi={};
-let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0;
+let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0,tap=null,filtro=null;   /* tap: cuánto se oye en Ceniza Mansa (0-1); null, en todo lo demás */
 const cap={mus:{k:null,src:null,g:null,b:"mus"},amb:{k:null,src:null,g:null,b:"amb"},olv:{k:null,src:null,g:null,b:"amb"}};
-const api={despierta,lugar,partida,combate,oleada,olvido,cine:ponCine,ui,opciones,depura,DIR:"son/",LISTA:null};
+const api={despierta,tapa,lugar,partida,combate,oleada,olvido,cine:ponCine,ui,opciones,depura,DIR:"son/",LISTA:null};
 
 function leeOpc(){try{return JSON.parse(localStorage.getItem("psn-rt-v1")||"{}")}catch(e){return{}}}
-function nivel(b){if(!op.son)return 0;const v=(b==="mus"?op.mus:b==="amb"?op.amb:op.vol)/100;return b!=="ui"&&cine?0:v}
+function nivel(b){if(!op.son)return 0;const v=(b==="mus"?op.mus:b==="amb"?op.amb:op.vol)/100;return b!=="ui"&&cine?0:b!=="ui"&&tap!=null?v*(.35+.65*tap):v}
 function rampa(p,v,d){const t=A.currentTime;try{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+d)}catch(e){p.value=v}}
 function aplicaVol(d){if(!A)return;for(const b in bus)rampa(bus[b].gain,nivel(b),b!=="ui"&&d!=null?d:.15)}
 
 function despierta(){
  if(!A){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;
-  try{A=new K();sal=A.createGain();sal.connect(A.destination);
-   for(const b of["mus","amb","ui"]){bus[b]=A.createGain();bus[b].gain.value=0;bus[b].connect(sal)}}catch(e){console.warn("Sonido de fondo:",e);A=null;return}
+  try{A=new K();sal=A.createGain();sal.connect(A.destination);filtro=A.createBiquadFilter();filtro.type="lowpass";filtro.frequency.value=20000;filtro.connect(sal);   /* la música y el ambiente pasan por aquí: tapados, como detrás de una pared */
+   for(const b of["mus","amb","ui"]){bus[b]=A.createGain();bus[b].gain.value=0;bus[b].connect(b==="ui"?sal:filtro)}}catch(e){console.warn("Sonido de fondo:",e);A=null;return}
   aplicaVol();if(nivel("ui")>0)UI.forEach(k=>carga("ui/"+k))}
  if(A.state==="suspended")A.resume().catch(()=>{});
  actualiza()}
@@ -11231,14 +11505,17 @@ function pon(c,k){const C=cap[c];if(C.k===k)return;C.k=k;suelta(C.src,C.g);C.src
    vivas.add(s);C.src=s;C.g=g;rampa(g.gain,meta(c),FUNDE)}catch(e){console.warn("Sonido de fondo «"+k+"»:",e)}})}
 
 function actualiza(){if(!A)return;
- const r=SONE.elige({vista,partida:par,combate:comb,oleada:ole,hay:{has:k=>!falta.has(k)}});
+ const r=SONE.elige({vista,partida:par,combate:comb,oleada:ole,tapa:tap,hay:{has:k=>!falta.has(k)}});
  if(!par&&r.mus==null&&r.amb==null)return;   /* la Puerta sin partida: sigue lo que sonaba */
  pon("mus",r.mus&&nivel("mus")>0?"musica/"+r.mus:null);
  pon("amb",r.amb&&nivel("amb")>0?"ambiente/"+r.amb:null);
  pon("olv",par&&olvG>0&&nivel("amb")>0?"ambiente/olvido":null)}
 
 function lugar(v){vista=v;if(v!=="exped"&&par)partida(null);else if(!par)actualiza()}
-function partida(p){par=p||null;if(!par){comb=false;ole=0;olvG=0}actualiza()}
+function partida(p){par=p||null;if(!par){comb=false;ole=0;olvG=0}tapa(null);actualiza()}
+/* 0 = nada; 1 = limpio. Abre el filtro por octavas: de 350 a 20 000 Hz */
+function tapa(v){if(v===tap||v!=null&&tap!=null&&Math.abs(v-tap)<.004&&(v>0)===(tap>0))return;const antes=tap;tap=v;if(!A)return;rampa(filtro.frequency,v==null?20000:350*Math.pow(57,v),.3);for(const b of["mus","amb"])rampa(bus[b].gain,nivel(b),.3);
+ if((v==null)!==(antes==null)||(v>0)!==(antes>0)||(v>.97)!==(antes>.97))actualiza()}
 function combate(on){on=!!on;if(on!==comb){comb=on;if(par)actualiza()}}
 function oleada(n){n=n|0;if(n!==ole){ole=n;if(par)actualiza()}}
 function olvido(g){g=Math.max(0,Math.min(1,+g||0));const antes=olvG>0;olvG=g;
@@ -11251,7 +11528,7 @@ function ui(k,g){if(!A||nivel("ui")<=0||!k)return;const t=A.currentTime;if(ultUi
 
 function opciones(o){op=SONE.opciones(Object.assign({},op,o||{}));aplicaVol();actualiza()}
 const nom=c=>cap[c].k?cap[c].k.split("/")[1]:null;
-function depura(){return{mus:nom("mus"),amb:nom("amb"),olv:olvG,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op)}}
+function depura(){return{mus:nom("mus"),amb:nom("amb"),olv:olvG,tapa:tap,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op)}}
 
 return api})();
 
@@ -11266,7 +11543,7 @@ SON.LISTA=["ambiente/bosque", "ambiente/filo", "ambiente/herreria", "ambiente/hu
    El audio del navegador solo puede arrancar tras un clic: RTA.despierta() se llama al elegir héroe.
    API: RTA.despierta() · RTA.oye(est) · RTA.vol(0..1) · RTA.mudo(on) · RTA.prueba(nombre). */
 const RTA=(()=>{
-let A=null,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
+let A=null,filtro=null,tap=1,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
 const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
@@ -11274,7 +11551,7 @@ const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
  if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){return}
-  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;comp.connect(A.destination);
+  const comp=A.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;filtro=A.createBiquadFilter();filtro.type="lowpass";comp.connect(filtro);filtro.connect(A.destination);tapa(tap);   /* apagados en la aldea callada (misión 3) */
   sal=A.createGain();sal.gain.value=mudo?0:vol;sal.connect(comp);
   /* eco de sala de piedra: ruido que se apaga en 1,6 s */
   const n=Math.floor(A.sampleRate*1.6),b=A.createBuffer(2,n,A.sampleRate);
@@ -11282,6 +11559,9 @@ function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){} 
   const cv=A.createConvolver();cv.buffer=b;eco=A.createGain();eco.gain.value=.2;eco.connect(cv);cv.connect(sal);
   const m=A.sampleRate*2,r=A.createBuffer(1,m,A.sampleRate),rd=r.getChannelData(0);for(let i=0;i<m;i++)rd[i]=Math.random()*2-1;ruido=r;carga()}
  if(A.state==="suspended")A.resume()}
+
+/* 1 = como siempre; 0 = apagados, como con la cabeza debajo del agua */
+function tapa(v){tap=v;if(filtro)try{filtro.frequency.setTargetAtTime(v>=1?20000:900*Math.pow(22,v),A.currentTime,.25)}catch(e){filtro.frequency.value=20000}}
 
 /* ---------- los sonidos pintados con Pollinations (src/son/rt/NOMBRE.mp3; ElevenLabs, de pago, autorizado por Nacho el 2026-12-04) ----------
    Se cargan de uno en uno al despertar el audio; mientras uno no esté (o si no carga), suena su receta sintetizada de abajo.
@@ -11371,7 +11651,7 @@ function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="runni
  L.length=0}
 function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
-return{despierta,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
+return{despierta,tapa,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
  fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)}};
 })();
 
@@ -11688,7 +11968,7 @@ const ENCUENTROS=[
 const OBJETIVOS=["estandarte","templo","limpia","rastro","vigias","hogueras","atalaya","carro"];
 const OBJ_TXT={estandarte:"Derriba el estandarte y purifica el templo",templo:"Resiste en el templo",limpia:"Derriba el estandarte y deshaz a los Borrados del camino",
  rastro:"Recoge el rastro de los olvidados",vigias:"Deshaz a los vigías del camino",hogueras:"Enciende las hogueras de aviso",atalaya:"Toma la atalaya",carro:"Defiende el carro volcado"};
-const misDe=X=>X&&X.mis&&typeof CAMP!=="undefined"?CAMP.mision(X.mis):null;
+const misDe=X=>X&&X.mis&&typeof CAMP!=="undefined"?CAMP.mision(X.mis)||CAMP.borrador(X.mis):null;
 
 /* ---------- el mapa ---------- */
 const X0=26.5,X1=70.3,Y0=24,Y1=78;   /* la hoja del pergamino, en % de la pantalla (lámina mesa.jpg) */
@@ -11744,6 +12024,8 @@ const dif=X=>Math.max(1,Math.min(5,1+Math.floor(X.amenaza/RTR.RUTA.difCada)));
 
 /* la zona de un nodo: la genera RTG y aquí se le cambia la misión según el tipo */
 function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,100+v):n.sem,mis=misDe(X);
+ /* misión 3: Ceniza Mansa no se genera, es siempre la misma (rt-aldea.js) */
+ if(mis&&n.tipo==="final"&&n.final==="aldea")return RTCM.mapa("ruta-"+n.id+"-"+s);
  /* con misión: la ambientación de su columna (el final, la última) y, en el final, los temas de la misión */
  let op=K.zona;if(mis){const A=mis.ambientes,fin=n.tipo==="final",T=fin?mis.final.temas||mis.temas:mis.temas;op=Object.assign({},K.zona,{ambiente:A[fin?A.length-1:Math.min(n.col,A.length-2)]});if(T)op.temas=T}
  const m=RTG.genera(s,op),az=azarDe(mezcla(s,7));
@@ -12083,6 +12365,7 @@ const OKEY="psn-rt-v1";
    al salir de la vista se olvida y la Puerta vuelve a abrir la expedición de siempre. Con director: sin encargos del Filo, sin lista de objetivos,
    sin minimapa, y al acabar no se renuevan la Tienda ni el tablón (eso lo decide él). api = {fichas(), partida(f,{mapa,rotulo:[a,b],ayuda}), termina(), est()} */
 let DIR=null,DIRP=null;
+let PRU=null;   /* PUERTA DE OBRAS (2026-12-26): {mis, amenaza} de una misión sin estrenar (CAMP.borrador). Se entra con #aldea; se juega con copias de los héroes y no se guarda nada */
 let LLEVA=null,X=null,NODO=null,REP=false,ult=null;   /* fase 4: la expedición en curso, el nodo que se juega y la última partida */
 let MAPA="",cur=null,built=false,cv=null,movido=false,pruebas=false,acabada=false,fichas=[],objN=-1,avN=-1;
 const opc={auto:false,son:true,vol:70,mus:45,amb:60,texto:1,contraste:false,dalt:false,quieto:false,vel:1,combate:"asistido",impacto:1,luces:true,visto:0};   /* combate, impacto, luces y visto (primeros pasos): 2026-12-26 · 9b: sonido y volumen · 9d: accesibilidad */
@@ -12097,7 +12380,9 @@ let mC={on:false,t:0},olvT=0;
 /* la campana del hub cambia los volúmenes (hub.js): aquí se copian para que guarda() no los pise */
 addEventListener("psn-sonido",e=>{const S=e.detail||{};for(const k of["son","vol","mus","amb"])if(S[k]!=null)opc[k]=S[k]});
 function sonFondo(est,dt){if(typeof SON==="undefined")return;SON.combate(!est.fin&&SONE.combate(mC,est,dt));
- if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}if(est.brecha)SON.oleada(est.brecha.L)}
+ if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}
+ if(est.aldea){const v=est.aldea.rotos?Math.max(.02,est.aldea.tapa):0;SON.tapa(v);if((est.aldea.tR=(est.aldea.tR||0)-dt)<=0){est.aldea.tR=.5;RTA.tapa(v>.97?1:v)}}   /* Ceniza Mansa: el sonido vuelve con el color */
+ if(est.brecha)SON.oleada(est.brecha.L)}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
 /* con la hoja de dones abierta no se reanuda con Escape: hay que elegir uno */
@@ -12115,12 +12400,15 @@ let donV=-1;
 function pantalla(est){const v=typeof RTD!=="undefined"&&RTD.vista&&RTD.vista();if(v&&v.W>0&&v.H>0&&v.esc>0)est.pantalla={w:v.W/v.esc,h:v.H/v.esc};
  const o=v&&v.ojo;if(o&&o.vw>0&&o.vh>0)est.vista={x0:o.x0,y0:o.y0,vw:o.vw,vh:o.vh}}
 function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
- if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}RTT.oye(est);RTA.oye(est);if(typeof PASOS1!=="undefined")PASOS1.mira(est);sonFondo(est,dt);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));RTU.esquiva(est.nuevo?RTN.modelo(est):null);
+ if(est.dones&&est.dones.oferta&&est.dones.ver!==donV&&!est.fin){donV=est.dones.ver;RTU.dones(RTO.oferta(est));RT.pausa("don")}
+ else if(est.aldea&&est.aldea.dialogo&&!est.fin&&!RT.enPausa())hablan(est);RTT.oye(est);RTA.oye(est);if(typeof PASOS1!=="undefined")PASOS1.mira(est);sonFondo(est,dt);RTU.vida(est.heroe);RTU.habil(RTH.modelo(est));RTU.cinto(RTS.modelo(est));RTU.jefe(RTJ.modelo(est));RTU.esquiva(est.nuevo?RTN.modelo(est):null);
  if(!DIR&&est.obj.ver!==objN){objN=est.obj.ver;RTU.objetivos(RTO.modelo(est))}
  if(DIR&&DIR.alPaso)DIR.alPaso(est);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada&&(X||DIR)){acabada=true;RT.termina();RTU.ayuda(false);if(DIR)DIR.alFin(est);else finZona(est)}}
+/* misión 3: los de Ceniza Mansa cuentan su trozo, con su retrato */
+function hablan(est){const d=est.aldea.dialogo;est.aldea.dialogo=null;RT.pausa("dialogo");RUTA.dialogo({retrato:"img/aldea/"+d.fig+".jpg",reserva:"img/ruta/z-aldea.jpg",fondo:"z-aldea",nombre:d.nombre,quien:d.quien,lineas:d.lineas,alSeguir(){RUTA.cierra();RT.sigue();RTU.foco()}})}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
@@ -12129,11 +12417,11 @@ function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta a
  RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
  RUTA.elegir({heroes:fichas.map(f=>({nombre:f.nombre,linea:[f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "),
    datos:f.armas.map(w=>w.n).join(" y ")+" · Vida "+Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))+" · Ataque "+RTR.fmt(f.ataque)+" · Defensa "+RTR.fmt(f.defensa),habil:(f.habil||[]).join(" · ")})),
-   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}prepara()},   /* el audio solo arranca tras un clic: este */
+   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()},   /* el audio solo arranca tras un clic: este */
   alHub:()=>NAV("hub")})}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
- movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTU.combate(opc.combate);RTU.ayuda(!!ayuda&&(opc.combate!=="asistido"||!!(opc.visto&1)));RTL.reinicia();RTT.reinicia();
+ movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTA.tapa(1);RTU.combate(opc.combate);RTU.ayuda(!!ayuda&&(opc.combate!=="asistido"||!!(opc.visto&1)));RTL.reinicia();RTT.reinicia();
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=DIR?[]:(typeof FILO!=="undefined"?FILO.enMision():[]).filter(x=>!LLEVA||LLEVA.includes(x.id));try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);if(DIR&&DIR.sinMapa)RTMA.oculta();else RTMA.inicia(e,mini,grande)},paso,
   dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e);RTT.cuadro()},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"||m==="carga"))return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit();cargaArte()}
@@ -12154,6 +12442,7 @@ const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
    al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
    la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
 const hayCamp=()=>typeof CAMP!=="undefined";
+function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · figuras prestadas · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
  RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
@@ -12172,7 +12461,7 @@ function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,
   RT.pausa("dialogo");RUTA.dialogo({retrato:"img/bosque/orwen.jpg",reserva:"img/ruta/z-bosque.jpg",nombre:A.nombre,quien:"La guía de la Senda",lineas:ya?RTAL.FRASES.presentaCorta:RTAL.FRASES.presenta,
    alSeguir:()=>{if(!ya&&real(cur&&cur.src)){const C2=CAMP.get();CAMP.vista(C2,"orwen");CAMP.guarda(C2)}RUTA.cierra();RT.sigue();RTU.foco()}})}}
 /* la zona ha terminado: por la salida (se suma lo ganado y se decide) o cayendo (se cobra según la regla y se acaba) */
-function finZona(est){try{REG.deEst(est,{modo:"zona",mis:X&&X.mis||0,amenaza:X?X.amenaza:0,nodo:NODO&&NODO.tipo||"",fin:est.fin.motivo,dones:est.dones?est.dones.tiene.length:0})}catch(e){}const r=RTO.resumen(est),n=NODO,rep=REP;ult=est;RUTA.tira(null);RTMA.oculta();
+function finZona(est){if(!(X&&X.prueba))try{REG.deEst(est,{modo:"zona",mis:X&&X.mis||0,amenaza:X?X.amenaza:0,nodo:NODO&&NODO.tipo||"",fin:est.fin.motivo,dones:est.dones?est.dones.tiene.length:0})}catch(e){}const r=RTO.resumen(est),n=NODO,rep=REP;ult=est;RUTA.tira(null);RTMA.oculta();
  if(est.fin.motivo==="victoria"){const base={};if(!rep&&typeof HERR!=="undefined")try{HERR.botin(base,RTRU.dif(X),r.jefe)}catch(e){}
   const g=RTRU.sale(est,X,n,rep,r,base.mat||{});if(n.tipo==="final"){termina("final");return}
   RUTA.decide({X,nombre:n.nombre,gana:g,rep,alVolver:()=>termina("vuelve"),alSeguir:carta});return}
@@ -12194,7 +12483,7 @@ function cobra(pct){const T=X.total,h=cur&&cur.src,ok=real(h),q=(ult&&ult.bonos)
  return p}
 function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo},o)),p=cobra(pct),Xf=X,h=cur&&cur.src;X=null;LLEVA=null;RUTA.tira(null);
  /* TRAVESÍAS «hasta tu vuelta» (2026-12-12, Nacho): vuelven al volver de la Puerta, pero solo si la expedición superó al menos una zona */
- if(real(h)&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
+ if(real(h)&&!Xf.prueba&&typeof TRAV!=="undefined")try{const sup=Xf.zonas.some(z=>!z.cae&&!z.rep&&RTRU.TIPOS[z.tipo]&&RTRU.TIPOS[z.tipo].juega),t=TRAV.puerta(sup);
   if(t.vueltos)p.nota=(p.nota?p.nota+" ":"")+(t.vueltos>1?`Han vuelto ${t.vueltos} barcos al Puerto: lo traído espera en el muelle.`:"Ha vuelto un barco al Puerto: lo traído espera en el muelle.");
   else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  const hoja=()=>RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
@@ -12204,10 +12493,11 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
  let cine=null;
  if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
- if(motivo==="final"&&ult&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
+ if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de 12. Tótems rotos: "+ult.aldea.rotos+" de 4.";
+ if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
  if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
  else hoja();
- cierre()}
+ if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
  RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>{const e=RT.est();if(e&&e.nuevo){if(v)RT.esquiva()}else RT.ataca(v)},alOpcion:(k,v)=>{if(k==="consejos"){PASOS1.olvida();return}opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica();if(k==="impacto"&&opc.impacto)RTT.reinicia()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
@@ -12233,9 +12523,11 @@ return{build,fit,dirige(D){DIRP=D||null},
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
   /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
-  fichas=(L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
+  fichas=(PRU?(L.length?JSON.parse(JSON.stringify(L)):[Object.assign({},RTR.HEROE_PRUEBA,{prof:"Paladín",nivel:6,nvA:5})]):L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
   if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
- leave(){if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
+ /* o = {mis, amenaza}: la próxima entrada en la vista abre esa misión en obras; al salir se olvida */
+ prueba(o){PRU=o||null},
+ leave(){PRU=null;RTA.tapa(1);if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
  /* 2026-12-12: el primer botón de la hoja que se vea (las de la Puerta y la carta son de ruta.js, .ru; las del motor, .rtVelo). Antes buscaba .rtHer, que ya no existe */
  focus(){const E=built&&el(),b=E&&(E.querySelector(".ru:not([hidden]) .ruHer")||E.querySelector(".ru:not([hidden]) button:not([disabled])")||E.querySelector(".rtVelo:not([hidden]) button"));if(b)b.focus({preventScroll:true})}};
 })();
@@ -12472,5 +12764,7 @@ setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 (()=>{const d=()=>{try{SON.despierta();SON.lugar(VIEW);if(SON.depura().estado!=="running")return}catch(e){return}removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true)};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();   /* Escape no cuenta como gesto: se reintenta en cada gesto hasta que el audio arranca */
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
-if(/^#exped/.test(location.hash))NAV("exped")
+if(/^#exped/.test(location.hash))NAV("exped");
+/* Misión 3 en obras (docs/mision-3.md): #aldea entra en Ceniza Mansa; #aldea=5 la pone con más amenaza (0 a 9). Nada de lo que pase ahí se guarda */
+{const m=/^#aldea(?:=(\d))?$/.exec(location.hash);if(m){EXPED.prueba({mis:3,amenaza:m[1]?+m[1]:null});NAV("exped")}}
 </script>

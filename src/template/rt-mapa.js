@@ -16,7 +16,7 @@ const S=.1,NB=120,REV=760,RADIO_MINI=2600,TINTA="#1d150e",ROJO="#8a1c12",VIOLETA
 const COLOR_SUELO={tierra:"#d8b27b",hierba:"#a8b98d",musgo:"#727c55",losas:"#c7bca4",adoquin:"#b9b09f",barro:"#8f6f4f",ruptura:"#b5a3cc",
  hojarasca:"#c98a52",nieve:"#e6e8ea",grava:"#c9bfa8",tablas:"#9c9384",ceniza:"#5e5650",rastrojo:"#b79a6c",mosaico:"#c99a6e",cienaga:"#6f7458",
  "sillar-runas":"#a9a8ab",charcos:"#6e737a",prado:"#8fae6a","prado-flores":"#9db574",trebol:"#7fa363",mantillo:"#6f5c43"};   /* prados: la campaña (2026-12-12) */
-const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn"};   /* pueblo: la campaña (2026-12-12) */
+const NOMBRE={aldea:"La aldea",camposanto:"El camposanto",murallas:"Las murallas",templos:"Los templos",campamento:"El campamento",campo:"Campo abierto",ruinas:"Las ruinas",pueblo:"El pueblo sin nombre",bosque:"El bosque de Eryn","cm-horno":"El horno","cm-pozo":"El pozo","cm-camposanto":"El camposanto","cm-viejas":"Las casas viejas","cm-plaza":"La plaza","cm-entrada":"Ceniza Mansa"};   /* pueblo: la campaña (2026-12-12) */
 const SUELO_DE={tierra:"Tierra",hierba:"Hierba",musgo:"Musgo",losas:"Losas",adoquin:"Empedrado",barro:"Barro",ruptura:"Tierra de la Ruptura",
  hojarasca:"Hojarasca",nieve:"Nieve",grava:"Grava",tablas:"Tablas",ceniza:"Tierra quemada",rastrojo:"Rastrojo",mosaico:"Mosaico",cienaga:"Ciénaga",
  "sillar-runas":"Sillares con runas",charcos:"Empedrado mojado",prado:"Prado","prado-flores":"Prado con flores",trebol:"Trébol",mantillo:"Mantillo"};
@@ -59,6 +59,7 @@ function marcas(est){const L=[],O=est.obj;
  for(const c of est.cofres||[])if(!c.abierto&&(visto(est,c.x,c.y)||RTB.farolVe(est,c.x,c.y)))L.push([c.x,c.y,"cofre"]);   /* árbol: Farol del vigía */
  if(O.salida&&(O.salida.activa||RTB.atajo(est)))L.push([O.salida.x,O.salida.y,"salida"]);   /* árbol · Atajo: se ve desde el principio */
  if(est.jefe&&est.jefe.estado==="llamada")L.push([est.jefe.d.x,est.jefe.d.y,"heraldo"]);
+ if(est.aldea)L.push(...RTCM.marcas(est));   /* misión 3: tótems, vecinos en apuros y quien quiere contar algo */
  if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))L.push([est.corazon.x,est.corazon.y,"encargo"]);   /* misión 2: el corazón */
  return L}
 function icono(q,tipo,x,y,k,tenue){q.save();q.translate(x,y);q.scale(k,k);q.lineCap=q.lineJoin="round";if(tenue)q.globalAlpha=.45;

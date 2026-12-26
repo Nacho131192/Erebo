@@ -41,6 +41,7 @@ function inicia(est,id,f){
  RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);if(typeof RTOL!=="undefined")RTOL.inicia(est);
  est.aliado=null;if(est.aliadoCfg&&typeof RTAL!=="undefined")RTAL.inicia(est,est.aliadoCfg);
  if(typeof RTPO!=="undefined")RTPO.inicia(est);   /* la campaña: el portador del corazón (rt-portador.js) */   /* la campaña: Orwen (rt-aliado.js) */   /* la campaña: el Olvido negro (rt-olvido.js) */
+ est.aldea=null;if(m.aldea&&typeof RTCM!=="undefined")RTCM.inicia(est);   /* la campaña, misión 3: Ceniza Mansa (rt-aldea.js) */
  if(typeof RTN!=="undefined")RTN.inicia(est);   /* combate asistido (2026-12-26), si está puesto en las opciones */
  if(m.brecha)RTBR.inicia(est)}   /* la Brecha (2026-12-11): otro director, solo si el mapa lo trae (rt-brecha.js) */
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
@@ -92,7 +93,7 @@ function pasoBase(est,dt,ent){
  /* los enemigos deciden y se mueven; después todos se empujan */
  RTI.paso(est,dt);empuja(est);
  /* misión 2: la primera vez que se ve un cartógrafo borrado, una línea de la narración (docs/mision-2.md) */
- if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
+ if(!est.vioCarto&&est.n%15===0)for(const b of est.borrados)if(b.tipo==="cartografo"&&!b.muerto&&!(b.nace>0)&&Math.hypot(b.x-h.x,b.y-h.y)<700){est.vioCarto=1;est.aviso={txt:"Lleva el sombrero de un cartógrafo y la cara de nadie.",n:est.n};break}RTS.paso(est,dt,ent);RTH.paso(est,dt,ent);RTB.paso(est,dt);RTC.paso(est,dt,ent);RTJ.paso(est,dt);RTO.paso(est,dt);if(est.aliado)RTAL.paso(est,dt);if(est.corazon)RTPO.paso(est,dt);if(est.olvido)RTOL.paso(est,dt);if(est.aldea)RTCM.paso(est,dt);if(est.brecha)RTBR.paso(est,dt,ent);
  /* la velocidad que cuenta es la que de verdad ha podido recorrer: así resbala por los muros y no «empuja» contra ellos */
  h.vx=(h.x-x0)/dt;h.vy=(h.y-y0)/dt;const v=Math.hypot(h.vx,h.vy);
  h.mov=Math.min(1,v/H.vel);h.fase+=v*dt*H.zancada;
@@ -103,5 +104,6 @@ function pasoBase(est,dt,ent){
  for(const u of est.huellas)u.v-=dt/4;while(est.huellas.length&&est.huellas[0].v<=0)est.huellas.shift();
  /* cámara */
  const k=1-Math.exp(-C.suavidad*dt);cam.x+=(h.x+h.vx/H.vel*C.adelanto-cam.x)*k;cam.y+=(h.y+h.vy/H.vel*C.adelanto-cam.y)*k}
-return{MAPAS,mapa,inicia,paso,choca,cerca};
+/* rehaz: cuando cambian los muros a mitad de partida (la plaza de Ceniza Mansa se abre) */
+return{MAPAS,mapa,inicia,paso,choca,cerca,rehaz:fijo};
 })();

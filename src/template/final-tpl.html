@@ -202,6 +202,7 @@ const HCDATA=%%HCDATA%%;
 %%RT_OBJETIVOS_JS%%
 %%RT_DIBUJO_JS%%
 %%RT_PINTURA_ESPECIALES_JS%%
+%%RT_PINTURA_ALDEA_JS%%
 %%RT_PINTURA_JS%%
 %%RT_PINTURA_BRECHA_JS%%
 %%RT_LUZ_JS%%
@@ -225,5 +226,7 @@ setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 (()=>{const d=()=>{try{SON.despierta();SON.lugar(VIEW);if(SON.depura().estado!=="running")return}catch(e){return}removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true)};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();   /* Escape no cuenta como gesto: se reintenta en cada gesto hasta que el audio arranca */
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
-if(/^#exped/.test(location.hash))NAV("exped")
+if(/^#exped/.test(location.hash))NAV("exped");
+/* Misión 3 en obras (docs/mision-3.md): #aldea entra en Ceniza Mansa; #aldea=5 la pone con más amenaza (0 a 9). Nada de lo que pase ahí se guarda */
+{const m=/^#aldea(?:=(\d))?$/.exec(location.hash);if(m){EXPED.prueba({mis:3,amenaza:m[1]?+m[1]:null});NAV("exped")}}
 </script>

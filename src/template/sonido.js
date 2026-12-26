@@ -14,19 +14,19 @@ const SON=(()=>{
 const FUNDE=2,CINE=1.4,UI_MIN=.08,UI_BASE=.5,   /* la interfaz, discreta: la mitad del volumen de efectos */
  UI=["pagina","pergamino","monedas","puerta","sello","nopuede","pin","libro","ceniza","sube"];
 let A=null,sal=null;const bus={},vivas=new Set(),B={},falta=new Set(),ultUi={};
-let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0;
+let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0,tap=null,filtro=null;   /* tap: cuánto se oye en Ceniza Mansa (0-1); null, en todo lo demás */
 const cap={mus:{k:null,src:null,g:null,b:"mus"},amb:{k:null,src:null,g:null,b:"amb"},olv:{k:null,src:null,g:null,b:"amb"}};
-const api={despierta,lugar,partida,combate,oleada,olvido,cine:ponCine,ui,opciones,depura,DIR:"son/",LISTA:null};
+const api={despierta,tapa,lugar,partida,combate,oleada,olvido,cine:ponCine,ui,opciones,depura,DIR:"son/",LISTA:null};
 
 function leeOpc(){try{return JSON.parse(localStorage.getItem("psn-rt-v1")||"{}")}catch(e){return{}}}
-function nivel(b){if(!op.son)return 0;const v=(b==="mus"?op.mus:b==="amb"?op.amb:op.vol)/100;return b!=="ui"&&cine?0:v}
+function nivel(b){if(!op.son)return 0;const v=(b==="mus"?op.mus:b==="amb"?op.amb:op.vol)/100;return b!=="ui"&&cine?0:b!=="ui"&&tap!=null?v*(.35+.65*tap):v}
 function rampa(p,v,d){const t=A.currentTime;try{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+d)}catch(e){p.value=v}}
 function aplicaVol(d){if(!A)return;for(const b in bus)rampa(bus[b].gain,nivel(b),b!=="ui"&&d!=null?d:.15)}
 
 function despierta(){
  if(!A){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;
-  try{A=new K();sal=A.createGain();sal.connect(A.destination);
-   for(const b of["mus","amb","ui"]){bus[b]=A.createGain();bus[b].gain.value=0;bus[b].connect(sal)}}catch(e){console.warn("Sonido de fondo:",e);A=null;return}
+  try{A=new K();sal=A.createGain();sal.connect(A.destination);filtro=A.createBiquadFilter();filtro.type="lowpass";filtro.frequency.value=20000;filtro.connect(sal);   /* la música y el ambiente pasan por aquí: tapados, como detrás de una pared */
+   for(const b of["mus","amb","ui"]){bus[b]=A.createGain();bus[b].gain.value=0;bus[b].connect(b==="ui"?sal:filtro)}}catch(e){console.warn("Sonido de fondo:",e);A=null;return}
   aplicaVol();if(nivel("ui")>0)UI.forEach(k=>carga("ui/"+k))}
  if(A.state==="suspended")A.resume().catch(()=>{});
  actualiza()}
@@ -51,14 +51,17 @@ function pon(c,k){const C=cap[c];if(C.k===k)return;C.k=k;suelta(C.src,C.g);C.src
    vivas.add(s);C.src=s;C.g=g;rampa(g.gain,meta(c),FUNDE)}catch(e){console.warn("Sonido de fondo «"+k+"»:",e)}})}
 
 function actualiza(){if(!A)return;
- const r=SONE.elige({vista,partida:par,combate:comb,oleada:ole,hay:{has:k=>!falta.has(k)}});
+ const r=SONE.elige({vista,partida:par,combate:comb,oleada:ole,tapa:tap,hay:{has:k=>!falta.has(k)}});
  if(!par&&r.mus==null&&r.amb==null)return;   /* la Puerta sin partida: sigue lo que sonaba */
  pon("mus",r.mus&&nivel("mus")>0?"musica/"+r.mus:null);
  pon("amb",r.amb&&nivel("amb")>0?"ambiente/"+r.amb:null);
  pon("olv",par&&olvG>0&&nivel("amb")>0?"ambiente/olvido":null)}
 
 function lugar(v){vista=v;if(v!=="exped"&&par)partida(null);else if(!par)actualiza()}
-function partida(p){par=p||null;if(!par){comb=false;ole=0;olvG=0}actualiza()}
+function partida(p){par=p||null;if(!par){comb=false;ole=0;olvG=0}tapa(null);actualiza()}
+/* 0 = nada; 1 = limpio. Abre el filtro por octavas: de 350 a 20 000 Hz */
+function tapa(v){if(v===tap||v!=null&&tap!=null&&Math.abs(v-tap)<.004&&(v>0)===(tap>0))return;const antes=tap;tap=v;if(!A)return;rampa(filtro.frequency,v==null?20000:350*Math.pow(57,v),.3);for(const b of["mus","amb"])rampa(bus[b].gain,nivel(b),.3);
+ if((v==null)!==(antes==null)||(v>0)!==(antes>0)||(v>.97)!==(antes>.97))actualiza()}
 function combate(on){on=!!on;if(on!==comb){comb=on;if(par)actualiza()}}
 function oleada(n){n=n|0;if(n!==ole){ole=n;if(par)actualiza()}}
 function olvido(g){g=Math.max(0,Math.min(1,+g||0));const antes=olvG>0;olvG=g;
@@ -71,6 +74,6 @@ function ui(k,g){if(!A||nivel("ui")<=0||!k)return;const t=A.currentTime;if(ultUi
 
 function opciones(o){op=SONE.opciones(Object.assign({},op,o||{}));aplicaVol();actualiza()}
 const nom=c=>cap[c].k?cap[c].k.split("/")[1]:null;
-function depura(){return{mus:nom("mus"),amb:nom("amb"),olv:olvG,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op)}}
+function depura(){return{mus:nom("mus"),amb:nom("amb"),olv:olvG,tapa:tap,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op)}}
 
 return api})();

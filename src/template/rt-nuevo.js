@@ -47,7 +47,7 @@ function dentro(h,A){const dx=h.x-A.x,dy=h.y-A.y,d=Math.hypot(dx,dy);
  if(A.forma==="circulo")return d<=A.r+h.r*.5;
  if(A.forma==="raya"){const ux=Math.cos(A.ang),uy=Math.sin(A.ang),u=lim(dx*ux+dy*uy,0,A.largo);return Math.hypot(dx-ux*u,dy-uy*u)<=A.ancho/2+h.r*.7}
  let g=Math.atan2(dy,dx)-A.ang;g=Math.abs(Math.atan2(Math.sin(g),Math.cos(g)));return d<=A.r+h.r*.4&&(g<=A.medio||d<h.r+10)}
-function quitaAviso(est,e){e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
+function quitaAviso(est,e){e.dos=0;e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
 const espera=(est,e)=>(.85+est.azar()*.3)*RTJ.prisa(est,e)/(e.velAtq||RTR.COMBATE.velAtqEnemigo);
 const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&(b.tipo==="tirador")===tira)n++;return n};
 const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
@@ -56,11 +56,13 @@ const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
 function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(est,e,dt);   /* los tres de rt-especiales.js van a lo suyo */
  if(e.prep>0){e.prep-=dt;if(e.prep>0)return false;e.prep=0;const A=e.av;e.av=null;if(!A)return false;
   if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
+  const D2=!A.dos&&avisoDe(e).dos;if(D2)e.dos=D2[0];   /* el Acólito: le queda el segundo golpe */
   if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(e.tipo!=="tirador")RTC.son(est,"zarpazo",e.x,e.y);return false}
   e.cd=0;e.pega=1;return true}
  e.pega=0;const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy);
  if(e.tipo==="tirador"){const T=K().tirador;if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
   const ang=Math.atan2(dy,dx);e.prep=T.t;e.ang=ang;e.av={forma:"raya",x:e.x,y:e.y,ang,largo:T.largo,ancho:T.ancho,dura:T.t,t:T.t,de:e};est.avisos.push(e.av);return false}
+ if(e.dos>0){if((e.dos-=dt)>0)return false;e.dos=0;const D=avisoDe(e),a2=Math.atan2(dy,dx);e.prep=D.dos[1];e.ang=a2;e.av={forma:"cono",x:e.x,y:e.y,ang:a2,r:D.r,medio:D.arco*Math.PI/360,dura:D.dos[1],t:D.dos[1],de:e,dos:1};est.avisos.push(e.av);return false}
  const A=avisoDe(e),z=Math.max(1,e.r/((RTR.BORRADOS[e.tipo]||{}).radio||e.r));
  if(d>e.r+h.r+A.cerca)return true;   /* lejos del héroe: que el motor mire a la aliada y cuente la carga */
  if(e.dormido)return true;           /* un guardia dormido despierta al tocarlo (lo hace el motor) */
@@ -96,7 +98,7 @@ function golpe(est,w,B){const h=est.heroe,luz=!!w.alc&&w.n===RTB.LUZ.n;if(!B||!B
  h.ritmo++;return k>1?{k,fuerte:0,atrav:0}:null}
 /* un golpe fuerte ha dado: R = Map(enemigo -> cuenta). Poder o recarga una vez por golpe; marca de quiebre a cada uno */
 function alDar(est,F,R){const h=est.heroe,N=est.nuevo;if(!N||!F.fuerte)return;let cae=0,uno=null;
- R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);quiebra(est,e)}});if(!uno)return;
+ R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);if(e.of)RTCM.corta(est,e);quiebra(est,e)}});if(!uno)return;
  if(cae&&hayDon(est,"cadena"))h.ritmo=cada(est)-1;
  if(F.dado)return;F.dado=1;
  if(h.pwMax>0){if(h.pw<h.pwMax){const g=K().fuerte.poder*(h.kPod||1);h.pw=Math.min(h.pwMax,h.pw+g);RTC.texto(est,h.x,h.y-h.r-26,"+"+RTR.fmt(g)+(h.rabia?" Rabia":h.ki?" Ki":" Poder"),"cura")}}

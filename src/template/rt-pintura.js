@@ -95,7 +95,7 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
  if(m){for(const w of m.muros||[])pon(w[4]);for(const o of m.obstaculos||[])pon(o.pieza);const Z=m.suelo;if(Z)Z.tipos.forEach((n,i)=>{if(Z.c.includes(i)){pon("su-"+n+"-1");pon("su-"+n+"-2")}});
   for(const o of m.objetivos||[]){if(o.asp==="estandarte"){pon(o.piezaE||"estandarte");pon("mastil")}for(const p of[o.pieza,o.piezaHecha].concat(o.piezas||[]))if(p){pon(OBJ_P[p]?p:null);pon(OBJ_P[p]&&OBJ_P[p][1])}}
   for(const k in m.encargos||{})if(ENC[k])pon(ENC[k][0]);const t=JSON.stringify([m.oleadas,m.guardias,m.objetivos,m.apariciones,m.portador]);
-  for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");
+  for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");if(m.aldea)RTPA.PIEZAS.forEach(pon);
   if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja");for(const k of op&&op.trio||[])pon(k+"-hoja")}
  return[...S]}
 function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"],Object.keys(RTPE.HOJAS));for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
@@ -123,7 +123,8 @@ const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m
 /* una imagen con su sombra: primero la silueta tumbada hacia atrás y a la derecha, después la imagen. (x,y) = punto del suelo, ya en pantalla */
 function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
  if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
-function pieza(k,x,y,ancho,pie){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h))}
+/* esp: reflejada · alfa: medio transparente */
+function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
 /* una celda de una hoja de fotogramas; «esp» = reflejada */
 function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
@@ -195,7 +196,7 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
    2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
    3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
-const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k])};   /* lo que se le presta a rt-pintura-especiales.js */
+const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k]),pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
 function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
  if(est&&est.nuevo&&RTES.es(b.tipo)&&RTPE.figura(est,b,x,y,t,al,PE))return;
  /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
@@ -209,7 +210,8 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ const hj=(b.tipo==="acolito"||b.tipo==="oficiante"?"portador":b.tipo)+"-hoja";   /* misión 3: de prestado, el portador */
+ celda(HOJAS_E.includes(hj)&&I[hj]&&SIL[hj]?hj:"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -270,6 +272,7 @@ function flechas(est,X){const O=est.obj;if(!O)return;const T=[];
   else if(o.mis==="encargo"&&o.d.x!=null)T.push([o.d.x,o.d.y,0])}
  if(est.jefe&&est.jefe.estado==="llamada")T.push([est.jefe.d.x,est.jefe.d.y,0]);
  if(est.corazon&&(est.corazon.estado==="portador"||est.corazon.estado==="suelo"))T.push([est.corazon.x,est.corazon.y,0]);   /* misión 2: el portador o el corazón en el suelo */
+ if(est.aldea)T.push(...RTCM.flechas(est));
  {const r=RTB.rastro(est);if(r)T.push([r[0],r[1],2])}   /* árbol · Rastreador: el cofre cerrado más cercano, en violeta */
  const k=X.esc*X.dpr,m=58*X.dpr,w=X.cv.width,h=X.cv.height;
  for(const q of T){if(seVe(q[0],q[1],-30))continue;
@@ -344,6 +347,13 @@ function olvido(est,t,vw,vh){const y0=Math.max(0,ojo.y0-80),y1=Math.min(est.mapa
  const lat=OPC.quieto?0:Math.sin(t*1.7)*6;c.save();c.lineJoin="round";c.strokeStyle="#0b0a0e";
  for(const[w,a]of[[90,.16],[54,.24],[26,.4]]){c.lineWidth=w+lat;c.globalAlpha=a;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}
  c.restore()}
+/* un bocadillo: tinta sobre papel, con la punta en (x,y) ya en pantalla. Lo usan Orwen y los vecinos de Ceniza Mansa */
+function globo(txt,x,y,alfa){const f=22;c.save();c.font="italic "+f+"px Georgia,serif";
+  const L2=[],pal=txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
+  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=alfa;
+  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
+  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
+  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
 function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.ALTO/KY,m=est.mapa,tam=m.tam,cam=est.cam,h=est.heroe,O=est.obj,cv=X.cv;
  F=Math.floor(t*FPS);
  let cx=cam.px!=null?cam.px+(cam.x-cam.px)*alfa:cam.x,cy=cam.py!=null?cam.py+(cam.y-cam.py)*alfa:cam.y;
@@ -402,7 +412,8 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
-  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:RTPE.mancha(b)?-1e9:by,f:()=>borrado(b,bx,py(by),t,est)})}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
+ if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe});
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
@@ -439,15 +450,10 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
- if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo,x=ix(AL),y=py(iy(AL))-118,f=22;c.save();c.font="italic "+f+"px Georgia,serif";
-  const L2=[],pal=b.txt.split(" ");let lin="";for(const p of pal){const q=lin?lin+" "+p:p;if(c.measureText(q).width>320&&lin){L2.push(lin);lin=p}else lin=q}L2.push(lin);
-  const w=Math.max(...L2.map(l=>c.measureText(l).width))+28,hh=L2.length*(f+6)+18,x0=x-w/2,y0=y-hh;c.globalAlpha=Math.min(1,(b.dura-(t-b.t))*2,1);
-  c.fillStyle="#f2e6cf";c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.moveTo(x0+10,y0);c.lineTo(x0+w-10,y0);c.quadraticCurveTo(x0+w,y0,x0+w,y0+10);c.lineTo(x0+w,y0+hh-10);c.quadraticCurveTo(x0+w,y0+hh,x0+w-10,y0+hh);
-  c.lineTo(x+10,y0+hh);c.lineTo(x,y0+hh+14);c.lineTo(x-4,y0+hh);c.lineTo(x0+10,y0+hh);c.quadraticCurveTo(x0,y0+hh,x0,y0+hh-10);c.lineTo(x0,y0+10);c.quadraticCurveTo(x0,y0,x0+10,y0);c.closePath();c.fill();c.stroke();
-  c.fillStyle=TINTA;c.textAlign="center";L2.forEach((l,i)=>c.fillText(l,x,y0+14+f+i*(f+6)-4));c.restore()}
+ if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo;globo(b.txt,ix(AL),py(iy(AL))-118,Math.min(1,(b.dura-(t-b.t))*2,1))}
  /* 4 · proyectiles (a la altura del pecho), números y salpicaduras */
  disparos(est,alfa,t,py);
  /* el Hacha que vuelve (orco): el hacha arrojadiza de su hoja, girando */
@@ -457,9 +463,10 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const f of FX){if(f.tipo==="muerte"||f.tipo==="onda"||f.tipo==="tajo"||f.tipo==="estallido"||f.tipo==="polvo"||!seVe(f.x,f.y,f.m||90))continue;
   X.efecto(f.tipo==="rayo"?Object.assign({},f,{y:py(f.y)-36,y0:py(f.y0)-40}):Object.assign({},f,{y:py(f.y)-(f.tipo==="num"?52:20)}))}
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
- const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr};
+ const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr,seVe,globo};
  if(typeof RTL!=="undefined")RTL.pinta(est,PX);        /* luces y ambiente (rt-luz.js) */
- if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
+ if(est.aldea)RTPA.gris(est,PX);                       /* misión 3: el color que le falta a la aldea (rt-pintura-aldea.js) */
+ if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);if(est.aldea)RTPA.encima(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
 return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */

@@ -22,7 +22,11 @@ const MISIONES=[
   /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
   enemigos:{errante:4,acechador:2,capataz:1,cartografo:3,"bestia-raiz":1},
   textos:{estandarte:"Arranca el estandarte del Culto del claro",templo:"Resiste junto al tótem del Culto"},estandarte:"estandarte-culto",cine:{inicio:"m2-inicio",fin:"m2-fin",finSin:"m2-fin-sin"}}];   /* finSin: si no se salvó el corazón */
-const mision=n=>MISIONES.find(m=>m.n===n)||null;
+/* EN OBRAS: misiones que se pueden probar pero que la Puerta todavía no ofrece. Para estrenar una, se pasa a MISIONES.
+   La 3 (docs/mision-3.md): de momento solo su final, la aldea; se entra con #aldea en la dirección (expedicion.js) */
+const BORRADORES=[{n:3,nombre:"La aldea de los callados",final:{id:"aldea",n:"Ceniza Mansa",img:"z-aldea",obj:"Rompe los tótems, vence a quien guarda la plaza y que no se pierda ningún vecino",ene:"El Culto del Umbral"},
+  ambientes:["verde-otono","otono","otono","otono-apagado","otono-apagado","sombria"],amenaza0:2,aliado:"orwen",cine:{}}];
+const mision=n=>MISIONES.find(m=>m.n===n)||null,borrador=n=>BORRADORES.find(m=>m.n===n)||null;
 function nuevo(){return{mision:1,superadas:[],vistas:{}}}
 /* normaliza lo guardado; lo que no valga vuelve al principio */
 function lee(x){const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null,C=nuevo();if(!o)return C;
@@ -42,4 +46,4 @@ const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&C.vistas[id
 let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
 function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
-return{MISIONES,mision,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
+return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();

@@ -60,7 +60,7 @@ const ENCUENTROS=[
 const OBJETIVOS=["estandarte","templo","limpia","rastro","vigias","hogueras","atalaya","carro"];
 const OBJ_TXT={estandarte:"Derriba el estandarte y purifica el templo",templo:"Resiste en el templo",limpia:"Derriba el estandarte y deshaz a los Borrados del camino",
  rastro:"Recoge el rastro de los olvidados",vigias:"Deshaz a los vigías del camino",hogueras:"Enciende las hogueras de aviso",atalaya:"Toma la atalaya",carro:"Defiende el carro volcado"};
-const misDe=X=>X&&X.mis&&typeof CAMP!=="undefined"?CAMP.mision(X.mis):null;
+const misDe=X=>X&&X.mis&&typeof CAMP!=="undefined"?CAMP.mision(X.mis)||CAMP.borrador(X.mis):null;
 
 /* ---------- el mapa ---------- */
 const X0=26.5,X1=70.3,Y0=24,Y1=78;   /* la hoja del pergamino, en % de la pantalla (lámina mesa.jpg) */
@@ -116,6 +116,8 @@ const dif=X=>Math.max(1,Math.min(5,1+Math.floor(X.amenaza/RTR.RUTA.difCada)));
 
 /* la zona de un nodo: la genera RTG y aquí se le cambia la misión según el tipo */
 function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,100+v):n.sem,mis=misDe(X);
+ /* misión 3: Ceniza Mansa no se genera, es siempre la misma (rt-aldea.js) */
+ if(mis&&n.tipo==="final"&&n.final==="aldea")return RTCM.mapa("ruta-"+n.id+"-"+s);
  /* con misión: la ambientación de su columna (el final, la última) y, en el final, los temas de la misión */
  let op=K.zona;if(mis){const A=mis.ambientes,fin=n.tipo==="final",T=fin?mis.final.temas||mis.temas:mis.temas;op=Object.assign({},K.zona,{ambiente:A[fin?A.length-1:Math.min(n.col,A.length-2)]});if(T)op.temas=T}
  const m=RTG.genera(s,op),az=azarDe(mezcla(s,7));
