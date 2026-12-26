@@ -4,6 +4,8 @@
    Como la primera simulación (docs/superpowers/specs/2026-12-11-la-brecha-design.md): el piloto huye en círculos y dispara; no usa
    habilidades, bombas ni cinturón; EL HERALDO NO SALE (la X, la XX… son oleadas mayores); un don por oleada limpia; siempre sigue tras la campana.
    Vale para comparar héroes y curvas, no como dificultad real.
+   --asistido: con el combate asistido (2026-12-26); el piloto esquiva tres de cada cuatro golpes que le van a dar.
+   --heroe N (0 a 4): solo ese, para repartir la simulación entre varios procesos. --fuerza X: RTR.NUEVO.fuerzaBrecha.
    Uso:  node tools/sim-brecha.mjs [partidas por héroe = 4] [--vidaK 1.15] [--danoK 1.08] [--min 75] */
 import {motor} from "./motor-node.mjs";
 const M = motor(), R = M.RTR;
@@ -24,11 +26,14 @@ const HEROES = [
 ];
 /* --viejas: las armas de la primera simulación (golpes, no Ataque), para pasar este mismo piloto contra el motor del 2026-12-11 y comparar */
 if (process.argv.includes("--viejas")) ['18", A1', '18", A4, Penetración(2)', '18", A5, Penetración(2)', '18", A7, Penetración(4)', '18", A7, Penetración(5)'].forEach((k, i) => { HEROES[i].k = k; HEROES[i].n = HEROES[i].n.replace(/\(.*\)/, "(" + k.slice(5) + ")"); });
+const ASIS = process.argv.includes("--asistido"), SOLO = arg("--heroe"); if (arg("--fuerza")) R.NUEVO.fuerzaBrecha = arg("--fuerza");
+if (SOLO != null) HEROES.splice(0, HEROES.length, HEROES[SOLO]);
 const GUSTO =["dan", "atq", "eco", "vel", "ac", "vida", "piel", "esq", "regen", "hambre"];
 
 function una(H, semilla) {
   M.RTBR.prepara({heraldoOff: 99999});
-  const e = M.partida({semilla, mapa: "brecha", ficha: M.heroe({nivel: H.nivel, nvA: H.nivel - 1, sk: [{g: "equipo", n: "Arco", k: H.k}]})});
+  const e = M.partida({semilla, mapa: "brecha", combate: ASIS ? "asistido" : "", ficha: M.heroe({nivel: H.nivel, nvA: H.nivel - 1, sk: [{g: "equipo", n: "Arco", k: H.k}]})});
+  if (process.argv.includes("--sin-especiales")) e.sinEspeciales = 1;   /* sin Lamento, Jinete ni Espectro, para comparar */
   const h = e.heroe, b = e.mapa.brecha, cx = b.hoguera[0], cy = b.hoguera[1]; let giro = 1, tGiro = 0;
   while (!e.fin && e.t < TOPE) {
     if (e.dones && e.dones.oferta) { const o = e.dones.oferta; M.RTO.elige(e, GUSTO.find(g => o.includes(g)) || o[0]); }
@@ -44,7 +49,8 @@ function una(H, semilla) {
       if (rr > 520) { x -= rx / rr * 1.4; y -= ry / rr * 1.4; }
       const k = Math.hypot(x, y) || 1; x /= k; y /= k;
     }
-    M.paso(e, {x, y});
+    let esq = false; if (ASIS) for (const a of e.avisos) if (a.t < .2 && !a.visto && M.RTN.dentro(h, a)) { a.visto = 1; if (e.azar() < .75) esq = true; }
+    M.paso(e, {x, y, esq});
   }
   const B = e.brecha;
   return {marca: B.marca, cae: e.fin ? B.L : 0, min: e.t / 60, bajas: e.bajas, dones: e.dones ? e.dones.tiene.length : 0};

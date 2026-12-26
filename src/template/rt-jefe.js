@@ -37,7 +37,8 @@ function acude(est,o){const J=RTR.JEFES.heraldo;est.avisos=est.avisos||[];
  est.jefe={d:{tipo:"heraldo",x:o.x,y:o.y,r:0,fijo:1,vida:o.vida||1,aviso:o.aviso||"",texto:""},J,estado:"oculto",e:null,fase:1,t:0};llama(est);return est.jefe.e}
 /* ---------- daño al héroe ---------- */
 /* un ataque del Heraldo que le alcanza: «k» de su Ataque con Penetración «pen». Siempre entra; lo rebajan la Defensa del héroe y su equipo (RTC.danoHeroe) */
-function golpea(est,k,pen,txt){const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0,e=est.jefe.e||null;   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
+function golpea(est,k,pen,txt){if(est.nuevo&&est.heroe.esqT>0)return 0;   /* combate asistido: la esquiva también vale contra él */
+ const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0,e=est.jefe.e||null;   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
  let dn=RTC.danoHeroe(est,e,J.ataque*(k||1)*(est.kDano||1),pen,{sw});if(dn>0)dn=RTB.recibe(est,e,dn);
  if(dn>0){h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro+((h.eq&&h.eq.respiroMas)||0);h.dol=.35;   /* 2026-12-12: el Colgante del parpadeo también cuenta contra el Heraldo */RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"sin daño","gris");
@@ -73,6 +74,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
   RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:220,tono:"#17131b",m:260,v:1,dura:1.2});return}
  if(e.golpe>0)e.golpe=Math.max(0,e.golpe-dt*3);
  if(e.nace>0)return;
+ if(e.roto>0){e.para=1;B.accion=null;return}   /* combate asistido: quebrado, no hace nada */
  /* fases */
  const f=e.hp>e.hpMax*2/3?1:e.hp>e.hpMax/3?2:3;
  if(f!==B.fase){B.fase=f;est.aviso={txt:f===2?"El Heraldo alza la voz: los Borrados acuden.":"El Heraldo se deshace y vuelve a formarse.",n:est.n};RTC.son(est,"jefeFase",e.x,e.y);RTC.fx(est,{tipo:"onda",x:e.x,y:e.y,r:160,tono:"#4b3a6e",m:200,v:1,dura:.8})}

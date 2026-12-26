@@ -66,7 +66,7 @@ function campana(est){const c=RTBR.cobro(est,"retirada");
 <button class="rtLink" type="button" data-br="retira">Retirarse</button><small>Te lo llevas todo y la vigilia termina.</small>
 <button class="rtLink" type="button" data-br="seguir">Seguir</button><small>Vienen más, y más duros. Si caes, te llevas la mitad.</small>`,'[data-br="seguir"]')}
 /* ---------- el final: caída, retirada o abandono ---------- */
-function final(est){const c=RTBR.cobro(est),f=cur,h=f&&f.src,ok=real(h),ret=c.motivo==="retirada";let sube=false,inf=null;RTU.brecha(Object.assign(RTBR.modelo(est),{mejor}));
+function final(est){try{REG.deEst(est,{modo:"brecha",oleada:est.brecha?est.brecha.L:0,fin:est.fin&&est.fin.motivo||""})}catch(e){}const c=RTBR.cobro(est),f=cur,h=f&&f.src,ok=real(h),ret=c.motivo==="retirada";let sube=false,inf=null;RTU.brecha(Object.assign(RTBR.modelo(est),{mejor}));
  /* la vigilia del Muro: ceniza, órdenes, prueba, libro, Muro y trofeos. El héroe de prueba no apunta nada */
  if(ok){try{const res=RTBR.resumen(est),C=VIGN.get();inf=VIG.cierra(C,VIG.heroe(h),res,{clave:clave(f),heroe:f.nombre,parte:VIG.parteDe(VIG.hoy()),hvs:HS.filter(x=>x!==h).map(x=>VIG.heroe(x))});VIGN.guarda()}catch(e){inf=null}}
  const r={nueva:!!(inf&&inf.marcaNueva)};

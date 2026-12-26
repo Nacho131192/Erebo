@@ -20,6 +20,11 @@ const OPC = process.argv.slice(3), opc = k => (OPC.find(a => a.startsWith(k)) ||
 const SOLO_C = OPC.includes("--solo-partida");
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const M = motor(), R = M.RTR, P = M.PASOS;
+/* --asistido (2026-12-26): con el combate asistido. El piloto aprende a esquivar: reacciona a tres de cada cuatro golpes que le van a dar, cuando les
+   queda menos de una quinta de segundo. Escribe docs/simulacion-asistido.md, para comparar con la de siempre */
+const ASIS = OPC.includes("--asistido") || process.argv[2] === "--asistido", partida0 = M.partida, paso0 = M.paso;
+if (ASIS) { M.partida = o => partida0(Object.assign({combate: "asistido"}, o));
+  M.paso = (e, ent) => { let esq = false; for (const a of e.avisos || []) if (a.t < .2 && !a.visto && M.RTN.dentro(e.heroe, a)) { a.visto = 1; if (e.azar() < .75) esq = true; } return paso0(e, Object.assign({}, ent, {esq})); }; }
 M.RTM.MAPAS.push({id: "arena", nombre: "Arena", tam: [3000, 3000], inicio: [1500, 1500], muros: [], obstaculos: [], objetivos: []});
 
 /* héroes que se comparan: todos de nivel 1 y Vida 9 salvo que se diga */
@@ -171,7 +176,7 @@ function partida(H, semilla, nDones = 0) {
 const lineas = [];
 const sal = s => { console.log(s); lineas.push(s); };
 const t0 = Date.now();
-sal(`# Simulación de equilibrio del motor`);
+sal(`# Simulación de equilibrio del motor${ASIS ? " · combate asistido" : ""}`);
 sal(`\nGenerado el ${new Date().toLocaleString("es-ES")} con \`node tools/simulador.mjs ${N}\`: ${N} partidas por héroe en cada prueba, semillas distintas. Cifras actuales de \`rt-reglas.js\`.`);
 sal(`\n**Aviso:** el piloto automático no juega como una persona. Las cifras sirven para comparar héroes, armas y enemigos, no como la dificultad real.`);
 
@@ -211,4 +216,4 @@ sal(`\n**Quién le quita la vida al héroe en la partida entera** (parte del da�
 { const T = {}; for (const x of TODAS) for (const k in x.porTipo) T[k] = (T[k] || 0) + x.porTipo[k]; const tot = Object.values(T).reduce((a, b) => a + b, 0) || 1;
   for (const [k, v] of Object.entries(T).sort((a, b) => b[1] - a[1])) sal(`- ${R.BORRADOS[k] ? R.BORRADOS[k].nombre : "Otros (estados, jefe…)"}: ${pc(v / tot)}`); }
 sal(`\nTiempo de cálculo: ${n0((Date.now() - t0) / 1000)} s.`);
-fs.writeFileSync(path.join(RAIZ, "docs", SOLO_C ? `simulacion-dones-${PCT}.md` : "simulacion-equilibrio.md"), lineas.join("\n") + "\n", "utf8");
+fs.writeFileSync(path.join(RAIZ, "docs", ASIS ? "simulacion-asistido.md" : SOLO_C ? `simulacion-dones-${PCT}.md` : "simulacion-equilibrio.md"), lineas.join("\n") + "\n", "utf8");

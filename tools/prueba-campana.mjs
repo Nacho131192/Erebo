@@ -1,8 +1,26 @@
 /* PRUEBA DE LA CAMPAÑA POR LA PUERTA (2026-12-12). node tools/prueba-campana.mjs
    Plan: docs/superpowers/plans/2026-12-12-campana-puerta-m1.md. Comprueba el avance de la compañía, la ambientación y los temas forzados del
    generador, la carta de una misión, los ocho objetivos de combate sin repetir y el pueblo sin nombre. */
+import os from "node:os";
+import {execFile} from "node:child_process";
+import {fileURLToPath} from "node:url";
 import {motor} from "./motor-node.mjs";
 const M = motor(), CAMP = M.CAMP;
+/* LO QUE TARDA, REPARTIDO (2026-12-26): las 120 cartas de la misión 1 y las 300 de la misión 2 se comprueban enteras, pero en varios procesos a la vez.
+   Cada proceso hijo es este mismo archivo con «--tarea nombre desde hasta» y devuelve su cuenta en una línea. */
+const principalDe = z => z.objetivos.filter(o => o.mision === "principal");
+const TAREAS = {
+  cartas(a, b) { let rep = 0, malZ = 0; const vistos = new Set(), nota = []; for (let s = a; s <= b; s++) { const Xs = M.RTRU.nueva(s * 31, CAMP.MISIONES[0]), ids = [];
+    for (const n of Xs.ruta.nodos.filter(n => n.tipo === "combate" || n.tipo === "puerta")) { const z = M.RTRU.zona(Xs, n, false); ids.push(z.objCamp); vistos.add(z.objCamp); const c = M.RTG.comprueba(z);
+      if (!c.ok || !principalDe(z).length) { malZ++; if (nota.length < 3) nota.push(z.objCamp + ": " + c.fallos.join(", ")); } }
+    if (new Set(ids).size !== ids.length) rep++; } return {n: b - a + 1, rep, malZ, vistos: [...vistos], nota}; },
+  bosque(a, b) { let malT = 0; const vistos = new Set(), M2 = CAMP.mision(2); for (let s = a; s <= b; s++) { const Xs = M.RTRU.nueva(s, M2); for (const n of Xs.ruta.nodos.filter(n => n.obj)) { const z = M.RTRU.zona(Xs, n, false); vistos.add(z.objCamp);
+    const t = z.objetivos.find(o => o.id === "templo"); if (t && !/tótem/.test(t.texto)) malT++; if (!M.RTG.comprueba(z).ok) malT++; } } return {n: b - a + 1, malT, vistos: [...vistos]}; }};
+if (process.argv[2] === "--tarea") { console.log(JSON.stringify(TAREAS[process.argv[3]](+process.argv[4], +process.argv[5]))); process.exit(0); }
+const HIJOS = Math.max(2, Math.min(8, os.availableParallelism ? os.availableParallelism() : 4));
+const reparte = (tarea, total) => Promise.all(Array.from({length: HIJOS}, (_, i) => new Promise((si, no) => { const a = Math.floor(total * i / HIJOS) + 1, b = Math.floor(total * (i + 1) / HIJOS);
+  execFile(process.execPath, [fileURLToPath(import.meta.url), "--tarea", tarea, a, b].map(String), {maxBuffer: 1e7}, (e, out) => e ? no(e) : si(JSON.parse(out))); })))
+  .then(L => ({n: L.reduce((x, r) => x + r.n, 0), rep: L.reduce((x, r) => x + (r.rep || 0), 0), mal: L.reduce((x, r) => x + (r.malZ || 0) + (r.malT || 0), 0), vistos: new Set(L.flatMap(r => r.vistos)), nota: L.flatMap(r => r.nota || [])}));
 let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLO  " + t); } else console.log("correcto  " + t); };
 
 /* 1 · el avance de la compañía */
@@ -68,12 +86,8 @@ ok(U.ficha(X, fin).obj === mis.final.obj, "la ficha del final dice el objetivo d
 
 /* 4 · ocho objetivos de combate sin repetir */
 const prin = z => z.objetivos.filter(o => o.mision === "principal");
-let rep = 0, malZ = 0; const vistos = new Set();
-for (let s = 1; s <= 120; s++) { const Xs = U.nueva(s * 31, mis), ids = [];
-  for (const n of Xs.ruta.nodos.filter(n => n.tipo === "combate" || n.tipo === "puerta")) { const z = U.zona(Xs, n, false); ids.push(z.objCamp); vistos.add(z.objCamp);
-    if (!M.RTG.comprueba(z).ok || !prin(z).length) { malZ++; if (malZ < 4) console.log("   " + z.objCamp + ": " + M.RTG.comprueba(z).fallos.join(", ")); } }
-  if (new Set(ids).size !== ids.length) rep++; }
-ok(rep === 0, "120 cartas: ningún objetivo de combate se repite");
+const RC1 = await reparte("cartas", 120), {rep, vistos} = RC1, malZ = RC1.mal; RC1.nota.slice(0, 3).forEach(t => console.log("   " + t));
+ok(RC1.n === 120 && rep === 0, "120 cartas: ningún objetivo de combate se repite");
 ok(vistos.size === 8, "salen los ocho objetivos: " + [...vistos].join(", "));
 ok(malZ === 0, "todas esas zonas son válidas y tienen principal");
 
@@ -132,7 +146,7 @@ const X2 = U.nueva(11, M2), nO = U.nodo(X2.ruta, "c0n0");
 ok(X2.amenaza === 1 && X2.ruta.nodos.filter(n => n.tipo === "final").map(n => n.final).join() === "bosque", "la carta de la misión 2: amenaza 1 y un solo final, el bosque");
 const z2 = U.zona(X2, nO, false);
 ok(z2.barrios.every(b => b.tema === "bosque") && z2.suelo.ambiente === "Campo verde", "la entrada de la misión 2 es bosque y verde");
-{ const v2 = new Set(); let malT = 0; for (let s = 1; s <= 300; s++) { const Xs = U.nueva(s, M2); for (const n of Xs.ruta.nodos.filter(n => n.obj)) { const z = U.zona(Xs, n, false); v2.add(z.objCamp); const t = z.objetivos.find(o => o.id === "templo"); if (t && !/tótem/.test(t.texto)) malT++; if (!M.RTG.comprueba(z).ok) malT++; } }
+{ const RC2 = await reparte("bosque", 300), v2 = RC2.vistos, malT = RC2.mal; ok(RC2.n === 300, "300 cartas de la misión 2 comprobadas");
   ok(v2.size === 8 && malT === 0, "en el bosque salen los ocho objetivos, válidos, y el templo es el tótem del Culto"); }
 
 /* ayudas de la misión 2: arrancar un mapa dado y avanzar con el héroe quieto (llena: con la vida llena en cada paso) */

@@ -9,7 +9,7 @@
      · REPETIR: se puede volver a jugar una zona YA JUGADA del propio camino (lo que quedó atrás sin jugar queda cerrado). La zona sale con otra
        semilla y solo da EXPERIENCIA: ni oro, ni materiales, ni cofres, ni dones. Caer en una repetición = 50 %, cumplida o no la principal.
      · AMENAZA: cada zona jugada, nueva o repetida, sube un grado para el resto de la expedición (más Vida y más Borrados por oleada).
-       PENDIENTE (Nacho, 8-12-2026): cuando se amplíe el catálogo de enemigos, la amenaza irá metiendo Borrados nuevos; hoy solo sube cifras.
+       PENDIENTE (Nacho, 8-12-2026): cuando se amplíe el catálogo de enemigos, la amenaza irá metiendo Borrados nuevos; hoy solo sube cifras. HECHO EN PARTE (26-12-2026): con el combate asistido, el Lamento, el Espectro y el Jinete entran según ella (rt-especiales.js).
      · Las paradas se usan una vez. La expedición NO se guarda a medias: volver al hub la pierde.
      · Solo existe un jefe, el Heraldo: los otros dos finales son retos con lo que hay (gran oleada y Capataces mayores) hasta que haya más jefes.
    API: RTRU.genera(semilla) → ruta · RTRU.nueva(semilla) → X (estado de la expedición) · RTRU.opciones(X) · RTRU.zona(X,nodo,rep) → mapa

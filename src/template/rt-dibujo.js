@@ -350,6 +350,8 @@ function pinta(est,alfa){
  /* FASE 9a: si las imágenes pintadas están cargadas, pinta rt-pintura.js (cámara inclinada, figuras y decorado de Pollinations).
     Lo de aquí abajo (cenital, dibujado por código) se queda solo como reserva, por si las imágenes no cargan. */
  if(typeof RTP!=="undefined"&&RTP.listo()){RTP.pinta(est,alfa,{c,cv,W,H,dpr,esc,ALTO,velo:()=>velo||(velo=hazVelo()),efecto,zona,figura,ojo:o=>{ojo=o}});return}
+ /* 2026-12-26: cargando (no fallo): papel en blanco, no los dibujos de reserva. Encima está la hoja de carga (RTU.carga) */
+ if(typeof RTP!=="undefined"&&RTP.estado&&RTP.estado().estado!==3){c.setTransform(1,0,0,1,0,0);c.fillStyle="#cfc3a6";c.fillRect(0,0,cv.width,cv.height);return}
  if(!suelo)suelo=hazSuelo();if(!velo)velo=hazVelo();
  /* qué trozo del mundo se ve: la cámara, recortada contra los bordes del mapa */
  const k=esc*dpr,vw=W/esc,vh=ALTO,cam=est.cam||{x:0,y:0},m=est.mapa,tam=m?m.tam:null;

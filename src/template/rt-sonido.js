@@ -77,6 +77,10 @@ const S={
  deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
  choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
  /* el Heraldo */
+ /* los tres nuevos (2026-12-26), de momento sintetizados: el canto de la Viuda, la carga del Jinete y el pozo que se abre */
+ canto:(o,t,r)=>{const l=grave(o,1500);[[294,277],[349,330],[440,415]].forEach(([a,b],i)=>{tono(l,t+i*.18,a*(1+r*.02),b,"triangle",.5,1.9-i*.2,.17);tono(l,t+i*.18,a*1.006,b*1.01,"sine",.6,1.7-i*.2,.12)});soplo(o,t,"bandpass",900,700,4,.6,1.6,.1)},
+ carga:(o,t,r)=>{for(let i=0;i<7;i++){const k=t+i*.115+(i%2)*.03;tono(o,k,92+r*14,46,"sine",.003,.1,.5);soplo(o,k,"lowpass",900,200,.7,.002,.06,.3)}tono(grave(o,900),t,210,140,"sawtooth",.05,.5,.1)},
+ hunde:(o,t,r)=>{soplo(o,t,"lowpass",700,120,1.2,.05,.5,.5);tono(o,t,160+r*20,48,"sine",.03,.5,.4);for(let i=0;i<4;i++)tono(o,t+.12+i*.07+r*.02,300+i*60,520+i*70,"sine",.004,.05,.1)},
  aviso:(o,t)=>{tono(grave(o,380),t,55,52,"sawtooth",.35,.5,.16);tono(o,t,110,104,"sine",.4,.5,.22);soplo(o,t,"lowpass",300,900,.8,.4,.4,.18)},
  estalla:(o,t)=>{tono(o,t,92,32,"sine",.005,.5,.9);soplo(o,t,"lowpass",1900,200,.7,.005,.45,.7)},
  golpeJefe:(o,t,r)=>{tono(o,t,95+r*20,40,"sine",.003,.2,.8);soplo(o,t,"lowpass",1100,250,.7,.002,.12,.5);campana(o,t,131,.5,.08)},

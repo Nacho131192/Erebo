@@ -1,0 +1,15 @@
+{
+  "name": "erebo",
+  "private": true,
+  "description": "El Pueblo Sin Nombre, campaña de Érebo. El juego no usa ningún paquete: esto es solo para las pruebas.",
+  "type": "commonjs",
+  "scripts": {
+    "construye": "python3 src/template/build.py",
+    "pruebas": "node tools/pruebas.mjs",
+    "humo": "node tools/humo.mjs",
+    "todo": "node tools/pruebas.mjs --humo"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

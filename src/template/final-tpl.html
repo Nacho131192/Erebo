@@ -24,8 +24,10 @@
   +'<plaintext style="display:none">');
 })();
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/cinzel-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/im-fell-english-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+%%FUENTES_CSS%%
 /* Una sola hoja de pergamino con la historia y las reglas, y un panel de juego fijo al lado (barra inferior en móvil). */
 :root{--ink:#2b1d12;--ink2:#5c4630;--red:#8a2a35;--rule:rgba(90,60,30,.38);
 --pink:#ece7f5;--pgold:#d9b86c;
@@ -64,6 +66,7 @@ html.lock{overflow:hidden}
 %%RUTA_CSS%%
 %%BRECHA_CSS%%
 %%INTRO_CSS%%
+%%PULIDO_CSS%%
 </style>
 
 <div class="view hub" id="hub"></div>
@@ -121,6 +124,7 @@ function NAV(t){
    se quitó el 2026-11-30 y está guardada en assets/borradores/ficha-antigua/ (no se sube).
    Cada héroe se guarda aparte (HKEY): «Nueva partida» no lo borra.
    La XP de la campaña no se edita: sale del mismo cálculo que el cierre de la mesa (finalCard). */
+%%REGISTRO_JS%%
 const HKEY="psn-heroes-v1";
 /* Héroes de serie: ninguno (2026-12-09). Morwen (bruja de Pueblos de Alba, 2026-12-02) se retiró con todos los héroes de antes:
    desde ese día solo existen los diez héroes dibujados por Nacho y la compañía empieza vacía (se alista en la Taberna). */
@@ -129,7 +133,7 @@ const HF_MAX=5;
 /* 2026-12-12 (Nacho, limpieza): fuera la ficha del tablero por turnos (el lector de la exportación «Qua 3+ Def 6+…», su traducción con
    traducciones.json, los estados y el glosario HF_GLOS). Aquí solo quedan la carga, las migraciones y el guardado de los héroes. */
 function hfSplit(s){const out=[];let d=0,b="";for(const ch of s){if(ch==="(")d++;else if(ch===")")d=Math.max(0,d-1);if(ch===","&&!d){if(b.trim())out.push(b.trim());b=""}else b+=ch}if(b.trim())out.push(b.trim());return out}
-let HS;try{HS=JSON.parse(localStorage.getItem(HKEY))}catch(e){HS=null}
+let HS=COFRE.lee(HKEY);   /* con copia de seguridad: registro.js (2026-12-26) */
 /* Una compañía vacía (todos eliminados en la Taberna) se respeta; solo una partida nueva empieza con los héroes de serie. */
 if(!Array.isArray(HS))HS=[];
 /* Versión 5 (2026-12-02, petición de Nacho): se eliminan todos los héroes guardados y queda solo el de serie. Pasa una sola vez. */
@@ -160,7 +164,7 @@ function hfSinBombas(){let tot=0;
  if(tot)try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
  return tot}
 hfSinBombas();
-function hfSave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
+function hfSave(){COFRE.escribe(HKEY,HS);NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
 %%NUBE_JS%%
@@ -189,24 +193,34 @@ const HCDATA=%%HCDATA%%;
 %%RT_BRECHA_JS%%
 %%RT_IA_JS%%
 %%RT_COMBATE_JS%%
+%%RT_ESPECIALES_JS%%
+%%RT_NUEVO_JS%%
 %%RT_ARBOL_JS%%
 %%RT_HABIL_JS%%
 %%RT_ESTADOS_JS%%
 %%RT_JEFE_JS%%
 %%RT_OBJETIVOS_JS%%
 %%RT_DIBUJO_JS%%
+%%RT_PINTURA_ESPECIALES_JS%%
 %%RT_PINTURA_JS%%
 %%RT_PINTURA_BRECHA_JS%%
+%%RT_LUZ_JS%%
+%%RT_PINTURA_NUEVO_JS%%
+%%RT_TACTO_JS%%
+%%MANDO_JS%%
 %%RT_MAPA_JS%%
 %%SON_JS%%
 %%RT_SONIDO_JS%%
 %%RT_UI_JS%%
 %%RT_RUTA_JS%%
 %%RUTA_JS%%
+%%PASOS1_JS%%
 %%EXPED_JS%%
 %%BRECHA_JS%%
 %%INTRO_JS%%
-HUB.show();
+HUB.show();COFRE.ensena();
+/* 2026-12-26: las láminas del combate se van trayendo mientras se está en el pueblo, para que la primera salida no espere */
+setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 /* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */
 (()=>{const d=()=>{try{SON.despierta();SON.lugar(VIEW);if(SON.depura().estado!=="running")return}catch(e){return}removeEventListener("pointerdown",d,true);removeEventListener("keydown",d,true)};addEventListener("pointerdown",d,true);addEventListener("keydown",d,true)})();   /* Escape no cuenta como gesto: se reintenta en cada gesto hasta que el audio arranca */
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */

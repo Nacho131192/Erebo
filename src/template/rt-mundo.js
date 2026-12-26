@@ -41,6 +41,7 @@ function inicia(est,id,f){
  RTH.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTS.inicia(est,f);RTB.inicia(est,f||RTC.ficha(RTR.HEROE_PRUEBA));RTI.inicia(est);RTO.inicia(est);RTJ.inicia(est);if(typeof RTOL!=="undefined")RTOL.inicia(est);
  est.aliado=null;if(est.aliadoCfg&&typeof RTAL!=="undefined")RTAL.inicia(est,est.aliadoCfg);
  if(typeof RTPO!=="undefined")RTPO.inicia(est);   /* la campaña: el portador del corazón (rt-portador.js) */   /* la campaña: Orwen (rt-aliado.js) */   /* la campaña: el Olvido negro (rt-olvido.js) */
+ if(typeof RTN!=="undefined")RTN.inicia(est);   /* combate asistido (2026-12-26), si está puesto en las opciones */
  if(m.brecha)RTBR.inicia(est)}   /* la Brecha (2026-12-11): otro director, solo si el mapa lo trae (rt-brecha.js) */
 /* Saca el círculo «e» de muros, obstáculos y bordes del mapa. Varias pasadas, por si al salir de uno se mete en otro (esquinas). */
 function choca(est,e){
@@ -73,17 +74,19 @@ function empuja(est){
      /* el que tiene delante a otro que está frenado lo apunta, y por qué lado le estorba: 1 izquierda, 2 derecha, 3 los dos (lo lee rt-ia.js) */
      if(!it){if(ux*a.ux+uy*a.uy>S.delante&&b.fren)a.tap|=(a.ux*uy-a.uy*ux>0?1:2);if(-(ux*b.ux+uy*b.uy)>S.delante&&a.fren)b.tap|=(b.uy*ux-b.ux*uy>0?1:2)}}}}}
  /* con el héroe */
- for(let i=0;i<n;i++){const e=B[i];if(sig[i]===-2)continue;const dx=e.x-h.x,dy=e.y-h.y,rr=e.r+h.r,d2=dx*dx+dy*dy;if(d2>=rr*rr)continue;
+ if(!(h.rueda>0))for(let i=0;i<n;i++){const e=B[i];if(sig[i]===-2)continue;const dx=e.x-h.x,dy=e.y-h.y,rr=e.r+h.r,d2=dx*dx+dy*dy;if(d2>=rr*rr)continue;
   const d=Math.sqrt(d2)||1e-4,o=rr-d,ph=Math.min(.5,S.heroeCede*e.peso);e.x+=dx/d*o*(1-ph);e.y+=dy/d*o*(1-ph);h.x-=dx/d*o*ph;h.y-=dy/d*o*ph}
  for(let i=0;i<n;i++)if(sig[i]!==-2)choca(est,B[i]);
  choca(est,h)}
-function paso(est,dt,ent){
+/* con el combate asistido, rt-nuevo.js envuelve al paso de siempre; con el clásico, es este y nada más */
+function paso(est,dt,ent){if(est.nuevo&&typeof RTN!=="undefined")RTN.paso(est,dt,ent,pasoBase);else pasoBase(est,dt,ent)}
+function pasoBase(est,dt,ent){
  if(est.fin)return;   /* la partida ha terminado: el mundo se queda quieto */
  const h=est.heroe,H=RTR.HEROE,C=RTR.CAMARA,cam=est.cam;
  h.px=h.x;h.py=h.y;h.pang=h.ang;cam.px=cam.x;cam.py=cam.y;
  /* entrada: en diagonal no se corre más */
  let ix=ent?ent.x:0,iy=ent?ent.y:0;const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
- const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kEst==null?1:h.kEst)*(h.enraizado>0?RTR.PORTADOR.raices.k:1);if(h.enraizado>0)h.enraizado-=dt;   /* enraizado: las raíces del portador y la bestia de raíz (misión 2) · kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
+ const a=1-Math.exp(-H.arranque*dt);const vel=H.vel*(h.kVel||1)*(h.kEq||1)*(h.kArb||1)*(h.kCam||1)*(h.kEst==null?1:h.kEst)*(h.enraizado>0?RTR.PORTADOR.raices.k:1);if(h.enraizado>0)h.enraizado-=dt;   /* enraizado: las raíces del portador y la bestia de raíz (misión 2) · kArb: Bastión andante (árbol) */h.vx+=(ix*vel-h.vx)*a;h.vy+=(iy*vel-h.vy)*a;
  if(!l&&Math.hypot(h.vx,h.vy)<4)h.vx=h.vy=0;
  const x0=h.x,y0=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;choca(est,h);
  /* los enemigos deciden y se mueven; después todos se empujan */
