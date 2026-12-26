@@ -26,8 +26,11 @@ Todo **DE LA CASA** y con cifras provisionales. Decidido por Nacho en dos prueba
 | `pulido.css` | Va el último: papel detrás del HUD, escala `--e`, arreglos sueltos |
 
 ## Láminas nuevas
-Pintadas con `flux.2-klein-4b` a partir de los diseños que ya había. Receta, encargos y semillas: `tools/pinta-combate.py`; montaje: `tools/monta-combate.py`. **Nacho no las ha visto todavía**: Heraldo (14 celdas), tirador (8), esquiva de los doce héroes (1 celda cada uno) y tres pinceladas.
-- **Heraldo:** el 12-12-2026 rechazó el movimiento de otra hoja. Si esta tampoco vale: `RTR.HERALDO_PINTADO:false`.
+Pintadas con `flux.2-klein-4b` a partir de los diseños que ya había. Receta, encargos y semillas: `tools/pinta-combate.py`; montaje: `tools/monta-combate.py`. **Nacho no las ha visto todavía**: tirador (8), esquiva de los doce héroes (1 celda cada uno) y tres pinceladas.
+- **Heraldo (rehecho el mismo 26-12):** Nacho rechazó el andar de la primera hoja (tres de los cuatro pasos eran casi iguales y la hoz cambiaba de tamaño) y dio por buena la segunda («está bastante mejor, súbela»). 27 celdas: `src/img/rt/heraldo-hoja.png`; receta, encargos y semillas en `tools/heraldo/` (lo aprendido, en `pinta.py`).
+  - **La hoz es una sola pintura** al mismo tamaño en todas: se pinta al personaje con un palo verde liso y se cambia después (`hoz.py`). Sirve para cualquier arma.
+  - **El andar** se monta: cuerpo pintado sin piernas y una pierna pintada en las ocho posturas del ciclo clásico (`anda.py`). Avanza por distancia (`PASO_H`), así que el pie no patina.
+  - `RTR.HERALDO_PINTADO:false` devuelve el dibujado por código.
 - Cada lámina de `src/img/rt/` tiene su copia `.webp`. **Tras cambiar una lámina: `py tools/optimiza-imagenes.py`** (lo vigila `prueba-recursos`).
 
 ## Pruebas

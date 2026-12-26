@@ -43,7 +43,7 @@ Estado: ✅ hecho en esta rama · ⬜ pendiente · 🧑 depende de Nacho.
 | # | Qué | Depende de | Se da por bueno cuando | Estado |
 |---|---|---|---|---|
 | A1 | Respuesta al golpe: micropausa, sacudida, destello, vibración; con ajuste Nada / Suave / Fuerte | C1 | Se nota y se puede quitar | ✅ |
-| A2 | Heraldo pintado, fotograma a fotograma, con quiebre | C1 | Nacho aprueba el movimiento | ✅ hecho · 🧑 falta su visto bueno |
+| A2 | Heraldo pintado, fotograma a fotograma, con quiebre | C1 | Nacho aprueba el movimiento | ✅ rehecho y aprobado el 26-12: 27 dibujos, ocho para andar, siete de ataque y una sola hoz |
 | A3 | Luz y ambiente por zona, con bajada automática de calidad | — | No tapa los avisos | ✅ |
 | A4 | Interfaz legible y en proporción a la pantalla | — | Humo «pantallas» (1080p, 1440p, teléfono) | ✅ |
 | A5 | Enseñar jugando: consejos que salen cuando hacen falta | C1 | Se ven una vez y se pueden repetir | ✅ |
@@ -74,7 +74,7 @@ Estado: ✅ hecho en esta rama · ⬜ pendiente · 🧑 depende de Nacho.
 
 1. **El repositorio es Érebo**, no RANITA (la sesión estaba abierta ahí, pero todo lo hablado era de Érebo).
 2. **El combate asistido viene puesto**; el clásico está a un clic en la pausa. Son las decisiones que Nacho cerró en las dos pruebas jugables.
-3. **El Heraldo pintado viene puesto.** El 12-12-2026 Nacho rechazó el movimiento de una hoja anterior; esta es otra, pero no la ha visto. `HERALDO_PINTADO:false` en `rt-reglas.js` devuelve el de antes.
+3. **El Heraldo pintado viene puesto.** Nacho rechazó la primera hoja al verla en movimiento y aprobó la segunda el mismo 26-12 (`tools/heraldo/`). `HERALDO_PINTADO:false` en `rt-reglas.js` devuelve el dibujado por código.
 4. **En la Brecha los golpes enemigos van al 55 %** respecto a las misiones, porque el daño ya crece con las oleadas. Medido con simulador, no jugado.
 5. **No se ha cambiado de motor** (ver el documento aparte).
 6. **No se ha borrado nada de Nacho.** Los PDF de OPR y las herramientas muertas siguen ahí, señalados.

@@ -7,7 +7,7 @@
 - **Hecho y subido a la rama** (`main` sin tocar, sin petición de fusión): combate asistido con interruptor, Heraldo y tirador pintados, luz y ambiente, carga ligera, HUD, mando, primeros pasos, guardado con copia, registro local, letras dentro del proyecto, pruebas en un comando y en GitHub.
 - **Falta Nacho:**
   1. Jugarlo (diez partidas) y decir qué falla.
-  2. Ver las láminas nuevas; sobre todo el **Heraldo** (rechazó el movimiento de la hoja del 12-12; esta es otra). `RTR.HERALDO_PINTADO:false` lo quita.
+  2. Ver en movimiento el **tirador** y las **esquivas** de los doce héroes. El **Heraldo** ya está: rehecho (27 dibujos, `tools/heraldo/`) y aprobado el 26-12.
   3. Decidir si se fusiona con `main`.
   4. Los dos PDF de OPR en un repositorio público: quitarlos y limpiar el historial, o hacer privado el repositorio.
 - **Siguiente en el plan:** equilibrio de los doce héroes (A11), tres enemigos nuevos (A9), misiones 3 a 6 (A10).
