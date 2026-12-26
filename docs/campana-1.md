@@ -31,6 +31,8 @@ Ya desarrollada (`docs/mision-1.md`). Un pueblo borrado por la Ruptura del Muro,
 - **DECIDIDO:** es una aldea **capturada por los cultistas del Umbral**. Los **aldeanos y demás no militares siguen viviendo allí**, bajo el control de los cultistas.
 - **DECIDIDO:** la misión consiste en **liberar a los aldeanos y echar a los cultistas**.
 - **DECIDIDO:** los aldeanos cuentan **cómo llegaron los cultistas** y la **historia del Culto**: por qué están aquí, algo que todavía nadie sabe.
+- **DECIDIDO (2026-12-26):** se juega **rompiendo cuatro tótems** que mantienen callada la aldea (el color y el sonido vuelven barrio a barrio); el Culto busca a **quien aún recuerda una nana con un nombre que falta** (el que se revela en la misión 6; es la canción que Orwen tararea en la misión 2); el jefe es **el Pregonero**; y **Orwen nació en Ceniza Mansa**.
+- **Diseño completo** (el resto, PROPUESTA): `docs/mision-3.md`. El infiltrado de la misión 4 sería **Anselmo Rueda**, el carretero.
 
 ### Misión 4 · La emboscada
 - **DECIDIDO:** **un aldeano de la Misión 3 está infiltrado**: en realidad es un cultista. Nos envía a un lugar para **tendernos una emboscada**, de modo que sus compañeros acaben con los héroes.
@@ -100,7 +102,7 @@ El mapa y las siete Rupturas siguen **archivados y sin tocar**; primero se termi
 ## Preguntas abiertas
 
 1. **Misión 2:** probar en mesa la contrarreloj (6" por ronda), la reaparición de los olvidados y quién controla a Orwen (jugador o IA). Más adelante, listar y modificar los eventos del bosque (empezando por el 36 y el 41) y ajustar el XP.
-2. **Misión 3:** ¿qué se cuenta sobre el Culto (por qué están aquí, qué buscan) y qué aldeanos importan?
+2. **Misión 3:** resuelta en `docs/mision-3.md` (aprobada por Nacho el 2026-12-26).
 3. **Misión 4:** ¿cómo se llama el aldeano infiltrado, qué sabe y cómo se disfraza? ¿Qué sale mal para los héroes?
 4. **Misión 5:** ¿quiénes eran los rehenes?
 5. **Misión 6:** ¿qué se revela exactamente sobre Neth y el borrado, y qué objeto se consigue?

@@ -1,0 +1,228 @@
+{
+ "nota": "Encargos de los diseños de la misión 3 (26-12-2026). Modelo black-forest-labs/flux.2-klein-4b por gen.pollinations.ai. «elegidos» = lo que eligió Nacho; el resto se guarda por si sirve para más adelante. La referencia de los vecinos es Orwen (primer cuadro de heroes/orwen.png) y la del Culto, el portador (primer cuadro de portador-hoja.png), ampliados sobre blanco.",
+ "elegidos": {
+  "maela": "a",
+  "toribio": "a",
+  "iria": "a",
+  "bram": "b",
+  "anselmo": "a",
+  "acolito": "a",
+  "mordaza": "b",
+  "oficiante": "c",
+  "pregonero": "c"
+ },
+ "encargos": {
+  "maela-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. MAELA, the oldest woman of the village, once everyone's wet nurse: tiny, bent, very wrinkled, warm half-blind eyes, a long thin white braid, a heavy moss-green wool shawl over a brown dress and apron. Her empty arms are folded as if she were still rocking a baby. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "maela-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. MAELA, the oldest woman of the village, once everyone's wet nurse: tall, very thin and still upright, severe and tender face, white hair in a bun under a linen cap, long faded blue dress with a cream apron, an empty baby blanket carefully folded over one forearm, a finger resting on her lips. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "toribio-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. TORIBIO, the village baker, about fifty: huge, soft, round shoulders, sad kind face with a grey moustache, sleeves rolled up, long cream apron dusted with flour, small flat baker's cap. He holds one round loaf of bread against his chest with both hands, as if it were a guilt. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "toribio-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. TORIBIO, the village baker, about sixty: once fat and now thin, the clothes too big for him, loose skin on the face, bald, red scarf, ochre apron, leaning on a long wooden oven peel as tall as he is. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "iria-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. IRIA, a nine-year-old girl: serious round face, freckles, messy short dark hair, an adult's brown wool coat far too big for her with the sleeves rolled up, sturdy boots. She carries a small old wooden CHAIR tied to her back with rope. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "iria-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. IRIA, a nine-year-old girl: big attentive eyes, two uneven blond braids, patched mustard-yellow dress over thick wool stockings, sturdy boots, and a long string full of knots wound around one hand, which she is counting with the fingers of the other. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "bram-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. BRAM, the village gravedigger, about seventy: gaunt and very tall, stooped, long grey beard, wide-brimmed worn black hat, long dark coat with mud on the hem, one hand on a spade planted upright, a small unlit lantern hanging from the other. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "bram-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. BRAM, the village gravedigger and stone carver, about sixty: short, square and strong, broken nose, white stubble, leather cap and leather apron, a mallet and chisel in the belt, carrying under one arm a small completely BLANK gravestone. Both hands are stained dark grey with ash up to the wrists. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "anselmo-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. ANSELMO, the village carter, about forty: open, friendly, trustworthy face with a warm easy smile, brown curly hair, short beard, ochre waistcoat over a clean white shirt, dark red neckerchief, good leather boots, a coil of reins over one shoulder, one arm half raised in greeting. His hands are perfectly CLEAN. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "anselmo-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "orwen.jpg",
+    "texto": "A villager for a dark fantasy game. Use the reference image ONLY for the drawing style: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a completely DIFFERENT person, not the woman of the reference: other face, other age, other clothes, no staff, no brooch. Living human being with a real, expressive face and natural proportions, poor but dignified rural clothes. ANSELMO, the village carter, about thirty-five: tanned, lean and good-looking, a smile that stops just before the eyes, straw hat pushed back, rolled-up linen sleeves, green waistcoat, carrying a wooden CARTWHEEL on one shoulder with ease. His hands are perfectly CLEAN. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body from head to shoes with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "acolito-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE FOOT SOLDIER: young and stocky, knee-length crimson hooded tunic, bone skull mask, one short iron-bound wooden CLUB in each hand, both raised in a fighting guard. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "acolito-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE TURNED VILLAGER: a poor farmer who joined them: patched peasant shirt and trousers, a short torn crimson half-cape over one shoulder, a grey cloth band with the black painted eye tied over his own eyes, bare hard mouth and stubbled jaw visible, one small hand SICKLE in each hand. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1024x1024",
+    "ref": "k-acolito-b_s23.jpg",
+    "texto": "Redraw exactly the same character of the reference image, same pose, same size, same clothes, same colours, same drawing style, with ONE change: he now holds one small curved iron SICKLE in EACH hand, both arms slightly raised in front, ready to strike twice. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "acolito-c": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE WOODEN FACE: crimson tunic with bare muscular forearms wrapped in grey rags, the head completely covered by a carved wooden totem MASK with one single big open eye, holding with both hands a long STAFF with a heavy iron cap at each end. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "mordaza-a": [
+   {
+    "semilla": 23,
+    "tam": "1280x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE MUZZLER: lean and wiry, tight crimson hood, a leather muzzle strapped over his mouth, dozens of leather straps and buckles hanging from the belt, whirling above his head a long leather STRAP that ends in a heavy iron gag. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "mordaza-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE SEAMSTRESS: a tall, very thin woman in a long narrow crimson dress with a grey hood, pale sharp face, a huge spool of BLACK THREAD on her hip, and in her raised hand an enormous curved bone NEEDLE as long as her arm, the black thread running tight from the needle to the spool. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "mordaza-c": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE NETTER: a broad heavy man in a crimson leather apron, grey cloth wound around the whole head leaving only the eyes, holding open in both hands a large weighted NET made of knotted grey rags with small iron weights along the edge. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "oficiante-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE CENSER BEARER: very tall, extremely long dark crimson robe that covers the feet, a high pointed grey hood with the black eye painted on the front covering the whole face, swinging on a long chain a big pierced iron CENSER that pours out grey ash smoke. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "oficiante-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE ERASER: an old bald man with a severe calm face and a black eye drawn with ash on his forehead, heavy crimson robe with wide sleeves and a grey stole, holding open on one arm a huge old BOOK whose pages are completely blank, the other hand wiping the page with a rag, grey ash falling from the pages. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE ERASER: a tall old man, completely bald, severe calm face with TWO normal pale eyes, and a third eye drawn with ash in the middle of his forehead. Heavy floor-length crimson robe with very wide sleeves and a long grey stole. With his left arm he holds against his chest ONE SINGLE huge open book with completely blank white pages; with the fingers of the right hand he wipes a page, and grey ash falls from it like sand. Only one book, no eyepatch. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "oficiante-c": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE BANNER PRIEST: tall and stooped, crimson robe with a wide iron collar, a smooth grey iron mask with no mouth, holding with both hands a very tall pole with a hanging long grey BANNER with the black eye, small iron bells without clappers along the pole. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "A new enemy for a dark fantasy game, a LIVING HUMAN member of the same cult as the man of the reference image: the same dark crimson cloth, dark leather, iron, ash-grey rags, and the cult emblem, one single simple black open EYE painted on grey cloth. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. He is a DIFFERENT member of the cult, never a copy: no box on the back, other pose, other silhouette. THE BANNER PRIEST: tall and stooped, floor-length crimson robe with a wide iron collar, a smooth grey iron mask with two eye holes and no mouth. With BOTH hands he holds ONE SINGLE very tall wooden pole; at the top of that same pole a short crossbar, and from the crossbar hangs one long narrow grey cloth banner with the black eye, tied to it with rope. Only one banner, attached to the pole. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "pregonero-a": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "The boss of a level in a dark fantasy game, a LIVING HUMAN. Same drawing style as the reference image: black ink linework with fine cross-hatching and loose muted watercolour washes. He is NOT the man of the reference: other body, other clothes, other pose, no skull mask, no box on the back. THE TOWN CRIER: an enormous defeated man, twice the size of anyone, heavy shoulders, big belly, a tattered crier's long coat of faded crimson with tarnished gold braid, a crushed wide hat with a broken feather, thick black thread sewn through his closed lips, tired wet eyes, holding a big bronze HAND BELL in one huge fist. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "The boss of a level in a dark fantasy game, a LIVING HUMAN. Same drawing style as the reference image: black ink linework with fine cross-hatching and loose muted watercolour washes. He is NOT the man of the reference: other body, other clothes, other pose, no skull mask, no box on the back. THE TOWN CRIER: an enormous heavy man, twice the size of anyone, wide shoulders, thick neck, completely dressed in a buttoned-up long town crier's coat of faded crimson with tarnished gold braid and torn hem, a crushed wide-brimmed hat with a broken feather, clean-shaven swollen face, his closed lips clearly SEWN SHUT with thick black thread in big cross stitches, tired wet eyes. He raises a big bronze HAND BELL high above his head with one huge fist. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "pregonero-b": [
+   {
+    "semilla": 23,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "The boss of a level in a dark fantasy game, a LIVING HUMAN. Same drawing style as the reference image: black ink linework with fine cross-hatching and loose muted watercolour washes. He is NOT the man of the reference: other body, other clothes, other pose, no skull mask, no box on the back. THE TOWN CRIER: extremely tall and thin like a scarecrow, a long buttoned crier's coat of faded crimson with tarnished gold braid, a tall narrow hat, hollow cheeks, thick black thread sewn through his lips, holding a long dented brass speaking TRUMPET taller than a man, and a completely blank parchment roll that hangs from his belt down to the floor. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1024x1024",
+    "ref": "portador.jpg",
+    "texto": "The boss of a level in a dark fantasy game, a LIVING HUMAN. Same drawing style as the reference image: black ink linework with fine cross-hatching and loose muted watercolour washes. He is NOT the man of the reference: other body, other clothes, other pose, no skull mask, no box on the back. THE TOWN CRIER: extremely tall and thin like a scarecrow, a very long buttoned town crier's coat of faded crimson with tarnished gold braid down to the ankles, a worn medieval soft cap with a drooping feather, hollow clean-shaven cheeks, his closed lips clearly SEWN SHUT with thick black thread, leaning on an enormous dented brass speaking HORN taller than himself whose wide mouth rests near his shoulder pointing up, and a completely blank parchment roll falling from his belt to the floor like a long tongue. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ],
+  "pregonero-c": [
+   {
+    "semilla": 23,
+    "tam": "1280x1024",
+    "ref": "portador.jpg",
+    "texto": "The boss of a level in a dark fantasy game, a LIVING HUMAN. Same drawing style as the reference image: black ink linework with fine cross-hatching and loose muted watercolour washes. He is NOT the man of the reference: other body, other clothes, other pose, no skull mask, no box on the back. THE TOWN CRIER: a gigantic hunched man in a torn crier's long coat of faded crimson with tarnished gold braid, bare grey head with long thin hair, thick black thread sewn through his lips, dragging by a heavy iron CHAIN wrapped around both forearms the cracked bronze BELL of the village church, as big as a barrel, resting on the floor in front of him at the left. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   },
+   {
+    "semilla": 11,
+    "tam": "1280x1024",
+    "ref": "k-pregonero-c_s23.jpg",
+    "texto": "Redraw exactly the same character of the reference image, same pose, same size, same clothes, same colours, same drawing style, with ONE change: he has NO BEARD and NO moustache: a long bare gaunt chin, and his closed lips are clearly SEWN SHUT with thick black thread in big cross stitches. His coat is a town crier's long coat, open, with wide tarnished gold braid on the cuffs, the collar and the edges. Standing, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single person, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+   }
+  ]
+ }
+}
