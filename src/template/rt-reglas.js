@@ -310,34 +310,36 @@ const RTR={
  fmt:n=>String(Math.round(n*10)/10).replace(".",","),
  /* 2026-12-10 (Nacho): siempre se ofrecen «n» dones (antes, entre 2 y 5 al azar) */
  /* 2026-12-12 (Nacho): «oleadas» de 0,15 a 0,08. Con 0,15, coger un don que no fuera de daño era perder */
+ /* 2026-12-27 (Nacho: «tiene mucho texto y no se entiende»): lo que se ve en la carta es t (qué hace, claro), g (grupo: ata, def, agi, mag, bom) y, o bien el
+    antes y el después con las cifras del héroe (RTO.claro), o bien una frase corta (f; f2 si ya lo tiene). n queda en pequeño. desc y txt ya no salen ahí */
  DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.08,maxVeces:5,L:[
-  {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
-  {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
-  {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
-  {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+1 de Penetración en todos tus golpes."},
-  {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
-  {id:"dan",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
-  {id:"piel",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
-  {id:"regen",n:"Sangre lenta",desc:"Tu cuerpo recuerda cómo cerrarse.",txt:"Recuperas cada minuto un 10 % de tu vida base."},
-  {id:"rec",n:"Memoria viva",desc:"Lo aprendido vuelve antes a la mano.",txt:"−10 % de recarga en tus habilidades y hechizos (hasta −50 %).",sirve:"habil"},
-  {id:"pozo",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
-  {id:"saqueo",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
-  {id:"hambre",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
-  {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
+  {id:"vida",g:"def",t:"Más vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
+  {id:"esq",g:"def",t:"Más defensa",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
+  {id:"atq",g:"ata",t:"Golpeas más deprisa",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
+  {id:"ac",g:"ata",t:"Atraviesas armaduras",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+1 de Penetración en todos tus golpes."},
+  {id:"vel",g:"agi",t:"Corres más",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
+  {id:"dan",g:"ata",t:"Pegas más fuerte",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
+  {id:"piel",g:"def",t:"Te hacen menos daño",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
+  {id:"regen",g:"def",t:"Te curas solo",n:"Sangre lenta",desc:"Tu cuerpo recuerda cómo cerrarse.",txt:"Recuperas cada minuto un 10 % de tu vida base."},
+  {id:"rec",g:"mag",t:"Habilidades antes",n:"Memoria viva",desc:"Lo aprendido vuelve antes a la mano.",txt:"−10 % de recarga en tus habilidades y hechizos (hasta −50 %).",sirve:"habil"},
+  {id:"pozo",g:"mag",t:"Más Poder",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
+  {id:"saqueo",g:"agi",t:"Cofres más rápidos",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
+  {id:"hambre",g:"def",t:"Cada baja te cura",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
+  {id:"eco",g:"ata",t:"Golpe doble",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
   /* MECHAS (2026-12-10): cambian la bomba (tecla G, RTR.BOMBA). Una vez cada una (max:1); se acumulan entre sí */
-  {id:"mBrea",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
-  {id:"mZumbido",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
-  {id:"mBilis",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
-  {id:"mTrueno",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1},
+  {id:"mBrea",g:"bom",t:"Bomba de fuego",f:"Deja un charco que quema durante 12 segundos.",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
+  {id:"mZumbido",g:"bom",t:"Bomba que aturde",f:"Deja quietos a todos durante 2 segundos.",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
+  {id:"mBilis",g:"bom",t:"Bomba venenosa",f:"Envenena a todos durante 6 segundos.",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
+  {id:"mTrueno",g:"bom",t:"Bomba que empuja",f:"Lanza lejos a todos los que alcanza.",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1},
   /* DONES DEL COMBATE ASISTIDO (2026-12-26): en vez de subir una cifra, cambian cómo se juega y se combinan entre sí. nuevo:1 = solo se ofrecen con ese
      combate. Los aplica rt-nuevo.js mirando est.dones.tiene. PROVISIONALES */
-  {id:"doble",n:"Paso de ceniza",desc:"El segundo paso lo da quien ya no estás.",txt:"Una carga más de esquiva.",nuevo:1,max:2},
-  {id:"estela",n:"Estela ardiente",desc:"Por donde huyes, algo sigue ardiendo.",txt:"Tu esquiva deja un rastro de ceniza que quema 2 s a quien lo pisa.",nuevo:1,max:3},
-  {id:"compas",n:"Compás roto",desc:"Tu mano se adelanta a lo que recuerda.",txt:"El golpe fuerte llega un golpe antes: uno de cada dos.",nuevo:1,max:1,raro:1},
-  {id:"onda",n:"Onda del recuerdo",desc:"El golpe sigue después de dar.",txt:"Tus golpes fuertes estallan en una onda que alcanza a los que están al lado.",nuevo:1,max:3},
-  {id:"siega",n:"Siega",desc:"Lo que se quiebra delante de ti te devuelve el aliento.",txt:"Al quebrar a un enemigo recuperas un 10 % de tu vida y todas tus esquivas.",nuevo:1,max:1},
-  {id:"espejo",n:"Espejo del Olvido",desc:"Te apartas y el golpe se encuentra a sí mismo.",txt:"Una esquiva justa devuelve dos golpes a quien te atacaba.",nuevo:1,max:3},
-  {id:"cadena",n:"Cadena de nombres",desc:"Un nombre borrado tira del siguiente.",txt:"Si un golpe fuerte deshace a un Borrado, el siguiente golpe también es fuerte.",nuevo:1,max:1,raro:1}]},
+  {id:"doble",g:"agi",t:"Otra esquiva",n:"Paso de ceniza",desc:"El segundo paso lo da quien ya no estás.",txt:"Una carga más de esquiva.",nuevo:1,max:2},
+  {id:"estela",g:"agi",t:"Esquiva de fuego",f:"Dejas un rastro que quema a quien lo pisa.",f2:"Tu rastro de fuego quema más.",n:"Estela ardiente",desc:"Por donde huyes, algo sigue ardiendo.",txt:"Tu esquiva deja un rastro de ceniza que quema 2 s a quien lo pisa.",nuevo:1,max:3},
+  {id:"compas",g:"ata",t:"Más golpes fuertes",n:"Compás roto",desc:"Tu mano se adelanta a lo que recuerda.",txt:"El golpe fuerte llega un golpe antes: uno de cada dos.",nuevo:1,max:1,raro:1},
+  {id:"onda",g:"ata",t:"Golpe en onda",f:"Tu golpe fuerte alcanza también a los de al lado.",f2:"La onda de tu golpe fuerte llega más lejos.",n:"Onda del recuerdo",desc:"El golpe sigue después de dar.",txt:"Tus golpes fuertes estallan en una onda que alcanza a los que están al lado.",nuevo:1,max:3},
+  {id:"siega",g:"def",t:"Quebrar te cura",f:"Al quebrar a un enemigo recuperas vida y esquivas.",n:"Siega",desc:"Lo que se quiebra delante de ti te devuelve el aliento.",txt:"Al quebrar a un enemigo recuperas un 10 % de tu vida y todas tus esquivas.",nuevo:1,max:1},
+  {id:"espejo",g:"agi",t:"Devuelves el golpe",f:"La esquiva justa golpea al que te atacaba.",f2:"La esquiva justa le golpea más veces.",n:"Espejo del Olvido",desc:"Te apartas y el golpe se encuentra a sí mismo.",txt:"Una esquiva justa devuelve dos golpes a quien te atacaba.",nuevo:1,max:3},
+  {id:"cadena",g:"ata",t:"Golpes en cadena",f:"Si un golpe fuerte acaba con uno, el siguiente también es fuerte.",n:"Cadena de nombres",desc:"Un nombre borrado tira del siguiente.",txt:"Si un golpe fuerte deshace a un Borrado, el siguiente golpe también es fuerte.",nuevo:1,max:1,raro:1}]},
  /* COMBATE ASISTIDO (2026-12-26; decidido por Nacho el 2026-12-25 en dos pruebas jugables). Solo cuenta con la opción «Combate: asistido»: lo lee
     rt-nuevo.js (RTN). Con el clásico nada de esto se usa. DE LA CASA. */
 /* EL HERALDO PINTADO (2026-12-26). La hoja que Nacho dio por buena ese día (tools/heraldo/), no la que rechazó el 12-12-2026.

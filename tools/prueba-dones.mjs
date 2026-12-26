@@ -1,0 +1,17 @@
+/* PRUEBA DE LAS CARTAS DE LOS DONES (2026-12-27). node tools/prueba-dones.mjs
+   Lo que enseña la carta (RTO.claro: «99 → 109 de vida») tiene que ser justo lo que hace el don al cogerlo (RTO.elige), con cualquier héroe y las veces que se repita. */
+import {motor} from "./motor-node.mjs";
+const M = motor(), {RTO, RTR, RTN} = M, L = RTR.DONES.L; let mal = 0; const ok = (c, t, x) => { if (!c) mal++; console.log((c ? "correcto  " : "FALLO  ") + t + (x != null ? "  (" + x + ")" : "")); };
+const HEROES = [["guerrero de nivel 1", {}], ["paladín de nivel 8", {prof: "Paladín", nivel: 8, nvA: 7, hp: 12, hpMax: 12, pwMax: 2, sk: [{g: "equipo", n: "Espada larga", k: "A16"}]}], ["exploradora con arco", {prof: "Explorador", nivel: 5, nvA: 4, sk: [{g: "equipo", n: "Arco", k: '24", A13'}]}], ["bárbaro a dos manos", {prof: "Bárbaro", nivel: 12, nvA: 11, hpMax: 18, hp: 18, sk: [{g: "equipo", n: "Hacha a dos manos", k: "A22"}]}]];
+const palabras = s => s.trim().split(/\s+/).length;
+ok(L.every(d => d.t && ["ata", "def", "agi", "mag", "bom"].includes(d.g)), "los " + L.length + " dones tienen título claro y grupo");
+ok(L.every(d => palabras(d.t) <= 4), "ningún título pasa de cuatro palabras"); ok(L.every(d => palabras(d.f || "") <= 12 && palabras(d.f2 || "") <= 12), "ni ninguna frase de doce");
+for (const [nom, h] of HEROES) { let n = 0; const malas = [];
+  for (const d of L) { const est = M.partida({combate: "asistido", ficha: M.heroe(h)}); if (d.sirve === "poder" && !(est.heroe.pwMax > 0)) continue;
+    for (let v = 0; v < Math.min(3, d.max || 9); v++) { est.dones.oferta = [d.id]; const o = RTO.oferta(est).L[0], c = RTO.claro(est, d.id); if (!c) { if (!o.frase) malas.push(d.id + ": ni cifra ni frase"); RTO.elige(est, d.id); continue; }
+      if (c.de === c.a) malas.push(`${d.id}: ${c.de} → ${c.a}`); RTO.elige(est, d.id); n++; const q = RTO.claro(est, d.id); if (q.de !== c.a && Math.abs(parseFloat(q.de.replace(",", ".")) - parseFloat(c.a.replace(",", "."))) > (/%/.test(c.a) ? 1 : 0)) malas.push(`${d.id}: prometía ${c.a} y queda en ${q.de}`); } }
+  ok(!malas.length, nom + ": lo que se enseña es lo que se aplica", malas.join(" | ") || n + " cartas"); }
+{ const est = M.partida({combate: "asistido"}), h = est.heroe, w = h.cuerpo; est.dones.oferta = ["dan"]; const v = parseFloat(RTO.claro(est, "dan").de.replace(",", ".")), e = M.RTI.crea(est, "errante", h.x + 40, h.y); Object.assign(e, {hp: 1e4, hpMax: 1e4, defensa: 0, nace: 0, brote: 0, cd: 99, kNv: 1}); est.borrados = [e]; const k = est.azar; est.azar = () => .99; h.cuerpo = Object.assign({}, w, {r: {}}); est.nuevo = null; h.ang = 0; h.cd = 0; M.paso(est, {atq: true}); est.azar = k; ok(Math.abs(1e4 - e.hp - v) < .6, "el daño por golpe de la carta es el de verdad, sin contar la Defensa", v + " y " + (1e4 - e.hp)); }
+{ const est = M.partida({combate: "asistido"}); est.dones.oferta = ["compas"]; ok(RTO.claro(est, "compas").de === "3" && RTO.claro(est, "compas").a === "2", "Compás roto: de 3 golpes a 2"); est.dones.oferta = ["onda"]; const a = RTO.oferta(est).L[0].frase; RTO.elige(est, "onda"); est.dones.oferta = ["onda"]; ok(a !== RTO.oferta(est).L[0].frase, "si ya lo tienes, la frase dice qué mejora");
+  ok(RTO.oferta(est).mas === true, "en una zona avisa de que vendrán más"); est.brecha = {}; ok(RTO.oferta(est).mas === false, "en la Brecha no, porque allí no pasa"); }
+console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto"); process.exit(mal ? 1 : 0);

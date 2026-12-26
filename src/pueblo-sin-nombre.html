@@ -1634,35 +1634,39 @@ html.lock{overflow:hidden}
 #exped .rtVelo[data-modo="fin"] .rtRes,#exped .rtVelo[data-modo="fin"] .rtRes b{font-size:calc(var(--u)*2.8)}
 #exped .rtVelo[data-modo="fin"] .rtLink{font-size:calc(var(--u)*4.2);flex:none}
 #exped .rtVelo[data-modo="fin"] .rtPremio,#exped .rtVelo[data-modo="fin"] h2,#exped .rtVelo[data-modo="fin"] .rtPM,#exped .rtVelo[data-modo="fin"] .rtRes{flex:none}
-/* DONES (2026-12-10, maqueta C «láminas a la acuarela», docs/maquetas/dones-hoja.html): sin pergamino; tres cartas en fila sobre el velo.
-   --c = color del tipo (ocre don, morado raro, lacre mecha), lo pone rt-ui.js */
+/* DONES (2026-12-27, propuesta A «las cartas», la eligió Nacho): tres cartas en fila sobre el velo; el color del grupo (--c, lo pone rt-ui.js) en el canto, el
+   sello y el título; el cambio, en grande. Antes llevaban cinco textos cada una */
 #exped .rtVelo[data-modo="don"]{background:radial-gradient(ellipse at 50% 50%,rgba(30,20,9,.72),rgba(16,10,4,.9))}
 #exped .rtVelo[data-modo="don"] .rtHoja{height:auto;aspect-ratio:auto;filter:none}
-#exped .rtVelo[data-modo="don"] .rtHoja img{display:none}
-#exped .rtVelo[data-modo="don"] .rtHojaIn{position:relative;inset:auto;gap:calc(var(--u)*1.2);color:#efe3c6}
-#exped .rtVelo[data-modo="don"] .rtHojaIn h2{font-size:calc(var(--u)*5.6);text-shadow:0 2px 8px rgba(0,0,0,.5)}
-#exped .rtVelo[data-modo="don"] .rtHojaIn h2::after{filter:invert(.92) sepia(.3)}
-#exped .rtVelo[data-modo="don"] .rtPM{margin:0 0 calc(var(--u)*1.4);font-size:calc(var(--u)*2.8);opacity:.85}
-#exped .rtDones{display:flex;gap:calc(var(--u)*3.4);justify-content:center}
-#exped .rtDon{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;width:max(calc(var(--u)*40),168px);min-height:calc(var(--u)*58);display:flex;flex-direction:column;align-items:center;text-align:center;
- padding:0 calc(var(--u)*2.4) calc(var(--u)*2);color:var(--tinta);background:#ecdfc2;border:1.5px solid rgba(29,21,14,.7);border-radius:3px;box-shadow:0 calc(var(--u)*2) calc(var(--u)*3.4) rgba(10,6,2,.5);transition:transform .18s}
-#exped .rtDon:hover,#exped .rtDon:focus-visible{transform:translateY(calc(var(--u)*-1)) rotate(-.6deg)}
-#exped .rtDon:focus-visible{outline:2px dashed #efe3c6;outline-offset:4px}
-/* el lavado: dos manchas del color del tipo que se funden con el papel */
-#exped .rtDonL{position:relative;align-self:stretch;margin:0 calc(var(--u)*-2.4);height:calc(var(--u)*17);display:grid;place-items:center;
- background:radial-gradient(ellipse at 30% 35%,var(--c) 0,transparent 62%),radial-gradient(ellipse at 72% 60%,var(--c) 0,transparent 58%);opacity:.92}
-#exped .rtDonL::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(236,223,194,.55) 75%)}
-#exped .rtDonD{position:relative;z-index:1;width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);border-radius:50%;background:#ecdfc2;border:2px solid var(--tinta);display:grid;place-items:center}
-#exped .rtDonD svg{width:66%;height:66%}
-#exped .rtDonD path{fill:none;stroke:var(--tinta);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-#exped .rtDon>b{margin-top:calc(var(--u)*1.2);font:700 max(calc(var(--u)*2.9),12.5px)/1.15 "Cinzel",Georgia,serif;letter-spacing:.05em}
-#exped .rtDonT{margin-top:calc(var(--u)*.7);font:400 max(calc(var(--u)*2.3),11px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--c)}
-#exped .rtDon>i{margin-top:calc(var(--u)*1.3);font:italic max(calc(var(--u)*2.2),11px)/1.25 "IM Fell English",Georgia,serif;opacity:.7}
-#exped .rtDon>small{margin-top:calc(var(--u)*1.1);font:max(calc(var(--u)*2.45),12px)/1.25 "IM Fell English",Georgia,serif}
-#exped .rtDonE{margin-top:auto;padding:calc(var(--u)*1.6) calc(var(--u)*2) calc(var(--u)*1);font:400 max(calc(var(--u)*2.8),13px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#7a1f14;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 8c22-4 40 2 66 0s58-5 126-1c-40 0-70 3-100 5s-60 1-92-4z' fill='%237a1f14'/%3E%3C/svg%3E") center bottom/70% calc(var(--u)*1) no-repeat}
-#exped .rtVelo[data-modo="don"] .rtDonNo{margin-top:calc(var(--u)*1.6);font-size:max(calc(var(--u)*3.2),14px);color:#efe3c6;background-size:60% calc(var(--u)*1.2)}
-#exped .rtVelo[data-modo="don"] .rtDonNo:hover,#exped .rtVelo[data-modo="don"] .rtDonNo:focus-visible{color:#f3c9a0}
+#exped .rtVelo[data-modo="don"] .rtHoja img,#exped .rtVelo[data-modo="don"] .rtHojaIn h2::after{display:none}
+#exped .rtVelo[data-modo="don"] .rtHojaIn{position:relative;inset:auto;gap:0;color:#efe3c6}
+#exped .rtVelo[data-modo="don"] .rtHojaIn h2{margin:0 0 calc(var(--u)*2.4);font-size:max(calc(var(--u)*5),20px);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#exped .rtDones{display:flex;gap:calc(var(--u)*3);justify-content:center}
+#exped .rtDon{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;position:relative;width:max(calc(var(--u)*42),176px);min-height:max(calc(var(--u)*56),196px);display:flex;flex-direction:column;align-items:center;text-align:center;
+ padding:calc(var(--u)*4) calc(var(--u)*2.6) calc(var(--u)*2.4);color:var(--tinta);background:#ecdfc2;border:1.5px solid rgba(29,21,14,.7);border-top:calc(var(--u)*1.2) solid var(--c);border-radius:3px;box-shadow:0 calc(var(--u)*2) calc(var(--u)*3.4) rgba(10,6,2,.5);transition:transform .16s}
+#exped .rtDon:hover,#exped .rtDon:focus-visible{transform:translateY(calc(var(--u)*-1))}
+#exped .rtDon:hover,#exped .rtDon:focus-visible,#exped .rtDonNo:focus-visible{outline:calc(var(--u)*.5) solid #f3c766;outline-offset:calc(var(--u)*.5)}
+#exped .rtDones:hover .rtDon:focus-visible:not(:hover){outline-color:transparent;transform:none}
+#exped .rtDon kbd,#exped .rtDonNo kbd{display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:.3em;font:700 max(calc(var(--u)*2.7),13px)/1 "Cinzel",Georgia,serif;color:#f2e6cf;background:var(--tinta)}
+#exped .rtDon kbd{position:absolute;left:calc(var(--u)*1.4);top:calc(var(--u)*1.4)}
+#exped .rtDonS{position:relative;display:grid;place-items:center;width:max(calc(var(--u)*16),52px);height:max(calc(var(--u)*16),52px);flex:none}
+#exped .rtDonS svg:first-child{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#exped .rtDonS svg:first-child path{fill:var(--c)}
+#exped .rtDonS svg:last-child{position:relative;width:58%;height:58%}
+#exped .rtDonS svg:last-child path{fill:none;stroke:#f6ecd6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#exped .rtDon>b{margin-top:calc(var(--u)*2);min-height:2.24em;display:grid;place-items:center;font:700 max(calc(var(--u)*3.9),15px)/1.12 "Cinzel",Georgia,serif;letter-spacing:.01em;color:var(--c);text-wrap:balance}
+#exped .rtDonC{margin-top:calc(var(--u)*1.5);display:flex;align-items:center;justify-content:center;gap:.24em;font:700 max(calc(var(--u)*6.4),23px)/1 "Cinzel",Georgia,serif;white-space:nowrap}
+#exped .rtDonC s{text-decoration:none;opacity:.56;font-size:.76em}
+#exped .rtDonC strong{font-weight:700}
+#exped .rtDonC svg{width:.82em;height:.34em;flex:none}
+#exped .rtDonC path{fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#exped .rtDonU{margin-top:calc(var(--u)*1);font:400 max(calc(var(--u)*2.9),13px)/1.15 "IM Fell English",Georgia,serif}
+#exped .rtDonF{margin-top:calc(var(--u)*1.2);font:400 max(calc(var(--u)*3.3),14px)/1.2 "IM Fell English",Georgia,serif;text-wrap:balance}
+#exped .rtDon>em{margin-top:auto;padding-top:calc(var(--u)*1.4);font:italic 400 max(calc(var(--u)*2.5),11.5px)/1 "IM Fell English",Georgia,serif;opacity:.62}
+#exped .rtDonNo{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;margin-top:calc(var(--u)*3);padding:.2em .5em;border-radius:3px;display:flex;align-items:center;gap:calc(var(--u)*1.4);color:#efe3c6;font:400 max(calc(var(--u)*3.3),15px)/1 "IM Fell English SC",Georgia,serif}
+#exped .rtDonNo kbd{color:var(--tinta);background:#efe3c6}
+#exped .rtDonNo small{font:italic 400 max(calc(var(--u)*2.7),12.5px)/1 "IM Fell English",Georgia,serif;opacity:.8}
+#exped .rtDonNo:hover{color:#f3c766}
 
 /* 9d · ACCESIBILIDAD (2026-12-05). Lo activa rt-ui.js (RTU.ajustes) con atributos en .exUi.
    Tamaño del texto: --k escala SOLO el HUD (vida, objetivos, habilidades, avisos); las hojas de pergamino no, para que no se salgan de la pantalla. */
@@ -2055,6 +2059,12 @@ html{scrollbar-gutter:auto}
 #exped .rtPrim{position:absolute;left:50%;bottom:148px;transform:translateX(-50%);max-width:min(620px,86%);padding:11px 24px 13px;pointer-events:none;text-align:center;color:var(--tinta);font:400 20px/1.35 "IM Fell English",Georgia,serif;
  background:#ecdfc2;border:1.5px solid rgba(29,21,14,.75);border-radius:16px 5px 18px 6px/6px 17px 5px 16px;box-shadow:3px 5px 0 rgba(20,12,4,.28)}
 #exped .rtPrim[hidden]{display:none}
+/* misión 3 · hablar con quien se tiene al lado: una etiqueta de papel con su tecla, sobre su cabeza */
+#exped .rtHabla{all:unset;position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:.5em;padding:.34em .9em .4em .42em;white-space:nowrap;color:var(--tinta);font:400 max(calc(var(--u)*3.3),17px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;background:#f2e6cf;border:2px solid var(--tinta);border-radius:.55em;box-shadow:0 .22em .5em -.12em rgba(0,0,0,.55)}
+#exped .rtHabla[hidden]{display:none}
+#exped .rtHabla::after{content:"";position:absolute;left:50%;bottom:-.42em;width:.6em;height:.6em;margin-left:-.3em;background:#f2e6cf;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#exped .rtHabla kbd{min-width:1.5em;box-sizing:border-box;padding:.24em .3em;text-align:center;font:700 .86em/1 "Cinzel",Georgia,serif;color:#f2e6cf;background:#7a1f14;border-radius:.3em}
+#exped .rtHabla:hover,#exped .rtHabla:focus-visible{background:#fff6e0;outline:2px dashed var(--tinta);outline-offset:3px}
 #exped .rtPrim b{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;color:#7a1f14;letter-spacing:.03em}
 #exped .rtPrim.on{animation:rtPrim .34s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes rtPrim{from{opacity:0;transform:translate(-50%,14px) rotate(-.8deg)}}
@@ -5691,34 +5701,36 @@ const RTR={
  fmt:n=>String(Math.round(n*10)/10).replace(".",","),
  /* 2026-12-10 (Nacho): siempre se ofrecen «n» dones (antes, entre 2 y 5 al azar) */
  /* 2026-12-12 (Nacho): «oleadas» de 0,15 a 0,08. Con 0,15, coger un don que no fuera de daño era perder */
+ /* 2026-12-27 (Nacho: «tiene mucho texto y no se entiende»): lo que se ve en la carta es t (qué hace, claro), g (grupo: ata, def, agi, mag, bom) y, o bien el
+    antes y el después con las cifras del héroe (RTO.claro), o bien una frase corta (f; f2 si ya lo tiene). n queda en pequeño. desc y txt ya no salen ahí */
  DONES:{prueba:1,pct:.10,pctRaro:.15,n:3,oleadas:.08,maxVeces:5,L:[
-  {id:"vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
-  {id:"esq",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
-  {id:"atq",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
-  {id:"ac",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+1 de Penetración en todos tus golpes."},
-  {id:"vel",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
-  {id:"dan",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
-  {id:"piel",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
-  {id:"regen",n:"Sangre lenta",desc:"Tu cuerpo recuerda cómo cerrarse.",txt:"Recuperas cada minuto un 10 % de tu vida base."},
-  {id:"rec",n:"Memoria viva",desc:"Lo aprendido vuelve antes a la mano.",txt:"−10 % de recarga en tus habilidades y hechizos (hasta −50 %).",sirve:"habil"},
-  {id:"pozo",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
-  {id:"saqueo",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
-  {id:"hambre",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
-  {id:"eco",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
+  {id:"vida",g:"def",t:"Más vida",n:"Piel de ceniza",desc:"La ceniza del Olvido se te pega y se endurece.",txt:"+10 % de tu vida máxima base, y te cura esa cantidad."},
+  {id:"esq",g:"def",t:"Más defensa",n:"Velo del Olvido",desc:"Por un instante, el mundo duda de dónde estás.",txt:"+2 de Defensa."},
+  {id:"atq",g:"ata",t:"Golpeas más deprisa",n:"Mano presta",desc:"Recuerdas cómo se movía tu mano antes del miedo.",txt:"+10 % de tu velocidad de ataque base."},
+  {id:"ac",g:"ata",t:"Atraviesas armaduras",n:"Pulso firme",desc:"Un recuerdo claro que te quita el temblor.",txt:"+1 de Penetración en todos tus golpes."},
+  {id:"vel",g:"agi",t:"Corres más",n:"Paso ligero",desc:"El suelo pesa menos cuando no miras atrás.",txt:"+10 % de tu velocidad de movimiento base."},
+  {id:"dan",g:"ata",t:"Pegas más fuerte",n:"Filo del recuerdo",desc:"Cada golpe trae algo de lo que fuiste.",txt:"+10 % de daño en cada golpe."},
+  {id:"piel",g:"def",t:"Te hacen menos daño",n:"Piel de corteza",desc:"El Olvido te roza y no encuentra por dónde entrar.",txt:"−10 % del daño que te hacen los Borrados y el Heraldo (hasta −50 %)."},
+  {id:"regen",g:"def",t:"Te curas solo",n:"Sangre lenta",desc:"Tu cuerpo recuerda cómo cerrarse.",txt:"Recuperas cada minuto un 10 % de tu vida base."},
+  {id:"rec",g:"mag",t:"Habilidades antes",n:"Memoria viva",desc:"Lo aprendido vuelve antes a la mano.",txt:"−10 % de recarga en tus habilidades y hechizos (hasta −50 %).",sirve:"habil"},
+  {id:"pozo",g:"mag",t:"Más Poder",n:"Pozo hondo",desc:"Bajo el miedo, un pozo que no sabías que tenías.",txt:"+10 % de tu Poder máximo base.",sirve:"poder"},
+  {id:"saqueo",g:"agi",t:"Cofres más rápidos",n:"Manos de saqueador",desc:"Tus dedos ya saben dónde está el cierre.",txt:"Abres los cofres un 10 % más deprisa."},
+  {id:"hambre",g:"def",t:"Cada baja te cura",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
+  {id:"eco",g:"ata",t:"Golpe doble",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
   /* MECHAS (2026-12-10): cambian la bomba (tecla G, RTR.BOMBA). Una vez cada una (max:1); se acumulan entre sí */
-  {id:"mBrea",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
-  {id:"mZumbido",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
-  {id:"mBilis",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
-  {id:"mTrueno",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1},
+  {id:"mBrea",g:"bom",t:"Bomba de fuego",f:"Deja un charco que quema durante 12 segundos.",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
+  {id:"mZumbido",g:"bom",t:"Bomba que aturde",f:"Deja quietos a todos durante 2 segundos.",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
+  {id:"mBilis",g:"bom",t:"Bomba venenosa",f:"Envenena a todos durante 6 segundos.",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
+  {id:"mTrueno",g:"bom",t:"Bomba que empuja",f:"Lanza lejos a todos los que alcanza.",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1},
   /* DONES DEL COMBATE ASISTIDO (2026-12-26): en vez de subir una cifra, cambian cómo se juega y se combinan entre sí. nuevo:1 = solo se ofrecen con ese
      combate. Los aplica rt-nuevo.js mirando est.dones.tiene. PROVISIONALES */
-  {id:"doble",n:"Paso de ceniza",desc:"El segundo paso lo da quien ya no estás.",txt:"Una carga más de esquiva.",nuevo:1,max:2},
-  {id:"estela",n:"Estela ardiente",desc:"Por donde huyes, algo sigue ardiendo.",txt:"Tu esquiva deja un rastro de ceniza que quema 2 s a quien lo pisa.",nuevo:1,max:3},
-  {id:"compas",n:"Compás roto",desc:"Tu mano se adelanta a lo que recuerda.",txt:"El golpe fuerte llega un golpe antes: uno de cada dos.",nuevo:1,max:1,raro:1},
-  {id:"onda",n:"Onda del recuerdo",desc:"El golpe sigue después de dar.",txt:"Tus golpes fuertes estallan en una onda que alcanza a los que están al lado.",nuevo:1,max:3},
-  {id:"siega",n:"Siega",desc:"Lo que se quiebra delante de ti te devuelve el aliento.",txt:"Al quebrar a un enemigo recuperas un 10 % de tu vida y todas tus esquivas.",nuevo:1,max:1},
-  {id:"espejo",n:"Espejo del Olvido",desc:"Te apartas y el golpe se encuentra a sí mismo.",txt:"Una esquiva justa devuelve dos golpes a quien te atacaba.",nuevo:1,max:3},
-  {id:"cadena",n:"Cadena de nombres",desc:"Un nombre borrado tira del siguiente.",txt:"Si un golpe fuerte deshace a un Borrado, el siguiente golpe también es fuerte.",nuevo:1,max:1,raro:1}]},
+  {id:"doble",g:"agi",t:"Otra esquiva",n:"Paso de ceniza",desc:"El segundo paso lo da quien ya no estás.",txt:"Una carga más de esquiva.",nuevo:1,max:2},
+  {id:"estela",g:"agi",t:"Esquiva de fuego",f:"Dejas un rastro que quema a quien lo pisa.",f2:"Tu rastro de fuego quema más.",n:"Estela ardiente",desc:"Por donde huyes, algo sigue ardiendo.",txt:"Tu esquiva deja un rastro de ceniza que quema 2 s a quien lo pisa.",nuevo:1,max:3},
+  {id:"compas",g:"ata",t:"Más golpes fuertes",n:"Compás roto",desc:"Tu mano se adelanta a lo que recuerda.",txt:"El golpe fuerte llega un golpe antes: uno de cada dos.",nuevo:1,max:1,raro:1},
+  {id:"onda",g:"ata",t:"Golpe en onda",f:"Tu golpe fuerte alcanza también a los de al lado.",f2:"La onda de tu golpe fuerte llega más lejos.",n:"Onda del recuerdo",desc:"El golpe sigue después de dar.",txt:"Tus golpes fuertes estallan en una onda que alcanza a los que están al lado.",nuevo:1,max:3},
+  {id:"siega",g:"def",t:"Quebrar te cura",f:"Al quebrar a un enemigo recuperas vida y esquivas.",n:"Siega",desc:"Lo que se quiebra delante de ti te devuelve el aliento.",txt:"Al quebrar a un enemigo recuperas un 10 % de tu vida y todas tus esquivas.",nuevo:1,max:1},
+  {id:"espejo",g:"agi",t:"Devuelves el golpe",f:"La esquiva justa golpea al que te atacaba.",f2:"La esquiva justa le golpea más veces.",n:"Espejo del Olvido",desc:"Te apartas y el golpe se encuentra a sí mismo.",txt:"Una esquiva justa devuelve dos golpes a quien te atacaba.",nuevo:1,max:3},
+  {id:"cadena",g:"ata",t:"Golpes en cadena",f:"Si un golpe fuerte acaba con uno, el siguiente también es fuerte.",n:"Cadena de nombres",desc:"Un nombre borrado tira del siguiente.",txt:"Si un golpe fuerte deshace a un Borrado, el siguiente golpe también es fuerte.",nuevo:1,max:1,raro:1}]},
  /* COMBATE ASISTIDO (2026-12-26; decidido por Nacho el 2026-12-25 en dos pruebas jugables). Solo cuenta con la opción «Combate: asistido»: lo lee
     rt-nuevo.js (RTN). Con el clásico nada de esto se usa. DE LA CASA. */
 /* EL HERALDO PINTADO (2026-12-26). La hoja que Nacho dio por buena ese día (tools/heraldo/), no la que rechazó el 12-12-2026.
@@ -7224,7 +7236,7 @@ function danoHeroe(est,e,bruto,pen,o){const h=est.heroe,q=h.eq||{},E=RTR.EQUIPO;
  return Math.round(dn*10)/10}
 /* un golpe suelto (bomba, catapulta, ballesteros de la Brecha): un golpe base (10) con Penetración ap */
 function impactoSuelto(est,e,ap){const h=est.heroe,dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;hiere(est,e,1,dx/d,dy/d,1,1,ap||0)}
-return{alcance,aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
+return{ritmo,alcance,aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
 })();
 
 /* MOTOR EN TIEMPO REAL · LOS TRES BORRADOS QUE OBLIGAN A PENSAR (2026-12-26). Todo DE LA CASA; los nombres son del ejército de Nacho (docs/ejercito-borrados-es.md)
@@ -9720,7 +9732,29 @@ function elige(est,id,libre){const D=est.dones,R=RTR.DONES;   /* libre: sin ofer
  D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);RTB.don(est);return true}
 /* oleadas: cada don elegido trae RTR.DONES.oleadas más Borrados en cada oleada (mapa y objetivos) */
 const masDones=est=>(est.kOleada||1)*(1+(est.dones&&RTR.DONES?est.dones.tiene.length*Math.max(0,(RTR.DONES.oleadas||0)-RTB.olvido(est)):0));   /* árbol: Contener el Olvido · kOleada: amenaza de la ruta */
-const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
+/* CON CIFRAS (2026-12-27): lo que ese don cambia en ESTE héroe, {de, a, u}. Las mismas cuentas que elige(): tools/prueba-dones.mjs comprueba que lo que se
+   enseña es lo que se aplica. null = no hay cifra: la carta lleva una frase. par: redondea siempre igual
+   (un decimal, como la barra de vida; los tantos por ciento, enteros), para que lo que promete una carta sea lo que enseñe la siguiente. Solo si no se notara, uno más */
+const par=(a,b,u,pc)=>{const f=(v,d)=>String(+(v*(pc?100:1)).toFixed(d)).replace(".",",")+(pc?" %":"");let d=pc?0:1;while(d<3&&f(a,d)===f(b,d))d++;return{de:f(a,d),a:f(b,d),u}};
+function claro(est,id){const D=est.dones,R=RTR.DONES,d=R.L.find(x=>x.id===id),h=est.heroe,B=D.base,H=RTR.HEROE,k=(d.raro?(R.pctRaro||R.pct):R.pct)*RTB.nitido(est),w=h.cuerpo||h.dist||{atq:H.ataque};
+ if(id==="vida")return par(h.hpMax,h.hpMax+Math.round(B.hp*k),"de vida");
+ if(id==="esq")return par(h.defensa||0,(h.defensa||0)+20*k,"de defensa");
+ if(id==="atq"){const v=(w.alc?h.velAtqDist||H.velAtqDist:h.velAtq||H.velAtq)/RTC.ritmo(w);return par(v*(h.kAtq||1),v*((h.kAtq||1)+B.atq*k),"golpes por segundo")}
+ if(id==="ac"){const c=RTR.BORRADOS.capataz.defensa,p=(w.ap||0)+(h.dPen||0);return par(RTC.reduce(c,p),RTC.reduce(c,p+10*k),"de tu daño a un Capataz",1)}
+ if(id==="vel")return par((h.kEq||1)/B.vel,(h.kEq||1)/B.vel+k,"de velocidad",1);
+ if(id==="dan"){const v=(h.ataque||H.ataque)*(w.atq||H.ataque)/H.ataque;return par(v*(h.kDan||1),v*((h.kDan||1)+k),"de daño por golpe")}
+ if(id==="piel")return par(1-(h.kPiel||0),1-Math.min(tope("piel"),(h.kPiel||0)+k),"del daño",1);
+ if(id==="regen")return par((h.regen||0)*60,(h.regen||0)*60+B.hp*k,"de vida por minuto");
+ if(id==="rec")return par(1-(h.kRec||0),1-Math.min(tope("rec"),(h.kRec||0)+k),"de espera",1);
+ if(id==="pozo")return par(h.pwMax,h.pwMax+Math.max(1,Math.round(B.pw*k)),"de Poder");
+ if(id==="saqueo")return par(RTR.COFRES.seg/(h.kSaq||1),RTR.COFRES.seg/((h.kSaq||1)+k),"segundos");
+ if(id==="hambre")return par(2*(h.hambre||0),2*(h.hambre||0)+2,"de vida por baja");
+ if(id==="eco")return par(h.eco||0,Math.min(tope("eco"),(h.eco||0)+k),"de las veces",1);
+ if(id==="doble"){const n=RTR.NUEVO.esquiva.cargas+D.tiene.filter(x=>x==="doble").length;return par(n,n+1,"esquivas seguidas")}
+ if(id==="compas"){const n=RTN.cada(est);return par(n,Math.max(2,n-1),"golpes hasta el fuerte")}
+ return null}
+/* mas: cada don trae más enemigos (masDones); en la Brecha no, ni si el árbol lo quita: entonces no se avisa */
+const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{mas:!est.brecha&&(R.oleadas||0)-RTB.olvido(est)>1e-9,L:D.oferta.map(id=>{const tienes=D.tiene.filter(x=>x===id).length,d=R.L.find(x=>x.id===id);return Object.assign({},d,{tienes,frase:tienes&&d.f2||d.f||""},claro(est,id))})}};
 function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,R=RTR.OBJETIVOS;
  for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
   if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
@@ -9774,7 +9808,7 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
-return{inicia,paso,modelo,resumen,elige,oferta,masDones};
+return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones};
 })();
 
 /* MOTOR EN TIEMPO REAL · EL OLVIDO NEGRO (la campaña, misión 2; 2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md §8.3.
@@ -9916,7 +9950,8 @@ return{inicia,paso};
    · TÓTEM: un enemigo más para el héroe (lo ataca solo), pero no se mueve ni pega. Al perder un tercio y dos tercios de su vida llama a los suyos.
      Al romperse: el color sale de él hacia fuera, los cultistas del barrio quedan vendidos un momento, los vecinos se sueltan y llega un don.
      Los tótems que quedan se defienden mejor (GENTE).
-   · VECINOS: doce sin nombre (tres por barrio) y uno con nombre en cada barrio, que cuenta su trozo de la historia. El héroe no puede hacerles daño y
+   · VECINOS: diez sin nombre (Nacho, 27-12-2026: doce agobiaban) y uno con nombre en cada barrio, que cuenta su trozo de la historia si el jugador
+     PULSA HABLAR a su lado (T, el botón que sale sobre él o la palanca derecha del mando); la ventana no salta sola (Nacho, 27-12-2026). El héroe no puede hacerles daño y
      los Borrados no los tocan: solo el Oficiante, y nunca a uno con nombre.
    · OFICIANTE: elige a un vecino, va hasta él, planta el estandarte y lo borra en «borra» segundos. Lo cortan un golpe fuerte, un aturdimiento, el
      quiebre o quitarle mucha vida. Si termina, el vecino se pierde y se vuelve un Errante. Solo empieza con el héroe cerca, para que dé tiempo a llegar.
@@ -9958,8 +9993,11 @@ const TXT={
 const NOMBRES={horno:["toribio","Toribio Horno","El panadero",-235,-150],pozo:["iria","Iria","Nueve años",-225,130],camposanto:["bram","Bram Ledo","El sepulturero",235,-130],viejas:["maela","Maela Cardo","La nodriza",230,-140]};
 /* dónde espera Anselmo en cada barrio: junto al camino por el que se llega */
 const ANSELMO={horno:[240,335],pozo:[-240,335],camposanto:[-230,-250],viejas:[290,-250]};
-/* los tres sin nombre de cada barrio: figura (1 a 4) y sitio */
-const GENTES={horno:[[1,250,-190],[3,300,150],[2,-120,285]],pozo:[[2,265,-150],[4,-90,-275],[1,170,280]],camposanto:[[3,-280,-90],[1,-150,265],[4,230,215]],viejas:[[4,-270,-120],[2,-190,240],[3,215,225]]};
+/* los sin nombre de cada barrio: figura (1 a 4) y sitio. Tres en los dos barrios de la entrada y dos en los del fondo, que suelen ser los últimos y
+   llevan dos Oficiantes */
+const GENTES={horno:[[1,250,-190],[3,300,150],[2,-120,285]],pozo:[[2,265,-150],[1,170,280]],camposanto:[[3,-280,-90],[1,-150,265]],viejas:[[4,-270,-120],[2,-190,240],[3,215,225]]};
+
+const TOTAL=Object.values(GENTES).reduce((n,L)=>n+L.length,0),MITAD=8;   /* MITAD: con estos salvados, media recompensa */
 
 /* ---------- el mapa ---------- */
 /* casas y cosas de cada barrio, respecto a su tótem. Una casa es un muro con el nombre de su lámina; lo demás, [x, y, radio, pieza] */
@@ -10001,7 +10039,7 @@ function mapa(id){const m={id:id||"ruta-ceniza-mansa",nombre:"Ceniza Mansa",lema
  m.barrios=BARRIOS.map(b=>({tema:"cm-"+b.id,celda:[b.x/480-.5,b.y/480-.5]})).concat({tema:"cm-plaza",celda:[5.5,4]},{tema:"cm-entrada",celda:[1,4]});
  m.cofres=[[5480,620],[5420,3900],[330,3760],[300,560],[2880,330],[5450,2420]];
  m.objetivos=[{id:"totems",mision:"principal",tipo:"totems",n:4,texto:"Rompe los tótems del Culto"},{id:"plaza",mision:"principal",tipo:"plaza",tras:"totems",texto:"Vence a quien guarda la plaza"},
-  {id:"vecinos",mision:"secundaria",tipo:"vecinos",n:12,texto:"Que no se pierda ningún vecino"}];
+  {id:"vecinos",mision:"secundaria",tipo:"vecinos",n:TOTAL,texto:"Que no se pierda ningún vecino"}];
  m.oleadas=[{t:45,cada:34,n:2,crece:.5,donde:"alrededor",mezcla:{errante:4,acechador:2,acolito:3}}];
  return m}
 /* un camino con las esquinas suavizadas y un punto cada poco (lo usan el dibujo y la distancia de los árboles) */
@@ -10012,7 +10050,7 @@ function suave(p){for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}},cambia=est=>{if(est.obj)est.obj.ver++};
 const callados=A=>A.vec.filter(v=>!v.nombre);
 const salvados=est=>callados(est.aldea).filter(v=>v.estado!=="perdido").length;
-function inicia(est){est.aldea=null;const m=est.mapa;if(!m||!m.aldea)return;const A=est.aldea={b:[],vec:[],rotos:0,color:[],tapa:0,dialogo:null,plaza:0,jefe:null,donT:0,avisado:0,ans:{x:430,y:2100,b:-1,globo:null}};
+function inicia(est){est.aldea=null;const m=est.mapa;if(!m||!m.aldea)return;const A=est.aldea={b:[],vec:[],rotos:0,color:[],tapa:0,dialogo:null,cerca:null,plaza:0,jefe:null,donT:0,avisado:0,ans:{x:430,y:2100,b:-1,globo:null}};
  BARRIOS.forEach((B,i)=>{const e=RTI.crea(est,"totem",B.x,B.y);if(e){e.nace=e.brote=0;e.portador=1;e.enc="totem";e.barrio=i;e.x0=B.x;e.y0=B.y}
   A.b.push({id:B.id,n:B.n,x:B.x,y:B.y,totem:e,roto:0,gente:0,grupo:-1,llamadas:0});
   const N=NOMBRES[B.id];A.vec.push({fig:N[0],nombre:N[1],quien:N[2],b:i,x:B.x+N[3],y:B.y+N[4],estado:"callado",prog:0,hablado:0,globo:null});
@@ -10062,7 +10100,8 @@ function abre(est){const A=est.aldea,m=est.mapa;A.plaza=1;m.muros=m.muros.filter
  const L=[j];for(const[x,y]of[[-180,60],[180,60],[0,170]]){const e=RTI.crea(est,"acolito",PLAZA.x+x,PLAZA.y+y);if(e){e.nace=e.brote=0;e.dormido=1;e.llamado=1;L.push(e)}}for(const e of L)e.grupo=est.ia.gu.length;est.ia.gu.push({L,dormido:1,t:0})}
 
 /* ---------- un paso ---------- */
-const enemigoCerca=(est,x,y,r)=>est.borrados.some(e=>!e.muerto&&!e.dormido&&e.tipo!=="totem"&&Math.hypot(e.x-x,e.y-y)<r);
+/* el jugador ha pulsado hablar. Se puede repetir las veces que quiera. Devuelve si había con quién */
+function conversa(est){const A=est.aldea,v=A&&A.cerca;if(!v||A.dialogo||est.fin)return false;const O=v.fig==="maela"&&est.aliado&&est.aliado.id==="orwen";if(!v.hablado){v.hablado=1;cambia(est)}A.dialogo={fig:v.fig,nombre:v.nombre,quien:v.quien,lineas:TXT[O?"maelaOrwen":v.fig]};return true}
 function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
  A.tapa+=(A.rotos/A.b.length-A.tapa)*(1-Math.exp(-dt*1.2));
  for(const c of A.color)if(c.r<c.max)c.r=Math.min(c.max,c.r+CIFRAS.color*(c.max>3000?2.2:1)*dt);
@@ -10075,7 +10114,9 @@ function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
  for(const v of A.vec){if(v.estado==="callado"&&v.prog>0)v.prog=Math.max(0,v.prog-dt/CIFRAS.olvida);
   /* los salvados van a la plaza cuando ya no se les ve (todavía no hay dibujos de vecinos andando) */
   if(v.estado==="libre"&&A.plaza&&!(v.nombre&&!v.hablado)&&!RTI.aLaVista(est,v.x,v.y)){const L=A.vec.filter(q=>q.estado==="plaza").length,a=L/16;v.estado="plaza";v.x=PLAZA.x+(a<.5?-1:1)*(430-(L%2)*70);v.y=PLAZA.y-230+(L%8)*62}
-  if(v.nombre&&v.estado==="libre"&&!v.hablado&&!A.dialogo&&est.t-A.b[v.b].tRoto>1.6&&Math.hypot(v.x-h.x,v.y-h.y)<130&&!enemigoCerca(est,h.x,h.y,420)){v.hablado=1;const O=v.fig==="maela"&&est.aliado&&est.aliado.id==="orwen";A.dialogo={fig:v.fig,nombre:v.nombre,quien:v.quien,lineas:TXT[O?"maelaOrwen":v.fig]};cambia(est)}}
+  }
+ /* con quién se puede hablar ahora mismo: el más cercano de los que ya tienen voz */
+ A.cerca=null;let dc=130;for(const v of A.vec)if(v.nombre&&(v.estado==="libre"||v.estado==="plaza")){const d=Math.hypot(v.x-h.x,v.y-h.y);if(d<dc){dc=d;A.cerca=v}}
  /* Anselmo: siempre a la entrada del barrio más cercano que siga en pie. Se mueve solo cuando no se le ve; ningún enemigo le hace caso */
  let mj=-1,md=1500;A.b.forEach((b,i)=>{if(b.roto)return;const d=Math.hypot(h.x-b.x,h.y-b.y);if(d<md){md=d;mj=i}});const S=A.ans;
  if(mj>=0&&S.b!==mj){const b=A.b[mj],[ax,ay]=ANSELMO[b.id],x=b.x+ax,y=b.y+ay;if(!RTI.aLaVista(est,S.x,S.y)&&!RTI.aLaVista(est,x,y)){S.x=x;S.y=y;S.b=mj;S.dicho=0}}
@@ -10088,13 +10129,13 @@ function objetivo(est,o,cumple){const A=est.aldea;if(!A)return;const O=est.obj;A
  else if(o.d.tipo==="plaza"){if(A.jefe&&A.jefe.muerto)cumple(est,o)}
  else if(o.d.tipo==="vecinos"){const n=salvados(est);if(n!==o.prog){o.prog=n;O.ver++}}}
 const cuenta=o=>o.d.tipo==="plaza"?"":o.prog+" de "+o.d.n;
-/* al cruzar la salida: los doce, la recompensa entera; con ocho o más, la mitad */
-function cierra(est,o){const n=salvados(est);o.prog=n;if(n>=o.d.n)o.estado="hecho";else if(n>=8)o.medio=1}
+/* al cruzar la salida: todos, la recompensa entera; con MITAD o más, la mitad */
+function cierra(est,o){const n=salvados(est);o.prog=n;if(n>=o.d.n)o.estado="hecho";else if(n>=MITAD)o.medio=1}
 /* [x, y, clase]: 1 grande, 0 roja (con prisa), 2 violeta */
 function flechas(est){const A=est.aldea,L=[],h=est.heroe;let mj=null,md=1e9;for(const b of A.b)if(!b.roto){const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<md){md=d;mj=b}}
  if(mj)L.push([mj.x,mj.y,1]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,1]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,0]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,2])}return L}
 function marcas(est){const A=est.aldea,L=[];for(const b of A.b)if(!b.roto)L.push([b.x,b.y,"estandarte"]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,"templo"]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,"encargo"]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,"punto"])}return L}
-return{CIFRAS,GENTE,BARRIOS,PLAZA,TXT,mapa,inicia,paso,corta,objetivo,cuenta,cierra,flechas,marcas,salvados};
+return{CIFRAS,GENTE,TOTAL,MITAD,conversa,BARRIOS,PLAZA,TXT,mapa,inicia,paso,corta,objetivo,cuenta,cierra,flechas,marcas,salvados};
 })();
 
 /* MOTOR EN TIEMPO REAL · DIBUJO (fases 0-4, 2026-12-03). Encargo: docs/motor-tiempo-real.md.
@@ -10567,10 +10608,10 @@ function encima(est,X){const A=est.aldea,{c,t,py,ix,iy,OPC,ROJO,SUELO,DERECHO,I,
   c.fillStyle="#2a2630";for(let i=0;i<16;i++){const p=OPC.quieto?i/16:(t*.55+i/16)%1,a=Math.sin(i*7.3)*22,px=vx+a*(1-p)+(ex-vx)*p,py2=vy-al*(.25+.55*((i*37%16)/16))*(1-p)+(ey-vy)*p-Math.sin(p*Math.PI)*34,s=2.6-1.4*p;c.globalAlpha=.75*Math.min(1,p*6,(1-p)*4);c.fillRect(px-s,py2-s*.7,s*2,s*1.4)}
   const by=vy-al-30;c.globalAlpha=.9;const q=c.createRadialGradient(vx,by,4,vx,by,56);q.addColorStop(0,"rgba(236,228,206,.95)");q.addColorStop(.6,"rgba(236,228,206,.6)");q.addColorStop(1,"rgba(236,228,206,0)");c.fillStyle=q;c.save();c.translate(vx,by);c.scale(1,.62);c.translate(-vx,-by);c.fillRect(vx-56,by-56,112,112);c.restore();ojo_(X,vx,by,74,ab)}
  /* quién quiere contar algo: su bocadillo con puntos suspensivos */
- for(const v of A.vec){if(v.estado==="perdido"||!seVe(v.x,v.y,220))continue;DERECHO();const y=py(v.y)-(ALTO[v.fig]||140)-10;if(v.nombre&&v.estado==="libre"&&!v.hablado)globo("Acércate…",v.x,y+(OPC.quieto?0:Math.sin(t*3)*3),1);else if(v.globo&&t>v.globo.t&&t<v.globo.t+v.globo.dura)globo(v.globo.txt,v.x,y,Math.min(1,(t-v.globo.t)*4,(v.globo.t+v.globo.dura-t)*2))}
+ for(const v of A.vec){if(v.estado==="perdido"||!seVe(v.x,v.y,220))continue;DERECHO();const y=py(v.y)-(ALTO[v.fig]||140)-10;if(v===A.cerca)continue;   /* a su lado, el botón de hablar (rt-ui.js) */if(v.nombre&&v.estado==="libre"&&!v.hablado)globo("Acércate…",v.x,y+(OPC.quieto?0:Math.sin(t*3)*3),1);else if(v.globo&&t>v.globo.t&&t<v.globo.t+v.globo.dura)globo(v.globo.txt,v.x,y,Math.min(1,(t-v.globo.t)*4,(v.globo.t+v.globo.dura-t)*2))}
  const S=A.ans;if(S.globo&&t>S.globo.t&&t<S.globo.t+S.globo.dura&&seVe(S.x,S.y,300)){DERECHO();globo(S.globo.txt,S.x,py(S.y)-ALTO.anselmo-10,Math.min(1,(S.globo.t+S.globo.dura-t)*2))}
  c.restore()}
-return{PIEZAS,FIGS,figura,alzado,gris,encima};
+return{ALTO,PIEZAS,FIGS,figura,alzado,gris,encima};
 })();
 
 /* MOTOR EN TIEMPO REAL · PINTURA (fase 9a, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
@@ -11241,7 +11282,8 @@ return{monta(c,b){cv=c;borde=b||null},opciones:o=>Object.assign(OP,o),oye,cuadro
 })();
 
 /* MANDO EN LOS MENÚS (2026-12-26): el juego entero se puede llevar con un mando (y con él, Steam Deck). En la partida lo lee rt-nucleo.js; esto lleva lo demás:
-     cruceta o palanca = pasar de un control a otro, al más cercano en esa dirección · A = pulsar · B = atrás (Escape) · Start = pausa o seguir · Select = mapa.
+     cruceta o palanca = pasar de un control a otro, al más cercano en esa dirección · A = pulsar · B = atrás (Escape) · Start = pausa o seguir · Select = mapa ·
+     pulsar la palanca derecha = hablar (misión 3).
    Solo gira mientras hay un mando conectado. Marca el control elegido con la clase «mando-foco».   API: MANDO.hay() */
 const MANDO=(()=>{
 let id=0,lec=0,antes=[],dir="",tDir=0,foco=null;
@@ -11258,7 +11300,7 @@ function mueve(d){const L=[...document.querySelectorAll(SEL)].map(e=>[e,visible(
  for(const[e,b]of L){if(e===foco)continue;const dx=b.x-a.x,dy=b.y-a.y,al=dx*V[0]+dy*V[1];if(al<6)continue;const ot=Math.abs(dx*V[1])+Math.abs(dy*V[0]),v=al+ot*2.4;if(v<mv){mv=v;m=e}}
  if(m)marca(m)}
 function tic(){const p=RT.pad();if(!p){para();return}lec++;const ahora=performance.now(),B=p.buttons.map(b=>!!b.pressed),pulsa=i=>B[i]&&!antes[i],juego=RT.activo()&&!RT.enPausa()&&typeof VIEW!=="undefined"&&VIEW==="exped";
- if(pulsa(9))tecla("Escape","Escape");else if(juego){if(pulsa(8))tecla("KeyM","m");dir="";if(foco)marca(null)}
+ if(pulsa(9))tecla("Escape","Escape");else if(juego){if(pulsa(8))tecla("KeyM","m");if(pulsa(11))tecla("KeyT","t");dir="";if(foco)marca(null)}
  else{const x=p.axes[0]||0,y=p.axes[1]||0,d=B[14]||x<-.55?"izq":B[15]||x>.55?"der":B[12]||y<-.55?"arr":B[13]||y>.55?"aba":"";
   if(d!==dir){dir=d;tDir=ahora+380;if(d)mueve(d)}else if(d&&ahora>tDir){tDir=ahora+130;mueve(d)}
   if(pulsa(0)){if(foco&&visible(foco))foco.click();else mueve("aba")}else if(pulsa(1))tecla("Escape","Escape")}
@@ -11709,6 +11751,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtObj" hidden></div>
 <div class="rtOla" hidden aria-live="off"><span class="rtOlaT">Oleada</span><b class="rtOlaN">I</b><em class="rtOlaF" hidden></em><i class="rtOlaB" aria-hidden="true"><u></u></i><small class="rtOlaQ"></small></div>
 <div class="rtVig" hidden><b class="rtVigN">0</b><span class="rtVigA">abatidos</span><i class="rtVigT">0:00</i><small class="rtVigM"></small><small class="rtVigP"></small></div>
+<button class="rtHabla" type="button" data-rt="habla" hidden><kbd>T</kbd><span>Hablar</span></button>
 <p class="rtAviso" role="status"></p>
 <div class="rtDev" hidden aria-hidden="true"></div>
 <div class="rtGolpe" aria-hidden="true"></div>
@@ -11717,7 +11760,8 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtVelo" hidden role="dialog" aria-modal="true" aria-labelledby="rtPT"><div class="rtHoja"><img src="img/tienda/hoja.png" alt=""><div class="rtHojaIn"></div></div></div>`;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
-  else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
+  else if(k==="don"){if(performance.now()-tDon>MARGEN)cb.alDon&&cb.alDon(b.dataset.id)}
+  else if(k==="habla"){b.blur();cb.alHabla&&cb.alHabla()}
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
   else if(k==="opciones")opciones();else if(k==="consejos"){cb.alOpcion&&cb.alOpcion("consejos");b.textContent="Volverán a salir";b.disabled=true}else if(k==="volver"){modo="";pausa(true,ultMot)}
@@ -11822,11 +11866,17 @@ const DICO={vida:"M32 51S14 41 14 27a9 9 0 0 1 18-5 9 9 0 0 1 18 5c0 14-18 24-18
  doble:"M14 44c4-14 10-20 20-22M24 50c4-14 10-20 20-22M34 22l-3-8 10 7-9 7M44 28l-3-8 10 7-9 7",estela:"M12 46c8 2 12-4 20-2s12-4 20-2M20 38c-2-6 3-8 3-14 5 3 7 8 5 14M36 36c-2-7 4-9 4-16 6 4 8 10 5 16",
  compas:"M16 46 28 34M26 46l12-12M38 46 52 18M46 16l8 1 0 8",onda:"M32 27a5 5 0 1 0 .1 0zM18 20c-7 8-7 16 0 24M46 20c7 8 7 16 0 24M25 24c-4 5-4 11 0 16M39 24c4 5 4 11 0 16",
  siega:"M14 20c14-10 32-6 36 10-10-8-22-9-36-10zM44 26 22 54",espejo:"M32 10c10 0 15 8 15 19S42 48 32 48s-15-8-15-19 5-19 15-19zM32 48v8M26 22l10-4M25 31l14-6",cadena:"M22 26a7 9 0 1 0 .1 0zM32 26a7 9 0 1 0 .1 0zM42 26a7 9 0 1 0 .1 0z"};
-const DTIPO=d=>d.mecha?["Mecha · bomba","#8a1c12"]:d.raro?["Don raro","#4b3a6e"]:["Don","#a0782a"];
-function dones(o){if(!E||!o)return;
- hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${esc(TX.don)}${o.prueba?" (Dones de prueba.)":""}</p>
-<div class="rtDones">${o.L.map(d=>{const[t,c]=DTIPO(d);return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${c}"><span class="rtDonL" aria-hidden="true"><span class="rtDonD"><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span></span><b>${esc(d.n)}</b><span class="rtDonT">${t}${d.tienes?" · tienes ×"+d.tienes:""}</span><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small><span class="rtDonE">Elegir</span></button>`}).join("")}</div>
-<button class="rtLink rtMen rtDonNo" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtDon")}
+/* LAS CARTAS (2026-12-27; Nacho eligió la propuesta A entre tres): arriba el sello con el color del grupo; debajo, qué hace; y el cambio con las cifras del
+   héroe, bien grande, o una frase corta. El nombre del don, en pequeño. Se eligen con un clic, con 1-4 (expedicion.js) o con el mando */
+const DGR={ata:"#8a1c12",def:"#2c5878",agi:"#35603a",mag:"#5d3f8e",bom:"#96691a"},FLE='<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8.6c10-1.6 20-1 33-.8M27 2.5c3 2 6 4 9 5.5-3 1.8-6 3.6-9 6"/></svg>';
+/* la hoja sale en plena pelea: hasta que pasa este margen no acepta nada, para no coger uno sin querer por ir pulsando 1 o Espacio */
+const MARGEN=450;let tDon=0;
+function dones(o){if(!E||!o)return;tDon=performance.now();
+ hoja("don",`<h2 id="rtPT">Elige un don</h2><div class="rtDones">${o.L.map((d,i)=>{const n=d.a!=null,oye=d.t+": "+(n?"de "+d.de+" a "+d.a+" "+d.u:d.frase);
+return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${DGR[d.g]||DGR.ata}" aria-label="${esc(oye)}"><kbd>${i+1}</kbd><span class="rtDonS"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span><b>${esc(d.t)}</b>${n?`<span class="rtDonC"><s>${esc(d.de)}</s>${FLE}<strong>${esc(d.a)}</strong></span><span class="rtDonU">${esc(d.u)}</span>`:`<span class="rtDonF">${esc(d.frase)}</span>`}<em>${esc(d.n)}${d.raro?" · raro":""}</em></button>`}).join("")}</div>
+<button class="rtDonNo" type="button" data-rt="don" data-id="ninguno"><kbd>${o.L.length+1}</kbd><span>Ninguno</span>${o.mas?"<small>Cada don atrae a más Borrados</small>":""}</button>`,".rtDon")}
+/* tecla n (1, 2…) con la hoja abierta. Devuelve si había algo que pulsar */
+function donTecla(n){if(!E||modo!=="don")return false;const b=E.querySelectorAll(".rtDon,.rtDonNo")[n-1];if(!b)return false;b.click();return true}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */
 function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.innerHTML="";objV="";return}
@@ -11836,6 +11886,9 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
    +(m.dones&&m.dones.length?`<h3>Dones</h3><ul>${m.dones.map(n=>`<li class="activo">${esc(n)}</li>`).join("")}</ul>`:"")
    +(m.cofres?`<h3>Cofres</h3><ul><li class="activo">Abiertos <b>${m.cofres.n}</b></li></ul>`:"");
  if(h!==objV){objV=h;o.innerHTML=h}o.hidden=false}
+/* hablar con quien se tiene al lado (misión 3): un botón sobre su cabeza. o = {nombre, x, y} en píxeles de la vista; null lo quita */
+let hbN="";function habla(o){if(!E)return;const b=q(".rtHabla");if(!o){if(!b.hidden)b.hidden=true;hbN="";return}if(b.hidden)b.hidden=false;
+ const n=o.nombre+(typeof MANDO!=="undefined"&&MANDO.hay()?"m":"");if(n!==hbN){hbN=n;b.setAttribute("aria-label","Hablar con "+o.nombre);b.querySelector("kbd").textContent=n.endsWith("m")?"R3":"T"}b.style.transform="translate(-50%,-100%) translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)"}
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
@@ -11876,7 +11929,7 @@ function jefe(m){if(!E)return;const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");
  const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
  J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]}
 /* textos que cambian con quien dirige la partida (la Brecha, 2026-12-11): el enlace de abandonar, su nota y la de la hoja de dones. null = los de la expedición */
-const TX0={sal:"Abandonar la misión",nota:"Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.",don:"Lo pierdes al terminar la expedición."};let TX=TX0;
+const TX0={sal:"Abandonar la misión",nota:"Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido."};let TX=TX0;
 function textos(o){TX=Object.assign({},TX0,o||{})}
 /* LA BRECHA (2026-12-11): marcador de la oleada (arriba, en el centro) y de la vigilia (arriba a la derecha, donde van los objetivos, que allí no hay).
    m = RTBR.modelo(est) más «mejor» (la mejor oleada del héroe); null lo quita. Solo toca el DOM cuando cambia lo que se ve */
@@ -11903,7 +11956,7 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{combate,esquiva,carga,consejo,escala,hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null);esqV="x";esquiva(null);consejo(null)}};
+return{donTecla,habla,combate,esquiva,carga,consejo,escala,hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null);esqV="x";esquiva(null);consejo(null)}};
 })();
 
 /* MOTOR EN TIEMPO REAL · EXPEDICIÓN POR ZONAS Y MAPA DE RUTA (fase 4 de la hoja de ruta, 2026-12-08). Todo DE LA CASA y PROVISIONAL.
@@ -12407,6 +12460,10 @@ function paso(est,dt,ent){pantalla(est);RTM.paso(est,dt,ent);
  if(est.aviso&&est.aviso.n!==avN){avN=est.aviso.n;RTU.aviso(est.aviso.txt)}
  if(!movido&&est.heroe.mov>.5&&est.t>1.2){movido=true;RTU.ayuda(false)}
  if(est.fin&&!acabada&&(X||DIR)){acabada=true;RT.termina();RTU.ayuda(false);if(DIR)DIR.alFin(est);else finZona(est)}}
+/* misión 3: el botón de hablar, flotando sobre quien está al lado. Va con la imagen, no con la lógica, para que siga a la cámara sin temblar */
+function botonHabla(est){const v=est.aldea&&!est.fin&&!RT.enPausa()?est.aldea.cerca:null;if(!v){RTU.habla(null);return}const V=RTD.vista(),o=V.ojo;if(!o)return;
+ RTU.habla({nombre:v.nombre,x:(v.x-o.x0)*V.esc,y:((v.y-o.y0)*.62-(RTPA.ALTO[v.fig]||100)-14)*V.esc})}
+function conversa(){const e=RT.est();if(e&&e.aldea&&!RT.enPausa()&&RTCM.conversa(e)){RTU.habla(null);if(e.aldea.dialogo)hablan(e)}}
 /* misión 3: los de Ceniza Mansa cuentan su trozo, con su retrato */
 function hablan(est){const d=est.aldea.dialogo;est.aldea.dialogo=null;RT.pausa("dialogo");RUTA.dialogo({retrato:"img/aldea/"+d.fig+".jpg",reserva:"img/ruta/z-aldea.jpg",fondo:"z-aldea",nombre:d.nombre,quien:d.quien,lineas:d.lineas,alSeguir(){RUTA.cierra();RT.sigue();RTU.foco()}})}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
@@ -12423,7 +12480,7 @@ function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta a
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
  movido=!ayuda;donV=-1;acabada=false;mC={on:false,t:0};olvT=0;objN=avN=-1;RTU.cierra();RTU.reinicia();RTA.tapa(1);RTU.combate(opc.combate);RTU.ayuda(!!ayuda&&(opc.combate!=="asistido"||!!(opc.visto&1)));RTL.reinicia();RTT.reinicia();
  RT.arranca({inicia:e=>{e.opc=opc;e.enc0=DIR?[]:(typeof FILO!=="undefined"?FILO.enMision():[]).filter(x=>!LLEVA||LLEVA.includes(x.id));try{e.bonos=EQ.mods(f.src)}catch(x){e.bonos={}}if(antes)antes(e);RTM.inicia(e,MAPA,f);if(despues)despues(e);if(DIR&&DIR.sinMapa)RTMA.oculta();else RTMA.inicia(e,mini,grande)},paso,
-  dibuja:(e,a)=>{RTD.pinta(e,a);RTMA.cuadro(e);RTT.cuadro()},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"||m==="carga"))return;RTU.pausa(p,m)}});
+  dibuja:(e,a)=>{RTD.pinta(e,a);if(e.aldea)botonHabla(e);RTMA.cuadro(e);RTT.cuadro()},alCambiar:(p,m)=>{if(p&&(m==="mapa"||m==="campana"||m==="dialogo"||m==="carga"))return;RTU.pausa(p,m)}});
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit();cargaArte()}
 /* 2026-12-26: la partida espera a que estén las láminas de este mapa, con su hoja de carga. Si alguna imprescindible no llega, se sigue con los dibujos de reserva */
 let relC=0;
@@ -12493,14 +12550,14 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
  let cine=null;
  if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
- if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de 12. Tótems rotos: "+ult.aldea.rotos+" de 4.";
+ if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de "+RTCM.TOTAL+". Tótems rotos: "+ult.aldea.rotos+" de 4.";
  if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
  if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
  else hoja();
  if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
  E.innerHTML='<canvas class="exCv" aria-label="Campo de la expedición"></canvas><div class="exUi"></div>';cv=E.querySelector(".exCv");
- RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>{const e=RT.est();if(e&&e.nuevo){if(v)RT.esquiva()}else RT.ataca(v)},alOpcion:(k,v)=>{if(k==="consejos"){PASOS1.olvida();return}opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica();if(k==="impacto"&&opc.impacto)RTT.reinicia()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
+ RTU.monta(E.querySelector(".exUi"),{alPausar:()=>RT.pausa("jugador"),alSeguir:()=>RT.sigue(),alSalir:()=>{if(DIR&&DIR.alSalir)DIR.alSalir();else NAV("hub")},alHabil:i=>RT.habil(i),alHabla:conversa,alEje:(x,y)=>RT.palanca(x,y),alAtq:v=>{const e=RT.est();if(e&&e.nuevo){if(v)RT.esquiva()}else RT.ataca(v)},alOpcion:(k,v)=>{if(k==="consejos"){PASOS1.olvida();return}opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();aplica();if(k==="impacto"&&opc.impacto)RTT.reinicia()},alDon:id=>{const e=RT.est();if(!e||!RTO.elige(e,id))return;RTU.finDon();RTU.vida(e.heroe);if(!DIR)RTU.objetivos(RTO.modelo(e));objN=e.obj.ver;RT.sigue()},alAuto:v=>{opc.auto=v;guarda()},
   alSonido:(on,v,m,a,k)=>{opc.son=on;opc.vol=v;if(m!=null)opc.mus=m;if(a!=null)opc.amb=a;ponSonido();guarda();if(on&&(!k||k==="vol"))RTA.prueba("recoger")}});
  PASOS1.monta({visto:opc.visto,guarda:v=>{opc.visto=v;guarda()}});
  RUTA.monta(E);RTT.monta(cv,E.querySelector(".rtGolpe"));
@@ -12512,7 +12569,9 @@ function build(){const E=el();if(!E||built)return;built=true;
  /* el canvas se reajusta cuando cambia su tamaño real (ventana, barra de desplazamiento, marco girado del móvil) */
  let rz=0;const re=()=>{clearTimeout(rz);rz=setTimeout(fit,120)};addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(cv);
  document.addEventListener("keydown",e=>{if(typeof VIEW==="undefined"||VIEW!=="exped"||!RT.activo()||RUTA.abierta())return;
+  if(RT.motivo()==="don"){const n=/^(?:Digit|Numpad)([1-5])$/.exec(e.code);if(n&&!e.repeat){e.preventDefault();RTU.donTecla(+n[1])}return}   /* la hoja de dones: 1, 2, 3 y ninguno */
   if(e.code==="KeyM"&&!e.repeat){e.preventDefault();if(RTMA.abierto())cierraMapa();else abreMapa()}
+  else if(e.code==="KeyT"&&!e.repeat&&RT.est()&&RT.est().aldea){if(RT.est().aldea.cerca)e.preventDefault();conversa()}
   else if(e.key==="Escape"||e.key==="p"||e.key==="P"){e.preventDefault();alternar()}
   else if(pruebas&&e.code==="KeyH"&&!RT.enPausa())RT.est().orden={horda:RTR.APARICION.tope}
   else if(pruebas&&e.code==="KeyT"&&!RT.enPausa()){RTH.rota(RT.est());RTU.habil(RTH.modelo(RT.est()))}})}
@@ -12586,7 +12645,7 @@ function baja(f,boton){if(!f)return;const t0=Date.now();clearInterval(espera);
   /* la vigilia: el parte, las fortificaciones, los adornos y las provisiones (que salen del arcón al bajar) */
   const C=VIGN.get(),ok=real(f.src),pv=ok?elige.filter(id=>C.prov[id]>0):[];for(const id of pv){C.prov[id]--;if(C.prov[id]<=0)delete C.prov[id]}
   RTBR.prepara(VIG.mods(C,VIG.parteDe(VIG.hoy()),pv));elige=[];if(ok){VIGN.guarda();try{MURO.apunta(f.src)}catch(e){}}
-  RTU.textos({sal:"Dejar la vigilia",nota:"Si dejas la vigilia, cuenta como caer: te llevas la mitad de lo ganado.",don:"Lo pierdes al terminar la vigilia."});
+  RTU.textos({sal:"Dejar la vigilia",nota:"Si dejas la vigilia, cuenta como caer: te llevas la mitad de lo ganado."});
   api.partida(f,{mapa:"brecha",rotulo:["La Brecha","Vigilia sin fin"],ayuda:true});const e=api.est();if(e)RTU.brecha(Object.assign(RTBR.modelo(e),{mejor}))};
  if(RTPB.listo()){va();return}RTPB.pide();if(boton){const s=boton.querySelector("small");if(s)s.textContent="Bajando al patio…"}
  espera=setInterval(()=>{if(RTPB.listo()||Date.now()-t0>12000)va()},150)}

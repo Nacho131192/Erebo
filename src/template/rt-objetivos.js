@@ -96,7 +96,29 @@ function elige(est,id,libre){const D=est.dones,R=RTR.DONES;   /* libre: sin ofer
  D.tiene.push(id);D.oferta=null;D.ver++;est.obj.ver++;avisa(est,"Don: "+d.n);RTB.don(est);return true}
 /* oleadas: cada don elegido trae RTR.DONES.oleadas más Borrados en cada oleada (mapa y objetivos) */
 const masDones=est=>(est.kOleada||1)*(1+(est.dones&&RTR.DONES?est.dones.tiene.length*Math.max(0,(RTR.DONES.oleadas||0)-RTB.olvido(est)):0));   /* árbol: Contener el Olvido · kOleada: amenaza de la ruta */
-const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{prueba:!!R.prueba,L:D.oferta.map(id=>Object.assign({tienes:D.tiene.filter(x=>x===id).length},R.L.find(x=>x.id===id)))}};
+/* CON CIFRAS (2026-12-27): lo que ese don cambia en ESTE héroe, {de, a, u}. Las mismas cuentas que elige(): tools/prueba-dones.mjs comprueba que lo que se
+   enseña es lo que se aplica. null = no hay cifra: la carta lleva una frase. par: redondea siempre igual
+   (un decimal, como la barra de vida; los tantos por ciento, enteros), para que lo que promete una carta sea lo que enseñe la siguiente. Solo si no se notara, uno más */
+const par=(a,b,u,pc)=>{const f=(v,d)=>String(+(v*(pc?100:1)).toFixed(d)).replace(".",",")+(pc?" %":"");let d=pc?0:1;while(d<3&&f(a,d)===f(b,d))d++;return{de:f(a,d),a:f(b,d),u}};
+function claro(est,id){const D=est.dones,R=RTR.DONES,d=R.L.find(x=>x.id===id),h=est.heroe,B=D.base,H=RTR.HEROE,k=(d.raro?(R.pctRaro||R.pct):R.pct)*RTB.nitido(est),w=h.cuerpo||h.dist||{atq:H.ataque};
+ if(id==="vida")return par(h.hpMax,h.hpMax+Math.round(B.hp*k),"de vida");
+ if(id==="esq")return par(h.defensa||0,(h.defensa||0)+20*k,"de defensa");
+ if(id==="atq"){const v=(w.alc?h.velAtqDist||H.velAtqDist:h.velAtq||H.velAtq)/RTC.ritmo(w);return par(v*(h.kAtq||1),v*((h.kAtq||1)+B.atq*k),"golpes por segundo")}
+ if(id==="ac"){const c=RTR.BORRADOS.capataz.defensa,p=(w.ap||0)+(h.dPen||0);return par(RTC.reduce(c,p),RTC.reduce(c,p+10*k),"de tu daño a un Capataz",1)}
+ if(id==="vel")return par((h.kEq||1)/B.vel,(h.kEq||1)/B.vel+k,"de velocidad",1);
+ if(id==="dan"){const v=(h.ataque||H.ataque)*(w.atq||H.ataque)/H.ataque;return par(v*(h.kDan||1),v*((h.kDan||1)+k),"de daño por golpe")}
+ if(id==="piel")return par(1-(h.kPiel||0),1-Math.min(tope("piel"),(h.kPiel||0)+k),"del daño",1);
+ if(id==="regen")return par((h.regen||0)*60,(h.regen||0)*60+B.hp*k,"de vida por minuto");
+ if(id==="rec")return par(1-(h.kRec||0),1-Math.min(tope("rec"),(h.kRec||0)+k),"de espera",1);
+ if(id==="pozo")return par(h.pwMax,h.pwMax+Math.max(1,Math.round(B.pw*k)),"de Poder");
+ if(id==="saqueo")return par(RTR.COFRES.seg/(h.kSaq||1),RTR.COFRES.seg/((h.kSaq||1)+k),"segundos");
+ if(id==="hambre")return par(2*(h.hambre||0),2*(h.hambre||0)+2,"de vida por baja");
+ if(id==="eco")return par(h.eco||0,Math.min(tope("eco"),(h.eco||0)+k),"de las veces",1);
+ if(id==="doble"){const n=RTR.NUEVO.esquiva.cargas+D.tiene.filter(x=>x==="doble").length;return par(n,n+1,"esquivas seguidas")}
+ if(id==="compas"){const n=RTN.cada(est);return par(n,Math.max(2,n-1),"golpes hasta el fuerte")}
+ return null}
+/* mas: cada don trae más enemigos (masDones); en la Brecha no, ni si el árbol lo quita: entonces no se avisa */
+const oferta=est=>{const D=est.dones,R=RTR.DONES;if(!D||!D.oferta)return null;return{mas:!est.brecha&&(R.oleadas||0)-RTB.olvido(est)>1e-9,L:D.oferta.map(id=>{const tienes=D.tiene.filter(x=>x===id).length,d=R.L.find(x=>x.id===id);return Object.assign({},d,{tienes,frase:tienes&&d.f2||d.f||""},claro(est,id))})}};
 function paso(est,dt){if(est.fin)return;ofrece(est);const h=est.heroe,O=est.obj,R=RTR.OBJETIVOS;
  for(const c of est.cofres){const K=RTR.COFRES;if(c.abierto){c.vuelve-=dt;if(c.vuelve<=0)reabre(est,c);continue}
   if(dentro(h,c.x,c.y,K.radio+h.r)){c.prog+=dt*(h.kSaq||1);if(c.prog>=K.seg)abre(est,c)}else if(c.prog>0)c.prog=Math.max(0,c.prog-dt*2)}
@@ -150,5 +172,5 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
-return{inicia,paso,modelo,resumen,elige,oferta,masDones};
+return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones};
 })();

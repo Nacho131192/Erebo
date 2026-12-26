@@ -52,7 +52,7 @@ function baja(f,boton){if(!f)return;const t0=Date.now();clearInterval(espera);
   /* la vigilia: el parte, las fortificaciones, los adornos y las provisiones (que salen del arcón al bajar) */
   const C=VIGN.get(),ok=real(f.src),pv=ok?elige.filter(id=>C.prov[id]>0):[];for(const id of pv){C.prov[id]--;if(C.prov[id]<=0)delete C.prov[id]}
   RTBR.prepara(VIG.mods(C,VIG.parteDe(VIG.hoy()),pv));elige=[];if(ok){VIGN.guarda();try{MURO.apunta(f.src)}catch(e){}}
-  RTU.textos({sal:"Dejar la vigilia",nota:"Si dejas la vigilia, cuenta como caer: te llevas la mitad de lo ganado.",don:"Lo pierdes al terminar la vigilia."});
+  RTU.textos({sal:"Dejar la vigilia",nota:"Si dejas la vigilia, cuenta como caer: te llevas la mitad de lo ganado."});
   api.partida(f,{mapa:"brecha",rotulo:["La Brecha","Vigilia sin fin"],ayuda:true});const e=api.est();if(e)RTU.brecha(Object.assign(RTBR.modelo(e),{mejor}))};
  if(RTPB.listo()){va();return}RTPB.pide();if(boton){const s=boton.querySelector("small");if(s)s.textContent="Bajando al patio…"}
  espera=setInterval(()=>{if(RTPB.listo()||Date.now()-t0>12000)va()},150)}

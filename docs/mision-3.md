@@ -50,7 +50,9 @@ Cuatro vecinos, un trozo cada uno. En cualquier orden se entiende.
 | **Bram Ledo** | sepulturero | el camposanto | Qué se llevan (4). Todas sus lápidas están en blanco |
 | **Anselmo Rueda** | carretero | se une al principio | Te guía. **Es el infiltrado** |
 
-Además, **doce vecinos sin nombre**, tres en cada barrio.
+Además, **diez vecinos sin nombre**: tres en el horno y en las casas viejas, dos en el pozo y en el camposanto (DECIDIDO, Nacho, 27-12-2026: doce agobiaban).
+
+Con los que tienen nombre se habla **pulsando un botón** al estar a su lado (T, el botón que sale sobre ellos o la palanca derecha del mando). La ventana no salta sola (DECIDIDO, Nacho, 27-12-2026).
 
 ### Anselmo Rueda, el infiltrado *(SECRETO: no se revela en esta misión)*
 
@@ -81,7 +83,7 @@ Cuatro barrios (el horno, el pozo, el camposanto y las casas viejas) alrededor d
 
 **1 · El silencio.** Al entrar no hay música ni ambiente. Solo se oyen tus pasos y tus golpes, apagados.
 
-**2 · Los cuatro tótems, en el orden que quieras.** Cada uno está en su barrio, con su guardia, un Oficiante y tres vecinos. El héroe lo ataca como a un enemigo más. Al romperse:
+**2 · Los cuatro tótems, en el orden que quieras.** Cada uno está en su barrio, con su guardia, un Oficiante y sus vecinos. El héroe lo ataca como a un enemigo más. Al romperse:
 - vuelve el **color** a ese barrio, desde el tótem hacia fuera;
 - vuelve parte del **sonido**: la misma música, que se va destapando hasta oírse limpia con el cuarto;
 - los vecinos corren a la plaza y uno cuenta su trozo, en una ventana con su retrato;
@@ -93,7 +95,7 @@ Cuatro barrios (el horno, el pozo, el camposanto y las casas viejas) alrededor d
 
 ### Objetivos
 - **Principal:** rompe los cuatro tótems (0 de 4) → haz callar al Pregonero.
-- **Secundaria:** que no se pierda ningún vecino (12 de 12). Con 8 o más, la mitad de la recompensa.
+- **Secundaria:** que no se pierda ningún vecino (10 de 10). Con 8 o más, la mitad de la recompensa.
 
 ## Enemigos nuevos: el Culto
 
@@ -127,7 +129,7 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 
 Él intenta cortarla con **«¡Silencio!»**: si lo termina, la barra pierde la mitad. Un golpe fuerte a tiempo se lo impide.
 
-- **Si salvaste a los doce,** la barra se llena unas cuatro veces en la pelea. **Si no salvaste a nadie,** se le gana igual, pero a golpes: el doble de largo.
+- **Si salvaste a los diez,** la barra se llena unas cuatro veces en la pelea. **Si no salvaste a nadie,** se le gana igual, pero a golpes: el doble de largo.
 - **Dos fases.** En la segunda mitad de su vida, «¡De rodillas!» sale dos veces seguidas.
 - **Al caer** abre la boca y no sale nada. Se sienta en el borde del pozo. Es el último callado de la aldea.
 
@@ -159,7 +161,7 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 
 ### Final *(cinemática de salida, tres láminas)*
 1. Primero habla uno. Luego todos a la vez, encima unos de otros, como si se fuera a acabar.
-2. *(doce salvados)* Esa noche, en cada casa se dice un nombre en voz alta antes de cenar. Por si acaso.
+2. *(todos salvados)* Esa noche, en cada casa se dice un nombre en voz alta antes de cenar. Por si acaso.
    *(alguno perdido)* Esa noche cuentan las sillas. Sobran, y nadie sabe decir de quién eran.
 3. Anselmo ya tiene la carreta enganchada. —Sé dónde llevan a los demás —dice—. Subid. No está lejos.
 
@@ -170,7 +172,7 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 | 1 | Diseños en imagen fija: Acólito, Costurera, Oficiante, Pregonero y los cinco vecinos | **HECHO** (26-12-2026) |
 | 2 | La aldea: cuatro barrios, plaza, tótems, color y sonido que vuelven | **HECHO** (26-12-2026), con figuras prestadas. Falta que Nacho la juegue |
 | 3 | Los tres cultistas y los vecinos | Pruebas en verde y GIF aprobado |
-| 4 | El Pregonero y la nana | Se le gana con doce salvados y con ninguno |
+| 4 | El Pregonero y la nana | Se le gana con diez salvados y con ninguno |
 | 5 | Cinemáticas, retratos y textos | Nacho revisa los textos |
 | 6 | Unirla a la campaña, equilibrio y pruebas | Las tres misiones seguidas, de principio a fin |
 
@@ -195,4 +197,4 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 **Medido con el piloto** (amenaza 2, nivel 6): cortando al Oficiante se salvan 12 de 12; sin hacerle caso, unos 9. La aldea dura unos dos minutos y medio para una máquina que no duda: a una persona le llevará bastante más.
 
 ## Por decidir jugando
-Los 7 s del Oficiante, los 3 s de la mordaza, cuánto acorta la nana la pelea y si doce vecinos son demasiados.
+Los 7 s del Oficiante, los 3 s de la mordaza y cuánto acorta la nana la pelea.

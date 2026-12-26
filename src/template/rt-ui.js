@@ -52,6 +52,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtObj" hidden></div>
 <div class="rtOla" hidden aria-live="off"><span class="rtOlaT">Oleada</span><b class="rtOlaN">I</b><em class="rtOlaF" hidden></em><i class="rtOlaB" aria-hidden="true"><u></u></i><small class="rtOlaQ"></small></div>
 <div class="rtVig" hidden><b class="rtVigN">0</b><span class="rtVigA">abatidos</span><i class="rtVigT">0:00</i><small class="rtVigM"></small><small class="rtVigP"></small></div>
+<button class="rtHabla" type="button" data-rt="habla" hidden><kbd>T</kbd><span>Hablar</span></button>
 <p class="rtAviso" role="status"></p>
 <div class="rtDev" hidden aria-hidden="true"></div>
 <div class="rtGolpe" aria-hidden="true"></div>
@@ -60,7 +61,8 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <div class="rtVelo" hidden role="dialog" aria-modal="true" aria-labelledby="rtPT"><div class="rtHoja"><img src="img/tienda/hoja.png" alt=""><div class="rtHojaIn"></div></div></div>`;
  E.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const k=b.dataset.rt;
   if(k==="pausa")cb.alPausar&&cb.alPausar();else if(k==="sigue")cb.alSeguir&&cb.alSeguir();else if(k==="sal")cb.alSalir&&cb.alSalir();
-  else if(k==="don")cb.alDon&&cb.alDon(b.dataset.id);
+  else if(k==="don"){if(performance.now()-tDon>MARGEN)cb.alDon&&cb.alDon(b.dataset.id)}
+  else if(k==="habla"){b.blur();cb.alHabla&&cb.alHabla()}
   else if(k==="hab"){cb.alHabil&&cb.alHabil(+b.dataset.i);b.blur()}
   else if(k==="auto"){auto(!autoOn);cb.alAuto&&cb.alAuto(autoOn)}
   else if(k==="opciones")opciones();else if(k==="consejos"){cb.alOpcion&&cb.alOpcion("consejos");b.textContent="Volverán a salir";b.disabled=true}else if(k==="volver"){modo="";pausa(true,ultMot)}
@@ -165,11 +167,17 @@ const DICO={vida:"M32 51S14 41 14 27a9 9 0 0 1 18-5 9 9 0 0 1 18 5c0 14-18 24-18
  doble:"M14 44c4-14 10-20 20-22M24 50c4-14 10-20 20-22M34 22l-3-8 10 7-9 7M44 28l-3-8 10 7-9 7",estela:"M12 46c8 2 12-4 20-2s12-4 20-2M20 38c-2-6 3-8 3-14 5 3 7 8 5 14M36 36c-2-7 4-9 4-16 6 4 8 10 5 16",
  compas:"M16 46 28 34M26 46l12-12M38 46 52 18M46 16l8 1 0 8",onda:"M32 27a5 5 0 1 0 .1 0zM18 20c-7 8-7 16 0 24M46 20c7 8 7 16 0 24M25 24c-4 5-4 11 0 16M39 24c4 5 4 11 0 16",
  siega:"M14 20c14-10 32-6 36 10-10-8-22-9-36-10zM44 26 22 54",espejo:"M32 10c10 0 15 8 15 19S42 48 32 48s-15-8-15-19 5-19 15-19zM32 48v8M26 22l10-4M25 31l14-6",cadena:"M22 26a7 9 0 1 0 .1 0zM32 26a7 9 0 1 0 .1 0zM42 26a7 9 0 1 0 .1 0z"};
-const DTIPO=d=>d.mecha?["Mecha · bomba","#8a1c12"]:d.raro?["Don raro","#4b3a6e"]:["Don","#a0782a"];
-function dones(o){if(!E||!o)return;
- hoja("don",`<h2 id="rtPT">Elige un don</h2><p class="rtPM">${esc(TX.don)}${o.prueba?" (Dones de prueba.)":""}</p>
-<div class="rtDones">${o.L.map(d=>{const[t,c]=DTIPO(d);return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${c}"><span class="rtDonL" aria-hidden="true"><span class="rtDonD"><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span></span><b>${esc(d.n)}</b><span class="rtDonT">${t}${d.tienes?" · tienes ×"+d.tienes:""}</span><i>${esc(d.desc)}</i><small>${esc(d.txt)}</small><span class="rtDonE">Elegir</span></button>`}).join("")}</div>
-<button class="rtLink rtMen rtDonNo" type="button" data-rt="don" data-id="ninguno">No coger ninguno</button>`,".rtDon")}
+/* LAS CARTAS (2026-12-27; Nacho eligió la propuesta A entre tres): arriba el sello con el color del grupo; debajo, qué hace; y el cambio con las cifras del
+   héroe, bien grande, o una frase corta. El nombre del don, en pequeño. Se eligen con un clic, con 1-4 (expedicion.js) o con el mando */
+const DGR={ata:"#8a1c12",def:"#2c5878",agi:"#35603a",mag:"#5d3f8e",bom:"#96691a"},FLE='<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8.6c10-1.6 20-1 33-.8M27 2.5c3 2 6 4 9 5.5-3 1.8-6 3.6-9 6"/></svg>';
+/* la hoja sale en plena pelea: hasta que pasa este margen no acepta nada, para no coger uno sin querer por ir pulsando 1 o Espacio */
+const MARGEN=450;let tDon=0;
+function dones(o){if(!E||!o)return;tDon=performance.now();
+ hoja("don",`<h2 id="rtPT">Elige un don</h2><div class="rtDones">${o.L.map((d,i)=>{const n=d.a!=null,oye=d.t+": "+(n?"de "+d.de+" a "+d.a+" "+d.u:d.frase);
+return`<button class="rtDon" type="button" data-rt="don" data-id="${esc(d.id)}" style="--c:${DGR[d.g]||DGR.ata}" aria-label="${esc(oye)}"><kbd>${i+1}</kbd><span class="rtDonS"><svg viewBox="0 0 64 64"><path d="${BLOT}"/></svg><svg viewBox="0 0 64 64"><path d="${DICO[d.id]||HICO.aro}"/></svg></span><b>${esc(d.t)}</b>${n?`<span class="rtDonC"><s>${esc(d.de)}</s>${FLE}<strong>${esc(d.a)}</strong></span><span class="rtDonU">${esc(d.u)}</span>`:`<span class="rtDonF">${esc(d.frase)}</span>`}<em>${esc(d.n)}${d.raro?" · raro":""}</em></button>`}).join("")}</div>
+<button class="rtDonNo" type="button" data-rt="don" data-id="ninguno"><kbd>${o.L.length+1}</kbd><span>Ninguno</span>${o.mas?"<small>Cada don atrae a más Borrados</small>":""}</button>`,".rtDon")}
+/* tecla n (1, 2…) con la hoja abierta. Devuelve si había algo que pulsar */
+function donTecla(n){if(!E||modo!=="don")return false;const b=E.querySelectorAll(".rtDon,.rtDonNo")[n-1];if(!b)return false;b.click();return true}
 function finDon(){if(!E||modo!=="don")return;cierra();q(".rtPausa").hidden=false;foco()}
 /* lista de objetivos, a tinta, bajo el control de pausa. m = lo que devuelve RTO.modelo() */
 function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.innerHTML="";objV="";return}
@@ -179,6 +187,9 @@ function objetivos(m){if(!E)return;const o=q(".rtObj");if(!m){o.hidden=true;o.in
    +(m.dones&&m.dones.length?`<h3>Dones</h3><ul>${m.dones.map(n=>`<li class="activo">${esc(n)}</li>`).join("")}</ul>`:"")
    +(m.cofres?`<h3>Cofres</h3><ul><li class="activo">Abiertos <b>${m.cofres.n}</b></li></ul>`:"");
  if(h!==objV){objV=h;o.innerHTML=h}o.hidden=false}
+/* hablar con quien se tiene al lado (misión 3): un botón sobre su cabeza. o = {nombre, x, y} en píxeles de la vista; null lo quita */
+let hbN="";function habla(o){if(!E)return;const b=q(".rtHabla");if(!o){if(!b.hidden)b.hidden=true;hbN="";return}if(b.hidden)b.hidden=false;
+ const n=o.nombre+(typeof MANDO!=="undefined"&&MANDO.hay()?"m":"");if(n!==hbN){hbN=n;b.setAttribute("aria-label","Hablar con "+o.nombre);b.querySelector("kbd").textContent=n.endsWith("m")?"R3":"T"}b.style.transform="translate(-50%,-100%) translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)"}
 /* aviso que cruza la pantalla unos segundos («Cumplido: …») */
 function aviso(txt){if(!E)return;const a=q(".rtAviso");clearTimeout(tAv);a.textContent=txt;a.classList.remove("on");void a.offsetWidth;a.classList.add("on");tAv=setTimeout(()=>a.classList.remove("on"),3600)}
 /* barra de vida a tinta */
@@ -219,7 +230,7 @@ function jefe(m){if(!E)return;const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");
  const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
  J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]}
 /* textos que cambian con quien dirige la partida (la Brecha, 2026-12-11): el enlace de abandonar, su nota y la de la hoja de dones. null = los de la expedición */
-const TX0={sal:"Abandonar la misión",nota:"Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido.",don:"Lo pierdes al terminar la expedición."};let TX=TX0;
+const TX0={sal:"Abandonar la misión",nota:"Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido."};let TX=TX0;
 function textos(o){TX=Object.assign({},TX0,o||{})}
 /* LA BRECHA (2026-12-11): marcador de la oleada (arriba, en el centro) y de la vigilia (arriba a la derecha, donde van los objetivos, que allí no hay).
    m = RTBR.modelo(est) más «mejor» (la mejor oleada del héroe); null lo quita. Solo toca el DOM cuando cambia lo que se ve */
@@ -246,5 +257,5 @@ function foco(){if(!E)return;if(!modo)q(".rtPausa").hidden=false;if(document.act
 /* contador de ritmo, solo para pruebas */
 function dev(on,extra){if(!E)return;clearInterval(tDev);const d=q(".rtDev");d.hidden=!on;if(!on)return;
  const p=()=>{const r=RT.ritmo();d.textContent=RT.enPausa()?"en pausa · 0 pasos/s":r.pasos+" pasos/s · "+r.img+" img/s"+(extra?" · "+extra(r):"")};p();tDev=setInterval(p,500)}
-return{combate,esquiva,carga,consejo,escala,hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null);esqV="x";esquiva(null);consejo(null)}};
+return{donTecla,habla,combate,esquiva,carga,consejo,escala,hoja,textos,brecha,BLOT,HICO,ajustes,monta,pausa,cierra,dones,finDon,vida,objetivos,aviso,auto,sonido,habil,cinto,jefe,rotulo,ayuda,dev,foco,reinicia(){hpV=-1;objV="";habV=podV="";cinV=estV="";jefV="x";jefe(null);esqV="x";esquiva(null);consejo(null)}};
 })();

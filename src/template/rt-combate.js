@@ -320,5 +320,5 @@ function danoHeroe(est,e,bruto,pen,o){const h=est.heroe,q=h.eq||{},E=RTR.EQUIPO;
  return Math.round(dn*10)/10}
 /* un golpe suelto (bomba, catapulta, ballesteros de la Brecha): un golpe base (10) con Penetración ap */
 function impactoSuelto(est,e,ap){const h=est.heroe,dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;hiere(est,e,1,dx/d,dy/d,1,1,ap||0)}
-return{alcance,aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
+return{ritmo,alcance,aLaVista,registra,arma,armasDe,ficha,defBase,creaHeroe,paso,reduce,hiere,texto,fx,son,tapado,impactoSuelto,danoHeroe};
 })();

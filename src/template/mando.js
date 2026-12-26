@@ -1,5 +1,6 @@
 /* MANDO EN LOS MENÚS (2026-12-26): el juego entero se puede llevar con un mando (y con él, Steam Deck). En la partida lo lee rt-nucleo.js; esto lleva lo demás:
-     cruceta o palanca = pasar de un control a otro, al más cercano en esa dirección · A = pulsar · B = atrás (Escape) · Start = pausa o seguir · Select = mapa.
+     cruceta o palanca = pasar de un control a otro, al más cercano en esa dirección · A = pulsar · B = atrás (Escape) · Start = pausa o seguir · Select = mapa ·
+     pulsar la palanca derecha = hablar (misión 3).
    Solo gira mientras hay un mando conectado. Marca el control elegido con la clase «mando-foco».   API: MANDO.hay() */
 const MANDO=(()=>{
 let id=0,lec=0,antes=[],dir="",tDir=0,foco=null;
@@ -16,7 +17,7 @@ function mueve(d){const L=[...document.querySelectorAll(SEL)].map(e=>[e,visible(
  for(const[e,b]of L){if(e===foco)continue;const dx=b.x-a.x,dy=b.y-a.y,al=dx*V[0]+dy*V[1];if(al<6)continue;const ot=Math.abs(dx*V[1])+Math.abs(dy*V[0]),v=al+ot*2.4;if(v<mv){mv=v;m=e}}
  if(m)marca(m)}
 function tic(){const p=RT.pad();if(!p){para();return}lec++;const ahora=performance.now(),B=p.buttons.map(b=>!!b.pressed),pulsa=i=>B[i]&&!antes[i],juego=RT.activo()&&!RT.enPausa()&&typeof VIEW!=="undefined"&&VIEW==="exped";
- if(pulsa(9))tecla("Escape","Escape");else if(juego){if(pulsa(8))tecla("KeyM","m");dir="";if(foco)marca(null)}
+ if(pulsa(9))tecla("Escape","Escape");else if(juego){if(pulsa(8))tecla("KeyM","m");if(pulsa(11))tecla("KeyT","t");dir="";if(foco)marca(null)}
  else{const x=p.axes[0]||0,y=p.axes[1]||0,d=B[14]||x<-.55?"izq":B[15]||x>.55?"der":B[12]||y<-.55?"arr":B[13]||y>.55?"aba":"";
   if(d!==dir){dir=d;tDir=ahora+380;if(d)mueve(d)}else if(d&&ahora>tDir){tDir=ahora+130;mueve(d)}
   if(pulsa(0)){if(foco&&visible(foco))foco.click();else mueve("aba")}else if(pulsa(1))tecla("Escape","Escape")}

@@ -31,6 +31,12 @@ html{scrollbar-gutter:auto}
 #exped .rtPrim{position:absolute;left:50%;bottom:148px;transform:translateX(-50%);max-width:min(620px,86%);padding:11px 24px 13px;pointer-events:none;text-align:center;color:var(--tinta);font:400 20px/1.35 "IM Fell English",Georgia,serif;
  background:#ecdfc2;border:1.5px solid rgba(29,21,14,.75);border-radius:16px 5px 18px 6px/6px 17px 5px 16px;box-shadow:3px 5px 0 rgba(20,12,4,.28)}
 #exped .rtPrim[hidden]{display:none}
+/* misión 3 · hablar con quien se tiene al lado: una etiqueta de papel con su tecla, sobre su cabeza */
+#exped .rtHabla{all:unset;position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:.5em;padding:.34em .9em .4em .42em;white-space:nowrap;color:var(--tinta);font:400 max(calc(var(--u)*3.3),17px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;background:#f2e6cf;border:2px solid var(--tinta);border-radius:.55em;box-shadow:0 .22em .5em -.12em rgba(0,0,0,.55)}
+#exped .rtHabla[hidden]{display:none}
+#exped .rtHabla::after{content:"";position:absolute;left:50%;bottom:-.42em;width:.6em;height:.6em;margin-left:-.3em;background:#f2e6cf;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#exped .rtHabla kbd{min-width:1.5em;box-sizing:border-box;padding:.24em .3em;text-align:center;font:700 .86em/1 "Cinzel",Georgia,serif;color:#f2e6cf;background:#7a1f14;border-radius:.3em}
+#exped .rtHabla:hover,#exped .rtHabla:focus-visible{background:#fff6e0;outline:2px dashed var(--tinta);outline-offset:3px}
 #exped .rtPrim b{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;color:#7a1f14;letter-spacing:.03em}
 #exped .rtPrim.on{animation:rtPrim .34s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes rtPrim{from{opacity:0;transform:translate(-50%,14px) rotate(-.8deg)}}
