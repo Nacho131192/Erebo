@@ -12,11 +12,28 @@ Todo **DE LA CASA** y con cifras provisionales. Decidido por Nacho en dos prueba
 - **Tiradores:** guardan la distancia y avisan con una raya. Máximo dos apuntando.
 - **Siete dones nuevos** (`nuevo:1` en `RTR.DONES`): solo salen con este combate.
 
+## Los tres Borrados nuevos (26-12-2026)
+Los nombres son del ejército de Nacho; lo que hacen es DE LA CASA y el aspecto lo eligió él entre nueve diseños. Solo con el combate asistido. Cada uno obliga a una cosa:
+
+| Quién | Qué hace | Cómo se le gana | Desde |
+|---|---|---|---|
+| **Lamento de Varek** (la Viuda) | No ataca. Canta: a los de su círculo les entra el 40 % del daño | Ir primero a por ella; un golpe fuerte la calla 4,5 s | zona 2 · oleada 4 |
+| **Espectro del Pozo** (el Brocal) | Se hunde, viaja como una mancha, sale a la espalda y golpea en círculo | Seguir la mancha, salir del círculo y darle en los 2 s que se queda fuera | zona 3 · oleada 6 |
+| **Jinete del Vacío** (el Lancero) | Avisa con una raya y carga. Si acaba en un muro (barra dorada), se estrella | Colocarse para que se estrelle: 3 s vendido. También vale el quiebre (3 marcas) | zona 4 · oleada 8 |
+
+- Ocupan el sitio de un Borrado corriente, uno de cada a la vez (dos con mucha amenaza), y ninguno mientras pelea el Heraldo. Cifras: `RTR.NUEVO.trio` y sus fichas en `RTR.BORRADOS`.
+- Bajo tierra, el Espectro lleva `nace>0`: para todo el motor es como si aún no hubiera salido (no se le apunta ni se le toca).
+- El círculo del canto (340) tiene que llegar a los que pegan al héroe: ella se queda a 190-290. Con 250 no protegía a nadie; lo vigila una prueba.
+- Medido con simulador (héroe de nivel 8, amenaza 4): con espada, un poco más difícil; con arco, casi igual. En la Brecha, igual o algo más larga. **Sin jugar a mano.**
+- Sonidos (canto, carga y pozo): sintetizados, a falta de que Nacho elija unos CC0.
+- Láminas: `tools/enemigos/` (receta, encargos y semillas, y los seis diseños no elegidos). El caballo se monta con el cuerpo pintado y dos patas pintadas sueltas.
+
 ## Dónde está
 | Archivo | Qué |
 |---|---|
 | `rt-reglas.js` → `RTR.NUEVO` | **Todas las cifras** |
 | `rt-nuevo.js` (`RTN`) | Las reglas. `est.nuevo` existe solo con el combate asistido; con el clásico es `null` y nada de esto corre |
+| `rt-especiales.js` (`RTES`) · `rt-pintura-especiales.js` (`RTPE`) | Los tres Borrados nuevos: reglas y dibujo |
 | `rt-pintura-nuevo.js` (`RTPN`) | Rombos del ritmo, marcas de quiebre, avisos por encima de las figuras |
 | `rt-tacto.js` (`RTT`) | Sacudida, micropausa, vibración, borde rojo. Opción «Impacto de los golpes» |
 | `rt-luz.js` (`RTL`) | Luz, bruma y motas por ambiente. Baja de calidad sola si va lento. Opción «Luces y ambiente» |

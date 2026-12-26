@@ -1,0 +1,157 @@
+{
+ "elegidos": {
+  "d-lamento-a_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE WIDOW: a very tall thin mourning woman who floats just above the floor. A long torn funeral veil, pale bone-white, covers the head and falls to the waist; under it only the shape of the blank face. High-necked black mourning dress, very long, dissolving into ink at the bottom, no feet. Both long hands held to her throat, and ribbons of violet ink pour out from the veil where the mouth should be, like a song. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-espectro-c_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE WELL MOUTH: a hooded faceless spectre visible only from the waist up, whose lower body is a twisting column of black water rising out of a small broken ring of mossy well stones; two long thin arms spread forward ending in long iron hooks; dark greenish-black dripping cloak. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-jinete-a_s23": {
+   "tam": "1280x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE LANCER: a faceless knight in rusted black plate and a tattered violet cloak, riding a powerful black war horse whose mane, tail and lower legs dissolve into black ink smoke. The horse has a smooth blank head without eyes. The knight holds one very long heavy lance pointing forward to the left, low, ready to charge. Horse and rider complete, side view. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "v-c1_s11": {
+   "tam": "1280x1024",
+   "refs": [
+    "g-v1.png",
+    "d-lamento-a_s23.jpg"
+   ],
+   "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE. The SECOND shows the CHARACTER. Draw the character of the second reference (same clothes, same colours, same blank face, same drawing style) in exactly the pose of the mannequin: same inclination of the body and head, BOTH arms exactly where the mannequin has them. Never draw the mannequin itself. The veiled widow begins to sing: both arms opening to the sides at chest height, NOT at her face, palms up; the pale veil hangs from the head to the right; one violet ribbon of ink comes out of the blank face. She floats: the black dress ends in torn dripping ink, no feet. One single subject, complete, margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes, plain pure white background, no ground, no shadow, no scenery, no text."
+  },
+  "v-c3_s47": {
+   "tam": "1280x1024",
+   "refs": [
+    "g-v2.png",
+    "v-c1_s11.jpg"
+   ],
+   "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE. The SECOND shows the CHARACTER. Draw the character of the second reference (same clothes, same colours, same blank face, same drawing style) in exactly the pose of the mannequin: same inclination of the body and head, BOTH arms exactly where the mannequin has them. Never draw the mannequin itself. The veiled widow sings with all her strength: head thrown back looking up to the left, exactly TWO long arms, both spread WIDE open to the sides, nothing near her face. The face is completely SMOOTH AND BLANK, grey, with no eyes, no nose, no mouth. The pale torn veil and the black dress are blown back to the right; three wide violet ribbons of ink pour out of the blank face toward the upper left. She floats: the dress ends in torn dripping ink, no feet. One single subject, complete, margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes, plain pure white background, no ground, no shadow, no scenery, no text."
+  },
+  "v-cae_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "d-lamento-a_s23.jpg"
+   ],
+   "texto": "Redraw exactly the same character of the reference image, same clothes, same colours, same proportions, same size, same drawing style (black ink linework with fine cross-hatching, loose muted watercolour washes). NEW POSE: she is being unmade: folded forward, arms hanging, head down, the black dress melting from below into a wide pool of black ink, the pale veil sliding off empty. One single subject, complete, margin on every side, plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+  },
+  "e-pozo_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "d-espectro-c_s23.jpg"
+   ],
+   "texto": "Redraw exactly the same character of the reference image, same clothes, same colours, same proportions, same size, same drawing style (black ink linework with fine cross-hatching, loose muted watercolour washes). Draw ONLY the small broken RING of mossy well stones with the round black water inside, exactly as in the reference, same size and same place, the water flat and calm. The spectre is GONE: no figure, no column, nothing above the water. One single subject, complete, margin on every side, plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+  },
+  "e-cuerpo_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "d-espectro-c_s23.jpg"
+   ],
+   "texto": "Redraw exactly the same character of the reference image, same clothes, same colours, same proportions, same size, same drawing style (black ink linework with fine cross-hatching, loose muted watercolour washes). The well stones and the pool are GONE: draw only the hooded spectre with the twisting column of black water below the waist, the column simply ending in a point of dripping black water at the bottom. No stones, no ring, no puddle. One single subject, complete, margin on every side, plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+  },
+  "e-arriba_s23": {
+   "tam": "1024x1024",
+   "refs": [
+    "g-e.png",
+    "d-espectro-c_s23.jpg"
+   ],
+   "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE. The SECOND shows the CHARACTER. Draw the character of the second reference (same clothes, same colours, same blank face, same drawing style) in exactly the pose of the mannequin: same inclination of the body and head, BOTH arms exactly where the mannequin has them. Never draw the mannequin itself. The hooded spectre stretches BOTH arms straight UP above the hood, side by side, each fist holding two long thin iron spikes that point straight UP; the green cloak hangs narrow and straight; below the waist only the twisting column of black water ending in a point. A narrow vertical silhouette. No stones, no pool. One single subject, complete, margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes, plain pure white background, no ground, no shadow, no scenery, no text."
+  },
+  "e-tajo_s23": {
+   "tam": "1280x1024",
+   "refs": [
+    "d-espectro-c_s23.jpg"
+   ],
+   "texto": "Redraw exactly the same character of the reference image, same clothes, same colours, same proportions, same size, same drawing style (black ink linework with fine cross-hatching, loose muted watercolour washes). The well stones and the pool are GONE: only the hooded spectre and the bent column of black water below the waist. NEW POSE: striking toward the LEFT: body thrown far forward and low to the left, both arms stretched down and forward to the left with the iron spikes in the fists, cloak flying up behind to the right. One single subject, complete, margin on every side, plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+  },
+  "e-recoge_s11": {
+   "tam": "1024x1024",
+   "refs": [
+    "g-r.png",
+    "e-cuerpo_s23.jpg"
+   ],
+   "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE. The SECOND shows the CHARACTER. Draw the character of the second reference (same clothes, same colours, same blank face, same drawing style) in exactly the pose of the mannequin: same inclination of the body and head, BOTH arms exactly where the mannequin has them. Never draw the mannequin itself. The hooded spectre just after a strike, straightening up again: body still bent forward to the left, head low, both arms hanging down in front of him, each fist holding two long thin iron spikes that point DOWN to the left; the green cloak falling back into place; below the waist only the twisting column of black water ending in a point. No stones, no pool. One single subject, complete, margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes, plain pure white background, no ground, no shadow, no scenery, no text."
+  },
+  "j-cuerpo_s23": {
+   "tam": "1280x1024",
+   "refs": [
+    "d-jinete-a_s23.jpg"
+   ],
+   "texto": "Redraw exactly the same character of the reference image, same clothes, same colours, same proportions, same size, same drawing style (black ink linework with fine cross-hatching, loose muted watercolour washes). Two changes. First: the lance is GONE and in its place the rider holds a plain perfectly straight thin POLE painted in flat bright pure GREEN (#00ff00), with no head and no decoration, at the same angle. Second: the horse's FOUR LEGS ARE GONE: the black belly, chest and haunches end smoothly, with only white paper underneath, no legs, no hooves, no smoke below. One single subject, complete, margin on every side, plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+  },
+  "j-lanza_s23": {
+   "tam": "1536x640",
+   "refs": [
+    "d-jinete-a_s23.jpg"
+   ],
+   "texto": "One single object drawn alone: a long heavy medieval WAR LANCE lying perfectly HORIZONTAL, seen exactly from the side, its point at the LEFT: long tapering dark rusted iron point, thin dark wooden shaft with iron bands, a small rusted round hand guard near the right end. Perfectly straight. Nobody holds it. Black ink linework with fine cross-hatching, muted watercolour, plain pure white background, no shadow, no text."
+  },
+  "j-delantera_s23": {
+   "tam": "768x1024",
+   "refs": [
+    "d-jinete-a_s23.jpg"
+   ],
+   "texto": "One single FRONT LEG of the black horse of the reference image drawn alone, seen exactly from the side, the horse faces LEFT: from the muscular shoulder at the top, straight down through the forearm, the knee, the cannon and the fetlock to the hoof, standing straight and vertical, thin wisps of black ink smoke at the fetlock. Only this one leg, no body. Black ink with fine cross-hatching, muted watercolour, plain pure white background, no ground, no text."
+  },
+  "j-trasera_s23": {
+   "tam": "768x1024",
+   "refs": [
+    "d-jinete-a_s23.jpg"
+   ],
+   "texto": "One single HIND LEG of the black horse of the reference image drawn alone, seen exactly from the side, the horse faces LEFT: from the round haunch at the top down through the thigh, the angular hock pointing backwards to the right, the cannon and the fetlock to the hoof, thin wisps of black ink smoke at the fetlock. Only this one leg, no body. Black ink with fine cross-hatching, muted watercolour, plain pure white background, no ground, no text."
+  }
+ },
+ "no elegidos (La Campanera, El Coro, El del Entierro, El Fusionado, El Ahogado, El de la Soga)": {
+  "d-lamento-c_s11": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE CHOIR: exactly THREE bald pale heads growing side by side and at three different heights out of ONE single tall bone-white burial shroud, like three singers wrapped together in the same sheet. Each head has no eyes and no nose, only one wide open black round singing mouth. The shroud is stitched down the front with black thread, long, torn at the bottom, dissolving into black ink; two thin grey-blue hands hold it closed at the chest. Three ribbons of violet ink rise from the three mouths and braid together above. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-jinete-b_s11": {
+   "tam": "1280x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE FUNERAL RIDER: a gaunt faceless grey-blue rider wrapped in torn burial cloth with a ragged hood, riding a skeletal starving horse, ribs and bones showing, its head covered by a plain riveted iron face plate, flat, with no spike, no horn and no hat. The horse wears a long ragged black funeral caparison down to the knees with faded violet trim. The rider raises a great long-handled two-handed axe above the shoulder, its big iron head clearly visible. Horse and rider complete, side view. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-jinete-c_s11": {
+   "tam": "1280x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE FUSED ONE: a nightmare CENTAUR. There is NO horse head and NO horse neck anywhere: where the horse's neck should begin, the naked grey-blue torso of a faceless man grows straight up out of the horse's shoulders, waist merged into the hide with black stitches. The body behind is a huge gaunt grey-blue horse with four legs and a black tail of ink. Broken iron harness and chains, a torn dark cloth around the waist. With both arms he carries ONE single enormous rusted iron ploughshare blade on a thick pole, pointing forward to the left. Whole creature complete, side view. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-espectro-a_s11": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE DROWNED: a gaunt drowned man, smooth blank face half hidden by long wet black hair, soaked rags dripping black water, bent forward. He is sunk to the KNEES in a small round black puddle of ink, climbing out of it. A rusted iron well chain is wrapped around the right forearm, and from the hand hangs, at the end of the chain, a big iron GRAPPLING HOOK with three curved prongs. No bucket. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-espectro-b_s11": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE CRAWLER: a horribly thin creature with arms and legs twice as long as a man's, moving on all fours low to the floor like a spider, elbows and knees bent higher than its back, spine and ribs showing. A soaked black hood covers the head, under it only a smooth blank pale face turned to the left. A thick old well rope is coiled around neck and waist and trails behind. A short curved rusted sickle is tied with rope to each hand. Black water drips from elbows and spine. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  },
+  "d-lamento-b_s11": {
+   "tam": "1024x1024",
+   "refs": [
+    "errante"
+   ],
+   "texto": "A new enemy concept for a dark fantasy game. It belongs to the same army as the ghost of the reference image, the Erased: grey-blue drowned skin, a completely smooth BLANK face with no eyes, nose or mouth, ragged dark cloth, thin wisps of black ink smoke trailing from the body. Same drawing style as the reference: black ink linework with fine cross-hatching and loose muted watercolour washes. It is a DIFFERENT creature from the reference, never a copy of it. THE BELL-RINGER: a bent old mourner in heavy pale-grey mourning robes and a wide black hood over the smooth blank face. In the raised front hand, held by a short wooden handle at the TOP, a big cracked bronze HAND BELL hanging with its open mouth DOWN, clapper visible; thin violet ink rings spread around the bell. On the back a tall wooden frame, like a peddler's rack, with two rows of small cracked bronze funeral bells hanging, all with their mouths down. Standing still, three-quarter view facing LEFT, strong clear silhouette that can be recognised at a small size. One single subject, full body with margin on every side, on a plain pure white background: no ground, no shadow, no scenery, no text, no letters, no frame."
+  }
+ }
+}

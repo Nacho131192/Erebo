@@ -20,7 +20,7 @@ function marcas(est,X){const N=est.nuevo;if(!N)return;const{c,k,KY,ox,oy,t,py,ix
  /* quién va a pegar: el filo del golpe en rojo, creciendo, y una gota sobre su cabeza */
  for(const a of est.avisos){const e=a.de;if(!e||e.muerto||!dentro(a.x,a.y))continue;const p=1-Math.max(0,a.t)/a.dura;SUELO();c.strokeStyle=ROJO;c.globalAlpha=.45+.5*p;c.lineWidth=(3+4*p)*g;c.beginPath();
   if(a.forma==="raya"){const ux=Math.cos(a.ang),uy=Math.sin(a.ang),L=a.largo*p,w=a.ancho/2;for(const s of[-1,1]){c.moveTo(a.x-uy*w*s,a.y+ux*w*s);c.lineTo(a.x-uy*w*s+ux*L,a.y+ux*w*s+uy*L)}}
-  else c.arc(a.x,a.y,a.r,a.ang-a.medio*p,a.ang+a.medio*p);c.stroke();
+  else if(a.forma==="circulo")c.arc(a.x,a.y,a.r,-Math.PI/2,-Math.PI/2+TAU*p);else c.arc(a.x,a.y,a.r,a.ang-a.medio*p,a.ang+a.medio*p);c.stroke();
   const z=(.8+.5*p)*g;en(ix(e),iy(e),86*(e.esc||1));c.scale(z,z);c.globalAlpha=1;c.fillStyle=ROJO;c.strokeStyle=PAPEL;c.lineWidth=2.5;c.beginPath();c.moveTo(0,8);c.quadraticCurveTo(-8,-1,-6,-7);c.arc(0,-8,6.2,Math.PI*.95,Math.PI*2.05);c.quadraticCurveTo(8,-1,0,8);c.closePath();c.stroke();c.fill()}
  /* las marcas del quiebre y lo que le queda de estar vendido */
  for(const e of est.borrados){if(e.muerto||e.nace>0)continue;const Q=RTN.quiebreDe(e);if(!Q||!dentro(e.x,e.y))continue;const x=ix(e),y=iy(e);

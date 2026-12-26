@@ -23,11 +23,11 @@ const suceso=(est,k,o)=>{if(est.nuevo)est.nuevo.ev.push(Object.assign({k},o||{})
 /* ---------- arranque e interruptor ---------- */
 function inicia(est){est.nuevo=null;if(est.opc&&est.opc.combate==="asistido")pon(est,true)}
 function pon(est,si){const h=est.heroe;if(!!est.nuevo===!!si||!h)return;
- if(si){est.nuevo={auto:false,ev:[],zonas:[],trazos:[],cam:0,tDano:-9,cuenta:{fuertes:0,justas:0,quiebres:0,esquivas:0,golpes:0},lanz0:h.lanz||0};
+ if(si){est.nuevo={auto:false,ev:[],zonas:[],trazos:[],cam:0,tDano:-9,sale:{},cuenta:{fuertes:0,justas:0,quiebres:0,esquivas:0,golpes:0},lanz0:h.lanz||0};
   h.esqN=cargas(est);h.esqR=0;h.esqT=h.rueda=0;h.bufE=0;h.ritmo=0;h.justa=0;h.estela=[];h.angMov=h.ang;h.lanz=0}
  else{const N=est.nuevo;h.lanz=N.lanz0;h.kCam=1;h.rueda=h.esqT=0;h.estela=[];
   est.avisos=(est.avisos||[]).filter(a=>!a.de);
-  for(const b of est.borrados){b.prep=0;b.av=null;b.pega=0;b.guarda=0;b.roto=0;b.marcas=0;if(b.kNv>1){b.hp/=b.kNv;b.hpMax/=b.kNv;b.kNv=0}}
+  for(const b of est.borrados){RTES.limpia(b);b.prep=0;b.av=null;b.pega=0;b.guarda=0;b.roto=0;b.marcas=0;if(b.kNv>1){b.hp/=b.kNv;b.hpMax/=b.kNv;b.kNv=0}}
   est.nuevo=null}}
 const cargas=est=>K().esquiva.cargas+hayDon(est,"doble");
 /* cada cuántos golpes sale el fuerte (el don «Compás roto» lo baja en uno) */
@@ -53,7 +53,7 @@ const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.
 const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
 /* el turno de un Borrado (rt-combate.js, enemigos). Devuelve true si el motor debe seguir con él: porque pega ahora (e.pega) o porque el héroe
    está lejos (y entonces mira si tiene a mano a la aliada) */
-function turno(est,e,dt){const h=est.heroe;
+function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(est,e,dt);   /* los tres de rt-especiales.js van a lo suyo */
  if(e.prep>0){e.prep-=dt;if(e.prep>0)return false;e.prep=0;const A=e.av;e.av=null;if(!A)return false;
   if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
   if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(e.tipo!=="tirador")RTC.son(est,"zarpazo",e.x,e.y);return false}
@@ -70,16 +70,16 @@ function turno(est,e,dt){const h=est.heroe;
 /* con aviso pegan más fuerte, porque se pueden evitar */
 const fuerza=(est,e)=>est.nuevo?(K().fuerza[e.tipo]||K().fuerza.errante)*(est.brecha?K().fuerzaBrecha:1):1;
 /* el tirador guarda la distancia: se acerca, se aleja o se mueve de lado. Devuelve [x, y, parte de su velocidad] */
-function mueve(est,e,dh,ux,uy){const T=K().tirador;if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
+function mueve(est,e,dh,ux,uy){if(RTES.es(e.tipo))return RTES.mueve(est,e,dh,ux,uy);const T=K().tirador;if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
  const s=(Math.floor(est.t/2.4)+e.sem)%2?1:-1;return[-uy*s,ux*s,.5]}
 /* parte de los Errantes que llegan son tiradores (RTI.crea). Nunca más de unos cuantos vivos; en la primera zona, uno y no al principio */
-function tipo(est,t){const N=est.nuevo,T=K().tirador;if(!N||t!=="errante"||est.sinTiradores)return t;
+function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t!=="errante"||est.sinTiradores)return t;
  const g=est.brecha?Math.floor((est.brecha.L||0)/3):(est.ruta?est.ruta.amenaza||0:0);if(est.brecha&&(est.brecha.L||0)<T.oleada)return t;
  let n=0;for(const b of est.borrados)if(b.tipo==="tirador"&&!b.muerto)n++;
  if(n>=Math.min(T.tope,1+g)||(!est.brecha&&!g&&est.t<T.desde))return t;
  return est.azar()<T.parte+T.masParte*g?"tirador":t}
 /* los más próximos se acercan del todo; los demás esperan alrededor */
-function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||b.tipo==="tirador")continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
+function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||b.tipo==="tirador"||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
  const n=K().cerca;if(L.length<=n)return;L.sort((a,b)=>a.dh-b.dh);for(let i=n;i<L.length;i++)L[i].guarda=46+(L[i].sem%5)*14}
 /* ---------- quiebre ---------- */
 const quiebreDe=e=>{const Q=K().quiebre;return e.jefe?Q.heraldo:e.elite||/mayor/.test(e.nombre||"")?Q.mayor:Q[e.tipo]||null};
@@ -96,7 +96,7 @@ function golpe(est,w,B){const h=est.heroe,luz=!!w.alc&&w.n===RTB.LUZ.n;if(!B||!B
  h.ritmo++;return k>1?{k,fuerte:0,atrav:0}:null}
 /* un golpe fuerte ha dado: R = Map(enemigo -> cuenta). Poder o recarga una vez por golpe; marca de quiebre a cada uno */
 function alDar(est,F,R){const h=est.heroe,N=est.nuevo;if(!N||!F.fuerte)return;let cae=0,uno=null;
- R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else quiebra(est,e)});if(!uno)return;
+ R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);quiebra(est,e)}});if(!uno)return;
  if(cae&&hayDon(est,"cadena"))h.ritmo=cada(est)-1;
  if(F.dado)return;F.dado=1;
  if(h.pwMax>0){if(h.pw<h.pwMax){const g=K().fuerte.poder*(h.kPod||1);h.pw=Math.min(h.pwMax,h.pw+g);RTC.texto(est,h.x,h.y-h.r-26,"+"+RTR.fmt(g)+(h.rabia?" Rabia":h.ki?" Ki":" Poder"),"cura")}}
@@ -115,7 +115,7 @@ function esquiva(est,dt,ent){const h=est.heroe,E=K().esquiva,N=est.nuevo,max=car
  h.bufE=0;if(h.esqN===max)h.esqR=E.rec;h.esqN--;h.enraizado=0;   /* rodar arranca las raíces */
  let x=ent.x,y=ent.y;if(!x&&!y){const b=blanco(est);if(b){x=h.x-b.x;y=h.y-b.y}else{x=-Math.cos(h.ang);y=-Math.sin(h.ang)}}
  const l=Math.hypot(x,y)||1;h.rx=x/l;h.ry=y/l;h.rueda=E.dura;h.esqT=E.dura+E.gracia;h.tRueda=est.t;N.cuenta.esquivas++;RTC.fx(est,{tipo:"polvo",x:h.x,y:h.y,ux:h.rx,v:1,dura:.5});RTC.son(est,"tajo",h.x,h.y);suceso(est,"esquiva",{x:h.x,y:h.y,ux:h.rx,uy:h.ry});
- const L=est.avisos.filter(a=>a.t<=K().justa.t&&dentro(h,a));
+ const L=est.avisos.filter(a=>a.t<=K().justa.t&&dentro(h,a)).concat(RTES.roza(est).map(e=>({de:e})));   /* y la carga de un Jinete que está pasando */
  if(L.length){h.justa=1;N.cuenta.justas++;RTC.texto(est,h.x,h.y-h.r-26,"Esquiva justa","hab",1);RTC.son(est,"cumplido",h.x,h.y);suceso(est,"justa",{x:h.x,y:h.y});
   for(const e of new Set(L.map(a=>a.de||(est.jefe&&est.jefe.e)).filter(Boolean))){quiebra(est,e);
    if(hayDon(est,"espejo")&&!e.muerto){const dx=e.x-h.x,dy=e.y-h.y,q=Math.hypot(dx,dy)||1;RTC.hiere(est,e,K().dones.espejo*hayDon(est,"espejo"),dx/q,dy/q,2,1,1)}}}}
@@ -142,7 +142,7 @@ function paso(est,dt,ent,base){const N=est.nuevo,h=est.heroe;ent=ent||{};
  /* paso de camino: sin nadie despierto cerca, acelera poco a poco */
  let cerca=est.brecha||est.jefe&&est.jefe.estado==="lucha"||est.t-N.tDano<2;if(!cerca)for(const q of est.borrados)if(!q.muerto&&!q.dormido&&!q.huye&&Math.hypot(q.x-h.x,q.y-h.y)<K().camino.lejos){cerca=true;break}
  N.cam=cerca?0:N.cam+dt;h.kCam=1+K().camino.mas*lim((N.cam-K().camino.tras)/.6,0,1);
- const hp0=h.hp;base(est,dt,e);
+ const hp0=h.hp;base(est,dt,e);RTES.paso(est,dt);
  if(h.hp<hp0-.01){N.tDano=est.t;const d=hp0-h.hp;if(d>=1){N.cuenta.golpes++;suceso(est,"herido",{x:h.x,y:h.y,d,k:"herido",parte:d/h.hpMax})}}
  if(est.fin)return;
  rueda(est,dt);if(ang!=null&&b&&!b.muerto)h.ang=Math.atan2(b.y-h.y,b.x-h.x);

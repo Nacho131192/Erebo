@@ -138,7 +138,7 @@ function son(est,k,x,y){const S=est.son||(est.son=[]);if(S.length<48)S.push([k,x
 const texto=(est,x,y,txt,tono,grande)=>fx(est,{tipo:"num",x:x+(est.azar()-.5)*14,y:y-14,txt,tono,grande:grande?1:0,v:1,dura:.85});
 /* un enemigo recibe «her» golpes base (10 puntos cada uno), que pasan por su Defensa: «pen» puntos de Penetración le ignoran parte (Infinity = toda:
    daño que ya viene calculado, o que no la cuenta). k: cuánto más empuja (armas a dos manos). mul: multiplicador del árbol (rt-arbol.js) */
-function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Math.round(her*C.herida*(h&&h.kDan||1)*(mul||1)*reduce(defE(e),pen)*(e.roto>0?RTR.NUEVO.quiebre.k:1)*10)/10;e.hp-=dm;e.gol=.14;   /* Filo del recuerdo: kDan */
+function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Math.round(her*C.herida*(h&&h.kDan||1)*(mul||1)*reduce(defE(e),pen)*(e.roto>0?RTR.NUEVO.quiebre.k:1)*(e.canto>0?RTES.protege(est,e):1)*10)/10;e.hp-=dm;e.gol=.14;   /* Filo del recuerdo: kDan */
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){const kE=(k||1)*(h&&h.kEmp||1);e.x+=ux*C.empujon*kE/e.peso;e.y+=uy*C.empujon*kE/e.peso}   /* árbol · Peso del hacha: kEmp */
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>=2);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);
@@ -146,7 +146,7 @@ function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Mat
   {const Mp=(RTR.BORRADOS[e.tipo]||{}).mapa;if(Mp&&est.botin&&est.azar()<Mp.prob){est.botin.oro+=Mp.oro;texto(est,e.x,e.y-e.r-20,"Un mapa · +"+Mp.oro+" de oro","cura")}}   /* el cartógrafo borrado (misión 2) */   /* a veces suelta una carga de bomba */
   if(h&&h.eq&&h.eq.ausencia)h.ausT=RTR.EQUIPO.ausencia[1];   /* Colgante de la ausencia: Defensa de más un rato tras deshacer a un Borrado */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
-  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
+  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",de:e.tipo,x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
 function vecinos(est,e,max){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=[];if(max<1)return L;
  for(const o of est.borrados){if(o===e||o.nace>0||o.muerto)continue;if(Math.hypot(o.x-e.x,o.y-e.y)-o.r<=R){L.push(o);if(L.length>=max)break}}return L}

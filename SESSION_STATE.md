@@ -10,7 +10,8 @@
   2. Ver en movimiento el **tirador** y las **esquivas** de los doce héroes. El **Heraldo** ya está: rehecho (27 dibujos, `tools/heraldo/`) y aprobado el 26-12.
   3. Decidir si se fusiona con `main`.
   4. Los dos PDF de OPR en un repositorio público: quitarlos y limpiar el historial, o hacer privado el repositorio.
-- **Siguiente en el plan:** equilibrio de los doce héroes (A11), tres enemigos nuevos (A9), misiones 3 a 6 (A10).
+- **Tres enemigos nuevos en el juego (26-12):** Lamento de Varek, Espectro del Pozo y Jinete del Vacío (`rt-especiales.js`; nota en `docs/notas/combate-asistido.md`). Nacho eligió los diseños y vio el GIF. Falta que los juegue.
+- **Siguiente en el plan:** equilibrio de los doce héroes (A11) y misiones 3 a 6 (A10).
 
 ## Pendiente de antes, sigue vivo
 - **Equilibrio (Nacho, 11-12-2026: «no olvidar bajo ningún concepto»):** velocidad de ataque y de movimiento, daño y vida de todos los enemigos y del Heraldo (`RTR.BORRADOS`, `RTR.COMBATE`, `RTR.JEFES`, `RTR.BRECHA`), y si se alcanza la oleada XL. Con el combate asistido, además, `RTR.NUEVO`.

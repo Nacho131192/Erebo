@@ -50,7 +50,7 @@ Estado: ✅ hecho en esta rama · ⬜ pendiente · 🧑 depende de Nacho.
 | A6 | Siete dones que cambian cómo se juega | C1 | Se combinan entre sí | ✅ |
 | A7 | Mando en la partida y en los menús | — | Humo «mando»; después, con un mando de verdad | ✅ · ⬜ mando real |
 | A8 | Pruebas en un comando, humo en navegador y GitHub pasándolas | — | Verde en cada subida | ✅ |
-| A9 | Tres enemigos más con papeles distintos (el que protege, el que invoca, el que se lanza) | C5 | Cada uno obliga a jugar de otra manera | ⬜ |
+| A9 | Tres enemigos más con papeles distintos: el Lamento (protege), el Espectro (embosca) y el Jinete (carga) | C5 | Cada uno obliga a jugar de otra manera | ✅ 26-12 en el juego, con pruebas · 🧑 falta jugarlos |
 | A10 | Misiones 3 a 6 | C5, A9 | Campaña completa de principio a fin | ⬜ |
 | A11 | Equilibrio de los doce héroes con el combate asistido | C5 | Simulador y partidas reales de acuerdo | ⬜ |
 | A12 | Cuentas: límite de altas, recuperar contraseña y aviso de contraseñas filtradas | — | Los avisos de Supabase a cero | ⬜ 🧑 toca el servidor en uso |
@@ -68,7 +68,7 @@ Estado: ✅ hecho en esta rama · ⬜ pendiente · 🧑 depende de Nacho.
 | M7 | Paquete para Steam (Electron, gratis) y prueba en Steam Deck | A7, A10 | Se instala y guarda en su sitio | ⬜ |
 | M8 | Cuatro herramientas que ya no funcionan (`tools/traducciones.py`, `equipo.py`, `ficha-mision-laminas.py`, `razas-laminas.py`) | — | Decidir si se borran | 🧑 |
 
-**Orden recomendado:** C5 → A11 → A9 → A10 → M7. Lo demás, entre medias. **No más nodos de árbol ni más equipo hasta tener A9 y A10**: hoy sobran habilidades y faltan enemigos contra los que usarlas.
+**Orden recomendado:** C5 → A11 → A10 → M7. Lo demás, entre medias. **No más nodos de árbol ni más equipo hasta tener A9 y A10**: hoy sobran habilidades y faltan enemigos contra los que usarlas.
 
 ## 3. Decisiones tomadas sin preguntar
 

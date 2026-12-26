@@ -64,7 +64,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
 const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"],
  /* hojas con su propia rejilla (tools/monta-combate.py), mirando a la izquierda: celda, punto de apoyo y cuánto mide la figura en la hoja */
- HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9}},
+ HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9},...RTPE.HOJAS},   /* las de los tres nuevos: rt-pintura-especiales.js */
  ESQ_FIG=["paladin","orco","enana","saurio","elfa","rata","druida","mago","demonio","brujo","cuervo","forjado"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
@@ -96,9 +96,9 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
   for(const o of m.objetivos||[]){if(o.asp==="estandarte"){pon(o.piezaE||"estandarte");pon("mastil")}for(const p of[o.pieza,o.piezaHecha].concat(o.piezas||[]))if(p){pon(OBJ_P[p]?p:null);pon(OBJ_P[p]&&OBJ_P[p][1])}}
   for(const k in m.encargos||{})if(ENC[k])pon(ENC[k][0]);const t=JSON.stringify([m.oleadas,m.guardias,m.objetivos,m.apariciones,m.portador]);
   for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");
-  if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja")}
+  if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja");for(const k of op&&op.trio||[])pon(k+"-hoja")}
  return[...S]}
-function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"]);for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
+function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"],Object.keys(RTPE.HOJAS));for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
  sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
 /* al entrar en el pueblo: lo de siempre y, detrás, el decorado, los enemigos y las figuras de la compañía, para que la salida no espere. Con «ahorro de datos» en el navegador, solo lo de siempre */
 function adelanta(heroes){if(estado!==0)return;const poco=navigator.connection&&navigator.connection.saveData;prepara(null,poco?{soloBase:1}:null);if(!poco)for(const f of new Set((heroes||[]).map(figDe)))pideFig(f)}
@@ -129,8 +129,8 @@ function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* una celda de una hoja con rejilla propia (el tirador y el Heraldo). «claro»: la silueta clara del destello al recibir un golpe, hecha la primera vez */
 const CLARO={};
-function celdaM(hoja,col,x,y,alto,esp,alfa,destello){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
- conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
+function celdaM(hoja,col,x,y,alto,esp,alfa,destello,plana){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
+ if(plana){c.save();if(alfa!=null)c.globalAlpha=alfa;pon(I);c.restore()}else conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
 /* LOS DOCE HÉROES DE NACHO (2026-12-09: diez y, el mismo día, el bardo y el guerrero; antes solo el paladín, 2026-12-07, y el brujo de los Elfos oscuros, 2026-12-04).
@@ -195,7 +195,9 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
    2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
    3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
-function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k])};   /* lo que se le presta a rt-pintura-especiales.js */
+function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
+ if(est&&est.nuevo&&RTES.es(b.tipo)&&RTPE.figura(est,b,x,y,t,al,PE))return;
  /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
  const v=Math.hypot(b.x-b.px,b.y-b.py)*30,dt=b.dT==null?0:Math.max(0,Math.min(.2,t-b.dT));b.dT=t;
  if(b.dV==null){b.dV=v;b.dPaso=b.sem*7}else if(dt>0){b.dV+=(v-b.dV)*(1-Math.exp(-dt*8));b.dPaso+=v*dt/(20*(b.esc||1))}
@@ -400,7 +402,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
-  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:by,f:()=>borrado(b,bx,py(by),t)})}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else L.push({y:RTPE.mancha(b)?-1e9:by,f:()=>borrado(b,bx,py(by),t,est)})}
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
@@ -437,7 +439,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8)L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1),kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
  if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo,x=ix(AL),y=py(iy(AL))-118,f=22;c.save();c.font="italic "+f+"px Georgia,serif";
@@ -457,7 +459,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  /* 5 · el borde oscuro y las flechas, anclados a la pantalla */
  const PX={c,cv,k,KY,ox,oy,ojo,vw,vh,t,py,ix,iy,SUELO,DERECHO,OPC,ROJO,I,esc:X.esc,dpr:X.dpr};
  if(typeof RTL!=="undefined")RTL.pinta(est,PX);        /* luces y ambiente (rt-luz.js) */
- if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
+ if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
 return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */

@@ -33,6 +33,7 @@ const GUSTO =["dan", "atq", "eco", "vel", "ac", "vida", "piel", "esq", "regen", 
 function una(H, semilla) {
   M.RTBR.prepara({heraldoOff: 99999});
   const e = M.partida({semilla, mapa: "brecha", combate: ASIS ? "asistido" : "", ficha: M.heroe({nivel: H.nivel, nvA: H.nivel - 1, sk: [{g: "equipo", n: "Arco", k: H.k}]})});
+  if (process.argv.includes("--sin-especiales")) e.sinEspeciales = 1;   /* sin Lamento, Jinete ni Espectro, para comparar */
   const h = e.heroe, b = e.mapa.brecha, cx = b.hoguera[0], cy = b.hoguera[1]; let giro = 1, tGiro = 0;
   while (!e.fin && e.t < TOPE) {
     if (e.dones && e.dones.oferta) { const o = e.dones.oferta; M.RTO.elige(e, GUSTO.find(g => o.includes(g)) || o[0]); }

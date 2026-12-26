@@ -14,7 +14,10 @@ const L=[
  {si:e=>e.bajas>4&&(e.heroe.hab||[]).some(s=>s.cd<=0&&(s.d.coste||0)<=e.heroe.pw)&&e.borrados.filter(q=>!q.muerto&&cerca(e,q,320)).length>2,txt:()=>"Tienes una habilidad lista. Pulsa "+hab()+". Los golpes fuertes te la devuelven antes.",no:(e,m)=>(e.heroe.hab||[]).some(s=>s.cd>0)},
  {si:e=>!!e.heroe.justa,txt:()=>b("Esquiva justa")+": saliste en el último instante. Tu siguiente golpe hace el doble.",seg:4},
  {si:e=>e.borrados.some(q=>!q.muerto&&!q.jefe&&RTN.quiebreDe(q)&&cerca(e,q,420)),txt:()=>"Ese aguanta mucho. Los golpes fuertes le dejan marcas: cuando se llenan, "+b("se quiebra")+" y queda vendido.",no:(e,m)=>e.nuevo.cuenta.quiebres>m.qui,seg:9},
- {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="tirador"),txt:()=>"Un "+b("tirador")+". Sal de la raya antes de que dispare y ve a por él.",seg:6}];
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="tirador"),txt:()=>"Un "+b("tirador")+". Sal de la raya antes de que dispare y ve a por él.",seg:6},
+ {si:e=>e.borrados.some(q=>q.tipo==="lamento"&&q.canta>0&&cerca(e,q,460)),txt:()=>"Alguien "+b("canta")+". Mientras dure, los de su círculo aguantan mucho más. Ve primero a por ella; un golpe fuerte la calla.",no:e=>!e.borrados.some(q=>q.tipo==="lamento"),seg:9},
+ {si:e=>e.borrados.some(q=>q.tipo==="espectro"&&q.fase===2&&cerca(e,q,420)),txt:()=>"Va por debajo del suelo. Sigue la "+b("mancha")+": saldrá a tu espalda. Apártate del círculo y dale mientras se recupera.",seg:9},
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="jinete"),txt:()=>"Un "+b("Jinete")+" va a cargar por esa raya. Si acaba en un muro (la barra dorada), se estrella y queda vendido.",seg:9}];
 let m={};
 function mira(est){if(!est.nuevo||est.fin||V===(1<<L.length)-1&&!ya)return;if(est!==est0){est0=est;ya=null;libre=0;m={anda:0};RTU.consejo(null)}
  if(est.heroe.mov>.4)m.anda+=1/30;

@@ -88,7 +88,7 @@ function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}ca
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit();cargaArte()}
 /* 2026-12-26: la partida espera a que estén las láminas de este mapa, con su hoja de carga. Si alguna imprescindible no llega, se sigue con los dibujos de reserva */
 let relC=0;
-function cargaArte(){clearInterval(relC);const e=RT.est();if(!e)return;const br=!!e.mapa.brecha;RTP.prepara(e.mapa,{nuevo:!!e.nuevo});if(br)RTPB.pide();
+function cargaArte(){clearInterval(relC);const e=RT.est();if(!e)return;const br=!!e.mapa.brecha;RTP.prepara(e.mapa,{nuevo:!!e.nuevo,trio:RTES.posibles(e)});if(br)RTPB.pide();
  const lista=()=>{const a=RTP.estado().estado,b=br?RTPB.estado().estado:2;return(a===2||a===3)&&(b===2||b===3)};if(lista()){RT.pinta();return}
  RT.pausa("carga");RTU.carga(0);
  relC=setInterval(()=>{if(RT.est()!==e){clearInterval(relC);RTU.carga(null);return}RTU.carga(RTP.carga());if(!lista())return;clearInterval(relC);RTU.carga(null);RT.pinta();

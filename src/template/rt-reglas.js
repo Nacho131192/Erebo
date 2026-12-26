@@ -47,6 +47,11 @@ const RTR={
   "bestia-raiz":{nombre:"Bestia de raíz",     id:"B23",vida:45,ataque:5,defensa:10,velAtq:.5,cuerpo:10,dist:0,vel:60,radio:24,esc:1.4,peso:5,asp:"borrado:mayor",rg:{enraiza:1}},
   /* combate asistido (rt-nuevo.js): un Errante que guarda la distancia y dispara. Con el combate clásico no aparece */
   tirador:  {nombre:"Tirador borrado",        id:"B24",vida:14,ataque:2,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:140,radio:14,esc:1,  peso:1, asp:"borrado:prueba",rg:{}},
+  /* LOS TRES QUE OBLIGAN A PENSAR (2026-12-26, rt-especiales.js; solo con el combate asistido). Lamento: no ataca, protege. Jinete: carga en línea recta.
+     Espectro: va bajo tierra (vel no se usa en la superficie: no anda) */
+  lamento:  {nombre:"Lamento de Varek",       id:"B15",vida:20,ataque:0,defensa:0,velAtq:.3,cuerpo:8,dist:0,vel:125,radio:14,esc:1.15,peso:1.4,asp:"borrado:prueba",rg:{}},
+  jinete:   {nombre:"Jinete del Vacío",       id:"B12",vida:44,ataque:6,defensa:8,velAtq:.3,cuerpo:8,dist:0,vel:128,radio:24,esc:1.55,peso:7, asp:"borrado:mayor",rg:{}},
+  espectro: {nombre:"Espectro del Pozo",      id:"B13",vida:18,ataque:4,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:60, radio:18,esc:1.2, peso:9, asp:"borrado:prueba",rg:{}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
  /* el portador del corazón (misión 2): escolta al salir · Errantes que llama al perder un tercio y dos tercios · raíces: cada cuántos segundos, cuánto
@@ -337,14 +342,22 @@ HERALDO_PINTADO:true,
   esquiva:{cargas:1,rec:1.2,dist:150,dura:.18,gracia:.07,guarda:.15},   /* rec: segundos por carga · dist: lo que avanza · gracia: intocable un poco más de lo que dura · guarda: la pulsación hecha un poco antes de tiempo no se pierde */
   justa:{t:.14,k:2},              /* al golpe le queda esto o menos para caer · el siguiente golpe del héroe hace × k */
   fuerte:{cada:3,k:2,arco:210,mas:5,emp:3,atraviesa:4,poder:1,recarga:1.5},   /* mas: enemigos de más que barre · poder: lo que devuelve · recarga: lo que quita a quien no usa Poder */
-  quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],mayor:[3,2.6],heraldo:[4,3],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
-  vida:{capataz:2.2,"bestia-raiz":1.6,mayor:1.5},   /* aguantan más, para que dé tiempo a quebrarlos */
+  quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],jinete:[3,2.6],mayor:[3,2.6],heraldo:[4,3],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
+  vida:{capataz:2.2,"bestia-raiz":1.6,mayor:1.5,jinete:1.4,lamento:1.3,espectro:1.4},   /* aguantan más, para que dé tiempo a quebrarlos */
   aviso:{errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
    capataz:{t:.75,r:132,arco:140,cerca:44},"bestia-raiz":{t:.8,r:126,arco:150,cerca:40}},   /* t: segundos de aviso · cerca: a qué distancia del héroe empieza a prepararlo */
-  fuerza:{errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5},   /* con aviso pegan más fuerte: se pueden evitar */
+  fuerza:{errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
   fuerzaBrecha:.55,               /* en la Brecha el daño ya crece con cada oleada: medido con tools/sim-brecha.mjs --asistido, para que dure lo mismo que con el clásico */
   aLaVez:4,cerca:6,               /* cuántos preparan golpe a la vez · cuántos se acercan del todo (el resto espera alrededor) */
   tirador:{t:.85,largo:560,ancho:38,alcance:470,lejos:430,corta:330,juntos:2,parte:.12,masParte:.03,tope:5,desde:45,oleada:3},
+  /* los tres nuevos (rt-especiales.js). amenaza / oleada: desde cuándo salen · primero, cada: segundos hasta el primero de la zona y entre uno y otro
+     lamento · r: círculo del canto · protege: parte del daño que les entra · dura, descansa, mudo (si la callan) · corta, lejos: distancia que guarda
+     jinete · aviso, largo, ancho, vel de la carga · alcance, minimo: desde qué distancia carga · espera entre cargas · vendido: si se estrella
+     espectro · hunde, vel y minimo bajo tierra · cerca: a qué distancia sale · aviso, r del golpe · fuera: lo que se queda después */
+  trio:{
+   lamento:{amenaza:1,oleada:4,primero:18,cada:38,r:340,protege:.4,dura:5,descansa:3.2,mudo:4.5,entra:1.2,alcance:560,corta:190,lejos:290},
+   espectro:{amenaza:2,oleada:6,primero:16,cada:36,entra:1.3,hunde:.45,vel:330,minimo:.8,tope:2.6,cerca:58,aviso:.85,r:92,fuera:2.1},
+   jinete:{amenaza:3,oleada:8,primero:20,cada:45,aviso:1.15,largo:640,ancho:76,vel:620,alcance:560,minimo:150,corta:250,lejos:480,morro:62,roce:8,empuja:46,frena:.55,espera:3.4,vendido:3}},
   camino:{mas:.35,lejos:650,tras:1},   /* paso de camino: cuánto más deprisa, a qué distancia tiene que estar todo el mundo y cuánto tarda en arrancar */
   dones:{estela:[.35,26,2.2],onda:[110,.6],siega:.1,espejo:2}
  },
