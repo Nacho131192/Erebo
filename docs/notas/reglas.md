@@ -4,7 +4,7 @@
 
 ## 3. Reglas de OPR que usa la campaña (Campaign Builder v2.1.0 + reglamento en español)
 
-Los dos PDFs están en `docs/`: **`Core Rules v2.1.0.pdf`** y **`Campaign Builder v2.1.0.pdf`** (en inglés; se leen con la herramienta Read, sin `pages`, porque no hay poppler). Resumen de lo que se aplicó:
+Los dos PDF oficiales (Core Rules v2.1.0 y Campaign Builder v2.1.0, en inglés) **ya no están en el repositorio** desde el 26-12-2026: es público y llevan «All Rights Reserved». Si hace falta consultarlos, pedírselos a Nacho; no volver a subirlos. Resumen de lo que se aplicó:
 - Los **héroes actúan primero**; la **IA** activa sus unidades empezando por la más cercana.
 - **Alertness**: +1 al final de cada ronda, **+2 si no queda ningún enemigo en la mesa**. A **6** entran **refuerzos** y vuelve a 0.
 - **Centinelas**: se despliegan al empezar en el **centro de un cuadrante al azar** (un dado por unidad: 1-4 ese cuadrante, 5-6 elige el jugador).

@@ -24,8 +24,7 @@
 ```
 CLAUDE.md                      este archivo
 docs/mision-1.md               texto completo de la misión (fuente de verdad)
-docs/Core Rules v2.1.0.pdf     reglamento oficial (inglés)
-docs/Campaign Builder v2.1.0.pdf  generador de campañas oficial (inglés)
+(los dos PDF oficiales de OPR se quitaron el 26-12-2026)
 src/template/tablero.js/.css   tablero virtual (prototipo)
 docs/heroes-campana.md  clases, habilidades, niveles, tienda y hechizos de el juego base
                                (datos del creador de héroes traducidos al español, 2026-11-18; consulta)

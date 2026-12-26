@@ -9,3 +9,6 @@ assets/borradores/
 node_modules/
 package-lock.json
 capturas/
+# Reglamentos oficiales de OPR: con todos los derechos reservados, no se suben (el repositorio es público)
+docs/Core Rules*.pdf
+docs/Campaign Builder*.pdf

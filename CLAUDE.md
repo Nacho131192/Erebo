@@ -44,7 +44,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Niveles de héroe (XP y mejoras, 1-30) | `docs/niveles-heroes.md` |
 | Héroes, clases, hechizos | `docs/heroes-campana-indice.md` (índice) → `docs/heroes-campana.md` |
 | Ejército de los Borrados | `docs/ejercito-borrados-es.md`, `docs/glosario-borrados.md` |
-| Reglamento oficial | `docs/Core Rules v2.1.0.pdf`, `docs/Campaign Builder v2.1.0.pdf` |
+| Reglamento oficial de OPR | No está en el repositorio (es público y los PDF son «All Rights Reserved»): Nacho los tiene aparte. Resumen propio en `docs/notas/reglas.md` |
 | Hoja de ruta (roguelite hasta Steam, fases 0-14; rehecha el 2026-12-05 con la auditoría) | `docs/seguimiento/hoja-de-ruta.json` → `py tools/seguimiento.py` (PDF con casillas). Original: `docs/hoja-de-ruta-erebo.pdf` |
 | **Plan en marcha** (auditoría del 26-12-2026) | `AUDIT_AAA_PLAN.md` · motor: `docs/motor-decision-2026-12.md` |
 | Auditoría roguelike y estudio de mercado | `docs/auditoria-roguelike.md` · estudio en `docs/estudio-roguelike/` (leer antes su `Briefing…md`) |

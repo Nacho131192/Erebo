@@ -8,7 +8,7 @@
 - **Falta Nacho:**
   1. Jugarlo (diez partidas) y decir qué falla.
   2. Ver en movimiento el **tirador** y las **esquivas** de los doce héroes. El **Heraldo** ya está: rehecho (27 dibujos, `tools/heraldo/`) y aprobado el 26-12.
-  3. Los dos PDF de OPR en un repositorio público: quitarlos y limpiar el historial, o hacer privado el repositorio.
+  3. Los dos PDF de OPR se quitaron de `main` el 26-12-2026 (Nacho). Siguen en el historial y en las tres ramas viejas; borrarlos también de ahí obliga a reescribir el historial y volver a clonar: decisión de Nacho.
 - **Tres enemigos nuevos en el juego (26-12):** Lamento de Varek, Espectro del Pozo y Jinete del Vacío (`rt-especiales.js`; nota en `docs/notas/combate-asistido.md`). Nacho eligió los diseños y vio el GIF. Falta que los juegue.
 - **Siguiente en el plan:** equilibrio de los doce héroes (A11) y misiones 3 a 6 (A10).
 
