@@ -4,6 +4,8 @@ Son bocetos: van a assets/pruebas/combate/, que NO se sube. Después, tools/mont
 Modelo: flux.2-klein-4b (0,005 pollen por imagen, unas 40 imágenes: 0,2 pollen). Hace falta Pillow y la clave de Pollinations en POLLINATIONS_API_KEY.
 Las semillas son las elegidas; con otra sale otra versión.   Uso:  py tools/pinta-combate.py [heraldo|tirador|esquiva|efectos]   (sin nada, todo)
 
+Del Heraldo, estas láminas ya solo sirven de referencia: su hoja sale de tools/heraldo/.
+
 LO APRENDIDO
   · «Andar» sin más da una figura que se desliza. Para el Heraldo, decir qué hace cada pierna; para el tirador, además, darle como primera referencia la
     silueta gris del Errante en ese mismo paso (sus piernas ya andan bien) y como segunda el concepto del tirador.

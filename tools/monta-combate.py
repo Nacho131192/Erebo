@@ -1,9 +1,9 @@
-"""Monta las hojas pintadas del combate asistido (2026-12-26): el Heraldo, el tirador, la esquiva de los doce héroes y las pinceladas de efecto.
+"""Monta las hojas pintadas del combate asistido (2026-12-26): el tirador, la esquiva de los doce héroes y las pinceladas de efecto.
+
+(El Heraldo se monta aparte desde el mismo día: tools/heraldo/.)
 
 Entrada: láminas sueltas sobre papel blanco, pintadas con Pollinations (flux.2-klein-4b; tools/pinta-combate.py). Son bocetos: van a
 assets/pruebas/combate/ y NO se suben. Salida, lo único que va al juego:
-  src/img/rt/heraldo-hoja.png            14 celdas de 540 x 520, mirando a la IZQUIERDA:
-      0-2 reposo · 3-6 anda · 7 alza la hoz · 8 siega · 9 remata · 10 conjura · 11 Silencio · 12-13 quebrado
   src/img/rt/tirador-hoja.png            8 celdas de 400 x 528, mirando a la IZQUIERDA: 0 quieto · 1-4 anda · 5 tensa · 6 suelta · 7 baja el arco
   src/img/rt/heroes/esquiva.png          12 celdas de 390 x 264 (el orden de ESQ_FIG en rt-pintura.js), mirando a la DERECHA
   src/img/rt/ef-tajo.png · ef-estallido.png · ef-bruma.png   pinceladas (negro con transparencia)
@@ -79,12 +79,6 @@ def coloca(hoja, im, col, cw, ch, escala, pie_x, pie_y, apoyo=None):
 
 
 # lámina · blancos encerrados que hay que vaciar (puntos dentro, en la lámina original) · apoyo (x de los pies) · aumento para que el cuerpo mida siempre igual
-HERALDO = [("a-reposo_s11", [(405, 547), (617, 414)], 560, 1), ("b-reposo2_s11", [(411, 553), (613, 426)], 560, 1), ("b-reposo2_s29", [(377, 545), (619, 439)], 570, 1),
-           ("k-paso1_s23", [(391, 557), (605, 431)], 570, 1.02), ("k-paso2_s23", [(405, 555), (612, 423)], 560, 1), ("k-paso3_s23", [(409, 555), (608, 423)], 570, 1), ("k-paso4_s23", [(421, 554), (607, 425)], 560, 1),
-           ("e-alza_s29", [(511, 350)], 640, 1.16), ("m-hoz2_s11", [(666, 835)], 690, 1.1), ("m-hoz3_s11", [(833, 832), (632, 837), (713, 840)], 680, 1),
-           ("h-conjura_s29", [(706, 438), (228, 169), (819, 676)], 600, 1.02), ("i-silencio_s11", [(262, 432)], 520, 1.2),
-           ("m-roto1_s11", [(420, 544)], 600, 1), ("m-roto1_s23", [(428, 585)], 600, 1)]
-HER_C, HER_A, HER_E, HER_X = 540, 520, .405, 310   # celda, escala base y dónde caen los pies
 ORDEN = ["paladin", "orco", "enana", "saurio", "elfa", "rata", "druida", "mago", "demonio", "brujo", "cuervo", "forjado"]
 
 
@@ -100,30 +94,6 @@ TIR_C, TIR_A, TIR_X, TIR_ALTO = 400, 528, 235, 418   # el doble que la rejilla d
 ESQ_E = dict({k: .262 for k in ORDEN}, enana=.25, rata=.235, forjado=.28)
 ESQ_H = {"orco": [(359, 223), (746, 382)], "saurio": [(739, 393)], "elfa": [(812, 338), (722, 432), (645, 384)], "druida": [(508, 260), (740, 388)],
          "brujo": [(403, 316), (533, 286)], "cuervo": [(504, 263)]}
-
-
-def iguala(im, meta):
-    """Lleva el tono de la ropa (lo oscuro y azulado) al de la primera lámina, para que no cambie de color de una pose a otra."""
-    a = np.asarray(im).astype(np.float32).copy(); m = ropa(a)
-    if m.sum() < 500: return im
-    k = meta / np.maximum(1, a[m][:, :3].mean(axis=0)); a[:, :, :3] = np.where(m[:, :, None], a[:, :, :3] * k, a[:, :, :3])
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-
-
-def ropa(a):
-    r, g, b, al = a[:, :, 0], a[:, :, 1], a[:, :, 2], a[:, :, 3]; lum = (r + g + b) / 3
-    return (al > 200) & (b >= r - 4) & (b >= g) & (lum > 38) & (lum < 150)
-
-
-def heraldo():
-    hoja = Image.new("RGBA", (HER_C * len(HERALDO), HER_A)); meta = None
-    for i, (n, hue, ax, k) in enumerate(HERALDO):
-        im = recorta(ruta(n), hue)
-        if n.startswith(("m-hoz", "m-roto")): im = quita_suelo(im, .8 if "hoz" in n else .9)
-        if meta is None: a = np.asarray(im).astype(np.float32); meta = a[ropa(a)][:, :3].mean(axis=0)
-        else: im = iguala(im, meta)
-        coloca(hoja, im, i, HER_C, HER_A, HER_E * k, HER_X, HER_A - 8, ax)
-    hoja.save(os.path.join(DES, "heraldo-hoja.png"), optimize=True); print("heraldo-hoja.png", hoja.size)
 
 
 def tirador():
@@ -156,5 +126,5 @@ def pincel(n, des, lado, gira=0):
 
 
 if __name__ == "__main__":
-    print("Láminas de", ORI); heraldo(); tirador(); esquiva()
+    print("Láminas de", ORI); tirador(); esquiva()
     pincel("z-tajo_s23", "ef-tajo.png", 360, 180); pincel("z-estallido_s11", "ef-estallido.png", 420); pincel("z-bruma_s11", "ef-bruma.png", 320)

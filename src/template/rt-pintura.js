@@ -64,7 +64,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
 const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"],
  /* hojas con su propia rejilla (tools/monta-combate.py), mirando a la izquierda: celda, punto de apoyo y cuánto mide la figura en la hoja */
- HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:540,ch:520,x:310,y:512,alto:393}},
+ HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9}},
  ESQ_FIG=["paladin","orco","enana","saurio","elfa","rata","druida","mago","demonio","brujo","cuervo","forjado"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
@@ -129,7 +129,7 @@ function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=
  conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* una celda de una hoja con rejilla propia (el tirador y el Heraldo). «claro»: la silueta clara del destello al recibir un golpe, hecha la primera vez */
 const CLARO={};
-function celdaM(hoja,col,x,y,alto,esp,alfa,destello){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*M.cw,0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
+function celdaM(hoja,col,x,y,alto,esp,alfa,destello){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
  conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
@@ -208,12 +208,20 @@ function borrado(b,x,y,t){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
  celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
-/* EL HERALDO (2026-12-26): pintado por fin, con el diseño que ya tenía en la ficha de la misión. Celdas: 0-2 reposo · 3-6 anda · 7 alza la hoz · 8 siega ·
-   9 remata · 10 conjura · 11 Silencio · 12-13 quebrado. Qué hace lo dicen sus avisos (rt-jefe.js); si la hoja no está, se pinta el de reserva (rt-dibujo.js) */
-const ANDA_H=[3,4,5,6],REPOSO_H=[0,1,2,1];
-function heraldoFig(est,e,x,y,t){const B=est.jefe,v=Math.hypot(e.x-e.px,e.y-e.py)*30,dt=e.dT==null?0:Math.max(0,Math.min(.2,t-e.dT));e.dT=t;e.dV=(e.dV||0)+(v-(e.dV||0))*(1-Math.exp(-dt*8));e.dPaso=(e.dPaso||0)+v*dt/30;
- const cx=Math.cos(e.ang);if(cx>.2)e.dEsp=1;else if(cx<-.2)e.dEsp=0;const av=B&&B.accion?(est.avisos||[]).find(a=>!a.de):null;if(av)e.dQue=av.que;
- const col=e.roto>0?12+Math.floor(t*2.5)%2:av?(av.que==="hoz"?7:av.que==="silencio"?11:10):e.golpe>.45?8:e.golpe>0||B&&B.accion&&e.dQue==="hoz"?9:B&&B.accion?10:e.dV>14?ANDA_H[Math.floor(e.dPaso)%4]:REPOSO_H[Math.floor(t*3)%4];
+/* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
+   18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
+   y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
+   PASO_H: lo que avanza en cada dibujo del andar (0,095 de su altura). Va por distancia y no por tiempo: así el pie apoyado no patina, vaya a la velocidad que vaya */
+const PASO_H=.095*TAM.heraldo;
+function colHeraldo(est,e,t){const B=est.jefe,A=B&&B.accion,av=A?(est.avisos||[]).find(a=>!a.de):null;if(av)e.dQue=av.que;
+ if(e.roto>0)return(e.rotoDe||3)-e.roto<.22||e.roto<.2?25:26;
+ if(av){const u=1-av.t/(av.dura||1);if(av.que==="hoz")return av.t<.07?17:u<.17?14:u<.34?15:16;if(av.que==="silencio")return u<.15?23:24;return u<.16?21:22}
+ if(e.golpe>.5)return 18;
+ if(A&&e.dQue==="hoz")return A.t>.15?19:20;if(e.golpe>0)return 19;
+ if(A)return e.dQue==="silencio"?(A.t>.14?24:23):A.t>.1?22:21;
+ return e.dV>14?6+Math.floor(e.dPaso/PASO_H)%8:Math.floor(t*4.5)%6}
+function heraldoFig(est,e,x,y,t){const v=Math.hypot(e.x-e.px,e.y-e.py)*30,dt=e.dT==null?0:Math.max(0,Math.min(.2,t-e.dT));e.dT=t;e.dV=(e.dV||0)+(v-(e.dV||0))*(1-Math.exp(-dt*8));e.dPaso=(e.dPaso||0)+v*dt;
+ const cx=Math.cos(e.ang);if(cx>.2)e.dEsp=1;else if(cx<-.2)e.dEsp=0;const col=e.dCol=colHeraldo(est,e,t);
  celdaM("heraldo-hoja",col,x,y,TAM.heraldo,e.dEsp||0,e.brote>0?Math.max(.05,1-e.brote):null,e.gol)}
 /* MUROS. Tienen altura: se les ve la cara (dos hiladas) y, encima, el lomo. E = escala de muro-h (256 px de alto): con 0,49 un muro de 40 de grueso
    enseña el lomo justo de ese fondo. De muro-h: «cara» = lo que ocupa la cara de frente; «lomo» = la franja de arriba. */
