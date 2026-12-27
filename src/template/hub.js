@@ -123,5 +123,6 @@ function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E
 const ETAPA=[null,["m-andamios",470,44,290],["m-sillares",585,112,140],["m-braseros",120,22,190],["m-emblema",215,170,96]];   /* [pieza, x, y, ancho] en px de la lámina */
 function muro(){const E=el(),m=E&&E.querySelector(".hbMuro");if(!m||typeof VIGN==="undefined")return;const n=VIG.etapa(VIGN.get().libro.cronica.acum);
  m.innerHTML=ETAPA.slice(1,n+1).map(([k,x,y,w])=>`<img src="img/hub/${k}.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`).join("")}
-return{build,fit,marca,show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+return{build,fit,marca,son:{lee:sonLee,pon:sonPon},   /* son: el sonido, que ahora se cambia en el menú del juego (cabecera.js) */
+ show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
 })();

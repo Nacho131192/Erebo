@@ -191,12 +191,12 @@ const RTR={
   "Trago del campeón":{k:"mejora",ac:1,tono:"#a0782a",txt:"+17 % de daño durante 8 s."},
   "Elixir de la liebre":{k:"mejora",vel:1.2,tono:"#3f6b4a",txt:"Un 20 % más rápido durante 8 s."},
   "Savia de roca":{k:"mejora",esq:1,tono:"#6b4d30",txt:"Defensa +4 durante 8 s."},
-  "Elixir del halcón":{k:"mejora",masAlc:6,tono:"#a0782a",txt:"+6″ de alcance durante 8 s."},
+  "Elixir del halcón":{k:"mejora",masAlc:6,tono:"#a0782a",txt:"+6 pasos de alcance durante 8 s."},
   "Vino del vencedor":{k:"vino",tono:"#8a1c12",txt:"El próximo Borrado que deshagas en 8 s te da un acelerón de 2 s."},
   "Elixir de granito":{k:"mejora",esq:2,tono:"#6b4d30",txt:"Defensa +8 durante 8 s."},
   "Elixir del vendaval":{k:"mejora",vel:1.4,tono:"#3f6b4a",txt:"Un 40 % más rápido durante 8 s."},
   "Poción curativa":{k:"limpia",tono:"#3f6b4a",txt:"Pierdes todos tus estados."},
-  "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6″ más allá, hacia donde miras."},
+  "Poción del umbral":{k:"salto",salto:6,tono:"#4b3a6e",txt:"Apareces 6 pasos más allá, hacia donde miras."},
   "Miel de medianoche":{k:"poder",n:3,txt:"Recuperas 3 de Poder."},
   "Poción de maná":{k:"poder",n:2,txt:"Recuperas 2 de Poder."},
   "Poción de salud":{k:"cura",n:3,txt:"Recuperas 30 puntos de vida."},
@@ -216,7 +216,7 @@ const RTR={
    brea:{n:"brea",tono:"#8a1c12",seg:12,txt:"deja un charco de fuego 12 s"},
    zumbido:{n:"zumbido",tono:"#a0782a",seg:2,txt:"Aturde 2 s"},
    bilis:{n:"bilis",tono:"#3f6b4a",txt:"deja Enfermos 6 s (veneno)"},
-   trueno:{n:"trueno",tono:"#4b3a6e",empuja:6,txt:"empuja 6″"}}},
+   trueno:{n:"trueno",tono:"#4b3a6e",empuja:6,txt:"empuja 6 pasos"}}},
  /* FASE 7 (2026-12-03): JEFES. Todo DE LA CASA y PROVISIONAL. Cómo se usa: rt-jefe.js.
     El Heraldo del Umbral con la ficha de EXPERTO (la de la misión 1; docs/ejercito-borrados-es.md, tabla 3). */
  JEFES:{
@@ -336,10 +336,10 @@ const RTR={
   {id:"hambre",g:"def",t:"Cada baja te cura",n:"Hambre de ceniza",desc:"Lo que deshaces te devuelve un poco de ti.",txt:"Cada Borrado que deshaces te cura 2 de vida (hasta 20 cada 8 s).",raro:1},
   {id:"eco",g:"ata",t:"Golpe doble",n:"Eco del golpe",desc:"A veces el mundo repite tu golpe por si no lo vio.",txt:"15 % de probabilidad de que tu ataque se repita al instante (hasta 60 %).",raro:1},
   /* MECHAS (2026-12-10): cambian la bomba (tecla G, RTR.BOMBA). Una vez cada una (max:1); se acumulan entre sí */
-  {id:"mBrea",g:"bom",t:"Bomba de fuego",f:"Deja un charco que quema durante 12 segundos.",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3″) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
+  {id:"mBrea",g:"bom",t:"Bomba de fuego",f:"Deja un charco que quema durante 12 segundos.",n:"Mecha de brea",desc:"Resina del Muro que sigue ardiendo cuando ya no queda nada.",txt:"Tu bomba deja un charco de fuego (3 pasos) durante 12 s: cada 2 s quita 3 de vida a los que estén dentro.",mecha:"brea",max:1},
   {id:"mZumbido",g:"bom",t:"Bomba que aturde",f:"Deja quietos a todos durante 2 segundos.",n:"Mecha de zumbido",desc:"Zumba en los oídos mucho después de estallar.",txt:"Tu bomba deja Aturdidos 2 s a todos los que alcanza.",mecha:"zumbido",max:1},
   {id:"mBilis",g:"bom",t:"Bomba venenosa",f:"Envenena a todos durante 6 segundos.",n:"Mecha de bilis",desc:"Cera verde que no conviene oler.",txt:"Tu bomba deja Enfermos 6 s a todos los que alcanza: pierden 4 de vida cada 2 s.",mecha:"bilis",max:1},
-  {id:"mTrueno",g:"bom",t:"Bomba que empuja",f:"Lanza lejos a todos los que alcanza.",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6″ a todos los que alcanza.",mecha:"trueno",max:1},
+  {id:"mTrueno",g:"bom",t:"Bomba que empuja",f:"Lanza lejos a todos los que alcanza.",n:"Mecha de trueno",desc:"Un estampido que empuja como una mano abierta.",txt:"Tu bomba empuja 6 pasos a todos los que alcanza.",mecha:"trueno",max:1},
   /* DONES DEL COMBATE ASISTIDO (2026-12-26): en vez de subir una cifra, cambian cómo se juega y se combinan entre sí. nuevo:1 = solo se ofrecen con ese
      combate. Los aplica rt-nuevo.js mirando est.dones.tiene. PROVISIONALES */
   {id:"doble",g:"agi",t:"Otra esquiva",n:"Paso de ceniza",desc:"El segundo paso lo da quien ya no estás.",txt:"Una carga más de esquiva.",nuevo:1,max:2},

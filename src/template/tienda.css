@@ -191,3 +191,14 @@
 #tienda .tdFeria{font-size:12px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* móvil (pantalla baja o estrecha): no cabe el tendero al lado; el catálogo vuelve a ocupar todo el ancho, sobre la lámina de cerca oscurecida */
 @media (max-height:520px),(max-width:900px){#tienda .tdCat{padding-left:max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,10,.78)}#tienda .tdPl{width:min(560px,48vw)}#tienda .tdHoja{width:min(520px,44vw)}#tienda .tdTen{display:none}#tienda .tdFeria{white-space:normal}}
+
+/* 2026-12-27 (arreglos del pueblo): la tabla del arma, una línea por dato, y la bolsa de la compañía junto a «Para» */
+#tienda .tdWv{width:100%;border-collapse:collapse;border-top:1.5px solid rgba(43,29,18,.6);border-bottom:1.5px solid rgba(43,29,18,.6)}
+#tienda .tdWv th{width:40%;padding:5px 8px 5px 2px;text-align:left;vertical-align:baseline;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:var(--td-sepia)}
+#tienda .tdWv td{padding:5px 2px;text-align:right;font:700 16px/1.25 "Cinzel",Georgia,serif;color:var(--td-tinta)}
+#tienda .tdWv tr+tr>*{border-top:1px dashed rgba(110,74,44,.4)}
+#tienda .tdWv tr:nth-child(4) td{font:15px/1.25 "IM Fell English",Georgia,serif}
+#tienda .tdParaF{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#tienda .tdBolsa{font:14px/1.2 "IM Fell English",Georgia,serif;color:var(--td-sepia);white-space:nowrap}
+#tienda .tdBolsa b{font:700 15px "Cinzel",Georgia,serif;color:var(--td-tinta)}
+@media (max-height:520px){#tienda .tdWv th{font-size:13px;padding:3px 8px 3px 2px}#tienda .tdWv td{font-size:14px;padding:3px 2px}}

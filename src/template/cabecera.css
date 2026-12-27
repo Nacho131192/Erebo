@@ -1,0 +1,131 @@
+/* ---------- LA CABECERA DE LA COMPAÑÍA Y EL MENÚ (2026-12-27). Lógica: cabecera.js y compania.js · diseño: docs/pueblo.md ---------- */
+.cia{position:absolute;z-index:6;right:calc(16px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;font-family:var(--disp);color:#efe3c6}
+:where(.cia) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cia button:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
+.ciaBolsa{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font-weight:600;font-size:16px;letter-spacing:.04em;transition:box-shadow .2s}
+.ciaBolsa span{display:flex;align-items:center;gap:6px}
+.ciaBolsa svg{width:20px;height:20px;flex:none}
+.ciaBolsa svg,.ciaBolsaP svg{filter:drop-shadow(0 0 1px rgba(255,232,186,.6))}   /* un filo claro: el contorno de tinta de la Herrería no se ve sobre lo oscuro */
+.ciaBolsa .ciaOro b{font-size:18px}
+.ciaHeroe{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 3px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);transition:box-shadow .2s}
+.ciaBolsa:hover,.ciaBolsa[aria-expanded="true"],.ciaHeroe:not([disabled]):hover,.ciaMenu:hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+.ciaHeroe[disabled]{cursor:default}
+.ciaHeroe img,.ciaLista img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#d8c7a0;flex:none}
+.ciaHeroe span,.ciaLista span{display:flex;flex-direction:column;line-height:1.05}
+.ciaHeroe b,.ciaLista b{font-weight:600;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase}
+.ciaHeroe i,.ciaLista i{font:italic 13px "IM Fell English",Georgia,serif;color:#cdbb92;margin-top:2px}
+.ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:12px;margin-left:2px}
+.ciaMenu{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
+.ciaMenu:hover{color:#fff3cf}
+.ciaMenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.ciaLista,.ciaBolsaP{position:absolute;top:52px;min-width:250px;padding:10px;border-radius:6px;background:rgba(10,13,24,.96);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px}
+.ciaLista{right:54px}
+.ciaLista p,.ciaBolsaP p{margin:2px 6px 6px;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#cdbb92}
+.ciaLista button{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:30px}
+.ciaLista button:hover{background:rgba(236,220,185,.1)}
+.ciaLista button[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--pgold);background:rgba(236,220,185,.08)}
+/* la bolsa, abierta: cada cosa con su nombre */
+.ciaBolsaP{left:0;width:286px;padding:12px 14px}
+.ciaBolsaP p{margin:0 0 6px}
+.ciaBolsaP div{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(201,166,94,.2)}
+.ciaBolsaP svg{width:22px;height:22px}
+.ciaBolsaP span{font:600 14px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.ciaBolsaP b{font:600 18px/1 var(--disp);font-variant-numeric:tabular-nums}
+.ciaBolsaP small{margin-top:6px;padding-top:8px;border-top:1px solid rgba(201,166,94,.2);font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:#cdbb92}
+/* lo que la cabecera sustituye: la campana del mapa y el «Entrar» de la Posada, que ahora están en el menú */
+#hub .hbCamp,#hub .hbSonP,#tab .tbCta{display:none!important}
+/* con el pergamino de la Puerta delante, solo la bolsa */
+#hub.hbPuerta .ciaHeroe,#hub.hbPuerta .ciaMenu{display:none}
+@media (max-height:520px),(max-width:720px){
+ .cia{gap:6px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+ .ciaBolsa{height:36px;padding:0 12px;gap:10px;font-size:14px}.ciaBolsa .ciaOro b{font-size:15px}.ciaBolsa svg{width:17px;height:17px}
+ .ciaHeroe{height:36px;padding:0 3px}.ciaHeroe img{width:30px;height:30px}.ciaHeroe span,.ciaHeroe u{display:none}
+ .ciaMenu{width:36px;height:36px}.ciaMenu svg{width:21px;height:21px}.ciaLista{right:42px;top:42px}
+ .ciaBolsaP{left:auto;right:0;top:42px;padding:8px 12px}.ciaBolsaP div{padding:4px 0}.ciaBolsaP small{font-size:13px;margin-top:2px;padding-top:6px}
+}
+
+/* ---------- EL MENÚ: «tinta sobre la noche» (elegido por Nacho el 27-12-2026). Sin papel: letras claras sobre la pintura oscurecida ---------- */
+#menu{position:fixed;inset:0;z-index:150;display:grid;place-items:center;font-family:var(--serif);
+ --mt:#efe3c6;--mt2:#bfae88;--ml:rgba(201,166,94,.4);--mac:#f3dc9a;--mfi:#e9d9ae;--mfo:#15100a;--mca:rgba(255,255,255,.07);
+ --morn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%23c9a65e' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%23f3dc9a'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%23c9a65e'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%23c9a65e'/%3E%3C/svg%3E")}
+#menu[hidden]{display:none}
+.mnVelo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,15,.95),rgba(6,8,15,.87) 45%,rgba(6,8,15,.82));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:mnV .25s ease}
+@keyframes mnV{from{opacity:0}}
+@keyframes mnH{from{opacity:0;translate:0 12px}}
+.mnHoja{position:relative;width:min(1000px,94vw);height:min(600px,90dvh);display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr auto;color:var(--mt);animation:mnH .32s cubic-bezier(.2,.9,.3,1)}
+:where(#menu) button,:where(#menu) .mnArch{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu button:focus-visible,#menu input:focus-visible,#menu .mnArch:focus-within,#menu .mnMu:focus-visible{outline:2px solid var(--mac);outline-offset:2px}
+/* la columna de la izquierda: el rótulo, «Seguir» y las páginas */
+.mnCab{grid-column:1;grid-row:1;padding:30px 22px 4px;text-align:center}
+.mnCab small{display:block;font:600 12.5px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--mt2)}
+.mnCab h2{font:700 27px/1.1 var(--disp);letter-spacing:.14em;text-transform:uppercase;margin:8px 0 0;color:#e9cf8f;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.mnCab::after{content:"";display:block;height:12px;margin:12px auto 0;background:var(--morn) center/200px 10px no-repeat}
+.mnLista{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;padding:6px 28px}
+.mnLista button{display:block;text-align:center;padding:13px 0;border-bottom:1px dashed var(--ml)}
+.mnLista button:last-child{border:0}
+.mnLista b{font:600 17.5px/1.1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mt2);transition:color .15s}
+.mnLista button:hover b{color:var(--mt)}
+/* la página en la que se está: en oro, entre dos rombos como los del rótulo */
+.mnLista [aria-current] b{color:var(--mac)}
+.mnLista [aria-current] b::before,.mnLista [aria-current] b::after{content:"";display:inline-block;width:7px;height:7px;margin:0 12px 3px;background:var(--mac);rotate:45deg}
+/* «Seguir», el botón que más se pulsa: sobre el trazo dorado, como «Entrar» y «Firmar» */
+.mnLista .mnSeguir{align-self:center;display:grid;place-items:center;width:min(230px,100%);height:52px;margin:4px 0 8px;border:0;background:url(img/ui/trazo.png) center/100% 100% no-repeat;color:#2b1d12;font:700 17px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));transition:filter .15s,scale .15s}
+.mnLista .mnSeguir:hover,#menu .mnSeguir:focus-visible,#menu .mnBtn:focus-visible{outline:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)) drop-shadow(0 0 7px rgba(255,214,120,.75)) brightness(1.08);scale:1.03}   /* el trazo no es un rectángulo: el foco lo enciende, no lo encuadra */
+.mnPie{grid-column:1;grid-row:3;padding:8px 20px 20px;text-align:center;font:italic 15px/1.2 "IM Fell English",Georgia,serif;color:var(--mt2)}
+.mnX{position:absolute;right:0;top:0;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ml);font:400 19px/1 var(--disp);color:var(--mt2);transition:color .15s,box-shadow .15s}
+.mnX:hover{color:var(--mac);box-shadow:inset 0 0 0 1px var(--mac)}
+/* la página, a la derecha */
+.mnCuerpo{grid-column:2;grid-row:1/4;padding:30px 44px 24px 36px;border-left:1px solid var(--ml);overflow:auto;font:17px/1.35 "IM Fell English",Georgia,serif;scrollbar-width:thin;scrollbar-color:var(--ml) transparent}
+.mnTit{font:700 22px/1.1 var(--disp);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:#e9cf8f}
+.mnCuerpo h3:not(.mnTit){font:600 13px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--mt2);margin:15px 0 7px}
+.mnTxt{margin:8px 0}.mnCentro{text-align:center;font-size:19px}
+.mnNota{margin:8px 0;font-style:italic;color:var(--mac)}
+/* el volumen: diez muescas de tinta */
+.mnDes{display:grid;grid-template-columns:6.2em 1fr 2.2em;align-items:center;gap:12px;padding:3px 0}
+.mnDes>i{font:700 15px var(--disp);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.mnMu{display:flex;gap:5px;align-items:center;height:30px;cursor:pointer;touch-action:none}
+.mnMu b{flex:1;height:16px;border:1.3px solid var(--mt);transform:skewX(-12deg);transition:background .1s}
+.mnMu b.on{background:var(--mfi)}
+.mnOpc.mudo .mnDes{opacity:.4}
+.mnTri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mnTri button{text-align:center;padding:10px 2px;font:600 13.5px var(--disp);letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;border-radius:2px;box-shadow:inset 0 0 0 1.4px var(--ml)}
+.mnTri button:hover{box-shadow:inset 0 0 0 1.4px var(--mt)}
+.mnTri button[aria-pressed="true"]{background:var(--mfi);color:var(--mfo);box-shadow:none}
+.mnCasillas{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.mnCas{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:17px}
+.mnCas i{width:20px;height:20px;border:1.5px solid var(--mt);flex:none;display:grid;place-items:center;font:400 15px/1 var(--disp);font-style:normal}
+.mnCas[aria-checked="true"] i::before{content:"✕"}
+.mnTeclas{display:grid;margin-top:6px}
+.mnTeclas div{display:grid;grid-template-columns:9.4em 1fr;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--ml)}
+.mnTeclas kbd{font:600 13.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--mac)}
+.mnPie2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 6px}
+.mnBtn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 30px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;color:#2b1d12;font:700 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.mnBtn2{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;font:600 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;box-shadow:inset 0 0 0 1.4px var(--mt)}
+.mnBtn2:hover{background:var(--mca)}
+.mnBtn2[disabled],.mnBtn[disabled]{opacity:.5;cursor:default}
+.mnRojo{color:#f0a493;box-shadow:inset 0 0 0 1.4px #c9503c}
+.mnArch input{position:absolute;opacity:0;width:1px;height:1px}
+.mnForm{display:grid;gap:6px}
+.mnForm label{font:600 12.5px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--mt2);margin-top:6px}
+.mnForm input{all:unset;box-sizing:border-box;width:100%;padding:9px 12px;background:var(--mca);box-shadow:inset 0 0 0 1.4px var(--ml);border-radius:2px;font:18px "IM Fell English",Georgia,serif;color:var(--mt)}
+/* el teléfono, tumbado */
+@media (max-height:520px){
+ .mnHoja{width:min(800px,96vw);height:min(366px,95dvh);grid-template-columns:214px 1fr}
+ .mnCab{padding:14px 12px 0}.mnCab small{display:none}.mnCab h2{font-size:20px;margin:0}.mnCab::after{margin-top:6px}
+ .mnLista{padding:2px 18px}.mnLista button{padding:8px 0}.mnLista b{font-size:15px}.mnLista [aria-current] b::before,.mnLista [aria-current] b::after{width:6px;height:6px;margin:0 8px 2px}
+ .mnLista .mnSeguir{height:42px;font-size:15px;margin:2px 0 4px}
+ .mnPie{padding:4px 12px 10px;font-size:14px}
+ .mnCuerpo{padding:14px 40px 10px 24px;font-size:16px}.mnTit{font-size:18px}
+ .mnDes{padding:1px 0}.mnCuerpo h3:not(.mnTit){margin:12px 0 6px}
+}
+/* pantallas estrechas y de pie (una ventana pequeña): la lista arriba, en fila, y la página debajo */
+@media (max-width:640px) and (min-height:521px){
+ .mnHoja{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;height:min(720px,94dvh)}
+ .mnCab{padding:8px 50px 0}.mnCab small{display:none}
+ .mnLista{grid-row:2;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 18px;padding:4px 8px 8px}
+ .mnLista button{border:0;padding:8px 0;order:2}.mnLista .mnSeguir{order:0;margin:4px 0 2px}.mnLista::before{content:"";flex-basis:100%;order:1}   /* «Seguir» solo en su línea, sin estirarlo */
+ .mnLista b{font-size:15px}.mnLista [aria-current] b::before,.mnLista [aria-current] b::after{display:none}
+ .mnCuerpo{grid-column:1;grid-row:3;border-left:0;border-top:1px solid var(--ml);padding:16px 14px 10px}
+ .mnPie{grid-row:4;padding:8px}
+}
+@media (prefers-reduced-motion:reduce){.mnVelo,.mnHoja{animation:none}}

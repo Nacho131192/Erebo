@@ -1,5 +1,7 @@
 # Armas por tier (clasificación, renombrado y armas nuevas de las Voces)
 
+> **Nombres repasados el 2026-12-27:** 76 armas de los tiers 1 a 4 cambiaron de nombre en el juego (tabla `VIEJOS` de `src/template/equipo.js`; motivo en `docs/pueblo.md`). Las tablas de abajo llevan los nombres de antes.
+
 > **PRECIOS NO DEFINITIVOS.** Están puestos como punto de partida. Hay que probarlos en partida para ver si son caros o baratos antes de darlos por buenos.
 
 Versión del 2026-12-01 (segunda). Parte de `docs/inventario-armas.md`, que sale de la tienda por facción de `docs/heroes-campana.md`. **Todos los nombres de las armas se han cambiado** por otros parecidos (la columna «Nombre anterior» da el original). **Las estadísticas se han ajustado** para que cada arma tenga un perfil distinto; el perfil original aparece cuando se tocó. Niveles y precios son propuesta de la casa.

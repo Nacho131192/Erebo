@@ -55,7 +55,7 @@ function motorDe(h){let f,T={hp:0,def:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0}
  /* 2026-12-12 (Nacho): cada arma tiene su Ataque (un golpe por ataque). aW = el Ataque del héroe con esa arma: el del arma × lo que dan los niveles */
  const aW=w=>f.ataque*((w&&w.atq)||H.ataque)/H.ataque;
  const tiro=(w,dist)=>{if(!w)return"—";const ap=(w.ap||0)+(dist?T.apDi:T.apCu),alc=dist?Math.round(w.alc*(1+T.alc)):dec(C.cuerpo*(!w.doble&&w.manos===2?E.dosManosAlc:1)/C.pulgada);
-  return alc+"″ · ataque "+dec(aW(w))+(dist?"":" · barre "+C.barrido[!w.doble&&w.manos===2?1:0])+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
+  return alc+" pasos · ataque "+dec(aW(w))+(dist?"":" · barre "+C.barrido[!w.doble&&w.manos===2?1:0])+(ap?" · pen. "+ap:"")};   /* pen. = Penetración */
  /* Ataque: el daño de cada golpe con su arma principal antes de la Defensa del enemigo; sube con el nivel. El equipo puede dar +10 % (Colgante del Pacto) */
  const ac=q.hitAll?E.preciso:0;L.push(["Ataque",dec(aW(f.cuerpo||f.dist)),cls(ac),eqx(ac)]);
  /* Defensa: la base de su clase (RTC.defBase: paladín 10…) más el árbol; la de la armadura, el escudo y los accesorios, aparte. Rebaja el daño que recibe */
@@ -66,7 +66,7 @@ function motorDe(h){let f,T={hp:0,def:0,vel:0,atq:0,atqDi:0,apCu:0,apDi:0,alc:0}
  L.push(["Cuerpo a cuerpo",tiro(f.cuerpo,0),"",""]);
  L.push(["A distancia",tiro(f.dist,1),"",""]);
  /* Velocidad: pulgadas por segundo andando (las mismas pulgadas del alcance) */
- const ve=(q.kVel||1)-1;L.push(["Velocidad de movimiento",dec(RTR.HEROE.vel*(1+T.vel)/C.pulgada)+"″ / s",cls(ve),eqx(ve)]);
+ const ve=(q.kVel||1)-1;L.push(["Velocidad de movimiento",dec(RTR.HEROE.vel*(1+T.vel)/C.pulgada)+" pasos / s",cls(ve),eqx(ve)]);
  return L}
 /* el recurso de sus habilidades: Rabia (orco), Poder (paladín y lanzadores) o nada */
 function recursoDe(h){const P=RTR.PODER,p=(h.arbol&&h.arbol.p)||{};let tipo=null;try{tipo=RTB.arbolDe(h)}catch(e){}
@@ -151,7 +151,7 @@ function ico(n){const x=cat(n);if(!x)return"pocion";const{c,it}=x,s=String(n).to
  if(/Amplificador de hechizos/.test(p)||/cayado|bast[oó]n|b[aá]culo/.test(s))return"cayado";
  if(/^\s*\d+["″]/.test(p))return"arco";
  if(/hacha|segur/.test(s))return"hacha";if(/martillo|maza|porra|mangual|garrote|aplast/.test(s))return"martillo";
- if(/lanza|pica|bisarma|alabarda|guja|asta|tridente|horquilla/.test(s))return"asta";if(/daga|cuchill|pu[ñn]al|clavo|estilete/.test(s))return"daga";
+ if(/lanza|pica|bisarma|alabarda|guja|asta|tridente|horquilla|partesana/.test(s))return"asta";if(/daga|cuchill|pu[ñn]al|clavo|estilete/.test(s))return"daga";
  if(/hoz|segadera|guada/.test(s))return"hoz";return"espada"}
 const icon=k=>`img/equipo/${k}.svg`;
 const tierOf=n=>{const x=cat(n);return x&&x.it.t?x.it.t:0};
@@ -216,15 +216,15 @@ function selName(h,E){if(!fsel)return"";if(fsel.src==="bag"){const c=bagOf(h)[fs
 /* 2026-12-09 (Nacho): para que la ficha del objeto no haga scroll, las reglas ya no se escriben enteras debajo: cada regla es una
    etiqueta (en la casilla SPE del arma, o en la línea del efecto) y al pulsarla se abre la ventanita flotante con lo que hace (pop()). */
 const rgNom=r=>String(r).replace(/\s*\((.+)\)\s*$/," $1");   /* «Guardia(3)» → «Guardia 3» */
-function rgTxt(n,r){const a=EQ.reglas(n).find(x=>x.regla===r);return a&&a.texto||""}
+function rgTxt(n,r){const a=EQ.reglas(n).find(x=>x.regla===r);return EN_PASOS(a&&a.texto||"")}
 const rgChip=(n,r)=>{const t=rgTxt(n,r);return t?`<button type="button" class="fhRc" data-tb="rg" data-k="${esc(r)}" data-n="${esc(n)}" aria-expanded="false">${esc(rgNom(r))}</button>`:`<span class="fhRc nd">${esc(rgNom(r))}</span>`};
 /* Perfil de un arma en cuatro casillas: alcance, ataques, penetración y reglas (estas, pulsables). */
 function perfil(p,n){let rng="",atk="",ap="";const spe=[];
- for(const x of hfSplit(p||"")){let m;if((m=x.match(/^(\d+)\s*["″]$/)))rng=m[1]+"″";else if((m=x.match(/^A(\d+)$/i)))atk=m[1];else if((m=x.match(/^AP\((\d+)\)$/i)))ap=m[1];else spe.push(x)}
+ for(const x of hfSplit(p||"")){let m;if((m=x.match(/^(\d+)\s*["″]$/)))rng=m[1]+" pasos";else if((m=x.match(/^A(\d+)$/i)))atk=m[1];else if((m=x.match(/^(?:PA|AP)\((\d+)\)$/i)))ap=m[1];else spe.push(x)}   /* 2026-12-27: el catálogo escribe PA(n); antes salía como una regla más, «PA 1» */
  const c=(l,s,v,cl)=>`<span${cl?` class="${cl}"`:""}><small>${l}<i>${s}</i></small>${v?`<b>${v}</b>`:`<b class="no">—</b>`}</span>`;
- return`<div class="fhPf">${c("RNG","Alcance",esc(rng||"C/C"))}${c("ATK","Ataque",esc(atk))}${c("AP","Penetr.",esc(ap))}${c("SPE","Reglas",spe.map(r=>rgChip(n,r)).join(""),"spe")}</div>`}
+ return`<div class="fhPf">${c("Alcance","",esc(rng||"cuerpo a cuerpo"))}${c("Ataque","",esc(atk))}${c("Penetración","",esc(ap))}${spe.length?c("Especial","",spe.map(r=>rgChip(n,r)).join(""),"spe"):""}</div>`}
 /* Efecto de lo que no es arma: si son reglas, en etiquetas pulsables; si no, el texto tal cual. */
-function efecto(n,f){const L=EQ.reglas(n);if(L.length)return`<div class="fhDe fhChs">${L.map(r=>rgChip(n,r.regla)).join("")}</div>`;return f.efecto?`<p class="fhDe">${esc(f.efecto)}</p>`:""}
+function efecto(n,f){const L=EQ.reglas(n);if(L.length)return`<div class="fhDe fhChs">${L.map(r=>rgChip(n,r.regla)).join("")}</div>`;return f.efecto?`<p class="fhDe">${esc(EN_PASOS(f.efecto))}</p>`:""}
 function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="fhNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
  if(!n)return`<p class="fhNone">Elige un objeto de la mochila, del cinturón o de lo equipado para verlo y compararlo.</p>`;
  const src=fsel.src,sl=src==="eq"?slotOf(h,E,fsel.s):null;
@@ -245,7 +245,7 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
  else{btn="—";dis=true;why=YA}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
- return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · Tier ${ROM[t]}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
+ return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · calidad ${CAL(t)}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
  ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}${x&&x.c==="arma"?perfil(x.it.p,n):efecto(n,f)}
  ${req?`<p class="fhReq${need?" bad":""}">${esc(req)}</p>`:""}${cmp}
  <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhDelI${delIt?" arm":""}" data-tb="fdel">${delIt?"¿Seguro? Pulsa otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Eliminar uno":"Eliminar"}</button><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
@@ -311,7 +311,7 @@ function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx
   <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +${ck.tope}${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
   <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.join(", ")):"nada"}</p>
  </section>
- <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · <b>${esc(h.gold)} g</b></span></div>
+ <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · bolsa <b>${esc(h.gold)}</b></span></div>
   <div class="fhF">${FILT.map(([c,n])=>`<button type="button" class="${filt===c?"on":""}" data-tb="fflt" data-k="${c}">${n}</button>`).join("")}</div>
   <div class="fhGrid">${bag.slice(0,BAGN).map((c,j)=>{if(!c)return`<span class="fhCell emp" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
    return`<button type="button" class="fhCell t${t}${lk?" lock":""}${F&&!(x&&F.includes(x.c))?" dim":""}${isS("bag",j)?" sel":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
@@ -406,7 +406,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f,!!(e.submitter&&e.submitter.value==="crear"))});
  E.addEventListener("click",e=>{if(popK&&e.target.closest(".fhPop")){popCierra();return}
   const b=e.target.closest("[data-tb]");if(popK&&!(b&&(b.dataset.tb==="habi"||b.dataset.tb==="rg")))popCierra();if(!b)return;const a=b.dataset.tb;
-  if(a==="open")open(+b.dataset.i);
+  if(a==="open"){el().querySelector(".tbToast").classList.remove("on");open(+b.dataset.i)}   /* 2026-12-27: el aviso de la sala no se queda encima de la ficha */
   else if(a==="go"&&b.dataset.i!=="")open(+b.dataset.i);
   else if(a==="close")close();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al alistar, el creador (ACT.alista) añade el héroe a HS, guarda y llama a TAB.paint(). */
@@ -432,5 +432,5 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.join(", ")} tienen puntos de habilidad sin gastar.`)}}},700)},focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

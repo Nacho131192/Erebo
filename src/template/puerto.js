@@ -69,7 +69,7 @@ function cierra(){abierto=false;conf=null;clearInterval(reloj);if(!built)return;
  const b=q('.puHit[data-pu="barco"]');if(b)b.focus({preventScroll:true})}
 function pinta(){if(!abierto)return;const sel=TRAV.seleccion(),L=hs(),llenos=TRAV.flota().length>=TRAV.C.MAXMAR,libres=L.filter(h=>!TRAV.fuera(h));
  const paga=libres.filter(h=>(+h.gold||0)>=TRAV.C.PAGAR).sort((a,b)=>(+b.gold||0)-(+a.gold||0))[0];
- q(".puTrPaga").innerHTML=`Otras cartas · ${TRAV.C.PAGAR} de oro${paga?` <small>(paga ${esc(paga.name)})</small>`:""}`;q(".puTrPaga").disabled=!paga;
+ q(".puTrPaga").innerHTML=`Otras cartas · ${TRAV.C.PAGAR} de oro`;q(".puTrPaga").disabled=!paga;
  q(".puTrPaga").title=paga?"":"Nadie en casa tiene "+TRAV.C.PAGAR+" de oro";
  q(".puTrSub").textContent=llenos?`Ya hay ${TRAV.C.MAXMAR} héroes en el mar: no zarpa ningún barco más hasta que vuelva alguno.`:"Elige una travesía y quién sube a bordo. Las cartas cambian cada vez que vuelve un barco.";
  q(".puCartas").innerHTML=sel.sel.map(x=>{const r=x.r,o=TRAV.botin(x),chip=(t,ok)=>`<span class="puReq ${ok?"ok":"no"}">${t}</span>`;

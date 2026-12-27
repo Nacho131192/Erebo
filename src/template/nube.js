@@ -27,6 +27,10 @@ async function bajar(){listo=false;msg("Cargando tus héroes…");
   /* 2026-12-09: los héroes de antes (no son ninguno de los diez) se retiran también de la cuenta; quedan guardados en el navegador (hfRetira) */
   const ret=typeof hfRetira==="function"?hfRetira():0;
   const bom=typeof hfSinBombas==="function"?hfSinBombas():0;if(ret||bom)push();   /* 2026-12-10: las bombas de la Tienda se quitan y se devuelve su oro */
+  try{if(typeof EQ!=="undefined")HS.forEach(h=>EQ.repasaHeroe(h))}catch(e){}   /* 2026-12-27: armas con nombre repasado (equipo.js) */
+  /* 2026-12-27: la bolsa es de la compañía (compania.js). Si los héroes de la cuenta aún traían la suya, pasa a la común y se vuelven a guardar
+     sin ella, aquí y en la cuenta: si no, la próxima vez se contaría dos veces */
+  try{if(typeof CIA!=="undefined"){const traian=HS.some(h=>h&&!CIA.atado(h)&&("gold" in h||"mat" in h));CIA.deNube(HS);CIA.guarda();if(traian){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}push()}}}catch(e){}
   try{if(typeof TAB!=="undefined"){HS.forEach(h=>TAB.iniFix(h));TAB.paint()}}catch(e){}
   const n=HS.length;msg((n===1?"1 héroe cargado de tu cuenta.":`${n} héroes cargados de tu cuenta.`)+(ret?` ${ret===1?"Se ha retirado 1 héroe":`Se han retirado ${ret} héroes`} de antes (solo quedan los diez héroes nuevos).`:""))}
  else{listo=true;await subir();if(!fallo)msg(HS.length?"Tus héroes ya están guardados en tu cuenta.":"Cuenta lista.")}}

@@ -67,6 +67,7 @@ html.lock{overflow:hidden}
 %%BRECHA_CSS%%
 %%INTRO_CSS%%
 %%ESTRENO_CSS%%
+%%CABECERA_CSS%%
 %%PULIDO_CSS%%
 </style>
 
@@ -134,6 +135,11 @@ const HKEY="psn-heroes-v1";
 const HF_MAX=5;
 /* 2026-12-12 (Nacho, limpieza): fuera la ficha del tablero por turnos (el lector de la exportación «Qua 3+ Def 6+…», su traducción con
    traducciones.json, los estados y el glosario HF_GLOS). Aquí solo quedan la carga, las migraciones y el guardado de los héroes. */
+/* 2026-12-27 (arreglos del pueblo, docs/pueblo.md): el juego deja de hablar como el de mesa.
+   EN_PASOS: las distancias se dicen en pasos, no en pulgadas ("12″ · ataque 3" → "12 pasos · ataque 3"). Para texto llano, nunca para HTML.
+   CAL(t): la calidad de una pieza, que antes era «Tier I» a «Tier V». */
+const EN_PASOS=s=>String(s==null?"":s).replace(/(\d+(?:[.,]\d+)?)\s*[″"](?![\w=>])/g,(m,n)=>n+(n==="1"?" paso":" pasos"));
+const CALIDAD=["","corriente","buena","fina","maestra","legendaria"],CAL=t=>CALIDAD[+t]||"";
 function hfSplit(s){const out=[];let d=0,b="";for(const ch of s){if(ch==="(")d++;else if(ch===")")d=Math.max(0,d-1);if(ch===","&&!d){if(b.trim())out.push(b.trim());b=""}else b+=ch}if(b.trim())out.push(b.trim());return out}
 let HS=COFRE.lee(HKEY);   /* con copia de seguridad: registro.js (2026-12-26) */
 /* Una compañía vacía (todos eliminados en la Taberna) se respeta; solo una partida nueva empieza con los héroes de serie. */
@@ -166,15 +172,20 @@ function hfSinBombas(){let tot=0;
  if(tot)try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}
  return tot}
 hfSinBombas();
-function hfSave(){COFRE.escribe(HKEY,HS);NUBE.push()}   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
+function hfSave(){if(typeof CIA!=="undefined"){CIA.ata(HS);CIA.guarda()}COFRE.escribe(HKEY,HS);NUBE.push()}   /* CIA (compania.js): la bolsa común, que se guarda con la vigilia */   /* NUBE (nube.js): también a la cuenta del jugador, si ha entrado */
 /* Cambios del hub (2026-12-01, petición de Nacho): los héroes también se guardan al cambiar de pantalla, al ocultar la pestaña y al cerrarla, por si algún menú no lo hizo ya. */
 addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)hfSave()});
 %%NUBE_JS%%
 %%VIGILIA_JS%%
+%%COMPANIA_JS%%
+CIA.ata(HS);CIA.guarda();   /* 2026-12-27: las bolsas de los héroes pasan a ser una, la de la compañía */
 const hfKo=h=>h.hp<=0;
 
 const HCDATA=%%HCDATA%%;
 %%EQ_JS%%
+/* 2026-12-27: las armas con nombre repasado (EQ.VIEJOS): se ponen al día las de los héroes guardados y las de los puestos, antes de que nadie las lea */
+try{let ch=false;HS.forEach(h=>{if(EQ.repasaHeroe(h))ch=true});if(ch)hfSave();
+ for(const k of["psn-tienda-v1","psn-puerto-v1"]){const t=localStorage.getItem(k);if(!t)continue;const o=JSON.parse(t);if(EQ.repasa(o))localStorage.setItem(k,JSON.stringify(o))}}catch(e){}
 %%HC_JS%%
 %%CONS_JS%%
 %%TRAV_JS%%
@@ -225,7 +236,8 @@ const HCDATA=%%HCDATA%%;
 %%BRECHA_JS%%
 %%INTRO_JS%%
 %%ESTRENO_JS%%
-HUB.show();COFRE.ensena();
+%%CABECERA_JS%%
+HUB.show();COFRE.ensena();CAB.pon();   /* la cabecera de la compañía (cabecera.js), ya con el mapa montado */
 /* 2026-12-27 (arranque): a quien abre el juego sin partida le recibe la portada, no el pueblo (estreno.js) */
 ESTRENO.alAbrir();
 /* 2026-12-26: las láminas del combate se van trayendo mientras se está en el pueblo, para que la primera salida no espere */

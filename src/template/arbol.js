@@ -63,8 +63,7 @@ function ficha(){const n=RTB.ID[sel];
  if(A&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="barra" aria-pressed="${enB}">${enB?"En la barra · quitar":"Llevar en la barra"}</button>`);
  return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:RTB.NOM_ARB[mio()]||"Dote de clase"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
   ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
-  ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}
-  <div class="abAyuda">Regla de la casa. Cifras provisionales.</div>`}
+  ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}`}
 function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scrollTop;
  const tec=pal()?`<div class="abTeclas"><span class="abLab">En las teclas</span>${[0,1,2,3].map(i=>T[i]?`<button type="button" class="abTecla" data-aba="tq" data-k="${esc(RTH.clave(T[i]))}" title="Quitar de la tecla ${i+1}"><b>${i+1}</b>${esc(T[i].n)}<i aria-hidden="true">×</i></button>`:`<span class="abTecla vacia"><b>${i+1}</b>libre</span>`).join("")}${dote()&&!T.some(a=>RTH.clave(a)===dote().id)?`<button type="button" class="abTecla fuera" data-aba="tq" data-k="${esc(dote().id)}" title="Llevar la dote en las teclas"><b>+</b>${esc(dote().n)}</button>`:""}</div>`   /* la dote no está dibujada en las ramas: si no va en las teclas, se pone desde aquí */
   :`<div class="abTeclas"><span class="abLab">En las teclas</span><span class="abTecla vacia">Las de combate del oficio común se suman a tu habilidad de clase y tus hechizos.</span></div>`;

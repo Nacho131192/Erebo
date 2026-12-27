@@ -40,6 +40,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 | Misión 2 (sin probar) | `docs/mision-2.md` |
 | Misión 3 (en obras, `#aldea`) | `docs/mision-3.md` |
 | Arranque y misión 1 | `docs/arranque.md` |
+| El pueblo | `docs/pueblo.md` |
 | Plan de la campaña I | `docs/campana-1.md` |
 | Lore de Varek's Hold | `docs/varek-hold.md` |
 | Las siete Rupturas | `docs/rupturas.md` |

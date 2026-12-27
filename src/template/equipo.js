@@ -30,7 +30,7 @@ const EQ=(()=>{
     {n:"Runa del Ojo",t:2,tk:["Preciso"],d:"+10 % de daño."},
     {n:"Runa de la Espina mayor",t:2,tk:["Pinchar"],d:"Uno de cada seis golpes lleva +2 de Penetración."},
     {n:"Runa de la Horda",t:2,tk:["Azote"],d:"Un golpe más contra grupos de 3 o más Borrados."},
-    {n:"Runa del Halcón",t:2,a:"dist",tk:["Runa del Halcón"],rng:3,d:"+3″ de alcance."},
+    {n:"Runa del Halcón",t:2,a:"dist",tk:["Runa del Halcón"],rng:3,d:"+3 pasos de alcance."},
     {n:"Runa del Saqueador",t:2,tk:["Runa del Saqueador"],m:{chest:1},d:"+1 a la tirada al abrir un cofre."},
     {n:"Runa del Navegante",t:2,tk:["Runa del Navegante"],exp:{gold:10},d:"+10 % de oro traído por las expediciones."},
     {n:"Runa de la Herida",t:3,tk:["Lacerar"],d:"Cada ataque hace medio golpe más de daño."},
@@ -46,7 +46,7 @@ const EQ=(()=>{
     {n:"Runa del Tesoro",t:4,tk:["Runa del Tesoro"],m:{gold:20,chest:1},d:"+20 % de oro encontrado y +1 al abrir un cofre."},
     {n:"Runa del Capitán",t:4,tk:["Runa del Capitán"],exp:{items:1},d:"Cada expedición trae 1 objeto más."},
     {n:"Runa Imparable",t:5,tk:["Imparable"],d:"+1 de Penetración."},
-    {n:"Runa del Muro Roto",t:5,tk:["Demoler","Desgarrador"],d:"Cada golpe salpica a otro Borrado a 3″, y uno de cada seis lleva +4 de Penetración."},
+    {n:"Runa del Muro Roto",t:5,tk:["Demoler","Desgarrador"],d:"Cada golpe salpica a otro Borrado a 3 pasos, y uno de cada seis lleva +4 de Penetración."},
     {n:"Runa del Destino Roto",t:5,tk:["Runa del Destino Roto"],m:{reDie:3},d:"3 veces por salida, el golpe que te dejaría con menos de un cuarto de la vida te hace la mitad de daño."},
     {n:"Runa de la Fortuna",t:5,tk:["Runa de la Fortuna"],m:{gold:25,xp:25},d:"+25 % de oro encontrado y +25 % de experiencia."},
     {n:"Runa del Vampiro",t:5,a:"cc",tk:["Vampiro"],d:"Cada golpe te cura lo que hiere (como mucho 20 de vida cada 8 s)."},
@@ -67,7 +67,7 @@ const EQ=(()=>{
   Object.assign(D.reglas,{"Firme":"Inmune a Aturdido.","Abrigo":"Inmune a Enfermo.","Velo":"Los Borrados que lo atacan aciertan un 8 % menos (se suma si lo llevan la armadura y el escudo).",
    "Proteger":"Una vez cada 8 s, anula el primer golpe que le iba a entrar.","Reflejar":"Cada golpe que esquiva tiene 1 entre 3 de devolverle una herida al atacante.",
    "Atrincherado":"Si lleva 1 s quieto, Defensa +4.","Cobertura viva":"Recupera 1 herida con 5+ cada 8 s.","Resistencia a hechizos":"Contra el Heraldo: cada herida de sus ataques se ignora con {x}.",
-   "Anticobertura":"+1 de Penetración: los Borrados la esquivan menos.","Antirregeneración":"Matagrandes: +25 % de daño contra el Capataz del Olvido y el Heraldo.","Demoler":"Salpica: cada impacto alcanza también a otro Borrado a 3″ del blanco."});
+   "Anticobertura":"+1 de Penetración: los Borrados la esquivan menos.","Antirregeneración":"Matagrandes: +25 % de daño contra el Capataz del Olvido y el Heraldo.","Demoler":"Salpica: cada impacto alcanza también a otro Borrado a 3 pasos del blanco."});
   D.reglas["Poder extra"]="+{x} al Poder máximo del héroe.";
   D.reglas["Pesado"]="El héroe se mueve un 10 % más despacio.";
   D.reglas["Muy pesado"]="El héroe se mueve un 20 % más despacio y ataca un 10 % más despacio.";
@@ -79,7 +79,7 @@ const EQ=(()=>{
     "Preciso":"+10 % de daño.","Certero":"+10 % de daño.","Impreciso":"−10 % de daño.","Estocada":carga,"Embestida":carga,
     "Pinchar":"Uno de cada seis golpes lleva +{x} de Penetración.","Desgarrador":seis4,"Tajo certero":seis4,
     "Oleada":"Uno de cada seis golpes da un golpe más.","Fragmentar":"Contra grupos de 3 o más, uno de cada seis golpes da un golpe más.","Azote":"Un golpe más contra grupos de 3 o más.",
-    "Explosión":"Cada golpe alcanza también a los Borrados que estén a 3″ del blanco, hasta {x} en total.","Letal":"Cada golpe hace × {x} de daño.",
+    "Explosión":"Cada golpe alcanza también a los Borrados que estén a 3 pasos del blanco, hasta {x} en total.","Letal":"Cada golpe hace × {x} de daño.",
     "Perdición":pen1,"Ruina":pen1,"Quebrar":pen1,"Imparable":pen1,"Ineludible":pen1,"Anticobertura":pen1,"Aplastar":"+1 de Penetración disparando desde más de medio alcance.",
     "Triturar":"Uno de cada seis golpes hace el doble de daño.","Desgarro":"Uno de cada seis golpes hace el doble de daño.","Lacerar":"Cada ataque hace medio golpe más de daño.",
     "Desintegrar":"+2 de Penetración contra enemigos con Defensa 8 o más (los Capataces y el Heraldo).","Aniquilar":"+2 de Penetración contra enemigos con 100 de vida o más.",
@@ -99,7 +99,7 @@ const EQ=(()=>{
   {const pen="Cada punto ignora 2 de la Defensa del enemigo.",desv="Defensa +{x} contra Capataces, élites y el Heraldo.";
    Object.assign(D.reglas,{"PA":"Penetración: cada punto ignora 2 de la Defensa del enemigo.","Penetración":pen,
     "Letal":"+{x}0 % de daño contra Capataces, élites y el Heraldo.","Lacerar":"+15 % de daño.","Azote":"+25 % de daño contra grupos de 3 o más.",
-    "Fractura":"El enemigo golpeado pierde 2 de Defensa durante 8 s.","Explosión":"Cada golpe alcanza también a los Borrados que estén a 3″ del blanco, hasta {x} en total. Su Ataque es más bajo a cambio.",
+    "Fractura":"El enemigo golpeado pierde 2 de Defensa durante 8 s.","Explosión":"Cada golpe alcanza también a los Borrados que estén a 3 pasos del blanco, hasta {x} en total. Su Ataque es más bajo a cambio.",
     "Desviar":"Defensa +2 por punto contra Capataces, élites y el Heraldo.","Fortificado":"Defensa +2 contra Capataces, élites y el Heraldo.",
     "Regeneración":"Recupera 1 de vida cada 2 s.","Resguardo":"Recibe menos daño: un 17 % con 6+, un 33 % con 5+ y la mitad con 4+."})}
   /* ---------- LA FORJA (Herrería, 2026-12-02; reglas DE LA CASA, cifras provisionales) ----------
@@ -146,6 +146,41 @@ const EQ=(()=>{
       if(R.rng){const i=toks.findIndex(x=>/^\d+["″]$/.test(x));if(i>=0)toks[i]=(+toks[i].match(/\d+/)[0]+R.rng)+"\""}});
     const e=Object.assign({},it,{p:toks.join(", "),fj:{b:base,t,g:temple,r:runas}});delete e["g$"];if(cat!=="iniciales")e.t=t;
     D[cat][n]=e;return n}
+  /* NOMBRES REPASADOS (2026-12-27, arreglo 9 del pueblo: docs/pueblo.md). 76 armas del Mercado tenían nombres de traductor («Arcabuz perverso veloz»,
+     «Enorme dalla consumada», «Pieza»); ahora llevan nombres de la frontera, como los de las Voces («Ballesta de garita»). Solo cambia el nombre:
+     el perfil, el precio y la descripción son los mismos. VIEJOS: nombre de antes → nombre de ahora, para poner al día las partidas guardadas. */
+  const VIEJOS={
+    "Arco extenso tomacabezas":"Arco largo de cazador","Cargas de fundíbulo":"Honda de pastor","Cayado perverso":"Cayado de espino","Cazahombres":"Estoque de alguacil",
+    "Cuchilla condenada":"Cuchilla mellada","Dalla doble consumada":"Guadaña de segador","Enorme martillo consumado":"Martillo de cantero",
+    "Enorme tizona guadañadora":"Mandoble de verdugo","Fusil sobrecargado":"Arcabuz de muralla","Martillo sideral":"Martillo de herrador","Pica para acosar":"Pica de ronda",
+    "Pieza":"Espada corta","Segadera guadañadora":"Hoz de siega","Segur-partesana":"Alabarda de adarve","Sogas de lumbre":"Látigo de brasas","Teas de ascuas":"Teas de brea",
+    "Tisanas ponzoñosas":"Frascos de ponzoña","Tizona sideral":"Tizona de la frontera","Varilla lóbrega":"Vara de azufre","Zarpas letales contundentes":"Garras de hierro",
+    "Arbalesta de antebrazo":"Ballesta de repetición","Arcabuz perverso veloz":"Arcabuz recortado","Arco hechizado veloz":"Arco de batidor","Cuchilla-pica":"Guja de escolta",
+    "Dalla doble":"Guadaña de dos filos","Enorme dalla consumada":"Guadaña de matarife","Escupelava extenso veloz":"Sifón de fuego largo",
+    "Fusil perverso veloz":"Mosquete de cazador","Láminas del resquemor":"Cuchillas gemelas","Partesana consumada":"Partesana de maestro",
+    "Pica endemoniada consumada":"Lanza de montero","Picas":"Jabalinas","Pieza en ascuas":"Espada al rojo","Pistola sideral veloz":"Pistola de rueda",
+    "Porra perpetua":"Maza de púas","Segadera de zarpa":"Hoz de garfio","Tizona guadañadora":"Espadón de carnicero","Arbalesta puntera veloz":"Ballesta de torno",
+    "Arco condenado veloz":"Arco de tejo negro","Cayado endemoniado":"Cayado del hereje","Cuchilla condenada consumada":"Cuchilla de desollador",
+    "Cuchilla-pica consumada":"Guja de capitán","Disco condenado contundente":"Disco de filo","Enorme pieza":"Montante de la guardia",
+    "Enorme porra brillante":"Gran maza de torneo","Escupelava veloz":"Sifón de brea","Martillo":"Martillo de demolición","Martillo grabado consumado":"Martillo de runas",
+    "Mortero escupemetralla":"Mortero de metralla","Pica consumada":"Pica de veterano","Pieza fraguada":"Espada de fragua","Pistolas perversas dobles":"Par de pistolas",
+    "Segadera guadañadora consumada":"Hoz de acero fino","Segur-partesana consumada":"Alabarda de sargento","Tizona consumada":"Tizona de maestro",
+    "Zarabatana de abanico":"Cerbatana de abanico","Zarpas ponzoñosas":"Garras de ponzoña","Arcabuz veloz":"Arcabuz de mecha corta","Arcos punteros":"Arco corto de asalto",
+    "Cayado de erudito-rana":"Cayado de erudito","Cayado mastodonte":"Cayado de colmillo","Cayado troglodita":"Cayado de las cuevas",
+    "Cepa ahogadora consumada":"Látigo de espino","Dalla consumada":"Guadaña de maestro","Disco condenado":"Disco de acero negro","Escupemagma veloz":"Sifón de fuego mayor",
+    "Martillo consumado":"Martillo de matagigantes","Mortero morterete":"Mortero de sitio","Pieza fraguada consumada":"Espada de fragua maestra",
+    "Pistolas siderales":"Par de pistolas de duelo","Pistolete salvaje":"Pistolete de bandolero","Porra":"Maza de condestable","Segur de vigilante":"Hacha de vigilante",
+    "Segur-partesana del cruce":"Alabarda del cruce","Segures de vigilante":"Hachas de vigilante","Zarpas":"Garras de acero"};
+  const alDia=n=>{if(typeof n!=="string")return n;if(tiene(VIEJOS,n))return VIEJOS[n];const m=/^(.+?) \[([^\]]+)\]$/.exec(n);return m&&tiene(VIEJOS,m[1])?VIEJOS[m[1]]+" ["+m[2]+"]":n};
+  /* pone al día los nombres de un trozo de guardado (valores y claves, a cualquier profundidad) y dice si ha cambiado algo */
+  function repasa(o){let ch=false;if(!o||typeof o!=="object")return false;
+    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=alDia(v);if(n!==v){o[k]=n;ch=true}}else if(v&&typeof v==="object"&&repasa(v))ch=true;
+      if(!Array.isArray(o)){const nk=alDia(k);if(nk!==k&&!(nk in o)){o[nk]=o[k];delete o[k];ch=true}}}
+    return ch}
+  /* un héroe: solo donde lleva piezas (lo equipado, la mochila, el yunque y lo que tenga en el mar), nunca su nombre ni su oficio */
+  function repasaHeroe(h){let ch=false;if(!h||typeof h!=="object")return false;
+    if(Array.isArray(h.sk))h.sk.forEach(x=>{if(x&&x.g==="equipo"&&typeof x.n==="string"){const n=alDia(x.n);if(n!==x.n){x.n=n;ch=true}}});
+    for(const k of["bag","yunque","eq","trav","cint"])if(h[k]&&typeof h[k]==="object"&&repasa(h[k]))ch=true;return ch}
   function ver(n){const m=/^(.+) \[([^\]]+)\]$/.exec(n);if(!m)return;const cat=catDe(m[1]);if(!FORJ.includes(cat))return;
     let t=0,g=0,r=[];m[2].split(" · ").forEach(x=>{const i=ROMA.indexOf(x);if(i>0)t=i;else if(/^temple \d$/.test(x))g=+x.slice(7);else r=x.split(", ")});
     hecha(m[1],t,g,r)}
@@ -278,5 +313,5 @@ const EQ=(()=>{
       const texto=own(D.reglas,base);if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,alDia,repasa,repasaHeroe,VIEJOS,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

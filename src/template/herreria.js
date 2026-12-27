@@ -19,9 +19,9 @@ const FRASES=["El acero no miente, forastero. Enséñame lo que llevas encima y 
  "Sin prisas. Lo que se forja deprisa, se rompe deprisa."];
 const LISTO="Ya tienes lo tuyo esperando junto al horno. Míralo bien antes de darme las gracias.";
 const SRV={reforja:"Reforjar",temple:"Templar",runas:"Runas",fundir:"Fundir"};
-const EXPL={reforja:"El herrero deshace la pieza y la vuelve a forjar un tier por encima: gana ataques, penetración o defensa según la escalera de su tier.",
+const EXPL={reforja:"El herrero deshace la pieza y la vuelve a forjar un grado por encima: gana ataque, penetración o defensa.",
  temple:"Tres grados de temple dentro del mismo tier. Arma: +1 Ataque, +1 Penetración, +1 Ataque. Armadura y escudo: +1 Vida, +2 Vida, +2 Defensa.",
- runas:"Una runa añade una regla a la pieza. Un hueco por pieza; dos desde el tier IV.",
+ runas:"Una runa añade una regla a la pieza. Un hueco por pieza; dos desde la calidad maestra.",
  fundir:"La pieza se pierde y vuelve a ser metal. Solo piezas de la mochila."};
 const RUNAS={armas:["Preciso","Estocada","Desgarrador","Pinchar"],iniciales:["Preciso","Estocada","Desgarrador","Pinchar"],
  armaduras:["Velo","Abrigo","Desviar(1)","Escurridizo"],escudos:["Represalia","Reflejar","Afianzado(1)","Atrincherado"]};
@@ -41,7 +41,7 @@ const q=s=>el().querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hs=()=>typeof HS!=="undefined"?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:HS.length):[];
 const cl=()=>hs().filter(h=>typeof TRAV==="undefined"||!TRAV.fuera(h));   /* travesías (2026-12-12): quien está en el mar no usa la forja */
-const heroe=()=>{const L=cl();return quien&&L.includes(quien)?quien:(quien=L[0]||null)};
+const heroe=()=>{const L=cl();if(quien&&L.includes(quien))return quien;const a=typeof CIA!=="undefined"?CIA.activo(L):null;return quien=a&&L.includes(a)?a:L[0]||null};   /* 2026-12-27: por defecto, el héroe activo (compania.js) */
 const matOf=h=>{const m=h.mat&&typeof h.mat==="object"?h.mat:(h.mat={});["ling","ascua","esq"].forEach(k=>m[k]=+m[k]||0);return m};
 const guarda=()=>{if(typeof hfSave==="function")hfSave()};
 const aviso=t=>{const p=q(".hrToast");if(!p)return;p.textContent=t;p.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(()=>p.classList.remove("on"),4200)};
@@ -75,23 +75,23 @@ function oferta(h,z,s){const f=EQ.forja(z.n),o={ok:true,por:"",oro:0,m:{ling:0,a
  if(z.src==="yq")return no(z.listo?"Ya está lista: recógela.":"Está en el yunque: estará lista al volver de la próxima misión.");
  const acc=f.cat==="accesorios";
  if(s==="reforja"){let t;
-  if(f.cat==="iniciales")return no("Las armas iniciales no tienen tier: no se reforjan, pero sí se templan y se graban.");
+  if(f.cat==="iniciales")return no("Las armas de inicio no se reforjan, pero sí se templan y se graban.");
   if(acc){const nx=EQ.sube(z.n);if(!nx)return no("Esta pieza no tiene una forma superior a la que llevarla.");o.res=nx;t=EQ.forja(nx).t}
-  else{if(f.t>=5)return no("Ya está en el tier más alto.");t=f.t+1;o.res=EQ.hecha(f.base,t,f.temple,f.runas)}
+  else{if(f.t>=5)return no("Ya es de la mejor calidad.");t=f.t+1;o.res=EQ.hecha(f.base,t,f.temple,f.runas)}
   /* COSTES EN MATERIALES (2026-12-09, Nacho: «hacen falta muy pocos»). Reforjar a tier t: 2t lingotes, t ascuas y, desde el IV, t−2 esquirlas
      (tier II: 4 y 2 · III: 6 y 3 · IV: 8, 4 y 2 · V: 10, 5 y 3). Antes: t lingotes, t−1 ascuas y t−3 esquirlas. */
   o.oro=GT[f.cat][t];o.m={ling:2*t,ascua:t,esq:t>=4?t-2:0};const niv=+h.nivel||1;
-  if(niv<NIV[t])o.nota=`Para llevar una pieza de tier ${ROM[t]} hará falta nivel ${NIV[t]} (${h.name} es nivel ${niv}).`}
+  if(niv<NIV[t])o.nota=`Para llevar una pieza de calidad ${CAL(t)} hará falta nivel ${NIV[t]} (${h.name} es nivel ${niv}).`}
  else if(s==="temple"){if(acc)return no("Los anillos y colgantes no pasan por el temple.");if(f.temple>=3)return no("Ya tiene los tres grados de temple.");
   const g=f.temple+1;o.res=EQ.hecha(f.base,f.t,g,f.runas);o.oro=Math.max(10,Math.round((f.precio||10)*[0,.3,.5,.8][g]/5)*5);o.m={ling:2*g,ascua:g,esq:g>=3?1:0}}   /* temple g (2026-12-09): 2g lingotes, g ascuas y una esquirla el tercero (antes g lingotes y 1 ascua desde el segundo) */
  else if(s==="runas"){if(acc)return no("Los anillos y colgantes no admiten runas.");
-  if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar al tier IV gana otro.":"No le quedan huecos de runa.");
+  if(f.runas.length>=huecos(f))return no(f.t&&f.t<4?"No le quedan huecos de runa. Al llegar a calidad maestra gana otro.":"No le quedan huecos de runa.");
   o.runas=runasDe(f);
   if(!o.runas.includes(S.runa)){o.ok=false;o.por=o.runas.length?"Elige la runa que quieres grabar.":"No hay más runas que grabar en esta pieza."}else{const t=tierRuna(S.runa);o.oro=Math.round(RCOSTE[t]*(1-.25*Math.min(1,RTB.oficio(h,"u18")+RTB.oficio(h,"al17"))));   /* + Grabadora del gremio (mago) */   /* árbol · Lectora de runas (enana) */o.m={ling:1,ascua:t+1,esq:Math.max(0,t-1)};   /* runa de tier t (2026-12-09): 1 lingote, t+1 ascuas y t−1 esquirlas (antes t ascuas y t−2 esquirlas) */o.res=EQ.hecha(f.base,f.t,f.temple,f.runas.concat(S.runa))}}
  else{if(z.src!=="bag")return no("Está equipada. Quítasela al héroe en la Posada antes de fundirla.");
   const fu=RTB.oficio(h,"f2");o.fundir=1;o.da={oro:Math.round((f.precio||0)*.25*(1+.25*fu)),ling:Math.ceil(Math.max(1,f.t)/2)+fu+RTB.oficio(h,"fj14"),   /* + Forjado en la forja */ascua:(f.t>=3?1:0)+RTB.oficio(h,"i18")};   /* fundir (2026-12-09): tier/2 lingotes (1, 1, 2, 2, 3) y una ascua desde el III; antes, tantos lingotes como tier: comprar piezas baratas para fundirlas salía a cuenta */return o}   /* árbol · Fundidor · Fuego de forja (demonio) */
  if(o.oro)o.oro=Math.max(0,Math.round(o.oro*(1-.05*RTB.oficio(h,"f1")-.1*RTB.oficio(h,"f12")-((s==="temple"||s==="reforja")?.15*Math.min(1,RTB.oficio(h,"ng17")+RTB.oficio(h,"la17")+RTB.oficio(h,"ep17")):0))));   /* + Manitas del gremio, Afinador, Maestro de armas (mejorar) */   /* árbol · Mano de herrero, Maestro de Varek's Hold */
- if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`}
+ if(o.ok){const M=matOf(h);if((+h.gold||0)<o.oro){o.ok=false;o.por=`A la compañía no le llega el oro: tiene ${+h.gold||0}.`}
   else if(M.ling<o.m.ling||M.ascua<o.m.ascua||M.esq<o.m.esq){o.ok=false;o.por="Faltan materiales: se ganan en las misiones o fundiendo piezas."}}
  return o}
 /* ---------- bloques del pergamino ---------- */
@@ -105,22 +105,22 @@ function rejilla(h){const L=vis(h),G=[["eq","Equipado",0],["bag","En la mochila"
 function yunque(h,z){const f=EQ.forja(z.n),sig=S.srv==="reforja"&&z.src!=="yq"&&f.cat!=="iniciales"&&f.cat!=="accesorios"&&f.t<5;
  return`<div class="hrYq"><span class="hrGran" id="hrGran"><img src="${ico(z.n)}" alt=""></span><h4>${esc(z.n)}</h4>
 <div class="hrTipo">${esc(EQ.ficha(z.n).tipo)} · ${z.src==="eq"?"equipada":z.src==="bag"?"en la mochila":"en el yunque"}</div><div class="hrMk">${marcas(z)}</div>
-${f.t?`<div class="hrEsc" role="img" aria-label="Tier ${ROM[f.t]} de V">${[1,2,3,4,5].map(i=>(i>1?`<i class="${i<=f.t?"ya":""}"></i>`:"")+`<span class="hrPd${i<=f.t?" ya":sig&&i===f.t+1?" sig":""}">${ROM[i]}</span>`).join("")}</div>`:`<div class="hrTipo">Sin tier</div>`}</div>`}
+${f.t?`<div class="hrEsc" role="img" aria-label="Calidad ${CAL(f.t)}">${[1,2,3,4,5].map(i=>(i>1?`<i class="${i<=f.t?"ya":""}"></i>`:"")+`<span class="hrPd${i<=f.t?" ya":sig&&i===f.t+1?" sig":""}">${ROM[i]}</span>`).join("")}</div>`:`<div class="hrTipo">Arma de inicio</div>`}</div>`}
 function fila(k,a,b,tx){const up=String(a)!==String(b);return`<tr><th scope="row">${k}</th><td class="${tx?"tx":""}">${esc(a)}</td><td class="fl">→</td><td class="${tx?"tx ":""}${up?"up":""}">${esc(b)}</td></tr>`}
-function perfil(n){const f=EQ.forja(n),p=EQ.ficha(n).efecto,r={t:f.t?ROM[f.t]:"—",cat:f.cat,p};
- if(f.cat==="armas"||f.cat==="iniciales"){r.alc="C/C";r.atq="—";r.pa="—";const sp=[];
-  p.split(/,\s*/).forEach(t=>{let m;if((m=t.match(/^(\d+)\s*["″]$/)))r.alc=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))r.atq=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))r.pa=m[1];else sp.push(t)});r.reg=sp.join(", ")||"—"}
+function perfil(n){const f=EQ.forja(n),p=EQ.ficha(n).efecto,r={t:f.t?CAL(f.t):"—",cat:f.cat,p:EN_PASOS(p)};
+ if(f.cat==="armas"||f.cat==="iniciales"){r.alc="cuerpo a cuerpo";r.atq="—";r.pa="—";const sp=[];
+  p.split(/,\s*/).forEach(t=>{let m;if((m=t.match(/^(\d+)\s*["″]$/)))r.alc=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))r.atq=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))r.pa=m[1];else sp.push(t)});r.reg=sp.join(", ")||"—"}
  return r}
-function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Tier",A.t,B.t);
+function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Calidad",A.t,B.t);
  if(A.alc)h+=fila("Alcance",A.alc,B.alc)+fila("Ataque",A.atq,B.atq)+fila("Penetración",A.pa,B.pa)+fila("Reglas",A.reg,B.reg,1);
  else h+=(A.cat==="accesorios"?fila("Pieza",a,b,1):"")+fila(A.cat==="accesorios"?"Efecto":"Protección",A.p,B.p,1);
  return`<table class="hrCmp"><thead><tr><th></th><th>Ahora</th><th></th><th>Después</th></tr></thead><tbody>${h}</tbody></table>`}
 function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";
- c+=`<span class="hrCasa">Regla de la casa · cifras provisionales</span>`;
+ 
  if(z.src==="yq")c+=`<table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(z.de)}</td><td class="fl">→</td><td class="tx up">${esc(z.n)}</td></tr></tbody></table><p class="hrNota">${esc(EQ.ficha(z.n).efecto)}</p>`;
  else if(s==="runas"&&o.runas){const btn=r=>{const R=EQ.runa(r);return`<button class="hrRuna${R&&R.exp?" exp":""}" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}" title="${esc(R?R.d:r)}"><span class="hrRn on">ᚱ</span>${esc(r.replace(/^Runa (de la |del |de )?/,""))}${R&&R.exp?' <i aria-label="Expedición">⚓</i>':""}</button>`};
-  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · tier ${ROM[R.t]}.</b> ${esc(R.d)}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
-  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Tier ${ROM[t]} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
+  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · calidad ${CAL(R.t)}.</b> ${esc(EN_PASOS(R.d))}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
+  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Calidad ${CAL(t)} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
   else c+=`<div class="hrRunas">${o.runas.map(btn).join("")}</div>`;
   if(S.runa&&o.res){const R=EQ.runa(S.runa),G=R?null:EQ.reglas(o.res).find(x=>x.regla===S.runa);
    c+=R?"":G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(G.texto)}</p>`:"";c+=compara(z.n,o.res)}}
@@ -137,7 +137,7 @@ function pergamino(){const h=heroe(),L=cl();
  const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
  if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div></div>`;
  const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
- const para=L.length>1?`<label class="hrPara">Bolsa de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Bolsa de ${esc(h.name)}</span>`;
+ const para=L.length>1?`<label class="hrPara">Equipo de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Equipo de ${esc(h.name)}</span>`;
  return`<div class="hrIn">${cab}
 <div class="hrCol a"><div class="hrFil">${FIL.map((f,i)=>`<button type="button" data-hr="fil" data-i="${i}" aria-pressed="${i===S.fil}">${f}</button>`).join("")}</div><div class="hrFilas">${rejilla(h)}</div></div>
 ${z?`<div class="hrCol b">${yunque(h,z)}<div class="hrOrla" aria-hidden="true"></div><p class="hrExpl">${z.src==="yq"?(z.listo?"El trabajo está hecho. Recógela y volverá a la mochila.":"Grumnir trabaja en ella. Vuelve cuando hayáis terminado la próxima misión."):EXPL[S.srv]}</p></div>
@@ -207,7 +207,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;pinta()}else if(a==="fil"){S.fil=+b.dataset.i;pinta()}
   else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
   else if(a==="forjar")forjar();else if(a==="recoger")recoger()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;S.sel="";S.runa="";S.res=null;pinta()});
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;if(quien&&typeof CIA!=="undefined")CIA.activa(quien);S.sel="";S.runa="";S.res=null;pinta()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".hrHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(+h.dataset.i)abrir();else habla()}});

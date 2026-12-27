@@ -157,47 +157,48 @@ const lista=()=>catalogo()[SEC[sec].k].filter(o=>!fil||o.f===fil);
 const dibujo=n=>`<img class="tdDib" src="img/equipo/${TAB.ico(n)}.svg" alt="" loading="lazy">`;
 /* Quién compra: el héroe elegido (comprador) o, si solo hay uno, ese. Sus anillos de descuento se aplican aquí. */
 let comprador=null;
-const buyer=()=>{const L=cl();return comprador&&L.includes(comprador)?comprador:L.length===1?L[0]:null};
+const buyer=()=>{const L=cl();if(comprador&&L.includes(comprador))return comprador;const a=typeof CIA!=="undefined"?CIA.activo(L):null;return a&&L.includes(a)?a:L.length===1?L[0]:null};   /* 2026-12-27: si no se dice otra cosa, para el héroe activo (compania.js) */
 function precio(o){const p=EQ.precio(buyer(),o.g);return p.descuento?`<s>${p.base}</s> ${p.final}`:`${p.final}`}
 /* Resumen bajo el nombre: en armas, alcance, ataques, penetración y reglas; en lo demás, el efecto. */
 function resumen(o){if(!o.p)return"";
- if(sec!==1)return`<span class="tdRes">${esc(o.p)}</span>`;
+ if(sec!==1)return`<span class="tdRes">${esc(EN_PASOS(o.p))}</span>`;
  let r="",a="",pa="";const spe=[];
- for(const t of hfSplit(o.p)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))pa=m[1];else spe.push(t)}
+ for(const t of hfSplit(o.p)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))pa=m[1];else spe.push(t)}
  const ch=(k,v)=>`<span class="tdCh"><small>${k}</small>${esc(v)}</span>`;
- return`<span class="tdRes tdResA">${ch("Alc.",r||"C/C")}${ch("Atq.",a||"—")}${pa?ch("Pen.",pa):""}${spe.length?`<em>${esc(spe.join(", "))}</em>`:""}</span>`}
+ return`<span class="tdRes tdResA">${r?ch("",r):""}${ch("Ataque",a||"—")}${spe.length?`<em>${esc(spe.join(", "))}</em>`:""}</span>`}   /* la penetración, en la ficha; «cuerpo a cuerpo» ya lo dice el rótulo del grupo */
 function filas(){const s=SEC[sec],L=lista();
  if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
  const grp=(o,i)=>sec<=1&&!fil&&(i===0||L[i-1].f!==o.f)?`<div class="tdGrp" role="presentation">${s.f[o.f]}</div>`:"";
- return L.map((o,i)=>grp(o,i)+`<button class="tdFila" type="button" data-td="item" data-i="${i}"${o.vend?' data-vend="1"':""} aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}${o.t?`<b class="tdMt" aria-hidden="true">${ROM[o.t]}</b>`:""}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · Tier ${ROM[o.t]}`:""}</i>${resumen(o)}</span><span class="tdPr">${o.vend?`<em class="tdVen">Vendido</em>`:`${precio(o)} oro`}</span></button>`).join("")}
-/* Tabla del arma: RNG, ATK, AP y SPE, con su nombre en español debajo. */
+ return L.map((o,i)=>grp(o,i)+`<button class="tdFila" type="button" data-td="item" data-i="${i}"${o.vend?' data-vend="1"':""} aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}${o.t?`<b class="tdMt" aria-hidden="true">${ROM[o.t]}</b>`:""}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · ${CAL(o.t)}`:""}</i>${resumen(o)}</span><span class="tdPr">${o.vend?`<em class="tdVen">Vendido</em>`:`${precio(o)} oro`}</span></button>`).join("")}
+/* Tabla del arma, una línea por dato: alcance, ataque, penetración y lo especial (2026-12-27: antes, cuatro columnas con las siglas RNG, ATK, AP y SPE) */
 function tabla(k){let r="",a="",p="";const spe=[];
- for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+"″";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
- return`<table class="tdWt"><thead><tr>${[["RNG","Alcance"],["ATK","Ataque"],["AP","Penetr."],["SPE","Reglas"]].map(([c,t])=>`<th scope="col">${c}<small>${t}</small></th>`).join("")}</tr></thead><tbody><tr>${[r||"C/C",a,p,spe.join(", ")].map(v=>`<td>${v?esc(v):"—"}</td>`).join("")}</tr></tbody></table>`}
+ for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
+ return`<table class="tdWv"><tbody>${[["Alcance",r||"cuerpo a cuerpo"],["Ataque",a||"—"],["Penetración",p||"—"],["Especial",spe.join(", ")]].filter(x=>x[1]).map(([c,v])=>`<tr><th scope="row">${c}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`}
 function ficha(){const s=SEC[sec],o=lista()[sel];
  if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
  const f=EQ.ficha(o.n),R=EQ.reglas(o.n),datos=[];
- if(f.tier)datos.push(["Tier",ROM[f.tier]]);if(f.nivel)datos.push(["Nivel",f.nivel]);if(f.manos)datos.push(["Manos",f.manos]);
+ if(f.tier)datos.push(["Calidad",CAL(f.tier)]);if(f.nivel)datos.push(["Nivel",f.nivel]);if(f.manos)datos.push(["Manos",f.manos]);
  return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo)}</div>
  <div class="tdCuerpo" tabindex="0">
  <div class="tdIlus">${dibujo(o.n)}</div>
  <p class="tdDesc">${esc(f.descripcion)}</p>
- ${sec===1?tabla(f.efecto):`<p class="tdEf">${esc(f.efecto)}</p>`}
- ${f.apoyo?`<p class="tdNota">Incluye arma de apoyo: ${esc(f.apoyo)}</p>`:""}${f.uso?`<p class="tdNota">${esc(f.uso)}</p>`:""}
+ ${sec===1?tabla(f.efecto):`<p class="tdEf">${esc(EN_PASOS(f.efecto))}</p>`}
+ ${f.apoyo?`<p class="tdNota">Incluye arma de apoyo: ${esc(f.apoyo)}</p>`:""}${f.uso?`<p class="tdNota">${esc(EN_PASOS(f.uso))}</p>`:""}
  ${datos.length?`<dl class="tdSt">${datos.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`:""}
  ${f.clases?`<p class="tdNota">Pueden llevarlo: ${esc(f.clases.join(", "))}</p>`:""}
- ${R.length?`<dl class="tdRg">${R.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(r.texto)}</dd>`).join("")}</dl>`:""}
+ ${R.length?`<dl class="tdRg">${R.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
  </div>
  ${compra(o)}`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
  if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
- const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A ${h.name} no le llega el oro: tiene ${+h.gold||0}.`;
+ const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A la compañía no le llega el oro: tiene ${+h.gold||0}.`;
  if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
 function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
- const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)} (${+x.gold||0} de oro)</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)} (${+h.gold||0} de oro)</span>`:"";
- return`<div class="tdQuien">${para}${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
+ const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)}</span>`:"";
+ const bolsa=h?`<span class="tdBolsa">En la bolsa: <b>${+h.gold||0}</b></span>`:"";
+ return`<div class="tdQuien"><div class="tdParaF">${para}${bolsa}</div>${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
  <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
 function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
  const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
@@ -212,7 +213,7 @@ function cat(){const s=SEC[sec],C=q(".tdCat");
  <button class="tdX" type="button" data-td="cerrar" aria-label="Volver a la calle del Mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="tdDup">
   <section class="tdPl" aria-label="Catálogo de ${s.n}"><div class="tdPlIn">
-   <header class="tdPlCab"><span class="tdFeria">Surtido de hoy · Tier ${estado().tier>1?"I a "+ROM[estado().tier]:"I"} · cambia tras cada misión</span><span class="tdEye">Mercado Mayor · Varek's Hold</span><h3${s.n.length>12?' class="largo"':""}>${s.n}</h3><span class="tdLema">${s.t}</span></header>
+   <header class="tdPlCab"><span class="tdFeria">Género de hoy · ${estado().tier>1?"de corriente a "+CAL(estado().tier):"corriente"} · cambia tras cada misión</span><span class="tdEye">Mercado Mayor · Varek's Hold</span><h3${s.n.length>12?' class="largo"':""}>${s.n}</h3><span class="tdLema">${s.t}</span></header>
    <div class="tdOrla" aria-hidden="true"></div>
    <div class="tdPest" role="tablist">${SEC.map((x,i)=>`<button type="button" role="tab" data-td="pest" data-i="${i}" aria-selected="${i===sec}">${x.c}</button>`).join("")}</div>
    <div class="tdFil">${s.f.map((f,i)=>`<button type="button" data-td="fil" data-i="${i}" aria-pressed="${i===fil}">${f}</button>`).join("")}</div>
@@ -239,7 +240,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
   else if(a==="fil"){fil=i;sel=-1;cat()}
   else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}
   else if(a==="comprar")comprar()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;q(".tdHojaIn").innerHTML=ficha();
+ E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;if(comprador&&typeof CIA!=="undefined")CIA.activa(comprador);q(".tdHojaIn").innerHTML=ficha();
   E.querySelectorAll(".tdFila").forEach((b,i)=>{const o=lista()[i],p=b.querySelector(".tdPr");if(o&&p&&!o.vend)p.innerHTML=precio(o)+" oro"})});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h&&q(".tdLy").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.zi:-1)});

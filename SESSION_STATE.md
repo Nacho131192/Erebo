@@ -2,11 +2,16 @@
 
 > Corto a propósito. Lo anterior al 26-12-2026 está entero en `docs/notas/estado-sesiones-2026-12.md` (buscar con `grep`, no leer entero).
 
-## ▶ EN MARCHA · El arranque y la misión 1 (27-12-2026) — `docs/arranque.md`
+## ▶ EN MARCHA · El pueblo entre misión y misión (27-12-2026) — `docs/pueblo.md`
+- Nacho eligió sobre una maqueta: cinco sitios, la cinta del pueblo, una bolsa para la compañía, la ficha en tres pestañas, el árbol en constelación, un mostrador, «Hoy en Varek's Hold», los seis recortes y los diez arreglos. Cinco pasos; **juega cada uno antes del siguiente y nada se sube sin que lo diga**.
+- **Paso 1 en `main`** (27-12-2026, por orden de Nacho): la bolsa de la compañía (`compania.js`), la cabecera y el menú (`cabecera.js`), los arreglos de palabras (pasos, calidad, Alcance/Ataque/Penetración) y 76 armas con nombre repasado. Pruebas en verde. Nacho pidió pulir lo visual antes de subir y eligió el menú «tinta sobre la noche» entre tres (27-12-2026): hecho, con el engranaje, la bolsa que se abre con nombres y el volumen en muescas. **Falta que lo juegue y opine** antes de empezar el paso 2. Falta también que diga qué quiere en los Créditos.
+- Después: paso 2 (los cinco sitios y la cinta), 3 (ficha y constelación), 4 (mostrador), 5 (avisos y recortes).
+
+## El arranque y la misión 1 (27-12-2026) — `docs/arranque.md`
 - Nacho eligió sobre una maqueta: abrir con la patrulla, «El contrato», tres héroes para empezar, «El camino de la frontera», el rastro del mercader más el pueblo que olvida, Varek's Hold poco a poco y diez arreglos. Cuatro pasos; **juega cada uno antes del siguiente y nada se sube sin que lo diga**.
 - **Paso 1 en `main`** (27-12-2026, commit `bd4f90a`, por orden de Nacho): portada, contrato, «¿Quién firma?», los diez arreglos, la crónica por entregas. Para verlo teniendo partida: ventana privada.
 - **La patrulla jugable, en `main`** (27-12-2026, por orden de Nacho): Ilmar Roca (el veterano, B1, elegido por Nacho), el cabo y el recluta; `rt-patrulla.js`, `rt-pintura-patrulla.js` y el director en `estreno.js`. Nacho aprobó el GIF y la escena; **falta que la juegue y opine** (textos, si se nota que los compañeros se borran, la portada sin título). Con ella el paso 1 queda completo.
-- Después: paso 2 (primera zona a mano), 3 (rastro y pueblo que olvida), 4 (el pueblo se abre poco a poco).
+- Después: paso 2 (primera zona a mano) y 3 (rastro y pueblo que olvida). El paso 4 (el pueblo se abre poco a poco) queda dentro del trabajo del pueblo, arriba.
 
 ## Auditoría y mejora general (26-12-2026), ya en `main`
 - **Encargo de Nacho:** auditar, planificar, ejecutar, probar y subir, sin preguntas. Plan con estados: `AUDIT_AAA_PLAN.md`. Motor: `docs/motor-decision-2026-12.md`. Cómo funciona lo nuevo: `docs/notas/combate-asistido.md`.

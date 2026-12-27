@@ -208,6 +208,8 @@ function build(){const E=el();if(!E||built)return;built=true;
   else if(pruebas&&e.code==="KeyT"&&!RT.enPausa()){RTH.rota(RT.est());RTU.habil(RTH.modelo(RT.est()))}})}
 function fit(){const E=el();if(!E||E.hidden||!built)return;RTU.escala(E.clientWidth,E.clientHeight);if(RTD.ajusta(cv))RT.pinta();RTMA.ajusta()}
 return{build,fit,dirige(D){DIRP=D||null},
+ /* las opciones, también desde el menú del pueblo (cabecera.js): leerlas y cambiar una, como lo hace la pausa */
+ opciones:()=>Object.assign({},opc),opcion(k,v){if(k==="consejos"){opc.visto=0;guarda();PASOS1.olvida();return}opc[k]=typeof opc[k]==="boolean"?!!v:v;guarda();try{aplica()}catch(e){}},
  show(){build();RT.para();X=null;DIR=DIRP;DIRP=null;RUTA.cierra();RUTA.tira(null);pruebas=/^#exped/.test(location.hash);
   if(ESTR){const h=ESTR;ESTR=null;RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);RTU.dev(false);directa(h);requestAnimationFrame(fit);return}
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);
