@@ -28,7 +28,7 @@ Los textos de la maqueta son de Claude; Nacho los revisa al jugarlos.
 
 Nacho juega cada paso antes de que empiece el siguiente, y nada se sube sin que lo diga.
 
-1. **Los diez arreglos, cómo se abre, la historia y el primer héroe.** Hecho, menos la patrulla (ver abajo).
+1. **Los diez arreglos, cómo se abre, la historia y el primer héroe.** Hecho, con la patrulla.
 2. **El camino de la frontera.** Pendiente.
 3. **El rastro del mercader y el pueblo que olvida.** Pendiente.
 4. **Varek's Hold poco a poco.** Pendiente.
@@ -37,7 +37,7 @@ Nacho juega cada paso antes de que empiece el siguiente, y nada se sube sin que 
 
 ### El recorrido de quien llega nuevo
 
-Portada («El Pueblo Sin Nombre» sobre el cartel en blanco, `img/intro/e3.jpg`) → **Empezar** → el contrato (tres láminas, unos 33 s, «Saltar» desde el principio) → **«¿Quién firma?»** (tres contratos; se toca uno, se deja el nombre propuesto o se escribe otro, **Firmar**) → la primera zona de la misión 1. Son dos o tres pulsaciones, frente a las diez de antes.
+Portada (el cartel en blanco, `img/intro/e3.jpg`, sin título: se abre en frío) → **Empezar** → **la patrulla** (un minuto jugable, con «Saltar») → fundido a blanco y el título, «El Pueblo Sin Nombre», a tinta → el contrato (tres láminas, unos 33 s, «Saltar» desde el principio) → **«¿Quién firma?»** (tres contratos; se toca uno, se deja el nombre propuesto o se escribe otro, **Firmar**) → la primera zona de la misión 1. Son dos o tres pulsaciones, frente a las diez de antes.
 
 - Es un estreno (`CAMP.estreno`) si no hay héroes, no hay misiones superadas y no se ha visto el contrato. Quien vio la crónica de antes (`m1-inicio`) ya tiene visto el contrato.
 - La portada tiene una salida para quien ya juega en otro equipo: «Ya tengo partida: ir a Varek's Hold».
@@ -70,13 +70,25 @@ Al superar una misión por primera vez, su lámina de la crónica cierra la cine
 - En un móvil, el consejo de los primeros pasos tapaba el minimapa y los objetivos: ahora sale abajo, entre la palanca y los botones.
 - La prueba de la aldea en el navegador tenía una carrera (la hoja de dones podía abrirse justo después de comprobar la salida): arreglada.
 
-### Lo que falta del paso 1: la patrulla
+### La patrulla (hecha el 27-12-2026; Nacho aprobó el GIF y la escena)
 
-Ilmar Roca necesita figura pintada y animada. Hay tres diseños propuestos (cabo, veterano y recluta, con el uniforme de la patrulla del Muro); Nacho elige, se anima, ve el GIF y entonces se mete en el juego. Hasta entonces, «Empezar» lleva directo al contrato.
+Se juega como **Ilmar Roca**, veterano de la patrulla del Muro, que entra en el pueblo del norte con el cabo y el recluta detrás, en fila. No hay combate, ni vida, ni habilidades a la vista. Se pide una cosa cada vez:
 
-Idea para la patrulla (de Claude, por confirmar): sin combate. Ilmar anda por el pueblo con dos compañeros; desaparecen de uno en uno sin que nadie lo señale, las casas pierden el color y el nombre de la esquina de la pantalla va perdiendo letras. Rótulo: «Tercer día de patrulla. El pueblo está donde dice el mapa. Lo demás, no.»
+1. **«Ve hasta el pozo».** Al llegar, el recluta se borra. Nadie lo dice.
+2. **«Llama a la puerta de la casa grande».** Al llegar, se borra el cabo y el pueblo empieza a perder el color.
+3. **«Vuelve con los tuyos».** En doce segundos el nombre «Ilmar Roca» pierde las letras y el pueblo, el color que le queda. Fundido a blanco.
+
+Lo que se lee (textos de Claude; Nacho los revisa al jugarlo): «Tercer día de patrulla. El pueblo está donde dice el mapa. Lo demás, no.» · «El cubo está lleno. Nadie ha venido a por agua.» · «Llamas tres veces. No recuerdas a quién ibas a preguntar.» · «¿Cuántos erais?» · «¿Cómo te llamabas?»
+
+Andando sin parar dura unos 35 s; con lo que se tarda en leer, cerca de un minuto. Quien no se mueve en tres segundos ve cómo se anda (teclado, dedo o mando). «Saltar» lleva derecho al título. Nada de la patrulla se guarda.
+
+Archivos: `rt-patrulla.js` (`RTPT`: el mapa, hecho a mano, y las reglas; cifras en `RTPT.CIFRAS`), `rt-pintura-patrulla.js` (`RTPPT`: las tres hojas y el aro del sitio al que hay que ir) y el director, en `estreno.js` (el nombre, la placa de lo que se lee, el color que se va y el blanco). Hojas: `src/img/rt/{ilmar,cabo,recluta}-hoja.*`.
+
+### Cómo se eligió a Ilmar
+
+Nacho eligió el 27-12-2026 el diseño B, prueba 1 (el veterano); el cabo y el recluta, de compañeros, son propuesta de Claude. Los diseños están en `tools/estreno/elegidos/`. Los tres se montan con `tools/aldea/anima/patrulla.py` sin pintar nada más: el cuerpo es el propio diseño cortado por el bajo de la sobreveste y las piernas son las de Anselmo con el calzón oscurecido. En el primer GIF la pierna que avanzaba se veía cortada; se arregló haciendo que la prenda la siga.
 
 ## Pruebas
 
-- Lógica: `node tools/prueba-arranque.mjs` (la entrada sin secundaria, la salida cerca, el contrato de una vez, qué es un estreno).
+- Lógica: `node tools/prueba-arranque.mjs` (la entrada sin secundaria, la salida cerca, el contrato de una vez, qué es un estreno, y la patrulla entera: los tres pasos, los compañeros, las letras, el color y «Saltar»).
 - Navegador: `node tools/humo.mjs estreno` (el recorrido entero en ordenador y en móvil, la Puerta sin héroes, «Ver los doce», la hoja, la leyenda, el pueblo a pantalla completa y la crónica de la Taberna).

@@ -4,8 +4,8 @@
 
 ## ▶ EN MARCHA · El arranque y la misión 1 (27-12-2026) — `docs/arranque.md`
 - Nacho eligió sobre una maqueta: abrir con la patrulla, «El contrato», tres héroes para empezar, «El camino de la frontera», el rastro del mercader más el pueblo que olvida, Varek's Hold poco a poco y diez arreglos. Cuatro pasos; **juega cada uno antes del siguiente y nada se sube sin que lo diga**.
-- **Paso 1 hecho y probado, SIN SUBIR** (está solo en la copia de trabajo): portada, contrato, «¿Quién firma?», los diez arreglos, la crónica por entregas. Para verlo teniendo partida: ventana privada.
-- **Falta del paso 1:** la patrulla jugable. Ilmar Roca tiene tres diseños propuestos (bocetos, no subidos); Nacho elige → animar → GIF → al juego.
+- **Paso 1 en `main`** (27-12-2026, commit `bd4f90a`, por orden de Nacho): portada, contrato, «¿Quién firma?», los diez arreglos, la crónica por entregas. Para verlo teniendo partida: ventana privada.
+- **La patrulla jugable, en `main`** (27-12-2026, por orden de Nacho): Ilmar Roca (el veterano, B1, elegido por Nacho), el cabo y el recluta; `rt-patrulla.js`, `rt-pintura-patrulla.js` y el director en `estreno.js`. Nacho aprobó el GIF y la escena; **falta que la juegue y opine** (textos, si se nota que los compañeros se borran, la portada sin título). Con ella el paso 1 queda completo.
 - Después: paso 2 (primera zona a mano), 3 (rastro y pueblo que olvida), 4 (el pueblo se abre poco a poco).
 
 ## Auditoría y mejora general (26-12-2026), ya en `main`
