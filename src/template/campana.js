@@ -11,12 +11,12 @@ const CAMP=(()=>{
 /* ambientes: la ambientación de cada columna de la carta (0 = entrada … última = final), del verde al gris (Nacho).
    amenaza0: grado de amenaza con el que empieza (cada misión, uno más que la anterior). final: el nodo de la misión (rt-ruta.js). */
 const MISIONES=[
- {n:1,nombre:"El pueblo vacío",
+ {n:1,nombre:"El pueblo vacío",encargo:"Llega al pueblo del norte, encuentra el diario y vuelve para contarlo.",   /* encargo (2026-12-27, arranque): lo que dice la hoja de expedición */
   final:{id:"pueblo",n:"El pueblo sin nombre",img:"z-aldea",obj:"Encuentra el diario y haz que el Heraldo del Umbral se desvanezca",ene:"El Heraldo del Umbral",temas:["pueblo"]},
-  ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:0,cine:{inicio:"m1-inicio",fin:"m1-fin"}},
+  ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:0,cine:{inicio:"contrato",unaVez:true,fin:"m1-fin"}},   /* unaVez (2026-12-27, arranque): el contrato no se repite en cada salida */
  /* MISIÓN 2 (2026-12-12; diseño §8, plan docs/superpowers/plans/2026-12-12-campana-puerta-m2.md): bosque de verdad en todas las columnas (temas),
     Orwen Savia en todas las zonas (aliado), el Olvido negro en el final. textos: lo que dicen el estandarte y el templo en el bosque */
- {n:2,nombre:"El camino de las raíces",
+ {n:2,nombre:"El camino de las raíces",encargo:"Sigue el camino del diario por el bosque de Eryn y recupera el diario de los cartógrafos.",
   final:{id:"bosque",n:"El bosque del Olvido",img:"z-bosque",obj:"Recupera el diario de los cartógrafos y sal antes de que el Olvido te alcance",ene:"El portador del corazón y su escolta",temas:["bosque"]},
   temas:["bosque"],ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:1,aliado:"orwen",
   /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
@@ -41,9 +41,12 @@ function mezcla(a,b){const A=lee(a),B=lee(b),C=nuevo();C.mision=Math.max(A.misio
 function disponibles(C){const L=[];if(mision(C.mision))L.push(C.mision);for(const n of C.superadas)if(mision(n)&&!L.includes(n))L.push(n);return L.sort((a,b)=>a-b)}
 /* superar la misión n: se apunta; si era la actual, se abre la siguiente. Devuelve si avanzó */
 function supera(C,n){if(!C.superadas.includes(n)){C.superadas.push(n);C.superadas.sort((a,b)=>a-b)}if(n!==C.mision)return false;C.mision=n+1;return true}
-const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&C.vistas[id]);
+/* quien vio la crónica de nueve láminas («m1-inicio», hasta el 27-12-2026) ya ha visto el contrato, que es su resumen */
+const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&(C.vistas[id]||id==="contrato"&&C.vistas["m1-inicio"]));
+/* EL ESTRENO (2026-12-27, docs/arranque.md): ¿es alguien que abre el juego por primera vez? Sin héroes, sin misiones superadas y sin haber visto el contrato */
+const estreno=(C,heroes)=>!(heroes&&heroes.length)&&!C.superadas.length&&C.mision===1&&!yaVista(C,"contrato");
 /* dónde vive: en el navegador, dentro de la vigilia; en Node (pruebas), en memoria */
 let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
 function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
-return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
+return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,estreno,get,guarda}})();

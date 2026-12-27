@@ -66,6 +66,7 @@ html.lock{overflow:hidden}
 %%RUTA_CSS%%
 %%BRECHA_CSS%%
 %%INTRO_CSS%%
+%%ESTRENO_CSS%%
 %%PULIDO_CSS%%
 </style>
 
@@ -79,6 +80,7 @@ html.lock{overflow:hidden}
 <div class="view filov" id="filo" hidden></div>
 <div class="view expedv" id="exped" hidden></div>
 <div id="hc" hidden></div>
+<div id="estreno" hidden></div>
 <div id="intro" hidden></div>
 
 <script>
@@ -220,7 +222,10 @@ const HCDATA=%%HCDATA%%;
 %%EXPED_JS%%
 %%BRECHA_JS%%
 %%INTRO_JS%%
+%%ESTRENO_JS%%
 HUB.show();COFRE.ensena();
+/* 2026-12-27 (arranque): a quien abre el juego sin partida le recibe la portada, no el pueblo (estreno.js) */
+ESTRENO.alAbrir();
 /* 2026-12-26: las láminas del combate se van trayendo mientras se está en el pueblo, para que la primera salida no espere */
 setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 /* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */

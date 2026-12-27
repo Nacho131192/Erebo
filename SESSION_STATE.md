@@ -2,7 +2,13 @@
 
 > Corto a propósito. Lo anterior al 26-12-2026 está entero en `docs/notas/estado-sesiones-2026-12.md` (buscar con `grep`, no leer entero).
 
-## ▶ EN MARCHA · Auditoría y mejora general (26-12-2026), ya en `main`
+## ▶ EN MARCHA · El arranque y la misión 1 (27-12-2026) — `docs/arranque.md`
+- Nacho eligió sobre una maqueta: abrir con la patrulla, «El contrato», tres héroes para empezar, «El camino de la frontera», el rastro del mercader más el pueblo que olvida, Varek's Hold poco a poco y diez arreglos. Cuatro pasos; **juega cada uno antes del siguiente y nada se sube sin que lo diga**.
+- **Paso 1 hecho y probado, SIN SUBIR** (está solo en la copia de trabajo): portada, contrato, «¿Quién firma?», los diez arreglos, la crónica por entregas. Para verlo teniendo partida: ventana privada.
+- **Falta del paso 1:** la patrulla jugable. Ilmar Roca tiene tres diseños propuestos (bocetos, no subidos); Nacho elige → animar → GIF → al juego.
+- Después: paso 2 (primera zona a mano), 3 (rastro y pueblo que olvida), 4 (el pueblo se abre poco a poco).
+
+## Auditoría y mejora general (26-12-2026), ya en `main`
 - **Encargo de Nacho:** auditar, planificar, ejecutar, probar y subir, sin preguntas. Plan con estados: `AUDIT_AAA_PLAN.md`. Motor: `docs/motor-decision-2026-12.md`. Cómo funciona lo nuevo: `docs/notas/combate-asistido.md`.
 - **En `main` desde el 26-12-2026** (Nacho: «haz merge de todas las ramas en main para seguir con ese proyecto como rama principal»). Se sigue trabajando desde `main`. Las otras ramas, `copia-seguridad-2026-12-03` y `motor-tablero-por-turnos`, ya estaban enteras dentro; no se borran. Hecho: combate asistido con interruptor, Heraldo y tirador pintados, luz y ambiente, carga ligera, HUD, mando, primeros pasos, guardado con copia, registro local, letras dentro del proyecto, pruebas en un comando y en GitHub.
 - **Falta Nacho:**

@@ -147,7 +147,7 @@ function opciones(){if(!E)return;
 <h3>Tamaño del texto</h3>${tri("texto",[[1,"Normal"],[1.15,"Grande"],[1.3,"Muy grande"]])}
 <h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
 <h3>Impacto de los golpes</h3>${tri("impacto",[[0,"Nada"],[1,"Suave"],[2,"Fuerte"]])}
-${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}${cas("luces","Luces y ambiente")}<button class="rtEl" type="button" data-rt="consejos">Volver a ver los consejos</button></div>
+${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}${cas("luces","Luces y ambiente")}<button class="rtEl" type="button" data-rt="consejos">Volver a ver los consejos</button>${AJ.semilla?`<p class="rtSem">Semilla de esta expedición: ${AJ.semilla}</p>`:""}</div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
    pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
@@ -206,7 +206,7 @@ function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(cl!==habV){habV=cl;podV="";
   B.innerHTML=m.L.map((x,i)=>`<button class="rtHb" type="button" data-rt="hab" data-i="${i}" style="--tono:${esc(x.tono||"#1d150e")}" aria-label="${esc(x.n+", tecla "+(i+1)+". "+x.txt)}">
 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="rtHc${i}"><path d="${BLOT}"/></clipPath></defs><path class="rtHbF" d="${BLOT}"/><path class="rtHbI" d="${HICO[x.ico]||HICO.aro}"/><rect class="rtHbR" x="0" y="0" width="64" height="0" clip-path="url(#rtHc${i})"/><path class="rtHbM" d="${BLOT}"/></svg>
-<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+"recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
+<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+(x.rec>=900?"una vez por zona":"recarga de "+RTR.fmt(x.rec)+" s")}</u>${esc(x.txt)}</span></button>`).join("");
   P.innerHTML=m.pwMax?"<span>"+PN+"</span>"+GOTA.repeat(m.pwMax):"";P.classList.toggle("rabia",!!m.rabia);P.classList.toggle("ki",!!m.ki)}
  B.hidden=false;P.hidden=!m.pwMax;B.classList.toggle("mudo",!!m.mudo);
  m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=900?"—":x.cd>=1?String(Math.ceil(x.cd)):"",   /* «una vez por salida» ya gastada: una raya, no 9999 */st=x.estado+(x.activa>0?" act":"");

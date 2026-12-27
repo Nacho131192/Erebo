@@ -104,9 +104,11 @@ html{scrollbar-gutter:auto}
 .regHoja{position:fixed;inset:4vh 5vw;z-index:9998;display:grid;grid-template-rows:auto 1fr;gap:12px;padding:18px;background:#17131b;color:#ece3d2;border:1px solid #d9b86c;box-shadow:0 20px 60px #000}
 .regHoja div{display:flex;gap:10px}.regHoja pre{margin:0;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
 
-@media (max-height:520px),(max-width:720px){#exped .rtPrim{bottom:auto;top:62px;font-size:15px;padding:7px 14px 8px;max-width:52%}#exped .rtEsq{margin-top:4px}#exped .rtEsq span{display:none}#exped .rtEsq b{width:9px;height:9px}
+@media (max-height:520px),(max-width:720px){#exped .rtPrim{bottom:52px;top:auto;font-size:15px;padding:7px 14px 8px;max-width:50%}   /* 2026-12-27: abajo, entre la palanca y los botones; arriba tapaba el minimapa y los objetivos */#exped .rtEsq{margin-top:4px}#exped .rtEsq span{display:none}#exped .rtEsq b{width:9px;height:9px}
  #exped .rtCab::before{display:none}#exped .rtVida::before{inset:-24px -18px -8px -16px}#exped .rtObj:not(:empty)::before{inset:-6px -14px -8px 10px}}
 @media (prefers-reduced-motion:reduce){#exped .rtPrim.on,#exped .rtGolpe.on{animation:none}}
 
 /* 13 · la nota de los controles, también sobre papel; el minimapa crece con la pantalla */
 #exped .rtAyuda{padding:7px 20px 8px;background:rgba(236,223,194,.9);border-radius:14px 5px 16px 6px/6px 15px 5px 14px}
+/* la semilla de la expedición, que antes estaba en la hoja de la Puerta (arranque, 2026-12-27) */
+#exped .rtSem{margin:calc(var(--u)*.6) 0 0;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.2);opacity:.62}

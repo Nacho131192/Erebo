@@ -16,7 +16,7 @@ const tiempo=t=>{const s=Math.floor(t);return Math.floor(s/60)+" min "+("0"+s%60
 function monta(el){if(E&&E.isConnected)return;el.insertAdjacentHTML("beforeend",'<div class="ru" hidden><div class="ruP"></div></div><div class="ruTira" hidden aria-hidden="true"></div>');E=el.querySelector(".ru");T=el.querySelector(".ruTira")}
 function pon(html,foco,hub){if(!E)return null;const P=E.firstElementChild;P.innerHTML=html;E.classList.toggle("ruHub",!!hub);P.onkeydown=null;E.hidden=false;const f=foco&&P.querySelector(foco);if(f)try{f.focus({preventScroll:true})}catch(e){}return P}
 function cierra(){if(E){E.hidden=true;E.firstElementChild.innerHTML=""}}
-const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.nivel)}</i></span>${X.hp!=null?`<span>Vida <i>${Math.ceil(X.hp)} / ${Math.round(X.hpMax)}</i></span>`:""}<span>Oro <i>${X.total.oro}</i></span><span>Dones <i>${X.dones.length}</i></span><span>Amenaza <i>${X.amenaza}</i></span></div><div class="ruSem">Semilla ${X.ruta.semilla}</div>`;
+const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.nivel)}</i></span>${X.hp!=null?`<span>Vida <i>${Math.ceil(X.hp)} / ${Math.round(X.hpMax)}</i></span>`:""}<span>Oro <i>${X.total.oro}</i></span><span>Dones <i>${X.dones.length}</i></span><span>Amenaza <i>${X.amenaza}</i></span></div>`;
 
 /* LA PUERTA (2026-12-11, Nacho): «¿Quién parte?» y «Expedición» son el MISMO pergamino (src/img/tienda/hoja.png, el de las hojas del motor) a la
    derecha, sobre la lámina del hub, que no se pierde nunca (detrás, la misma lámina difuminada llena la pantalla: .ru.ruHub). Sobre el papel no hay
@@ -30,6 +30,8 @@ function elegir(d){typeof SON!=="undefined"&&SON.ui("pergamino");const P=puerta(
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
+/* ARRANQUE (2026-12-27, docs/arranque.md): la hoja dice a qué se va (d.encargo(n) = el encargo de la misión n) y ya no enseña la semilla (se ve en
+   Opciones, durante la zona; para fijarla, ?semilla=N en la dirección). d.atras = el texto del enlace de abajo. */
 /* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
    con una sola, sin fila. alCruzar(semilla, lleva, misión) */
 function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
@@ -37,27 +39,30 @@ function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.sem
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")
   :`<div class="ruFell ruNada">No lleváis ningún encargo. Se arrancan en el tablón del Filo.</div>`;
-  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>
+  const enca=d.encargo?d.encargo(mis):"";
+  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>${enca?`<p class="ruEncargo">${esc(enca)}</p>`:""}
  <div class="ruFilas">
   ${MS.length>1?`<div class="ruFila"><b>Misión</b><span>${MS.map(m=>m.n===mis?`<strong>${m.n}</strong>`:`<u data-mis="${m.n}" role="button" tabindex="0" title="${esc(m.nombre)}">${m.n}</u>`).join(" · ")} · <i>${esc((MS.find(m=>m.n===mis)||{}).nombre||"")}</i></span></div>`:""}
   <div class="ruFila"><b>Héroe</b><span>${esc(d.heroe.nombre)} · ${esc([d.heroe.clase,"nivel "+d.heroe.nivel].filter(Boolean).join(" · "))}</span></div>
   <div class="ruFila"><b>Cinturón</b><span>${d.cinto.length?esc(d.cinto.join(" · ")):"Vacío"}</span></div>
   ${d.don?`<div class="ruFila"><b>Lo que no se olvida</b><span>${esc(don(d.don))}</span></div>`:""}
-  <div class="ruFila"><b>Semilla</b><span>${sem} · <u data-ru="otra" role="button" tabindex="0">otra</u> · <u data-ru="pon" role="button" tabindex="0">escribirla</u></span></div>
   <div class="ruFila ruEncT"><b>Encargos del Filo</b><span>${d.encargos.length?lleva.size+" de "+d.encargos.length:""}</span></div>
   <div class="ruEncs">${enc}</div>${msg?`<div class="ruAvisoP" role="status">${esc(msg)}</div>`:""}
  </div>
- <div class="ruFell ruLetra">Cinco zonas y un final. La primera es siempre la entrada; a partir de ahí eliges tú. Al acabar cada zona puedes volver con todo; si vuelves a mitad de una zona, lo pierdes.</div>
- <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">Elegir otro héroe</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
+ <div class="ruFell ruLetra">Cinco zonas de camino y un final. Al acabar cada zona puedes volver con todo lo reunido; si te das la vuelta a mitad de una, lo pierdes.</div>
+ <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">${esc(d.atras||"Elegir otro héroe")}</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
   P.onclick=e=>{const mu=e.target.closest("[data-mis]");if(mu){mis=+mu.dataset.mis;pinta();return}
    const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
     const v=P.querySelector(`[data-enc="${id}"]`);if(v)try{v.focus({preventScroll:true})}catch(x){}return}
    const b=e.target.closest("[data-ru]");if(!b)return;const k=b.dataset.ru;
-   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
-   else if(k==="pon"){const v=prompt("Semilla de la expedición (un número):",sem);if(v!=null&&/^\d+$/.test(v.trim())){sem=(+v.trim())>>>0;pinta()}}};
+   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras()};
   P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru],u[data-mis]")){e.preventDefault();e.target.click()}}};pinta()}
 
-/* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver()} */
+/* LA LEYENDA DE LA CARTA (2026-12-27, arranque): qué es cada sello. Sale sola la primera vez (d.leyenda) y siempre con «¿Qué es cada sello?» */
+const LEY={puerta:"La primera zona de toda salida",combate:"Cumple su objetivo y busca la salida",elite:"Enemigos duros y un don más",tesoro:"Un cofre grande que hay que defender",descanso:"Sin combate: curar o mejorar",tienda:"Sin combate: gastar el oro del camino",evento:"Sin combate: una decisión",final:"El final de la misión"};
+const leyenda=R=>`<div class="ruLey" role="dialog" aria-label="Qué es cada sello"><h4>La carta</h4><p class="ruFell">Vas de izquierda a derecha. En cada cruce eliges por dónde seguir; lo que dejas atrás ya no se puede visitar.</p>
+<ul>${Object.keys(LEY).filter(t=>t!=="puerta"&&R.nodos.some(n=>n.tipo===t)).map(t=>`<li>${sello(t)}<b>${esc(RTRU.TIPOS[t].n)}</b><span>${LEY[t]}</span></li>`).join("")}</ul><button class="ruBtn" type="button" data-ru="ley-fuera">Entendido</button></div>`;
+/* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver(), leyenda, alLeyenda()} */
 function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X),y=v=>v*.5625;
  const est=n=>n.id===X.pos?"aqui":X.camino.includes(n.id)?"hecho":O.avanzar.includes(n.id)?"libre":al.has(n.id)?"lejos":"cerrado";
  const cam=R.aristas.map(([a,b])=>{const A=RTRU.nodo(R,a),B=RTRU.nodo(R,b),i=X.camino.indexOf(a),hecho=i>=0&&X.camino[i+1]===b,vivo=hecho||a===X.pos||al.has(a)||(!X.pos&&a==="c0n0");
@@ -67,7 +72,7 @@ function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X)
   return`<button class="ruNodo ${est(n)} ${g?"grande":""}" type="button" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%" aria-label="${esc(RTRU.TIPOS[n.tipo].n+": "+n.nombre)}">${sello(n.tipo)}</button>`+
    (n.tipo==="final"?`<span class="ruRot" style="left:${n.x}%;top:calc(${n.y}% + 3.4em)">${esc(n.nombre)}</span>`:"")+(v>1?`<span class="ruVez" style="left:${n.x}%;top:calc(${n.y}% - ${g?4.4:3.6}em)">×${v}</span>`:"")}).join("");
  const P=pon(`<img class="ruFondo" src="${DIR}mesa.jpg" alt=""><svg class="ruCam" viewBox="0 0 100 56.25" preserveAspectRatio="none">${cam}</svg><div class="ruCapa">${nod}</div>${hud(X,d.heroe)}
-<aside class="ruFicha"></aside>${X.pos?`<button class="ruLink" type="button" data-ru="vuelve">Volver al pueblo con todo (100 %)</button>`:""}`);
+<aside class="ruFicha"></aside>${X.pos?`<button class="ruLink" type="button" data-ru="vuelve">Volver al pueblo con todo (100 %)</button>`:""}<button class="ruLink ruLeyB" type="button" data-ru="ley">¿Qué es cada sello?</button>${d.leyenda?leyenda(R):""}`);
  let conf=0;
  const ficha=id=>{const n=RTRU.nodo(R,id),f=RTRU.ficha(X,n),e=est(n),rep=O.repetir.includes(id),ir=O.avanzar.includes(id);
   P.querySelectorAll(".ruCapa .ruNodo").forEach(b=>b.classList.toggle("sel",b.dataset.id===id));
@@ -75,9 +80,11 @@ function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X)
 <dl><dt>Objetivo</dt><dd>${esc(f.obj)}</dd><dt>Enemigos</dt><dd>${esc(f.ene)}</dd><dt>Recompensa</dt><dd>${rep?"Solo experiencia: ni oro, ni cofres, ni dones":esc(f.rec)}</dd>${f.juega?`<dt>Amenaza</dt><dd>${X.amenaza} ahora · sube a ${X.amenaza+1} al acabarla</dd>`:""}</dl></div>
 ${ir?`<button class="ruBtn" type="button" data-ru="parte" data-id="${id}">Partir</button>`:rep?`<button class="ruBtn" type="button" data-ru="repite" data-id="${id}">Repetir</button>`:`<div class="ruNota">${e==="hecho"||e==="aqui"?"Ya has pasado por aquí.":e==="cerrado"?"Quedó atrás: ya no se puede llegar.":"Aún no se puede llegar desde aquí."}</div>`}`};
  P.onclick=ev=>{const b=ev.target.closest(".ruCapa .ruNodo");if(b){ficha(b.dataset.id);return}const k=ev.target.closest("[data-ru]");if(!k)return;
+  if(k.dataset.ru==="ley-fuera"){const l=P.querySelector(".ruLey");if(l)l.remove();if(d.alLeyenda)d.alLeyenda();const f=P.querySelector(".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}return}
+  if(k.dataset.ru==="ley"){if(!P.querySelector(".ruLey")){P.insertAdjacentHTML("beforeend",leyenda(R));try{P.querySelector(".ruLey .ruBtn").focus({preventScroll:true})}catch(e){}}return}
   if(k.dataset.ru==="parte")d.alPartir(k.dataset.id,false);else if(k.dataset.ru==="repite")d.alPartir(k.dataset.id,true);
   else if(k.dataset.ru==="vuelve"){if(conf)d.alVolver();else{conf=1;k.textContent="¿Seguro? Pulsa otra vez y la expedición termina"}}};
- ficha(O.avanzar[0]||X.pos);const f=P.querySelector(".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}}
+ ficha(O.avanzar[0]||X.pos);const f=P.querySelector(d.leyenda?".ruLey .ruBtn":".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}}
 
 /* AVANZAR O VOLVER. d = {X, nombre, gana:{xp,oro}, rep, alVolver(), alSeguir()} */
 function decide(d){const X=d.X,T=X.total,m=mats(T.m);

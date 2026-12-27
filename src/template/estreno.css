@@ -1,0 +1,81 @@
+/* ---------- EL ESTRENO (2026-12-27): la portada y «¿Quién firma?». Lógica: estreno.js · diseño: docs/arranque.md.
+   Las medidas van en em de un lienzo de 16:9 (100em de ancho), como las pantallas de la ruta: se ve igual en un móvil tumbado que en un monitor. ---------- */
+#estreno{position:fixed;inset:0;z-index:80;background:#0b0907;overflow:hidden;container-type:size;font-family:var(--serif);--ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;animation:esEntra .6s ease}
+#estreno[hidden]{display:none}
+@keyframes esEntra{from{opacity:0}}
+#intro{animation:esEntra .45s ease}
+/* los botones: el trazo de acuarela de la Puerta y la tinta subrayada */
+#estreno .esBtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;white-space:nowrap;font-family:var(--disp);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+ padding:.8em 2.4em;background:url(img/ui/trazo.png) center/100% 100% no-repeat;filter:drop-shadow(0 .15em .35em rgba(0,0,0,.45));transition:transform .18s ease}
+#estreno .esBtn:hover{transform:scale(1.05)}
+#estreno .esBtn:active{transform:scale(.98)}
+#estreno .esTinta{all:unset;cursor:pointer;font-family:"IM Fell English SC","IM Fell English",var(--serif);letter-spacing:.03em;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.22em;padding:.5em .3em}
+#estreno button:focus-visible,#estreno input:focus-visible{outline:.14em solid #f0b860;outline-offset:.2em}
+#estreno .esBtn:focus-visible{outline:none;filter:drop-shadow(0 .15em .35em rgba(0,0,0,.45)) drop-shadow(0 0 .45em rgba(240,184,96,.95))}
+#estreno .esCarta:focus-visible{outline:none}
+
+/* ---- la portada: el cartel en blanco ---- */
+#estreno .esPort{position:absolute;inset:0;background:#efe9dc}
+#estreno .esPortIm{position:absolute;inset:0;background:url(img/intro/e3.jpg) 30% 62%/cover no-repeat;animation:esDeriva 26s ease-in-out infinite alternate}
+#estreno .esPortIm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 62% 30%,rgba(250,246,236,.55) 0,rgba(250,246,236,0) 46%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(60,42,24,.34) 100%)}
+@keyframes esDeriva{from{transform:scale(1.02) translate(.6%,0)}to{transform:scale(1.07) translate(-.8%,-.6%)}}
+#estreno .esPortT{position:absolute;right:max(5cqw,env(safe-area-inset-right,0px));top:8cqh;width:min(52cqw,96cqh);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);font-size:min(1cqw,1.85cqh)}
+#estreno .esPortT i{font:600 1.5em/1 var(--disp);font-style:normal;letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:var(--rub)}
+#estreno .esPortT b{font:600 6.4em/1.06 var(--disp);letter-spacing:.09em;text-transform:uppercase;margin:.34em 0 .5em;text-shadow:0 .02em 0 rgba(255,250,240,.7)}
+#estreno .esPortT .esBtn{font-size:2.3em}
+#estreno .esPortT .esTinta{font-size:1.75em;margin-top:1em;color:var(--ink);padding:.45em 1em;border-radius:2em;background:rgba(246,241,230,.8);box-shadow:0 0 1.2em .5em rgba(246,241,230,.8);text-decoration-color:rgba(43,29,18,.5)}
+#estreno .esPortT .esTinta:hover{color:var(--rub)}
+
+/* ---- «¿Quién firma?» ---- */
+#estreno .esMesa{position:absolute;inset:-6%;background:url(img/intro/e9.jpg) center/cover no-repeat;filter:blur(1.4cqw) brightness(.36) saturate(.8)}
+#estreno .esP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,177.78cqh);aspect-ratio:16/9;font-size:min(1cqw,1.7778cqh);color:#efe3c6;line-height:1.2}
+#estreno .esCab{position:absolute;left:0;right:0;top:2.2em;text-align:center}
+#estreno .esCab small{display:block;font:600 1.25em/1 var(--disp);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--pgold)}
+#estreno .esCab h2{font:600 4.3em/1.1 var(--disp);letter-spacing:.1em;text-transform:uppercase;margin:.16em 0 .06em;text-shadow:0 .08em .5em #000}
+#estreno .esCab p{font-size:1.9em;font-style:italic;margin:0;color:#d9caa6;text-shadow:0 .1em .4em #000}
+#estreno .esTres{position:absolute;left:0;right:0;top:14.3em;display:flex;justify-content:center;gap:3.4em}
+#estreno .esCarta{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:23.5em;height:31.2em;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);padding:1.1em 1.9em 0;
+ background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;filter:drop-shadow(0 .7em 1em rgba(0,0,0,.6)) brightness(.8) saturate(.82);transition:transform .28s cubic-bezier(.2,.9,.3,1),filter .28s ease}
+#estreno .esCarta:nth-child(1){transform:rotate(-1.4deg)}
+#estreno .esCarta:nth-child(3){transform:rotate(1.2deg)}
+#estreno .esCarta:hover{filter:drop-shadow(0 .8em 1.1em rgba(0,0,0,.6)) brightness(.93)}
+#estreno .esCarta.sel{transform:translateY(-1.1em) scale(1.045);filter:drop-shadow(0 1.3em 1.5em rgba(0,0,0,.7)) drop-shadow(0 0 .9em rgba(240,184,96,.55))}
+#estreno .esFig{height:19.2em;margin-top:-2em;width:100%;display:flex;align-items:flex-end;justify-content:center;flex:none}
+#estreno .esFig img{max-height:100%;max-width:100%;filter:drop-shadow(0 .3em .3em rgba(60,40,20,.35))}
+#estreno .esCarta b{font:700 2.75em/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--rub);margin-top:.34em}
+#estreno .esCarta small{font:600 1.3em/1.1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:.5em}
+#estreno .esCarta i{font-size:1.72em;line-height:1.14;margin-top:.42em;color:var(--ink)}
+#estreno .esRec{position:absolute;left:50%;bottom:-.95em;white-space:nowrap;font:700 1.08em/1 var(--disp);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#f3e7c9;background:var(--rub);padding:.55em .9em;transform:translateX(-50%) rotate(-2deg);box-shadow:0 .15em .35em rgba(0,0,0,.45)}
+#estreno .esLacre{position:absolute;right:-1.5em;top:.4em;width:8.2em;height:8.4em;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;opacity:0;transform:scale(2.4) rotate(-22deg);pointer-events:none}
+#estreno .esPie{position:absolute;left:4em;right:4em;bottom:2.3em;display:flex;align-items:center;justify-content:center;gap:2.2em}
+#estreno .esPie .esBtn{font-size:2.05em}
+#estreno .esPie .esTinta{font-size:1.8em;color:#e6d7b0;text-shadow:0 .1em .4em #000}
+#estreno .esPie .esTinta:hover{color:#f0b860}
+#estreno .esPie [data-es="doce"]{position:absolute;left:0}
+#estreno .esVolver{position:absolute;left:2.6em;top:2em;font-size:1.7em;color:#e6d7b0;text-shadow:0 .1em .4em #000}
+#estreno .esVolver:hover{color:#f0b860}
+#estreno .esNom{display:flex;align-items:center;gap:.9em;background:linear-gradient(#efe0bd,#dcc79b);border-radius:.3em;padding:.5em .7em .5em 1.2em;box-shadow:0 .4em 1em rgba(0,0,0,.55);color:var(--ink)}
+#estreno .esNom span{font:600 1.15em/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#estreno .esNom input{all:unset;box-sizing:border-box;width:9.2em;font:italic 600 2.05em/1.2 var(--serif);color:var(--ink);border-bottom:.06em dashed rgba(60,38,18,.55);padding:0 .1em}
+#estreno .esNom input::placeholder{color:rgba(43,29,18,.62)}
+#estreno .esDado{all:unset;cursor:pointer;width:2.9em;height:2.9em;display:grid;place-items:center;color:var(--ink2)}
+#estreno .esDado:hover{color:var(--rub)}
+#estreno .esDado svg{width:2.2em;height:2.2em;fill:none;stroke:currentColor;stroke-width:1.6}
+#estreno .esDado circle{fill:currentColor;stroke:none}
+/* en un móvil tumbado (poca altura) sobra el antetítulo y las cartas pueden ser más grandes: se lee mejor */
+@container (max-height:520px){
+ #estreno .esCab{top:1.3em}
+ #estreno .esCab small{display:none}
+ #estreno .esCab h2{font-size:3.9em;margin-top:0}
+ #estreno .esTres{top:11.6em;font-size:1.12em;gap:3.2em}
+ #estreno .esCarta small{font-size:1.5em;letter-spacing:.13em}
+ #estreno .esCarta b{font-size:2.6em}
+ #estreno .esPie{bottom:1.5em;left:1.5em;right:1.5em;font-size:1.08em}
+ #estreno .esPortT{top:5cqh}
+}
+/* firmado: el lacre cae sobre el contrato elegido y lo demás se apaga */
+#estreno .esP.firmado .esCarta:not(.sel),#estreno .esP.firmado .esPie,#estreno .esP.firmado .esCab p{opacity:.18;transition:opacity .5s ease;pointer-events:none}
+#estreno .esP.firmado .esCarta.sel .esLacre{animation:esSella .5s cubic-bezier(.3,1.5,.5,1) .12s forwards}
+#estreno .esP.firmado .esCarta.sel small{color:var(--rub);letter-spacing:.12em;font-size:1.5em}
+@keyframes esSella{to{opacity:1;transform:scale(1) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){#estreno,#intro{animation:none}#estreno .esPortIm{animation:none}#estreno .esCarta,#estreno .esBtn{transition:none}#estreno .esP.firmado .esCarta.sel .esLacre{animation:none;opacity:1;transform:rotate(-8deg)}}

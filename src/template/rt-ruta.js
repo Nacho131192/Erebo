@@ -123,6 +123,8 @@ function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,
  const m=RTG.genera(s,op),az=azarDe(mezcla(s,7));
  const O=m.objetivos,est=O.find(o=>o.id==="estandarte"),tem=O.find(o=>o.id==="templo"),caza=O.find(o=>o.id==="caza"),j=m.jefe,quita=o=>{const i=O.indexOf(o);if(i>=0)O.splice(i,1)};
  m.id="ruta-"+n.id+"-"+s;m.nombre=n.nombre;m.lema="";if(caza){caza.n=K.bajas;caza.texto="Deshaz "+K.bajas+" Borrados"}
+ /* arranque (2026-12-27): la primera zona de la misión 1 va sin secundaria (bastante tiene quien empieza), y en las zonas de camino la salida se abre cerca (rt-objetivos.js) */
+ if(mis&&mis.n===1&&n.tipo==="puerta"&&!rep&&caza)quita(caza);if(n.tipo!=="final")m.salidaCerca=1;
  let t=n.tipo;
  if(mis&&n.obj&&(t==="combate"||t==="puerta"))objetivo(m,n.obj,s,est,tem,quita);
  else if(mis&&t==="final"&&n.final==="pueblo"){

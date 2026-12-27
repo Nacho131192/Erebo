@@ -22,3 +22,6 @@
 .inSalta:hover{color:#e9dfc8;border-color:var(--pgold)}
 .inLigero{margin-top:1.6em;font:500 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:rgba(207,198,180,.6);background:none;border:0;padding:8px}
 .inLigero:hover{color:#e9dfc8}
+/* «La crónica · I»: la lámina que se gana al volver de una misión (2026-12-27) */
+.inKick{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(18px + env(safe-area-inset-top,0px));font:600 clamp(11px,1.1vw,15px)/1 var(--disp);letter-spacing:.34em;text-transform:uppercase;color:var(--pgold);text-shadow:0 1px 8px #000;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.inKick.on{opacity:.92}

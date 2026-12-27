@@ -41,11 +41,22 @@ ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" sty
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
 <div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
 <nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
+<button type="button" class="hbFl hbFlI" data-pan="-1" aria-label="Ver más a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="hbFl hbFlD" data-pan="1" aria-label="Ver más a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
-/* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
+/* EL PUEBLO LLENA LA PANTALLA (2026-12-27, arranque; docs/arranque.md): la lámina cubre siempre la pantalla entera, sin franjas. Como es más
+   ancha que casi cualquier pantalla, lo que no cabe se recorre: la lámina se desliza con el ratón, arrastrando con el dedo, con las flechas de los
+   lados o al llevar el foco a un lugar que no se ve. pan: 0 = pegada a la izquierda (la Puerta, que es por donde se empieza) · 1 = a la derecha (el Puerto).
+   Antes (hasta el 27-12-2026) se encogía para que cupiera la franja VIS y el fondo difuminado llenaba lo que sobraba arriba y abajo. */
+let pan=0,panT=0,rafP=0,sobra=0,arrastre=null,arrastrado=false;
+const QUIETO=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function panA(v,ya){panT=Math.max(0,Math.min(1,v));if(ya||QUIETO()){pan=panT;fit();return}
+ if(!rafP)rafP=requestAnimationFrame(function paso(){pan+=(panT-pan)*.14;if(Math.abs(panT-pan)<.003)pan=panT;fit();rafP=pan===panT?0:requestAnimationFrame(paso)})}
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
- sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;const vc=(VIS[0]+VIS[1])/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-vc*sc));oy=(H-H0*sc)/2;
+ sc=Math.max(W/W0,H/H0);sobra=Math.max(0,W0*sc-W);oy=(H-H0*sc)/2;
+ /* si todos los lugares caben a la vez (un móvil tumbado), no hay nada que recorrer: la lámina se queda quieta, centrada en ellos */
+ {const a=L[0].p[0]-105,b=L[L.length-1].p[0]+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
+ E.classList.toggle("hbMasI",sobra>24&&pan>.03);E.classList.toggle("hbMasD",sobra>24&&pan<.97);
  const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
  E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
@@ -66,6 +77,8 @@ function sonAbre(on){const E=el(),P=E.querySelector(".hbSonP"),B=E.querySelector
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
+ /* sin héroes no se entra en la Brecha (antes se entraba con un «Héroe de prueba»; arranque, 2026-12-27) */
+ if(z.go==="brecha"&&!(typeof HS!=="undefined"&&HS.length)){toast("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");return}
  if(z.go==="exped"){NAV("exped");return}
  if(z.go==="brecha"){BRECHA.abre();return}
  if(z.go==="tab"){NAV("tab");return}
@@ -81,7 +94,9 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
- E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
+ E.addEventListener("click",e=>{if(arrastrado){arrastrado=false;e.preventDefault();e.stopPropagation();return}
+  const fl=e.target.closest("[data-pan]");if(fl){const W=E.clientWidth||innerWidth;panA(panT+(+fl.dataset.pan)*(sobra?Math.min(1,W*.6/sobra):1));return}
+  const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
   if(e.target.closest(".hbCamp")){sonAbre();return}
   const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}
   if(e.target.closest(".hbMudo")){sonPon("son",!SONE.opciones(sonLee()).son);return}
@@ -90,7 +105,15 @@ function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E
   if(!m)return;const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key];if(!d)return;e.preventDefault();const k=m.dataset.k;sonPon(k,Math.max(0,Math.min(100,Math.round(SONE.opciones(sonLee())[k]/10)*10+d)))});
  let pinU="";E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]"),id=b?b.dataset.hub:"";if(id&&id!==pinU)typeof SON!=="undefined"&&SON.ui("pin",.3);pinU=id;hot(id)});   /* un roce flojo al pasar por un lugar (sonido.js) */
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
- E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
+ E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b){hot(b.dataset.hub);
+   /* el lugar con el foco, a la vista */
+   const z=L.find(x=>x.id===b.dataset.hub),W=E.clientWidth||innerWidth,x=z?z.p[0]*sc-sobra*panT:W/2;if(z&&sobra>1&&(x<110||x>W-110))panA((z.p[0]*sc-W/2)/sobra)}});
+ /* deslizar la lámina: con el ratón, según por dónde ande; con el dedo, arrastrando */
+ E.addEventListener("pointermove",e=>{if(sobra<=1||E.classList.contains("hbPuerta"))return;const W=E.clientWidth||innerWidth;
+  if(e.pointerType==="mouse"){if(!e.target.closest(".hbSonP"))panA((e.clientX/W-.14)/.72);return}
+  if(arrastre&&arrastre.id===e.pointerId){const dx=e.clientX-arrastre.x;if(Math.abs(dx)>9)arrastrado=true;if(arrastrado)panA(arrastre.pan-dx/sobra,true)}});
+ E.addEventListener("pointerdown",e=>{arrastrado=false;arrastre=e.pointerType==="mouse"||sobra<=1?null:{id:e.pointerId,x:e.clientX,pan}});
+ const suelta=()=>{arrastre=null;if(arrastrado)setTimeout(()=>{arrastrado=false},60)};E.addEventListener("pointerup",suelta);E.addEventListener("pointercancel",suelta);
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});

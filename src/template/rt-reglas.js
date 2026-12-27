@@ -383,7 +383,8 @@ HERALDO_PINTADO:true,
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
-  oleadasTras:.5     /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
+  oleadasTras:.5,    /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
+  salida:{max:700,dist:[460,560,380,660]}   /* arranque (2026-12-27): en las zonas de camino la salida se abre cerca. max: si ya está a menos, no se mueve · dist: a cuánto del héroe se prueba */
  },
  /* HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho: teclas 1 a 4; van solos al enemigo
     más cercano; las que en el tablero cuestan una herida, aquí no quitan vida: tardan más en recargarse.

@@ -251,6 +251,16 @@ html.lock{overflow:hidden}
 @keyframes hbAvL{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){#hub .hbAv{animation:none}}
 
+/* ---------- EL PUEBLO LLENA LA PANTALLA (2026-12-27): las flechas de los lados, cuando queda lámina por ver (hub.js, fit) ---------- */
+#hub{touch-action:pan-y}
+#hub .hbFl{all:unset;box-sizing:border-box;position:absolute;z-index:4;top:50%;width:46px;height:74px;margin-top:-37px;display:none;place-items:center;cursor:pointer;color:#e8dcc0;background:rgba(10,13,24,.62);box-shadow:inset 0 0 0 1px rgba(201,166,94,.45);-webkit-tap-highlight-color:transparent;transition:color .2s,box-shadow .2s,background .2s}
+#hub .hbFl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hub .hbFlI{left:0;border-radius:0 12px 12px 0;padding-right:4px}
+#hub .hbFlD{right:0;border-radius:12px 0 0 12px;padding-left:4px}
+#hub.hbMasI .hbFlI,#hub.hbMasD .hbFlD{display:grid}
+#hub .hbFl:hover,#hub .hbFl:focus-visible{color:#f3dc9a;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
+#hub.hbPuerta .hbFl{display:none}
+
 /* ---------- La Taberna de Varek's Hold (taberna.js) ---------- */
 #tab{position:fixed;inset:0;overflow:hidden;background:#06070c;--tbs:1}
 #tab[hidden]{display:none}
@@ -885,6 +895,10 @@ html.lock{overflow:hidden}
  #bar .bmEn{padding:8px 14px 8px 8px;gap:12px}#bar .bmEnFoto{width:64px;height:64px}#bar .bmEnTxt{font-size:16px;min-height:2.4em}#bar .bmBrand{display:none}
 }
 @media (prefers-reduced-motion:reduce){#bar .bmFx{animation:none}#bar .bmImg,#bar .bmLab,#bar .bmGlobo,#bar .bmZ image{transition:none}#bar .bmEn{animation:none}}
+
+/* «La crónica» (2026-12-27): debajo de «El Pie del Muro» */
+#bar .bmCron{top:calc(136px + env(safe-area-inset-top,0px))}
+@media (max-height:520px){#bar .bmCron{top:calc(50px + env(safe-area-inset-top,0px))}}
 
 /* ---------- La Herrería de Varek's Hold (herreria.js) ---------- */
 #herreria{position:fixed;inset:0;overflow:hidden;background:#06070c;--tinta:#2b1d12;--sepia:#6e4a2c;--lacre:#8a2230;--oro:#d9b86c}
@@ -1968,6 +1982,21 @@ html.lock{overflow:hidden}
 .ru .ruDial{left:50%;top:50%;transform:translate(-50%,-50%);width:min(46em,90vw);display:flex;gap:1.4em;align-items:flex-start}
 .ru .ruRetrato{width:13em;height:13em;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);flex:none}
 .ru .ruDialT{flex:1;min-width:0}.ru .ruDialT p{margin:.45em 0;font-style:italic;line-height:1.45}
+/* ---------- ARRANQUE (2026-12-27, docs/arranque.md): a qué se va, en la hoja de expedición · la leyenda de la carta ---------- */
+#exped .ruEncargo{font-family:var(--fell);font-style:italic;font-size:1.2em;line-height:1.2;text-align:center;margin:.4em 0 .1em;color:var(--ink);padding:.3em .2em .1em;border-top:.06em solid rgba(60,38,18,.35)}
+#exped .ruLeyB{left:auto;right:22.6em;bottom:1em}
+#exped .ruLey{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44em;max-height:50em;z-index:6;background:linear-gradient(#efe0bd,#dcc79b);color:var(--ink);border-radius:.3em;padding:1.6em 2.2em 1.4em;
+ box-shadow:0 0 0 100em rgba(7,5,3,.6),0 .8em 2.4em rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;font-size:1.12em;animation:ruLeyIn .3s ease}
+@keyframes ruLeyIn{from{opacity:0;transform:translate(-50%,-47%)}}
+#exped .ruLey h4{font-family:var(--disp);font-size:1.7em;letter-spacing:.14em;text-transform:uppercase;margin:0}
+#exped .ruLey p{text-align:center;font-size:1.22em;line-height:1.22;margin:.4em 0 .7em}
+#exped .ruLey ul{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.55em 1.6em}
+#exped .ruLey li{display:grid;grid-template-columns:3.1em 1fr;grid-template-rows:auto auto;column-gap:.8em;align-items:center}
+#exped .ruLey li img{grid-row:1/3;width:3.1em;height:3.1em;border-radius:50%;box-shadow:0 .1em .3em rgba(0,0,0,.4)}
+#exped .ruLey li b{font-family:var(--disp);font-size:.95em;letter-spacing:.1em;text-transform:uppercase;align-self:end}
+#exped .ruLey li span{font-family:var(--fell);font-style:italic;font-size:1.05em;line-height:1.1;align-self:start;color:var(--ink2)}
+#exped .ruLey .ruBtn{margin-top:1em}
+@media (prefers-reduced-motion:reduce){#exped .ruLey{animation:none}}
 
 /* LA BRECHA · pantallas (2026-12-11): pergamino de entrada, libro de la vigilia, campana y hoja final. El marcador de la partida va en rt-ui.css.
    Sobre papel viejo: tinta, sin botones rectangulares. Usa las variables del pergamino (.ru) y de las hojas del motor (.exUi, --u). */
@@ -2025,6 +2054,91 @@ html.lock{overflow:hidden}
 .inSalta:hover{color:#e9dfc8;border-color:var(--pgold)}
 .inLigero{margin-top:1.6em;font:500 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:rgba(207,198,180,.6);background:none;border:0;padding:8px}
 .inLigero:hover{color:#e9dfc8}
+/* «La crónica · I»: la lámina que se gana al volver de una misión (2026-12-27) */
+.inKick{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(18px + env(safe-area-inset-top,0px));font:600 clamp(11px,1.1vw,15px)/1 var(--disp);letter-spacing:.34em;text-transform:uppercase;color:var(--pgold);text-shadow:0 1px 8px #000;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.inKick.on{opacity:.92}
+
+/* ---------- EL ESTRENO (2026-12-27): la portada y «¿Quién firma?». Lógica: estreno.js · diseño: docs/arranque.md.
+   Las medidas van en em de un lienzo de 16:9 (100em de ancho), como las pantallas de la ruta: se ve igual en un móvil tumbado que en un monitor. ---------- */
+#estreno{position:fixed;inset:0;z-index:80;background:#0b0907;overflow:hidden;container-type:size;font-family:var(--serif);--ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;animation:esEntra .6s ease}
+#estreno[hidden]{display:none}
+@keyframes esEntra{from{opacity:0}}
+#intro{animation:esEntra .45s ease}
+/* los botones: el trazo de acuarela de la Puerta y la tinta subrayada */
+#estreno .esBtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;white-space:nowrap;font-family:var(--disp);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+ padding:.8em 2.4em;background:url(img/ui/trazo.png) center/100% 100% no-repeat;filter:drop-shadow(0 .15em .35em rgba(0,0,0,.45));transition:transform .18s ease}
+#estreno .esBtn:hover{transform:scale(1.05)}
+#estreno .esBtn:active{transform:scale(.98)}
+#estreno .esTinta{all:unset;cursor:pointer;font-family:"IM Fell English SC","IM Fell English",var(--serif);letter-spacing:.03em;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.22em;padding:.5em .3em}
+#estreno button:focus-visible,#estreno input:focus-visible{outline:.14em solid #f0b860;outline-offset:.2em}
+#estreno .esBtn:focus-visible{outline:none;filter:drop-shadow(0 .15em .35em rgba(0,0,0,.45)) drop-shadow(0 0 .45em rgba(240,184,96,.95))}
+#estreno .esCarta:focus-visible{outline:none}
+
+/* ---- la portada: el cartel en blanco ---- */
+#estreno .esPort{position:absolute;inset:0;background:#efe9dc}
+#estreno .esPortIm{position:absolute;inset:0;background:url(img/intro/e3.jpg) 30% 62%/cover no-repeat;animation:esDeriva 26s ease-in-out infinite alternate}
+#estreno .esPortIm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 62% 30%,rgba(250,246,236,.55) 0,rgba(250,246,236,0) 46%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(60,42,24,.34) 100%)}
+@keyframes esDeriva{from{transform:scale(1.02) translate(.6%,0)}to{transform:scale(1.07) translate(-.8%,-.6%)}}
+#estreno .esPortT{position:absolute;right:max(5cqw,env(safe-area-inset-right,0px));top:8cqh;width:min(52cqw,96cqh);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);font-size:min(1cqw,1.85cqh)}
+#estreno .esPortT i{font:600 1.5em/1 var(--disp);font-style:normal;letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:var(--rub)}
+#estreno .esPortT b{font:600 6.4em/1.06 var(--disp);letter-spacing:.09em;text-transform:uppercase;margin:.34em 0 .5em;text-shadow:0 .02em 0 rgba(255,250,240,.7)}
+#estreno .esPortT .esBtn{font-size:2.3em}
+#estreno .esPortT .esTinta{font-size:1.75em;margin-top:1em;color:var(--ink);padding:.45em 1em;border-radius:2em;background:rgba(246,241,230,.8);box-shadow:0 0 1.2em .5em rgba(246,241,230,.8);text-decoration-color:rgba(43,29,18,.5)}
+#estreno .esPortT .esTinta:hover{color:var(--rub)}
+
+/* ---- «¿Quién firma?» ---- */
+#estreno .esMesa{position:absolute;inset:-6%;background:url(img/intro/e9.jpg) center/cover no-repeat;filter:blur(1.4cqw) brightness(.36) saturate(.8)}
+#estreno .esP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,177.78cqh);aspect-ratio:16/9;font-size:min(1cqw,1.7778cqh);color:#efe3c6;line-height:1.2}
+#estreno .esCab{position:absolute;left:0;right:0;top:2.2em;text-align:center}
+#estreno .esCab small{display:block;font:600 1.25em/1 var(--disp);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--pgold)}
+#estreno .esCab h2{font:600 4.3em/1.1 var(--disp);letter-spacing:.1em;text-transform:uppercase;margin:.16em 0 .06em;text-shadow:0 .08em .5em #000}
+#estreno .esCab p{font-size:1.9em;font-style:italic;margin:0;color:#d9caa6;text-shadow:0 .1em .4em #000}
+#estreno .esTres{position:absolute;left:0;right:0;top:14.3em;display:flex;justify-content:center;gap:3.4em}
+#estreno .esCarta{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:23.5em;height:31.2em;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);padding:1.1em 1.9em 0;
+ background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;filter:drop-shadow(0 .7em 1em rgba(0,0,0,.6)) brightness(.8) saturate(.82);transition:transform .28s cubic-bezier(.2,.9,.3,1),filter .28s ease}
+#estreno .esCarta:nth-child(1){transform:rotate(-1.4deg)}
+#estreno .esCarta:nth-child(3){transform:rotate(1.2deg)}
+#estreno .esCarta:hover{filter:drop-shadow(0 .8em 1.1em rgba(0,0,0,.6)) brightness(.93)}
+#estreno .esCarta.sel{transform:translateY(-1.1em) scale(1.045);filter:drop-shadow(0 1.3em 1.5em rgba(0,0,0,.7)) drop-shadow(0 0 .9em rgba(240,184,96,.55))}
+#estreno .esFig{height:19.2em;margin-top:-2em;width:100%;display:flex;align-items:flex-end;justify-content:center;flex:none}
+#estreno .esFig img{max-height:100%;max-width:100%;filter:drop-shadow(0 .3em .3em rgba(60,40,20,.35))}
+#estreno .esCarta b{font:700 2.75em/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--rub);margin-top:.34em}
+#estreno .esCarta small{font:600 1.3em/1.1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:.5em}
+#estreno .esCarta i{font-size:1.72em;line-height:1.14;margin-top:.42em;color:var(--ink)}
+#estreno .esRec{position:absolute;left:50%;bottom:-.95em;white-space:nowrap;font:700 1.08em/1 var(--disp);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#f3e7c9;background:var(--rub);padding:.55em .9em;transform:translateX(-50%) rotate(-2deg);box-shadow:0 .15em .35em rgba(0,0,0,.45)}
+#estreno .esLacre{position:absolute;right:-1.5em;top:.4em;width:8.2em;height:8.4em;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;opacity:0;transform:scale(2.4) rotate(-22deg);pointer-events:none}
+#estreno .esPie{position:absolute;left:4em;right:4em;bottom:2.3em;display:flex;align-items:center;justify-content:center;gap:2.2em}
+#estreno .esPie .esBtn{font-size:2.05em}
+#estreno .esPie .esTinta{font-size:1.8em;color:#e6d7b0;text-shadow:0 .1em .4em #000}
+#estreno .esPie .esTinta:hover{color:#f0b860}
+#estreno .esPie [data-es="doce"]{position:absolute;left:0}
+#estreno .esVolver{position:absolute;left:2.6em;top:2em;font-size:1.7em;color:#e6d7b0;text-shadow:0 .1em .4em #000}
+#estreno .esVolver:hover{color:#f0b860}
+#estreno .esNom{display:flex;align-items:center;gap:.9em;background:linear-gradient(#efe0bd,#dcc79b);border-radius:.3em;padding:.5em .7em .5em 1.2em;box-shadow:0 .4em 1em rgba(0,0,0,.55);color:var(--ink)}
+#estreno .esNom span{font:600 1.15em/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#estreno .esNom input{all:unset;box-sizing:border-box;width:9.2em;font:italic 600 2.05em/1.2 var(--serif);color:var(--ink);border-bottom:.06em dashed rgba(60,38,18,.55);padding:0 .1em}
+#estreno .esNom input::placeholder{color:rgba(43,29,18,.62)}
+#estreno .esDado{all:unset;cursor:pointer;width:2.9em;height:2.9em;display:grid;place-items:center;color:var(--ink2)}
+#estreno .esDado:hover{color:var(--rub)}
+#estreno .esDado svg{width:2.2em;height:2.2em;fill:none;stroke:currentColor;stroke-width:1.6}
+#estreno .esDado circle{fill:currentColor;stroke:none}
+/* en un móvil tumbado (poca altura) sobra el antetítulo y las cartas pueden ser más grandes: se lee mejor */
+@container (max-height:520px){
+ #estreno .esCab{top:1.3em}
+ #estreno .esCab small{display:none}
+ #estreno .esCab h2{font-size:3.9em;margin-top:0}
+ #estreno .esTres{top:11.6em;font-size:1.12em;gap:3.2em}
+ #estreno .esCarta small{font-size:1.5em;letter-spacing:.13em}
+ #estreno .esCarta b{font-size:2.6em}
+ #estreno .esPie{bottom:1.5em;left:1.5em;right:1.5em;font-size:1.08em}
+ #estreno .esPortT{top:5cqh}
+}
+/* firmado: el lacre cae sobre el contrato elegido y lo demás se apaga */
+#estreno .esP.firmado .esCarta:not(.sel),#estreno .esP.firmado .esPie,#estreno .esP.firmado .esCab p{opacity:.18;transition:opacity .5s ease;pointer-events:none}
+#estreno .esP.firmado .esCarta.sel .esLacre{animation:esSella .5s cubic-bezier(.3,1.5,.5,1) .12s forwards}
+#estreno .esP.firmado .esCarta.sel small{color:var(--rub);letter-spacing:.12em;font-size:1.5em}
+@keyframes esSella{to{opacity:1;transform:scale(1) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){#estreno,#intro{animation:none}#estreno .esPortIm{animation:none}#estreno .esCarta,#estreno .esBtn{transition:none}#estreno .esP.firmado .esCarta.sel .esLacre{animation:none;opacity:1;transform:rotate(-8deg)}}
 
 /* PULIDO (2026-12-26). Va el último de todos los estilos: retoca lo que pintan los demás sin tocar sus archivos. */
 /* 1 · la franja negra de la derecha: el hueco de la barra de desplazamiento se reservaba siempre, también en las pantallas que no se desplazan */
@@ -2132,12 +2246,14 @@ html{scrollbar-gutter:auto}
 .regHoja{position:fixed;inset:4vh 5vw;z-index:9998;display:grid;grid-template-rows:auto 1fr;gap:12px;padding:18px;background:#17131b;color:#ece3d2;border:1px solid #d9b86c;box-shadow:0 20px 60px #000}
 .regHoja div{display:flex;gap:10px}.regHoja pre{margin:0;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
 
-@media (max-height:520px),(max-width:720px){#exped .rtPrim{bottom:auto;top:62px;font-size:15px;padding:7px 14px 8px;max-width:52%}#exped .rtEsq{margin-top:4px}#exped .rtEsq span{display:none}#exped .rtEsq b{width:9px;height:9px}
+@media (max-height:520px),(max-width:720px){#exped .rtPrim{bottom:52px;top:auto;font-size:15px;padding:7px 14px 8px;max-width:50%}   /* 2026-12-27: abajo, entre la palanca y los botones; arriba tapaba el minimapa y los objetivos */#exped .rtEsq{margin-top:4px}#exped .rtEsq span{display:none}#exped .rtEsq b{width:9px;height:9px}
  #exped .rtCab::before{display:none}#exped .rtVida::before{inset:-24px -18px -8px -16px}#exped .rtObj:not(:empty)::before{inset:-6px -14px -8px 10px}}
 @media (prefers-reduced-motion:reduce){#exped .rtPrim.on,#exped .rtGolpe.on{animation:none}}
 
 /* 13 · la nota de los controles, también sobre papel; el minimapa crece con la pantalla */
 #exped .rtAyuda{padding:7px 20px 8px;background:rgba(236,223,194,.9);border-radius:14px 5px 16px 6px/6px 15px 5px 14px}
+/* la semilla de la expedición, que antes estaba en la hoja de la Puerta (arranque, 2026-12-27) */
+#exped .rtSem{margin:calc(var(--u)*.6) 0 0;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.2);opacity:.62}
 
 </style>
 
@@ -2151,6 +2267,7 @@ html{scrollbar-gutter:auto}
 <div class="view filov" id="filo" hidden></div>
 <div class="view expedv" id="exped" hidden></div>
 <div id="hc" hidden></div>
+<div id="estreno" hidden></div>
 <div id="intro" hidden></div>
 
 <script>
@@ -2619,12 +2736,12 @@ const CAMP=(()=>{
 /* ambientes: la ambientación de cada columna de la carta (0 = entrada … última = final), del verde al gris (Nacho).
    amenaza0: grado de amenaza con el que empieza (cada misión, uno más que la anterior). final: el nodo de la misión (rt-ruta.js). */
 const MISIONES=[
- {n:1,nombre:"El pueblo vacío",
+ {n:1,nombre:"El pueblo vacío",encargo:"Llega al pueblo del norte, encuentra el diario y vuelve para contarlo.",   /* encargo (2026-12-27, arranque): lo que dice la hoja de expedición */
   final:{id:"pueblo",n:"El pueblo sin nombre",img:"z-aldea",obj:"Encuentra el diario y haz que el Heraldo del Umbral se desvanezca",ene:"El Heraldo del Umbral",temas:["pueblo"]},
-  ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:0,cine:{inicio:"m1-inicio",fin:"m1-fin"}},
+  ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:0,cine:{inicio:"contrato",unaVez:true,fin:"m1-fin"}},   /* unaVez (2026-12-27, arranque): el contrato no se repite en cada salida */
  /* MISIÓN 2 (2026-12-12; diseño §8, plan docs/superpowers/plans/2026-12-12-campana-puerta-m2.md): bosque de verdad en todas las columnas (temas),
     Orwen Savia en todas las zonas (aliado), el Olvido negro en el final. textos: lo que dicen el estandarte y el templo en el bosque */
- {n:2,nombre:"El camino de las raíces",
+ {n:2,nombre:"El camino de las raíces",encargo:"Sigue el camino del diario por el bosque de Eryn y recupera el diario de los cartógrafos.",
   final:{id:"bosque",n:"El bosque del Olvido",img:"z-bosque",obj:"Recupera el diario de los cartógrafos y sal antes de que el Olvido te alcance",ene:"El portador del corazón y su escolta",temas:["bosque"]},
   temas:["bosque"],ambientes:["verde","verde","verde-otono","otono","otono-apagado","sombria"],amenaza0:1,aliado:"orwen",
   /* los enemigos de la misión (tarea 7): sustituyen a la mezcla de siempre en oleadas, guardias y objetivos */
@@ -2649,12 +2766,15 @@ function mezcla(a,b){const A=lee(a),B=lee(b),C=nuevo();C.mision=Math.max(A.misio
 function disponibles(C){const L=[];if(mision(C.mision))L.push(C.mision);for(const n of C.superadas)if(mision(n)&&!L.includes(n))L.push(n);return L.sort((a,b)=>a-b)}
 /* superar la misión n: se apunta; si era la actual, se abre la siguiente. Devuelve si avanzó */
 function supera(C,n){if(!C.superadas.includes(n)){C.superadas.push(n);C.superadas.sort((a,b)=>a-b)}if(n!==C.mision)return false;C.mision=n+1;return true}
-const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&C.vistas[id]);
+/* quien vio la crónica de nueve láminas («m1-inicio», hasta el 27-12-2026) ya ha visto el contrato, que es su resumen */
+const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&(C.vistas[id]||id==="contrato"&&C.vistas["m1-inicio"]));
+/* EL ESTRENO (2026-12-27, docs/arranque.md): ¿es alguien que abre el juego por primera vez? Sin héroes, sin misiones superadas y sin haber visto el contrato */
+const estreno=(C,heroes)=>!(heroes&&heroes.length)&&!C.superadas.length&&C.mision===1&&!yaVista(C,"contrato");
 /* dónde vive: en el navegador, dentro de la vigilia; en Node (pruebas), en memoria */
 let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
 function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
-return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,get,guarda}})();
+return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,estreno,get,guarda}})();
 
 /* LA VIGILIA DEL MURO · guardado (2026-12-11). Diseño: docs/superpowers/specs/2026-12-11-muro-vigilia-design.md §10.
    Lo de la COMPAÑÍA (ceniza, Intendencia, libro de la vigilia, estado del Muro) vive siempre en el navegador («psn-vigilia-v1») y, con la cuenta
@@ -3309,7 +3429,7 @@ function render(){
   mueve();
 }
 function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Posada</button></div></div>`}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -3355,7 +3475,10 @@ function openWin(){
   render();fit();
   const x=$(".xb");if(x)x.focus({preventScroll:true});
 }
-function closeWin(){cancelAnimationFrame(RAF);ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
+/* OPX (2026-12-27, el estreno): quien abre el creador puede cambiar el botón de «alistado» y enterarse del héroe al cerrar (estreno.js) */
+let OPX={};
+function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
+  OPX={};if(s&&s.h&&f)try{f(s.h)}catch(e){console.error(e)}}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
 /* ---------- el héroe que se guarda (misma forma que los del creador de antes: lo leen la Taberna, el tablero y el motor) ---------- */
@@ -3386,7 +3509,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
+    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,h:hero,d:`${h.n}. ${OPX.nota||"Ya tiene su asiento en la Posada."}`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
@@ -3402,13 +3525,16 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();e.stopImmediatePropagation();
   if(ST.zoom){ST.zoom=false;render()}else closeWin();
 },true);
-function open(){
+function open(op){
+  OPX=op||{};
   const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
   Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
   openWin();
 }
 /* full(h): lámina completa del héroe (uno de los doce, h.fig) para la Taberna y las vistas grandes; "" si no tiene. */
-return{open,isOpen:()=>ST.open,DIEZ,full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":""};
+/* crea(id,nombre): alista a uno de los doce sin abrir la ventana (estreno.js); devuelve el héroe, o null si no se puede · sugiere(id): un nombre de los suyos */
+function crea(id,nombre){const h=DZ[id];if(!h||alistado(id)||HS.length>=HF_MAX)return null;const hero=buildHero(h,(nombre||"").trim()||rnd(h.nombres));HS.push(hero);hfSave();if(typeof TAB!=="undefined")try{TAB.paint()}catch(e){}return hero}
+return{open,crea,sugiere:id=>DZ[id]?sugiere(DZ[id]):"",isOpen:()=>ST.open,DIEZ,full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":""};
 })();
 
 
@@ -3598,11 +3724,22 @@ ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" sty
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
 <div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
 <nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
+<button type="button" class="hbFl hbFlI" data-pan="-1" aria-label="Ver más a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="hbFl hbFlD" data-pan="1" aria-label="Ver más a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
-/* La lámina se escala para cubrir la pantalla, pero sin recortar la franja VIS; lo que sobra por arriba y abajo lo llena el fondo difuminado. */
+/* EL PUEBLO LLENA LA PANTALLA (2026-12-27, arranque; docs/arranque.md): la lámina cubre siempre la pantalla entera, sin franjas. Como es más
+   ancha que casi cualquier pantalla, lo que no cabe se recorre: la lámina se desliza con el ratón, arrastrando con el dedo, con las flechas de los
+   lados o al llevar el foco a un lugar que no se ve. pan: 0 = pegada a la izquierda (la Puerta, que es por donde se empieza) · 1 = a la derecha (el Puerto).
+   Antes (hasta el 27-12-2026) se encogía para que cupiera la franja VIS y el fondo difuminado llenaba lo que sobraba arriba y abajo. */
+let pan=0,panT=0,rafP=0,sobra=0,arrastre=null,arrastrado=false;
+const QUIETO=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function panA(v,ya){panT=Math.max(0,Math.min(1,v));if(ya||QUIETO()){pan=panT;fit();return}
+ if(!rafP)rafP=requestAnimationFrame(function paso(){pan+=(panT-pan)*.14;if(Math.abs(panT-pan)<.003)pan=panT;fit();rafP=pan===panT?0:requestAnimationFrame(paso)})}
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
- sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;const vc=(VIS[0]+VIS[1])/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-vc*sc));oy=(H-H0*sc)/2;
+ sc=Math.max(W/W0,H/H0);sobra=Math.max(0,W0*sc-W);oy=(H-H0*sc)/2;
+ /* si todos los lugares caben a la vez (un móvil tumbado), no hay nada que recorrer: la lámina se queda quieta, centrada en ellos */
+ {const a=L[0].p[0]-105,b=L[L.length-1].p[0]+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
+ E.classList.toggle("hbMasI",sobra>24&&pan>.03);E.classList.toggle("hbMasD",sobra>24&&pan<.97);
  const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
  E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
@@ -3623,6 +3760,8 @@ function sonAbre(on){const E=el(),P=E.querySelector(".hbSonP"),B=E.querySelector
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
+ /* sin héroes no se entra en la Brecha (antes se entraba con un «Héroe de prueba»; arranque, 2026-12-27) */
+ if(z.go==="brecha"&&!(typeof HS!=="undefined"&&HS.length)){toast("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");return}
  if(z.go==="exped"){NAV("exped");return}
  if(z.go==="brecha"){BRECHA.abre();return}
  if(z.go==="tab"){NAV("tab");return}
@@ -3638,7 +3777,9 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
- E.addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
+ E.addEventListener("click",e=>{if(arrastrado){arrastrado=false;e.preventDefault();e.stopPropagation();return}
+  const fl=e.target.closest("[data-pan]");if(fl){const W=E.clientWidth||innerWidth;panA(panT+(+fl.dataset.pan)*(sobra?Math.min(1,W*.6/sobra):1));return}
+  const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
   if(e.target.closest(".hbCamp")){sonAbre();return}
   const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}
   if(e.target.closest(".hbMudo")){sonPon("son",!SONE.opciones(sonLee()).son);return}
@@ -3647,7 +3788,15 @@ function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E
   if(!m)return;const d={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key];if(!d)return;e.preventDefault();const k=m.dataset.k;sonPon(k,Math.max(0,Math.min(100,Math.round(SONE.opciones(sonLee())[k]/10)*10+d)))});
  let pinU="";E.addEventListener("pointerover",e=>{const b=e.target.closest("[data-hub]"),id=b?b.dataset.hub:"";if(id&&id!==pinU)typeof SON!=="undefined"&&SON.ui("pin",.3);pinU=id;hot(id)});   /* un roce flojo al pasar por un lugar (sonido.js) */
  E.addEventListener("pointerout",e=>{if(!e.relatedTarget||!E.contains(e.relatedTarget)||!e.relatedTarget.closest("[data-hub]"))hot("")});
- E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b)hot(b.dataset.hub)});
+ E.addEventListener("focusin",e=>{const b=e.target.closest("[data-hub]");if(b){hot(b.dataset.hub);
+   /* el lugar con el foco, a la vista */
+   const z=L.find(x=>x.id===b.dataset.hub),W=E.clientWidth||innerWidth,x=z?z.p[0]*sc-sobra*panT:W/2;if(z&&sobra>1&&(x<110||x>W-110))panA((z.p[0]*sc-W/2)/sobra)}});
+ /* deslizar la lámina: con el ratón, según por dónde ande; con el dedo, arrastrando */
+ E.addEventListener("pointermove",e=>{if(sobra<=1||E.classList.contains("hbPuerta"))return;const W=E.clientWidth||innerWidth;
+  if(e.pointerType==="mouse"){if(!e.target.closest(".hbSonP"))panA((e.clientX/W-.14)/.72);return}
+  if(arrastre&&arrastre.id===e.pointerId){const dx=e.clientX-arrastre.x;if(Math.abs(dx)>9)arrastrado=true;if(arrastrado)panA(arrastre.pan-dx/sobra,true)}});
+ E.addEventListener("pointerdown",e=>{arrastrado=false;arrastre=e.pointerType==="mouse"||sobra<=1?null:{id:e.pointerId,x:e.clientX,pan}});
+ const suelta=()=>{arrastre=null;if(arrastrado)setTimeout(()=>{arrastrado=false},60)};E.addEventListener("pointerup",suelta);E.addEventListener("pointercancel",suelta);
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
@@ -4502,6 +4651,7 @@ ${Z.map((z,i)=>`<div class="bmLab${z.amb?" amb":""}" data-l="${i}" style="left:$
 <div class="bmVig" aria-hidden="true"></div>
 <header class="bmBrand" aria-hidden="true"><p>Varek’s Hold</p><h1>El Barril Mordido</h1></header>
 <button class="bmBack" type="button" data-bm="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<button class="bmBack bmCron" type="button" data-bm="cronica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13"/></svg>La crónica</button>
 <div class="bmEn" role="dialog" aria-label="${ENC.n}" hidden><i class="bmEnFoto" style="background-image:url(${ENC.img})" aria-hidden="true"></i><div class="bmEnDer">
  <span class="bmEnN"><b>${ENC.n}</b><i>${ENC.c}</i></span>
  <p class="bmEnTxt" aria-live="polite"></p>
@@ -4531,7 +4681,9 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const h=e.target.closest(".bmHit");
   if(h){const i=+h.dataset.zi;if(Z[i].a==="enc")enc();else{encCierra();globo(i)}return}
   const b=e.target.closest("[data-bm]");if(!b){if(e.target.closest(".bmGlobo"))calla();else if(!e.target.closest(".bmEn"))encCierra();return}
-  const a=b.dataset.bm;if(a==="back")NAV("hub");else if(a==="habla")enc();else if(a==="alq")enc(ENA);else if(a==="adios")encCierra()});
+  const a=b.dataset.bm;if(a==="back")NAV("hub");
+  /* la crónica, hasta donde se conoce (2026-12-27; intro.js) */
+  else if(a==="cronica"){let V={};try{V=CAMP.get().vistas||{}}catch(e){}INTRO.show("cronica",{saltar:true,directo:true,vistas:V})}else if(a==="habla")enc();else if(a==="alq")enc(ENA);else if(a==="adios")encCierra()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".bmHit");hot(h&&q(".bmEn").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".bmHit");hot(h?+h.dataset.zi:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".bmHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
@@ -5793,7 +5945,8 @@ HERALDO_PINTADO:true,
  OBJETIVOS:{
   pierdeTomar:2,     /* al salir de un objetivo de «tomar», la cuenta se deshace a este ritmo (segundos por segundo) */
   pierdeAguantar:.5, /* al salir de uno de «aguantar», se pierde más despacio */
-  oleadasTras:.5     /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
+  oleadasTras:.5,    /* cumplida la misión principal, las oleadas del mapa se quedan en esta parte (Nacho: la mitad) */
+  salida:{max:700,dist:[460,560,380,660]}   /* arranque (2026-12-27): en las zonas de camino la salida se abre cerca. max: si ya está a menos, no se mueve · dist: a cuánto del héroe se prueba */
  },
  /* HABILIDADES Y HECHIZOS (fase 5, 2026-12-03). Todo DE LA CASA y PROVISIONAL. Decisiones de Nacho: teclas 1 a 4; van solos al enemigo
     más cercano; las que en el tablero cuestan una herida, aquí no quitan vida: tardan más en recargarse.
@@ -9744,7 +9897,14 @@ const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
 function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est.dones.cola++;avisa(est,"Cumplido: "+o.d.texto);RTC.son(est,"cumplido",est.heroe.x,est.heroe.y);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;RTB.principal(est);
-  if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
+  if(O.salida){O.salida.activa=true;if(est.mapa.salidaCerca&&acerca(est))avisa(est,"Misión principal cumplida. Un arco de piedra se abre a unos pasos.");else avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
+/* LA SALIDA SE ABRE CERCA (2026-12-27, arranque; docs/arranque.md): en las zonas de camino (mapa.salidaCerca, rt-ruta.js), al cumplir la principal el arco aparece
+   a unos pasos del héroe, mirando primero hacia donde estaba, y no en la otra punta del mapa. Tiene que caber entero en sitio libre. Devuelve si se ha movido */
+function acerca(est){const s=est.obj.salida,h=est.heroe,K=RTR.OBJETIVOS.salida;if(Math.hypot(s.x-h.x,s.y-h.y)<=K.max)return false;const a0=Math.atan2(s.y-h.y,s.x-h.x),q=s.r*.7;
+ for(const d of K.dist)for(let i=0;i<16;i++){const a=a0+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/8,x=Math.round(h.x+Math.cos(a)*d),y=Math.round(h.y+Math.sin(a)*d);
+  if([[0,0],[q,0],[-q,0],[0,q],[0,-q]].some(o=>!RTI.libre(est,x+o[0],y+o[1]))||(est.cofres||[]).some(c=>Math.hypot(c.x-x,c.y-y)<s.r+60))continue;
+  s.x=x;s.y=y;s.texto="Cruza el arco de piedra";RTC.fx(est,{tipo:"onda",x,y,r:s.r+40,tono:"#2f5d34",m:s.r+90,v:1,dura:.9});return true}
+ return false}
 /* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
 const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5]},
  tope=id=>TOPE[id][1],lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
@@ -9853,7 +10013,7 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
-return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones};
+return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones,cumple};
 })();
 
 /* MOTOR EN TIEMPO REAL · EL OLVIDO NEGRO (la campaña, misión 2; 2026-12-12). Diseño: docs/superpowers/specs/2026-12-12-campana-puerta-design.md §8.3.
@@ -12108,7 +12268,7 @@ function opciones(){if(!E)return;
 <h3>Tamaño del texto</h3>${tri("texto",[[1,"Normal"],[1.15,"Grande"],[1.3,"Muy grande"]])}
 <h3>Velocidad del juego</h3>${tri("vel",[[1,"100 %"],[.85,"85 %"],[.7,"70 %"]])}
 <h3>Impacto de los golpes</h3>${tri("impacto",[[0,"Nada"],[1,"Suave"],[2,"Fuerte"]])}
-${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}${cas("luces","Luces y ambiente")}<button class="rtEl" type="button" data-rt="consejos">Volver a ver los consejos</button></div>
+${cas("contraste","Contraste alto")}${cas("dalt","Ayuda para el daltonismo")}${cas("quieto","Reducir movimiento")}${cas("luces","Luces y ambiente")}<button class="rtEl" type="button" data-rt="consejos">Volver a ver los consejos</button>${AJ.semilla?`<p class="rtSem">Semilla de esta expedición: ${AJ.semilla}</p>`:""}</div>
 <button class="rtLink" type="button" data-rt="volver">Volver</button>`,'[data-rt="volver"]')}
 /* DONES (2026-12-10, maqueta C de Nacho, «láminas a la acuarela»; docs/maquetas/dones-hoja.html): tres cartas en fila sobre el velo, sin
    pergamino. Cada carta: lavado de acuarela del color de su tipo con el icono en un disco de papel, nombre, tipo, descripción, efecto y
@@ -12167,7 +12327,7 @@ function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
  if(cl!==habV){habV=cl;podV="";
   B.innerHTML=m.L.map((x,i)=>`<button class="rtHb" type="button" data-rt="hab" data-i="${i}" style="--tono:${esc(x.tono||"#1d150e")}" aria-label="${esc(x.n+", tecla "+(i+1)+". "+x.txt)}">
 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="rtHc${i}"><path d="${BLOT}"/></clipPath></defs><path class="rtHbF" d="${BLOT}"/><path class="rtHbI" d="${HICO[x.ico]||HICO.aro}"/><rect class="rtHbR" x="0" y="0" width="64" height="0" clip-path="url(#rtHc${i})"/><path class="rtHbM" d="${BLOT}"/></svg>
-<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+"recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
+<kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+(x.rec>=900?"una vez por zona":"recarga de "+RTR.fmt(x.rec)+" s")}</u>${esc(x.txt)}</span></button>`).join("");
   P.innerHTML=m.pwMax?"<span>"+PN+"</span>"+GOTA.repeat(m.pwMax):"";P.classList.toggle("rabia",!!m.rabia);P.classList.toggle("ki",!!m.ki)}
  B.hidden=false;P.hidden=!m.pwMax;B.classList.toggle("mudo",!!m.mudo);
  m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=900?"—":x.cd>=1?String(Math.ceil(x.cd)):"",   /* «una vez por salida» ya gastada: una raya, no 9999 */st=x.estado+(x.activa>0?" act":"");
@@ -12351,6 +12511,8 @@ function zona(X,n,rep){const K=RTR.RUTA,v=(X.veces[n.id]||0),s=rep?mezcla(n.sem,
  const m=RTG.genera(s,op),az=azarDe(mezcla(s,7));
  const O=m.objetivos,est=O.find(o=>o.id==="estandarte"),tem=O.find(o=>o.id==="templo"),caza=O.find(o=>o.id==="caza"),j=m.jefe,quita=o=>{const i=O.indexOf(o);if(i>=0)O.splice(i,1)};
  m.id="ruta-"+n.id+"-"+s;m.nombre=n.nombre;m.lema="";if(caza){caza.n=K.bajas;caza.texto="Deshaz "+K.bajas+" Borrados"}
+ /* arranque (2026-12-27): la primera zona de la misión 1 va sin secundaria (bastante tiene quien empieza), y en las zonas de camino la salida se abre cerca (rt-objetivos.js) */
+ if(mis&&mis.n===1&&n.tipo==="puerta"&&!rep&&caza)quita(caza);if(n.tipo!=="final")m.salidaCerca=1;
  let t=n.tipo;
  if(mis&&n.obj&&(t==="combate"||t==="puerta"))objetivo(m,n.obj,s,est,tem,quita);
  else if(mis&&t==="final"&&n.final==="pueblo"){
@@ -12505,7 +12667,7 @@ const tiempo=t=>{const s=Math.floor(t);return Math.floor(s/60)+" min "+("0"+s%60
 function monta(el){if(E&&E.isConnected)return;el.insertAdjacentHTML("beforeend",'<div class="ru" hidden><div class="ruP"></div></div><div class="ruTira" hidden aria-hidden="true"></div>');E=el.querySelector(".ru");T=el.querySelector(".ruTira")}
 function pon(html,foco,hub){if(!E)return null;const P=E.firstElementChild;P.innerHTML=html;E.classList.toggle("ruHub",!!hub);P.onkeydown=null;E.hidden=false;const f=foco&&P.querySelector(foco);if(f)try{f.focus({preventScroll:true})}catch(e){}return P}
 function cierra(){if(E){E.hidden=true;E.firstElementChild.innerHTML=""}}
-const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.nivel)}</i></span>${X.hp!=null?`<span>Vida <i>${Math.ceil(X.hp)} / ${Math.round(X.hpMax)}</i></span>`:""}<span>Oro <i>${X.total.oro}</i></span><span>Dones <i>${X.dones.length}</i></span><span>Amenaza <i>${X.amenaza}</i></span></div><div class="ruSem">Semilla ${X.ruta.semilla}</div>`;
+const hud=(X,h)=>`<div class="ruHud"><span>${esc(h.nombre)} · <i>nivel ${esc(h.nivel)}</i></span>${X.hp!=null?`<span>Vida <i>${Math.ceil(X.hp)} / ${Math.round(X.hpMax)}</i></span>`:""}<span>Oro <i>${X.total.oro}</i></span><span>Dones <i>${X.dones.length}</i></span><span>Amenaza <i>${X.amenaza}</i></span></div>`;
 
 /* LA PUERTA (2026-12-11, Nacho): «¿Quién parte?» y «Expedición» son el MISMO pergamino (src/img/tienda/hoja.png, el de las hojas del motor) a la
    derecha, sobre la lámina del hub, que no se pierde nunca (detrás, la misma lámina difuminada llena la pantalla: .ru.ruHub). Sobre el papel no hay
@@ -12519,6 +12681,8 @@ function elegir(d){typeof SON!=="undefined"&&SON.ui("pergamino");const P=puerta(
  P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){d.alElegir(+h.dataset.i);return}if(e.target.closest('[data-ru="hub"]'))d.alHub()}}
 /* EXPEDICIÓN (antes de cruzar). d = {heroe:{nombre,nivel,clase}, encargos:[{id,t,gr,oro}], lleva:[id], cinto:[texto], don, semilla, alCruzar(semilla,lleva), alAtras()}
    Los encargos se marcan y desmarcan a pluma; los que se pisan con otro ya marcado (RTG.choque) no se dejan marcar y dicen por qué. */
+/* ARRANQUE (2026-12-27, docs/arranque.md): la hoja dice a qué se va (d.encargo(n) = el encargo de la misión n) y ya no enseña la semilla (se ve en
+   Opciones, durante la zona; para fijarla, ?semilla=N en la dirección). d.atras = el texto del enlace de abajo. */
 /* LA CAMPAÑA (2026-12-12): d.misiones = [{n,nombre}] (la actual primero) y d.mision = la elegida. Con más de una, una fila «Misión» para elegir;
    con una sola, sin fila. alCruzar(semilla, lleva, misión) */
 function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.semilla>>>0,msg="",ya=false,mis=d.mision||0;const MS=d.misiones||[],lleva=new Set(d.lleva||[]),ch=id=>typeof RTG!=="undefined"&&RTG.choque?RTG.choque([...lleva].filter(x=>x!==id),id):"";
@@ -12526,27 +12690,30 @@ function preparar(d){typeof SON!=="undefined"&&SON.ui("pergamino");let sem=d.sem
  const pinta=()=>{const enc=d.encargos.length?d.encargos.map(e=>{const on=lleva.has(e.id),no=!on&&ch(e.id);
    return`<button class="ruCas" type="button" role="checkbox" aria-checked="${on}" data-enc="${esc(e.id)}"${no?` aria-disabled="true" title="${esc(no)}"`:""}>${CAJA}<span>${esc(e.t)}${e.oro?`<small>${e.oro} de oro</small>`:""}</span></button>`}).join("")
   :`<div class="ruFell ruNada">No lleváis ningún encargo. Se arrancan en el tablón del Filo.</div>`;
-  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>
+  const enca=d.encargo?d.encargo(mis):"";
+  const P=puerta(`<h4>Expedición</h4><div class="ruFell">${esc(nomMis(mis))}</div>${enca?`<p class="ruEncargo">${esc(enca)}</p>`:""}
  <div class="ruFilas">
   ${MS.length>1?`<div class="ruFila"><b>Misión</b><span>${MS.map(m=>m.n===mis?`<strong>${m.n}</strong>`:`<u data-mis="${m.n}" role="button" tabindex="0" title="${esc(m.nombre)}">${m.n}</u>`).join(" · ")} · <i>${esc((MS.find(m=>m.n===mis)||{}).nombre||"")}</i></span></div>`:""}
   <div class="ruFila"><b>Héroe</b><span>${esc(d.heroe.nombre)} · ${esc([d.heroe.clase,"nivel "+d.heroe.nivel].filter(Boolean).join(" · "))}</span></div>
   <div class="ruFila"><b>Cinturón</b><span>${d.cinto.length?esc(d.cinto.join(" · ")):"Vacío"}</span></div>
   ${d.don?`<div class="ruFila"><b>Lo que no se olvida</b><span>${esc(don(d.don))}</span></div>`:""}
-  <div class="ruFila"><b>Semilla</b><span>${sem} · <u data-ru="otra" role="button" tabindex="0">otra</u> · <u data-ru="pon" role="button" tabindex="0">escribirla</u></span></div>
   <div class="ruFila ruEncT"><b>Encargos del Filo</b><span>${d.encargos.length?lleva.size+" de "+d.encargos.length:""}</span></div>
   <div class="ruEncs">${enc}</div>${msg?`<div class="ruAvisoP" role="status">${esc(msg)}</div>`:""}
  </div>
- <div class="ruFell ruLetra">Cinco zonas y un final. La primera es siempre la entrada; a partir de ahí eliges tú. Al acabar cada zona puedes volver con todo; si vuelves a mitad de una zona, lo pierdes.</div>
- <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">Elegir otro héroe</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
+ <div class="ruFell ruLetra">Cinco zonas de camino y un final. Al acabar cada zona puedes volver con todo lo reunido; si te das la vuelta a mitad de una, lo pierdes.</div>
+ <div class="ruPie"><button class="ruBtn" type="button" data-ru="cruza">Cruzar la Puerta</button><button class="ruTinta" type="button" data-ru="atras">${esc(d.atras||"Elegir otro héroe")}</button></div>`,msg?null:'[data-ru="cruza"]',ya);msg="";ya=true;
   P.onclick=e=>{const mu=e.target.closest("[data-mis]");if(mu){mis=+mu.dataset.mis;pinta();return}
    const c=e.target.closest("[data-enc]");if(c){const id=c.dataset.enc;if(lleva.has(id))lleva.delete(id);else{const no=ch(id);if(no)msg=no;else lleva.add(id)}pinta();
     const v=P.querySelector(`[data-enc="${id}"]`);if(v)try{v.focus({preventScroll:true})}catch(x){}return}
    const b=e.target.closest("[data-ru]");if(!b)return;const k=b.dataset.ru;
-   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras();else if(k==="otra"){sem=(Math.random()*4294967296)>>>0;pinta()}
-   else if(k==="pon"){const v=prompt("Semilla de la expedición (un número):",sem);if(v!=null&&/^\d+$/.test(v.trim())){sem=(+v.trim())>>>0;pinta()}}};
+   if(k==="cruza")d.alCruzar(sem,[...lleva],mis);else if(k==="atras")d.alAtras()};
   P.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("u[data-ru],u[data-mis]")){e.preventDefault();e.target.click()}}};pinta()}
 
-/* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver()} */
+/* LA LEYENDA DE LA CARTA (2026-12-27, arranque): qué es cada sello. Sale sola la primera vez (d.leyenda) y siempre con «¿Qué es cada sello?» */
+const LEY={puerta:"La primera zona de toda salida",combate:"Cumple su objetivo y busca la salida",elite:"Enemigos duros y un don más",tesoro:"Un cofre grande que hay que defender",descanso:"Sin combate: curar o mejorar",tienda:"Sin combate: gastar el oro del camino",evento:"Sin combate: una decisión",final:"El final de la misión"};
+const leyenda=R=>`<div class="ruLey" role="dialog" aria-label="Qué es cada sello"><h4>La carta</h4><p class="ruFell">Vas de izquierda a derecha. En cada cruce eliges por dónde seguir; lo que dejas atrás ya no se puede visitar.</p>
+<ul>${Object.keys(LEY).filter(t=>t!=="puerta"&&R.nodos.some(n=>n.tipo===t)).map(t=>`<li>${sello(t)}<b>${esc(RTRU.TIPOS[t].n)}</b><span>${LEY[t]}</span></li>`).join("")}</ul><button class="ruBtn" type="button" data-ru="ley-fuera">Entendido</button></div>`;
+/* LA CARTA. d = {X, heroe, alPartir(id,rep), alVolver(), leyenda, alLeyenda()} */
 function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X),y=v=>v*.5625;
  const est=n=>n.id===X.pos?"aqui":X.camino.includes(n.id)?"hecho":O.avanzar.includes(n.id)?"libre":al.has(n.id)?"lejos":"cerrado";
  const cam=R.aristas.map(([a,b])=>{const A=RTRU.nodo(R,a),B=RTRU.nodo(R,b),i=X.camino.indexOf(a),hecho=i>=0&&X.camino[i+1]===b,vivo=hecho||a===X.pos||al.has(a)||(!X.pos&&a==="c0n0");
@@ -12556,7 +12723,7 @@ function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X)
   return`<button class="ruNodo ${est(n)} ${g?"grande":""}" type="button" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%" aria-label="${esc(RTRU.TIPOS[n.tipo].n+": "+n.nombre)}">${sello(n.tipo)}</button>`+
    (n.tipo==="final"?`<span class="ruRot" style="left:${n.x}%;top:calc(${n.y}% + 3.4em)">${esc(n.nombre)}</span>`:"")+(v>1?`<span class="ruVez" style="left:${n.x}%;top:calc(${n.y}% - ${g?4.4:3.6}em)">×${v}</span>`:"")}).join("");
  const P=pon(`<img class="ruFondo" src="${DIR}mesa.jpg" alt=""><svg class="ruCam" viewBox="0 0 100 56.25" preserveAspectRatio="none">${cam}</svg><div class="ruCapa">${nod}</div>${hud(X,d.heroe)}
-<aside class="ruFicha"></aside>${X.pos?`<button class="ruLink" type="button" data-ru="vuelve">Volver al pueblo con todo (100 %)</button>`:""}`);
+<aside class="ruFicha"></aside>${X.pos?`<button class="ruLink" type="button" data-ru="vuelve">Volver al pueblo con todo (100 %)</button>`:""}<button class="ruLink ruLeyB" type="button" data-ru="ley">¿Qué es cada sello?</button>${d.leyenda?leyenda(R):""}`);
  let conf=0;
  const ficha=id=>{const n=RTRU.nodo(R,id),f=RTRU.ficha(X,n),e=est(n),rep=O.repetir.includes(id),ir=O.avanzar.includes(id);
   P.querySelectorAll(".ruCapa .ruNodo").forEach(b=>b.classList.toggle("sel",b.dataset.id===id));
@@ -12564,9 +12731,11 @@ function carta(d){const X=d.X,R=X.ruta,O=RTRU.opciones(X),al=RTRU.alcanzables(X)
 <dl><dt>Objetivo</dt><dd>${esc(f.obj)}</dd><dt>Enemigos</dt><dd>${esc(f.ene)}</dd><dt>Recompensa</dt><dd>${rep?"Solo experiencia: ni oro, ni cofres, ni dones":esc(f.rec)}</dd>${f.juega?`<dt>Amenaza</dt><dd>${X.amenaza} ahora · sube a ${X.amenaza+1} al acabarla</dd>`:""}</dl></div>
 ${ir?`<button class="ruBtn" type="button" data-ru="parte" data-id="${id}">Partir</button>`:rep?`<button class="ruBtn" type="button" data-ru="repite" data-id="${id}">Repetir</button>`:`<div class="ruNota">${e==="hecho"||e==="aqui"?"Ya has pasado por aquí.":e==="cerrado"?"Quedó atrás: ya no se puede llegar.":"Aún no se puede llegar desde aquí."}</div>`}`};
  P.onclick=ev=>{const b=ev.target.closest(".ruCapa .ruNodo");if(b){ficha(b.dataset.id);return}const k=ev.target.closest("[data-ru]");if(!k)return;
+  if(k.dataset.ru==="ley-fuera"){const l=P.querySelector(".ruLey");if(l)l.remove();if(d.alLeyenda)d.alLeyenda();const f=P.querySelector(".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}return}
+  if(k.dataset.ru==="ley"){if(!P.querySelector(".ruLey")){P.insertAdjacentHTML("beforeend",leyenda(R));try{P.querySelector(".ruLey .ruBtn").focus({preventScroll:true})}catch(e){}}return}
   if(k.dataset.ru==="parte")d.alPartir(k.dataset.id,false);else if(k.dataset.ru==="repite")d.alPartir(k.dataset.id,true);
   else if(k.dataset.ru==="vuelve"){if(conf)d.alVolver();else{conf=1;k.textContent="¿Seguro? Pulsa otra vez y la expedición termina"}}};
- ficha(O.avanzar[0]||X.pos);const f=P.querySelector(".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}}
+ ficha(O.avanzar[0]||X.pos);const f=P.querySelector(d.leyenda?".ruLey .ruBtn":".ruFicha .ruBtn");if(f)try{f.focus({preventScroll:true})}catch(e){}}
 
 /* AVANZAR O VOLVER. d = {X, nombre, gana:{xp,oro}, rep, alVolver(), alSeguir()} */
 function decide(d){const X=d.X,T=X.total,m=mats(T.m);
@@ -12738,11 +12907,14 @@ const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
 /* LA PUERTA (2026-12-11): «¿Quién parte?» en el pergamino, sobre la lámina del hub. Al elegir, la hoja «Expedición» (prepara) */
+function toma(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()}
+/* ARRANQUE (2026-12-27, «un solo botón para salir»): con un solo héroe no hay nada que elegir: la Puerta abre ya su hoja de expedición */
+function puertaAbre(){if(fichas.length===1&&!PRU){RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);toma(0)}else elegir()}
 function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta al pergamino de la Puerta: suena el pueblo */
  RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
  RUTA.elegir({heroes:fichas.map(f=>({nombre:f.nombre,linea:[f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "),
    datos:f.armas.map(w=>w.n).join(" y ")+" · Vida "+Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))+" · Ataque "+RTR.fmt(f.ataque)+" · Defensa "+RTR.fmt(f.defensa),habil:(f.habil||[]).join(" · ")})),
-   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()},   /* el audio solo arranca tras un clic: este */
+   alElegir:i=>toma(i),   /* el audio solo arranca tras un clic: este */
   alHub:()=>NAV("hub")})}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
@@ -12770,17 +12942,27 @@ const hayCamp=()=>typeof CAMP!=="undefined";
 function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
- RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
-  cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0,
+ const sm=/[?&]semilla=(\d+)/.exec(location.search),solo=fichas.length===1;   /* la semilla ya no está en la hoja: para fijarla, ?semilla=N en la dirección */
+ RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargo:n=>(CAMP.mision(n)||{}).encargo||"",atras:solo?"Volver a Varek’s Hold":"Elegir otro héroe",encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
+  cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:sm?(+sm[1])>>>0:semillaNueva(),
   alCruzar:(s,lleva,mn)=>{LLEVA=lleva.slice();const M=hayCamp()&&mn?CAMP.mision(mn):null;
    const sal=()=>{if(typeof SON!=="undefined")SON.partida({mision:M?M.n:0});X=RTRU.nueva(s,M);X.of=RTB.ruta(h);juega("c0n0",false)};   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */
    if(!M||typeof INTRO==="undefined"){sal();return}
-   const id=M.cine.inicio,C=CAMP.get();INTRO.show(id,{saltar:CAMP.yaVista(C,id),alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:elegir})}
+   /* un solo botón (2026-12-27): la cinemática arranca sola (el clic de «Cruzar la Puerta» ya vale para el sonido), se puede saltar siempre y su
+      título se va solo. La que es de una sola vez (el contrato de la misión 1) no se repite */
+   const id=M.cine.inicio,C=CAMP.get();if(M.cine.unaVez&&CAMP.yaVista(C,id)){sal();return}
+   INTRO.show(id,{saltar:true,directo:true,sigue:true,alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:()=>{if(solo)NAV("hub");else elegir()}})}
+const semillaNueva=()=>((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0;
+/* EL ESTRENO (2026-12-27, docs/arranque.md): quien acaba de firmar sale ya hacia la misión 1, sin pergaminos de por medio. EXPED.estrena(h) lo apunta
+   y la vista, al abrirse (show), arranca con él */
+let ESTR=null;
+function directa(h){const f=RTC.ficha(h);f.habil=RTH.lista(f).map(d=>d.n);fichas=[f];cur=f;RTA.despierta();try{RTP.figura(h);RTP.adelanta()}catch(e){}
+ const M=hayCamp()?CAMP.mision(1):null;LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M?M.n:0});X=RTRU.nueva(semillaNueva(),M);X.of=RTB.ruta(h);juega("c0n0",false)}
 function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,n,rep);NODO=n;REP=!!rep;
  for(let i=RTM.MAPAS.length-1;i>=0;i--)if(/^(zona|ruta)-/.test(RTM.MAPAS[i].id))RTM.MAPAS.splice(i,1);RTM.MAPAS.push(z);MAPA=z.id;
- const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();RTU.rotulo(n.nombre,(rep?"Repetición · ":"")+"Zona "+num+" · amenaza "+X.amenaza);
+ const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();{const Mi=hayCamp()&&X.mis?CAMP.mision(X.mis):null;RTU.rotulo(n.nombre,rep?"Repetición":num===1&&Mi?"Misión "+Mi.n+" · "+Mi.nombre:X.amenaza>0?"Amenaza "+X.amenaza:"");RTU.ajustes({semilla:X.ruta.semilla})}   /* 2026-12-27: sin «Zona 1 · amenaza 0» */
  arranca(cur,e=>RTRU.antes(e,X,n,rep),e=>RTRU.despues(e,X),!X.pos);
- RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Paso "+(n.col+1)+" de "+X.ruta.cols});fit();
+ RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Zona "+(n.col+1)+" de "+X.ruta.cols});fit();
  /* la campaña · Orwen se presenta al empezar la misión 2 (la primera vez entera; después, corta) */
  const M=hayCamp()&&X.mis?CAMP.mision(X.mis):null;if(M&&M.aliado&&n.id==="c0n0"&&!rep&&typeof RTAL!=="undefined"){const C=CAMP.get(),ya=CAMP.yaVista(C,"orwen"),A=RTR.ALIADO[M.aliado];
   RT.pausa("dialogo");RUTA.dialogo({retrato:"img/bosque/orwen.jpg",reserva:"img/ruta/z-bosque.jpg",nombre:A.nombre,quien:"La guía de la Senda",lineas:ya?RTAL.FRASES.presentaCorta:RTAL.FRASES.presenta,
@@ -12791,7 +12973,8 @@ function finZona(est){if(!(X&&X.prueba))try{REG.deEst(est,{modo:"zona",mis:X&&X.
   const g=RTRU.sale(est,X,n,rep,r,base.mat||{});if(n.tipo==="final"){termina("final");return}
   RUTA.decide({X,nombre:n.nombre,gana:g,rep,alVolver:()=>termina("vuelve"),alSeguir:carta});return}
  const pr=!!est.obj.principal;if(rep||pr)RTRU.sale(est,X,n,rep,r,null,true);else RTRU.cae(est,X,n,rep);termina("cae",{rep,principal:pr})}
-function carta(){RUTA.carta({X,heroe:cur,alPartir:entra,alVolver:()=>termina("vuelve")})}
+function carta(){const C=hayCamp()?CAMP.get():null;RUTA.carta({X,heroe:cur,alPartir:entra,alVolver:()=>termina("vuelve"),leyenda:!!C&&!CAMP.yaVista(C,"carta"),
+  alLeyenda:()=>{if(!hayCamp()||!real(cur&&cur.src))return;const C2=CAMP.get();if(CAMP.yaVista(C2,"carta"))return;CAMP.vista(C2,"carta");CAMP.guarda(C2)}})}
 function entra(id,rep){const n=RTRU.nodo(X.ruta,id);if(RTRU.TIPOS[n.tipo].juega){juega(id,rep);return}
  const pinta=txt=>{const o=RTRU.oferta(X,n,oroH());RUTA.parada({nodo:n,oferta:o,texto:txt,alElegir:op=>{const r=RTRU.parada(X,n,op,oroH());if(!r.ok)return;
    if(r.deHeroe&&real(cur.src)){cur.src.gold=Math.max(0,(+cur.src.gold||0)-r.deHeroe);try{hfSave()}catch(e){}}
@@ -12813,14 +12996,17 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
   else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  const hoja=()=>RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
   alGuardaDon:id=>{if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},
-  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});
+  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();puertaAbre()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});
  /* la campaña: ganar el final de la misión la da por superada; si era la actual, se abre la siguiente y antes de la hoja se ve su cinemática */
  let cine=null;
- if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
+ let mas=null;
+ if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin){cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;
+   /* la crónica por entregas (2026-12-27): al superar una misión por primera vez, su lámina de la crónica cierra la cinemática. Quien vio la crónica entera de antes ya las conoce */
+   const cr=typeof INTRO!=="undefined"&&INTRO.cronica?INTRO.cronica(Xf.mis):null;if(cr&&!CAMP.yaVista(C,"m1-inicio")&&!CAMP.yaVista(C,"cron-"+Xf.mis)){CAMP.vista(C,"cron-"+Xf.mis);mas=[cr]}}CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
  if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de "+RTCM.TOTAL+". Tótems rotos: "+ult.aldea.rotos+" de 4.";
  if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
- if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
+ if(cine&&typeof INTRO!=="undefined"){INTRO.show(cine,{saltar:true,mas,alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
  else hoja();
  if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
@@ -12846,12 +13032,18 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;RTU.escala(E.clientWidth,E.clientHeight);if(RTD.ajusta(cv))RT.pinta();RTMA.ajusta()}
 return{build,fit,dirige(D){DIRP=D||null},
  show(){build();RT.para();X=null;DIR=DIRP;DIRP=null;RUTA.cierra();RUTA.tira(null);pruebas=/^#exped/.test(location.hash);
+  if(ESTR){const h=ESTR;ESTR=null;RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);RTU.dev(false);directa(h);requestAnimationFrame(fit);return}
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
-  /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
+  /* quién puede ir: los héroes de la compañía. Sin ninguno, la Puerta lleva a firmar (estreno.js, 2026-12-27); el héroe de prueba queda solo para
+     las puertas de pruebas (#exped, las misiones en obras) y los directores (la Brecha) */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
   fichas=(PRU?(L.length?JSON.parse(JSON.stringify(L)):[Object.assign({},RTR.HEROE_PRUEBA,{prof:"Paladín",nivel:6,nvA:5})]):L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
-  if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
+  if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}
+  else if(!L.length&&!PRU&&!pruebas&&typeof ESTRENO!=="undefined"){RTMA.oculta();RTU.cierra();RTU.objetivos(null);PUERTA(true);RTU.rotulo("Varek's Hold","La Puerta");ESTRENO.puerta()}
+  else{RTU.rotulo("Varek's Hold","La Puerta");puertaAbre()}requestAnimationFrame(fit)},
+ /* el estreno: h (un héroe de la compañía) sale ya hacia la misión 1 */
+ estrena(h){ESTR=h;if(VIEW==="exped")this.show();else NAV("exped")},
  /* o = {mis, amenaza}: la próxima entrada en la vista abre esa misión en obras; al salir se olvida */
  prueba(o){PRU=o||null},
  leave(){PRU=null;RTA.tapa(1);if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},
@@ -12989,8 +13181,22 @@ const ESCENAS=[
  [7,"De lo que se olvida queda algo. Camina. No tiene rostro.","Los llamamos Borrados."],
  [8,"Y alguien los guía: un heraldo con una hoz.","Anuncia a quien aguarda en el umbral."],
  [9,"El Filo busca gente que cruce la Puerta y vuelva. Que recuerde.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* EL CONTRATO (2026-12-27, arranque; docs/arranque.md): la entrada de la misión 1 ya no es la crónica de nueve láminas sino tres, con lo justo
+   para saber a qué se va. Textos de Claude, elegidos por Nacho en la maqueta. Las otras seis láminas se irán viendo al volver de cada misión. */
+const CONTRATO=[
+ [5,"Al norte había un pueblo. Tenía nombre.","Los registros que lo guardaban están en blanco, y no es un error."],
+ [6,"Una patrulla del Muro fue a mirar.","Volvió sin saber a qué había ido."],
+ [9,"El Filo paga a quien cruce la Puerta y vuelva recordando.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* LA CRÓNICA POR ENTREGAS (2026-12-27, decisión 2A): las seis láminas que el contrato no cuenta se ven de una en una, al volver de cada misión
+   superada (cronica(n), que expedicion.js añade al final de la cinemática de cierre), y juntas en la Taberna (show("cronica",{vistas}): las que
+   ya se conocen, en su orden; quien vio la crónica entera de antes, las nueve). */
+const CRON=[0,1,2,3,6,7],ROM=["I","II","III","IV","V","VI"];
+const cronica=n=>{const k=CRON[n-1];return k==null?null:Object.assign(ESCENAS[k].slice(),{kick:"La crónica · "+ROM[n-1]})};
+function deTaberna(V){V=V||{};const todo=!!V["m1-inicio"],S=ESCENAS.filter((e,k)=>todo||k===4||k===5||k===8||(CRON.includes(k)&&V["cron-"+(CRON.indexOf(k)+1)]));
+ return{escenas:S,titulo:"La crónica",sub:S.length<ESCENAS.length?"Lo que sabes hasta hoy · "+S.length+" de "+ESCENAS.length:"Entera",boton:"Volver a la Taberna"}}
 /* textos de «m1-fin»: propuesta de Claude; Nacho los revisa al verlos */
 const GUIONES={
+ "contrato":{escenas:CONTRATO,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
  "m1-inicio":{escenas:ESCENAS,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
  "m1-fin":{escenas:[
    [["m1-fin-1","e9"],"El Heraldo se desvanece. En el polvo queda un diario abierto.","La última página no está en blanco: es un camino."],
@@ -13055,36 +13261,112 @@ function escena(k){const S=G.escenas,E=S[k];if(!E){titulo();return}
  b.classList.add("on");a.classList.remove("on");q(".inNegro").classList.add("off");
  if(AC&&MG)try{soplo(AC.currentTime,1.8,.05,1500)}catch(e){}   /* un soplo al pasar de lámina */
  if(S[k+1])new Image().src=lam(S[k+1][0])[0];   /* la siguiente lámina, ya pedida */
+ {const K=q(".inKick");K.textContent=E.kick||"";K.classList.toggle("on",!!E.kick)}
  const X=q(".inTexto");X.innerHTML="";
  E.slice(1).forEach((txt,j)=>luego(()=>{[...X.children].forEach(o=>o.classList.add("ida"));const s=document.createElement("span");X.appendChild(s);escribe(s,txt)},j*SEG*1000+900));
  luego(()=>escena(k+1),dur*1000)}
-function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
- luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
+function titulo(){if(OP.sinTitulo){salta();return}limpia();q(".inTexto").innerHTML="";q(".inKick").classList.remove("on");q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
+ luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}if(OP.sigue)luego(salta,3200)},900)}
 function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
 /* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
 function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();try{SON.cine(false)}catch(e){}el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
  const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
  setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
-/* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
+/* sin «Saltar», Escape no hace nada hasta la pantalla final (desde el 27-12-2026 todas las cinemáticas se pueden saltar: saltar va siempre a true) */
 function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();if(OP.saltar||q("#inFin").classList.contains("on"))salta()}
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
 function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
  if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
- G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
+ /* directo: ya ha habido un clic (el de «Cruzar la Puerta»), así que no hace falta «Comenzar» para que suene · sigue: el título del final se va
+    solo, sin botón · sinTitulo: acaba en la última lámina, sin título (el contrato del estreno, que da paso a «¿Quién firma?») */
+ G=id==="cronica"?deTaberna(op.vistas):GUIONES[id]||GUIONES["m1-inicio"];if(op.mas&&op.mas.length)G=Object.assign({},G,{escenas:G.escenas.concat(op.mas)});   /* mas: láminas añadidas al final (la crónica por entregas) */
+ OP={saltar:!!op.saltar,alFin,directo:!!op.directo,sigue:!!op.sigue,sinTitulo:!!op.sinTitulo};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
  vez++;viva=false;capa=0;
- el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
+ el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inKick" aria-hidden="true"></div><div class="inNegro"></div>
   <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
-  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEntrar" data-in="salta">${G.boton}</button></div>
+  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="${OP.sigue?"inLigero":"inBot"}" id="inEntrar" data-in="salta">${OP.sigue?"Seguir ›":G.boton}</button></div>
   <button class="inSalta" data-in="salta" hidden>Saltar ›</button>`;
  el.hidden=false;el.classList.remove("fuera");document.documentElement.classList.add("lock");
  new Image().src=lam(G.escenas[0][0])[0];
  el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.id==="inEmpezar")empieza();else if(b.dataset.in==="salta")salta()};
  addEventListener("keydown",tecla,true);
- try{q("#inEmpezar").focus()}catch(e){}}
-return{show,salta,GUIONES};
+ try{q("#inEmpezar").focus()}catch(e){}
+ if(OP.directo)empieza()}
+return{show,salta,cronica,GUIONES};
+})();
+
+/* EL ESTRENO (2026-12-27). Diseño y decisiones de Nacho: docs/arranque.md (maqueta del 27-12-2026: 1B, 2A, 3B).
+   Lo primero que ve quien abre el juego sin partida: la PORTADA (el cartel en blanco, img/intro/e3.jpg, con el título), EL CONTRATO (tres láminas,
+   intro.js, se puede saltar) y «¿QUIÉN FIRMA?»: tres héroes para empezar (los otros nueve siguen en la Posada, y en «Ver los doce»). Al firmar
+   se sale ya hacia la misión 1 (EXPED.estrena), sin más pergaminos.
+   También es adonde lleva la Puerta cuando la compañía está vacía (antes salía un «Héroe de prueba»).
+   Estilos: estreno.css. Se enseña si CAMP.estreno() (sin héroes, sin misiones superadas, sin haber visto el contrato) y no se ha entrado por una
+   puerta de pruebas (?sinintro, #exped, #aldea).
+   PENDIENTE (paso 1, falta el dibujo): antes del contrato irá la patrulla de Ilmar Roca, jugable; «Empezar» llevará a ella.
+   API: ESTRENO.alAbrir() · ESTRENO.puerta() · ESTRENO.abierto() · ESTRENO.TRES */
+const ESTRENO=(()=>{
+/* [héroe de los doce, lo que hace, cómo se juega]. Textos de Claude, elegidos por Nacho en la maqueta */
+const TRES=[["paladin","Aguanta","Escudo y espada. Perdona los errores."],["elfa","Dispara","Flechas desde lejos. Que no te rodeen."],["mago","Hechiza","Poco aguante y mucho Poder."]];
+const LAM="img/heroes/diez/";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=()=>document.getElementById("estreno");
+const q=s=>el().querySelector(s);
+const QUIETO=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+let modo="",sel="",nombre="",SUG={},firmando=false;
+const son=k=>{try{SON.despierta();SON.ui(k)}catch(e){}};
+const dz=id=>HC.DIEZ.find(h=>h.id===id);
+function abre(html,foco){const E=el();E.innerHTML=html;E.hidden=false;document.documentElement.classList.add("lock");const f=foco&&E.querySelector(foco);if(f)try{f.focus({preventScroll:true})}catch(e){}}
+function cierra(){const E=el();if(!E)return;E.hidden=true;E.innerHTML="";modo="";firmando=false;document.documentElement.classList.remove("lock")}
+const visto=()=>{try{const C=CAMP.get();if(!CAMP.yaVista(C,"contrato")){CAMP.vista(C,"contrato");CAMP.guarda(C)}}catch(e){}};
+
+/* ---------- la portada ---------- */
+function portada(){modo="portada";
+ abre(`<div class="esPort"><div class="esPortIm"></div><div class="esPortT"><i>Érebo</i><b>El Pueblo<br>Sin Nombre</b>
+<button class="esBtn" type="button" data-es="empieza">Empezar</button><button class="esTinta" type="button" data-es="pueblo">Ya tengo partida: ir a Varek’s Hold</button></div></div>`,'[data-es="empieza"]');
+ for(const k of[5,6,9])new Image().src="img/intro/e"+k+".jpg"}
+/* el contrato y, al acabar (o al saltarlo), «¿Quién firma?» */
+function contrato(m){INTRO.show("contrato",{saltar:true,directo:true,sinTitulo:true,alFin:()=>{visto();firma(m)}})}
+
+/* ---------- «¿Quién firma?» ---------- */
+const carta=([id,hace,como],i)=>{const h=dz(id);return`<button class="esCarta${sel===id?" sel":""}" type="button" data-es="elige" data-id="${id}" aria-pressed="${sel===id}">
+<span class="esFig"><img src="${LAM+id}.png" alt=""></span>${i?"":'<em class="esRec">Para empezar</em>'}<b>${esc(hace)}</b><small>${esc(h.n)}</small><i>${esc(como)}</i><span class="esLacre" aria-hidden="true"></span></button>`};
+function firma(m){modo=m||"estreno";sel=sel||TRES[0][0];nombre="";firmando=false;for(const[id]of TRES)SUG[id]=SUG[id]||HC.sugiere(id);
+ abre(`<div class="esMesa"></div><div class="esP"><header class="esCab"><small>El contrato del Filo</small><h2>¿Quién firma?</h2><p>Elige a quien cruzará la Puerta. Los demás esperan en la Posada.</p></header>
+<div class="esTres">${TRES.map(carta).join("")}</div>
+<footer class="esPie"><button class="esTinta" type="button" data-es="doce">Ver los doce ›</button>
+<label class="esNom"><span>Firma como</span><input id="esNombre" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="${esc(SUG[sel])}" aria-label="Nombre del héroe"><button class="esDado" type="button" data-es="dado" aria-label="Otro nombre" title="Otro nombre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg></button></label>
+<button class="esBtn" type="button" data-es="firma">Firmar</button></footer>${modo==="puerta"?'<button class="esTinta esVolver" type="button" data-es="pueblo">‹ Volver a Varek’s Hold</button>':""}</div>`,'.esCarta.sel');
+ son("pergamino")}
+function elige(id){if(firmando||!dz(id)||sel===id)return;sel=id;nombre="";el().querySelectorAll(".esCarta").forEach(c=>{const on=c.dataset.id===id;c.classList.toggle("sel",on);c.setAttribute("aria-pressed",on)});
+ const i=q("#esNombre");if(i){i.value="";i.placeholder=SUG[id]}son("pin")}
+function dado(){if(firmando)return;SUG[sel]=HC.sugiere(sel);nombre="";const i=q("#esNombre");if(i){i.value="";i.placeholder=SUG[sel]}}
+/* ya hay héroe: fuera la pantalla y a la misión 1 */
+function parte(h){visto();cierra();try{EXPED.estrena(h)}catch(e){console.error(e);try{NAV("hub")}catch(x){}}}
+function firmar(){if(firmando)return;const h=HC.crea(sel,(nombre||"").trim()||SUG[sel]);if(!h)return;firmando=true;son("sello");
+ const P=q(".esP");if(P)P.classList.add("firmado");const c=q(".esCarta.sel small");if(c)c.textContent=h.name;
+ setTimeout(()=>parte(h),QUIETO()?350:1250)}
+function doce(){if(firmando)return;HC.open({boton:"Cruzar la Puerta",nota:"Ya puede cruzar la Puerta.",alAlistar:h=>parte(h)})}
+function pueblo(){const m=modo;cierra();if(m==="puerta")try{NAV("hub")}catch(e){}else try{HUB.focus()}catch(e){}}
+function clic(e){const b=e.target.closest("[data-es]");if(!b||b.disabled)return;const k=b.dataset.es;
+ if(k==="empieza"){son("pergamino");contrato("estreno")}else if(k==="pueblo")pueblo();else if(k==="elige")elige(b.dataset.id);else if(k==="dado")dado();else if(k==="firma")firmar();else if(k==="doce")doce()}
+function tecla(e){if(!modo||e.defaultPrevented)return;if(typeof HC!=="undefined"&&HC.isOpen())return;const I=document.getElementById("intro");if(I&&!I.hidden)return;
+ if(modo==="portada"){if(e.key==="Enter"||e.key===" "){e.preventDefault();son("pergamino");contrato("estreno")}return}
+ if(e.key==="Enter"&&e.target&&e.target.id==="esNombre"){e.preventDefault();firmar();return}
+ if(e.key==="Escape"&&modo==="puerta"){e.preventDefault();pueblo();return}
+ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!(e.target&&e.target.id==="esNombre")){const i=TRES.findIndex(t=>t[0]===sel),n=TRES[(i+(e.key==="ArrowRight"?1:TRES.length-1))%TRES.length][0];e.preventDefault();elige(n);const c=q('.esCarta[data-id="'+n+'"]');if(c)c.focus({preventScroll:true})}}
+let listo=false;
+function monta(){if(listo||!el())return;listo=true;el().addEventListener("click",clic);el().addEventListener("input",e=>{if(e.target.id==="esNombre")nombre=e.target.value});addEventListener("keydown",tecla)}
+return{TRES,abierto:()=>!!modo,
+ /* al abrir la página: la portada, si es un estreno */
+ alAbrir(){monta();if(!el()||/[?&]sinintro(=|&|$)/.test(location.search)||/^#(exped|aldea)/.test(location.hash))return false;
+  let C=null;try{C=CAMP.get()}catch(e){return false}if(!CAMP.estreno(C,typeof HS!=="undefined"?HS:[]))return false;portada();return true},
+ /* la Puerta con la compañía vacía: el contrato, si no se ha visto, y a firmar */
+ puerta(){monta();let ya=true;try{ya=CAMP.yaVista(CAMP.get(),"contrato")}catch(e){}if(ya)firma("puerta");else contrato("puerta")}};
 })();
 
 HUB.show();COFRE.ensena();
+/* 2026-12-27 (arranque): a quien abre el juego sin partida le recibe la portada, no el pueblo (estreno.js) */
+ESTRENO.alAbrir();
 /* 2026-12-26: las láminas del combate se van trayendo mientras se está en el pueblo, para que la primera salida no espere */
 setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 /* el audio solo puede arrancar tras un gesto: el primero despierta el sonido de fondo (sonido.js) */

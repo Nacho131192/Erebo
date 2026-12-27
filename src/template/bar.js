@@ -44,6 +44,7 @@ ${Z.map((z,i)=>`<div class="bmLab${z.amb?" amb":""}" data-l="${i}" style="left:$
 <div class="bmVig" aria-hidden="true"></div>
 <header class="bmBrand" aria-hidden="true"><p>Varek’s Hold</p><h1>El Barril Mordido</h1></header>
 <button class="bmBack" type="button" data-bm="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
+<button class="bmBack bmCron" type="button" data-bm="cronica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13"/></svg>La crónica</button>
 <div class="bmEn" role="dialog" aria-label="${ENC.n}" hidden><i class="bmEnFoto" style="background-image:url(${ENC.img})" aria-hidden="true"></i><div class="bmEnDer">
  <span class="bmEnN"><b>${ENC.n}</b><i>${ENC.c}</i></span>
  <p class="bmEnTxt" aria-live="polite"></p>
@@ -73,7 +74,9 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const h=e.target.closest(".bmHit");
   if(h){const i=+h.dataset.zi;if(Z[i].a==="enc")enc();else{encCierra();globo(i)}return}
   const b=e.target.closest("[data-bm]");if(!b){if(e.target.closest(".bmGlobo"))calla();else if(!e.target.closest(".bmEn"))encCierra();return}
-  const a=b.dataset.bm;if(a==="back")NAV("hub");else if(a==="habla")enc();else if(a==="alq")enc(ENA);else if(a==="adios")encCierra()});
+  const a=b.dataset.bm;if(a==="back")NAV("hub");
+  /* la crónica, hasta donde se conoce (2026-12-27; intro.js) */
+  else if(a==="cronica"){let V={};try{V=CAMP.get().vistas||{}}catch(e){}INTRO.show("cronica",{saltar:true,directo:true,vistas:V})}else if(a==="habla")enc();else if(a==="alq")enc(ENA);else if(a==="adios")encCierra()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".bmHit");hot(h&&q(".bmEn").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".bmHit");hot(h?+h.dataset.zi:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".bmHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});

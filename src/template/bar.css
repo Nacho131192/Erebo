@@ -57,3 +57,7 @@
  #bar .bmEn{padding:8px 14px 8px 8px;gap:12px}#bar .bmEnFoto{width:64px;height:64px}#bar .bmEnTxt{font-size:16px;min-height:2.4em}#bar .bmBrand{display:none}
 }
 @media (prefers-reduced-motion:reduce){#bar .bmFx{animation:none}#bar .bmImg,#bar .bmLab,#bar .bmGlobo,#bar .bmZ image{transition:none}#bar .bmEn{animation:none}}
+
+/* «La crónica» (2026-12-27): debajo de «El Pie del Muro» */
+#bar .bmCron{top:calc(136px + env(safe-area-inset-top,0px))}
+@media (max-height:520px){#bar .bmCron{top:calc(50px + env(safe-area-inset-top,0px))}}

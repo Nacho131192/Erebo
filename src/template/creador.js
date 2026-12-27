@@ -153,7 +153,7 @@ function render(){
   mueve();
 }
 function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">Volver a la Posada</button></div></div>`}
+function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -199,7 +199,10 @@ function openWin(){
   render();fit();
   const x=$(".xb");if(x)x.focus({preventScroll:true});
 }
-function closeWin(){cancelAnimationFrame(RAF);ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow=""}
+/* OPX (2026-12-27, el estreno): quien abre el creador puede cambiar el botón de «alistado» y enterarse del héroe al cerrar (estreno.js) */
+let OPX={};
+function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
+  OPX={};if(s&&s.h&&f)try{f(s.h)}catch(e){console.error(e)}}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
 /* ---------- el héroe que se guarda (misma forma que los del creador de antes: lo leen la Taberna, el tablero y el motor) ---------- */
@@ -230,7 +233,7 @@ const ACT={
     const nombre=(ST.name||"").trim()||ST.sug||rnd(h.nombres),hero=buildHero(h,nombre);
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
-    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,d:`${h.n}. Ya tiene su asiento en la Posada.`};
+    typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,h:hero,d:`${h.n}. ${OPX.nota||"Ya tiene su asiento en la Posada."}`};
     render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
   }
 };
@@ -246,12 +249,15 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();e.stopImmediatePropagation();
   if(ST.zoom){ST.zoom=false;render()}else closeWin();
 },true);
-function open(){
+function open(op){
+  OPX=op||{};
   const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
   Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
   openWin();
 }
 /* full(h): lámina completa del héroe (uno de los doce, h.fig) para la Taberna y las vistas grandes; "" si no tiene. */
-return{open,isOpen:()=>ST.open,DIEZ,full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":""};
+/* crea(id,nombre): alista a uno de los doce sin abrir la ventana (estreno.js); devuelve el héroe, o null si no se puede · sugiere(id): un nombre de los suyos */
+function crea(id,nombre){const h=DZ[id];if(!h||alistado(id)||HS.length>=HF_MAX)return null;const hero=buildHero(h,(nombre||"").trim()||rnd(h.nombres));HS.push(hero);hfSave();if(typeof TAB!=="undefined")try{TAB.paint()}catch(e){}return hero}
+return{open,crea,sugiere:id=>DZ[id]?sugiere(DZ[id]):"",isOpen:()=>ST.open,DIEZ,full:h=>h&&h.fig&&DZ[h.fig]?LAMD+h.fig+".png":""};
 })();
 

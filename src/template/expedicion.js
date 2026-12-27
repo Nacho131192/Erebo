@@ -84,11 +84,14 @@ const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
 function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
 /* LA PUERTA (2026-12-11): «¿Quién parte?» en el pergamino, sobre la lámina del hub. Al elegir, la hoja «Expedición» (prepara) */
+function toma(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()}
+/* ARRANQUE (2026-12-27, «un solo botón para salir»): con un solo héroe no hay nada que elegir: la Puerta abre ya su hoja de expedición */
+function puertaAbre(){if(fichas.length===1&&!PRU){RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);toma(0)}else elegir()}
 function elegir(){if(typeof SON!=="undefined")SON.lugar("hub");   /* de vuelta al pergamino de la Puerta: suena el pueblo */
  RTMA.oculta();RT.para();X=null;RUTA.tira(null);RTU.cierra();RTU.objetivos(null);PUERTA(true);
  RUTA.elegir({heroes:fichas.map(f=>({nombre:f.nombre,linea:[f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "),
    datos:f.armas.map(w=>w.n).join(" y ")+" · Vida "+Math.round(f.vida*RTR.COMBATE.herida*(f.kNv||1))+" · Ataque "+RTR.fmt(f.ataque)+" · Defensa "+RTR.fmt(f.defensa),habil:(f.habil||[]).join(" · ")})),
-   alElegir:i=>{const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()},   /* el audio solo arranca tras un clic: este */
+   alElegir:i=>toma(i),   /* el audio solo arranca tras un clic: este */
   alHub:()=>NAV("hub")})}
 /* arranca una partida en MAPA con el héroe f. antes/despues: lo que la expedición pone alrededor de RTM.inicia (rt-ruta.js) */
 function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}catch(x){}   /* la figura de su clase entre los diez héroes de Nacho (2026-12-09) */
@@ -116,17 +119,27 @@ const hayCamp=()=>typeof CAMP!=="undefined";
 function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
- RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
-  cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0,
+ const sm=/[?&]semilla=(\d+)/.exec(location.search),solo=fichas.length===1;   /* la semilla ya no está en la hoja: para fijarla, ?semilla=N en la dirección */
+ RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargo:n=>(CAMP.mision(n)||{}).encargo||"",atras:solo?"Volver a Varek’s Hold":"Elegir otro héroe",encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),
+  cinto:RTS.cinto(h).filter(Boolean).map(c=>c.n),don:h&&h.arbol&&h.arbol.don||"",semilla:sm?(+sm[1])>>>0:semillaNueva(),
   alCruzar:(s,lleva,mn)=>{LLEVA=lleva.slice();const M=hayCamp()&&mn?CAMP.mision(mn):null;
    const sal=()=>{if(typeof SON!=="undefined")SON.partida({mision:M?M.n:0});X=RTRU.nueva(s,M);X.of=RTB.ruta(h);juega("c0n0",false)};   /* X.of: lo que el árbol del héroe cambia en la carta (Oficio y Bosque de la elfa) */
    if(!M||typeof INTRO==="undefined"){sal();return}
-   const id=M.cine.inicio,C=CAMP.get();INTRO.show(id,{saltar:CAMP.yaVista(C,id),alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:elegir})}
+   /* un solo botón (2026-12-27): la cinemática arranca sola (el clic de «Cruzar la Puerta» ya vale para el sonido), se puede saltar siempre y su
+      título se va solo. La que es de una sola vez (el contrato de la misión 1) no se repite */
+   const id=M.cine.inicio,C=CAMP.get();if(M.cine.unaVez&&CAMP.yaVista(C,id)){sal();return}
+   INTRO.show(id,{saltar:true,directo:true,sigue:true,alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:()=>{if(solo)NAV("hub");else elegir()}})}
+const semillaNueva=()=>((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0;
+/* EL ESTRENO (2026-12-27, docs/arranque.md): quien acaba de firmar sale ya hacia la misión 1, sin pergaminos de por medio. EXPED.estrena(h) lo apunta
+   y la vista, al abrirse (show), arranca con él */
+let ESTR=null;
+function directa(h){const f=RTC.ficha(h);f.habil=RTH.lista(f).map(d=>d.n);fichas=[f];cur=f;RTA.despierta();try{RTP.figura(h);RTP.adelanta()}catch(e){}
+ const M=hayCamp()?CAMP.mision(1):null;LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M?M.n:0});X=RTRU.nueva(semillaNueva(),M);X.of=RTB.ruta(h);juega("c0n0",false)}
 function juega(id,rep){PUERTA(false);const n=RTRU.nodo(X.ruta,id),z=RTRU.zona(X,n,rep);NODO=n;REP=!!rep;
  for(let i=RTM.MAPAS.length-1;i>=0;i--)if(/^(zona|ruta)-/.test(RTM.MAPAS[i].id))RTM.MAPAS.splice(i,1);RTM.MAPAS.push(z);MAPA=z.id;
- const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();RTU.rotulo(n.nombre,(rep?"Repetición · ":"")+"Zona "+num+" · amenaza "+X.amenaza);
+ const num=X.zonas.filter(q=>RTRU.TIPOS[q.tipo].juega).length+1;RUTA.cierra();RT.para();{const Mi=hayCamp()&&X.mis?CAMP.mision(X.mis):null;RTU.rotulo(n.nombre,rep?"Repetición":num===1&&Mi?"Misión "+Mi.n+" · "+Mi.nombre:X.amenaza>0?"Amenaza "+X.amenaza:"");RTU.ajustes({semilla:X.ruta.semilla})}   /* 2026-12-27: sin «Zona 1 · amenaza 0» */
  arranca(cur,e=>RTRU.antes(e,X,n,rep),e=>RTRU.despues(e,X),!X.pos);
- RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Paso "+(n.col+1)+" de "+X.ruta.cols});fit();
+ RUTA.tira({tipos:X.camino.map(c=>RTRU.nodo(X.ruta,c).tipo),actual:n.tipo,texto:rep?"Repetición: solo experiencia":"Zona "+(n.col+1)+" de "+X.ruta.cols});fit();
  /* la campaña · Orwen se presenta al empezar la misión 2 (la primera vez entera; después, corta) */
  const M=hayCamp()&&X.mis?CAMP.mision(X.mis):null;if(M&&M.aliado&&n.id==="c0n0"&&!rep&&typeof RTAL!=="undefined"){const C=CAMP.get(),ya=CAMP.yaVista(C,"orwen"),A=RTR.ALIADO[M.aliado];
   RT.pausa("dialogo");RUTA.dialogo({retrato:"img/bosque/orwen.jpg",reserva:"img/ruta/z-bosque.jpg",nombre:A.nombre,quien:"La guía de la Senda",lineas:ya?RTAL.FRASES.presentaCorta:RTAL.FRASES.presenta,
@@ -137,7 +150,8 @@ function finZona(est){if(!(X&&X.prueba))try{REG.deEst(est,{modo:"zona",mis:X&&X.
   const g=RTRU.sale(est,X,n,rep,r,base.mat||{});if(n.tipo==="final"){termina("final");return}
   RUTA.decide({X,nombre:n.nombre,gana:g,rep,alVolver:()=>termina("vuelve"),alSeguir:carta});return}
  const pr=!!est.obj.principal;if(rep||pr)RTRU.sale(est,X,n,rep,r,null,true);else RTRU.cae(est,X,n,rep);termina("cae",{rep,principal:pr})}
-function carta(){RUTA.carta({X,heroe:cur,alPartir:entra,alVolver:()=>termina("vuelve")})}
+function carta(){const C=hayCamp()?CAMP.get():null;RUTA.carta({X,heroe:cur,alPartir:entra,alVolver:()=>termina("vuelve"),leyenda:!!C&&!CAMP.yaVista(C,"carta"),
+  alLeyenda:()=>{if(!hayCamp()||!real(cur&&cur.src))return;const C2=CAMP.get();if(CAMP.yaVista(C2,"carta"))return;CAMP.vista(C2,"carta");CAMP.guarda(C2)}})}
 function entra(id,rep){const n=RTRU.nodo(X.ruta,id);if(RTRU.TIPOS[n.tipo].juega){juega(id,rep);return}
  const pinta=txt=>{const o=RTRU.oferta(X,n,oroH());RUTA.parada({nodo:n,oferta:o,texto:txt,alElegir:op=>{const r=RTRU.parada(X,n,op,oroH());if(!r.ok)return;
    if(r.deHeroe&&real(cur.src)){cur.src.gold=Math.max(0,(+cur.src.gold||0)-r.deHeroe);try{hfSave()}catch(e){}}
@@ -159,14 +173,17 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
   else if(t.pendientes)p.nota=(p.nota?p.nota+" ":"")+"Tu barco aún no ha vuelto: apenas asomasteis la nariz por la Puerta. Hay que superar al menos la primera zona para que la marea cambie."}catch(e){}
  const hoja=()=>RUTA.resumen({motivo,pct,X:Xf,lugar:NODO?NODO.nombre:"",rep:!!o.rep,premio:p,guardaDon:pct===1&&real(h)&&!!h.arbol&&!!(ult&&RTB.premio(ult).guarda),
   alGuardaDon:id=>{if(!real(h)||!h.arbol)return false;h.arbol.don=id;try{hfSave()}catch(e){}return true},
-  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();elegir()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});
+  alHub:()=>NAV("hub"),alOtra:()=>{RUTA.cierra();RT.para();puertaAbre()},alTaberna:()=>{NAV("tab");setTimeout(()=>{try{TAB.levelUps()}catch(e){}},750)}});
  /* la campaña: ganar el final de la misión la da por superada; si era la actual, se abre la siguiente y antes de la hoja se ve su cinemática */
  let cine=null;
- if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin)cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;CAMP.guarda(C)}
+ let mas=null;
+ if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin){cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;
+   /* la crónica por entregas (2026-12-27): al superar una misión por primera vez, su lámina de la crónica cierra la cinemática. Quien vio la crónica entera de antes ya las conoce */
+   const cr=typeof INTRO!=="undefined"&&INTRO.cronica?INTRO.cronica(Xf.mis):null;if(cr&&!CAMP.yaVista(C,"m1-inicio")&&!CAMP.yaVista(C,"cron-"+Xf.mis)){CAMP.vista(C,"cron-"+Xf.mis);mas=[cr]}}CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
  if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de "+RTCM.TOTAL+". Tótems rotos: "+ult.aldea.rotos+" de 4.";
  if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
- if(cine&&typeof INTRO!=="undefined"){const C=CAMP.get();INTRO.show(cine,{saltar:CAMP.yaVista(C,cine),alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
+ if(cine&&typeof INTRO!=="undefined"){INTRO.show(cine,{saltar:true,mas,alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
  else hoja();
  if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;
@@ -192,12 +209,18 @@ function build(){const E=el();if(!E||built)return;built=true;
 function fit(){const E=el();if(!E||E.hidden||!built)return;RTU.escala(E.clientWidth,E.clientHeight);if(RTD.ajusta(cv))RT.pinta();RTMA.ajusta()}
 return{build,fit,dirige(D){DIRP=D||null},
  show(){build();RT.para();X=null;DIR=DIRP;DIRP=null;RUTA.cierra();RUTA.tira(null);pruebas=/^#exped/.test(location.hash);
+  if(ESTR){const h=ESTR;ESTR=null;RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);RTU.dev(false);directa(h);requestAnimationFrame(fit);return}
   RTU.ayuda(false);RTU.auto(opc.auto);RTU.sonido(opc.son,opc.vol,opc.mus,opc.amb);
   RTU.dev(pruebas,r=>{const e=RT.est();return(e?e.borrados.length:0)+" Borrados · "+r.ms.toFixed(2)+" ms/paso · H: horda · T: otras habilidades"});
-  /* quién puede ir: los héroes de la compañía; si no hay ninguno, uno de prueba */
+  /* quién puede ir: los héroes de la compañía. Sin ninguno, la Puerta lleva a firmar (estreno.js, 2026-12-27); el héroe de prueba queda solo para
+     las puertas de pruebas (#exped, las misiones en obras) y los directores (la Brecha) */
   const L=typeof HS!=="undefined"&&Array.isArray(HS)?HS:[],Lc=typeof TRAV!=="undefined"?L.filter(h=>!TRAV.fuera(h)):L;   /* travesías (2026-12-12): quien está en el mar no sale */
   fichas=(PRU?(L.length?JSON.parse(JSON.stringify(L)):[Object.assign({},RTR.HEROE_PRUEBA,{prof:"Paladín",nivel:6,nvA:5})]):L.length?Lc:[RTR.HEROE_PRUEBA]).map(RTC.ficha);fichas.forEach(f=>{f.habil=RTH.lista(f).map(d=>d.n)});
-  if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}else{RTU.rotulo("Varek's Hold","La Puerta");elegir()}requestAnimationFrame(fit)},
+  if(DIR){RTMA.oculta();RTU.cierra();RTU.objetivos(null);DIR.entra(API)}
+  else if(!L.length&&!PRU&&!pruebas&&typeof ESTRENO!=="undefined"){RTMA.oculta();RTU.cierra();RTU.objetivos(null);PUERTA(true);RTU.rotulo("Varek's Hold","La Puerta");ESTRENO.puerta()}
+  else{RTU.rotulo("Varek's Hold","La Puerta");puertaAbre()}requestAnimationFrame(fit)},
+ /* el estreno: h (un héroe de la compañía) sale ya hacia la misión 1 */
+ estrena(h){ESTR=h;if(VIEW==="exped")this.show();else NAV("exped")},
  /* o = {mis, amenaza}: la próxima entrada en la vista abre esa misión en obras; al salir se olvida */
  prueba(o){PRU=o||null},
  leave(){PRU=null;RTA.tapa(1);if(DIR){try{if(DIR.sale)DIR.sale()}catch(e){}DIR=null}PUERTA(false);RT.para();RTMA.oculta();X=null;LLEVA=null;   /* 2026-12-12: la siguiente salida vuelve a llevar todos los encargos */if(built){RUTA.cierra();RUTA.tira(null);RTU.dev(false);RTU.cierra();RTU.objetivos(null)}},

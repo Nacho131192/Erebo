@@ -63,7 +63,14 @@ const avisa=(est,txt)=>{est.aviso={txt,n:est.n}};
 function cumple(est,o){const O=est.obj;o.estado="hecho";O.ver++;if(est.dones)est.dones.cola++;avisa(est,"Cumplido: "+o.d.texto);RTC.son(est,"cumplido",est.heroe.x,est.heroe.y);
  for(const q of O.L)if(q.estado==="espera"&&q.d.tras===o.id)q.estado="activo";
  if(!O.principal&&O.L.filter(q=>q.mis==="principal").every(q=>q.estado==="hecho")){O.principal=true;est.factorOleadas=RTR.OBJETIVOS.oleadasTras;RTB.principal(est);
-  if(O.salida){O.salida.activa=true;avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
+  if(O.salida){O.salida.activa=true;if(est.mapa.salidaCerca&&acerca(est))avisa(est,"Misión principal cumplida. Un arco de piedra se abre a unos pasos.");else avisa(est,"Misión principal cumplida. "+O.salida.texto+".")}}}
+/* LA SALIDA SE ABRE CERCA (2026-12-27, arranque; docs/arranque.md): en las zonas de camino (mapa.salidaCerca, rt-ruta.js), al cumplir la principal el arco aparece
+   a unos pasos del héroe, mirando primero hacia donde estaba, y no en la otra punta del mapa. Tiene que caber entero en sitio libre. Devuelve si se ha movido */
+function acerca(est){const s=est.obj.salida,h=est.heroe,K=RTR.OBJETIVOS.salida;if(Math.hypot(s.x-h.x,s.y-h.y)<=K.max)return false;const a0=Math.atan2(s.y-h.y,s.x-h.x),q=s.r*.7;
+ for(const d of K.dist)for(let i=0;i<16;i++){const a=a0+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/8,x=Math.round(h.x+Math.cos(a)*d),y=Math.round(h.y+Math.sin(a)*d);
+  if([[0,0],[q,0],[-q,0],[0,q],[0,-q]].some(o=>!RTI.libre(est,x+o[0],y+o[1]))||(est.cofres||[]).some(c=>Math.hypot(c.x-x,c.y-y)<s.r+60))continue;
+  s.x=x;s.y=y;s.texto="Cruza el arco de piedra";RTC.fx(est,{tipo:"onda",x,y,r:s.r+40,tono:"#2f5d34",m:s.r+90,v:1,dura:.9});return true}
+ return false}
 /* topes de los dones (no se ofrece uno que ya está en su tope: no haría nada) */
 const TOPE={eco:["eco",.6],piel:["kPiel",.5],rec:["kRec",.5]},
  tope=id=>TOPE[id][1],lleno=(h,id)=>!!TOPE[id]&&(h[TOPE[id][0]]||0)>=tope(id)-1e-9;
@@ -172,5 +179,5 @@ function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({tex
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),
   encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({id:o.d.enc,texto:o.d.texto,titulo:o.d.titulo,gr:o.d.gr,hecho:o.estado==="hecho"})),
   cofres:{n:est.botin.cofres,total:C.length},botin:est.botin,lista}}
-return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones};
+return{inicia,paso,modelo,resumen,elige,oferta,claro,masDones,cumple};
 })();

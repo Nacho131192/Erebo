@@ -22,8 +22,22 @@ const ESCENAS=[
  [7,"De lo que se olvida queda algo. Camina. No tiene rostro.","Los llamamos Borrados."],
  [8,"Y alguien los guía: un heraldo con una hoz.","Anuncia a quien aguarda en el umbral."],
  [9,"El Filo busca gente que cruce la Puerta y vuelva. Que recuerde.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* EL CONTRATO (2026-12-27, arranque; docs/arranque.md): la entrada de la misión 1 ya no es la crónica de nueve láminas sino tres, con lo justo
+   para saber a qué se va. Textos de Claude, elegidos por Nacho en la maqueta. Las otras seis láminas se irán viendo al volver de cada misión. */
+const CONTRATO=[
+ [5,"Al norte había un pueblo. Tenía nombre.","Los registros que lo guardaban están en blanco, y no es un error."],
+ [6,"Una patrulla del Muro fue a mirar.","Volvió sin saber a qué había ido."],
+ [9,"El Filo paga a quien cruce la Puerta y vuelva recordando.","Firma aquí. Mientras aún sepas tu nombre."]];
+/* LA CRÓNICA POR ENTREGAS (2026-12-27, decisión 2A): las seis láminas que el contrato no cuenta se ven de una en una, al volver de cada misión
+   superada (cronica(n), que expedicion.js añade al final de la cinemática de cierre), y juntas en la Taberna (show("cronica",{vistas}): las que
+   ya se conocen, en su orden; quien vio la crónica entera de antes, las nueve). */
+const CRON=[0,1,2,3,6,7],ROM=["I","II","III","IV","V","VI"];
+const cronica=n=>{const k=CRON[n-1];return k==null?null:Object.assign(ESCENAS[k].slice(),{kick:"La crónica · "+ROM[n-1]})};
+function deTaberna(V){V=V||{};const todo=!!V["m1-inicio"],S=ESCENAS.filter((e,k)=>todo||k===4||k===5||k===8||(CRON.includes(k)&&V["cron-"+(CRON.indexOf(k)+1)]));
+ return{escenas:S,titulo:"La crónica",sub:S.length<ESCENAS.length?"Lo que sabes hasta hoy · "+S.length+" de "+ESCENAS.length:"Entera",boton:"Volver a la Taberna"}}
 /* textos de «m1-fin»: propuesta de Claude; Nacho los revisa al verlos */
 const GUIONES={
+ "contrato":{escenas:CONTRATO,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
  "m1-inicio":{escenas:ESCENAS,titulo:"El Pueblo Sin Nombre",sub:"Misión 1 · El pueblo vacío",boton:"Cruzar la Puerta"},
  "m1-fin":{escenas:[
    [["m1-fin-1","e9"],"El Heraldo se desvanece. En el polvo queda un diario abierto.","La última página no está en blanco: es un camino."],
@@ -88,31 +102,36 @@ function escena(k){const S=G.escenas,E=S[k];if(!E){titulo();return}
  b.classList.add("on");a.classList.remove("on");q(".inNegro").classList.add("off");
  if(AC&&MG)try{soplo(AC.currentTime,1.8,.05,1500)}catch(e){}   /* un soplo al pasar de lámina */
  if(S[k+1])new Image().src=lam(S[k+1][0])[0];   /* la siguiente lámina, ya pedida */
+ {const K=q(".inKick");K.textContent=E.kick||"";K.classList.toggle("on",!!E.kick)}
  const X=q(".inTexto");X.innerHTML="";
  E.slice(1).forEach((txt,j)=>luego(()=>{[...X.children].forEach(o=>o.classList.add("ida"));const s=document.createElement("span");X.appendChild(s);escribe(s,txt)},j*SEG*1000+900));
  luego(()=>escena(k+1),dur*1000)}
-function titulo(){limpia();q(".inTexto").innerHTML="";q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
- luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}},900)}
+function titulo(){if(OP.sinTitulo){salta();return}limpia();q(".inTexto").innerHTML="";q(".inKick").classList.remove("on");q("#inC0").classList.remove("on");q("#inC1").classList.remove("on");q(".inNegro").classList.remove("off");q(".inSalta").hidden=true;
+ luego(()=>{q("#inFin").classList.add("on");try{q("#inEntrar").focus()}catch(e){}if(OP.sigue)luego(salta,3200)},900)}
 function empieza(){if(viva)return;viva=true;q("#inIni").classList.remove("on");q(".inSalta").hidden=!OP.saltar;musica();luego(()=>escena(0),900)}
 /* fuera la cinemática: se funde y deja lo de debajo (el pueblo o la expedición, alFin) */
 function salta(){if(!el||el.classList.contains("fuera"))return;vez++;limpia();calla();try{SON.cine(false)}catch(e){}el.classList.add("fuera");document.documentElement.classList.remove("lock");removeEventListener("keydown",tecla,true);
  const f=OP.alFin;OP={};if(f)try{f()}catch(e){console.error(e)}
  setTimeout(()=>{el.hidden=true;el.innerHTML="";if(!f)try{HUB.focus()}catch(e){}},950)}
-/* sin «Saltar» (la primera vez), Escape no hace nada hasta la pantalla final */
+/* sin «Saltar», Escape no hace nada hasta la pantalla final (desde el 27-12-2026 todas las cinemáticas se pueden saltar: saltar va siempre a true) */
 function tecla(ev){if(!el||el.hidden)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();if(OP.saltar||q("#inFin").classList.contains("on"))salta()}
  else if((ev.key==="Enter"||ev.key===" ")&&!viva){ev.preventDefault();ev.stopPropagation();empieza()}}
 function show(id,op){el=document.getElementById("intro");op=op||{};const alFin=op.alFin;
  if(!el||/[?&]sinintro(=|&|$)/.test(location.search)||/^#exped/.test(location.hash)){if(alFin)alFin();return}
- G=GUIONES[id]||GUIONES["m1-inicio"];OP={saltar:!!op.saltar,alFin};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
+ /* directo: ya ha habido un clic (el de «Cruzar la Puerta»), así que no hace falta «Comenzar» para que suene · sigue: el título del final se va
+    solo, sin botón · sinTitulo: acaba en la última lámina, sin título (el contrato del estreno, que da paso a «¿Quién firma?») */
+ G=id==="cronica"?deTaberna(op.vistas):GUIONES[id]||GUIONES["m1-inicio"];if(op.mas&&op.mas.length)G=Object.assign({},G,{escenas:G.escenas.concat(op.mas)});   /* mas: láminas añadidas al final (la crónica por entregas) */
+ OP={saltar:!!op.saltar,alFin,directo:!!op.directo,sigue:!!op.sigue,sinTitulo:!!op.sinTitulo};try{SON.cine(true)}catch(e){}   /* mientras, calla el sonido de fondo */
  vez++;viva=false;capa=0;
- el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inNegro"></div>
+ el.innerHTML=`<div class="inCapa" id="inC0"></div><div class="inCapa" id="inC1"></div><div class="inVelo"></div><div class="inTexto" aria-live="polite"></div><div class="inKick" aria-hidden="true"></div><div class="inNegro"></div>
   <div class="inCentro on" id="inIni"><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEmpezar">Comenzar</button>${OP.saltar?'<button class="inLigero" data-in="salta">Saltar</button>':""}</div>
-  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="inBot" id="inEntrar" data-in="salta">${G.boton}</button></div>
+  <div class="inCentro" id="inFin"><b>${G.titulo}</b><i>${G.sub||"Érebo"}</i><button class="${OP.sigue?"inLigero":"inBot"}" id="inEntrar" data-in="salta">${OP.sigue?"Seguir ›":G.boton}</button></div>
   <button class="inSalta" data-in="salta" hidden>Saltar ›</button>`;
  el.hidden=false;el.classList.remove("fuera");document.documentElement.classList.add("lock");
  new Image().src=lam(G.escenas[0][0])[0];
  el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.id==="inEmpezar")empieza();else if(b.dataset.in==="salta")salta()};
  addEventListener("keydown",tecla,true);
- try{q("#inEmpezar").focus()}catch(e){}}
-return{show,salta,GUIONES};
+ try{q("#inEmpezar").focus()}catch(e){}
+ if(OP.directo)empieza()}
+return{show,salta,cronica,GUIONES};
 })();
