@@ -113,7 +113,7 @@ const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
    al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
    la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
 const hayCamp=()=>typeof CAMP!=="undefined";
-function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · figuras prestadas · no se guarda nada")}
+function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
  RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),

@@ -169,7 +169,7 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
   /* campaña · los vigías del camino (2026-12-12): vigilan quietos y, si el héroe se acerca a menos de «huye», escapan en línea contraria */
-  if(est.nuevo&&(e.tipo==="tirador"||RTES.es(e.tipo))){const R=RTN.mueve(est,e,dh,hx/dh,hy/dh);if(R){ux=R[0];uy=R[1];v=e.vel*R[2]}}   /* combate asistido: guarda la distancia */
+  if(est.nuevo&&(RTN.lejano(e)||RTES.es(e.tipo))){const R=RTN.mueve(est,e,dh,hx/dh,hy/dh);if(R){ux=R[0];uy=R[1];v=e.vel*R[2]}}   /* combate asistido: guarda la distancia */
   if(e.huye){if(dh<e.huye){ux=-hx/dh;uy=-hy/dh;v=e.vel*RTR.IA.huye}else v=0}
   /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;
@@ -181,7 +181,14 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
+/* CAMINO de (x0,y0) a (x1,y1) por la rejilla, con los puntos justos para no chocar (misión 3: los vecinos y Anselmo). [] si no lo hay. Es una búsqueda entera:
+   para pedirla de vez en cuando, no en cada paso */
+function camino(est,x0,y0,x1,y1){const g=est.ia.rj,{cols,fil,bloq}=g,cerca=(x,y)=>{const c=casilla(g,x,y),cx=c%cols,cy=c/cols|0;for(let r=0;r<9;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const X=cx+i,Y=cy+j;if(X>=0&&Y>=0&&X<cols&&Y<fil&&!bloq[Y*cols+X])return Y*cols+X}return c};
+ const a=cerca(x0,y0),b=cerca(x1,y1),de=new Int32Array(cols*fil).fill(-1),Q=[b];de[b]=b;
+ for(let q=0;q<Q.length&&de[a]<0;q++){const i=Q[q],x=i%cols,y=i/cols|0;for(let k=0;k<8;k++){const nx=x+DX[k],ny=y+DY[k];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;if(de[j]>=0||bloq[j]||k>3&&(bloq[y*cols+nx]||bloq[ny*cols+x]))continue;de[j]=i;Q.push(j)}}
+ if(de[a]<0)return[];const P=[];for(let i=a;i!==b;i=de[i])P.push([(i%cols+.5)*CASILLA,((i/cols|0)+.5)*CASILLA]);P.push([x1,y1]);
+ const L=[];let x=x0,y=y0;for(let i=0;i<P.length;){let j=i;while(j+1<P.length&&despejado(g,x,y,P[j+1][0],P[j+1][1],Math.hypot(P[j+1][0]-x,P[j+1][1]-y)))j++;L.push(P[j]);[x,y]=P[j];i=j+1}return L}
 /* los muros han cambiado: se vuelve a hacer la rejilla de rutas */
 function rehaz(est){REJ.delete(est.mapa);est.ia.rj=rejilla(est.mapa);rutas(est)}
-return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz};
+return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz,camino};
 })();

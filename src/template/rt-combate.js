@@ -146,7 +146,8 @@ function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Mat
   {const Mp=(RTR.BORRADOS[e.tipo]||{}).mapa;if(Mp&&est.botin&&est.azar()<Mp.prob){est.botin.oro+=Mp.oro;texto(est,e.x,e.y-e.r-20,"Un mapa · +"+Mp.oro+" de oro","cura")}}   /* el cartógrafo borrado (misión 2) */   /* a veces suelta una carga de bomba */
   if(h&&h.eq&&h.eq.ausencia)h.ausT=RTR.EQUIPO.ausencia[1];   /* Colgante de la ausencia: Defensa de más un rato tras deshacer a un Borrado */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
-  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",de:e.tipo,x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
+  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}const pers=e.tipo==="acolito"||e.tipo==="costurera"||e.tipo==="oficiante";   /* los del Culto son personas: caen, no se deshacen */
+  if(!e.jefe)son(est,pers?"cuerpo":"deshace",e.x,e.y);fx(est,{tipo:"muerte",de:e.tipo,x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:pers?3:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
 function vecinos(est,e,max){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=[];if(max<1)return L;
  for(const o of est.borrados){if(o===e||o.nace>0||o.muerto)continue;if(Math.hypot(o.x-e.x,o.y-e.y)-o.r<=R){L.push(o);if(L.length>=max)break}}return L}

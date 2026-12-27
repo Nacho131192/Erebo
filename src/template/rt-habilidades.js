@@ -36,13 +36,15 @@ function paso(est,dt,ent){const h=est.heroe;if(!h.todas)return;
  for(const s of h.todas)if(s.cd>0)s.cd=Math.max(0,s.cd-dt);
  if(h.lanz>0&&h.pw<h.pwMax)h.pw=Math.min(h.pwMax,h.pw+dt*h.lanz*(h.kPod||1)/RTR.PODER.cada);
  for(const b of h.buffs)b.t-=dt;if(h.buffs.some(b=>b.t<=0))h.buffs=h.buffs.filter(b=>b.t>0);
- if(ent&&ent.hab>=0&&ent.hab<10&&!RTS.tiene(h,"aturdido"))usa(est,ent.hab);   /* 10 a 13 son los consumibles (rt-estados.js) */
+ if(h.mudo>0)h.mudo-=dt;   /* la Costurera (misión 3): con la boca cosida no hay habilidades ni hechizos */
+ if(ent&&ent.hab>=0&&ent.hab<10&&h.mudo>0){if(!(h.mudoT>est.t)){h.mudoT=est.t+.6;RTC.texto(est,h.x,h.y-h.r-26,"Sin voz","gris")}}
+ else if(ent&&ent.hab>=0&&ent.hab<10&&!RTS.tiene(h,"aturdido"))usa(est,ent.hab);   /* 10 a 13 son los consumibles (rt-estados.js) */
  /* lo que leen el combate y el movimiento */
  let kv=1;for(const b of h.buffs)if(b.vel)kv*=b.vel;
  h.kVel=kv;h.aura=h.buffs.length?h.buffs[h.buffs.length-1].tono:null}
 /* para la interfaz: Poder y estado de cada hueco */
 function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
- return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,rabia:!!h.rabia,ki:!!h.ki,L:h.hab.map(s=>{   /* rabia: el orco llena la barra peleando (rt-arbol.js) */const d=s.d,act=h.buffs.find(b=>b.n===d.n);
+ return{mudo:h.mudo>0,ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,rabia:!!h.rabia,ki:!!h.ki,L:h.hab.map(s=>{   /* rabia: el orco llena la barra peleando (rt-arbol.js) */const d=s.d,act=h.buffs.find(b=>b.n===d.n);
   return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
 return{inicia,paso,modelo,rota,lista,texto,barra,clave};

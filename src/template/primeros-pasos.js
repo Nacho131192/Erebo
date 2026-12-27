@@ -17,7 +17,8 @@ const L=[
  {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="tirador"),txt:()=>"Un "+b("tirador")+". Sal de la raya antes de que dispare y ve a por él.",seg:6},
  {si:e=>e.borrados.some(q=>q.tipo==="lamento"&&q.canta>0&&cerca(e,q,460)),txt:()=>"Alguien "+b("canta")+". Mientras dure, los de su círculo aguantan mucho más. Ve primero a por ella; un golpe fuerte la calla.",no:e=>!e.borrados.some(q=>q.tipo==="lamento"),seg:9},
  {si:e=>e.borrados.some(q=>q.tipo==="espectro"&&q.fase===2&&cerca(e,q,420)),txt:()=>"Va por debajo del suelo. Sigue la "+b("mancha")+": saldrá a tu espalda. Apártate del círculo y dale mientras se recupera.",seg:9},
- {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="jinete"),txt:()=>"Un "+b("Jinete")+" va a cargar por esa raya. Si acaba en un muro (la barra dorada), se estrella y queda vendido.",seg:9}];
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="jinete"),txt:()=>"Un "+b("Jinete")+" va a cargar por esa raya. Si acaba en un muro (la barra dorada), se estrella y queda vendido.",seg:9},
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="costurera"),txt:()=>"La "+b("Costurera")+" lanza su aguja por esa raya. Si te alcanza, te cose la boca: tres segundos sin habilidades.",seg:8}];
 let m={};
 function mira(est){if(!est.nuevo||est.fin||V===(1<<L.length)-1&&!ya)return;if(est!==est0){est0=est;ya=null;libre=0;m={anda:0};RTU.consejo(null)}
  if(est.heroe.mov>.4)m.anda+=1/30;

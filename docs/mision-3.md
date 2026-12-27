@@ -2,7 +2,7 @@
 
 *Tercera misión de la campaña I. Se juega por la Puerta del hub, en el motor en tiempo real.*
 
-> **Estado (26-12-2026): DISEÑO APROBADO y PASO 2 HECHO: la aldea se puede jugar, con figuras prestadas.** Se entra abriendo la página con `#aldea` al final de la dirección (`#aldea=5` la pone con más amenaza, de 0 a 9). Está en obras: la Puerta no la ofrece y no guarda nada. Todo es **regla de la casa** y las cifras son provisionales.
+> **Estado (26-12-2026): DISEÑO APROBADO y PASOS 2 Y 3 HECHOS: la aldea se puede jugar, con cultistas y vecinos animados.** Se entra abriendo la página con `#aldea` al final de la dirección (`#aldea=5` la pone con más amenaza, de 0 a 9). Está en obras: la Puerta no la ofrece y no guarda nada. Todo es **regla de la casa** y las cifras son provisionales.
 >
 > **DECIDIDO por Nacho:** la aldea es **Ceniza Mansa**, tomada por el Culto del Umbral, con sus vecinos dentro; se les libera y cuentan la historia del Culto; uno es un infiltrado (misión 4); nada de Kael ni de los Resonantes (27-11-2026). Se juega **rompiendo tótems**, el Culto busca a quien recuerda **la nana**, el jefe es **el Pregonero** y **Orwen nació allí** (26-12-2026).
 >
@@ -170,8 +170,8 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 | Paso | Qué | Se da por bueno cuando |
 |---|---|---|
 | 1 | Diseños en imagen fija: Acólito, Costurera, Oficiante, Pregonero y los cinco vecinos | **HECHO** (26-12-2026) |
-| 2 | La aldea: cuatro barrios, plaza, tótems, color y sonido que vuelven | **HECHO** (26-12-2026), con figuras prestadas. Falta que Nacho la juegue |
-| 3 | Los tres cultistas y los vecinos | Pruebas en verde y GIF aprobado |
+| 2 | La aldea: cuatro barrios, plaza, tótems, color y sonido que vuelven | **HECHO** (26-12-2026). Nacho la jugó y le convenció (27-12-2026) |
+| 3 | Los tres cultistas y los vecinos | **HECHO** (27-12-2026): GIF aprobado por Nacho y metidos en el juego |
 | 4 | El Pregonero y la nana | Se le gana con diez salvados y con ninguno |
 | 5 | Cinemáticas, retratos y textos | Nacho revisa los textos |
 | 6 | Unirla a la campaña, equilibrio y pruebas | Las tres misiones seguidas, de principio a fin |
@@ -181,18 +181,19 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 - **Hay que guardar si Orwen se salvó** en la misión 2 (hoy no se guarda). A quien ya la superó se le da por salvada.
 - **No se hace:** sigilo, vecinos que reciban daño del héroe, decisiones con varios finales.
 
-## Cómo está hecho el paso 2
+## Cómo está hecho
 
-- **Reglas:** `src/template/rt-aldea.js` (`RTCM`): el mapa (siempre el mismo), los tótems, los vecinos, el Oficiante, la plaza y los textos. Las cifras, arriba del todo, en `CIFRAS` y `GENTE`; las de cada enemigo, en `rt-reglas.js`.
-- **Dibujo:** `src/template/rt-pintura-aldea.js` (`RTPA`): el gris, el color que vuelve, el ojo y los bocadillos.
+- **Reglas:** `src/template/rt-aldea.js` (`RTCM`): el mapa (siempre el mismo), los tótems, los vecinos, el Oficiante, la plaza y los textos. Las cifras, arriba del todo, en `CIFRAS` y `GENTE`; las de cada enemigo, en `rt-reglas.js`. La Costurera y los dos golpes del Acólito, en `rt-nuevo.js`.
+- **Dibujo:** `src/template/rt-pintura-aldea.js` (`RTPA`): qué fotograma toca, el gris, el color que vuelve, el ojo, la aguja y los bocadillos.
+- **El rojo del Culto es el único color que queda en la aldea callada** (de Claude, 27-12-2026): en gris no se les distinguía de los vecinos.
+- **Los del Culto caen al suelo; no se deshacen en tinta:** son personas (Nacho lo vio en el GIF y lo aprobó).
+- **Los vecinos y Anselmo andan de verdad** (`RTI.camino`): al soltarse lloran y, con la plaza abierta, van hasta ella por las calles.
 - **Sonido:** `SON.tapa` y `RTA.tapa`, de 0 (silencio, y los golpes apagados) a 1 (todo limpio).
 - **La misión** está en `CAMP.borrador(3)` (`campana.js`). Para estrenarla se pasa a `MISIONES`.
-- **Figuras:** los originales elegidos, en `tools/aldea/elegidos/`; los recorta `tools/aldea/recorta.py`.
+- **Figuras:** los diseños elegidos, en `tools/aldea/elegidos/`. Las hojas las monta `tools/aldea/anima/` (`LEEME.md`): poses pintadas con maniquí y manos vacías, el arma puesta después, y el andar con piernas articuladas.
 - **Pruebas:** `tools/prueba-aldea.mjs` (con `--sim`, un piloto la juega entera) y `node tools/humo.mjs aldea`.
 
-**Lo que es prestado:** los acólitos y el Oficiante cuando anda son el portador del corazón; plantado, el Oficiante es su diseño, quieto. Los vecinos no andan: cuando dejas de verlos, pasan a la plaza. Los que no tienen nombre son diseños que Nacho no eligió. El horno es la fragua.
-
-**Lo que falta:** la Costurera (en su sitio dispara el tirador de siempre), el Pregonero y la nana (en su sitio, un Capataz mayor), las cinemáticas y guardar si Orwen se salvó en la misión 2 (en la prueba va siempre).
+**Lo que falta:** el Pregonero y la nana (en su sitio, un Capataz mayor), las cinemáticas y guardar si Orwen se salvó en la misión 2 (en la prueba va siempre). El horno es, de momento, la fragua. Los vecinos sin nombre son cuatro diseños que Nacho no eligió para los que lo tienen; los dio por buenos ya animados.
 
 **Medido con el piloto** (amenaza 2, nivel 6): cortando al Oficiante se salvan 12 de 12; sin hacerle caso, unos 9. La aldea dura unos dos minutos y medio para una máquina que no duda: a una persona le llevará bastante más.
 

@@ -64,7 +64,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
 const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"],
  /* hojas con su propia rejilla (tools/monta-combate.py), mirando a la izquierda: celda, punto de apoyo y cuánto mide la figura en la hoja */
- HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9},...RTPE.HOJAS},   /* las de los tres nuevos: rt-pintura-especiales.js */
+ HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9},...RTPE.HOJAS,...RTPA.HOJAS},   /* las de los tres nuevos: rt-pintura-especiales.js */
  ESQ_FIG=["paladin","orco","enana","saurio","elfa","rata","druida","mago","demonio","brujo","cuervo","forjado"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
@@ -210,8 +210,7 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- const hj=(b.tipo==="acolito"||b.tipo==="oficiante"?"portador":b.tipo)+"-hoja";   /* misión 3: de prestado, el portador */
- celda(HOJAS_E.includes(hj)&&I[hj]&&SIL[hj]?hj:"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -450,7 +449,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){if(RTPA.CULTO[f.de]&&PE.hay(f.de+"-hoja")){L.push({y:f.y-8,f:()=>RTPA.cae(f,f.x,py(f.y),PE)});continue}const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
  if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo;globo(b.txt,ix(AL),py(iy(AL))-118,Math.min(1,(b.dura-(t-b.t))*2,1))}

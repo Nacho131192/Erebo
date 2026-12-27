@@ -56,6 +56,7 @@ const RTR={
      Oficiante: no ataca, borra vecinos */
   totem:    {nombre:"Tótem del Culto",        id:"CU0",vida:150,ataque:0,defensa:5,velAtq:.1,cuerpo:0,dist:0,vel:0,  radio:30,esc:1,  peso:1e6,asp:"borrado:mayor",rg:{}},
   acolito:  {nombre:"Acólito del Umbral",     id:"CU2",vida:18, ataque:2,defensa:3,velAtq:.5,cuerpo:8,dist:0,vel:150,radio:15,esc:1.02,peso:1.2,asp:"borrado:prueba",rg:{}},
+  costurera:{nombre:"Costurera del Umbral",   id:"CU4",vida:16, ataque:2,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:138,radio:14,esc:1.02,peso:1,asp:"borrado:prueba",rg:{}},
   oficiante:{nombre:"Oficiante del Umbral",   id:"CU3",vida:30, ataque:0,defensa:3,velAtq:.1,cuerpo:0,dist:0,vel:112,radio:16,esc:1.12,peso:2,asp:"borrado:prueba",rg:{}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
@@ -354,10 +355,12 @@ HERALDO_PINTADO:true,
   aviso:{acolito:{t:.46,r:80,arco:100,cerca:14,dos:[.14,.34]},   /* dos: pausa y aviso del segundo golpe */
    errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
    capataz:{t:.75,r:132,arco:140,cerca:44},"bestia-raiz":{t:.8,r:126,arco:150,cerca:40}},   /* t: segundos de aviso · cerca: a qué distancia del héroe empieza a prepararlo */
-  fuerza:{acolito:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
+  fuerza:{acolito:3,costurera:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
   fuerzaBrecha:.55,               /* en la Brecha el daño ya crece con cada oleada: medido con tools/sim-brecha.mjs --asistido, para que dure lo mismo que con el clásico */
   aLaVez:4,cerca:6,               /* cuántos preparan golpe a la vez · cuántos se acercan del todo (el resto espera alrededor) */
   tirador:{t:.85,largo:560,ancho:38,alcance:470,lejos:430,corta:330,juntos:2,parte:.12,masParte:.03,tope:5,desde:45,oleada:3},
+  /* la Costurera (misión 3): t, el aviso · cose: segundos sin habilidades · recoge: lo que tarda en tirar del hilo, quieta */
+  costurera:{t:.95,largo:540,ancho:34,alcance:460,lejos:420,corta:300,juntos:2,cose:3,recoge:.95},
   /* los tres nuevos (rt-especiales.js). amenaza / oleada: desde cuándo salen · primero, cada: segundos hasta el primero de la zona y entre uno y otro
      lamento · r: círculo del canto · protege: parte del daño que les entra · dura, descansa, mudo (si la callan) · corta, lejos: distancia que guarda
      jinete · aviso, largo, ancho, vel de la carga · alcance, minimo: desde qué distancia carga · espera entre cargas · vendido: si se estrella

@@ -49,18 +49,22 @@ function dentro(h,A){const dx=h.x-A.x,dy=h.y-A.y,d=Math.hypot(dx,dy);
  let g=Math.atan2(dy,dx)-A.ang;g=Math.abs(Math.atan2(Math.sin(g),Math.cos(g)));return d<=A.r+h.r*.4&&(g<=A.medio||d<h.r+10)}
 function quitaAviso(est,e){e.dos=0;e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
 const espera=(est,e)=>(.85+est.azar()*.3)*RTJ.prisa(est,e)/(e.velAtq||RTR.COMBATE.velAtqEnemigo);
-const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&(b.tipo==="tirador")===tira)n++;return n};
+/* de lejos: el tirador y, en la misión 3, la Costurera, que lanza una aguja con su hilo; si da, cose la boca (h.mudo: sin habilidades) */
+const lejano=e=>e.tipo==="tirador"||e.tipo==="costurera",cifra=e=>K()[e.tipo];
+const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&lejano(b)===tira)n++;return n};
 const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
 /* el turno de un Borrado (rt-combate.js, enemigos). Devuelve true si el motor debe seguir con él: porque pega ahora (e.pega) o porque el héroe
    está lejos (y entonces mira si tiene a mano a la aliada) */
 function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(est,e,dt);   /* los tres de rt-especiales.js van a lo suyo */
  if(e.prep>0){e.prep-=dt;if(e.prep>0)return false;e.prep=0;const A=e.av;e.av=null;if(!A)return false;
-  if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
+  if(e.tipo==="costurera"){e.lanza=est.t;e.lanzaA=A.ang;e.lanzaL=A.largo;RTC.son(est,"disparo",e.x,e.y)}
+  else if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
   const D2=!A.dos&&avisoDe(e).dos;if(D2)e.dos=D2[0];   /* el Acólito: le queda el segundo golpe */
-  if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(e.tipo!=="tirador")RTC.son(est,"zarpazo",e.x,e.y);return false}
+  if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(!lejano(e))RTC.son(est,"zarpazo",e.x,e.y);return false}
+  if(e.tipo==="costurera"){h.mudo=Math.max(h.mudo||0,cifra(e).cose);RTC.texto(est,h.x,h.y-h.r-26,"¡Boca cosida!","sangre",1)}
   e.cd=0;e.pega=1;return true}
  e.pega=0;const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy);
- if(e.tipo==="tirador"){const T=K().tirador;if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
+ if(lejano(e)){const T=cifra(e);if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
   const ang=Math.atan2(dy,dx);e.prep=T.t;e.ang=ang;e.av={forma:"raya",x:e.x,y:e.y,ang,largo:T.largo,ancho:T.ancho,dura:T.t,t:T.t,de:e};est.avisos.push(e.av);return false}
  if(e.dos>0){if((e.dos-=dt)>0)return false;e.dos=0;const D=avisoDe(e),a2=Math.atan2(dy,dx);e.prep=D.dos[1];e.ang=a2;e.av={forma:"cono",x:e.x,y:e.y,ang:a2,r:D.r,medio:D.arco*Math.PI/360,dura:D.dos[1],t:D.dos[1],de:e,dos:1};est.avisos.push(e.av);return false}
  const A=avisoDe(e),z=Math.max(1,e.r/((RTR.BORRADOS[e.tipo]||{}).radio||e.r));
@@ -72,7 +76,7 @@ function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(
 /* con aviso pegan más fuerte, porque se pueden evitar */
 const fuerza=(est,e)=>est.nuevo?(K().fuerza[e.tipo]||K().fuerza.errante)*(est.brecha?K().fuerzaBrecha:1):1;
 /* el tirador guarda la distancia: se acerca, se aleja o se mueve de lado. Devuelve [x, y, parte de su velocidad] */
-function mueve(est,e,dh,ux,uy){if(RTES.es(e.tipo))return RTES.mueve(est,e,dh,ux,uy);const T=K().tirador;if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
+function mueve(est,e,dh,ux,uy){if(RTES.es(e.tipo))return RTES.mueve(est,e,dh,ux,uy);const T=cifra(e);if(e.lanza!=null&&est.t-e.lanza<T.recoge)return[ux,uy,0];if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
  const s=(Math.floor(est.t/2.4)+e.sem)%2?1:-1;return[-uy*s,ux*s,.5]}
 /* parte de los Errantes que llegan son tiradores (RTI.crea). Nunca más de unos cuantos vivos; en la primera zona, uno y no al principio */
 function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t!=="errante"||est.sinTiradores)return t;
@@ -81,7 +85,7 @@ function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t
  if(n>=Math.min(T.tope,1+g)||(!est.brecha&&!g&&est.t<T.desde))return t;
  return est.azar()<T.parte+T.masParte*g?"tirador":t}
 /* los más próximos se acercan del todo; los demás esperan alrededor */
-function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||b.tipo==="tirador"||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
+function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||lejano(b)||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
  const n=K().cerca;if(L.length<=n)return;L.sort((a,b)=>a.dh-b.dh);for(let i=n;i<L.length;i++)L[i].guarda=46+(L[i].sem%5)*14}
 /* ---------- quiebre ---------- */
 const quiebreDe=e=>{const Q=K().quiebre;return e.jefe?Q.heraldo:e.elite||/mayor/.test(e.nombre||"")?Q.mayor:Q[e.tipo]||null};
@@ -151,5 +155,5 @@ function paso(est,dt,ent,base){const N=est.nuevo,h=est.heroe;ent=ent||{};
  if(est.avisos.length)est.avisos=est.avisos.filter(a=>!a.de||!a.de.muerto)}
 /* para la interfaz */
 function modelo(est){if(!est.nuevo)return null;const h=est.heroe,m=cargas(est);return{n:h.esqN,max:m,rec:h.esqN<m?1-lim(h.esqR/K().esquiva.rec,0,1):1,ritmo:h.ritmo,cada:cada(est),justa:!!h.justa}}
-return{inicia,pon,paso,turno,golpe,alDar,mueve,tipo,arco,listo,dentro,fuerza,quiebreDe,modelo,cada,hayDon,blanco};
+return{lejano,inicia,pon,paso,turno,golpe,alDar,mueve,tipo,arco,listo,dentro,fuerza,quiebreDe,modelo,cada,hayDon,blanco};
 })();

@@ -2059,6 +2059,9 @@ html{scrollbar-gutter:auto}
 #exped .rtPrim{position:absolute;left:50%;bottom:148px;transform:translateX(-50%);max-width:min(620px,86%);padding:11px 24px 13px;pointer-events:none;text-align:center;color:var(--tinta);font:400 20px/1.35 "IM Fell English",Georgia,serif;
  background:#ecdfc2;border:1.5px solid rgba(29,21,14,.75);border-radius:16px 5px 18px 6px/6px 17px 5px 16px;box-shadow:3px 5px 0 rgba(20,12,4,.28)}
 #exped .rtPrim[hidden]{display:none}
+/* misión 3 · la Costurera te ha cosido la boca: las habilidades, apagadas y con una puntada encima */
+#exped .rtHab.mudo .rtHb{filter:grayscale(1);opacity:.42}
+#exped .rtHab.mudo::after{content:"";position:absolute;left:4%;right:4%;top:34%;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11h44M10 4l10 14M20 4 10 18M32 4l10 14M42 4 32 18' fill='none' stroke='%23f2e6cf' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M0 11h44M10 4l10 14M20 4 10 18M32 4l10 14M42 4 32 18' fill='none' stroke='%2314100f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left center/44px 22px repeat-x}
 /* misión 3 · hablar con quien se tiene al lado: una etiqueta de papel con su tecla, sobre su cabeza */
 #exped .rtHabla{all:unset;position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:.5em;padding:.34em .9em .4em .42em;white-space:nowrap;color:var(--tinta);font:400 max(calc(var(--u)*3.3),17px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;background:#f2e6cf;border:2px solid var(--tinta);border-radius:.55em;box-shadow:0 .22em .5em -.12em rgba(0,0,0,.55)}
 #exped .rtHabla[hidden]{display:none}
@@ -5447,6 +5450,7 @@ const RTR={
      Oficiante: no ataca, borra vecinos */
   totem:    {nombre:"Tótem del Culto",        id:"CU0",vida:150,ataque:0,defensa:5,velAtq:.1,cuerpo:0,dist:0,vel:0,  radio:30,esc:1,  peso:1e6,asp:"borrado:mayor",rg:{}},
   acolito:  {nombre:"Acólito del Umbral",     id:"CU2",vida:18, ataque:2,defensa:3,velAtq:.5,cuerpo:8,dist:0,vel:150,radio:15,esc:1.02,peso:1.2,asp:"borrado:prueba",rg:{}},
+  costurera:{nombre:"Costurera del Umbral",   id:"CU4",vida:16, ataque:2,defensa:0,velAtq:.4,cuerpo:8,dist:0,vel:138,radio:14,esc:1.02,peso:1,asp:"borrado:prueba",rg:{}},
   oficiante:{nombre:"Oficiante del Umbral",   id:"CU3",vida:30, ataque:0,defensa:3,velAtq:.1,cuerpo:0,dist:0,vel:112,radio:16,esc:1.12,peso:2,asp:"borrado:prueba",rg:{}},
   portador: {nombre:"Portador del corazón",   id:"CU1",vida:45,ataque:0,defensa:12,velAtq:.67,cuerpo:8,dist:0,vel:166,radio:16,esc:1.05,peso:3,asp:"borrado:prueba",rg:{}}
  },
@@ -5745,10 +5749,12 @@ HERALDO_PINTADO:true,
   aviso:{acolito:{t:.46,r:80,arco:100,cerca:14,dos:[.14,.34]},   /* dos: pausa y aviso del segundo golpe */
    errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},
    capataz:{t:.75,r:132,arco:140,cerca:44},"bestia-raiz":{t:.8,r:126,arco:150,cerca:40}},   /* t: segundos de aviso · cerca: a qué distancia del héroe empieza a prepararlo */
-  fuerza:{acolito:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
+  fuerza:{acolito:3,costurera:3,errante:4,cartografo:4,acechador:4,tirador:4,capataz:2.5,"bestia-raiz":2.5,jinete:3,espectro:3.5},   /* con aviso pegan más fuerte: se pueden evitar */
   fuerzaBrecha:.55,               /* en la Brecha el daño ya crece con cada oleada: medido con tools/sim-brecha.mjs --asistido, para que dure lo mismo que con el clásico */
   aLaVez:4,cerca:6,               /* cuántos preparan golpe a la vez · cuántos se acercan del todo (el resto espera alrededor) */
   tirador:{t:.85,largo:560,ancho:38,alcance:470,lejos:430,corta:330,juntos:2,parte:.12,masParte:.03,tope:5,desde:45,oleada:3},
+  /* la Costurera (misión 3): t, el aviso · cose: segundos sin habilidades · recoge: lo que tarda en tirar del hilo, quieta */
+  costurera:{t:.95,largo:540,ancho:34,alcance:460,lejos:420,corta:300,juntos:2,cose:3,recoge:.95},
   /* los tres nuevos (rt-especiales.js). amenaza / oleada: desde cuándo salen · primero, cada: segundos hasta el primero de la zona y entre uno y otro
      lamento · r: círculo del canto · protege: parte del daño que les entra · dura, descansa, mudo (si la callan) · corta, lejos: distancia que guarda
      jinete · aviso, largo, ancho, vel de la carga · alcance, minimo: desde qué distancia carga · espera entre cargas · vendido: si se estrella
@@ -6897,7 +6903,7 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
     if(dist[j]>=mej)continue;if(q>3&&!mio&&(bloq[cy*cols+nx]||bloq[ny*cols+cx]))continue;mej=dist[j];bj=j}
    if(bj>=0){const tx=(bj%cols+.5)*CASILLA-e.x,ty=(((bj/cols)|0)+.5)*CASILLA-e.y,tl=Math.hypot(tx,ty)||1e-6;ux=tx/tl;uy=ty/tl}}
   /* campaña · los vigías del camino (2026-12-12): vigilan quietos y, si el héroe se acerca a menos de «huye», escapan en línea contraria */
-  if(est.nuevo&&(e.tipo==="tirador"||RTES.es(e.tipo))){const R=RTN.mueve(est,e,dh,hx/dh,hy/dh);if(R){ux=R[0];uy=R[1];v=e.vel*R[2]}}   /* combate asistido: guarda la distancia */
+  if(est.nuevo&&(RTN.lejano(e)||RTES.es(e.tipo))){const R=RTN.mueve(est,e,dh,hx/dh,hy/dh);if(R){ux=R[0];uy=R[1];v=e.vel*R[2]}}   /* combate asistido: guarda la distancia */
   if(e.huye){if(dh<e.huye){ux=-hx/dh;uy=-hy/dh;v=e.vel*RTR.IA.huye}else v=0}
   /* 6c: estados y bombas. 0 = Aturdido (quieto); −1 = Acobardado (huye); si no, lo que le frenan */ {const k=RTS.velB(est,e);if(k<0){ux=-ux;uy=-uy;v=e.vel}else v*=k}
   e.ux=ux;e.uy=uy;
@@ -6909,9 +6915,16 @@ function paso(est,dt){const ia=est.ia,I=RTR.IA,h=RTS.blancoIA(est),g=ia.rj;   /*
   e.vx+=(ux*v-e.vx)*gi;e.vy+=(uy*v-e.vy)*gi;e.x+=e.vx*dt;e.y+=e.vy*dt;
   /* mira hacia donde va; parado, mira al héroe */
   const sp=Math.hypot(e.vx,e.vy);let d=(sp>12?Math.atan2(e.vy,e.vx):Math.atan2(hy,hx))-e.ang;d=Math.atan2(Math.sin(d),Math.cos(d));e.ang+=d*gi}}
+/* CAMINO de (x0,y0) a (x1,y1) por la rejilla, con los puntos justos para no chocar (misión 3: los vecinos y Anselmo). [] si no lo hay. Es una búsqueda entera:
+   para pedirla de vez en cuando, no en cada paso */
+function camino(est,x0,y0,x1,y1){const g=est.ia.rj,{cols,fil,bloq}=g,cerca=(x,y)=>{const c=casilla(g,x,y),cx=c%cols,cy=c/cols|0;for(let r=0;r<9;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const X=cx+i,Y=cy+j;if(X>=0&&Y>=0&&X<cols&&Y<fil&&!bloq[Y*cols+X])return Y*cols+X}return c};
+ const a=cerca(x0,y0),b=cerca(x1,y1),de=new Int32Array(cols*fil).fill(-1),Q=[b];de[b]=b;
+ for(let q=0;q<Q.length&&de[a]<0;q++){const i=Q[q],x=i%cols,y=i/cols|0;for(let k=0;k<8;k++){const nx=x+DX[k],ny=y+DY[k];if(nx<0||ny<0||nx>=cols||ny>=fil)continue;const j=ny*cols+nx;if(de[j]>=0||bloq[j]||k>3&&(bloq[y*cols+nx]||bloq[ny*cols+x]))continue;de[j]=i;Q.push(j)}}
+ if(de[a]<0)return[];const P=[];for(let i=a;i!==b;i=de[i])P.push([(i%cols+.5)*CASILLA,((i/cols|0)+.5)*CASILLA]);P.push([x1,y1]);
+ const L=[];let x=x0,y=y0;for(let i=0;i<P.length;){let j=i;while(j+1<P.length&&despejado(g,x,y,P[j+1][0],P[j+1][1],Math.hypot(P[j+1][0]-x,P[j+1][1]-y)))j++;L.push(P[j]);[x,y]=P[j];i=j+1}return L}
 /* los muros han cambiado: se vuelve a hacer la rejilla de rutas */
 function rehaz(est){REJ.delete(est.mapa);est.ia.rj=rejilla(est.mapa);rutas(est)}
-return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz};
+return{inicia,paso,crea,suelta,horda,anillo,aLaVista,despierta,libre,rehaz,camino};
 })();
 
 /* MOTOR EN TIEMPO REAL · COMBATE (fase 3, 2026-12-03; REHECHO el 2026-12-11). Encargo: docs/motor-tiempo-real.md, apartado 4. Todo DE LA CASA y PROVISIONAL.
@@ -7062,7 +7075,8 @@ function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Mat
   {const Mp=(RTR.BORRADOS[e.tipo]||{}).mapa;if(Mp&&est.botin&&est.azar()<Mp.prob){est.botin.oro+=Mp.oro;texto(est,e.x,e.y-e.r-20,"Un mapa · +"+Mp.oro+" de oro","cura")}}   /* el cartógrafo borrado (misión 2) */   /* a veces suelta una carga de bomba */
   if(h&&h.eq&&h.eq.ausencia)h.ausT=RTR.EQUIPO.ausencia[1];   /* Colgante de la ausencia: Defensa de más un rato tras deshacer a un Borrado */
   /* Hambre de ceniza: cada baja cura 2 por vez que se tiene, hasta 20 por vez en cada ronda */
-  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}if(!e.jefe)son(est,"deshace",e.x,e.y);fx(est,{tipo:"muerte",de:e.tipo,x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:1.5})}}
+  if(h&&h.hambre&&h.hp<h.hpMax){const v=Math.min(h.hpMax-h.hp,2*h.hambre*RTB.kCura(est),20*h.hambre-(h.hamR||0));if(v>0){h.hamR=(h.hamR||0)+v;h.hp+=v;texto(est,h.x,h.y-h.r-6,"+"+RTR.fmt(v),"cura")}}const pers=e.tipo==="acolito"||e.tipo==="costurera"||e.tipo==="oficiante";   /* los del Culto son personas: caen, no se deshacen */
+  if(!e.jefe)son(est,pers?"cuerpo":"deshace",e.x,e.y);fx(est,{tipo:"muerte",de:e.tipo,x:e.x,y:e.y,esc:e.esc,sem:e.sem,ang:Math.atan2(uy,ux),v:1,dura:pers?3:1.5})}}
 /* Borrados vivos a RTR.HABIL.unidad pulgadas de e (sin contarle), como mucho «max» */
 function vecinos(est,e,max){const R=RTR.HABIL.unidad*RTR.COMBATE.pulgada,L=[];if(max<1)return L;
  for(const o of est.borrados){if(o===e||o.nace>0||o.muerto)continue;if(Math.hypot(o.x-e.x,o.y-e.y)-o.r<=R){L.push(o);if(L.length>=max)break}}return L}
@@ -7397,18 +7411,22 @@ function dentro(h,A){const dx=h.x-A.x,dy=h.y-A.y,d=Math.hypot(dx,dy);
  let g=Math.atan2(dy,dx)-A.ang;g=Math.abs(Math.atan2(Math.sin(g),Math.cos(g)));return d<=A.r+h.r*.4&&(g<=A.medio||d<h.r+10)}
 function quitaAviso(est,e){e.dos=0;e.prep=0;e.av=null;e.pega=0;est.avisos=est.avisos.filter(a=>e.jefe?a.de:a.de!==e)}
 const espera=(est,e)=>(.85+est.azar()*.3)*RTJ.prisa(est,e)/(e.velAtq||RTR.COMBATE.velAtqEnemigo);
-const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&(b.tipo==="tirador")===tira)n++;return n};
+/* de lejos: el tirador y, en la misión 3, la Costurera, que lanza una aguja con su hilo; si da, cose la boca (h.mudo: sin habilidades) */
+const lejano=e=>e.tipo==="tirador"||e.tipo==="costurera",cifra=e=>K()[e.tipo];
+const preparan=(est,tira)=>{let n=0;for(const b of est.borrados)if(b.prep>0&&!b.muerto&&lejano(b)===tira)n++;return n};
 const avisoDe=e=>K().aviso[e.tipo]||K().aviso.errante;
 /* el turno de un Borrado (rt-combate.js, enemigos). Devuelve true si el motor debe seguir con él: porque pega ahora (e.pega) o porque el héroe
    está lejos (y entonces mira si tiene a mano a la aliada) */
 function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(est,e,dt);   /* los tres de rt-especiales.js van a lo suyo */
  if(e.prep>0){e.prep-=dt;if(e.prep>0)return false;e.prep=0;const A=e.av;e.av=null;if(!A)return false;
-  if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
+  if(e.tipo==="costurera"){e.lanza=est.t;e.lanzaA=A.ang;e.lanzaL=A.largo;RTC.son(est,"disparo",e.x,e.y)}
+  else if(e.tipo==="tirador"){est.nuevo.trazos.push({x0:e.x,y0:e.y,x1:e.x+Math.cos(A.ang)*A.largo,y1:e.y+Math.sin(A.ang)*A.largo,v:1});RTC.son(est,"disparo",e.x,e.y)}
   const D2=!A.dos&&avisoDe(e).dos;if(D2)e.dos=D2[0];   /* el Acólito: le queda el segundo golpe */
-  if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(e.tipo!=="tirador")RTC.son(est,"zarpazo",e.x,e.y);return false}
+  if(!dentro(h,A)||h.inv>0||h.esqT>0){e.cd=espera(est,e);e.emb=RTR.COMBATE.embDura;if(!lejano(e))RTC.son(est,"zarpazo",e.x,e.y);return false}
+  if(e.tipo==="costurera"){h.mudo=Math.max(h.mudo||0,cifra(e).cose);RTC.texto(est,h.x,h.y-h.r-26,"¡Boca cosida!","sangre",1)}
   e.cd=0;e.pega=1;return true}
  e.pega=0;const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy);
- if(e.tipo==="tirador"){const T=K().tirador;if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
+ if(lejano(e)){const T=cifra(e);if(e.cd>0||e.dormido||d>T.alcance||preparan(est,true)>=T.juntos||!RTC.aLaVista(est,e.x,e.y))return false;
   const ang=Math.atan2(dy,dx);e.prep=T.t;e.ang=ang;e.av={forma:"raya",x:e.x,y:e.y,ang,largo:T.largo,ancho:T.ancho,dura:T.t,t:T.t,de:e};est.avisos.push(e.av);return false}
  if(e.dos>0){if((e.dos-=dt)>0)return false;e.dos=0;const D=avisoDe(e),a2=Math.atan2(dy,dx);e.prep=D.dos[1];e.ang=a2;e.av={forma:"cono",x:e.x,y:e.y,ang:a2,r:D.r,medio:D.arco*Math.PI/360,dura:D.dos[1],t:D.dos[1],de:e,dos:1};est.avisos.push(e.av);return false}
  const A=avisoDe(e),z=Math.max(1,e.r/((RTR.BORRADOS[e.tipo]||{}).radio||e.r));
@@ -7420,7 +7438,7 @@ function turno(est,e,dt){const h=est.heroe;if(RTES.es(e.tipo))return RTES.turno(
 /* con aviso pegan más fuerte, porque se pueden evitar */
 const fuerza=(est,e)=>est.nuevo?(K().fuerza[e.tipo]||K().fuerza.errante)*(est.brecha?K().fuerzaBrecha:1):1;
 /* el tirador guarda la distancia: se acerca, se aleja o se mueve de lado. Devuelve [x, y, parte de su velocidad] */
-function mueve(est,e,dh,ux,uy){if(RTES.es(e.tipo))return RTES.mueve(est,e,dh,ux,uy);const T=K().tirador;if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
+function mueve(est,e,dh,ux,uy){if(RTES.es(e.tipo))return RTES.mueve(est,e,dh,ux,uy);const T=cifra(e);if(e.lanza!=null&&est.t-e.lanza<T.recoge)return[ux,uy,0];if(e.prep>0||e.roto>0)return[ux,uy,0];if(dh>T.lejos||!RTC.aLaVista(est,e.x,e.y))return null;if(dh<T.corta)return[-ux,-uy,.95];
  const s=(Math.floor(est.t/2.4)+e.sem)%2?1:-1;return[-uy*s,ux*s,.5]}
 /* parte de los Errantes que llegan son tiradores (RTI.crea). Nunca más de unos cuantos vivos; en la primera zona, uno y no al principio */
 function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t!=="errante"||est.sinTiradores)return t;
@@ -7429,7 +7447,7 @@ function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t
  if(n>=Math.min(T.tope,1+g)||(!est.brecha&&!g&&est.t<T.desde))return t;
  return est.azar()<T.parte+T.masParte*g?"tirador":t}
 /* los más próximos se acercan del todo; los demás esperan alrededor */
-function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||b.tipo==="tirador"||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
+function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||lejano(b)||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
  const n=K().cerca;if(L.length<=n)return;L.sort((a,b)=>a.dh-b.dh);for(let i=n;i<L.length;i++)L[i].guarda=46+(L[i].sem%5)*14}
 /* ---------- quiebre ---------- */
 const quiebreDe=e=>{const Q=K().quiebre;return e.jefe?Q.heraldo:e.elite||/mayor/.test(e.nombre||"")?Q.mayor:Q[e.tipo]||null};
@@ -7499,7 +7517,7 @@ function paso(est,dt,ent,base){const N=est.nuevo,h=est.heroe;ent=ent||{};
  if(est.avisos.length)est.avisos=est.avisos.filter(a=>!a.de||!a.de.muerto)}
 /* para la interfaz */
 function modelo(est){if(!est.nuevo)return null;const h=est.heroe,m=cargas(est);return{n:h.esqN,max:m,rec:h.esqN<m?1-lim(h.esqR/K().esquiva.rec,0,1):1,ritmo:h.ritmo,cada:cada(est),justa:!!h.justa}}
-return{inicia,pon,paso,turno,golpe,alDar,mueve,tipo,arco,listo,dentro,fuerza,quiebreDe,modelo,cada,hayDon,blanco};
+return{lejano,inicia,pon,paso,turno,golpe,alDar,mueve,tipo,arco,listo,dentro,fuerza,quiebreDe,modelo,cada,hayDon,blanco};
 })();
 
 /* MOTOR EN TIEMPO REAL · ÁRBOL DE HABILIDADES (2026-12-07). Todo DE LA CASA y PROVISIONAL (nada de OPR). Decisiones de Nacho: nivel máximo 50,
@@ -9381,13 +9399,15 @@ function paso(est,dt,ent){const h=est.heroe;if(!h.todas)return;
  for(const s of h.todas)if(s.cd>0)s.cd=Math.max(0,s.cd-dt);
  if(h.lanz>0&&h.pw<h.pwMax)h.pw=Math.min(h.pwMax,h.pw+dt*h.lanz*(h.kPod||1)/RTR.PODER.cada);
  for(const b of h.buffs)b.t-=dt;if(h.buffs.some(b=>b.t<=0))h.buffs=h.buffs.filter(b=>b.t>0);
- if(ent&&ent.hab>=0&&ent.hab<10&&!RTS.tiene(h,"aturdido"))usa(est,ent.hab);   /* 10 a 13 son los consumibles (rt-estados.js) */
+ if(h.mudo>0)h.mudo-=dt;   /* la Costurera (misión 3): con la boca cosida no hay habilidades ni hechizos */
+ if(ent&&ent.hab>=0&&ent.hab<10&&h.mudo>0){if(!(h.mudoT>est.t)){h.mudoT=est.t+.6;RTC.texto(est,h.x,h.y-h.r-26,"Sin voz","gris")}}
+ else if(ent&&ent.hab>=0&&ent.hab<10&&!RTS.tiene(h,"aturdido"))usa(est,ent.hab);   /* 10 a 13 son los consumibles (rt-estados.js) */
  /* lo que leen el combate y el movimiento */
  let kv=1;for(const b of h.buffs)if(b.vel)kv*=b.vel;
  h.kVel=kv;h.aura=h.buffs.length?h.buffs[h.buffs.length-1].tono:null}
 /* para la interfaz: Poder y estado de cada hueco */
 function modelo(est){const h=est.heroe;if(!h||!h.hab)return null;
- return{ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,rabia:!!h.rabia,ki:!!h.ki,L:h.hab.map(s=>{   /* rabia: el orco llena la barra peleando (rt-arbol.js) */const d=s.d,act=h.buffs.find(b=>b.n===d.n);
+ return{mudo:h.mudo>0,ver:est.hab.ver,pw:h.pw,pwMax:h.pwMax,rabia:!!h.rabia,ki:!!h.ki,L:h.hab.map(s=>{   /* rabia: el orco llena la barra peleando (rt-arbol.js) */const d=s.d,act=h.buffs.find(b=>b.n===d.n);
   return{n:d.n,tipo:d.tipo,coste:d.coste||0,ico:d.ico,tono:d.tono,txt:texto(d),cd:s.cd,rec:d.rec*(1-(h.kRec||0)),
    estado:s.cd>0?"recarga":d.coste>h.pw?"sinpoder":"lista",activa:act?act.t:0}})}}
 return{inicia,paso,modelo,rota,lista,texto,barra,clave};
@@ -9942,7 +9962,7 @@ return{inicia,paso};
 })();
 
 /* MOTOR EN TIEMPO REAL · CENIZA MANSA, LA ALDEA DE LOS CALLADOS (campaña, misión 3; 2026-12-26). Diseño: docs/mision-3.md. Todo DE LA CASA y PROVISIONAL.
-   PASO 2 DEL DISEÑO: la aldea jugable con FIGURAS PRESTADAS. No está en la campaña: solo se entra con #aldea en la dirección (expedicion.js).
+   PASOS 2 Y 3 DEL DISEÑO: la aldea jugable, con cultistas y vecinos animados (Nacho los aprobó en GIF el 27-12-2026). No está en la campaña: solo se entra con #aldea en la dirección (expedicion.js).
    Aquí va solo la LÓGICA; cómo se ve, en rt-pintura-aldea.js. Solo existe si el mapa trae «aldea».
    DECIDIDO POR NACHO (26-12-2026): la aldea está callada y sin color; cuatro TÓTEMS la mantienen así y al romper cada uno su barrio lo recupera; el
      ojo del estandarte del OFICIANTE se va cerrando mientras borra a un vecino; Orwen nació aquí. El resto es propuesta de Claude que él aprobó.
@@ -9972,8 +9992,10 @@ const TAU=Math.PI*2,CIFRAS={
  vendidos:2.6,                 /* segundos que quedan vendidos los cultistas del barrio al romperse su tótem */
  don:2.2,                      /* segundos entre que se rompe y se ofrece el don: antes hay que ver volver el color */
  color:620,                    /* a qué velocidad se extiende el color */
- jefe:3.2};                    /* vida del Capataz mayor de la plaza, en Capataces */
-/* lo que guarda un barrio según los tótems ya rotos: [acólitos, Borrados, tiradores, oficiantes] */
+ jefe:3.2,
+ llora:3.2,anda:128,           /* lo que tarda un vecino en echar a andar al soltarse · a qué velocidad anda */
+ guia:215};                    /* la de Anselmo, que va por delante */                    /* vida del Capataz mayor de la plaza, en Capataces */
+/* lo que guarda un barrio según los tótems ya rotos: [acólitos, Borrados, costureras, oficiantes] */
 const GENTE=[[3,2,0,1],[4,2,1,1],[4,3,1,2],[5,3,2,2]];
 const BARRIOS=[{id:"horno",n:"El horno",x:1320,y:900},{id:"pozo",n:"El pozo",x:4440,y:900},{id:"camposanto",n:"El camposanto",x:4440,y:3420},{id:"viejas",n:"Las casas viejas",x:1320,y:3420}];
 const PLAZA={x:2880,y:2160,w:1120,h:860};
@@ -10050,15 +10072,15 @@ function suave(p){for(let r=0;r<2;r++){const q=[p[0]];for(let n=0;n<p.length-1;n
 const avisa=(est,txt)=>{est.aviso={txt,n:est.n}},cambia=est=>{if(est.obj)est.obj.ver++};
 const callados=A=>A.vec.filter(v=>!v.nombre);
 const salvados=est=>callados(est.aldea).filter(v=>v.estado!=="perdido").length;
-function inicia(est){est.aldea=null;const m=est.mapa;if(!m||!m.aldea)return;const A=est.aldea={b:[],vec:[],rotos:0,color:[],tapa:0,dialogo:null,cerca:null,plaza:0,jefe:null,donT:0,avisado:0,ans:{x:430,y:2100,b:-1,globo:null}};
+function inicia(est){est.aldea=null;const m=est.mapa;if(!m||!m.aldea)return;const A=est.aldea={b:[],vec:[],rotos:0,color:[],tapa:0,dialogo:null,cerca:null,plaza:0,jefe:null,donT:0,avisado:0,ans:{x:430,y:2100,b:-1,globo:null,via:null,vx:0,vy:0},sitios:0};
  BARRIOS.forEach((B,i)=>{const e=RTI.crea(est,"totem",B.x,B.y);if(e){e.nace=e.brote=0;e.portador=1;e.enc="totem";e.barrio=i;e.x0=B.x;e.y0=B.y}
   A.b.push({id:B.id,n:B.n,x:B.x,y:B.y,totem:e,roto:0,gente:0,grupo:-1,llamadas:0});
-  const N=NOMBRES[B.id];A.vec.push({fig:N[0],nombre:N[1],quien:N[2],b:i,x:B.x+N[3],y:B.y+N[4],estado:"callado",prog:0,hablado:0,globo:null});
-  for(const q of GENTES[B.id])A.vec.push({fig:"vecino-"+q[0],b:i,x:B.x+q[1],y:B.y+q[2],estado:"callado",prog:0,globo:null})});
+  const N=NOMBRES[B.id];A.vec.push({fig:N[0],nombre:N[1],quien:N[2],b:i,x:B.x+N[3],y:B.y+N[4],estado:"callado",prog:0,hablado:0,globo:null,via:null,vx:0,vy:0});
+  for(const q of GENTES[B.id])A.vec.push({fig:"vecino-"+q[0],b:i,x:B.x+q[1],y:B.y+q[2],estado:"callado",prog:0,globo:null,via:null,vx:0,vy:0})});
  A.dialogo={fig:"anselmo",nombre:"Anselmo Rueda",quien:"El carretero",lineas:TXT.anselmo}}
 /* la gente del barrio, dormida, cuando el héroe se acerca (aún no se ve) */
 function puebla(est,i){const A=est.aldea,b=A.b[i],G=GENTE[Math.min(3,A.rotos)],L=[],az=est.azar,tipos=[];b.gente=1;
- for(let k=0;k<G[0];k++)tipos.push("acolito");for(let k=0;k<G[1];k++)tipos.push("errante");for(let k=0;k<G[2];k++)tipos.push(est.nuevo?"tirador":"errante");for(let k=0;k<G[3];k++)tipos.push("oficiante");
+ for(let k=0;k<G[0];k++)tipos.push("acolito");for(let k=0;k<G[1];k++)tipos.push("errante");for(let k=0;k<G[2];k++)tipos.push("costurera");for(let k=0;k<G[3];k++)tipos.push("oficiante");
  b.grupo=est.ia.gu.length;
  tipos.forEach((t,k)=>{let p=null;for(let j=0;j<30&&!p;j++){const a=k/tipos.length*TAU+az()*.5,d=120+az()*(170+j*6),x=b.x+Math.cos(a)*d,y=b.y+Math.sin(a)*d;if(RTI.libre(est,x,y))p=[x,y]}
   if(!p)return;const e=RTI.crea(est,t,p[0],p[1]);if(!e)return;e.nace=e.brote=0;e.llamado=1;e.barrio=i;if(t==="oficiante"){e.portador=1;e.of={fase:0,v:null,t:.8+az()*1.5}}else{e.dormido=1;e.grupo=b.grupo;L.push(e)}});
@@ -10067,7 +10089,7 @@ function puebla(est,i){const A=est.aldea,b=A.b[i],G=GENTE[Math.min(3,A.rotos)],L
 /* ---------- el Oficiante ---------- */
 const suelta=(e,seg)=>{const o=e.of;if(o.v){if(o.v.of===e)o.v.of=null;if(o.v.estado==="borrando")o.v.estado="callado"}o.v=null;o.fase=3;o.t=seg};
 /* lo cortan: golpe fuerte (rt-nuevo.js), aturdido, vendido o mucha vida perdida */
-function corta(est,e){if(!est.aldea||!e.of||e.of.fase!==2)return;suelta(e,CIFRAS.cortado);RTC.texto(est,e.x,e.y-e.r-40,"¡Cortado!","hab",1);RTC.son(est,"choca",e.x,e.y);est.aldea.cortes=(est.aldea.cortes||0)+1}
+function corta(est,e){if(!est.aldea||!e.of||e.of.fase!==2)return;suelta(e,CIFRAS.cortado);e.of.corte=est.t;RTC.texto(est,e.x,e.y-e.r-40,"¡Cortado!","hab",1);RTC.son(est,"choca",e.x,e.y);est.aldea.cortes=(est.aldea.cortes||0)+1}
 function oficiante(est,e,dt){const A=est.aldea,o=e.of,h=est.heroe;if(e.nace>0||e.muerto)return;
  if(RTS.quieto(e)||e.roto>0){if(o.fase===2)corta(est,e);else if(o.fase===1)suelta(e,1);return}
  const G=est.ia.gu[A.b[e.barrio].grupo],alerta=!G||!G.dormido||Math.hypot(h.x-e.x,h.y-e.y)<560;
@@ -10075,9 +10097,11 @@ function oficiante(est,e,dt){const A=est.aldea,o=e.of,h=est.heroe;if(e.nace>0||e
  if(o.fase===3){e.vx=e.vy=0;if((o.t-=dt)<=0){o.fase=0;o.t=0}return}
  if(o.fase===0){e.vx=e.vy=0;if((o.t-=dt)>0||!alerta||A.b[e.barrio].roto)return;let mj=null,md=1e9;
   for(const v of callados(A)){if(v.b!==e.barrio||v.estado!=="callado"||v.of||Math.hypot(v.x-h.x,v.y-h.y)>CIFRAS.cerca)continue;const d=Math.hypot(v.x-e.x,v.y-e.y);if(d<md){md=d;mj=v}}
-  if(!mj){o.t=.5;return}o.v=mj;mj.of=e;o.fase=1;o.t=0;return}
+  if(!mj){o.t=.5;return}o.v=mj;mj.of=e;o.fase=1;o.t=0;
+  /* se planta a su lado, no detrás ni delante: así se ven los dos y el ojo no le tapa. Por el lado que le pille más cerca, si se puede */
+  const l=e.x>=mj.x?1:-1;o.p=[l,-l].map(k=>[mj.x+k*78,mj.y+5]).find(p=>RTI.libre(est,p[0],p[1]))||[mj.x+l*60,mj.y+40];return}
  const v=o.v;if(!v||v.estado==="libre"||v.estado==="perdido"){suelta(e,1);return}
- if(o.fase===1){o.t+=dt;const a=Math.atan2(e.y-v.y,e.x-v.x),d=anda(v.x+Math.cos(a)*70,v.y+Math.sin(a)*70);
+ if(o.fase===1){o.t+=dt;const d=anda(o.p[0],o.p[1]);
   if(d<14||o.t>4&&Math.hypot(e.x-v.x,e.y-v.y)<300){o.fase=2;o.t=0;o.hp=e.hp;e.vx=e.vy=0;v.estado="borrando";RTC.son(est,"aviso",e.x,e.y);if(!A.avisado){A.avisado=1;avisa(est,est.nuevo?TXT.borra:TXT.borraClasico)}}
   else if(o.t>7)suelta(e,1);return}
  /* borrando */
@@ -10100,6 +10124,9 @@ function abre(est){const A=est.aldea,m=est.mapa;A.plaza=1;m.muros=m.muros.filter
  const L=[j];for(const[x,y]of[[-180,60],[180,60],[0,170]]){const e=RTI.crea(est,"acolito",PLAZA.x+x,PLAZA.y+y);if(e){e.nace=e.brote=0;e.dormido=1;e.llamado=1;L.push(e)}}for(const e of L)e.grupo=est.ia.gu.length;est.ia.gu.push({L,dormido:1,t:0})}
 
 /* ---------- un paso ---------- */
+/* andar por un camino ya buscado (RTI.camino): v.via se va gastando */
+function anda(v,vel,dt){const p=v.via[0],dx=p[0]-v.x,dy=p[1]-v.y,d=Math.hypot(dx,dy),s=vel*dt;if(d<=s){v.x=p[0];v.y=p[1];v.via.shift();if(!v.via.length){v.via=null;v.vx=v.vy=0}return}v.vx=dx/d*vel;v.vy=dy/d*vel;v.x+=v.vx*dt;v.y+=v.vy*dt}
+const va=(est,S,x,y)=>{const L=RTI.camino(est,S.x,S.y,x,y);S.fin=[x,y];if(L.length)S.via=L;else{S.x=x;S.y=y;S.via=null}};
 /* el jugador ha pulsado hablar. Se puede repetir las veces que quiera. Devuelve si había con quién */
 function conversa(est){const A=est.aldea,v=A&&A.cerca;if(!v||A.dialogo||est.fin)return false;const O=v.fig==="maela"&&est.aliado&&est.aliado.id==="orwen";if(!v.hablado){v.hablado=1;cambia(est)}A.dialogo={fig:v.fig,nombre:v.nombre,quien:v.quien,lineas:TXT[O?"maelaOrwen":v.fig]};return true}
 function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
@@ -10112,16 +10139,17 @@ function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
   const u=T.hp<=T.hpMax/3?2:T.hp<=T.hpMax*2/3?1:0;while(b.llamadas<u){b.llamadas++;avisa(est,TXT.llama);RTC.son(est,"canto",T.x,T.y);RTI.suelta(est,{mezcla:{acolito:3,errante:2}},CIFRAS.llama[0]+CIFRAS.llama[1]*A.rotos,"alrededor")}});
  for(const e of est.borrados)if(e.of){if(e.muerto){if(e.of.v)suelta(e,9)}else oficiante(est,e,dt)}
  for(const v of A.vec){if(v.estado==="callado"&&v.prog>0)v.prog=Math.max(0,v.prog-dt/CIFRAS.olvida);
-  /* los salvados van a la plaza cuando ya no se les ve (todavía no hay dibujos de vecinos andando) */
-  if(v.estado==="libre"&&A.plaza&&!(v.nombre&&!v.hablado)&&!RTI.aLaVista(est,v.x,v.y)){const L=A.vec.filter(q=>q.estado==="plaza").length,a=L/16;v.estado="plaza";v.x=PLAZA.x+(a<.5?-1:1)*(430-(L%2)*70);v.y=PLAZA.y-230+(L%8)*62}
-  }
+  /* con la plaza abierta, los salvados van andando hasta ella (si aún tienen algo que contar, esperan). A quien nadie mira, se le da por llegado */
+  if(v.estado==="libre"&&A.plaza&&!(v.nombre&&!v.hablado)&&est.t-A.b[v.b].tRoto>CIFRAS.llora){const L=A.sitios++,s=[PLAZA.x+(L%2?1:-1)*(430-(L>>1)%2*70),PLAZA.y-250+(L>>1)*66];v.estado="plaza";if(RTI.aLaVista(est,v.x,v.y))v.via=RTI.camino(est,v.x,v.y,s[0],s[1]);if(!v.via||!v.via.length){v.via=null;[v.x,v.y]=s}v.sitio=s}
+  if(v.via){anda(v,CIFRAS.anda,dt);if(v.via&&!RTI.aLaVista(est,v.x,v.y)&&!RTI.aLaVista(est,v.sitio[0],v.sitio[1])){v.via=null;v.vx=v.vy=0;[v.x,v.y]=v.sitio}}}
  /* con quién se puede hablar ahora mismo: el más cercano de los que ya tienen voz */
- A.cerca=null;let dc=130;for(const v of A.vec)if(v.nombre&&(v.estado==="libre"||v.estado==="plaza")){const d=Math.hypot(v.x-h.x,v.y-h.y);if(d<dc){dc=d;A.cerca=v}}
- /* Anselmo: siempre a la entrada del barrio más cercano que siga en pie. Se mueve solo cuando no se le ve; ningún enemigo le hace caso */
+ A.cerca=null;let dc=130;for(const v of A.vec)if(v.nombre&&(v.estado==="libre"||v.estado==="plaza")&&!v.via){const d=Math.hypot(v.x-h.x,v.y-h.y);if(d<dc){dc=d;A.cerca=v}}
+ /* Anselmo: va andando a la entrada del barrio más cercano que siga en pie, y espera. Ningún enemigo le hace caso, pase por donde pase */
  let mj=-1,md=1500;A.b.forEach((b,i)=>{if(b.roto)return;const d=Math.hypot(h.x-b.x,h.y-b.y);if(d<md){md=d;mj=i}});const S=A.ans;
- if(mj>=0&&S.b!==mj){const b=A.b[mj],[ax,ay]=ANSELMO[b.id],x=b.x+ax,y=b.y+ay;if(!RTI.aLaVista(est,S.x,S.y)&&!RTI.aLaVista(est,x,y)){S.x=x;S.y=y;S.b=mj;S.dicho=0}}
- else if(A.obj&&A.obj.salida&&A.obj.salida.activa&&S.b!==9&&!RTI.aLaVista(est,S.x,S.y)&&!RTI.aLaVista(est,430,2100)){S.x=430;S.y=2100;S.b=9}
- if(S.b>=0&&S.b<9&&!S.dicho&&Math.hypot(S.x-h.x,S.y-h.y)<330){S.dicho=1;S.globo={txt:TXT.anselmoBarrio[A.b[S.b].id],t:est.t,dura:4}}}
+ if(mj>=0&&S.b!==mj){const b=A.b[mj],[ax,ay]=ANSELMO[b.id],x=b.x+ax,y=b.y+ay;S.b=mj;S.dicho=0;va(est,S,x,y)}
+ else if(A.obj&&A.obj.salida&&A.obj.salida.activa&&S.b!==9){S.b=9;va(est,S,430,2100)}
+ if(S.via){anda(S,CIFRAS.guia,dt);if(S.via&&Math.hypot(S.x-h.x,S.y-h.y)>1500&&!RTI.aLaVista(est,S.fin[0],S.fin[1])){S.via=null;S.vx=S.vy=0;[S.x,S.y]=S.fin}}
+ if(S.b>=0&&S.b<9&&!S.via&&!S.dicho&&Math.hypot(S.x-h.x,S.y-h.y)<330){S.dicho=1;S.globo={txt:TXT.anselmoBarrio[A.b[S.b].id],t:est.t,dura:4}}}
 
 /* ---------- objetivos, flechas y mapa (rt-objetivos.js, rt-pintura.js, rt-mapa.js) ---------- */
 function objetivo(est,o,cumple){const A=est.aldea;if(!A)return;const O=est.obj;A.obj=O;
@@ -10561,34 +10589,58 @@ return{HOJAS,figura,mancha,muerte,marcas};
 })();
 
 /* MOTOR EN TIEMPO REAL · CÓMO SE VE CENIZA MANSA (campaña, misión 3; 2026-12-26). Solo dibujo; las reglas son de rt-aldea.js. Diseño: docs/mision-3.md.
-   PASO 2: FIGURAS PRESTADAS. Los vecinos son los diseños que eligió Nacho, recortados y quietos (están callados: miran y no hablan); los sin nombre, los
-   diseños que no eligió. El Acólito y el Oficiante andando son el portador del corazón; plantado, el Oficiante es su diseño. Lo monta tools/aldea/recorta.py.
+   LAS HOJAS (paso 3; Nacho las aprobó en GIF el 27-12-2026) las monta tools/aldea/anima/ y miran todas a la IZQUIERDA. Celdas:
+     acolito-hoja    0-3 quieto · 4-11 anda · 12 alza el primero · 13 golpea · 14 alza el segundo · 15 golpea · 16-17 aturdido · 18 de rodillas · 19 caído
+     costurera-hoja  0-3 quieta · 4-11 anda · 12 apunta · 13 lanza · 14 tira del hilo · 15-16 aturdida · 17 de rodillas · 18 caída
+     oficiante-hoja  0-3 quieto · 4-11 anda · 12-15 borra · 16-17 cortado · 18 de rodillas · 19 caído
+     vec-*-hoja      0-3 callado · 4-5 intenta hablar y no le sale · 6-7 llora de alivio · 8-15 anda (Anselmo, que nunca perdió la voz: 0-3 quieto · 4-11 anda)
+   Los del Culto son personas: no se deshacen en tinta como los Borrados, caen al suelo (cae).
    EL COLOR (gris): el mundo se pinta entero en color y encima se le quita con el modo de fusión «saturation» y una máscara pequeña con agujeros: uno por cada
-     tótem roto (est.aldea.color, crecen) y otro, pequeño, alrededor del héroe. Lo que hay que leer deprisa (el ojo, los cercos, los bocadillos) va después.
+     tótem roto (est.aldea.color, crecen), otro, pequeño, alrededor del héroe, y la silueta de los del Culto, que conservan su rojo. Lo que hay que leer deprisa (el ojo, los cercos, los bocadillos) va después.
    EL OJO del estandarte: la lámina pintada, aplastada según lo que lleve borrado el vecino. Sale en la tela y, grande, sobre el vecino.
-   API: RTPA.PIEZAS · RTPA.figura(est,b,x,y,t,P) · RTPA.alzado(est,L,X) · RTPA.gris(est,PX) · RTPA.encima(est,PX) */
+   API: RTPA.HOJAS · PIEZAS · ALTO · CULTO · figura(est,b,x,y,t,P) · cae(f,x,y,P) · alzado(est,L,X) · gris(est,PX) · encima(est,PX) */
 const RTPA=(()=>{
-const TAU=Math.PI*2,FIGS=["maela","toribio","iria","bram","anselmo","vecino-1","vecino-2","vecino-3","vecino-4"],PIEZAS=FIGS.map(f=>"vec-"+f).concat("oficiante","ojo-culto","portador-hoja","totem-culto-1","totem-culto-2","totem-culto-3");
-/* alto en el mundo; los diseños miran a la izquierda menos los de DER */
-const ALTO={maela:88,toribio:102,iria:76,bram:101,anselmo:104,"vecino-1":96,"vecino-2":76,"vecino-3":100,"vecino-4":106},DER={maela:1,toribio:1,bram:1,"vecino-1":1,"vecino-2":1,"vecino-3":1,"vecino-4":1,anselmo:1};
-const OFI=152;   /* alto del Oficiante con su estandarte */
-const ojoEn={x:.79,y:.225};   /* dónde cae el ojo en su lámina, en partes de ancho y alto */
+const TAU=Math.PI*2,ci=(v,n)=>((Math.floor(v)%n)+n)%n;
+const HOJAS={"acolito-hoja":{cw:321,ch:349,x:170,y:327,alto:268,fila:7},"costurera-hoja":{cw:299,ch:292,x:146,y:274,alto:268,fila:7},"oficiante-hoja":{cw:381,ch:319,x:228,y:289,alto:247,fila:7},"vec-maela-hoja":{cw:132,ch:233,x:69,y:229,alto:223,fila:8},"vec-toribio-hoja":{cw:157,ch:270,x:91,y:260,alto:247,fila:8},"vec-iria-hoja":{cw:161,ch:267,x:83,y:263,alto:250,fila:8},"vec-bram-hoja":{cw:159,ch:262,x:89,y:255,alto:247,fila:8},"vec-anselmo-hoja":{cw:166,ch:256,x:94,y:252,alto:246,fila:8},"vec-vecino-1-hoja":{cw:145,ch:264,x:81,y:260,alto:244,fila:8},"vec-vecino-2-hoja":{cw:158,ch:256,x:93,y:252,alto:235,fila:8},"vec-vecino-3-hoja":{cw:153,ch:250,x:88,y:246,alto:239,fila:8},"vec-vecino-4-hoja":{cw:155,ch:260,x:83,y:256,alto:244,fila:8}};
+const PIEZAS=Object.keys(HOJAS).concat("ojo-culto","aguja","totem-culto-1","totem-culto-2","totem-culto-3");
+/* alto de cada uno en el mundo · PASO: lo que avanza en cada dibujo del andar */
+const ALTO={maela:88,toribio:102,iria:76,bram:101,anselmo:104,"vecino-1":96,"vecino-2":76,"vecino-3":100,"vecino-4":106},CULTO={acolito:94,costurera:97,oficiante:90},PASO={acolito:11,costurera:9.5,oficiante:8.4,vecino:8.6,nino:7,anselmo:12};
+/* lo que ha andado, por distancia y no por tiempo: así los pies no patinan */
+function anda(b,v,t,paso){const dt=b.dT==null?0:Math.max(0,Math.min(.2,t-b.dT));b.dT=t;b.dV=(b.dV||0)+(v-(b.dV||0))*(1-Math.exp(-dt*9));b.dPaso=(b.dPaso||(b.sem||0)*3)+v*dt;return b.dV>16?ci(b.dPaso/paso,8):-1}
+function lado(b,cx,m){if(b.dEsp==null)b.dEsp=cx>0?1:0;if(cx>m)b.dEsp=1;else if(cx<-m)b.dEsp=0;return b.dEsp}
+const lelo=b=>b.roto>0||RTS.quieto(b);
+function acolito(b,t){if(b.prep>0)b.dGol=b.av&&b.av.dos?2:1;if(lelo(b))return 16+ci(t*3.4+b.sem,2);if(b.prep>0)return b.dGol===2?14:12;if(b.emb>0)return b.dGol===2?15:13;return null}
+function costurera(b,t,est){if(lelo(b))return 15+ci(t*3.4+b.sem,2);if(b.prep>0)return 12;const s=b.lanza==null?9:est.t-b.lanza;if(s<.36)return 13;if(s<RTR.NUEVO.costurera.recoge)return 14;return b.emb>0?13:null}
+function oficiante(b,t,est){const o=b.of||{};if(lelo(b)||o.corte!=null&&est.t-o.corte<1.5)return 16+ci(t*3.6+b.sem,2);return o.fase===2?12+ci(t*6,4):null}
 /* devuelve la función que lo pinta, o null si es un Borrado como los demás */
 function figura(est,b,x,y,t,P){
  if(b.tipo==="totem")return()=>{const g=b.gol>0?Math.sin(t*70)*3:0;P.pieza("totem-culto-"+(1+(b.barrio||0)%3),x+g,y+8,104,.95)};
- if(b.tipo==="oficiante"&&b.of&&b.of.fase!==1&&P.hay("oficiante"))return()=>{const v=b.of.v,h=est.heroe,iz=(v?v.x:h.x)<b.x,I=P.im("oficiante"),w=OFI*I.naturalWidth/I.naturalHeight,av=b.roto>0||b.of.fase===3?Math.sin(t*22)*1.6:0;b.dIz=iz;P.pieza("oficiante",x+av,y+6,w,.985,!iz,b.gol>0?.72:null)};
- return null}
+ const al=CULTO[b.tipo],hoja=b.tipo+"-hoja";if(!al||!P.hay(hoja))return null;
+ return()=>{const h=est.heroe,v=Math.hypot(b.x-b.px,b.y-b.py)*30,p=anda(b,v,t,PASO[b.tipo]),pose=(b.tipo==="acolito"?acolito:b.tipo==="costurera"?costurera:oficiante)(b,t,est);
+  const m=b.of&&b.of.v,cx=b.prep>0?Math.cos(b.ang):b.lanza!=null&&est.t-b.lanza<1?Math.cos(b.lanzaA):m?(m.x-b.x)/60:pose==null&&p>=0?Math.cos(b.ang):(h.x-b.x)/60;
+  b.dCol=pose!=null?pose:p>=0?4+p:ci(t*2.6+b.sem,4);P.celda(hoja,b.dCol,x,y,al*(b.esc>1.2?b.esc/1.02:1),lado(b,cx,.25),b.brote>0?Math.max(.05,1-b.brote):null,b.gol);b.dSil=[hoja,b.dCol,x,y,al,b.dEsp]}}
+/* al morir: se tambalea, cae de rodillas y queda tendido hasta desvanecerse */
+function cae(f,x,y,P){const hoja=f.de+"-hoja",al=CULTO[f.de];if(!al||!P.hay(hoja))return false;const p=1-Math.max(0,f.v),k=f.de==="costurera"?15:16;const col=p<.09?k:p<.32?k+2:k+3,esp=Math.cos(f.ang||0)>0?0:1;f.dSil=[hoja,col,x,y,al,esp];P.celda(hoja,col,x,y,al,esp,p>.78?Math.max(.02,1-(p-.78)/.22):null,0);return true}
 /* los vecinos y Anselmo entran en la cola de lo que se levanta, para que tapen y se dejen tapar */
-function alzado(est,L,X){const A=est.aldea,h=est.heroe,{P,py,t,seVe}=X,pon=(f,x,y,al)=>{const k="vec-"+f;if(!P.hay(k)||!seVe(x,y,170))return;const I=P.im(k),w=ALTO[f]*I.naturalWidth/I.naturalHeight,der=h.x>x;L.push({y,f:()=>P.pieza(k,x,py(y)+5,w,.985,der===!DER[f],al)})};
- for(const v of A.vec)if(v.estado!=="perdido")pon(v.fig,v.x,v.y,v.prog>0?1-v.prog*.75:null);pon("anselmo",A.ans.x,A.ans.y,null)}
+function alzado(est,L,X){const A=est.aldea,h=est.heroe,{P,py,t,seVe}=X;
+ const pon=(v,f,al,pose)=>{const k="vec-"+f+"-hoja";if(!P.hay(k)||!seVe(v.x,v.y,170))return;const sp=Math.hypot(v.vx||0,v.vy||0),p=anda(v,sp,t,f==="anselmo"?PASO.anselmo:ALTO[f]<80?PASO.nino:PASO.vecino),col=v.dCol=p>=0&&sp>10?(f==="anselmo"?4:8)+p:pose;
+  L.push({y:v.y,f:()=>P.celda(k,col,v.x,py(v.y)+3,ALTO[f],lado(v,sp>10?v.vx:h.x-v.x,sp>10?8:22),al,0)})};
+ A.vec.forEach((v,i)=>{if(v.estado==="perdido")return;const b=A.b[v.b],q=v.estado==="libre"?est.t-b.tRoto-Math.hypot(v.x-b.x,v.y-b.y)/RTCM.CIFRAS.color:9,quieto=ci(t*2+i*1.7,4);
+  /* callado: si el héroe se acerca, abre la boca y no le sale nada */
+  const pose=v.estado==="borrando"||v.estado==="callado"&&(v.prog>0||Math.hypot(v.x-h.x,v.y-h.y)<300&&(t*.3+i*.37)%1<.45)?4+ci(t*3+i,2):v.estado==="libre"&&q>0&&q<RTCM.CIFRAS.llora?6+ci(t*3.2+i,2):quieto;pon(v,v.fig,v.prog>0?1-v.prog*.75:null,pose)});
+ pon(A.ans,"anselmo",null,ci(t*2,4))}
 /* ---------- el gris ---------- */
 let cvG=null;
 function gris(est,X){const A=est.aldea,{c,cv,k,ox,oy,ojo,ix,iy,KY,t,OPC}=X;if(A.color.some(q=>q.max>3000&&q.r>=q.max))return;
- const e=8,w=Math.ceil(cv.width/e),h=Math.ceil(cv.height/e);if(!cvG||cvG.width!==w||cvG.height!==h){cvG=document.createElement("canvas");cvG.width=w;cvG.height=h}
+ const e=3,w=Math.ceil(cv.width/e),h=Math.ceil(cv.height/e);if(!cvG||cvG.width!==w||cvG.height!==h){cvG=document.createElement("canvas");cvG.width=w;cvG.height=h}
  const g=cvG.getContext("2d");g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,w,h);g.fillStyle="#808080";g.fillRect(0,0,w,h);g.globalCompositeOperation="destination-out";
  const agujero=(x,y,r,b)=>{if(r<4||x+r<ojo.x0||x-r>ojo.x0+ojo.vw||y+r<ojo.y0-200||y-r>ojo.y0+ojo.vh+200)return;g.setTransform(k/e,0,0,k*KY/e,ox/e,oy/e);const q=g.createRadialGradient(x,y,Math.max(0,r-b),x,y,r);q.addColorStop(0,"rgba(0,0,0,1)");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
  for(const q of A.color)agujero(q.x,q.y,q.r,260);
  const H=est.heroe;agujero(ix(H),iy(H)-46,118,96);
+ /* EL ROJO DEL CULTO es el único color que queda en la aldea callada: así no se les confunde con los vecinos. Se recorta su silueta de la máscara */
+ const sil=(ho,col,x,y,al,esp,a)=>{const M=HOJAS[ho],I=X.I[ho];if(!I)return;const s=al/M.alto;g.setTransform(k/e,0,0,k/e,ox/e,oy/e);g.globalAlpha=a;g.save();g.translate(x,y);if(esp)g.scale(-1,1);g.drawImage(I,col%M.fila*M.cw,Math.floor(col/M.fila)*M.ch,M.cw,M.ch,-M.x*s,-M.y*s,M.cw*s,M.ch*s);g.restore();g.globalAlpha=1};
+ for(const b of est.borrados)if(CULTO[b.tipo]&&!b.muerto&&b.dSil&&X.seVe(b.x,b.y,170))sil(...b.dSil,b.brote>0?1-b.brote:1);
+ for(const f of est.fx)if(f.tipo==="muerte"&&f.dSil&&X.seVe(f.x,f.y,170))sil(...f.dSil,Math.min(1,f.v*4));
  c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.globalCompositeOperation="saturation";c.drawImage(cvG,0,0,cv.width,cv.height);
  /* y un velo frío, para que el gris no sea solo «sin color» */
  c.globalCompositeOperation="multiply";c.globalAlpha=OPC.contraste?.2:.5;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#b4bccb";g.fillRect(0,0,w,h);c.drawImage(cvG,0,0,cv.width,cv.height);c.restore();
@@ -10601,9 +10653,16 @@ function encima(est,X){const A=est.aldea,{c,t,py,ix,iy,OPC,ROJO,SUELO,DERECHO,I,
  for(const b of A.b){const T=b.totem;if(b.roto||!T||!seVe(b.x,b.y,160))continue;SUELO();c.lineCap="round";c.strokeStyle="#1d150e";c.globalAlpha=.35;c.lineWidth=9*g;c.beginPath();c.arc(b.x,b.y,T.r+20,0,TAU);c.stroke();c.strokeStyle=ROJO();c.globalAlpha=.9;c.lineWidth=5.5*g;c.beginPath();c.arc(b.x,b.y,T.r+20,-Math.PI/2,-Math.PI/2+TAU*Math.max(0,T.hp/T.hpMax));c.stroke();
   /* y su mirada: un ascua que late en el ojo tallado */
   if(!OPC.quieto){DERECHO();const y=py(b.y)-86,r=15+Math.sin(t*2.2)*4,q=c.createRadialGradient(b.x-10,y,0,b.x-10,y,r);q.addColorStop(0,"rgba(190,40,24,.55)");q.addColorStop(1,"rgba(190,40,24,0)");c.globalAlpha=1;c.fillStyle=q;c.fillRect(b.x-10-r,y-r,r*2,r*2)}}
+ /* la Costurera: la aguja sale, se clava y vuelve, con su hilo detrás */
+ for(const b of est.borrados){if(b.tipo!=="costurera"||b.muerto||b.lanza==null||!I.aguja)continue;const C=RTR.NUEVO.costurera,s=est.t-b.lanza;if(s>C.recoge||!seVe(b.x,b.y,C.largo))continue;DERECHO();
+  const al=CULTO.costurera/895,der=b.dEsp?1:-1,x=ix(b),y=py(iy(b)),u=s<.15?s/.15:s<.4?1:Math.max(0,1-(s-.4)/(C.recoge-.4)),L=Math.max(40,b.lanzaL*u),nx=x+Math.cos(b.lanzaA)*L,ny=py(iy(b)+Math.sin(b.lanzaA)*L)-46,mx=x+der*(s<.36?397:225)*al,my=y-(s<.36?566:510)*al,an=Math.atan2(Math.sin(b.lanzaA)*X.KY,Math.cos(b.lanzaA));
+  const ox=nx-Math.cos(an)*38,oy=ny-Math.sin(an)*38;c.globalAlpha=.95;c.strokeStyle="#14100f";c.lineWidth=2.4*g;c.lineCap="round";c.beginPath();c.moveTo(ox,oy);c.quadraticCurveTo((ox+mx)/2,(oy+my)/2+(s<.36?6:34*u+8),mx,my);c.stroke();
+  c.save();c.translate(nx,ny);c.rotate(an);c.scale(-1,1);c.globalAlpha=1;const w=46,hh=w*I.aguja.naturalHeight/I.aguja.naturalWidth;c.drawImage(I.aguja,0,-hh/2,w,hh);c.restore()}
+ /* con la boca cosida: unas puntadas negras sobre el héroe, que se van soltando */
+ {const h=est.heroe;if(h.mudo>0&&h.mudo<RTR.NUEVO.costurera.cose-.7){DERECHO();const x=ix(h),y=py(iy(h))-126,n=5,q=h.mudo/RTR.NUEVO.costurera.cose*n;c.lineCap="round";for(const[w,k]of[[6.5,"#f2e6cf"],[3,"#14100f"]]){c.strokeStyle=k;c.lineWidth=w*g;c.globalAlpha=.95;c.beginPath();c.moveTo(x-28,y);c.quadraticCurveTo(x,y+7,x+28,y);for(let i=0;i<n;i++)if(i<q){const a=x+(i-(n-1)/2)*11,e=y+5-Math.abs(i-2)*1.6;c.moveTo(a-3.6,e-6);c.lineTo(a+3.6,e+6);c.moveTo(a+3.6,e-6);c.lineTo(a-3.6,e+6)}c.stroke()}}}
  /* el Oficiante: el ojo de la tela, el hilo de ceniza y el ojo grande sobre el vecino */
- for(const b of est.borrados){if(b.muerto||!b.of||b.nace>0||b.of.fase===1||!seVe(b.x,b.y,300))continue;DERECHO();const im=I.oficiante;if(!im)continue;const x=ix(b),y=py(iy(b))+6,w=OFI*im.naturalWidth/im.naturalHeight,iz=b.dIz!==false,v=b.of.fase===2?b.of.v:null,ab=v?1-v.prog:b.of.fase===3?.12:1,ex=x+(iz?1:-1)*(ojoEn.x-.5)*w,ey=y-OFI*(.985-ojoEn.y);
-  ojo_(X,ex,ey,25,ab);if(!v)continue;const vx=v.x,vy=py(v.y),al=ALTO[v.fig]||140;SUELO();c.strokeStyle=ROJO();c.lineWidth=3*g;c.globalAlpha=.75;c.setLineDash([9,8]);c.lineDashOffset=OPC.quieto?0:t*30;c.beginPath();c.arc(v.x,v.y,34,0,TAU);c.stroke();c.setLineDash([]);DERECHO();
+ for(const b of est.borrados){if(b.muerto||!b.of||b.nace>0||!seVe(b.x,b.y,300)||!X.I["oficiante-hoja"])continue;DERECHO();const x=ix(b),y=py(iy(b)),v=b.of.fase===2?b.of.v:null,cor=b.dCol>=16,ab=v?1-v.prog:b.of.corte!=null&&est.t-b.of.corte<2.4?.12:1,k=CULTO.oficiante/822,ex=x+(b.dEsp?1:-1)*(cor?222:284)*k,ey=y-(cor?777:766)*k;
+  ojo_(X,ex,ey,16,ab);if(!v)continue;const vx=v.x,vy=py(v.y),al=ALTO[v.fig]||140;SUELO();c.strokeStyle=ROJO();c.lineWidth=3*g;c.globalAlpha=.75;c.setLineDash([9,8]);c.lineDashOffset=OPC.quieto?0:t*30;c.beginPath();c.arc(v.x,v.y,34,0,TAU);c.stroke();c.setLineDash([]);DERECHO();
   /* motas de ceniza que se le van al vecino hacia la tela */
   c.fillStyle="#2a2630";for(let i=0;i<16;i++){const p=OPC.quieto?i/16:(t*.55+i/16)%1,a=Math.sin(i*7.3)*22,px=vx+a*(1-p)+(ex-vx)*p,py2=vy-al*(.25+.55*((i*37%16)/16))*(1-p)+(ey-vy)*p-Math.sin(p*Math.PI)*34,s=2.6-1.4*p;c.globalAlpha=.75*Math.min(1,p*6,(1-p)*4);c.fillRect(px-s,py2-s*.7,s*2,s*1.4)}
   const by=vy-al-30;c.globalAlpha=.9;const q=c.createRadialGradient(vx,by,4,vx,by,56);q.addColorStop(0,"rgba(236,228,206,.95)");q.addColorStop(.6,"rgba(236,228,206,.6)");q.addColorStop(1,"rgba(236,228,206,0)");c.fillStyle=q;c.save();c.translate(vx,by);c.scale(1,.62);c.translate(-vx,-by);c.fillRect(vx-56,by-56,112,112);c.restore();ojo_(X,vx,by,74,ab)}
@@ -10611,7 +10670,7 @@ function encima(est,X){const A=est.aldea,{c,t,py,ix,iy,OPC,ROJO,SUELO,DERECHO,I,
  for(const v of A.vec){if(v.estado==="perdido"||!seVe(v.x,v.y,220))continue;DERECHO();const y=py(v.y)-(ALTO[v.fig]||140)-10;if(v===A.cerca)continue;   /* a su lado, el botón de hablar (rt-ui.js) */if(v.nombre&&v.estado==="libre"&&!v.hablado)globo("Acércate…",v.x,y+(OPC.quieto?0:Math.sin(t*3)*3),1);else if(v.globo&&t>v.globo.t&&t<v.globo.t+v.globo.dura)globo(v.globo.txt,v.x,y,Math.min(1,(t-v.globo.t)*4,(v.globo.t+v.globo.dura-t)*2))}
  const S=A.ans;if(S.globo&&t>S.globo.t&&t<S.globo.t+S.globo.dura&&seVe(S.x,S.y,300)){DERECHO();globo(S.globo.txt,S.x,py(S.y)-ALTO.anselmo-10,Math.min(1,(S.globo.t+S.globo.dura-t)*2))}
  c.restore()}
-return{ALTO,PIEZAS,FIGS,figura,alzado,gris,encima};
+return{HOJAS,PIEZAS,ALTO,CULTO,figura,cae,alzado,gris,encima};
 })();
 
 /* MOTOR EN TIEMPO REAL · PINTURA (fase 9a, 2026-12-04). Estado y decisiones: docs/motor-tiempo-real-estado.md.
@@ -10680,7 +10739,7 @@ const PIEZAS=["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-c
    antes), no pasa nada: se pinta la de reserva (hay). OBJ_P: ancho de cada una y su reserva. */
 const HOJAS_E=["portador-hoja","cartografo-hoja","bestia-raiz-hoja"],
  /* hojas con su propia rejilla (tools/monta-combate.py), mirando a la izquierda: celda, punto de apoyo y cuánto mide la figura en la hoja */
- HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9},...RTPE.HOJAS},   /* las de los tres nuevos: rt-pintura-especiales.js */
+ HOJA_M={"tirador-hoja":{cw:400,ch:528,x:235,y:514,alto:418},"heraldo-hoja":{cw:560,ch:500,x:310,y:484,alto:393,fila:9},...RTPE.HOJAS,...RTPA.HOJAS},   /* las de los tres nuevos: rt-pintura-especiales.js */
  ESQ_FIG=["paladin","orco","enana","saurio","elfa","rata","druida","mago","demonio","brujo","cuervo","forjado"];   /* hojas de enemigo de la misión 2: si faltan, la del Borrado */
 const OPCIONALES=["muneca","zapato","carta-perdida","hoguera-aviso","hoguera-viva","carro-supervivientes","diario","diario-campo","relicario"];
 const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[44,"fragmento"],zapato:[38,"fragmento"],"carta-perdida":[40,"fragmento"],farol:[70,"fragmento"],diario:[46,"cajon"],
@@ -10826,8 +10885,7 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- const hj=(b.tipo==="acolito"||b.tipo==="oficiante"?"portador":b.tipo)+"-hoja";   /* misión 3: de prestado, el portador */
- celda(HOJAS_E.includes(hj)&&I[hj]&&SIL[hj]?hj:"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -11066,7 +11124,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){if(RTPA.CULTO[f.de]&&PE.hay(f.de+"-hoja")){L.push({y:f.y-8,f:()=>RTPA.cae(f,f.x,py(f.y),PE)});continue}const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
  if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo;globo(b.txt,ix(AL),py(iy(AL))-118,Math.min(1,(b.dura-(t-b.t))*2,1))}
@@ -11588,7 +11646,7 @@ const RTA=(()=>{
 let A=null,filtro=null,tap=1,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
-const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
+const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,cuerpo:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
@@ -11655,6 +11713,7 @@ const S={
  golpe:(o,t,r)=>{tono(o,t,150+r*35,55,"sine",.003,.14,.75);soplo(o,t,"lowpass",1500,300,.7,.002,.07,.55);soplo(o,t+.01,"bandpass",650+r*200,0,3,.01,.1,.25)},
  zarpazo:(o,t,r)=>{soplo(o,t,"bandpass",3300+r*400,1500,2,.005,.07,.42);soplo(o,t+.06,"bandpass",2800+r*300,1200,2,.005,.08,.32)},
  deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
+ cuerpo:(o,t,r)=>{tono(o,t+.16,96+r*14,44,"sine",.004,.2,.7);soplo(o,t+.15,"lowpass",900,180,.7,.004,.16,.5);soplo(o,t,"bandpass",1500+r*300,500,1.2,.03,.16,.16)},   /* alguien que cae al suelo (misión 3) */
  choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
  /* el Heraldo */
  /* los tres nuevos (2026-12-26), de momento sintetizados: el canto de la Viuda, la carga del Jinete y el pozo que se abre */
@@ -11906,7 +11965,7 @@ function habil(m){if(!E)return;const B=q(".rtHab"),P=q(".rtPod");habM=m;
 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="rtHc${i}"><path d="${BLOT}"/></clipPath></defs><path class="rtHbF" d="${BLOT}"/><path class="rtHbI" d="${HICO[x.ico]||HICO.aro}"/><rect class="rtHbR" x="0" y="0" width="64" height="0" clip-path="url(#rtHc${i})"/><path class="rtHbM" d="${BLOT}"/></svg>
 <kbd>${i+1}</kbd><em></em><b>${esc(x.n)}</b>${x.coste?`<i>${GOTA.repeat(x.coste)}</i>`:""}<span class="rtHbT"><b>${esc(x.n)}</b><u>${"Habilidad · "+(x.coste?x.coste+" de "+PN+" · ":"")+"recarga de "+RTR.fmt(x.rec)+" s"}</u>${esc(x.txt)}</span></button>`).join("");
   P.innerHTML=m.pwMax?"<span>"+PN+"</span>"+GOTA.repeat(m.pwMax):"";P.classList.toggle("rabia",!!m.rabia);P.classList.toggle("ki",!!m.ki)}
- B.hidden=false;P.hidden=!m.pwMax;
+ B.hidden=false;P.hidden=!m.pwMax;B.classList.toggle("mudo",!!m.mudo);
  m.L.forEach((x,i)=>{const b=B.children[i],al=(x.rec>0?Math.min(1,x.cd/x.rec)*64:0).toFixed(1),sg=x.cd>=900?"—":x.cd>=1?String(Math.ceil(x.cd)):"",   /* «una vez por salida» ya gastada: una raya, no 9999 */st=x.estado+(x.activa>0?" act":"");
   if(b.dataset.e!==st){b.dataset.e=st;b.classList.toggle("act",x.activa>0)}
   if(b.dataset.a!==al){b.dataset.a=al;b.querySelector(".rtHbR").setAttribute("height",al)}
@@ -12375,7 +12434,8 @@ const L=[
  {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="tirador"),txt:()=>"Un "+b("tirador")+". Sal de la raya antes de que dispare y ve a por él.",seg:6},
  {si:e=>e.borrados.some(q=>q.tipo==="lamento"&&q.canta>0&&cerca(e,q,460)),txt:()=>"Alguien "+b("canta")+". Mientras dure, los de su círculo aguantan mucho más. Ve primero a por ella; un golpe fuerte la calla.",no:e=>!e.borrados.some(q=>q.tipo==="lamento"),seg:9},
  {si:e=>e.borrados.some(q=>q.tipo==="espectro"&&q.fase===2&&cerca(e,q,420)),txt:()=>"Va por debajo del suelo. Sigue la "+b("mancha")+": saldrá a tu espalda. Apártate del círculo y dale mientras se recupera.",seg:9},
- {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="jinete"),txt:()=>"Un "+b("Jinete")+" va a cargar por esa raya. Si acaba en un muro (la barra dorada), se estrella y queda vendido.",seg:9}];
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="jinete"),txt:()=>"Un "+b("Jinete")+" va a cargar por esa raya. Si acaba en un muro (la barra dorada), se estrella y queda vendido.",seg:9},
+ {si:e=>e.avisos.some(a=>a.de&&a.de.tipo==="costurera"),txt:()=>"La "+b("Costurera")+" lanza su aguja por esa raya. Si te alcanza, te cose la boca: tres segundos sin habilidades.",seg:8}];
 let m={};
 function mira(est){if(!est.nuevo||est.fin||V===(1<<L.length)-1&&!ya)return;if(est!==est0){est0=est;ya=null;libre=0;m={anda:0};RTU.consejo(null)}
  if(est.heroe.mov>.4)m.anda+=1/30;
@@ -12499,7 +12559,7 @@ const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
    al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
    la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
 const hayCamp=()=>typeof CAMP!=="undefined";
-function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · figuras prestadas · no se guarda nada")}
+function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
  RUTA.preparar({heroe:{nombre:f.nombre,nivel:f.nivel,clase:f.clase},misiones,mision:mis0,encargos:T.map(e=>({id:e.id,t:e.t,gr:e.gr,oro:e.oro})),lleva:LLEVA&&T.some(e=>LLEVA.includes(e.id))?RTG.compatibles(LLEVA.filter(id=>T.some(e=>e.id===id))):RTG.compatibles(T.map(e=>e.id)),

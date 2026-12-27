@@ -1,0 +1,539 @@
+{
+ "ac-base_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-ac0.png",
+   "d-acolito.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-base_s47": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-ac0.png",
+   "d-acolito.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-base_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-co0.png",
+   "d-costurera.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-base_s47": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-co0.png",
+   "d-costurera.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-base_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-of0.png",
+   "d-oficiante.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-base_s47": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-of0.png",
+   "d-oficiante.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face) in exactly the pose of the mannequin. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "hacha_s23": {
+  "tam": "768x1024",
+  "refs": [
+   "d-acolito.jpg"
+  ],
+  "texto": "One single object drawn alone, taken from the reference image, nobody holds it, no hand, no figure: ONE short one-handed battle AXE standing perfectly VERTICAL, seen exactly from the side: straight plain wooden handle, one single iron blade at the top pointing to the LEFT, small iron spike on the right side of the head. Large, filling the height of the image. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "aguja_s23": {
+  "tam": "1024x768",
+  "refs": [
+   "d-costurera.jpg"
+  ],
+  "texto": "One single object drawn alone, taken from the reference image, nobody holds it, no hand, no figure: ONE long curved bone-white sewing NEEDLE, as big as a dagger, lying HORIZONTAL, very sharp point at the LEFT, slightly curved, with an oval eye at the RIGHT end and a short loop of black thread tied in the eye. Large, filling the width of the image. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "estandarte_s23": {
+  "tam": "768x1024",
+  "refs": [
+   "d-oficiante.jpg"
+  ],
+  "texto": "One single object drawn alone, taken from the reference image, nobody holds it, no hand, no figure: ONE very tall perfectly straight VERTICAL thin wooden POLE; at the top a short horizontal crossbar tied with rope, and from the crossbar, to the RIGHT side of the pole, hangs one long narrow ash-grey ragged cloth BANNER, completely plain and EMPTY, no eye, no drawing on it. The whole pole is visible from top to bottom. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "pierna-m_s23": {
+  "tam": "768x1024",
+  "refs": [
+   "d-acolito.jpg"
+  ],
+  "texto": "One single LEG alone, seen exactly from the side, facing LEFT, standing straight and vertical: grey woollen trousers tucked into a tall laced brown leather boot with a flat sole, toe pointing LEFT. The leg is cut at mid-thigh. Same drawing style and colours as the boots of the reference image. Only the leg, no body, no tunic, no other leg. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "zapato_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "d-costurera.jpg"
+  ],
+  "texto": "One single small worn brown leather ankle SHOE alone with a bit of dark stocking above it, seen exactly from the side, flat sole, toe pointing LEFT. Same drawing style as the reference image. Only the shoe, no leg, no dress. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-p1_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-p1.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Wind-up of a blow: the near arm raised high BEHIND the head, elbow bent, fist up; the far arm in front as a guard; weight on the back leg. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-g1_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-g1.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. The blow lands: long lunge to the left, body thrown forward, the near arm stretched FORWARD and DOWN to the left, fist closed; the far arm pulled back. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-p2_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-p2.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Wind-up of a second blow with the OTHER arm: the far arm raised straight up above the head, fist closed; the near arm low behind the body. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-g2_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-g2.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. The second blow lands: very long low lunge to the left, the FAR arm stretched forward and down to the left, fist closed; the near arm behind. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-ro_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-ac-ro.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Stunned and dizzy: knees bent, body doubled forward, head hanging, both arms dangling limp. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-p_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-co-p.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. About to throw a javelin: the near arm bent far BACK behind the head, closed fist at the height of the ear; the far arm stretched forward to the left, pointing. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-l_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-co-l.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. She has just thrown: body leaning forward, the near arm fully stretched FORWARD to the left with the hand OPEN; the far arm back. The hands are EMPTY: no needle, no weapon, no thread in the air. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-t_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-co-t.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Pulling hard on a rope: body leaning back to the right, the near fist pulled back to the hip, the far fist in front at the height of the waist. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-ro_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-co-ro.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Stunned and dizzy: body doubled forward, head hanging, both arms dangling limp. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-b_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-of-b.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. A dark blessing: the near arm stretched forward to the left at the height of the face, hand OPEN with the fingers spread; the far fist closed in front of the waist. There is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-ro_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-of-ro.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Interrupted by a hard blow: body thrown backwards to the right, head back, the near forearm raised in front of the mask to protect himself, the far fist closed in front. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-c1_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-ac-c1.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Defeated: fallen on both KNEES, sitting on the heels, body slumped forward, head hanging on the chest, arms limp with the hands almost on the floor. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-c2_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-c2.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Dead: lying flat on his BACK on the floor, the whole body HORIZONTAL, head at the RIGHT, feet at the LEFT, face up, arms fallen beside the body, clothes spread. Seen exactly from the side. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. One single person, complete, with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-c1_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-co-c1.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Defeated: fallen on both KNEES, sitting on the heels, body slumped forward, head hanging on the chest, arms limp with the hands almost on the floor. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "co-c2_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-co-c2.png",
+   "co-base_s23.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE SEAMSTRESS: a tall very thin young woman with a pale sharp face, long narrow dark crimson dress down to the ankles, torn at the hem, grey hood over head and shoulders, dark leather bracers and belt, a big spool of BLACK THREAD hanging from the belt at the hip, small brown shoes. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Dead: lying flat on her BACK on the floor, the whole body HORIZONTAL, head at the RIGHT, feet at the LEFT, face up, arms fallen beside the body, clothes spread. Seen exactly from the side. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. One single person, complete, with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-c1_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-of-c1.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Defeated: fallen on both KNEES, sitting on the heels, body slumped forward, head hanging on the chest, arms limp with the hands almost on the floor. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-c2_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-of-c2.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Dead: lying flat on his BACK on the floor, the whole body HORIZONTAL, head at the RIGHT, feet at the LEFT, face up, arms fallen beside the body, clothes spread. Seen exactly from the side. The hands are EMPTY CLOSED FISTS: there is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. One single person, complete, with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Redraw exactly the reference image, same character, same position, same size, same mask, hood, tunic, belt and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The tunic is empty below: its torn crimson hem hangs in the air with only white paper underneath, no feet, no legs, no boots. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-cu_s47": {
+  "tam": "1024x1024",
+  "refs": [
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Redraw exactly the reference image, same character, same position, same size, same mask, hood, tunic, belt and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The tunic is empty below: its torn crimson hem hangs in the air with only white paper underneath, no feet, no legs, no boots. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-g1b_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-g1b.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. The blow lands: long lunge to the left, body thrown forward. Only ONE arm is visible: the NEAR arm, the one closest to the viewer, drawn IN FRONT of the chest, stretched forward and down to the left, its fist closed. The other arm is completely hidden behind the body.  There is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "ac-g1b_s47": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-ac-g1b.png",
+   "ac-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE CALAVERA: a stocky young cultist with a bone SKULL MASK, a dark crimson hood and knee-length crimson tunic with a grey ragged cloth on the chest, brown leather belt, grey trousers, tall laced brown leather boots, dark leather bracers. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. The blow lands: long lunge to the left, body thrown forward. Only ONE arm is visible: the NEAR arm, the one closest to the viewer, drawn IN FRONT of the chest, stretched forward and down to the left, its fist closed. The other arm is completely hidden behind the body.  There is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-rob_s23": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-of-rob.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. He STAGGERS BACKWARDS to the right after a hard blow, about to lose his balance: chest open, head thrown back, the near forearm raised in front of the mask to protect himself, the far fist closed in front of the waist. There is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "of-rob_s47": {
+  "tam": "1280x1024",
+  "refs": [
+   "g-of-rob.png",
+   "of-base_s47.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: THE BANNER PRIEST: a tall stooped man in a dark crimson hooded robe that reaches the floor, a smooth grey iron MASK with two round eye holes and no mouth, a wide iron collar, a long grey ragged stole hanging in front, brown belt with a leather pouch, dark gloves. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. He STAGGERS BACKWARDS to the right after a hard blow, about to lose his balance: chest open, head thrown back, the near forearm raised in front of the mask to protect himself, the far fist closed in front of the waist. There is NO weapon, NO axe, NO needle, NO pole and NO banner anywhere. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "maela-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-maela-and.png",
+   "d-maela.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: MAELA: the oldest woman of the village, tiny, bent, very wrinkled, white hair in a long thin braid, moss-green wool shawl over a brown ankle-length dress and apron, worn brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "maela-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-maela-voz.png",
+   "d-maela.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: MAELA: the oldest woman of the village, tiny, bent, very wrinkled, white hair in a long thin braid, moss-green wool shawl over a brown ankle-length dress and apron, worn brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "maela-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-maela-llora.png",
+   "d-maela.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: MAELA: the oldest woman of the village, tiny, bent, very wrinkled, white hair in a long thin braid, moss-green wool shawl over a brown ankle-length dress and apron, worn brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "toribio-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-toribio-and.png",
+   "d-toribio.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: TORIBIO: the baker, huge, soft, round shoulders, sad kind face with a grey moustache, flat grey cap, sleeves rolled up, long cream apron down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "toribio-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-toribio-voz.png",
+   "d-toribio.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: TORIBIO: the baker, huge, soft, round shoulders, sad kind face with a grey moustache, flat grey cap, sleeves rolled up, long cream apron down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "toribio-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-toribio-llora.png",
+   "d-toribio.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: TORIBIO: the baker, huge, soft, round shoulders, sad kind face with a grey moustache, flat grey cap, sleeves rolled up, long cream apron down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "iria-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-iria-and.png",
+   "d-iria.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: IRIA: a nine-year-old girl, serious round freckled face, short messy black hair, an adult's brown wool coat far too big for her, down to the knees, brown boots, a small old wooden CHAIR tied to her back with rope. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "iria-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-iria-voz.png",
+   "d-iria.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: IRIA: a nine-year-old girl, serious round freckled face, short messy black hair, an adult's brown wool coat far too big for her, down to the knees, brown boots, a small old wooden CHAIR tied to her back with rope. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "iria-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-iria-llora.png",
+   "d-iria.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: IRIA: a nine-year-old girl, serious round freckled face, short messy black hair, an adult's brown wool coat far too big for her, down to the knees, brown boots, a small old wooden CHAIR tied to her back with rope. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "bram-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-bram-and.png",
+   "d-bram.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: BRAM: the gravedigger and stone carver, short, square and strong, white stubble beard, brown leather cap, grey shirt with rolled sleeves, long brown leather apron down to the shins, tool belt with mallet and chisel, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "bram-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-bram-voz.png",
+   "d-bram.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: BRAM: the gravedigger and stone carver, short, square and strong, white stubble beard, brown leather cap, grey shirt with rolled sleeves, long brown leather apron down to the shins, tool belt with mallet and chisel, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "bram-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-bram-llora.png",
+   "d-bram.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: BRAM: the gravedigger and stone carver, short, square and strong, white stubble beard, brown leather cap, grey shirt with rolled sleeves, long brown leather apron down to the shins, tool belt with mallet and chisel, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "anselmo-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-anselmo-and.png",
+   "d-anselmo.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: ANSELMO: the carter, about forty, open friendly face, curly brown hair, short beard, ochre waistcoat over a clean white shirt, dark red neckerchief, beige breeches, tall brown leather boots, a coil of reins over one shoulder. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "anselmo-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-anselmo-voz.png",
+   "d-anselmo.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: ANSELMO: the carter, about forty, open friendly face, curly brown hair, short beard, ochre waistcoat over a clean white shirt, dark red neckerchief, beige breeches, tall brown leather boots, a coil of reins over one shoulder. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "anselmo-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-anselmo-llora.png",
+   "d-anselmo.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: ANSELMO: the carter, about forty, open friendly face, curly brown hair, short beard, ochre waistcoat over a clean white shirt, dark red neckerchief, beige breeches, tall brown leather boots, a coil of reins over one shoulder. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-1-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-1-and.png",
+   "d-vecino-1.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE WOMAN of about sixty, thin and upright, white hair in a bun under a linen cap, long faded blue ankle-length dress with a cream apron, worn brown shoes. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-1-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-1-voz.png",
+   "d-vecino-1.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE WOMAN of about sixty, thin and upright, white hair in a bun under a linen cap, long faded blue ankle-length dress with a cream apron, worn brown shoes. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-1-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-1-llora.png",
+   "d-vecino-1.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE WOMAN of about sixty, thin and upright, white hair in a bun under a linen cap, long faded blue ankle-length dress with a cream apron, worn brown shoes. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-2-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-2-and.png",
+   "d-vecino-2.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE GIRL of about ten, two uneven blond braids, patched mustard-yellow dress down to the knees, thick grey stockings, sturdy brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-2-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-2-voz.png",
+   "d-vecino-2.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE GIRL of about ten, two uneven blond braids, patched mustard-yellow dress down to the knees, thick grey stockings, sturdy brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-2-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-2-llora.png",
+   "d-vecino-2.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE GIRL of about ten, two uneven blond braids, patched mustard-yellow dress down to the knees, thick grey stockings, sturdy brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-3-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-3-and.png",
+   "d-vecino-3.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE MAN of about sixty, once fat and now thin, completely bald, red neckerchief, grey shirt, long ochre apron down to the shins, grey trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-3-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-3-voz.png",
+   "d-vecino-3.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE MAN of about sixty, once fat and now thin, completely bald, red neckerchief, grey shirt, long ochre apron down to the shins, grey trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-3-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-3-llora.png",
+   "d-vecino-3.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: A VILLAGE MAN of about sixty, once fat and now thin, completely bald, red neckerchief, grey shirt, long ochre apron down to the shins, grey trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-4-and_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-4-and.png",
+   "d-vecino-4.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: AN OLD VILLAGE MAN, gaunt and tall, long grey beard, wide-brimmed worn black hat, long dark coat down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Walking calmly to the left, both arms relaxed and slightly swinging, hands empty and half open. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-4-voz_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-4-voz.png",
+   "d-vecino-4.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: AN OLD VILLAGE MAN, gaunt and tall, long grey beard, wide-brimmed worn black hat, long dark coat down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Trying to speak without a voice: the MOUTH WIDE OPEN and nothing comes out, eyes worried, the near hand open on the throat, the other hand empty and half raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-4-llora_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "g-vecino-4-llora.png",
+   "d-vecino-4.jpg"
+  ],
+  "texto": "Two reference images. The FIRST is only a grey MANNEQUIN that gives the POSE and the point of view (light grey = the far arm and leg, dark grey = the near arm and leg). The SECOND shows the CHARACTER: AN OLD VILLAGE MAN, gaunt and tall, long grey beard, wide-brimmed worn black hat, long dark coat down to the shins, dark trousers, brown boots. Both hands are stained dark grey with ash. Draw the character of the second reference (same clothes, same colours, same face, same proportions) in EXACTLY the pose of the mannequin: same inclination of the body and head, both arms and both legs exactly where the mannequin has them. Crying with relief because the voice has come back: both hands together pressed against the chin and mouth, eyes closed, a trembling smile, shoulders raised. Nothing in the hands: no bread, no spade, no lantern, no gravestone, no stick, no rope, no blanket. Never draw the mannequin itself. Seen EXACTLY FROM THE SIDE, full profile, facing LEFT. One single person, full body from head to shoes with margin on every side. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "toribio-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "toribio-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The apron keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "iria-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "iria-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The coat keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "bram-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "bram-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The leather apron keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-2-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "vecino-2-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The dress keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-3-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "vecino-3-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The apron keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "vecino-4-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "vecino-4-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, clothes and arms, with ONE change: the LEGS, the trousers and the BOOTS ARE GONE. The long coat keeps exactly the same length and simply ends in its hem; below the hem there is only empty white paper: no feet, no legs, no boots, no shadow. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "anselmo-cu_s23": {
+  "tam": "1024x1024",
+  "refs": [
+   "anselmo-and_s23.jpg"
+  ],
+  "texto": "Redraw exactly the reference image: same person, same position, same size, same head, waistcoat, white shirt, arms and rope, with ONE change: from the bottom edge of the ochre waistcoat downwards EVERYTHING IS GONE: no trousers, no hips, no legs, no boots, only empty white paper below the waistcoat. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ },
+ "pierna-a_s23": {
+  "tam": "768x1024",
+  "refs": [
+   "anselmo-and_s23.jpg"
+  ],
+  "texto": "One single whole LEG alone, seen exactly from the side, facing LEFT, standing straight and vertical: loose beige linen breeches from the hip to below the knee, tucked into a tall brown leather boot with a flat sole, toe pointing LEFT. The leg starts at the HIP. Same drawing style and colours as the breeches and boots of the reference image. Only one leg, no body, no other leg. Black ink linework with fine cross-hatching and loose muted watercolour washes. Plain pure white background: no ground, no shadow, no scenery, no text, no frame."
+ }
+}

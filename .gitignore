@@ -12,3 +12,9 @@ capturas/
 # Reglamentos oficiales de OPR: con todos los derechos reservados, no se suben (el repositorio es público)
 docs/Core Rules*.pdf
 docs/Campaign Builder*.pdf
+
+# Misión 3: las pinturas sueltas y las celdas de tools/aldea/anima/ son bocetos, no se suben
+tools/aldea/anima/*.jpg
+tools/aldea/anima/g-*.png
+tools/aldea/anima/cel/
+tools/aldea/anima/__pycache__/

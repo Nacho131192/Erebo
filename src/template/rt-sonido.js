@@ -11,7 +11,7 @@ const RTA=(()=>{
 let A=null,filtro=null,tap=1,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
-const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
+const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,cuerpo:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
@@ -78,6 +78,7 @@ const S={
  golpe:(o,t,r)=>{tono(o,t,150+r*35,55,"sine",.003,.14,.75);soplo(o,t,"lowpass",1500,300,.7,.002,.07,.55);soplo(o,t+.01,"bandpass",650+r*200,0,3,.01,.1,.25)},
  zarpazo:(o,t,r)=>{soplo(o,t,"bandpass",3300+r*400,1500,2,.005,.07,.42);soplo(o,t+.06,"bandpass",2800+r*300,1200,2,.005,.08,.32)},
  deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
+ cuerpo:(o,t,r)=>{tono(o,t+.16,96+r*14,44,"sine",.004,.2,.7);soplo(o,t+.15,"lowpass",900,180,.7,.004,.16,.5);soplo(o,t,"bandpass",1500+r*300,500,1.2,.03,.16,.16)},   /* alguien que cae al suelo (misión 3) */
  choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
  /* el Heraldo */
  /* los tres nuevos (2026-12-26), de momento sintetizados: el canto de la Viuda, la carga del Jinete y el pozo que se abre */
