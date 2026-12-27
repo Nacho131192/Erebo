@@ -376,7 +376,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d;if(o.estado!=="activo"||d.x==null||d.tipo==="marcados"||!seVe(d.x,d.y,d.r+20))continue;X.zona(d.x,d.y,d.r,d.seg?o.prog/d.seg:0,d.tipo==="aguantar"?"rgba(138,28,18,.1)":"rgba(60,80,104,.13)")}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,O.salida.r+20))X.zona(O.salida.x,O.salida.y,O.salida.r,0,"rgba(58,104,76,.16)");
  if(est.jefe&&est.jefe.estado==="llamada"){const d=est.jefe.d;if(seVe(d.x,d.y,d.r+20)){c.save();c.globalAlpha=.92;c.drawImage(I.circulo,d.x-d.r,d.y-d.r,d.r*2,d.r*2);c.restore()}}
- if(est.avisos)for(const a of est.avisos)aviso(a);
+ if(est.avisos)for(const a of est.avisos)aviso(a);if(est.aldea)RTPP.suelo(est,{c,ix,iy});
  for(const q of est.cofres||[])if(!q.abierto&&q.prog>0){c.save();c.strokeStyle=ROJO();c.globalAlpha=.85;c.lineWidth=5;c.lineCap="round";c.beginPath();c.arc(q.x,q.y,44,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,q.prog/RTR.COFRES.seg));c.stroke();c.restore()}
  const FX=est.fx||[];for(const f of FX)if((f.tipo==="onda"||f.tipo==="tajo"||f.tipo==="estallido")&&seVe(f.x,f.y,f.m||f.r||120))pincelada(f)||X.efecto(f);
  /* cercos bajo el héroe (daño, respiro, mejora) y bajo los Borrados señalados */
@@ -411,8 +411,9 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  for(const o of O.L){const d=o.d,P=d.enc&&ENC[d.enc];if(!P||o.estado!=="activo"||d.x==null||!seVe(d.x,d.y,160))continue;L.push({y:d.y,f:()=>pieza(hay(P[0],"marca"),d.x,py(d.y)+6,P[1])})}
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
+  const fP=b.jefe&&est.aldea?RTPA.figura(est,b,bx,py(by),t,PE):null;if(fP){L.push({y:by,f:fP});continue}   /* el Pregonero (misión 3) */
   if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
- if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe});
+ if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe,c,I,ix,iy,alfa});
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
  L.push({y:hy,f:()=>figura(h,hx,py(hy),t)});
@@ -449,7 +450,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
   DERECHO()
   /* runas de rotura: la pieza de marca, en pequeño */
   for(const r of AS.runas)if(seVe(r.x,r.y,60))L.push({y:r.y-30,f:()=>pieza(hay("marca","fragmento"),r.x,py(r.y)+6,34,.7)})}
- for(const f of FX)if(f.tipo==="muerte"&&seVe(f.x,f.y,170)){if(RTPA.CULTO[f.de]&&PE.hay(f.de+"-hoja")){L.push({y:f.y-8,f:()=>RTPA.cae(f,f.x,py(f.y),PE)});continue}const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
+ for(const f of FX)if(f.tipo==="muerte"&&f.de!=="pregonero"&&seVe(f.x,f.y,170)){if(RTPA.CULTO[f.de]&&PE.hay(f.de+"-hoja")){L.push({y:f.y-8,f:()=>RTPA.cae(f,f.x,py(f.y),PE)});continue}const p=1-Math.max(0,f.v),col=Math.floor(p*8.6);if(col<8||f.de==="lamento")L.push({y:f.y,f:()=>{const al=TAM.borrado*(f.esc||1);if(f.de==="totem"||est.nuevo&&RTES.es(f.de)&&RTPE.muerte(f,f.x,py(f.y),PE,al)||col>7)return;const kk=al/(CH*.8),w=CW*kk,hh=CH*kk;c.drawImage(I.fin,col*CW,0,CW,CH,f.x-w/2,py(f.y)-hh*.93,w,hh)}})}
  L.sort((a,b)=>a.y-b.y);for(const o of L)o.f();
  /* el bocadillo de Orwen: tinta sobre papel, encima de su cabeza */
  if(AL&&AL.bocadillo&&seVe(ix(AL),iy(AL),400)){const b=AL.bocadillo;globo(b.txt,ix(AL),py(iy(AL))-118,Math.min(1,(b.dura-(t-b.t))*2,1))}

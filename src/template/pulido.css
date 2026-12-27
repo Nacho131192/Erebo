@@ -34,6 +34,22 @@ html{scrollbar-gutter:auto}
 /* misión 3 · la Costurera te ha cosido la boca: las habilidades, apagadas y con una puntada encima */
 #exped .rtHab.mudo .rtHb{filter:grayscale(1);opacity:.42}
 #exped .rtHab.mudo::after{content:"";position:absolute;left:4%;right:4%;top:34%;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 11h44M10 4l10 14M20 4 10 18M32 4l10 14M42 4 32 18' fill='none' stroke='%23f2e6cf' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M0 11h44M10 4l10 14M20 4 10 18M32 4l10 14M42 4 32 18' fill='none' stroke='%2314100f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left center/44px 22px repeat-x}
+/* misión 3 · la nana: una barra de oro bajo la vida del Pregonero. Con ella llena se queda sin voz */
+#exped .rtNana{position:absolute;isolation:isolate;z-index:1;left:50%;top:86px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;width:min(400px,36vw);pointer-events:none;color:#2a1c0e;zoom:var(--e,1)}
+#exped .rtNana::before{content:"";position:absolute;z-index:-1;inset:-7px -16px;background:#ecdfc2;opacity:.86;filter:blur(7px);border-radius:14px}
+#exped .rtNana[hidden]{display:none}
+#exped .rtNana svg{width:18px;height:22px;flex:none;fill:#b77f1f;stroke:#3c280e;stroke-width:1;filter:drop-shadow(0 0 5px #ecdfc2)}
+#exped .rtNana b{flex:none;font:700 18px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.04em}
+#exped .rtNana s{flex:1;height:11px;text-decoration:none;border:2px solid #2a1c0e;border-radius:7px 5px 8px 4px;background:rgba(236,223,194,.8);overflow:hidden}
+#exped .rtNana u{display:block;height:100%;text-decoration:none;background:linear-gradient(#e6b64d,#b77f1f);transition:width .18s linear}
+#exped .rtNana.mudo b{color:#8a1c12}#exped .rtNana.mudo s{box-shadow:0 0 14px 3px rgba(230,182,77,.85)}
+#exped .rtNana.calla b{color:#8a1c12}#exped .rtNana.calla u{background:linear-gradient(#c9973a,#7a3a16)}
+#exped .rtNana.nadie s,#exped .rtNana.nadie svg{opacity:.45}
+#exped .exUi:has(.rtNana:not([hidden])) .rtAviso{top:134px}
+/* en táctil el minimapa está arriba en el centro, justo donde va la vida del jefe: mientras pelea, se quita */
+#exped .exUi[data-tactil]:has(.rtJefe:not([hidden])) .rtMini{display:none}
+@media (max-height:480px){#exped .rtNana::before{inset:1px -14px -6px;filter:blur(5px)}#exped .rtNana{top:42px;width:min(270px,32vw);gap:6px}#exped .rtNana svg{width:13px;height:16px}#exped .rtNana b{font-size:14px}#exped .rtNana s{height:8px}#exped .exUi:has(.rtNana:not([hidden])) .rtJefe i{display:none}#exped .exUi:has(.rtNana:not([hidden])) .rtAviso{top:66px}}
+@media (max-width:760px) and (orientation:portrait){#exped .rtNana{top:176px;width:62vw}}
 /* misión 3 · hablar con quien se tiene al lado: una etiqueta de papel con su tecla, sobre su cabeza */
 #exped .rtHabla{all:unset;position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:.5em;padding:.34em .9em .4em .42em;white-space:nowrap;color:var(--tinta);font:400 max(calc(var(--u)*3.3),17px)/1 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;background:#f2e6cf;border:2px solid var(--tinta);border-radius:.55em;box-shadow:0 .22em .5em -.12em rgba(0,0,0,.55)}
 #exped .rtHabla[hidden]{display:none}

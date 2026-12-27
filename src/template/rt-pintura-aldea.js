@@ -12,7 +12,8 @@
 const RTPA=(()=>{
 const TAU=Math.PI*2,ci=(v,n)=>((Math.floor(v)%n)+n)%n;
 const HOJAS={"acolito-hoja":{cw:321,ch:349,x:170,y:327,alto:268,fila:7},"costurera-hoja":{cw:299,ch:292,x:146,y:274,alto:268,fila:7},"oficiante-hoja":{cw:381,ch:319,x:228,y:289,alto:247,fila:7},"vec-maela-hoja":{cw:132,ch:233,x:69,y:229,alto:223,fila:8},"vec-toribio-hoja":{cw:157,ch:270,x:91,y:260,alto:247,fila:8},"vec-iria-hoja":{cw:161,ch:267,x:83,y:263,alto:250,fila:8},"vec-bram-hoja":{cw:159,ch:262,x:89,y:255,alto:247,fila:8},"vec-anselmo-hoja":{cw:166,ch:256,x:94,y:252,alto:246,fila:8},"vec-vecino-1-hoja":{cw:145,ch:264,x:81,y:260,alto:244,fila:8},"vec-vecino-2-hoja":{cw:158,ch:256,x:93,y:252,alto:235,fila:8},"vec-vecino-3-hoja":{cw:153,ch:250,x:88,y:246,alto:239,fila:8},"vec-vecino-4-hoja":{cw:155,ch:260,x:83,y:256,alto:244,fila:8}};
-const PIEZAS=Object.keys(HOJAS).concat("ojo-culto","aguja","totem-culto-1","totem-culto-2","totem-culto-3");
+Object.assign(HOJAS,RTPP.HOJAS);   /* y la del Pregonero (rt-pintura-pregonero.js) */
+const PIEZAS=Object.keys(HOJAS).concat(RTPP.PIEZAS.slice(1),"ojo-culto","aguja","totem-culto-1","totem-culto-2","totem-culto-3");
 /* alto de cada uno en el mundo · PASO: lo que avanza en cada dibujo del andar */
 const ALTO={maela:88,toribio:102,iria:76,bram:101,anselmo:104,"vecino-1":96,"vecino-2":76,"vecino-3":100,"vecino-4":106},CULTO={acolito:94,costurera:97,oficiante:90},PASO={acolito:11,costurera:9.5,oficiante:8.4,vecino:8.6,nino:7,anselmo:12};
 /* lo que ha andado, por distancia y no por tiempo: así los pies no patinan */
@@ -25,6 +26,7 @@ function oficiante(b,t,est){const o=b.of||{};if(lelo(b)||o.corte!=null&&est.t-o.
 /* devuelve la función que lo pinta, o null si es un Borrado como los demás */
 function figura(est,b,x,y,t,P){
  if(b.tipo==="totem")return()=>{const g=b.gol>0?Math.sin(t*70)*3:0;P.pieza("totem-culto-"+(1+(b.barrio||0)%3),x+g,y+8,104,.95)};
+ if(b.tipo==="pregonero")return RTPP.figura(est,b,x,y,t,P);
  const al=CULTO[b.tipo],hoja=b.tipo+"-hoja";if(!al||!P.hay(hoja))return null;
  return()=>{const h=est.heroe,v=Math.hypot(b.x-b.px,b.y-b.py)*30,p=anda(b,v,t,PASO[b.tipo]),pose=(b.tipo==="acolito"?acolito:b.tipo==="costurera"?costurera:oficiante)(b,t,est);
   const m=b.of&&b.of.v,cx=b.prep>0?Math.cos(b.ang):b.lanza!=null&&est.t-b.lanza<1?Math.cos(b.lanzaA):m?(m.x-b.x)/60:pose==null&&p>=0?Math.cos(b.ang):(h.x-b.x)/60;
@@ -38,7 +40,7 @@ function alzado(est,L,X){const A=est.aldea,h=est.heroe,{P,py,t,seVe}=X;
  A.vec.forEach((v,i)=>{if(v.estado==="perdido")return;const b=A.b[v.b],q=v.estado==="libre"?est.t-b.tRoto-Math.hypot(v.x-b.x,v.y-b.y)/RTCM.CIFRAS.color:9,quieto=ci(t*2+i*1.7,4);
   /* callado: si el héroe se acerca, abre la boca y no le sale nada */
   const pose=v.estado==="borrando"||v.estado==="callado"&&(v.prog>0||Math.hypot(v.x-h.x,v.y-h.y)<300&&(t*.3+i*.37)%1<.45)?4+ci(t*3+i,2):v.estado==="libre"&&q>0&&q<RTCM.CIFRAS.llora?6+ci(t*3.2+i,2):quieto;pon(v,v.fig,v.prog>0?1-v.prog*.75:null,pose)});
- pon(A.ans,"anselmo",null,ci(t*2,4))}
+ pon(A.ans,"anselmo",null,ci(t*2,4));RTPP.alzado(est,L,X)}
 /* ---------- el gris ---------- */
 let cvG=null;
 function gris(est,X){const A=est.aldea,{c,cv,k,ox,oy,ojo,ix,iy,KY,t,OPC}=X;if(A.color.some(q=>q.max>3000&&q.r>=q.max))return;
@@ -49,7 +51,7 @@ function gris(est,X){const A=est.aldea,{c,cv,k,ox,oy,ojo,ix,iy,KY,t,OPC}=X;if(A.
  const H=est.heroe;agujero(ix(H),iy(H)-46,118,96);
  /* EL ROJO DEL CULTO es el único color que queda en la aldea callada: así no se les confunde con los vecinos. Se recorta su silueta de la máscara */
  const sil=(ho,col,x,y,al,esp,a)=>{const M=HOJAS[ho],I=X.I[ho];if(!I)return;const s=al/M.alto;g.setTransform(k/e,0,0,k/e,ox/e,oy/e);g.globalAlpha=a;g.save();g.translate(x,y);if(esp)g.scale(-1,1);g.drawImage(I,col%M.fila*M.cw,Math.floor(col/M.fila)*M.ch,M.cw,M.ch,-M.x*s,-M.y*s,M.cw*s,M.ch*s);g.restore();g.globalAlpha=1};
- for(const b of est.borrados)if(CULTO[b.tipo]&&!b.muerto&&b.dSil&&X.seVe(b.x,b.y,170))sil(...b.dSil,b.brote>0?1-b.brote:1);
+ for(const b of est.borrados)if((CULTO[b.tipo]||b.jefe)&&!b.muerto&&b.dSil&&X.seVe(b.x,b.y,170))sil(...b.dSil,b.brote>0?1-b.brote:1);
  for(const f of est.fx)if(f.tipo==="muerte"&&f.dSil&&X.seVe(f.x,f.y,170))sil(...f.dSil,Math.min(1,f.v*4));
  c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.globalCompositeOperation="saturation";c.drawImage(cvG,0,0,cv.width,cv.height);
  /* y un velo frío, para que el gris no sea solo «sin color» */
@@ -78,6 +80,7 @@ function encima(est,X){const A=est.aldea,{c,t,py,ix,iy,OPC,ROJO,SUELO,DERECHO,I,
   const by=vy-al-30;c.globalAlpha=.9;const q=c.createRadialGradient(vx,by,4,vx,by,56);q.addColorStop(0,"rgba(236,228,206,.95)");q.addColorStop(.6,"rgba(236,228,206,.6)");q.addColorStop(1,"rgba(236,228,206,0)");c.fillStyle=q;c.save();c.translate(vx,by);c.scale(1,.62);c.translate(-vx,-by);c.fillRect(vx-56,by-56,112,112);c.restore();ojo_(X,vx,by,74,ab)}
  /* quién quiere contar algo: su bocadillo con puntos suspensivos */
  for(const v of A.vec){if(v.estado==="perdido"||!seVe(v.x,v.y,220))continue;DERECHO();const y=py(v.y)-(ALTO[v.fig]||140)-10;if(v===A.cerca)continue;   /* a su lado, el botón de hablar (rt-ui.js) */if(v.nombre&&v.estado==="libre"&&!v.hablado)globo("Acércate…",v.x,y+(OPC.quieto?0:Math.sin(t*3)*3),1);else if(v.globo&&t>v.globo.t&&t<v.globo.t+v.globo.dura)globo(v.globo.txt,v.x,y,Math.min(1,(t-v.globo.t)*4,(v.globo.t+v.globo.dura-t)*2))}
+ RTPP.encima(est,X);DERECHO();
  const S=A.ans;if(S.globo&&t>S.globo.t&&t<S.globo.t+S.globo.dura&&seVe(S.x,S.y,300)){DERECHO();globo(S.globo.txt,S.x,py(S.y)-ALTO.anselmo-10,Math.min(1,(S.globo.t+S.globo.dura-t)*2))}
  c.restore()}
 return{HOJAS,PIEZAS,ALTO,CULTO,figura,cae,alzado,gris,encima};

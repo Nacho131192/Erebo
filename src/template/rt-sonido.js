@@ -11,7 +11,7 @@ const RTA=(()=>{
 let A=null,filtro=null,tap=1,sal=null,eco=null,ruido=null,vol=.7,mudo=false;const ult={};
 const OIR=1300;   /* más allá de esta distancia (unidades de mundo) no se oye */
 /* separación mínima, en segundos, entre dos sonidos iguales: con veinte Borrados alrededor no suena veinte veces el mismo golpe */
-const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,cuerpo:.06,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
+const MIN={golpe:.05,golpeJefe:.08,zarpazo:.07,deshace:.06,cuerpo:.06,zumba:.12,grito:.3,campanada:.2,choca:.08,herido:.12,tajo:.05,disparo:.04,aviso:.12,estalla:.1,recoger:.05};
 /* suenan siempre enteros y al centro, estén donde estén */
 const CERCA={tambor:1,fanfarria:1,herido:1,cae:1,habilidad:1,consumible:1,cumplido:1,victoria:1,jefeIdo:1,jefeFase:1,tajo:1,disparo:1};
 function despierta(){try{if(typeof SON!=="undefined")SON.despierta()}catch(e){}   /* con el motor despierta también el sonido de fondo */
@@ -79,6 +79,10 @@ const S={
  zarpazo:(o,t,r)=>{soplo(o,t,"bandpass",3300+r*400,1500,2,.005,.07,.42);soplo(o,t+.06,"bandpass",2800+r*300,1200,2,.005,.08,.32)},
  deshace:(o,t,r)=>{soplo(o,t,"lowpass",2300+r*400,150,.8,.02,.7,.42);tono(o,t,180+r*30,42,"sine",.01,.6,.32)},
  cuerpo:(o,t,r)=>{tono(o,t+.16,96+r*14,44,"sine",.004,.2,.7);soplo(o,t+.15,"lowpass",900,180,.7,.004,.16,.5);soplo(o,t,"bandpass",1500+r*300,500,1.2,.03,.16,.16)},   /* alguien que cae al suelo (misión 3) */
+ /* el Pregonero (misión 3): la campana que estrella, la que gira y su voz rota */
+ campanada:(o,t,r)=>{campana(o,t,104+r*4,4.2,.5);campana(o,t+.01,157,3,.2);tono(o,t,62,34,"sine",.004,.7,.7);soplo(o,t,"lowpass",1600,160,.7,.004,.3,.5)},
+ zumba:(o,t,r)=>{soplo(o,t,"bandpass",300+r*60,900,1.6,.14,.22,.5);campana(o,t+.1,208+r*12,.9,.05)},
+ grito:(o,t,r)=>{const l=grave(o,1300),f=128+r*16;for(const[k,g]of[[1,.2],[1.5,.1],[2.02,.09]])tono(l,t,f*k*1.12,f*k*.8,"sawtooth",.06,.75,g);soplo(o,t,"bandpass",820,540,2.4,.05,.7,.4);soplo(o,t+.03,"bandpass",2300,1500,3,.05,.45,.16)},
  choca:(o,t,r)=>{soplo(o,t,"bandpass",2400+r*600,0,3,.002,.04,.22)},
  /* el Heraldo */
  /* los tres nuevos (2026-12-26), de momento sintetizados: el canto de la Viuda, la carga del Jinete y el pozo que se abre */
@@ -115,8 +119,13 @@ function oye(est){const L=est.son;if(!L||!L.length)return;if(A&&A.state==="runni
   for(const[k,x,y]of L){if(CERCA[k]||x==null){toca(k,1,0);continue}const d=Math.hypot(x-h.x,y-h.y);if(d>=OIR)continue;
    toca(k,Math.pow(1-d/OIR,1.6),Math.max(-.8,Math.min(.8,(x-h.x)/900)))}}
  L.length=0}
+/* LA NANA de Ceniza Mansa (misión 3): los vecinos la tararean mientras el Pregonero pelea. Es nuestra. Se corta siempre en el mismo sitio, antes de resolver:
+   nadie recuerda el último verso. o = {v: 0-1, n: voces} o null. Se llama en cada paso y va apuntando las notas con un poco de adelanto */
+const NANA=[[64,1],[67,.5],[69,1],[67,.5],[64,1.5],[0,.5],[62,1],[64,.5],[67,1],[64,.5],[62,1.5],[0,.5],[64,1],[67,.5],[69,1],[72,.5],[71,1.5],[0,.5],[69,1],[67,.5],[64,1],[62,1.6],[0,3.4]],NEGRA=.46;let naI=0,naT=0;
+function nana(o){if(!o||!A||mudo||vol<=0||A.state!=="running"){naT=0;return}const t=A.currentTime;if(!naT||naT<t-.5){naT=t+.15;naI=0}
+ while(naT<t+.22){const[m,d]=NANA[naI];if(m){const s=bus(.5*o.v,0,1.6),l=grave(s,760+500*o.v),f=440*Math.pow(2,(m-69)/12),n=Math.min(5,1+Math.ceil(o.n/2.5));for(let i=0;i<n;i++){const k=(i%3===1?.5:1)*(1+(i-n/2)*.0035),r=i*.021+Math.random()*.02;tono(l,naT+r,f*k*.985,f*k,"triangle",.09,d*NEGRA*1.05,.17/Math.sqrt(n));tono(l,naT+r,f*k,f*k*.997,"sine",.12,d*NEGRA,.14/Math.sqrt(n))}}naT+=d*NEGRA;naI=(naI+1)%NANA.length}}
 function ponVol(v){vol=Math.max(0,Math.min(1,+v||0));if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
 function ponMudo(on){mudo=!!on;if(sal)sal.gain.setTargetAtTime(mudo?0:vol,A.currentTime,.03)}
-return{despierta,tapa,oye,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
+return{despierta,tapa,oye,nana,vol:ponVol,mudo:ponMudo,prueba:k=>{despierta();ult[k]=0;toca(k,1,0)},
  fanfarria:()=>{despierta();ult.fanfarria=0;if(A&&A.state!=="running")A.resume().then(()=>toca("fanfarria",1,0)).catch(()=>{});else toca("fanfarria",1,0)}};
 })();

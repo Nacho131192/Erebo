@@ -46,6 +46,7 @@ function monta(el,o){E=el;cb=o||{};modo="";hpV=-1;
 <button class="rtAtq" type="button" aria-label="Atacar" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path class="rtAtM" d="${BLOT}"/><path class="rtAtI" d="${HICO.filo}"/></svg></button>
 <div class="rtHab" hidden></div>
 <div class="rtCin" hidden></div>
+<div class="rtNana" hidden><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M7 21a4.6 3.4 -18 1 1 1.4-5.2V3l8 4.4-1.2 2.6-4.4-2.2V18c0 1.500-1.600 3-3.800 3z"/></svg><b></b><s><u></u></s></div>
 <div class="rtJefe" hidden><b></b><svg viewBox="0 0 260 21" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rtJc"><path d="${BARRA}"/></clipPath></defs><path class="rtVF" d="${BARRA}"/><rect class="rtJR" x="0" y="0" width="260" height="21" clip-path="url(#rtJc)"/><path class="rtVM" d="${BARRA}"/></svg><i role="status"></i></div>
 <div class="rtEst" role="status"></div>
 <button class="rtPausa" type="button" data-rt="pausa" aria-label="Pausar la partida" hidden>${ICO}</button>
@@ -226,9 +227,13 @@ function cinto(m){if(!E)return;const B=q(".rtCin"),S=q(".rtEst");
  const ev=m.st.map(s=>s.n+Math.ceil(s.t)).join("|");if(ev!==estV){estV=ev;S.innerHTML=m.st.map(s=>`<span style="--tono:${esc(s.tono)}">${esc(s.n)} <i>${Math.ceil(s.t)} s</i></span>`).join("")}}
 /* fase 7: barra de vida del jefe, arriba en el centro. m = RTJ.modelo() */
 let jefV="";
-function jefe(m){if(!E)return;const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");if(!on){if(jefV){jefV="";J.hidden=true}return}
+function jefe(m){if(!E)return;nana(m);const J=q(".rtJefe"),on=!!(m&&m.estado==="lucha");if(!on){if(jefV){jefV="";J.hidden=true}return}
  const v=Math.round(260*m.hp/m.hpMax)+"|"+m.fase;if(v===jefV)return;jefV=v;J.hidden=false;J.querySelector("b").textContent=m.nombre;
  J.querySelector(".rtJR").setAttribute("width",(260*m.hp/m.hpMax).toFixed(1));J.querySelector("i").textContent=["","Primera fase","Segunda fase","Tercera fase"][m.fase]}
+/* LA NANA (misión 3): debajo de la vida del Pregonero. −1: no queda nadie que la cante */
+let nanV="";
+function nana(m){const N=q(".rtNana"),on=!!(m&&m.nana!=null&&m.estado==="lucha"),v=on?Math.round(m.nana*100)+(m.mudo?"m":"")+(m.calla?"c":""):"";if(v===nanV)return;nanV=v;N.hidden=!on;if(!on)return;
+ N.classList.toggle("mudo",m.mudo);N.classList.toggle("calla",m.calla);N.classList.toggle("nadie",m.nana<0);N.querySelector("b").textContent=m.nana<0?"Nadie canta":m.mudo?"Sin voz":m.calla?"¡Va a callarla!":"La nana";N.querySelector("u").style.width=Math.max(0,m.nana*100)+"%"}
 /* textos que cambian con quien dirige la partida (la Brecha, 2026-12-11): el enlace de abandonar, su nota y la de la hoja de dones. null = los de la expedición */
 const TX0={sal:"Abandonar la misión",nota:"Si abandonas, vuelves a Varek's Hold sin recompensa y pierdes lo recogido."};let TX=TX0;
 function textos(o){TX=Object.assign({},TX0,o||{})}

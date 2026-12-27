@@ -1,5 +1,5 @@
 /* MOTOR EN TIEMPO REAL · CENIZA MANSA, LA ALDEA DE LOS CALLADOS (campaña, misión 3; 2026-12-26). Diseño: docs/mision-3.md. Todo DE LA CASA y PROVISIONAL.
-   PASOS 2 Y 3 DEL DISEÑO: la aldea jugable, con cultistas y vecinos animados (Nacho los aprobó en GIF el 27-12-2026). No está en la campaña: solo se entra con #aldea en la dirección (expedicion.js).
+   PASOS 2, 3 Y 4 DEL DISEÑO: la aldea jugable, con cultistas, vecinos y Pregonero animados (Nacho los aprobó en GIF el 27-12-2026). No está en la campaña: solo se entra con #aldea en la dirección (expedicion.js).
    Aquí va solo la LÓGICA; cómo se ve, en rt-pintura-aldea.js. Solo existe si el mapa trae «aldea».
    DECIDIDO POR NACHO (26-12-2026): la aldea está callada y sin color; cuatro TÓTEMS la mantienen así y al romper cada uno su barrio lo recupera; el
      ojo del estandarte del OFICIANTE se va cerrando mientras borra a un vecino; Orwen nació aquí. El resto es propuesta de Claude que él aprobó.
@@ -13,7 +13,7 @@
    · OFICIANTE: elige a un vecino, va hasta él, planta el estandarte y lo borra en «borra» segundos. Lo cortan un golpe fuerte, un aturdimiento, el
      quiebre o quitarle mucha vida. Si termina, el vecino se pierde y se vuelve un Errante. Solo empieza con el héroe cerca, para que dé tiempo a llegar.
    · ACÓLITO: pega dos veces seguidas, cada una con su aviso (rt-nuevo.js, aviso.acolito.dos).
-   · LA PLAZA se abre con el cuarto tótem. El Pregonero aún no está (paso 4): en su sitio hay un Capataz mayor.
+   · LA PLAZA se abre con el cuarto tótem y dentro espera EL PREGONERO, el jefe (rt-pregonero.js): se le gana con la nana que cantan los vecinos salvados.
    · Tótem y Oficiante llevan b.portador=1: para el motor es «ni persigue ni ataca, lo mueve otro» (como el portador del corazón).
    est.aldea = {b:[barrios], vec:[vecinos], rotos, color:[{x,y,r,max}], tapa (0 = silencio, 1 = todo se oye), dialogo, ans, plaza, jefe}
    API: RTCM.mapa(id) · inicia(est) · paso(est,dt) · corta(est,e) · objetivo(est,o,cumple) · cuenta(est,o) · flechas(est) · marcas(est) · salvados(est) · CIFRAS */
@@ -29,13 +29,12 @@ const TAU=Math.PI*2,CIFRAS={
  vendidos:2.6,                 /* segundos que quedan vendidos los cultistas del barrio al romperse su tótem */
  don:2.2,                      /* segundos entre que se rompe y se ofrece el don: antes hay que ver volver el color */
  color:620,                    /* a qué velocidad se extiende el color */
- jefe:3.2,
  llora:3.2,anda:128,           /* lo que tarda un vecino en echar a andar al soltarse · a qué velocidad anda */
- guia:215};                    /* la de Anselmo, que va por delante */                    /* vida del Capataz mayor de la plaza, en Capataces */
+ guia:215};                    /* la de Anselmo, que va por delante */
 /* lo que guarda un barrio según los tótems ya rotos: [acólitos, Borrados, costureras, oficiantes] */
 const GENTE=[[3,2,0,1],[4,2,1,1],[4,3,1,2],[5,3,2,2]];
 const BARRIOS=[{id:"horno",n:"El horno",x:1320,y:900},{id:"pozo",n:"El pozo",x:4440,y:900},{id:"camposanto",n:"El camposanto",x:4440,y:3420},{id:"viejas",n:"Las casas viejas",x:1320,y:3420}];
-const PLAZA={x:2880,y:2160,w:1120,h:860};
+const PLAZA={x:2880,y:2160,w:1120,h:860},POZO={x:3140,y:1990,r:42,sienta:[-50,22]};   /* sienta: dónde acaba sentado el Pregonero, respecto al pozo */
 /* TEXTOS: propuesta de Claude, de docs/mision-3.md; Nacho los revisa */
 const TXT={
  anselmo:["Bajad la voz. No, da igual: no os va a contestar nadie.","Son esos palos. Desde que los clavaron, aquí se les cayó el habla. Hay cuatro, uno en cada barrio.","Yo estaba de camino. A mí no me tocó."],
@@ -78,7 +77,7 @@ function mapa(id){const m={id:id||"ruta-ceniza-mansa",nombre:"Ceniza Mansa",lema
  const x0=PLAZA.x-PLAZA.w/2,y0=PLAZA.y-PLAZA.h/2,x1=x0+PLAZA.w,y1=y0+PLAZA.h,g=100;
  for(const y of[y0,y1-40]){m.muros.push([x0,y,PLAZA.w/2-g,40],[PLAZA.x+g,y,PLAZA.w/2-g,40],[PLAZA.x-g,y,g*2,40,"barricada","puerta"])}
  m.muros.push([x0,y0,40,PLAZA.h],[x1-40,y0,40,PLAZA.h]);
- cosa(x0+110,y0+120,24,"barriles");cosa(x1-120,y0+130,44,"puesto");cosa(x0+130,y1-130,44,"puesto");cosa(x1-110,y1-130,30,"tinajas");
+ cosa(x0+110,y0+120,24,"barriles");cosa(x1-120,y0+130,44,"puesto");cosa(x0+130,y1-130,44,"puesto");cosa(x1-110,y1-130,30,"tinajas");cosa(POZO.x,POZO.y,POZO.r,"pozo");
  /* la entrada: el camino, el carro de Anselmo y las primeras casas */
  cosa(430,1960,44,"carreta");casa(900,1900,"casa-paja-2");casa(1250,2470,"casa-adobe-1");casa(1680,1830,"casa-dos-plantas-3");cosa(720,2420,30,"cerca");cosa(1080,2330,32,"heno");cosa(1500,2300,30,"lena");cosa(1500,1960,24,"barriles");
  /* calles entre barrios */
@@ -97,7 +96,7 @@ function mapa(id){const m={id:id||"ruta-ceniza-mansa",nombre:"Ceniza Mansa",lema
  m.suelo={celda:480,cols:12,filas:9,tipos:T,c,ambiente:"Ceniza Mansa"};
  m.barrios=BARRIOS.map(b=>({tema:"cm-"+b.id,celda:[b.x/480-.5,b.y/480-.5]})).concat({tema:"cm-plaza",celda:[5.5,4]},{tema:"cm-entrada",celda:[1,4]});
  m.cofres=[[5480,620],[5420,3900],[330,3760],[300,560],[2880,330],[5450,2420]];
- m.objetivos=[{id:"totems",mision:"principal",tipo:"totems",n:4,texto:"Rompe los tótems del Culto"},{id:"plaza",mision:"principal",tipo:"plaza",tras:"totems",texto:"Vence a quien guarda la plaza"},
+ m.objetivos=[{id:"totems",mision:"principal",tipo:"totems",n:4,texto:"Rompe los tótems del Culto"},{id:"plaza",mision:"principal",tipo:"plaza",tras:"totems",texto:"Haz callar al Pregonero"},
   {id:"vecinos",mision:"secundaria",tipo:"vecinos",n:TOTAL,texto:"Que no se pierda ningún vecino"}];
  m.oleadas=[{t:45,cada:34,n:2,crece:.5,donde:"alrededor",mezcla:{errante:4,acechador:2,acolito:3}}];
  return m}
@@ -157,8 +156,8 @@ function rompe(est,i){const A=est.aldea,b=A.b[i];b.roto=1;b.tRoto=est.t;A.rotos+
 /* la plaza: fuera las dos barricadas, y el que la guarda */
 function abre(est){const A=est.aldea,m=est.mapa;A.plaza=1;m.muros=m.muros.filter(w=>w[5]!=="puerta");RTM.rehaz(est);RTI.rehaz(est);
  for(const y of[PLAZA.y-PLAZA.h/2+20,PLAZA.y+PLAZA.h/2-20])RTC.fx(est,{tipo:"estallido",x:PLAZA.x,y,r:130,sem:y,v:1,dura:.7});
- const j=RTI.crea(est,"capataz",PLAZA.x,PLAZA.y);if(!j)return;j.hp*=CIFRAS.jefe;j.hpMax*=CIFRAS.jefe;j.esc*=1.3;j.r*=1.2;j.elite=1;j.nombre="Capataz mayor";j.enc="plaza";j.llamado=1;j.nace=j.brote=0;j.dormido=1;A.jefe=j;
- const L=[j];for(const[x,y]of[[-180,60],[180,60],[0,170]]){const e=RTI.crea(est,"acolito",PLAZA.x+x,PLAZA.y+y);if(e){e.nace=e.brote=0;e.dormido=1;e.llamado=1;L.push(e)}}for(const e of L)e.grupo=est.ia.gu.length;est.ia.gu.push({L,dormido:1,t:0})}
+ A.jefe=RTPR.pon(est,PLAZA.x,PLAZA.y,[POZO.x+POZO.sienta[0],POZO.y+POZO.sienta[1]]);est.jefe.grupo=est.ia.gu.length;
+ const L=[];for(const[x,y]of[[-190,70],[190,90]]){const e=RTI.crea(est,"acolito",PLAZA.x+x,PLAZA.y+y);if(e){e.nace=e.brote=0;e.dormido=1;e.llamado=1;L.push(e)}}for(const e of L)e.grupo=est.ia.gu.length;est.ia.gu.push({L,dormido:1,t:0})}
 
 /* ---------- un paso ---------- */
 /* andar por un camino ya buscado (RTI.camino): v.via se va gastando */
@@ -184,14 +183,15 @@ function paso(est,dt){const A=est.aldea;if(!A||est.fin)return;const h=est.heroe;
  /* Anselmo: va andando a la entrada del barrio más cercano que siga en pie, y espera. Ningún enemigo le hace caso, pase por donde pase */
  let mj=-1,md=1500;A.b.forEach((b,i)=>{if(b.roto)return;const d=Math.hypot(h.x-b.x,h.y-b.y);if(d<md){md=d;mj=i}});const S=A.ans;
  if(mj>=0&&S.b!==mj){const b=A.b[mj],[ax,ay]=ANSELMO[b.id],x=b.x+ax,y=b.y+ay;S.b=mj;S.dicho=0;va(est,S,x,y)}
- else if(A.obj&&A.obj.salida&&A.obj.salida.activa&&S.b!==9){S.b=9;va(est,S,430,2100)}
+ else if(A.obj&&A.obj.salida&&A.obj.salida.activa){if(S.b!==9){S.b=9;va(est,S,430,2100)}}
+ else if(A.plaza&&S.b!==8){S.b=8;const l=h.y<PLAZA.y?-1:1;va(est,S,PLAZA.x+230,PLAZA.y+l*(PLAZA.h/2-95))}   /* con la plaza abierta entra también, y se queda junto a la puerta */
  if(S.via){anda(S,CIFRAS.guia,dt);if(S.via&&Math.hypot(S.x-h.x,S.y-h.y)>1500&&!RTI.aLaVista(est,S.fin[0],S.fin[1])){S.via=null;S.vx=S.vy=0;[S.x,S.y]=S.fin}}
- if(S.b>=0&&S.b<9&&!S.via&&!S.dicho&&Math.hypot(S.x-h.x,S.y-h.y)<330){S.dicho=1;S.globo={txt:TXT.anselmoBarrio[A.b[S.b].id],t:est.t,dura:4}}}
+ if(S.b>=0&&S.b<4&&!S.via&&!S.dicho&&Math.hypot(S.x-h.x,S.y-h.y)<330){S.dicho=1;S.globo={txt:TXT.anselmoBarrio[A.b[S.b].id],t:est.t,dura:4}}}
 
 /* ---------- objetivos, flechas y mapa (rt-objetivos.js, rt-pintura.js, rt-mapa.js) ---------- */
 function objetivo(est,o,cumple){const A=est.aldea;if(!A)return;const O=est.obj;A.obj=O;
  if(o.d.tipo==="totems"){if(o.prog!==A.rotos){o.prog=A.rotos;O.ver++}if(o.prog>=o.d.n)cumple(est,o)}
- else if(o.d.tipo==="plaza"){if(A.jefe&&A.jefe.muerto)cumple(est,o)}
+ else if(o.d.tipo==="plaza"){const f=est.jefe&&est.jefe.fin;if(A.jefe&&A.jefe.muerto&&(!f||f.fase>0))cumple(est,o)}   /* cuando cae de rodillas: antes, que se le vea abrir la boca */
  else if(o.d.tipo==="vecinos"){const n=salvados(est);if(n!==o.prog){o.prog=n;O.ver++}}}
 const cuenta=o=>o.d.tipo==="plaza"?"":o.prog+" de "+o.d.n;
 /* al cruzar la salida: todos, la recompensa entera; con MITAD o más, la mitad */
@@ -200,5 +200,5 @@ function cierra(est,o){const n=salvados(est);o.prog=n;if(n>=o.d.n)o.estado="hech
 function flechas(est){const A=est.aldea,L=[],h=est.heroe;let mj=null,md=1e9;for(const b of A.b)if(!b.roto){const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<md){md=d;mj=b}}
  if(mj)L.push([mj.x,mj.y,1]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,1]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,0]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,2])}return L}
 function marcas(est){const A=est.aldea,L=[];for(const b of A.b)if(!b.roto)L.push([b.x,b.y,"estandarte"]);if(A.jefe&&!A.jefe.muerto)L.push([A.jefe.x,A.jefe.y,"templo"]);for(const v of A.vec){if(v.estado==="borrando")L.push([v.x,v.y,"encargo"]);if(v.nombre&&v.estado==="libre"&&!v.hablado)L.push([v.x,v.y,"punto"])}return L}
-return{CIFRAS,GENTE,TOTAL,MITAD,conversa,BARRIOS,PLAZA,TXT,mapa,inicia,paso,corta,objetivo,cuenta,cierra,flechas,marcas,salvados};
+return{CIFRAS,GENTE,POZO,TOTAL,MITAD,conversa,BARRIOS,PLAZA,TXT,mapa,inicia,paso,corta,objetivo,cuenta,cierra,flechas,marcas,salvados};
 })();

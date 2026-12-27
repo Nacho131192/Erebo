@@ -244,7 +244,15 @@ const RTR={
    olvido:{alc:12,ancho:88,aviso:.9,cada:9,bloqueo:5,debil:4},   /* raya de 12″: bloquea las habilidades 5 s y deja Debilitado 4 s */
    silencio:{r:18,aviso:1.6,cada:13,aturde:1},            /* círculo de 9″ a su alrededor: −D3 de Poder y Aturdido 1 s */
    llama:{n:6,cada:14,mezcla:{errante:6,acechador:3,capataz:1}},   /* fase 2: Borrados que acuden */
-   salto:{cada:9,dist:7}}                                 /* fase 3: reaparece a 7″ del héroe */
+   salto:{cada:9,dist:7}},                                /* fase 3: reaparece a 7″ del héroe */
+  /* EL PREGONERO (2026-12-27, misión 3; cómo funciona: rt-pregonero.js). k: parte de su Ataque · pen: Penetración · aviso, dura, cada: segundos · r: unidades de mundo */
+  pregonero:{nombre:"El Pregonero",vida:1100,ataque:12,defensa:14,vel:84,radio:34,peso:60,entre:1.15,prisa2:.75,fase2:.5,despierta:430,cadena:118,alto:176,anselmo:900,villano:0,miedo:1,
+   pregon:{k:1,pen:1,r:330,arco:62,aviso:.95,empuja:150},
+   rodillas:{k:1.1,pen:1,r:135,anillo:.8,clasico:.5,aviso:1.2,cada:9,desde:430,vel:430,hasta:640,entre:.62,margen:80},   /* anillo: lo que quita el aro · clasico: sin esquiva no se puede cruzar, así que quita menos */
+   campanazo:{k:.9,pen:1,r:250,z:36,aviso:1.05,dura:1.5,vueltas:2,cada:8},
+   venid:{n:4,tope:3,dura:1.1,cada:19},
+   silencio:{desde:.45,dura:2.3,cada:13,deja:.5,quita:.06},     /* desde: con la nana por encima de esto lo intenta · deja: lo que queda si lo termina */
+   nana:{lleno:11,falta:4.5,dura:6,k:3}}                        /* con los diez se llena en «lleno» segundos; por cada uno que falte, «falta» más · dura: sin voz · k: el daño que recibe */
  },
  /* FASE 8 (2026-12-04) · COFRES Y RECOMPENSAS. Todo DE LA CASA y PROVISIONAL: se ajusta jugando (fase 10 del plan). */
  COFRES:{
@@ -350,7 +358,7 @@ HERALDO_PINTADO:true,
   esquiva:{cargas:1,rec:1.2,dist:150,dura:.18,gracia:.07,guarda:.15},   /* rec: segundos por carga · dist: lo que avanza · gracia: intocable un poco más de lo que dura · guarda: la pulsación hecha un poco antes de tiempo no se pierde */
   justa:{t:.14,k:2},              /* al golpe le queda esto o menos para caer · el siguiente golpe del héroe hace × k */
   fuerte:{cada:3,k:2,arco:210,mas:5,emp:3,atraviesa:4,poder:1,recarga:1.5},   /* mas: enemigos de más que barre · poder: lo que devuelve · recarga: lo que quita a quien no usa Poder */
-  quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],jinete:[3,2.6],mayor:[3,2.6],heraldo:[4,3],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
+  quiebre:{capataz:[2,2.6],"bestia-raiz":[2,2.6],jinete:[3,2.6],mayor:[3,2.6],heraldo:[4,3],pregonero:[5,2.6],k:1.5},   /* [marcas, segundos vendido] · k: daño que recibe vendido */
   vida:{capataz:2.2,"bestia-raiz":1.6,mayor:1.5,jinete:1.4,lamento:1.3,espectro:1.4},   /* aguantan más, para que dé tiempo a quebrarlos */
   aviso:{acolito:{t:.46,r:80,arco:100,cerca:14,dos:[.14,.34]},   /* dos: pausa y aviso del segundo golpe */
    errante:{t:.42,r:74,arco:100,cerca:12},cartografo:{t:.42,r:74,arco:100,cerca:12},acechador:{t:.32,r:62,arco:70,cerca:12},

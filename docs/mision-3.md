@@ -2,7 +2,7 @@
 
 *Tercera misión de la campaña I. Se juega por la Puerta del hub, en el motor en tiempo real.*
 
-> **Estado (26-12-2026): DISEÑO APROBADO y PASOS 2 Y 3 HECHOS: la aldea se puede jugar, con cultistas y vecinos animados.** Se entra abriendo la página con `#aldea` al final de la dirección (`#aldea=5` la pone con más amenaza, de 0 a 9). Está en obras: la Puerta no la ofrece y no guarda nada. Todo es **regla de la casa** y las cifras son provisionales.
+> **Estado (26-12-2026): DISEÑO APROBADO y PASOS 2, 3 Y 4 HECHOS: la aldea se puede jugar entera, con cultistas, vecinos y Pregonero animados.** Se entra abriendo la página con `#aldea` al final de la dirección (`#aldea=5` la pone con más amenaza, de 0 a 9). Está en obras: la Puerta no la ofrece y no guarda nada. Todo es **regla de la casa** y las cifras son provisionales.
 >
 > **DECIDIDO por Nacho:** la aldea es **Ceniza Mansa**, tomada por el Culto del Umbral, con sus vecinos dentro; se les libera y cuentan la historia del Culto; uno es un infiltrado (misión 4); nada de Kael ni de los Resonantes (27-11-2026). Se juega **rompiendo tótems**, el Culto busca a quien recuerda **la nana**, el jefe es **el Pregonero** y **Orwen nació allí** (26-12-2026).
 >
@@ -172,7 +172,7 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 | 1 | Diseños en imagen fija: Acólito, Costurera, Oficiante, Pregonero y los cinco vecinos | **HECHO** (26-12-2026) |
 | 2 | La aldea: cuatro barrios, plaza, tótems, color y sonido que vuelven | **HECHO** (26-12-2026). Nacho la jugó y le convenció (27-12-2026) |
 | 3 | Los tres cultistas y los vecinos | **HECHO** (27-12-2026): GIF aprobado por Nacho y metidos en el juego |
-| 4 | El Pregonero y la nana | Se le gana con diez salvados y con ninguno |
+| 4 | El Pregonero y la nana | **HECHO** (27-12-2026): GIF aprobado por Nacho y metido en el juego. Falta que lo juegue |
 | 5 | Cinemáticas, retratos y textos | Nacho revisa los textos |
 | 6 | Unirla a la campaña, equilibrio y pruebas | Las tres misiones seguidas, de principio a fin |
 
@@ -193,9 +193,18 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 - **Figuras:** los diseños elegidos, en `tools/aldea/elegidos/`. Las hojas las monta `tools/aldea/anima/` (`LEEME.md`): poses pintadas con maniquí y manos vacías, el arma puesta después, y el andar con piernas articuladas.
 - **Pruebas:** `tools/prueba-aldea.mjs` (con `--sim`, un piloto la juega entera) y `node tools/humo.mjs aldea`.
 
-**Lo que falta:** el Pregonero y la nana (en su sitio, un Capataz mayor), las cinemáticas y guardar si Orwen se salvó en la misión 2 (en la prueba va siempre). El horno es, de momento, la fragua. Los vecinos sin nombre son cuatro diseños que Nacho no eligió para los que lo tienen; los dio por buenos ya animados.
+**Lo que falta:** las cinemáticas y guardar si Orwen se salvó en la misión 2 (en la prueba va siempre). El horno es, de momento, la fragua. Los vecinos sin nombre son cuatro diseños que Nacho no eligió para los que lo tienen; los dio por buenos ya animados.
 
-**Medido con el piloto** (amenaza 2, nivel 6): cortando al Oficiante se salvan 12 de 12; sin hacerle caso, unos 9. La aldea dura unos dos minutos y medio para una máquina que no duda: a una persona le llevará bastante más.
+### El Pregonero, tal como está en el juego
+
+- **Reglas:** `src/template/rt-pregonero.js` (`RTPR`); cifras en `RTR.JEFES.pregonero`. **Dibujo:** `rt-pintura-pregonero.js` (`RTPP`). La barra, `RTU.nana` (`rt-ui.js`). La melodía, `RTA.nana` (`rt-sonido.js`): es nuestra y se corta siempre antes del último verso.
+- **La nana** se llena en 11 s con los diez salvados y 4,5 s más por cada uno que falte; sin ninguno, no hay. Llena: 6 s sin voz, recibiendo el triple.
+- **«¡Silencio!»** sale con la nana por encima del 45 %; si lo termina, se queda en la mitad. Lo corta un golpe fuerte (en el clásico, quitarle un 6 % de la vida).
+- **El anillo** se cruza esquivando a tiempo, hacia donde sea. **El campanazo** barre el círculo entero dos vueltas.
+- **De Claude, por revisar:** la campana va siempre detrás, porque la arrastra; al caer anda hasta un pozo nuevo de la plaza y se sienta; a Anselmo le dice «Tú. A ti ya te…» si lo tiene cerca.
+- **Solo el jefe, con el piloto (amenaza 2, nivel 6, sin dones)** — `node tools/prueba-aldea.mjs --jefe 8 2 6`: con diez salvados, 50-60 s y tres nanas, siempre gana; con cinco, 65-80 s; con ninguno, 95 s, y una mano normal casi siempre cae.
+
+**Medido con el piloto** (amenaza 2, nivel 6): cortando al Oficiante se salvan 10 de 10; sin hacerle caso, unos 6. Con el Pregonero, la aldea entera dura unos tres minutos para una máquina que no duda: a una persona le llevará bastante más.
 
 ## Por decidir jugando
-Los 7 s del Oficiante, los 3 s de la mordaza y cuánto acorta la nana la pelea.
+Los 7 s del Oficiante, los 3 s de la mordaza, cuánto acorta la nana la pelea y si sin salvar a nadie se hace demasiado dura.

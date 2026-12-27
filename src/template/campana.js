@@ -24,7 +24,7 @@ const MISIONES=[
   textos:{estandarte:"Arranca el estandarte del Culto del claro",templo:"Resiste junto al tótem del Culto"},estandarte:"estandarte-culto",cine:{inicio:"m2-inicio",fin:"m2-fin",finSin:"m2-fin-sin"}}];   /* finSin: si no se salvó el corazón */
 /* EN OBRAS: misiones que se pueden probar pero que la Puerta todavía no ofrece. Para estrenar una, se pasa a MISIONES.
    La 3 (docs/mision-3.md): de momento solo su final, la aldea; se entra con #aldea en la dirección (expedicion.js) */
-const BORRADORES=[{n:3,nombre:"La aldea de los callados",final:{id:"aldea",n:"Ceniza Mansa",img:"z-aldea",obj:"Rompe los tótems, vence a quien guarda la plaza y que no se pierda ningún vecino",ene:"El Culto del Umbral"},
+const BORRADORES=[{n:3,nombre:"La aldea de los callados",final:{id:"aldea",n:"Ceniza Mansa",img:"z-aldea",obj:"Rompe los tótems, haz callar al Pregonero y que no se pierda ningún vecino",ene:"El Culto del Umbral"},
   ambientes:["verde-otono","otono","otono","otono-apagado","otono-apagado","sombria"],amenaza0:2,aliado:"orwen",cine:{}}];
 const mision=n=>MISIONES.find(m=>m.n===n)||null,borrador=n=>BORRADORES.find(m=>m.n===n)||null;
 function nuevo(){return{mision:1,superadas:[],vistas:{}}}

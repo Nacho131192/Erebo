@@ -159,14 +159,14 @@ function cuenta(o){const d=o.d;if(o.estado!=="activo")return"";
 function modelo(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o)}));
  const p=f("principal");if(O.salida)p.push({texto:O.salida.texto,estado:O.salida.activa?"activo":"espera",cuenta:""});
  /* fase 7: el jefe, opcional, como una línea más de la secundaria */
- const s=f("secundaria"),j=O.L.some(o=>o.d.tipo==="jefe")?null:RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
+ const s=f("secundaria"),j=O.L.some(o=>o.d.tipo==="jefe")||est.jefe&&est.jefe.propio?null:RTJ.modelo(est);if(j)s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":j.estado==="lucha"?"Enfréntate al Heraldo del Umbral":j.texto,estado:j.estado==="ido"?"hecho":"activo",cuenta:""});
  const C=est.cofres||[];
  return{principal:p,secundaria:s,encargos:O.L.filter(o=>o.mis==="encargo").map(o=>({texto:o.d.texto,estado:o.estado,cuenta:cuenta(o),gr:o.d.gr})),cofres:C.length?{n:est.botin.cofres,total:C.length}:null,
   dones:est.dones&&RTR.DONES?agrupa(est.dones.tiene):[]}}
 /* los dones que tiene, juntos: «Paso ligero ×2» */
 function agrupa(L){const c=new Map;for(const id of L)c.set(id,(c.get(id)||0)+1);return[...c].map(([id,n])=>((RTR.DONES.L.find(x=>x.id===id)||{}).n||id)+(n>1?" ×"+n:""))}
 function resumen(est){const O=est.obj,f=m=>O.L.filter(o=>o.mis===m).map(o=>({texto:o.d.texto,hecho:o.estado==="hecho"}));
- const s=f("secundaria"),j=RTJ.modelo(est);if(j&&j.estado!=="llamada"&&!O.L.some(o=>o.d.tipo==="jefe"))s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
+ const s=f("secundaria"),j=RTJ.modelo(est);if(j&&!j.propio&&j.estado!=="llamada"&&!O.L.some(o=>o.d.tipo==="jefe"))s.push({texto:j.estado==="ido"?"El Heraldo del Umbral desaparece":"El Heraldo del Umbral sigue en pie",hecho:j.estado==="ido"});
  /* fase 8: para las recompensas. «parte» = fracción cumplida de la secundaria del mapa (sin contar al jefe) */
  const S=O.L.filter(o=>o.mis==="secundaria"),C=est.cofres||[];
  return{principal:f("principal"),secundaria:s,principalHecha:O.principal,parte:S.length?S.reduce((n,o)=>n+(o.estado==="hecho"?1:o.medio?.5:0),0)/S.length:0,jefe:!!(j&&j.estado==="ido"),

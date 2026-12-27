@@ -138,7 +138,7 @@ function son(est,k,x,y){const S=est.son||(est.son=[]);if(S.length<48)S.push([k,x
 const texto=(est,x,y,txt,tono,grande)=>fx(est,{tipo:"num",x:x+(est.azar()-.5)*14,y:y-14,txt,tono,grande:grande?1:0,v:1,dura:.85});
 /* un enemigo recibe «her» golpes base (10 puntos cada uno), que pasan por su Defensa: «pen» puntos de Penetración le ignoran parte (Infinity = toda:
    daño que ya viene calculado, o que no la cuenta). k: cuánto más empuja (armas a dos manos). mul: multiplicador del árbol (rt-arbol.js) */
-function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Math.round(her*C.herida*(h&&h.kDan||1)*(mul||1)*reduce(defE(e),pen)*(e.roto>0?RTR.NUEVO.quiebre.k:1)*(e.canto>0?RTES.protege(est,e):1)*10)/10;e.hp-=dm;e.gol=.14;   /* Filo del recuerdo: kDan */
+function hiere(est,e,her,ux,uy,k,mul,pen){const C=RTR.COMBATE,h=est.heroe,dm=Math.round(her*C.herida*(h&&h.kDan||1)*(mul||1)*reduce(defE(e),pen)*(e.roto>0?e.rotoK||RTR.NUEVO.quiebre.k:1)*(e.canto>0?RTES.protege(est,e):1)*10)/10;e.hp-=dm;e.gol=.14;   /* Filo del recuerdo: kDan */
  if(e.dormido){e.dormido=0;RTI.despierta(est,e.grupo)}   /* un guardia dormido al que golpean despierta con todo su grupo (2026-12-07) */
  if(!e.jefe){const kE=(k||1)*(h&&h.kEmp||1);e.x+=ux*C.empujon*kE/e.peso;e.y+=uy*C.empujon*kE/e.peso}   /* árbol · Peso del hacha: kEmp */
  texto(est,e.x,e.y-e.r,RTR.fmt(dm),"dano",her>=2);son(est,e.jefe?"golpeJefe":"golpe",e.x,e.y);

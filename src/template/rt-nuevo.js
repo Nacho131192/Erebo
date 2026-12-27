@@ -88,7 +88,7 @@ function tipo(est,t){t=RTES.tipo(est,t);const N=est.nuevo,T=K().tirador;if(!N||t
 function corro(est){const h=est.heroe,L=[];for(const b of est.borrados){b.guarda=0;if(!vivo(b)||b.jefe||b.dormido||b.huye||b.portador||lejano(b)||RTES.es(b.tipo))continue;const d=Math.hypot(b.x-h.x,b.y-h.y);if(d<420){b.dh=d-(b.prep>0?200:0);L.push(b)}}
  const n=K().cerca;if(L.length<=n)return;L.sort((a,b)=>a.dh-b.dh);for(let i=n;i<L.length;i++)L[i].guarda=46+(L[i].sem%5)*14}
 /* ---------- quiebre ---------- */
-const quiebreDe=e=>{const Q=K().quiebre;return e.jefe?Q.heraldo:e.elite||/mayor/.test(e.nombre||"")?Q.mayor:Q[e.tipo]||null};
+const quiebreDe=e=>{const Q=K().quiebre;return e.jefe?Q[e.tipo]||Q.heraldo:e.elite||/mayor/.test(e.nombre||"")?Q.mayor:Q[e.tipo]||null};
 function quiebra(est,e){const Q=quiebreDe(e),h=est.heroe;if(!Q||e.muerto||e.roto>0||e.nace>0)return;e.marcas=(e.marcas||0)+1;if(e.marcas<Q[0])return;
  e.marcas=0;e.roto=e.rotoDe=Q[1];quitaAviso(est,e);e.cd=Math.max(e.cd||0,.6);RTC.texto(est,e.x,e.y-e.r-26,"¡Quiebre!","sangre",1);RTC.son(est,"estalla",e.x,e.y);
  RTC.fx(est,{tipo:"estallido",x:e.x,y:e.y,r:e.r*2+90,sem:e.sem,v:1,dura:.55});est.nuevo.cuenta.quiebres++;suceso(est,"quiebre",{x:e.x,y:e.y,jefe:e.jefe?1:0});
@@ -102,7 +102,7 @@ function golpe(est,w,B){const h=est.heroe,luz=!!w.alc&&w.n===RTB.LUZ.n;if(!B||!B
  h.ritmo++;return k>1?{k,fuerte:0,atrav:0}:null}
 /* un golpe fuerte ha dado: R = Map(enemigo -> cuenta). Poder o recarga una vez por golpe; marca de quiebre a cada uno */
 function alDar(est,F,R){const h=est.heroe,N=est.nuevo;if(!N||!F.fuerte)return;let cae=0,uno=null;
- R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);if(e.of)RTCM.corta(est,e);quiebra(est,e)}});if(!uno)return;
+ R.forEach((x,e)=>{if(!x.her)return;uno=uno||e;if(e.muerto)cae++;else{RTES.alFuerte(est,e);if(e.of)RTCM.corta(est,e);if(e.jefe&&est.jefe&&est.jefe.propio)RTPR.corta(est,e);quiebra(est,e)}});if(!uno)return;
  if(cae&&hayDon(est,"cadena"))h.ritmo=cada(est)-1;
  if(F.dado)return;F.dado=1;
  if(h.pwMax>0){if(h.pw<h.pwMax){const g=K().fuerte.poder*(h.kPod||1);h.pw=Math.min(h.pwMax,h.pw+g);RTC.texto(est,h.x,h.y-h.r-26,"+"+RTR.fmt(g)+(h.rabia?" Rabia":h.ki?" Ki":" Poder"),"cura")}}

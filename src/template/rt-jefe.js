@@ -40,7 +40,7 @@ function acude(est,o){const J=RTR.JEFES.heraldo;est.avisos=est.avisos||[];
 function golpea(est,k,pen,txt){if(est.nuevo&&est.heroe.esqT>0)return 0;   /* combate asistido: la esquiva también vale contra él */
  const h=est.heroe,J=est.jefe.J,sw=(h.eq&&h.eq.spellWard)||0,e=est.jefe.e||null;   /* Resistencia a hechizos: contra el Heraldo (2026-12-09) */
  let dn=RTC.danoHeroe(est,e,J.ataque*(k||1)*(est.kDano||1),pen,{sw});if(dn>0)dn=RTB.recibe(est,e,dn);
- if(dn>0){h.hp-=dn;RTC.registra(est,dn,"Heraldo del Umbral: "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro+((h.eq&&h.eq.respiroMas)||0);h.dol=.35;   /* 2026-12-12: el Colgante del parpadeo también cuenta contra el Heraldo */RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
+ if(dn>0){h.hp-=dn;RTC.registra(est,dn,(J.nombre||"Heraldo del Umbral")+": "+(txt||"ataque"),e?Math.hypot(e.x-h.x,e.y-h.y)-e.r-h.r:0);h.inv=RTR.COMBATE.respiro+((h.eq&&h.eq.respiroMas)||0);h.dol=.35;   /* 2026-12-12: el Colgante del parpadeo también cuenta contra el Heraldo */RTC.texto(est,h.x,h.y-h.r-6,"-"+RTR.fmt(dn),"sangre",1)}
  else RTC.texto(est,h.x,h.y-h.r-6,"sin daño","gris");
  if(txt)RTC.texto(est,h.x,h.y-h.r-40,txt,"hab");return dn}
 /* ¿el héroe está dentro del aviso? */
@@ -59,7 +59,8 @@ function estalla(est,a){const B=est.jefe,J=B.J,h=est.heroe,e=B.e,si=dentro(h,a);
    if(h.todas)for(const s of h.todas)if(s.cd<J.olvido.bloqueo)s.cd=J.olvido.bloqueo}}
  else if(a.que==="silencio"){if(si){const p=Math.min(h.pw||0,1+Math.floor(est.azar()*3));if(p>0)h.pw-=p;
    RTC.texto(est,h.x,h.y-h.r-40,p>0?"Silencio · −"+p+" Poder":"Silencio","hab",1);RTS.pone(est,h,"aturdido",J.silencio.aturde)}}}
-function paso(est,dt){const B=est.jefe,A=est.avisos;
+function paso(est,dt){if(est.jefe&&est.jefe.propio){RTPR.paso(est,dt);return}   /* el Pregonero (misión 3) tiene su módulo */
+ const B=est.jefe,A=est.avisos;
  /* los avisos se llenan aunque el Heraldo ya no esté */
  for(let i=A.length-1;i>=0;i--){const a=A[i];a.t-=dt;if(a.t<=0){A.splice(i,1);if(B&&B.estado==="lucha")estalla(est,a)}}
  if(!B||est.fin)return;const h=est.heroe,J=B.J,d=B.d,P=RTR.COMBATE.pulgada;
@@ -102,7 +103,7 @@ function paso(est,dt){const B=est.jefe,A=est.avisos;
 function prisa(est,b){const B=est.jefe;if(!B||B.estado!=="lucha"||!B.e||b===B.e)return 1;const R=B.J.villano*RTR.COMBATE.pulgada;
  return(b.x-B.e.x)*(b.x-B.e.x)+(b.y-B.e.y)*(b.y-B.e.y)<=R*R?B.J.miedo:1}
 /* para la interfaz: su barra de vida, y su línea en la lista de objetivos y en la hoja final */
-function modelo(est){const B=est.jefe;if(!B||B.estado==="oculto")return null;
+function modelo(est){const B=est.jefe;if(!B||B.estado==="oculto")return null;if(B.propio)return RTPR.modelo(est);
  return{estado:B.estado,nombre:B.J.nombre,texto:B.d.texto||"Llama al Heraldo",hp:B.e?Math.max(0,B.e.hp):0,hpMax:B.e?B.e.hpMax:1,fase:B.fase}}
-return{inicia,paso,prisa,modelo,acude};
+return{inicia,paso,prisa,modelo,acude,golpea,dentro};
 })();

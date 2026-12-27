@@ -48,7 +48,7 @@ let mC={on:false,t:0},olvT=0;
 addEventListener("psn-sonido",e=>{const S=e.detail||{};for(const k of["son","vol","mus","amb"])if(S[k]!=null)opc[k]=S[k]});
 function sonFondo(est,dt){if(typeof SON==="undefined")return;SON.combate(!est.fin&&SONE.combate(mC,est,dt));
  if((olvT+=dt)>=.2){olvT=0;SON.olvido(est.fin?0:SONE.olvido(est))}
- if(est.aldea){const v=est.aldea.rotos?Math.max(.02,est.aldea.tapa):0;SON.tapa(v);if((est.aldea.tR=(est.aldea.tR||0)-dt)<=0){est.aldea.tR=.5;RTA.tapa(v>.97?1:v)}}   /* Ceniza Mansa: el sonido vuelve con el color */
+ if(est.aldea){const v=est.aldea.rotos?Math.max(.02,est.aldea.tapa):0;SON.tapa(v);if((est.aldea.tR=(est.aldea.tR||0)-dt)<=0){est.aldea.tR=.5;RTA.tapa(v>.97?1:v)}RTA.nana(typeof RTPR!=="undefined"?RTPR.canto(est):null)}   /* Ceniza Mansa: el sonido vuelve con el color */
  if(est.brecha)SON.oleada(est.brecha.L)}
 const guarda=()=>{try{localStorage.setItem(OKEY,JSON.stringify(opc))}catch(e){}};
 const el=()=>document.getElementById("exped");
