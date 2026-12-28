@@ -11841,10 +11841,17 @@ const HC_={cw:390,ax:165,k:1.16,cuerpo:[9,10,11,12,13],dist:[15,16,17,18],car:[1
 /* la hoja de un héroe se pide al elegirlo (no todas al entrar: son casi 1 MB cada una); mientras llega, se pinta la del paladín, que siempre se carga */
 function pideFig(id){for(const q of["fig-","figp-","figi-"])trae(q+id,true)}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
+/* LA ZANCADA DE CADA HÉROE (2026-12-28, Nacho: «parece que patinan»). Cuántos píxeles de su hoja avanza el cuerpo de un dibujo del correr al
+   siguiente para que el pie que acaba de pisar se quede donde pisó. Está MEDIDO en las hojas (dónde toca el suelo el pie en el dibujo de contacto
+   y dónde en el siguiente). Antes todos llevaban el ritmo del paladín (62 px): a él le va bien, pero la clériga, el saurio o el bardo dan pasos
+   la mitad de largos y recorrían el doble de lo que sus piernas decían. CAD_MAX: con el paso muy corto las piernas irían a más de 15 dibujos por
+   segundo a toda carrera, que con cuatro dibujos es un parpadeo; ahí se queda en 15 y patina un poco (un quinto de lo de antes). */
+const ZAN={paladin:64,demonio:65,forjado:70,rata:59,orco:47.5,mago:48,elfa:47,druida:43,brujo:43,cuervo:35,enana:32,saurio:32,orwen:50},CAD_MAX=15;
+const zancadaDe=(id,esc)=>Math.max((ZAN[id]||62)*TAM.heroe*HC_.k/(CH*.8)*(esc||1),RTR.HEROE.vel/CAD_MAX);   /* unidades que avanza por cada dibujo */
 /* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
 function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
  if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);di(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
- const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
+ const esp=h.dEsp||0,anda=h.mov>.25,RH=RTR.HEROE,zu=zancadaDe(id,esc),paso=Math.floor(h.fase/(RH.zancada*zu)),F=FIG[id],ef=F.ef;let col,capa=0;   /* zu: unidades por dibujo. h.fase crece RH.zancada por unidad recorrida */
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
  else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
@@ -12172,7 +12179,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
 function memoria(){let n=0,px=0;for(const k in I){const im=I[k];if(im){n++;px+=(im.naturalWidth||im.width||0)*(im.naturalHeight||im.height||0)}}
  for(const T of [SIL,CLARO])for(const k in T){const o=T[k];if(o&&o.width)px+=o.width*o.height}
  return{imagenes:n,mb:Math.round(px*4/1048576),suelo:Object.assign({},GN)}}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,memoria,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,memoria,ZAN,zancadaDe,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
  figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG};
 })();
