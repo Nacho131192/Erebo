@@ -261,6 +261,43 @@ html.lock{overflow:hidden}
 #hub .hbFl:hover,#hub .hbFl:focus-visible{color:#f3dc9a;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
 #hub.hbPuerta .hbFl{display:none}
 
+/* ---------- CINCO SITIOS QUE SE ABREN POCO A POCO (2026-12-27, pueblo.js; docs/pueblo.md) ---------- */
+#hub .hbPin[hidden],#hub .hbGl[hidden]{display:none}
+/* cerrado: apagado, con cuándo se abre */
+#hub .hbPin.cerrado .hbMd{background:rgba(18,20,30,.82);box-shadow:inset 0 0 0 1.5px rgba(160,160,170,.45);filter:grayscale(1)}
+#hub .hbPin.cerrado svg{stroke:#8d8f9c}
+#hub .hbPin.cerrado .hbN{color:#a9abb8}
+#hub .hbPin.cerrado .hbT{display:block;opacity:1;color:#c9cbd6;font-style:italic}
+#hub .hbPin.cerrado:hover .hbMd,#hub .hbPin.cerrado:focus-visible .hbMd{transform:none;box-shadow:inset 0 0 0 1.5px rgba(200,200,210,.7)}
+/* recién abierto: late, con su lacre */
+#hub .hbLacre{display:none;position:absolute;left:calc(50% + 12px);top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0503d,#9c1f1a 70%);box-shadow:0 0 0 2px rgba(7,9,16,.9),0 0 10px rgba(224,80,61,.8)}
+#hub .hbPin.nuevo .hbLacre{display:block}
+#hub .hbPin.nuevo .hbMd{animation:hbNuevo 1.8s ease-in-out infinite}
+@keyframes hbNuevo{0%,100%{box-shadow:inset 0 0 0 2px #f8e6b0,0 0 0 3px rgba(6,7,12,.55),0 0 10px rgba(255,207,115,.5)}50%{box-shadow:inset 0 0 0 2px #f8e6b0,0 0 0 3px rgba(6,7,12,.55),0 0 30px rgba(255,207,115,.95)}}
+/* la nota clavada en la lámina */
+#hub .hbHoy{position:absolute;z-index:5;right:calc(22px + env(safe-area-inset-right,0px));top:calc(var(--cab) + env(safe-area-inset-top,0px) + 20px);width:min(400px,calc(100vw - 44px));padding:16px 18px 10px;border-radius:3px;
+ background:linear-gradient(#f1e3c2,#e3cfa3);color:#2b1d12;box-shadow:0 0 0 1px rgba(60,38,18,.45),0 16px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2);rotate:.4deg;animation:hbHoyE .45s cubic-bezier(.2,.9,.3,1)}
+#hub .hbHoy[hidden]{display:none}
+@keyframes hbHoyE{from{opacity:0;translate:0 -14px}}
+#hub .hbHoy h2{margin:0 34px 8px 0;font:600 13.5px/1 Cinzel,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#5c4630}
+:where(#hub .hbHoy) button{all:unset;box-sizing:border-box;cursor:pointer}
+#hub .hbHoy button:focus-visible{outline:2px solid #8a2230;outline-offset:2px}
+#hub .hbHoyX{position:absolute;right:6px;top:4px;width:34px;height:34px;display:grid;place-items:center;font:400 16px/1 Cinzel,Georgia,serif;color:#5c4630}
+#hub .hbHoyX:hover{color:#8a2230}
+#hub .hbHoyF{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px dashed rgba(60,38,18,.35)}
+#hub .hbHoyM{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#8a2230;box-shadow:inset 0 0 0 2px rgba(255,236,190,.25),0 2px 5px rgba(0,0,0,.35)}
+#hub .hbHoyM svg{width:22px;height:22px;fill:none;stroke:#fbeed2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#hub .hbHoyT{display:flex;flex-direction:column;gap:3px}
+#hub .hbHoyT b{font:700 16px/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+#hub .hbHoyT i{font:italic 15.5px/1.25 "IM Fell English",Georgia,serif;color:#4b3a24}
+#hub .hbHoyI{font:700 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#8a2230}
+#hub .hbHoyF:hover .hbHoyT b{color:#8a2230}
+#hub.hbPuerta .hbHoy{display:none}
+@media (max-height:520px){#hub .hbHoy{top:calc(var(--cab) + 8px);right:10px;width:min(360px,calc(100vw - 20px));padding:10px 14px 4px;max-height:calc(100% - var(--cab) - 16px);overflow:auto}#hub .hbHoy h2{margin-bottom:4px}#hub .hbHoyF{padding:6px 0;grid-template-columns:36px 1fr auto;gap:10px}#hub .hbHoyM{width:36px;height:36px}#hub .hbHoyT b{font-size:14px}#hub .hbHoyT i{font-size:14px}}
+@media (prefers-reduced-motion:reduce){#hub .hbPin.nuevo .hbMd,#hub .hbHoy{animation:none}}
+/* en un teléfono: bajo cada sello, solo su nombre; lo cerrado sí dice cuándo se abre */
+@media (max-height:520px){#hub .hbPin:not(.cerrado) .hbT{display:none}#hub .hbPin.cerrado .hbT{font-size:15.5px}}
+
 /* ---------- La Taberna de Varek's Hold (taberna.js) ---------- */
 #tab{position:fixed;inset:0;overflow:hidden;background:#06070c;--tbs:1}
 #tab[hidden]{display:none}
@@ -2181,50 +2218,128 @@ html.lock{overflow:hidden}
 @keyframes esSella{to{opacity:1;transform:scale(1) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){#estreno,#intro,#estreno .esTitulo{animation:none}#exped.enPatrulla .exCv{transition:none}#estreno .esPortIm{animation:none}#estreno .esCarta,#estreno .esBtn{transition:none}#estreno .esP.firmado .esCarta.sel .esLacre{animation:none;opacity:1;transform:rotate(-8deg)}}
 
-/* ---------- LA CABECERA DE LA COMPAÑÍA Y EL MENÚ (2026-12-27). Lógica: cabecera.js y compania.js · diseño: docs/pueblo.md ---------- */
-.cia{position:absolute;z-index:6;right:calc(16px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;font-family:var(--disp);color:#efe3c6}
-:where(.cia) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cia button:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
-.ciaBolsa{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font-weight:600;font-size:16px;letter-spacing:.04em;transition:box-shadow .2s}
+/* ---------- LA BARRA DEL PUEBLO, LA CINTA Y EL MENÚ (2026-12-27). Lógica: cabecera.js, pueblo.js y compania.js · diseño: docs/pueblo.md ---------- */
+/* lo que ocupan: --cab, la barra de arriba · --pie, la cinta (en el mapa no hay). cabecera.js las mide para ajustar cada lámina al hueco */
+#hub,#tab,#tienda,#bar,#herreria,#puerto,#muro,#filo{--cab:56px;--pie:64px}
+#hub{--pie:0px}
+@media (max-height:520px){#hub,#tab,#tienda,#bar,#herreria,#puerto,#muro,#filo{--cab:44px;--pie:50px}#hub{--pie:0px}}
+.cia{position:absolute;z-index:6;left:0;right:0;top:0;height:calc(var(--cab) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;
+ padding:env(safe-area-inset-top,0px) calc(16px + env(safe-area-inset-right,0px)) 0 calc(20px + env(safe-area-inset-left,0px));
+ background:linear-gradient(rgba(7,9,16,.96),rgba(7,9,16,.9));box-shadow:0 1px 0 rgba(201,166,94,.5),0 8px 22px rgba(0,0,0,.45);font-family:var(--disp);color:#efe3c6}
+:where(.cia,.cinta) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cia button:focus-visible,.cinta button:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
+.ciaHueco,.ciHueco{flex:1}
+/* dónde estás, y por dónde se vuelve al mapa */
+.cia .ciaSitio{display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:3px;min-width:0;flex:0 1 auto;margin-right:8px;padding-right:6px}
+.ciaSitio p{margin:0;display:flex;align-items:center;gap:3px;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#c7b68f;white-space:nowrap;transition:color .15s}
+.ciaSitio p svg{width:11px;height:11px;margin-left:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ciaSube:hover p{color:#f3dc9a}
+.ciaSitio h1{margin:0;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* las salas del sitio */
+.ciaSalas{display:flex;align-items:center;gap:4px;margin-left:10px;padding-left:16px;border-left:1px solid rgba(201,166,94,.35);min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.ciaSalas::-webkit-scrollbar{display:none}.ciaSalas button{flex:none}
+.ciaBolsa,.ciaHeroe,.ciaMenu{flex:none}
+.ciaSalas button{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:30px;font:600 13.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#bfae88;white-space:nowrap;transition:color .15s,box-shadow .15s,background .15s}
+.ciaSalas button:hover{color:#efe3c6}
+.ciaSalas [aria-selected="true"]{color:#f3dc9a;background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaSalas .ciaBrecha{color:#f3dc9a;box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaSalas .ciaBrecha:hover{background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+.ciaBrecha svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciaSalas .ciLacre{position:static;margin-left:-2px}
+/* la bolsa, el héroe y el menú */
+.ciaBolsa{display:flex;align-items:center;gap:14px;height:40px;padding:0 12px;border-radius:30px;font-weight:600;font-size:16px;letter-spacing:.04em;transition:box-shadow .2s,background .2s}
 .ciaBolsa span{display:flex;align-items:center;gap:6px}
 .ciaBolsa svg{width:20px;height:20px;flex:none}
 .ciaBolsa svg,.ciaBolsaP svg{filter:drop-shadow(0 0 1px rgba(255,232,186,.6))}   /* un filo claro: el contorno de tinta de la Herrería no se ve sobre lo oscuro */
 .ciaBolsa .ciaOro b{font-size:18px}
-.ciaHeroe{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 3px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);transition:box-shadow .2s}
-.ciaBolsa:hover,.ciaBolsa[aria-expanded="true"],.ciaHeroe:not([disabled]):hover,.ciaMenu:hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+.ciaHeroe{display:flex;align-items:center;gap:9px;height:42px;padding:0 14px 0 3px;border-radius:30px;background:rgba(236,220,185,.06);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);transition:box-shadow .2s}
+.ciaBolsa:hover,.ciaBolsa[aria-expanded="true"]{background:rgba(236,220,185,.08);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaHeroe:not([disabled]):hover,.ciaMenu:hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
 .ciaHeroe[disabled]{cursor:default}
-.ciaHeroe img,.ciaLista img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#d8c7a0;flex:none}
+.ciaHeroe img,.ciaLista img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#d8c7a0;flex:none}
 .ciaHeroe span,.ciaLista span{display:flex;flex-direction:column;line-height:1.05}
 .ciaHeroe b,.ciaLista b{font-weight:600;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase}
 .ciaHeroe i,.ciaLista i{font:italic 13px "IM Fell English",Georgia,serif;color:#cdbb92;margin-top:2px}
 .ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:12px;margin-left:2px}
-.ciaMenu{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
+.ciaMenu{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
 .ciaMenu:hover{color:#fff3cf}
 .ciaMenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-.ciaLista,.ciaBolsaP{position:absolute;top:52px;min-width:250px;padding:10px;border-radius:6px;background:rgba(10,13,24,.96);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px}
-.ciaLista{right:54px}
+.ciaLista,.ciaBolsaP{position:absolute;top:calc(100% + 6px);min-width:250px;padding:10px;border-radius:6px;background:rgba(10,13,24,.97);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px}
+.ciaLista{right:calc(70px + env(safe-area-inset-right,0px))}
 .ciaLista p,.ciaBolsaP p{margin:2px 6px 6px;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#cdbb92}
 .ciaLista button{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:30px}
 .ciaLista button:hover{background:rgba(236,220,185,.1)}
 .ciaLista button[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--pgold);background:rgba(236,220,185,.08)}
 /* la bolsa, abierta: cada cosa con su nombre */
-.ciaBolsaP{left:0;width:286px;padding:12px 14px}
+.ciaBolsaP{right:calc(126px + env(safe-area-inset-right,0px));width:286px;padding:12px 14px}
 .ciaBolsaP p{margin:0 0 6px}
 .ciaBolsaP div{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(201,166,94,.2)}
 .ciaBolsaP svg{width:22px;height:22px}
 .ciaBolsaP span{font:600 14px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
 .ciaBolsaP b{font:600 18px/1 var(--disp);font-variant-numeric:tabular-nums}
 .ciaBolsaP small{margin-top:6px;padding-top:8px;border-top:1px solid rgba(201,166,94,.2);font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:#cdbb92}
-/* lo que la cabecera sustituye: la campana del mapa y el «Entrar» de la Posada, que ahora están en el menú */
-#hub .hbCamp,#hub .hbSonP,#tab .tbCta{display:none!important}
-/* con el pergamino de la Puerta delante, solo la bolsa */
-#hub.hbPuerta .ciaHeroe,#hub.hbPuerta .ciaMenu{display:none}
+/* un aviso corto, bajo la barra */
+.ciaAviso{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% -8px;margin:0;max-width:min(560px,88vw);padding:10px 20px;border-radius:30px;background:rgba(10,13,24,.95);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 10px 26px rgba(0,0,0,.5);
+ font:italic 17px/1.3 "IM Fell English",Georgia,serif;color:#efe3c6;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.ciaAviso.on{opacity:1;translate:-50% 0}
+/* el lacre: aquí hay algo nuevo */
+.ciLacre{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0503d,#9c1f1a 70%);box-shadow:0 0 0 2px rgba(7,9,16,.9),0 0 8px rgba(224,80,61,.7)}
+
+/* ---------- LA CINTA: los sitios abiertos y «Cruzar la Puerta» ---------- */
+.cinta{position:absolute;z-index:6;left:0;right:0;bottom:0;height:calc(var(--pie) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;
+ padding:0 calc(16px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(14px + env(safe-area-inset-left,0px));
+ background:linear-gradient(rgba(7,9,16,.9),rgba(7,9,16,.97));box-shadow:0 -1px 0 rgba(201,166,94,.5),0 -8px 22px rgba(0,0,0,.45);font-family:var(--disp);color:#efe3c6}
+.ciMapa{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#bfae88;margin-right:6px;transition:color .15s,box-shadow .15s}
+.ciMapa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciMapa:hover{color:#f3dc9a;box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciSitio{display:flex;align-items:center;gap:11px;height:50px;padding:0 20px 0 6px;border-radius:40px;color:#cdbb92;min-width:0;flex:0 1 auto;transition:color .15s,background .15s,box-shadow .15s}
+.ciMapa,.ciPuerta{flex:none}.ciSitio b{overflow:hidden;text-overflow:ellipsis}
+.ciMd{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,13,24,.9);box-shadow:inset 0 0 0 1.5px rgba(201,166,94,.75);flex:none;transition:box-shadow .15s,background .15s}
+.ciMd svg{width:20px;height:20px;fill:none;stroke:#e9cf8f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciSitio b{font:600 14.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ciSitio:hover{color:#f3dc9a}.ciSitio:hover .ciMd{box-shadow:inset 0 0 0 1.5px #f8e6b0,0 0 14px rgba(255,207,115,.45)}
+.ciSitio[aria-current]{color:#f3dc9a;background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6);cursor:default}
+.ciSitio[aria-current] .ciMd{background:#e2c57f;box-shadow:none}.ciSitio[aria-current] .ciMd svg{stroke:#1b130b}
+.ciPuerta{display:grid;place-items:center;height:48px;padding:0 30px;margin-left:10px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;color:#2b1d12;font:700 15.5px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));transition:filter .15s,scale .15s}
+.ciPuerta:hover,.cinta .ciPuerta:focus-visible{outline:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)) drop-shadow(0 0 7px rgba(255,214,120,.75)) brightness(1.08);scale:1.03}
+
+/* ---------- lo que la barra y la cinta sustituyen o desplazan en cada sitio ---------- */
+/* fuera: los rótulos y los «‹ El Pie del Muro» de cada vista, la campana del mapa y el «Entrar» de la Posada (ahora, en la barra y en el menú) */
+#hub .hbBrand,#hub .hbCamp,#hub .hbSonP,#tab .tbCta,#tab .tbBrand,#tab .tbBack,#tienda .tdBrand,#tienda .tdBack,#bar .bmBrand,#bar .bmBack:not(.bmCron),#herreria .hrBack,#puerto .puBack,#muro .muBack,#filo .fiBack{display:none!important}
+/* arriba: lo que colgaba del borde baja lo que ocupa la barra */
+#bar .bmCron{top:calc(var(--cab) + env(safe-area-inset-top,0px) + 12px)}
+#herreria .hrToast{top:calc(var(--cab) + env(safe-area-inset-top,0px) + 12px)}
+/* abajo: las cartelas de quien habla y lo que iba pegado al borde suben lo que ocupa la cinta */
+#tienda .tdBoc,#bar .bmBoc,#herreria .hrBoc,#puerto .puBoc,#filo .fiBoc,#muro .muDi{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 12px)}
+#tab .tbParty{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 12px)}
+#tab .tbToast{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 14px)}
 @media (max-height:520px),(max-width:720px){
- .cia{gap:6px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
- .ciaBolsa{height:36px;padding:0 12px;gap:10px;font-size:14px}.ciaBolsa .ciaOro b{font-size:15px}.ciaBolsa svg{width:17px;height:17px}
+ .cia{gap:6px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(8px + env(safe-area-inset-right,0px))}
+ .ciaSitio{gap:2px;margin-right:2px}.ciaSitio h1{font-size:18px}
+ .ciaSalas{margin-left:4px;padding-left:8px;gap:2px}.ciaSalas button{height:32px;padding:0 10px;font-size:13px;letter-spacing:.06em}
+ .ciaBolsa{height:36px;padding:0 8px;gap:9px;font-size:14px}.ciaBolsa .ciaOro b{font-size:15px}.ciaBolsa svg{width:17px;height:17px}.ciaBolsa span{gap:4px}
  .ciaHeroe{height:36px;padding:0 3px}.ciaHeroe img{width:30px;height:30px}.ciaHeroe span,.ciaHeroe u{display:none}
- .ciaMenu{width:36px;height:36px}.ciaMenu svg{width:21px;height:21px}.ciaLista{right:42px;top:42px}
- .ciaBolsaP{left:auto;right:0;top:42px;padding:8px 12px}.ciaBolsaP div{padding:4px 0}.ciaBolsaP small{font-size:13px;margin-top:2px;padding-top:6px}
+ .ciaMenu{width:36px;height:36px}.ciaMenu svg{width:21px;height:21px}.ciaLista{right:calc(46px + env(safe-area-inset-right,0px))}
+ .ciaBolsaP{right:calc(8px + env(safe-area-inset-right,0px));padding:8px 12px}.ciaBolsaP div{padding:4px 0}.ciaBolsaP small{font-size:13px;margin-top:2px;padding-top:6px}
+ .ciaAviso{font-size:15px;padding:8px 16px}
+ .cinta{gap:2px;padding-left:calc(8px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+ .ciMapa{width:38px;height:38px;margin-right:2px}.ciSitio{height:40px;gap:8px;padding:0 12px 0 4px}.ciMd{width:32px;height:32px}.ciMd svg{width:17px;height:17px}
+ .ciSitio b{font-size:13px;letter-spacing:.08em}
+ .ciPuerta{height:40px;padding:0 20px;font-size:13.5px;letter-spacing:.1em;margin-left:4px}
+ #tab .tbToast{bottom:calc(var(--pie) + 6px);left:calc(10px + env(safe-area-inset-left,0px));transform:translate(0,12px);max-width:calc(100% - 320px);padding:8px 14px;font-size:15px}#tab .tbToast.on{transform:none}#tab .tbParty{bottom:calc(var(--pie) + 6px)}
+ #tienda .tdBoc,#bar .bmBoc,#herreria .hrBoc,#puerto .puBoc,#filo .fiBoc,#muro .muDi{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 6px)}
+}
+/* cuando no cabe todo (2026-12-27, repaso del responsive): en la cinta solo lleva nombre el sitio en el que estás; en la barra, el héroe se queda en
+   su retrato y, más estrecho aún, la bolsa en el oro (al pulsarla se abre entera) */
+@media (max-width:1100px){.ciSitio:not([aria-current]) b{display:none}.ciSitio:not([aria-current]){padding-right:4px}}
+@media (max-width:1000px){.ciaHeroe{padding:0 3px}.ciaHeroe span,.ciaHeroe u{display:none}}
+@media (max-width:760px){.ciaSitio p{letter-spacing:.1em}.ciaBolsa span:not(.ciaOro){display:none}}
+@media (max-width:560px){.ciaSitio h1{font-size:17px}.ciaSalas{margin-left:2px;padding-left:6px}.ciaSalas button{padding:0 9px;letter-spacing:.04em}.ciPuerta{padding:0 16px;letter-spacing:.08em}}
+/* teléfonos muy bajos (un Android pequeño tumbado, con la barra del navegador a la vista: 300-340 px de alto): el menú, más apretado y con la lista que se desplaza */
+@media (max-height:340px){
+ .mnHoja{height:min(366px,98dvh)}.mnCab{padding-top:8px}.mnCab::after{display:none}
+ .mnLista{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding-top:4px}.mnLista button{padding:6px 0}.mnLista .mnSeguir{height:36px;margin:2px 0}
+ .mnPie{padding:2px 12px 6px}.mnCuerpo{padding:10px 40px 8px 20px}
 }
 
 /* ---------- EL MENÚ: «tinta sobre la noche» (elegido por Nacho el 27-12-2026). Sin papel: letras claras sobre la pintura oscurecida ---------- */
@@ -2427,6 +2542,78 @@ html{scrollbar-gutter:auto}
 #exped .rtAyuda{padding:7px 20px 8px;background:rgba(236,223,194,.9);border-radius:14px 5px 16px 6px/6px 15px 5px 14px}
 /* la semilla de la expedición, que antes estaba en la hoja de la Puerta (arranque, 2026-12-27) */
 #exped .rtSem{margin:calc(var(--u)*.6) 0 0;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.2);opacity:.62}
+
+/* 2026-12-27 (rendimiento en teléfonos): los velos desenfocados cuestan mucho en un móvil (hay que desenfocar la pantalla entera cada vez que algo
+   se mueve debajo, y las láminas tienen fuegos que laten) y sobre un velo ya oscuro casi no se notan: con el dedo, sin desenfoque */
+@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,#hc .veil,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* ---------- REPASO DEL RESPONSIVE (2026-12-27, a petición de Nacho; se midieron 33 pantallas en 19 tamaños) ---------- */
+@media (max-height:520px){
+ /* LA HOJA DE LA PUERTA Y LA DE LA BRECHA. Era una hoja de pie encogida entera hasta caber en el alto del teléfono: letras de 5 a 7 px y «Cruzar la
+    Puerta» de 19 px de alto. En un teléfono tumbado la hoja se tumba también: ancha, con letra de 13 px, los héroes en fila y los botones grandes */
+ #exped .ruPerg{width:min(96%,720px);height:96%;aspect-ratio:auto;font-size:11.6px;container-type:size}
+ #exped .ruPerg>img{display:none}
+ #exped .ruPerg::before{content:"";position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;translate:-50% -50%;rotate:90deg;background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;pointer-events:none}
+ #exped .ruPergIn{inset:9% 7% 9%;overflow-y:auto;scrollbar-width:thin}
+ #exped .ruPergIn h4{font-size:1.5em}
+ #exped .ruPergIn .ruFila b,#exped .ruPergIn .ruHer i,#exped .ruPergIn .ruHer small,#exped .brNota,#exped .brParte,#exped .brOrdL{font-size:1em}
+ #exped .ruPergIn .ruNada,#exped .ruPergIn .ruLetra{font-size:1em!important}
+ #exped .ruEncargo{font-size:1.1em;margin:.2em 0 0}
+ #exped .ruFilas{flex:none;margin-top:.2em}#exped .ruPergIn .ruFila{padding:.16em 0}
+ #exped .ruHeroes{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 1em;overflow:visible;margin-top:.3em}
+ #exped .ruHer{flex:1 1 28%;max-width:36%;padding:.5em .3em .9em}#exped .ruHer+.ruHer{border-top:0}#exped .ruHer b{font-size:1.2em}
+ #exped .ruPie{flex-direction:row;justify-content:center;align-items:center;gap:.4em 1.6em;flex-wrap:wrap;margin-top:auto;padding-top:.5em}
+ #exped .ruPie .ruBtn{font-size:1.05em;padding:.85em 2.2em}#exped .ruTinta{padding:.55em .6em .75em}
+ /* LA POSADA: las placas de la mesa encogían con la lámina (el nombre a 8 px y «Punto de habilidad» a 6). Ahora no bajan de 13 px: el nombre solo
+    y, encima, «Punto» en vez de la frase entera, que no cabía entre dos héroes */
+ #tab .tbPlate{min-width:0;padding:4px 10px 5px}
+ #tab .tbPlate i{display:none}
+ /* y lo que comparte el borde de abajo con las placas se aparta: el aviso sube bajo la barra y el contador pierde su rótulo */
+ #tab .tbToast{top:calc(var(--cab,44px) + 8px);bottom:auto!important;left:50%!important;transform:translate(-50%,-10px)!important;max-width:min(560px,86vw)!important}
+ #tab .tbToast.on{transform:translate(-50%,0)!important}
+ #tab .tbParty>span:first-child{display:none}#tab .tbParty{padding:6px 12px;gap:10px}
+ #tab .tbPlate.v b{font-size:16px}
+ #tab .tbPlate em.tbUpB{font-size:0;padding:4px 10px}#tab .tbPlate em.tbUpB::after{content:"Punto";font:600 16px/1 Cinzel,Georgia,serif;letter-spacing:.06em}
+ #tab .tbPlate em.tbMar{font-size:16px}
+ /* EL COMBATE: los rótulos de los encargos, a 13 px (antes 10) */
+ #exped .rtObj h3{font-size:13px}
+}
+
+/* las placas de la Posada, en cualquier pantalla en la que la lámina encoja (una tableta, un portátil pequeño): no bajan de 0,8 de su tamaño */
+#tab .tbPlate{transform:translateX(-50%) scale(max(1,calc(.8/var(--tbe,1))));transform-origin:50% 0}
+/* la hoja de la Puerta y la de la Brecha en pantallas medianas (tabletas, portátiles: de 521 a 900 px de alto): la letra, un 30 % mayor en la misma hoja
+   (a 1280 × 720 pasaba de 10,4 px a 13,5; lo que no quepa se desplaza dentro de su lista, como ya hacía) */
+@media (min-height:521px) and (max-height:900px){#exped .ruPerg{font-size:1.3em;height:40.8em}}
+
+/* LA HOJA DE PAUSA en un teléfono tumbado (repaso del responsive, 2026-12-27): era la hoja de pie encogida, con «Abandonar la misión» de 21 px de alto
+   pegado a «Seguir». Se tumba como la de la Puerta: a la izquierda los tres botones, grandes; a la derecha el combate y el sonido */
+@media (max-height:520px){
+ #exped .rtVelo[data-modo="pausa"] .rtHoja{width:min(94%,640px);height:94%;aspect-ratio:auto;container-type:size}
+ #exped .rtVelo[data-modo="pausa"] .rtHoja>img{display:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHoja::before{content:"";position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;translate:-50% -50%;rotate:90deg;background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;pointer-events:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn{inset:9% 8% 9%;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;align-content:safe center;align-items:center;justify-items:center;gap:4px 20px;overflow-y:auto;scrollbar-width:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2{grid-area:1/1/2/3;font-size:22px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2::after{height:5px;margin-top:4px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn .rtPM{grid-area:2/1/3/3;margin:0;font-size:13px}
+ #exped .rtVelo[data-modo="pausa"] .rtLink{grid-column:1;font-size:17px;padding:10px 18px 14px;min-width:60%;text-align:center}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn>:not(h2):not(.rtPM):not(.rtLink):not(small){grid-column:2}
+ #exped .rtVelo[data-modo="pausa"] .rtVols{margin:0}
+ #exped .rtVelo[data-modo="pausa"] .rtEl{font-size:15px;padding:9px 4px 10px}
+ #exped .rtVelo[data-modo="pausa"] .rtCas{font-size:16px;padding:8px 6px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF{font-size:14px;gap:10px;min-height:30px}#exped .rtVelo[data-modo="pausa"] .rtVol{width:130px;height:26px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF span{min-width:76px;text-align:right}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn small{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.25;max-width:100%}
+ /* el libro de la vigilia: sus cintas, con sitio para el dedo */
+ #libroV .lbCinta{padding:7px 4px}
+}
+@media (max-height:340px){
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn{inset:5% 7% 5%;gap:0 16px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2{font-size:17px}#exped .rtVelo[data-modo="pausa"] .rtHojaIn .rtPM{display:none}
+ #exped .rtVelo[data-modo="pausa"] .rtLink{padding:8px 18px 12px}
+ #exped .rtVelo[data-modo="pausa"] .rtEl{padding:6px 4px 7px}#exped .rtVelo[data-modo="pausa"] .rtCas{padding:5px 6px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF{min-height:21px}#exped .rtVelo[data-modo="pausa"] .rtVol{height:21px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn small{font-size:12.5px;margin:0;line-height:1.15}
+}
 
 </style>
 
@@ -2799,7 +2986,7 @@ const etapa=n=>{let i=0;for(let k=0;k<ETAPAS.length;k++)if(n>=ETAPAS[k].desde)i=
 function nuevo(){return{v:1,ceniza:0,fort:{},prov:{},ador:{},usa:{},
  libro:{heroes:{},mejores:[],partes:{},ordenes:[],trofeos:{},memorial:[],dias:[],
   cronica:{acum:0,vigilias:0,bajas:0,heraldos:0,seg:0,ceniza:0,ordenes:0,etapas:{}}},
- pendiente:{trofeos:[],etapa:0},campana:null,bolsa:null}}   /* bolsa (2026-12-27): el oro y los materiales de la compañía (compania.js) */
+ pendiente:{trofeos:[],etapa:0},campana:null,bolsa:null,pueblo:null}}   /* pueblo (2026-12-27): qué sitios están abiertos (pueblo.js) */   /* bolsa (2026-12-27): el oro y los materiales de la compañía (compania.js) */
 /* lee lo guardado (o el libro viejo de la Brecha, «psn-brecha-v1»: {heroes, mejores}) y lo completa sin perder nada */
 function lee(x,viejo){const C=nuevo();const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null;
  if(o){for(const k of["ceniza"])C[k]=Math.max(0,Math.floor(+o[k]||0));for(const k of["fort","prov","ador","usa"])if(o[k]&&typeof o[k]==="object")C[k]=Object.assign({},o[k]);
@@ -2809,7 +2996,8 @@ function lee(x,viejo){const C=nuevo();const o=x&&typeof x==="object"&&!Array.isA
   if(o.pendiente)C.pendiente={trofeos:Array.isArray(o.pendiente.trofeos)?o.pendiente.trofeos.slice():[],etapa:+o.pendiente.etapa||0};
   /* la campaña por la Puerta (2026-12-12): el avance de la compañía viaja dentro de la vigilia; campana.js (CAMP.lee) la completa */
   if(o.campana&&typeof o.campana==="object"&&!Array.isArray(o.campana))C.campana=JSON.parse(JSON.stringify(o.campana));
-  if(o.bolsa&&typeof o.bolsa==="object"&&!Array.isArray(o.bolsa))C.bolsa=JSON.parse(JSON.stringify(o.bolsa))}
+  if(o.bolsa&&typeof o.bolsa==="object"&&!Array.isArray(o.bolsa))C.bolsa=JSON.parse(JSON.stringify(o.bolsa));
+  if(o.pueblo&&typeof o.pueblo==="object"&&!Array.isArray(o.pueblo))C.pueblo=JSON.parse(JSON.stringify(o.pueblo))}
  if(viejo&&typeof viejo==="object"){if(viejo.heroes&&typeof viejo.heroes==="object")for(const k in viejo.heroes)if(!C.libro.heroes[k])C.libro.heroes[k]=viejo.heroes[k];
   if(Array.isArray(viejo.mejores)&&!C.libro.mejores.length)C.libro.mejores=viejo.mejores.slice()}
  return C}
@@ -2984,7 +3172,9 @@ async function bajar(){const sb=NUBE.cliente();listo=false;
  const r=await sb.from("vigilias").select("datos").eq("jugador",uid).maybeSingle();
  if(r.error){estado="No se pudo cargar la vigilia de tu cuenta. Sigue la del navegador.";avisa();return}
  /* la campaña (2026-12-12): no se pierde el avance de ninguno de los dos; manda el mayor y se juntan las cinemáticas vistas */
- if(r.data&&r.data.datos){const loc=C.campana,locB=C.bolsa;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+ if(r.data&&r.data.datos){const loc=C.campana,locB=C.bolsa,locP=C.pueblo;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+  /* los sitios abiertos del pueblo (2026-12-27, pueblo.js): se juntan; lo abierto no se cierra */
+  if(typeof PUEBLO!=="undefined"&&(locP||C.pueblo)){const m=PUEBLO.mezcla(locP,C.pueblo);if(JSON.stringify(m)!==JSON.stringify(C.pueblo)){C.pueblo=m;ultimo=""}}
   /* la bolsa de la compañía (2026-12-27): manda la de la cuenta, si la tiene (compania.js) */
   if(typeof CIA!=="undefined"&&(locB||C.bolsa)){const m=CIA.mezcla(locB,C.bolsa);if(JSON.stringify(m)!==JSON.stringify(C.bolsa)){C.bolsa=m;ultimo=""}}
   if(typeof CAMP!=="undefined"&&(loc||C.campana)){const m=CAMP.mezcla(loc,C.campana);if(JSON.stringify(m)!==JSON.stringify(C.campana)){C.campana=m;ultimo=""}}
@@ -3227,6 +3417,73 @@ function activa(h){if(!h||!h.fig||h.fig===act)return;act=h.fig;try{if(typeof loc
 return{MAT,bolsa,ata,deNube,mezcla,limpia,guarda,alDia,activo,activa,atado,on:f=>subs.push(f)};
 })();
 
+/* EL PUEBLO: CINCO SITIOS QUE SE ABREN POCO A POCO (2026-12-27, paso 2 del pueblo). Diseño y decisiones de Nacho: docs/pueblo.md.
+   Solo las REGLAS, sin canvas ni DOM (lo prueba tools/prueba-pueblo.mjs). Lo que se ve lo pintan cabecera.js (la barra de arriba y la cinta) y hub.js (el mapa).
+   CINCO SITIOS (decisión 1A): la Puerta, la Posada, el Mercado, el Filo y el Muro. Lo demás no desaparece, se muda dentro:
+     · la Taberna es la planta baja de la Posada (bar.js) · la Herrería es un puesto más del Mercado (herreria.js) · a la Brecha se baja desde el Muro (brecha.js)
+     · el Puerto espera a que haya más misiones: solo se ve mientras algún héroe siga en el mar o tenga su barco en el muelle, para que nadie se quede fuera.
+   SE ABRE POCO A POCO (decisión 6B de la maqueta del arranque, docs/arranque.md): al principio, la Puerta y la Posada. Al volver de la misión 1,
+   el Mercado (con su fragua). Tras la 2, el Filo y la taberna. El Muro (con la Brecha), tras la 3; mientras la 3 no esté escrita, tras la última que haya.
+   QUIEN YA TENÍA PARTIDA LO CONSERVA TODO ABIERTO: una partida que ya existía antes de este cambio (alDia), o una compañía con camino hecho
+   (un héroe de nivel 5 o más, o crónica en el libro del Muro), lo tiene todo.
+   Lo abierto no se vuelve a cerrar nunca: se apunta en la vigilia (psn-vigilia-v1 y la cuenta) y, entre el navegador y la cuenta, se junta.
+   Estado: {ab:{llave:1}, vis:{llave:1}, dicho:{llave:1}} · ab = abierto · vis = ya se ha entrado (apaga el lacre) · dicho = ya se anunció la apertura.
+   API: PUEBLO.SITIOS · LLAVES · nuevo() · lee(x) · mezcla(a,b) · pon(P,datos) → llaves recién abiertas · alDia(P) · abierto(P,llave) · nuevoEn(P,llave)
+        entra(P,llave) · anuncia(P) → llaves por anunciar · sitioDe(vista) · llaveDe(vista) · cuando(llave,nMisiones) · LINEA · get() · guarda() */
+const PUEBLO=(()=>{
+/* los cinco, en el orden de la cinta. vistas: las pantallas que tiene dentro (la primera es por la que se entra). llave: lo que hay que tener abierto */
+const SITIOS=[
+ {id:"puerta",n:"La Puerta",corto:"Puerta",vistas:["exped"]},
+ {id:"posada",n:"La Posada",corto:"Posada",vistas:["tab","bar"],salas:[{v:"tab",n:"La mesa larga"},{v:"bar",n:"La taberna",llave:"taberna"}]},
+ {id:"mercado",n:"El Mercado",corto:"Mercado",titulo:"El Mercado Mayor",vistas:["tienda","herreria"],llave:"mercado",salas:[{v:"tienda",n:"Los puestos"},{v:"herreria",n:"La fragua"}]},
+ {id:"filo",n:"El Filo",corto:"Filo",vistas:["filo"],llave:"filo"},
+ {id:"muro",n:"El Muro",corto:"Muro",vistas:["muro"],llave:"muro"}];
+const PUERTO={id:"puerto",n:"El Puerto",corto:"Puerto",vistas:["puerto"]};   /* fuera de los cinco: solo mientras haya barcos */
+const LLAVES=["mercado","filo","taberna","muro"];
+/* lo que dice el pueblo al abrirse cada cosa: para qué sirve */
+const LINEA={
+ mercado:["Se abre el Mercado","Ya traes oro. Aquí se compran armas, armaduras y amuletos, y Grumnir los mejora en su fragua."],
+ filo:["Se abre el Filo","Dagan Thorne tiene encargos clavados en el tablón: se cumplen en las misiones y se cobran aparte."],
+ taberna:["Abre la taberna de la Posada","Abajo sirve Odo Barrilete, que guarda la crónica de lo que lleváis andado."],
+ muro:["Se abre el Muro","Orsen Valdrake lleva el libro de la vigilia. Desde aquí se baja a la Brecha, a contener las oleadas."]};
+const nuevo=()=>({ab:{},vis:{},dicho:{}});
+const marcas=o=>{const r={};if(o&&typeof o==="object"&&!Array.isArray(o))for(const k of LLAVES)if(o[k])r[k]=1;return r};
+function lee(x){const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null;return o?{ab:marcas(o.ab),vis:marcas(o.vis),dicho:marcas(o.dicho)}:nuevo()}
+/* navegador y cuenta: todo se junta (lo abierto no se cierra) */
+function mezcla(a,b){if(!a&&!b)return null;const A=lee(a),B=lee(b);return{ab:Object.assign(A.ab,B.ab),vis:Object.assign(A.vis,B.vis),dicho:Object.assign(A.dicho,B.dicho)}}
+/* la misión que abre el Muro: la 3; mientras no esté escrita, la última que haya */
+const delMuro=n=>Math.max(1,Math.min(3,Math.floor(+n)||1));
+/* qué abre la campaña: superadas = misiones superadas · nMis = cuántas hay escritas */
+function debe(superadas,nMis){const s=n=>(superadas||[]).includes(n),r={};if(s(1))r.mercado=1;if(s(2)){r.filo=1;r.taberna=1}if(s(delMuro(nMis)))r.muro=1;return r}
+/* ¿una compañía con camino hecho? Un héroe de nivel 5 pide unas cuatro misiones; la crónica del Muro solo se escribe en la Brecha */
+const veterana=(heroes,cronica)=>(heroes||[]).some(h=>h&&(+h.nivel||1)>=5)||(+cronica||0)>0;
+/* abre lo que toque y dice qué se acaba de abrir. datos = {superadas, nMis, heroes, cronica} */
+function pon(P,d){d=d||{};const antes=Object.assign({},P.ab),toca=veterana(d.heroes,d.cronica)?Object.fromEntries(LLAVES.map(k=>[k,1])):debe(d.superadas,d.nMis);
+ if(veterana(d.heroes,d.cronica))for(const k of LLAVES){P.vis[k]=1;P.dicho[k]=1}   /* a quien ya lo conocía no se le anuncia nada */
+ Object.assign(P.ab,toca);return LLAVES.filter(k=>P.ab[k]&&!antes[k])}
+/* una partida que ya existía antes de este cambio: todo abierto, visto y dicho */
+function alDia(P){for(const k of LLAVES){P.ab[k]=1;P.vis[k]=1;P.dicho[k]=1}return P}
+const abierto=(P,k)=>!k||!!(P&&P.ab[k]);
+const nuevoEn=(P,k)=>!!(k&&P&&P.ab[k]&&!P.vis[k]);
+function entra(P,k){if(!k||!P.ab[k]||P.vis[k])return false;P.vis[k]=1;P.dicho[k]=1;return true}
+/* lo abierto que aún no se ha anunciado, en su orden; al pedirlo queda dicho */
+function anuncia(P){const L=LLAVES.filter(k=>P.ab[k]&&!P.dicho[k]);for(const k of L)P.dicho[k]=1;return L}
+const TODOS=SITIOS.concat([PUERTO]);
+const sitioDe=v=>TODOS.find(s=>s.vistas.includes(v))||null;
+/* la llave que hace falta para estar en una vista (la de la sala, si la tiene; si no, la del sitio) */
+function llaveDe(v){const s=sitioDe(v);if(!s)return"";const sala=(s.salas||[]).find(x=>x.v===v);return sala&&sala.llave||s.llave||""}
+const ORD=["","la primera","la segunda","la tercera"];
+const cuando=(k,nMis)=>"Tras "+ORD[k==="mercado"?1:k==="muro"?delMuro(Math.max(2,nMis)):2]+" misión";
+/* dónde vive: en el navegador, dentro de la vigilia; en Node (pruebas), en memoria */
+let mem=null,ult="";const hayVig=()=>typeof VIGN!=="undefined";
+function get(){if(hayVig()){const V=VIGN.get();if(!V.pueblo||!V.pueblo.ab)V.pueblo=lee(V.pueblo);return V.pueblo}return mem||(mem=nuevo())}
+function guarda(){const s=JSON.stringify(get());if(s===ult)return false;ult=s;if(hayVig())VIGN.guarda();return true}
+const hay=()=>hayVig()?!!(VIGN.get().pueblo&&VIGN.get().pueblo.ab):!!mem;   /* ¿se ha apuntado ya algo alguna vez? */
+return{SITIOS,PUERTO,LLAVES,LINEA,nuevo,lee,mezcla,debe,veterana,pon,alDia,abierto,nuevoEn,entra,anuncia,sitioDe,llaveDe,cuando,delMuro,get,guarda,hay};
+})();
+
+/* 2026-12-27: una partida que ya existía antes de los cinco sitios lo conserva todo abierto (pueblo.js); una que empieza ahora, poco a poco */
+try{if(!PUEBLO.hay()&&HS.length)PUEBLO.alDia(PUEBLO.get());PUEBLO.get();PUEBLO.guarda()}catch(e){}
 CIA.ata(HS);CIA.guarda();   /* 2026-12-27: las bolsas de los héroes pasan a ser una, la de la compañía */
 const hfKo=h=>h.hp<=0;
 
@@ -3977,16 +4234,16 @@ const IC={
  heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
  puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
 /* Los héroes viven en LA POSADA (Nacho, 2026-12-12): es la antigua Taberna; por dentro sigue siendo id "taberna" / #tab / TAB / taberna.js. El pin id "heroes" es la TABERNA nueva, «El Barril Mordido» (bar.js, #bar). */
+/* CINCO SITIOS (2026-12-27, paso 2 del pueblo; decisión 1A de Nacho, docs/pueblo.md): la Puerta, la Posada, el Mercado, el Filo y el Muro.
+   La Brecha se abre desde el Muro, la Herrería es un puesto del Mercado y la Taberna la planta baja de la Posada (ya no tienen sello en la lámina).
+   El Puerto espera: su sello solo sale mientras algún héroe siga en el mar o tenga su barco en el muelle. llave: lo que hay que tener abierto (pueblo.js). */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
- {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90],go:"brecha"},   /* La Brecha (2026-12-11): brecha.js, sobre el motor en tiempo real */
- {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
- {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
- {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
- {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes"},
- {id:"mercado",n:"Mercado",t:"",p:[700,385,700,470,190,100],go:"tienda"},   /* El Mercado Mayor (2026-12-12): la Tienda ya no está en el hub, son tres puestos del Mercado (tienda.js). El rótulo, solo «Mercado» (Nacho). */
- {id:"heroes",n:"La Taberna",t:"Barra, naipes y dados",p:[730,545,730,610,85,55],go:"bar",ic:"taberna"},
- {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
+ {id:"muro",n:"El Muro",t:"Los Custodios y la Brecha",p:[820,150,820,215,45,95],go:"muro",llave:"muro"},   /* El Muro (2026-12-03): muro.js */
+ {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo",llave:"filo"},   /* El Filo (2026-12-03): filo.js */
+ {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes",sala:"taberna"},   /* por dentro sigue siendo #tab / TAB / taberna.js; sala: su taberna (bar.js), que se abre aparte */
+ {id:"mercado",n:"El Mercado",t:"Puestos y fragua",p:[700,385,700,470,190,100],go:"tienda",llave:"mercado"},   /* El Mercado Mayor (2026-12-12): tienda.js; dentro, la Herrería */
+ {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto",soloBarcos:1}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={
  };
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -4001,7 +4258,8 @@ ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" sty
 <div class="hbVig" aria-hidden="true"></div>
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
 <div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
-<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
+<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}<em class="hbLacre" aria-hidden="true"></em></button>`).join("")}</nav>
+<aside class="hbHoy" aria-label="Hoy en Varek’s Hold" hidden></aside>
 <button type="button" class="hbFl hbFlI" data-pan="-1" aria-label="Ver más a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button type="button" class="hbFl hbFlD" data-pan="1" aria-label="Ver más a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
@@ -4016,11 +4274,11 @@ function panA(v,ya){panT=Math.max(0,Math.min(1,v));if(ya||QUIETO()){pan=panT;fit
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
  sc=Math.max(W/W0,H/H0);sobra=Math.max(0,W0*sc-W);oy=(H-H0*sc)/2;
  /* si todos los lugares caben a la vez (un móvil tumbado), no hay nada que recorrer: la lámina se queda quieta, centrada en ellos */
- {const a=L[0].p[0]-105,b=L[L.length-1].p[0]+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
+ {const X=L.filter(z=>!z.fuera).map(z=>z.p[0]),a=Math.min(...X)-105,b=Math.max(...X)+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
  E.classList.toggle("hbMasI",sobra>24&&pan>.03);E.classList.toggle("hbMasD",sobra>24&&pan<.97);
  const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
- E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+ E.style.setProperty("--hbs",Math.max(.85,Math.min(1.15,sc)).toFixed(3))}   /* mínimo .85 (antes .62): en un teléfono los sellos se quedaban en 31 px y sus letras en 8 */
 /* LA CAMPANA (2026-12-12, elección de Nacho «C»): junto al título, abre un pergamino con muescas de diez pasos para Música, Ambiente y Efectos,
    y «Silencio». Guarda en psn-rt-v1 (lo mismo que las Opciones del motor), lo aplica a SON y RTA y avisa a expedicion.js (evento psn-sonido). */
 const SON_F=[["mus","Música"],["amb","Ambiente"],["vol","Efectos"]];
@@ -4038,6 +4296,8 @@ function sonAbre(on){const E=el(),P=E.querySelector(".hbSonP"),B=E.querySelector
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
+ /* lo que aún no se ha abierto dice cuándo (pueblo.js) */
+ if(z.llave&&typeof PUEBLO!=="undefined"&&!PUEBLO.abierto(PUEBLO.get(),z.llave)){const t=`${z.n} se abre ${PUEBLO.cuando(z.llave,typeof CAMP!=="undefined"?CAMP.MISIONES.length:2).toLowerCase()}.`;typeof CAB!=="undefined"?CAB.aviso(t):toast(t);typeof SON!=="undefined"&&SON.ui("nopuede");return}
  /* sin héroes no se entra en la Brecha (antes se entraba con un «Héroe de prueba»; arranque, 2026-12-27) */
  if(z.go==="brecha"&&!(typeof HS!=="undefined"&&HS.length)){toast("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");return}
  if(z.go==="exped"){NAV("exped");return}
@@ -4054,9 +4314,23 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
 function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==="undefined")return;let n=0;
  try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
-function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
+/* EL ESTADO DE CADA SITIO (2026-12-27, pueblo.js): cerrado (apagado, con cuándo se abre), recién abierto (late, con su lacre) o abierto; y el Puerto, solo con barcos */
+function estado(){const E=el();if(!E||typeof PUEBLO==="undefined")return;const P=typeof CAB!=="undefined"?CAB.pueblo():PUEBLO.get(),nM=typeof CAMP!=="undefined"?CAMP.MISIONES.length:2;let cambia=false;
+ L.forEach(z=>{const b=E.querySelector(`[data-hub="${z.id}"]`);if(!b)return;const c=!PUEBLO.abierto(P,z.llave),n=!c&&(PUEBLO.nuevoEn(P,z.llave)||PUEBLO.nuevoEn(P,z.sala));
+  b.classList.toggle("cerrado",c);b.classList.toggle("nuevo",n);b.querySelector(".hbT").textContent=c?PUEBLO.cuando(z.llave,nM):z.t;
+  b.setAttribute("aria-label",z.n+": "+(c?"cerrado. "+PUEBLO.cuando(z.llave,nM):z.t+(n?". Hay algo nuevo":"")));
+  if(z.soloBarcos){const f=!(typeof CAB!=="undefined"&&CAB.barcos());if(!!z.fuera!==f){z.fuera=f;cambia=true}b.hidden=f;const g=E.querySelector(`[data-g="${z.id}"]`);if(g)g.hidden=f}});
+ if(cambia)fit()}
+/* HOY EN VAREK'S HOLD (decisión 7A; de momento solo anuncia lo que se abre: cada apertura es un momento, con una línea que dice para qué sirve).
+   Una nota clavada en la lámina, arriba a la derecha; cada línea lleva a su sitio. Se enseña una vez. */
+const IR={mercado:"tienda",filo:"filo",taberna:"bar",muro:"muro"},DONDE={mercado:"Mercado",filo:"Filo",taberna:"Posada",muro:"Muro"},ICN={mercado:"mercado",filo:"filo",taberna:"taberna",muro:"muro"};
+function hoy(){const E=el(),N=E&&E.querySelector(".hbHoy");if(!N||typeof PUEBLO==="undefined"||E.classList.contains("hbPuerta"))return;const A=PUEBLO.anuncia(PUEBLO.get());if(!A.length)return;PUEBLO.guarda();
+ N.innerHTML=`<h2>Hoy en Varek’s Hold</h2><button type="button" class="hbHoyX" data-hoy="x" aria-label="Cerrar la nota">✕</button>${A.map(k=>`<button type="button" class="hbHoyF" data-hoy="${k}"><span class="hbHoyM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[ICN[k]]}"/></svg></span><span class="hbHoyT"><b>${PUEBLO.LINEA[k][0]}</b><i>${PUEBLO.LINEA[k][1]}</i></span><span class="hbHoyI">${DONDE[k]} ›</span></button>`).join("")}`;
+ N.hidden=false;typeof SON!=="undefined"&&SON.ui("pergamino")}
+function build(){const E=el();if(!E)return;if(built){marca();estado();hoy();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{if(arrastrado){arrastrado=false;e.preventDefault();e.stopPropagation();return}
   const fl=e.target.closest("[data-pan]");if(fl){const W=E.clientWidth||innerWidth;panA(panT+(+fl.dataset.pan)*(sobra?Math.min(1,W*.6/sobra):1));return}
+  const hy=e.target.closest("[data-hoy]");if(hy){const k=hy.dataset.hoy;E.querySelector(".hbHoy").hidden=true;if(IR[k])NAV(IR[k]);return}
   const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
   if(e.target.closest(".hbCamp")){sonAbre();return}
   const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}
@@ -4078,14 +4352,14 @@ function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
- fit();marca()}
+ estado();fit();marca()}
 /* EL ESTADO DEL MURO (la vigilia, 2026-12-11): las oleadas limpias de toda la compañía reparan la muralla por etapas. Cada etapa añade su pieza
    pintada sobre la lámina (y se quedan las de antes): andamios, sillares nuevos, braseros y estandartes, y la Cerradura en la muralla. */
 const ETAPA=[null,["m-andamios",470,44,290],["m-sillares",585,112,140],["m-braseros",120,22,190],["m-emblema",215,170,96]];   /* [pieza, x, y, ancho] en px de la lámina */
 function muro(){const E=el(),m=E&&E.querySelector(".hbMuro");if(!m||typeof VIGN==="undefined")return;const n=VIG.etapa(VIGN.get().libro.cronica.acum);
  m.innerHTML=ETAPA.slice(1,n+1).map(([k,x,y,w])=>`<img src="img/hub/${k}.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`).join("")}
-return{build,fit,marca,son:{lee:sonLee,pon:sonPon},   /* son: el sonido, que ahora se cambia en el menú del juego (cabecera.js) */
- show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+return{build,fit,marca,estado,hoy,IC,son:{lee:sonLee,pon:sonPon},   /* son: el sonido, que ahora se cambia en el menú del juego (cabecera.js) */
+ show(){build();muro();estado();hoy();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
 })();
 
 /* ---------- La Taberna de Varek's Hold ----------
@@ -4472,11 +4746,11 @@ function leave(){close()}
 /* Sube a quien le toque y abre la ficha del primer héroe con puntos de habilidad sin gastar (al volver de una misión). */
 function levelUps(){subeTodos();const i=heroes().findIndex(h=>libres(h)>0);if(i<0)return false;open(i);return true}
 
-function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2+M.top;
  E.querySelector(".tbStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
- E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));
+ E.style.setProperty("--tbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3));E.style.setProperty("--tbe",sc.toFixed(4));   /* --tbe: la escala de la lámina, para que las placas no encojan con ella en un teléfono (pulido.css) */
  if(cur>=0)size()}
 /* Cuenta del jugador (nube.js): desde 2026-12-09 con usuario y contraseña (antes, correo y enlace mágico).
    Un solo formulario: «Entrar» para una cuenta que ya existe, «Crear cuenta» para una nueva. */
@@ -4522,7 +4796,8 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
+ cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
 
 /* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A (tres estandartes), elegida por Nacho. Datos y reglas: rt-arbol.js (RTB).
@@ -4752,10 +5027,10 @@ ${Z.map((z,i)=>`<div class="tdLab${z.a==="amb"?" amb":""}" data-l="${i}" style="
  <div class="tdLyOpc"><button class="tdTin" type="button" data-td="lyhabla">Hablar</button><button class="tdTin" type="button" data-td="lyenc">Encargos</button><button class="tdTin" type="button" data-td="lycierra">Despedirse</button></div></div></div>
 <div class="tdCat" role="dialog" aria-modal="true" aria-label="Catálogo" hidden></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Taberna). */
-function fitSc(){const E=el(),W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]))}
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fitSc(){const E=el(),M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]))}
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2+M.top;
  q(".tdStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tds",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
 /* i = índice de la zona en Z (−1 = ninguna). Los puestos de ambiente se iluminan sin apagar el resto de la lámina. */
@@ -4936,9 +5211,9 @@ ${Z.map((z,i)=>`<div class="bmLab${z.amb?" amb":""}" data-l="${i}" style="left:$
  <p class="bmEnTxt" aria-live="polite"></p>
  <div class="bmEnOpc"><button class="bmTin" type="button" data-bm="habla">Hablar</button><button class="bmTin" type="button" data-bm="alq">Espadas de alquiler</button><button class="bmTin" type="button" data-bm="adios">Despedirse</button></div></div></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Posada y el Mercado). */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2+M.top;
  q(".bmStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--bms",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
 /* i = índice en Z (−1 = ninguna). Odo y las mesas se iluminan sin apagar el resto; el Encapuchado, sí. */
@@ -5136,10 +5411,10 @@ ${Z.map((z,i)=>i?`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top
 <div class="hrBoc" aria-live="polite"><span class="hrBocN">${HERRERO}</span><span class="hrBocQ"></span></div>
 <p class="hrToast" role="status" aria-live="polite"></p>
 <div class="hrCat" role="dialog" aria-modal="true" aria-label="La fragua" hidden></div>`}
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
- q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,H/770,1.3).toFixed(4)})`}
+ q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,(H+M.top+M.pie)/770,1.3).toFixed(4)})`}
 function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i===1);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 /* Cartela fija (petición de Nacho, 2026-12-03): aparece al entrar y no se va; al pulsar al herrero cambia la frase. */
 function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.add("on");
@@ -5233,9 +5508,9 @@ ${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0
  <div class="puCartas"></div><div class="puFlota"></div></section>
 <div class="puConf" hidden></div><div class="puCob" hidden></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (de la nave al capitán). */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
- q(".puStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}
+ q(".puStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`}
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".puLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 /* Cartela fija (como la de la Herrería): aparece al entrar y no se va; pulsar al capitán cambia la frase, pulsar los barcos también contesta. */
 function di(h){const b=q(".puBoc"),t=q(".puBocQ");clearInterval(typ);b.classList.add("on");
@@ -5394,9 +5669,9 @@ ${Z.map((z,i)=>`<div class="muLab" data-l="${i}" style="left:${z.lab[0]}px;top:$
 </div>
 <div class="muCer" hidden role="dialog" aria-modal="true"></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS. */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
- q(".muStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}
+ q(".muStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`}
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".muLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i));q(".muLibro").classList.toggle("on",i===2);q(".muArcon").classList.toggle("on",i===1)}
 function insignia(r,cl){return r?`<img class="${cl||"muIns"}" src="${IV}r${r}.png" alt="">`:""}
 /* ---------- la ventana de Orsen: el héroe que se presenta y la ceniza, arriba a la derecha ---------- */
@@ -5681,10 +5956,10 @@ ${Z.map((z,i)=>z.lab&&`<div class="fiLab" data-l="${i}" style="left:${z.lab[0]}p
  <div class="fiTs"><div class="fiTabla"></div><aside class="fiLado"></aside></div></div>
 <button class="fiBack" type="button" data-fi="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>El Pie del Muro</span></button>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (del tablón al soldado); el tablón ampliado cabe entero. */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
- q(".fiStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const st=Math.min(W/W0,H/H0)*.985;q(".fiTs").style.transform=`translate(${((W-W0*st)/2).toFixed(1)}px,${((H-H0*st)/2).toFixed(1)}px) scale(${st.toFixed(4)})`}
+ q(".fiStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ const Hf=H+M.top+M.pie,st=Math.min(W/W0,Hf/H0)*.985;   /* el tablón tapa la barra y la cinta: usa el alto entero */q(".fiTs").style.transform=`translate(${((W-W0*st)/2).toFixed(1)}px,${((Hf-H0*st)/2).toFixed(1)}px) scale(${st.toFixed(4)})`}
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".fiLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 function di(h,n,c){const b=q(".fiBoc"),t=q(".fiBocQ");clearInterval(typ);b.classList.add("on");
  q(".fiBocQuien").innerHTML=`${n}<small>· ${c}</small>`;
@@ -11489,7 +11764,18 @@ const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[
  "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
-function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
+/* MEMORIA EN LOS TELÉFONOS (2026-12-27, a petición de Nacho: «en teléfonos me está dando problemas»). Medido: a los 14 s de abrir el juego, sin salir del
+   mapa, había en memoria 247 láminas (319 MB descomprimidas) y 190 copias teñidas de sombra del mismo tamaño (252 MB): 571 MB. Un teléfono no lo aguanta
+   (Safari corta los lienzos al pasar de unos 250-400 MB; en Android el sistema cierra la pestaña o la recarga). Tres cambios:
+   1 · la copia teñida de una lámina (su sombra, su destello) se guarda a la mitad de tamaño, ESC_S: es una mancha de un solo color y a la vista da igual,
+       y ocupa la cuarta parte. di() ajusta el recorte. Los muros, enteros (se pintan a trozos y son pequeños);
+   2 · ya no se trae todo «sin prisa» por detrás: solo lo que usa el mapa (prepara) y lo que se pida al ir a pintarlo (esta). Al abrir el juego solo se
+       adelanta la descarga, no la memoria (adelanta);
+   3 · al preparar otro mapa se suelta lo que ese mapa no usa (suelta). */
+const ESC_S=.5,escS=k=>/^muro-[hv]$/.test(k)?1:ESC_S;
+function tenida(im,color,s){s=s||1;const o=lienzo(Math.max(1,Math.round(im.naturalWidth*s)),Math.max(1,Math.round(im.naturalHeight*s))),g=o.getContext("2d");g.drawImage(im,0,0,o.width,o.height);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);o.esc=s;return o}
+/* un recorte de una lámina o de una de sus copias teñidas, que van a otra escala (o.esc) */
+function di(o,sx,sy,sw,sh,dx,dy,dw,dh){const s=o.esc||1;c.drawImage(o,sx*s,sy*s,sw*s,sh*s,dx,dy,dw,dh)}
 /* CARGA (rehecha el 2026-12-26). Antes se pedían las 180 láminas (50 MB) antes de pintar la primera y, mientras tanto, se jugaba con los dibujos de reserva.
    Ahora: (a) cada lámina se pide en su copia ligera .webp y, si falta, en el original (tools/optimiza-imagenes.py); (b) solo se espera a las que usa el
    mapa (prepara); el resto se trae después, sin prisa; (c) expedicion.js no deja empezar hasta que listo() es verdad y enseña cuánto falta (carga).
@@ -11503,11 +11789,16 @@ const conSombraDe=k=>!/^(su-|s\d$|fig[pi]-|fin$|mancha$|olvido$|tajo$|estallido$
 function trae(k,prisa){if(PED[k]){const i=prisa&&PED[k]===1?COLA.indexOf(k):-1;if(i>0){COLA.splice(i,1);COLA.unshift(k)}return}   /* si ya esperaba turno y ahora corre prisa, pasa delante */
  PED[k]=1;prisa?COLA.unshift(k):COLA.push(k);bombea()}
 function bombea(){while(volando<6&&COLA.length){const k=COLA.shift(),base=DIR+rutaDe(k),L=[base.replace(/\.(png|jpg)$/,".webp"),base,base+"?r=1",base+"?r=2"];volando++;let n=0,reloj=0,ya=false;
-  const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono);PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
+  const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;NV++;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono,escS(k));PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
   const va=()=>{const im=new Image();clearTimeout(reloj);reloj=setTimeout(otra,9000);function otra(){im.onload=im.onerror=null;if(ya)return;if(++n<L.length)setTimeout(va,120*n);else acaba(null)}im.onload=()=>acaba(im);im.onerror=otra;im.src=L[n]};va()}}
 /* ¿están ya las que hacen falta? Entonces se monta el suelo y se puede pintar; después, a por el resto */
-function mira(){if(estado!==1||NEC.some(k=>PED[k]===1))return;try{if(!claro)claro=tenida(I.borrado,"#e6e9ec");if(!sup)sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e);return}
+function mira(){if(estado!==1||NEC.some(k=>PED[k]===1))return;try{if(!claro)claro=tenida(I.borrado,"#e6e9ec",ESC_S);if(!sup)sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e);return}
  const L=sinPrisa;sinPrisa=[];L.forEach(k=>trae(k))}
+/* ¿está la lámina k, con su sombra? Si no, se pide ahora (llegará en un momento) y mientras tanto no se pinta */
+const esta=k=>I[k]&&SIL[k]?true:(trae(k,true),false);
+/* se suelta lo que el mapa que se prepara no usa: las láminas, sus sombras y sus destellos. Lo de siempre (CLAVES) y la figura del héroe van en NEC */
+function suelta(){const S=new Set(NEC);for(const k of Object.keys(I))if(!S.has(k)){delete I[k];delete SIL[k];delete CLARO[k];delete PED[k]}
+ for(const n of Object.keys(BLQ))if(!S.has("su-"+n+"-1"))delete BLQ[n];NV++;for(const k of Object.keys(PED))if(PED[k]===3&&!S.has(k))delete PED[k]}
 /* las que usa un mapa: casas, decorado, suelos, objetivos, cofres, enemigos y jefe. Sin mapa, solo las de siempre */
 function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","salida","fragmento","marca"].forEach(pon);
  if(m){for(const w of m.muros||[])pon(w[4]);for(const o of m.obstaculos||[])pon(o.pieza);const Z=m.suelo;if(Z)Z.tipos.forEach((n,i)=>{if(Z.c.includes(i)){pon("su-"+n+"-1");pon("su-"+n+"-2")}});
@@ -11516,10 +11807,15 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
   for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");if(m.aldea)RTPA.PIEZAS.forEach(pon);if(m.patrulla)RTPPT.PIEZAS.forEach(pon);
   if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja");for(const k of op&&op.trio||[])pon(k+"-hoja")}
  return[...S]}
-function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"],Object.keys(RTPE.HOJAS));for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
- sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
-/* al entrar en el pueblo: lo de siempre y, detrás, el decorado, los enemigos y las figuras de la compañía, para que la salida no espere. Con «ahorro de datos» en el navegador, solo lo de siempre */
-function adelanta(heroes){if(estado!==0)return;const poco=navigator.connection&&navigator.connection.saveData;prepara(null,poco?{soloBase:1}:null);if(!poco)for(const f of new Set((heroes||[]).map(figDe)))pideFig(f)}
+/* op.aliado: la figura de quien acompaña (Orwen), para que no se suelte entre zona y zona */
+function prepara(m,op){NEC=deMapa(m,op);if(m){for(const id of[OPC.figura].concat(op&&op.aliado?["orwen"]:[]))for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+id))NEC.push(q+id);suelta()}
+ sinPrisa=[];if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
+/* al entrar en el pueblo se adelanta LA DESCARGA de lo de siempre y de las figuras de la compañía, para que la primera salida espere menos; no se
+   descomprime ni se guarda nada (antes se cargaban aquí las 247 láminas con sus sombras). Con «ahorro de datos» en el navegador, ni eso */
+let calentado=false;
+function adelanta(heroes){if(calentado)return;calentado=true;const poco=navigator.connection&&navigator.connection.saveData;if(poco||typeof fetch!=="function")return;
+ const L=deMapa(null).concat([...new Set((heroes||[]).map(figDe))].flatMap(f=>["fig-","figp-","figi-"].map(q=>q+f)));let i=0;
+ const sig=()=>{while(i<L.length&&PED[L[i]])i++;if(i>=L.length)return;const k=L[i++];fetch((DIR+rutaDe(k)).replace(/\.(png|jpg)$/,".webp")).then(r=>r.ok?r.arrayBuffer():null).catch(()=>{}).then(()=>setTimeout(sig,40))};sig();sig()}
 const carga=()=>{const n=NEC.length;return estado===2?1:n?NEC.filter(k=>PED[k]>1).length/n:0};
 function listo(){if(estado===0)prepara(null);return estado===2}
 
@@ -11542,14 +11838,14 @@ const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m
 function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
  if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
 /* esp: reflejada · alfa: medio transparente */
-function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
+function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k]){trae(k,true);return}const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
 /* una celda de una hoja de fotogramas; «esp» = reflejada */
-function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
- conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
+function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
+ conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);di(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* una celda de una hoja con rejilla propia (el tirador y el Heraldo). «claro»: la silueta clara del destello al recibir un golpe, hecha la primera vez */
 const CLARO={};
-function celdaM(hoja,col,x,y,alto,esp,alfa,destello,plana){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
- if(plana){c.save();if(alfa!=null)c.globalAlpha=alfa;pon(I);c.restore()}else conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
+function celdaM(hoja,col,x,y,alto,esp,alfa,destello,plana){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
+ if(plana){c.save();if(alfa!=null)c.globalAlpha=alfa;pon(I);c.restore()}else conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec",ESC_S);c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
 /* LOS DOCE HÉROES DE NACHO (2026-12-09: diez y, el mismo día, el bardo y el guerrero; antes solo el paladín, 2026-12-07, y el brujo de los Elfos oscuros, 2026-12-04).
@@ -11586,14 +11882,14 @@ function pideFig(id){for(const q of["fig-","figp-","figi-"])trae(q+id,true)}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
 /* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
 function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
- if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);c.drawImage(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
+ if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);di(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
  const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
  else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
  else if(anda)col=4+((paso%4)+4)%4;
  else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
- const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
+ const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,h.dOculto?.4:null);if(capa)pon(I,1)}   /* dOculto: la elfa con el Manto umbrío, medio transparente */
 /* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
    por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
@@ -11614,7 +11910,7 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
    2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
    3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
-const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k]),pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
+const PE={celda:celdaM,hay:esta,pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
 function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
  if(est&&est.nuevo&&RTES.es(b.tipo)&&RTPE.figura(est,b,x,y,t,al,PE))return;
  /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
@@ -11623,12 +11919,12 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.dAnda){if(b.dV<12)b.dAnda=0}else if(b.dV>30)b.dAnda=1;
  if(b.dDir==null)b.dDir=dir8(b.ang);else{let q=b.ang-b.dDir*Math.PI/4;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)>Math.PI/8+.21)b.dDir=dir8(b.ang)}
  const d=b.dDir;
- if(b.tipo==="tirador"&&I["tirador-hoja"]&&SIL["tirador-hoja"]){const mr=b.dDir;if(b.dEsp==null)b.dEsp=0;const cx=Math.cos(b.prep>0||b.emb>0?b.ang:mr*Math.PI/4);if(cx>.3)b.dEsp=1;else if(cx<-.3)b.dEsp=0;
+ if(b.tipo==="tirador"&&esta("tirador-hoja")){const mr=b.dDir;if(b.dEsp==null)b.dEsp=0;const cx=Math.cos(b.prep>0||b.emb>0?b.ang:mr*Math.PI/4);if(cx>.3)b.dEsp=1;else if(cx<-.3)b.dEsp=0;
   const cT=b.prep>0?5:b.emb>0?6:b.cd>1.9?7:b.dAnda?1+((Math.floor(b.dPaso)%4)+4)%4:0;celdaM("tirador-hoja",cT,x,y,al,b.dEsp,b.brote>0?Math.max(.05,1-b.brote):null,b.gol);return}
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&esta(b.tipo+"-hoja")?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -11720,15 +12016,42 @@ function mascaras(m){let R=MSK.get(m);if(R)return R;const S=m.suelo,px=24,w=S.co
   S.c.forEach((v,q)=>{if(v===t)g.fillRect((q%S.cols)*px-1,((q/S.cols)|0)*px-1,px+2,px+2)});
   const b=lienzo(w,h),q=b.getContext("2d");q.filter="blur(10px)";   /* 10 (antes 6, 2026-12-09): fronteras entre barrios más suaves */q.drawImage(a,0,0);R[n]=b});
  MSK.set(m,R);return R}
-function suelos(m,k,ox,oy,vw,vh,cv){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda;
- const c0=Math.max(0,Math.floor(ojo.x0/C)-1),c1=Math.min(S.cols-1,Math.floor((ojo.x0+vw)/C)+1),f0=Math.max(0,Math.floor(ojo.y0/C)-1),f1=Math.min(S.filas-1,Math.floor((ojo.y0+vh)/C)+1);
+/* T: dónde se pinta (un contexto) · (W,H): su tamaño · (ox,oy): dónde cae en él el origen del mundo · [rx,ry,rw,rh]: el trozo (en sus píxeles) que se compone */
+function suelos(T,m,k,ox,oy,W,H,rx,ry,rw,rh){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda,x0=(rx-ox)/k,y0=(ry-oy)/(k*KY),x1=(rx+rw-ox)/k,y1=(ry+rh-oy)/(k*KY);
+ const c0=Math.max(0,Math.floor(x0/C)-1),c1=Math.min(S.cols-1,Math.floor(x1/C)+1),f0=Math.max(0,Math.floor(y0/C)-1),f1=Math.min(S.filas-1,Math.floor(y1/C)+1);
  for(let f=f0;f<=f1;f++)for(let q=c0;q<=c1;q++){const v=S.c[f*S.cols+q];if(v>=0)vis.add(S.tipos[v])}
- if(!vis.size)return;if(!CAPA||CAPA.width!==cv.width||CAPA.height!==cv.height)CAPA=lienzo(cv.width,cv.height);const g=CAPA.getContext("2d"),PW=SW*SN2;
- for(const n of vis){const B=bloqueDe(n);if(!B||!M[n])continue;
-  g.globalCompositeOperation="source-over";g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,CAPA.width,CAPA.height);g.setTransform(k,0,0,k*KY,ox,oy);
-  for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)g.drawImage(B,bx,by,PW+.6,PW+.6);
-  g.globalCompositeOperation="destination-in";g.drawImage(M[n],0,0,m.tam[0],m.tam[1]);
-  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(CAPA,0,0);c.restore()}}
+ if(!vis.size)return;if(!CAPA||CAPA.width!==W||CAPA.height!==H)CAPA=lienzo(W,H);const g=CAPA.getContext("2d"),PW=SW*SN2;
+ /* siempre en el mismo orden (el de la lista de suelos del mapa): donde dos barrios se funden, manda el mismo, se componga el trozo que se componga */
+ for(const n of S.tipos){if(!vis.has(n))continue;const B=bloqueDe(n);if(!B||!M[n])continue;
+  g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.globalCompositeOperation="source-over";g.clearRect(rx,ry,rw,rh);g.setTransform(k,0,0,k*KY,ox,oy);
+  for(let bx=Math.floor(x0/PW)*PW;bx<x1;bx+=PW)for(let by=Math.floor(y0/PW)*PW;by<y1;by+=PW)g.drawImage(B,bx,by,PW+.6,PW+.6);
+  g.globalCompositeOperation="destination-in";g.drawImage(M[n],0,0,m.tam[0],m.tam[1]);g.restore();
+  T.setTransform(1,0,0,1,0,0);T.drawImage(CAPA,rx,ry,rw,rh,rx,ry,rw,rh)}}
+/* EL SUELO, GUARDADO (2026-12-27, rendimiento en teléfonos). El suelo no cambia: la baldosa de papel frío, los suelos de cada barrio con su máscara y
+   los caminos. Antes se componía entero en cada fotograma: por cada suelo a la vista, llenar un lienzo del tamaño de la pantalla, recortarlo con su
+   máscara y copiarlo (medido en una zona de la misión 1: unas diez pantallas de píxeles por fotograma solo en el suelo). Ahora vive compuesto en un
+   lienzo algo mayor que la pantalla (MG de margen por cada lado) y en cada fotograma se copia el trozo que toca. Cuando la cámara se sale del
+   margen, lo guardado se desliza y solo se compone la franja nueva (compon con su recorte); se rehace entero si cambian el mapa, el tamaño, la escala
+   o las láminas cargadas (NV), o si la cámara salta. RTP.opciones({sueloEntero:true}) lo compone entero en cada fotograma, para comparar. */
+const MG=192;let GS=null,NV=0;
+function compon(g,m,k,OX,OY,W,H,rx,ry,rw,rh){if(rw<=0||rh<=0)return;const x0=(rx-OX)/k,y0=(ry-OY)/(k*KY),x1=(rx+rw-OX)/k,y1=(ry+rh-OY)/(k*KY),PW=SW*SN,tam=m.tam;
+ g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.globalCompositeOperation="source-over";g.fillStyle="#20242b";g.fillRect(rx,ry,rw,rh);
+ g.setTransform(k,0,0,k*KY,OX,OY);for(let bx=Math.floor(x0/PW)*PW;bx<x1;bx+=PW)for(let by=Math.floor(y0/PW)*PW;by<y1;by+=PW)g.drawImage(sup,bx,by,PW+.6,PW+.6);
+ if(m.suelo)suelos(g,m,k,OX,OY,W,H,rx,ry,rw,rh);
+ if(m.caminos&&m.caminos.length){const R=caminos(m),q=R.s,a=Math.max(0,x0),b=Math.max(0,y0),d=Math.min(tam[0],x1),e=Math.min(tam[1],y1);g.setTransform(k,0,0,k*KY,OX,OY);
+  if(d>a&&e>b)g.drawImage(R.cv,a*q,b*q,(d-a)*q,(e-b)*q,a,b,d-a,e-b)}
+ g.restore()}
+const GN={entero:0,franjas:0};   /* cuántas veces se ha compuesto el suelo entero y cuántas solo una franja (lo mira la prueba «movil») */
+function sueloGuardado(m,k,ox,oy,cv){const W=cv.width+2*MG,H=cv.height+2*MG,OX=ox+MG,OY=oy+MG;
+ if(!GS||OPC.sueloEntero||GS.m!==m||GS.k!==k||GS.nv!==NV||GS.cv.width!==W||GS.cv.height!==H||Math.abs(ox-GS.ox)>=W-MG||Math.abs(oy-GS.oy)>=H-MG){
+  GN.entero++;const o=GS&&GS.cv.width===W&&GS.cv.height===H?GS.cv:lienzo(W,H);compon(o.getContext("2d"),m,k,OX,OY,W,H,0,0,W,H);GS={cv:o,m,k,ox,oy,nv:NV}}
+ else if(Math.abs(ox-GS.ox)>MG||Math.abs(oy-GS.oy)>MG){
+  /* se desliza lo guardado y se compone solo lo que asoma: una franja de lado y otra de arriba o de abajo */
+  GN.franjas++;const g=GS.cv.getContext("2d"),sx=ox-GS.ox,sy=oy-GS.oy;g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="copy";g.drawImage(GS.cv,sx,sy);g.restore();
+  if(sx>0)compon(g,m,k,OX,OY,W,H,0,0,sx,H);else if(sx<0)compon(g,m,k,OX,OY,W,H,W+sx,0,-sx,H);
+  if(sy>0)compon(g,m,k,OX,OY,W,H,0,0,W,sy);else if(sy<0)compon(g,m,k,OX,OY,W,H,0,H+sy,W,-sy);
+  GS.ox=ox;GS.oy=oy}
+ c.setTransform(1,0,0,1,0,0);c.drawImage(GS.cv,ox-GS.ox-MG,oy-GS.oy-MG)}
 
 /* ---------- caminos de las zonas generadas (2026-12-06) ----------
    Se pintan una vez por mapa en un lienzo a un cuarto de tamaño: aguada de tierra gris con el borde más oscuro, una pasada más clara por
@@ -11779,12 +12102,8 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  const ox=Math.round(-ojo.x0*k),oy=Math.round(-ojo.y0*k*KY);
  const SUELO=()=>c.setTransform(k,0,0,k*KY,ox,oy),DERECHO=()=>c.setTransform(k,0,0,k,ox,oy),py=y=>y*KY;
  const ix=e=>e.px!=null?e.px+(e.x-e.px)*alfa:e.x,iy=e=>e.py!=null?e.py+(e.y-e.py)*alfa:e.y;
- c.setTransform(1,0,0,1,0,0);c.fillStyle="#20242b";c.fillRect(0,0,cv.width,cv.height);
- /* 1 · el suelo */
- SUELO();const PW=SW*SN;for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)c.drawImage(sup,bx,by,PW+.6,PW+.6);
- if(m.suelo)suelos(m,k,ox,oy,vw,vh,cv);
- if(m.caminos&&m.caminos.length){const R=caminos(m),s=R.s,x0=Math.max(0,ojo.x0),y0=Math.max(0,ojo.y0),x1=Math.min(tam[0],ojo.x0+vw),y1=Math.min(tam[1],ojo.y0+vh);
-  if(x1>x0&&y1>y0)c.drawImage(R.cv,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,x0,y0,x1-x0,y1-y0)}
+ /* 1 · el suelo: la baldosa, los suelos de cada barrio y los caminos, ya compuestos (sueloGuardado) */
+ sueloGuardado(m,k,ox,oy,cv);SUELO();
  /* la Brecha (2026-12-11): bruma tras la muralla y mancha de la Ruptura (rt-pintura-brecha.js), solo en su patio y con sus láminas ya cargadas */
  const BP=m.brecha&&typeof RTPB!=="undefined"&&RTPB.listo()?RTPB:null,BX=BP&&{c,py,t,ojo,vw,vh,SUELO,DERECHO,bloque:bloqueDe,quieto:OPC.quieto};
  if(BP){BP.suelo(est,BX);SUELO()}
@@ -11830,7 +12149,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   const fP=b.jefe&&est.aldea?RTPA.figura(est,b,bx,py(by),t,PE):null;if(fP){L.push({y:by,f:fP});continue}   /* el Pregonero (misión 3) */
-  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&esta("heraldo-hoja"))L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
  if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe,c,I,ix,iy,alfa});
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
@@ -11887,7 +12206,12 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(est.aldea)RTPA.gris(est,PX);                       /* misión 3: el color que le falta a la aldea (rt-pintura-aldea.js) */
  if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);if(est.aldea)RTPA.encima(est,PX);if(est.patrulla)RTPPT.encima(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
+/* memoria(): cuántas imágenes de la partida hay abiertas y lo que ocupan (ancho × alto × 4, con sus sombras y destellos): una cuenta aproximada,
+   para que una prueba avise si alguien vuelve a cargarlo todo de golpe (2026-12-27: en un teléfono eran 571 MB antes de salir del pueblo) */
+function memoria(){let n=0,px=0;for(const k in I){const im=I[k];if(im){n++;px+=(im.naturalWidth||im.width||0)*(im.naturalHeight||im.height||0)}}
+ for(const T of [SIL,CLARO])for(const k in T){const o=T[k];if(o&&o.width)px+=o.width*o.height}
+ return{imagenes:n,mb:Math.round(px*4/1048576),suelo:Object.assign({},GN)}}
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,memoria,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
  figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG};
 })();
@@ -12307,12 +12631,18 @@ return{elige,combate,olvido,opciones,AMB_VISTA}})();
    - Archivos en src/son/musica, src/son/ambiente y src/son/ui (CC0, sin incrustar: al publicar hay que subir src/son/**).
      Un archivo que falta o no se entiende: un aviso en la consola y silencio en esa capa; el juego sigue.
    - Nada se crea ni se descarga antes del primer gesto (SON.despierta). Con un bus a 0 o en silencio, ese bus no descarga nada.
+   - MEMORIA (2026-12-27, a petición de Nacho: «en teléfonos me está dando problemas»). Una pista se guarda descomprimida: los cuatro minutos de la
+     música del pueblo son 83 MB, y antes se quedaban guardadas todas las que hubieran sonado (673 MB con todo el juego visitado). Ahora, al dejar
+     de sonar, una pista se suelta (suelta); y en un teléfono las largas se guardan más ligeras (ligera): la música a 32 kHz y el ambiente a
+     22 kHz y en mono, que por el altavoz de un móvil no se distingue.
    API: SON.despierta() · SON.lugar(vista) · SON.partida(p|null) · SON.combate(on) · SON.oleada(n) · SON.olvido(g) · SON.cine(on)
         SON.ui(k,g?) · SON.opciones(o) · SON.depura() · SON.DIR */
 const SON=(()=>{
 const FUNDE=2,CINE=1.4,UI_MIN=.08,UI_BASE=.5,   /* la interfaz, discreta: la mitad del volumen de efectos */
  UI=["pagina","pergamino","monedas","puerta","sello","nopuede","pin","libro","ceniza","sube"];
 let A=null,sal=null;const bus={},vivas=new Set(),B={},falta=new Set(),ultUi={};
+/* un equipo justo de memoria: un teléfono o una tableta, o lo que el navegador diga que tiene 4 GB o menos */
+const JUSTO=(()=>{try{return matchMedia("(pointer:coarse)").matches||(navigator.deviceMemory||8)<=4}catch(e){return false}})();
 let op=SONE.opciones(leeOpc()),vista="hub",par=null,comb=false,ole=0,cine=false,olvG=0,tap=null,filtro=null;   /* tap: cuánto se oye en Ceniza Mansa (0-1); null, en todo lo demás */
 const cap={mus:{k:null,src:null,g:null,b:"mus"},amb:{k:null,src:null,g:null,b:"amb"},olv:{k:null,src:null,g:null,b:"amb"}};
 const api={despierta,tapa,lugar,partida,combate,oleada,olvido,cine:ponCine,ui,opciones,depura,DIR:"son/",LISTA:null};
@@ -12334,18 +12664,25 @@ function despierta(){
 function carga(k){if(B[k])return B[k];
  /* build.py pone en SON.LISTA los archivos que hay de verdad en src/son: lo que no está, ni se pide (sin errores 404 en la consola) */
  if(api.LISTA&&api.LISTA.indexOf(k)<0){falta.add(k);return B[k]=Promise.resolve(null)}
- B[k]=fetch(api.DIR+k+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(x=>A.decodeAudioData(x))
+ B[k]=fetch(api.DIR+k+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(x=>A.decodeAudioData(x)).then(buf=>ligera(buf,k))
   .catch(e=>{falta.add(k);console.warn("Sonido de fondo: no se pudo cargar «"+k+"» ("+(e&&e.message||e)+")");return null});
  return B[k]}
 
-function suelta(src,g){if(!src)return;rampa(g.gain,0,FUNDE);
- setTimeout(()=>{try{src.stop()}catch(e){}try{src.disconnect();g.disconnect()}catch(e){}vivas.delete(src)},(FUNDE+.2)*1000)}
+/* en un equipo justo de memoria, una pista larga se vuelve a muestrear más ligera antes de guardarla */
+function ligera(buf,k){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!JUSTO||!buf||buf.duration<20||!O)return buf;
+ const amb=k.indexOf("ambiente/")===0,sr=amb?22050:32000,ch=amb?1:Math.min(2,buf.numberOfChannels);if(buf.sampleRate<=sr&&buf.numberOfChannels<=ch)return buf;
+ try{const o=new O(ch,Math.ceil(buf.duration*sr),sr),s=o.createBufferSource();s.buffer=buf;s.connect(o.destination);s.start();
+  const r=o.startRendering();return(r&&r.then?r:new Promise(ok=>{o.oncomplete=e=>ok(e.renderedBuffer)})).catch(()=>buf)}catch(e){return buf}}
+/* ¿sigue pedida la pista k en alguna capa? Si no, se suelta de la memoria (las de la interfaz, cortas, se quedan) */
+const enUso=k=>Object.keys(cap).some(c=>cap[c].k===k),olvida=k=>{if(k&&k.indexOf("ui/")!==0&&!enUso(k))delete B[k]};
+function suelta(src,g,k){if(!src){olvida(k);return}rampa(g.gain,0,FUNDE);
+ setTimeout(()=>{try{src.stop()}catch(e){}try{src.disconnect();g.disconnect()}catch(e){}vivas.delete(src);olvida(k)},(FUNDE+.2)*1000)}
 const meta=c=>c==="olv"?olvG:1;
 /* pide la pista k (o ninguna) para la capa c: si ya es la suya no hace nada; si no, funde la vieja y entra la nueva al cargarse */
-function pon(c,k){const C=cap[c];if(C.k===k)return;C.k=k;suelta(C.src,C.g);C.src=null;C.g=null;
+function pon(c,k){const C=cap[c];if(C.k===k)return;const antes=C.k;C.k=k;suelta(C.src,C.g,antes);C.src=null;C.g=null;
  if(!k||!A||falta.has(k))return;
  carga(k).then(buf=>{if(!buf){if(C.k===k)actualiza();return}
-  if(C.k!==k||C.src||!A)return;   /* mientras cargaba se pidió otra cosa: gana la última */
+  if(C.k!==k||C.src||!A){olvida(k);return}   /* mientras cargaba se pidió otra cosa: gana la última */
   try{const s=A.createBufferSource(),g=A.createGain();s.buffer=buf;s.loop=true;g.gain.value=0;s.connect(g);g.connect(bus[C.b]);s.start();
    vivas.add(s);C.src=s;C.g=g;rampa(g.gain,meta(c),FUNDE)}catch(e){console.warn("Sonido de fondo «"+k+"»:",e)}})}
 
@@ -12373,7 +12710,10 @@ function ui(k,g){if(!A||nivel("ui")<=0||!k)return;const t=A.currentTime;if(ultUi
 
 function opciones(o){op=SONE.opciones(Object.assign({},op,o||{}));aplicaVol();actualiza()}
 const nom=c=>cap[c].k?cap[c].k.split("/")[1]:null;
-function depura(){return{mus:nom("mus"),amb:nom("amb"),olv:olvG,tapa:tap,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op)}}
+/* guardadas: las pistas que hay en memoria ahora mismo · mb: lo que ocupan descomprimidas (se rellena solo; hasta entonces, lo último que se midió) */
+let MB=0;
+function depura(){const K=Object.keys(B);let n=0;Promise.all(K.map(k=>B[k])).then(L=>{MB=0;L.forEach(b=>{if(b)MB+=b.length*b.numberOfChannels*4/1e6})}).catch(()=>{});
+ return{mus:nom("mus"),amb:nom("amb"),olv:olvG,tapa:tap,fuentes:vivas.size,estado:A?A.state:"dormido",opciones:Object.assign({},op),guardadas:K.filter(k=>k.indexOf("ui/")!==0),mb:Math.round(MB),justo:JUSTO}}
 
 return api})();
 
@@ -13315,7 +13655,7 @@ function arranca(f,antes,despues,ayuda){try{RTP.figura(f.src||{prof:f.clase})}ca
  RTU.vida(RT.est().heroe);RTU.habil(RTH.modelo(RT.est()));RTU.cinto(RTS.modelo(RT.est()));RTU.objetivos(DIR?null:RTO.modelo(RT.est()));objN=RT.est().obj.ver;RTU.foco();fit();cargaArte()}
 /* 2026-12-26: la partida espera a que estén las láminas de este mapa, con su hoja de carga. Si alguna imprescindible no llega, se sigue con los dibujos de reserva */
 let relC=0;
-function cargaArte(){clearInterval(relC);const e=RT.est();if(!e)return;const br=!!e.mapa.brecha;RTP.prepara(e.mapa,{nuevo:!!e.nuevo,trio:RTES.posibles(e)});if(br)RTPB.pide();
+function cargaArte(){clearInterval(relC);const e=RT.est();if(!e)return;const br=!!e.mapa.brecha;RTP.prepara(e.mapa,{nuevo:!!e.nuevo,trio:RTES.posibles(e),aliado:!!e.aliado});if(br)RTPB.pide();
  const lista=()=>{const a=RTP.estado().estado,b=br?RTPB.estado().estado:2;return(a===2||a===3)&&(b===2||b===3)};if(lista()){RT.pinta();return}
  RT.pausa("carga");RTU.carga(0);
  relC=setInterval(()=>{if(RT.est()!==e){clearInterval(relC);RTU.carga(null);return}RTU.carga(RTP.carga());if(!lista())return;clearInterval(relC);RTU.carga(null);RT.pinta();
@@ -13792,13 +14132,16 @@ return{TRES,abierto:()=>!!modo,
  puerta(){monta();let ya=true;try{ya=CAMP.yaVista(CAMP.get(),"contrato")}catch(e){}if(ya)firma("puerta");else contrato("puerta")}};
 })();
 
-/* LA CABECERA DE LA COMPAÑÍA Y EL MENÚ DEL JUEGO (2026-12-27). Diseño y decisiones de Nacho: docs/pueblo.md (maqueta del pueblo).
-   Arriba a la derecha, en todos los sitios del pueblo: la BOLSA de la compañía (compania.js), el HÉROE ACTIVO (para quién se compra y se forja,
-   y con quién se sale si no se dice otra cosa) y el botón del MENÚ. Va montada dentro de la vista que toque, por debajo de sus ventanas
-   (el catálogo de un puesto, el tablón…), que ya enseñan su propia cuenta.
-   EL MENÚ es el mismo en todas las pantallas del pueblo: Opciones (antes: una campana en el mapa para el sonido y, lo demás, solo en la pausa
-   del combate), Cómo se juega, Cuenta (antes, un botón en la Posada), Partida y Créditos. La pausa del combate sigue siendo la suya (rt-ui.js).
-   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() */
+/* LA BARRA DEL PUEBLO, LA CINTA Y EL MENÚ DEL JUEGO (2026-12-27). Diseño y decisiones de Nacho: docs/pueblo.md (maqueta del pueblo).
+   ARRIBA, en todos los sitios del pueblo: a la izquierda, dónde estás (y, encima, por dónde se vuelve al mapa) y las salas del sitio
+   (la Posada tiene la mesa larga y la taberna; el Mercado, los puestos y la fragua; desde el Muro se baja a la Brecha); a la derecha,
+   la BOLSA de la compañía (compania.js), el HÉROE ACTIVO y el botón del MENÚ.
+   ABAJO, LA CINTA (decisión 2A): los sitios abiertos (pueblo.js), con un lacre rojo donde hay algo nuevo, y «Cruzar la Puerta» siempre a mano.
+   Un toque y se cambia de sitio sin pasar por el mapa, que queda como portada (allí no hay cinta: los sitios son los sellos de la lámina).
+   Las dos van montadas dentro de la vista que toque, por debajo de sus ventanas (el catálogo de un puesto, la ficha, el tablón…).
+   CAB.marco() dice cuánto ocupan, para que cada lámina se ajuste al hueco que queda entre las dos (el fit() de cada vista).
+   EL MENÚ es el mismo en todas las pantallas del pueblo: Opciones, Cómo se juega, Cuenta, Partida y Créditos. La pausa del combate sigue siendo la suya (rt-ui.js).
+   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() */
 const CAB=(()=>{
 const VISTAS=["hub","tab","tienda","bar","herreria","puerto","muro","filo"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -13810,24 +14153,68 @@ const IC={oro:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10.4 2.4L13.6 2.4L14.2 4.9L15.5 5.5L17.6 4.1L19.9 6.4L18.5 8.5L19.1 9.8L21.6 10.4L21.6 13.6L19.1 14.2L18.5 15.5L19.9 17.6L17.6 19.9L15.5 18.5L14.2 19.1L13.6 21.6L10.4 21.6L9.8 19.1L8.5 18.5L6.4 19.9L4.1 17.6L5.5 15.5L4.9 14.2L2.4 13.6L2.4 10.4L4.9 9.8L5.5 8.5L4.1 6.4L6.4 4.1L8.5 5.5z"/><circle cx="12" cy="12" r="3.3"/></svg>'};   /* un engranaje de ocho dientes (antes, un círculo con rayos que se leía como un sol) */
 const NOM={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]},MAY={oro:"Oro",ling:"Lingotes",ascua:"Ascuas vivas",esq:"Esquirlas del Muro"};
 const heroes=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:5):[];
-let E=null,lista=false,bolsaA=false;   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
-/* ---------- la cabecera ---------- */
+let E=null,C=null,lista=false,bolsaA=false,tAv=0;   /* E: la barra de arriba · C: la cinta de abajo */   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
+/* ---------- el pueblo: qué hay abierto ---------- */
+const vista=()=>typeof VIEW!=="undefined"?VIEW:"hub";
+const barcos=f=>{try{return typeof TRAV!=="undefined"&&heroes().some(f||TRAV.fuera)}catch(e){return false}};
+function pueblo(){const P=PUEBLO.get();try{const V=typeof VIGN!=="undefined"?VIGN.get():null,K=typeof CAMP!=="undefined";
+  PUEBLO.pon(P,{superadas:K?CAMP.get().superadas:[],nMis:K?CAMP.MISIONES.length:2,heroes:typeof HS!=="undefined"?HS:[],cronica:V&&V.libro&&V.libro.cronica?V.libro.cronica.acum:0})}catch(e){}return P}
+/* los sellos de la cinta: los mismos dibujos que los del mapa (hub.js) */
+const SELLO={posada:"heroes",mercado:"mercado",filo:"filo",muro:"muro",puerto:"puerto"},MAPA="M9 4l6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14";
+const icono=k=>{try{return HUB.IC[k]||""}catch(e){return""}},sello=id=>icono(SELLO[id]);
+/* ¿hay algo nuevo en un sitio? Recién abierto y sin estrenar (él o una de sus salas), puntos de habilidad sin gastar en la Posada, un barco de vuelta */
+function lacre(P,s){if(PUEBLO.nuevoEn(P,s.llave)||(s.salas||[]).some(x=>PUEBLO.nuevoEn(P,x.llave)))return true;
+ try{if(s.id==="posada"&&typeof TAB!=="undefined"&&TAB.conPuntos()>0)return true;if(s.id==="puerto"&&barcos(TRAV.deVuelta))return true}catch(e){}return false}
+/* ---------- la barra de arriba ---------- */
 function crea(){if(E)return E;E=document.createElement("div");E.className="cia";E.id="cia";
  E.addEventListener("click",e=>{const b=e.target.closest("[data-cia]");if(!b)return;const k=b.dataset.cia;
-  if(k==="menu")menu();else if(k==="bolsa"){bolsaA=!bolsaA;lista=false;pinta()}else if(k==="heroe"){lista=!lista;bolsaA=false;pinta()}else if(k==="elige"){const h=heroes()[+b.dataset.i];lista=false;if(h){CIA.activa(h);typeof SON!=="undefined"&&SON.ui("pin")}pinta();try{dispatchEvent(new CustomEvent("psn-activo",{detail:h}))}catch(x){}}});
+  if(k==="menu")menu();else if(k==="sube")NAV("hub");else if(k==="sala")NAV(b.dataset.v);
+  else if(k==="brecha"){if(!heroes().length)aviso("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");else BRECHA.abre()}
+  else if(k==="bolsa"){bolsaA=!bolsaA;lista=false;pinta()}else if(k==="heroe"){lista=!lista;bolsaA=false;pinta()}else if(k==="elige"){const h=heroes()[+b.dataset.i];lista=false;if(h){CIA.activa(h);typeof SON!=="undefined"&&SON.ui("pin")}pinta();try{dispatchEvent(new CustomEvent("psn-activo",{detail:h}))}catch(x){}}});
  document.addEventListener("click",e=>{if((lista||bolsaA)&&E&&!e.composedPath().includes(E)){lista=bolsaA=false;pinta()}});   /* composedPath: al repintar, lo pulsado ya no cuelga de la cabecera */
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(lista||bolsaA)){lista=bolsaA=false;pinta()}});
- CIA.on(pinta);return E}
+ CIA.on(pinta);
+ C=document.createElement("nav");C.className="cinta";C.id="cinta";C.setAttribute("aria-label","Sitios de Varek’s Hold");
+ C.addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;const k=b.dataset.ci;
+  if(k==="hub")NAV("hub");else if(k==="puerta")NAV("exped");else{const s=PUEBLO.sitioDe(vista()),d=PUEBLO.SITIOS.concat([PUEBLO.PUERTO]).find(x=>x.id===k);if(d&&!(s&&s.id===k&&vista()===d.vistas[0]))NAV(d.vistas[0])}});
+ return E}
+/* un aviso corto bajo la barra (lo cerrado que se toca, lo que no se puede) */
+function aviso(t){if(!E)return;let p=E.querySelector(".ciaAviso");if(!p){p=document.createElement("p");p.className="ciaAviso";p.setAttribute("role","status");E.appendChild(p)}
+ p.textContent=t;requestAnimationFrame(()=>p.classList.add("on"));clearTimeout(tAv);tAv=setTimeout(()=>p.classList.remove("on"),3800)}
 function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mats=CIA.MAT.filter(k=>B.mat[k]>0);
+ const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo(),salas=(S&&S.salas||[]).filter(x=>PUEBLO.abierto(P,x.llave));
+ const sitio=v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
+  :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
+ const tabs=salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
+  :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
- E.innerHTML=`<button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
+ const quedaAviso=E.querySelector(".ciaAviso");
+ E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
 ${h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`}
-/* se monta en la vista del pueblo que esté abierta; en la expedición, no */
-function pon(){const v=typeof VIEW!=="undefined"?VIEW:"hub",R=VISTAS.includes(v)?document.getElementById(v):null;crea();
- if(!R){if(E.parentNode)E.remove();return}if(E.parentNode!==R)R.appendChild(E);lista=bolsaA=false;pinta()}
+${lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+ if(quedaAviso)E.appendChild(quedaAviso)}
+/* ---------- la cinta ---------- */
+function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
+ const L=PUEBLO.SITIOS.filter(s=>s.id!=="puerta"&&PUEBLO.abierto(P,s.llave)).concat(barcos()||v==="puerto"?[PUEBLO.PUERTO]:[]);
+ C.innerHTML=`<button type="button" class="ciMapa" data-ci="hub" aria-label="El mapa de Varek’s Hold" title="El mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MAPA}"/></svg></button>
+${L.map(s=>{const a=S&&S.id===s.id,l=!a&&lacre(P,s);return`<button type="button" class="ciSitio" data-ci="${s.id}"${a?' aria-current="page"':""} aria-label="${esc(s.n)}${l?": hay algo nuevo":""}"><span class="ciMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${sello(s.id)}"/></svg>${l?'<em class="ciLacre"></em>':""}</span><b>${esc(s.n)}</b></button>`}).join("")}
+<span class="ciHueco"></span><button type="button" class="ciPuerta" data-ci="puerta">Cruzar la Puerta</button>`}
+/* se montan en la vista del pueblo que esté abierta (en el mapa, solo la barra); en la expedición, ninguna */
+function pon(){const v=vista(),R=VISTAS.includes(v)?document.getElementById(v):null;crea();
+ if(!R){if(E.parentNode)E.remove();if(C.parentNode)C.remove();return}
+ /* entrar en un sitio lo estrena: se apaga su lacre */
+ try{const P=pueblo();PUEBLO.entra(P,PUEBLO.llaveDe(v));PUEBLO.guarda()}catch(e){}
+ if(E.parentNode!==R){R.appendChild(E);const q=E.querySelector(".ciaAviso");if(q)q.classList.remove("on")}   /* al cambiar de sitio, el aviso del anterior no viene detrás */
+ lista=bolsaA=false;pinta();
+ if(v==="hub"){if(C.parentNode)C.remove()}else{if(C.parentNode!==R)R.appendChild(C);pintaCinta();
+  /* para el teclado y el mando: si al llegar no hay nada con el foco (los «‹ El Pie del Muro» de antes ya no están), lo toma el sello del sitio */
+  setTimeout(()=>{const a=document.activeElement;if(vista()===v&&(!a||a===document.body||!a.offsetParent)){const b=C.querySelector("[aria-current]")||C.querySelector(".ciMapa");if(b)try{b.focus({preventScroll:true})}catch(e){}}},320)}}
+/* lo que ocupan la barra y la cinta en la vista abierta: cada lámina se ajusta al hueco que queda (el fit() de cada vista) */
+const BAJA=()=>{try{return matchMedia("(max-height:520px)").matches}catch(e){return false}};
+function marco(){const v=vista();if(!VISTAS.includes(v))return{top:0,pie:0};const b=BAJA(),R=document.getElementById(v),en=x=>x&&x.parentNode===R&&x.offsetHeight;
+ return{top:en(E)||(b?44:56),pie:v==="hub"?0:en(C)||(b?50:64)}}
 
 /* ---------- el menú ---------- */
 /* ASPECTO (elegido por Nacho el 27-12-2026 entre tres, en una maqueta): «tinta sobre la noche». Sin papel: letras claras sobre la pintura
@@ -13918,7 +14305,7 @@ function recupera(f){if(!f)return;const r=new FileReader();r.onload=()=>{let D=n
 /* al recargar, la página guarda lo que tiene en memoria: aquí no debe, o desharía lo que se acaba de escribir */
 function sinGuardar(){try{window.hfSave=()=>{};if(typeof VIGN!=="undefined")VIGN.guarda=()=>{}}catch(e){}}
 function cero(){for(const k of claves())if(k!=="psn-rt-v1")localStorage.removeItem(k);sinGuardar();location.reload()}
-return{pon,pinta,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
+return{pon,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
 })();
 /* cada cambio de vista lleva la cabecera a su sitio */
 {const n0=NAV;NAV=function(t){n0(t);try{CAB.pon()}catch(e){}}}

@@ -23,7 +23,9 @@ async function bajar(){const sb=NUBE.cliente();listo=false;
  const r=await sb.from("vigilias").select("datos").eq("jugador",uid).maybeSingle();
  if(r.error){estado="No se pudo cargar la vigilia de tu cuenta. Sigue la del navegador.";avisa();return}
  /* la campaña (2026-12-12): no se pierde el avance de ninguno de los dos; manda el mayor y se juntan las cinemáticas vistas */
- if(r.data&&r.data.datos){const loc=C.campana,locB=C.bolsa;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+ if(r.data&&r.data.datos){const loc=C.campana,locB=C.bolsa,locP=C.pueblo;C=VIG.lee(r.data.datos);ultimo=JSON.stringify(C);
+  /* los sitios abiertos del pueblo (2026-12-27, pueblo.js): se juntan; lo abierto no se cierra */
+  if(typeof PUEBLO!=="undefined"&&(locP||C.pueblo)){const m=PUEBLO.mezcla(locP,C.pueblo);if(JSON.stringify(m)!==JSON.stringify(C.pueblo)){C.pueblo=m;ultimo=""}}
   /* la bolsa de la compañía (2026-12-27): manda la de la cuenta, si la tiene (compania.js) */
   if(typeof CIA!=="undefined"&&(locB||C.bolsa)){const m=CIA.mezcla(locB,C.bolsa);if(JSON.stringify(m)!==JSON.stringify(C.bolsa)){C.bolsa=m;ultimo=""}}
   if(typeof CAMP!=="undefined"&&(loc||C.campana)){const m=CAMP.mezcla(loc,C.campana);if(JSON.stringify(m)!==JSON.stringify(C.campana)){C.campana=m;ultimo=""}}

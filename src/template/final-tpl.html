@@ -178,6 +178,9 @@ addEventListener("pagehide",()=>hfSave());document.addEventListener("visibilityc
 %%NUBE_JS%%
 %%VIGILIA_JS%%
 %%COMPANIA_JS%%
+%%PUEBLO_JS%%
+/* 2026-12-27: una partida que ya existía antes de los cinco sitios lo conserva todo abierto (pueblo.js); una que empieza ahora, poco a poco */
+try{if(!PUEBLO.hay()&&HS.length)PUEBLO.alDia(PUEBLO.get());PUEBLO.get();PUEBLO.guarda()}catch(e){}
 CIA.ata(HS);CIA.guarda();   /* 2026-12-27: las bolsas de los héroes pasan a ser una, la de la compañía */
 const hfKo=h=>h.hp<=0;
 

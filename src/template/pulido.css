@@ -112,3 +112,75 @@ html{scrollbar-gutter:auto}
 #exped .rtAyuda{padding:7px 20px 8px;background:rgba(236,223,194,.9);border-radius:14px 5px 16px 6px/6px 15px 5px 14px}
 /* la semilla de la expedición, que antes estaba en la hoja de la Puerta (arranque, 2026-12-27) */
 #exped .rtSem{margin:calc(var(--u)*.6) 0 0;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.2);opacity:.62}
+
+/* 2026-12-27 (rendimiento en teléfonos): los velos desenfocados cuestan mucho en un móvil (hay que desenfocar la pantalla entera cada vez que algo
+   se mueve debajo, y las láminas tienen fuegos que laten) y sobre un velo ya oscuro casi no se notan: con el dedo, sin desenfoque */
+@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,#hc .veil,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* ---------- REPASO DEL RESPONSIVE (2026-12-27, a petición de Nacho; se midieron 33 pantallas en 19 tamaños) ---------- */
+@media (max-height:520px){
+ /* LA HOJA DE LA PUERTA Y LA DE LA BRECHA. Era una hoja de pie encogida entera hasta caber en el alto del teléfono: letras de 5 a 7 px y «Cruzar la
+    Puerta» de 19 px de alto. En un teléfono tumbado la hoja se tumba también: ancha, con letra de 13 px, los héroes en fila y los botones grandes */
+ #exped .ruPerg{width:min(96%,720px);height:96%;aspect-ratio:auto;font-size:11.6px;container-type:size}
+ #exped .ruPerg>img{display:none}
+ #exped .ruPerg::before{content:"";position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;translate:-50% -50%;rotate:90deg;background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;pointer-events:none}
+ #exped .ruPergIn{inset:9% 7% 9%;overflow-y:auto;scrollbar-width:thin}
+ #exped .ruPergIn h4{font-size:1.5em}
+ #exped .ruPergIn .ruFila b,#exped .ruPergIn .ruHer i,#exped .ruPergIn .ruHer small,#exped .brNota,#exped .brParte,#exped .brOrdL{font-size:1em}
+ #exped .ruPergIn .ruNada,#exped .ruPergIn .ruLetra{font-size:1em!important}
+ #exped .ruEncargo{font-size:1.1em;margin:.2em 0 0}
+ #exped .ruFilas{flex:none;margin-top:.2em}#exped .ruPergIn .ruFila{padding:.16em 0}
+ #exped .ruHeroes{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 1em;overflow:visible;margin-top:.3em}
+ #exped .ruHer{flex:1 1 28%;max-width:36%;padding:.5em .3em .9em}#exped .ruHer+.ruHer{border-top:0}#exped .ruHer b{font-size:1.2em}
+ #exped .ruPie{flex-direction:row;justify-content:center;align-items:center;gap:.4em 1.6em;flex-wrap:wrap;margin-top:auto;padding-top:.5em}
+ #exped .ruPie .ruBtn{font-size:1.05em;padding:.85em 2.2em}#exped .ruTinta{padding:.55em .6em .75em}
+ /* LA POSADA: las placas de la mesa encogían con la lámina (el nombre a 8 px y «Punto de habilidad» a 6). Ahora no bajan de 13 px: el nombre solo
+    y, encima, «Punto» en vez de la frase entera, que no cabía entre dos héroes */
+ #tab .tbPlate{min-width:0;padding:4px 10px 5px}
+ #tab .tbPlate i{display:none}
+ /* y lo que comparte el borde de abajo con las placas se aparta: el aviso sube bajo la barra y el contador pierde su rótulo */
+ #tab .tbToast{top:calc(var(--cab,44px) + 8px);bottom:auto!important;left:50%!important;transform:translate(-50%,-10px)!important;max-width:min(560px,86vw)!important}
+ #tab .tbToast.on{transform:translate(-50%,0)!important}
+ #tab .tbParty>span:first-child{display:none}#tab .tbParty{padding:6px 12px;gap:10px}
+ #tab .tbPlate.v b{font-size:16px}
+ #tab .tbPlate em.tbUpB{font-size:0;padding:4px 10px}#tab .tbPlate em.tbUpB::after{content:"Punto";font:600 16px/1 Cinzel,Georgia,serif;letter-spacing:.06em}
+ #tab .tbPlate em.tbMar{font-size:16px}
+ /* EL COMBATE: los rótulos de los encargos, a 13 px (antes 10) */
+ #exped .rtObj h3{font-size:13px}
+}
+
+/* las placas de la Posada, en cualquier pantalla en la que la lámina encoja (una tableta, un portátil pequeño): no bajan de 0,8 de su tamaño */
+#tab .tbPlate{transform:translateX(-50%) scale(max(1,calc(.8/var(--tbe,1))));transform-origin:50% 0}
+/* la hoja de la Puerta y la de la Brecha en pantallas medianas (tabletas, portátiles: de 521 a 900 px de alto): la letra, un 30 % mayor en la misma hoja
+   (a 1280 × 720 pasaba de 10,4 px a 13,5; lo que no quepa se desplaza dentro de su lista, como ya hacía) */
+@media (min-height:521px) and (max-height:900px){#exped .ruPerg{font-size:1.3em;height:40.8em}}
+
+/* LA HOJA DE PAUSA en un teléfono tumbado (repaso del responsive, 2026-12-27): era la hoja de pie encogida, con «Abandonar la misión» de 21 px de alto
+   pegado a «Seguir». Se tumba como la de la Puerta: a la izquierda los tres botones, grandes; a la derecha el combate y el sonido */
+@media (max-height:520px){
+ #exped .rtVelo[data-modo="pausa"] .rtHoja{width:min(94%,640px);height:94%;aspect-ratio:auto;container-type:size}
+ #exped .rtVelo[data-modo="pausa"] .rtHoja>img{display:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHoja::before{content:"";position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;translate:-50% -50%;rotate:90deg;background:url(img/ficha/papel-contrato.png) center/100% 100% no-repeat;pointer-events:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn{inset:9% 8% 9%;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;align-content:safe center;align-items:center;justify-items:center;gap:4px 20px;overflow-y:auto;scrollbar-width:none}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2{grid-area:1/1/2/3;font-size:22px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2::after{height:5px;margin-top:4px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn .rtPM{grid-area:2/1/3/3;margin:0;font-size:13px}
+ #exped .rtVelo[data-modo="pausa"] .rtLink{grid-column:1;font-size:17px;padding:10px 18px 14px;min-width:60%;text-align:center}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn>:not(h2):not(.rtPM):not(.rtLink):not(small){grid-column:2}
+ #exped .rtVelo[data-modo="pausa"] .rtVols{margin:0}
+ #exped .rtVelo[data-modo="pausa"] .rtEl{font-size:15px;padding:9px 4px 10px}
+ #exped .rtVelo[data-modo="pausa"] .rtCas{font-size:16px;padding:8px 6px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF{font-size:14px;gap:10px;min-height:30px}#exped .rtVelo[data-modo="pausa"] .rtVol{width:130px;height:26px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF span{min-width:76px;text-align:right}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn small{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.25;max-width:100%}
+ /* el libro de la vigilia: sus cintas, con sitio para el dedo */
+ #libroV .lbCinta{padding:7px 4px}
+}
+@media (max-height:340px){
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn{inset:5% 7% 5%;gap:0 16px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn h2{font-size:17px}#exped .rtVelo[data-modo="pausa"] .rtHojaIn .rtPM{display:none}
+ #exped .rtVelo[data-modo="pausa"] .rtLink{padding:8px 18px 12px}
+ #exped .rtVelo[data-modo="pausa"] .rtEl{padding:6px 4px 7px}#exped .rtVelo[data-modo="pausa"] .rtCas{padding:5px 6px}
+ #exped .rtVelo[data-modo="pausa"] .rtVolF{min-height:21px}#exped .rtVelo[data-modo="pausa"] .rtVol{height:21px}
+ #exped .rtVelo[data-modo="pausa"] .rtHojaIn small{font-size:12.5px;margin:0;line-height:1.15}
+}

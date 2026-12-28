@@ -1,47 +1,125 @@
-/* ---------- LA CABECERA DE LA COMPAÑÍA Y EL MENÚ (2026-12-27). Lógica: cabecera.js y compania.js · diseño: docs/pueblo.md ---------- */
-.cia{position:absolute;z-index:6;right:calc(16px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;font-family:var(--disp);color:#efe3c6}
-:where(.cia) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cia button:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
-.ciaBolsa{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);font-weight:600;font-size:16px;letter-spacing:.04em;transition:box-shadow .2s}
+/* ---------- LA BARRA DEL PUEBLO, LA CINTA Y EL MENÚ (2026-12-27). Lógica: cabecera.js, pueblo.js y compania.js · diseño: docs/pueblo.md ---------- */
+/* lo que ocupan: --cab, la barra de arriba · --pie, la cinta (en el mapa no hay). cabecera.js las mide para ajustar cada lámina al hueco */
+#hub,#tab,#tienda,#bar,#herreria,#puerto,#muro,#filo{--cab:56px;--pie:64px}
+#hub{--pie:0px}
+@media (max-height:520px){#hub,#tab,#tienda,#bar,#herreria,#puerto,#muro,#filo{--cab:44px;--pie:50px}#hub{--pie:0px}}
+.cia{position:absolute;z-index:6;left:0;right:0;top:0;height:calc(var(--cab) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;
+ padding:env(safe-area-inset-top,0px) calc(16px + env(safe-area-inset-right,0px)) 0 calc(20px + env(safe-area-inset-left,0px));
+ background:linear-gradient(rgba(7,9,16,.96),rgba(7,9,16,.9));box-shadow:0 1px 0 rgba(201,166,94,.5),0 8px 22px rgba(0,0,0,.45);font-family:var(--disp);color:#efe3c6}
+:where(.cia,.cinta) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cia button:focus-visible,.cinta button:focus-visible{outline:2px solid #f3dc9a;outline-offset:2px}
+.ciaHueco,.ciHueco{flex:1}
+/* dónde estás, y por dónde se vuelve al mapa */
+.cia .ciaSitio{display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:3px;min-width:0;flex:0 1 auto;margin-right:8px;padding-right:6px}
+.ciaSitio p{margin:0;display:flex;align-items:center;gap:3px;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#c7b68f;white-space:nowrap;transition:color .15s}
+.ciaSitio p svg{width:11px;height:11px;margin-left:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ciaSube:hover p{color:#f3dc9a}
+.ciaSitio h1{margin:0;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* las salas del sitio */
+.ciaSalas{display:flex;align-items:center;gap:4px;margin-left:10px;padding-left:16px;border-left:1px solid rgba(201,166,94,.35);min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.ciaSalas::-webkit-scrollbar{display:none}.ciaSalas button{flex:none}
+.ciaBolsa,.ciaHeroe,.ciaMenu{flex:none}
+.ciaSalas button{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:30px;font:600 13.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#bfae88;white-space:nowrap;transition:color .15s,box-shadow .15s,background .15s}
+.ciaSalas button:hover{color:#efe3c6}
+.ciaSalas [aria-selected="true"]{color:#f3dc9a;background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaSalas .ciaBrecha{color:#f3dc9a;box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaSalas .ciaBrecha:hover{background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+.ciaBrecha svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciaSalas .ciLacre{position:static;margin-left:-2px}
+/* la bolsa, el héroe y el menú */
+.ciaBolsa{display:flex;align-items:center;gap:14px;height:40px;padding:0 12px;border-radius:30px;font-weight:600;font-size:16px;letter-spacing:.04em;transition:box-shadow .2s,background .2s}
 .ciaBolsa span{display:flex;align-items:center;gap:6px}
 .ciaBolsa svg{width:20px;height:20px;flex:none}
 .ciaBolsa svg,.ciaBolsaP svg{filter:drop-shadow(0 0 1px rgba(255,232,186,.6))}   /* un filo claro: el contorno de tinta de la Herrería no se ve sobre lo oscuro */
 .ciaBolsa .ciaOro b{font-size:18px}
-.ciaHeroe{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 3px;border-radius:30px;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);transition:box-shadow .2s}
-.ciaBolsa:hover,.ciaBolsa[aria-expanded="true"],.ciaHeroe:not([disabled]):hover,.ciaMenu:hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+.ciaHeroe{display:flex;align-items:center;gap:9px;height:42px;padding:0 14px 0 3px;border-radius:30px;background:rgba(236,220,185,.06);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);transition:box-shadow .2s}
+.ciaBolsa:hover,.ciaBolsa[aria-expanded="true"]{background:rgba(236,220,185,.08);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciaHeroe:not([disabled]):hover,.ciaMenu:hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
 .ciaHeroe[disabled]{cursor:default}
-.ciaHeroe img,.ciaLista img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#d8c7a0;flex:none}
+.ciaHeroe img,.ciaLista img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#d8c7a0;flex:none}
 .ciaHeroe span,.ciaLista span{display:flex;flex-direction:column;line-height:1.05}
 .ciaHeroe b,.ciaLista b{font-weight:600;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase}
 .ciaHeroe i,.ciaLista i{font:italic 13px "IM Fell English",Georgia,serif;color:#cdbb92;margin-top:2px}
 .ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:12px;margin-left:2px}
-.ciaMenu{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(10,13,24,.78);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
+.ciaMenu{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
 .ciaMenu:hover{color:#fff3cf}
 .ciaMenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-.ciaLista,.ciaBolsaP{position:absolute;top:52px;min-width:250px;padding:10px;border-radius:6px;background:rgba(10,13,24,.96);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px}
-.ciaLista{right:54px}
+.ciaLista,.ciaBolsaP{position:absolute;top:calc(100% + 6px);min-width:250px;padding:10px;border-radius:6px;background:rgba(10,13,24,.97);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 14px 34px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px}
+.ciaLista{right:calc(70px + env(safe-area-inset-right,0px))}
 .ciaLista p,.ciaBolsaP p{margin:2px 6px 6px;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#cdbb92}
 .ciaLista button{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:30px}
 .ciaLista button:hover{background:rgba(236,220,185,.1)}
 .ciaLista button[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--pgold);background:rgba(236,220,185,.08)}
 /* la bolsa, abierta: cada cosa con su nombre */
-.ciaBolsaP{left:0;width:286px;padding:12px 14px}
+.ciaBolsaP{right:calc(126px + env(safe-area-inset-right,0px));width:286px;padding:12px 14px}
 .ciaBolsaP p{margin:0 0 6px}
 .ciaBolsaP div{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(201,166,94,.2)}
 .ciaBolsaP svg{width:22px;height:22px}
 .ciaBolsaP span{font:600 14px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
 .ciaBolsaP b{font:600 18px/1 var(--disp);font-variant-numeric:tabular-nums}
 .ciaBolsaP small{margin-top:6px;padding-top:8px;border-top:1px solid rgba(201,166,94,.2);font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:#cdbb92}
-/* lo que la cabecera sustituye: la campana del mapa y el «Entrar» de la Posada, que ahora están en el menú */
-#hub .hbCamp,#hub .hbSonP,#tab .tbCta{display:none!important}
-/* con el pergamino de la Puerta delante, solo la bolsa */
-#hub.hbPuerta .ciaHeroe,#hub.hbPuerta .ciaMenu{display:none}
+/* un aviso corto, bajo la barra */
+.ciaAviso{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% -8px;margin:0;max-width:min(560px,88vw);padding:10px 20px;border-radius:30px;background:rgba(10,13,24,.95);box-shadow:inset 0 0 0 1px rgba(201,166,94,.5),0 10px 26px rgba(0,0,0,.5);
+ font:italic 17px/1.3 "IM Fell English",Georgia,serif;color:#efe3c6;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.ciaAviso.on{opacity:1;translate:-50% 0}
+/* el lacre: aquí hay algo nuevo */
+.ciLacre{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0503d,#9c1f1a 70%);box-shadow:0 0 0 2px rgba(7,9,16,.9),0 0 8px rgba(224,80,61,.7)}
+
+/* ---------- LA CINTA: los sitios abiertos y «Cruzar la Puerta» ---------- */
+.cinta{position:absolute;z-index:6;left:0;right:0;bottom:0;height:calc(var(--pie) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;
+ padding:0 calc(16px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(14px + env(safe-area-inset-left,0px));
+ background:linear-gradient(rgba(7,9,16,.9),rgba(7,9,16,.97));box-shadow:0 -1px 0 rgba(201,166,94,.5),0 -8px 22px rgba(0,0,0,.45);font-family:var(--disp);color:#efe3c6}
+.ciMapa{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#bfae88;margin-right:6px;transition:color .15s,box-shadow .15s}
+.ciMapa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciMapa:hover{color:#f3dc9a;box-shadow:inset 0 0 0 1px rgba(201,166,94,.6)}
+.ciSitio{display:flex;align-items:center;gap:11px;height:50px;padding:0 20px 0 6px;border-radius:40px;color:#cdbb92;min-width:0;flex:0 1 auto;transition:color .15s,background .15s,box-shadow .15s}
+.ciMapa,.ciPuerta{flex:none}.ciSitio b{overflow:hidden;text-overflow:ellipsis}
+.ciMd{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,13,24,.9);box-shadow:inset 0 0 0 1.5px rgba(201,166,94,.75);flex:none;transition:box-shadow .15s,background .15s}
+.ciMd svg{width:20px;height:20px;fill:none;stroke:#e9cf8f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ciSitio b{font:600 14.5px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ciSitio:hover{color:#f3dc9a}.ciSitio:hover .ciMd{box-shadow:inset 0 0 0 1.5px #f8e6b0,0 0 14px rgba(255,207,115,.45)}
+.ciSitio[aria-current]{color:#f3dc9a;background:rgba(236,220,185,.09);box-shadow:inset 0 0 0 1px rgba(201,166,94,.6);cursor:default}
+.ciSitio[aria-current] .ciMd{background:#e2c57f;box-shadow:none}.ciSitio[aria-current] .ciMd svg{stroke:#1b130b}
+.ciPuerta{display:grid;place-items:center;height:48px;padding:0 30px;margin-left:10px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;color:#2b1d12;font:700 15.5px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));transition:filter .15s,scale .15s}
+.ciPuerta:hover,.cinta .ciPuerta:focus-visible{outline:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)) drop-shadow(0 0 7px rgba(255,214,120,.75)) brightness(1.08);scale:1.03}
+
+/* ---------- lo que la barra y la cinta sustituyen o desplazan en cada sitio ---------- */
+/* fuera: los rótulos y los «‹ El Pie del Muro» de cada vista, la campana del mapa y el «Entrar» de la Posada (ahora, en la barra y en el menú) */
+#hub .hbBrand,#hub .hbCamp,#hub .hbSonP,#tab .tbCta,#tab .tbBrand,#tab .tbBack,#tienda .tdBrand,#tienda .tdBack,#bar .bmBrand,#bar .bmBack:not(.bmCron),#herreria .hrBack,#puerto .puBack,#muro .muBack,#filo .fiBack{display:none!important}
+/* arriba: lo que colgaba del borde baja lo que ocupa la barra */
+#bar .bmCron{top:calc(var(--cab) + env(safe-area-inset-top,0px) + 12px)}
+#herreria .hrToast{top:calc(var(--cab) + env(safe-area-inset-top,0px) + 12px)}
+/* abajo: las cartelas de quien habla y lo que iba pegado al borde suben lo que ocupa la cinta */
+#tienda .tdBoc,#bar .bmBoc,#herreria .hrBoc,#puerto .puBoc,#filo .fiBoc,#muro .muDi{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 12px)}
+#tab .tbParty{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 12px)}
+#tab .tbToast{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 14px)}
 @media (max-height:520px),(max-width:720px){
- .cia{gap:6px;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
- .ciaBolsa{height:36px;padding:0 12px;gap:10px;font-size:14px}.ciaBolsa .ciaOro b{font-size:15px}.ciaBolsa svg{width:17px;height:17px}
+ .cia{gap:6px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(8px + env(safe-area-inset-right,0px))}
+ .ciaSitio{gap:2px;margin-right:2px}.ciaSitio h1{font-size:18px}
+ .ciaSalas{margin-left:4px;padding-left:8px;gap:2px}.ciaSalas button{height:32px;padding:0 10px;font-size:13px;letter-spacing:.06em}
+ .ciaBolsa{height:36px;padding:0 8px;gap:9px;font-size:14px}.ciaBolsa .ciaOro b{font-size:15px}.ciaBolsa svg{width:17px;height:17px}.ciaBolsa span{gap:4px}
  .ciaHeroe{height:36px;padding:0 3px}.ciaHeroe img{width:30px;height:30px}.ciaHeroe span,.ciaHeroe u{display:none}
- .ciaMenu{width:36px;height:36px}.ciaMenu svg{width:21px;height:21px}.ciaLista{right:42px;top:42px}
- .ciaBolsaP{left:auto;right:0;top:42px;padding:8px 12px}.ciaBolsaP div{padding:4px 0}.ciaBolsaP small{font-size:13px;margin-top:2px;padding-top:6px}
+ .ciaMenu{width:36px;height:36px}.ciaMenu svg{width:21px;height:21px}.ciaLista{right:calc(46px + env(safe-area-inset-right,0px))}
+ .ciaBolsaP{right:calc(8px + env(safe-area-inset-right,0px));padding:8px 12px}.ciaBolsaP div{padding:4px 0}.ciaBolsaP small{font-size:13px;margin-top:2px;padding-top:6px}
+ .ciaAviso{font-size:15px;padding:8px 16px}
+ .cinta{gap:2px;padding-left:calc(8px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+ .ciMapa{width:38px;height:38px;margin-right:2px}.ciSitio{height:40px;gap:8px;padding:0 12px 0 4px}.ciMd{width:32px;height:32px}.ciMd svg{width:17px;height:17px}
+ .ciSitio b{font-size:13px;letter-spacing:.08em}
+ .ciPuerta{height:40px;padding:0 20px;font-size:13.5px;letter-spacing:.1em;margin-left:4px}
+ #tab .tbToast{bottom:calc(var(--pie) + 6px);left:calc(10px + env(safe-area-inset-left,0px));transform:translate(0,12px);max-width:calc(100% - 320px);padding:8px 14px;font-size:15px}#tab .tbToast.on{transform:none}#tab .tbParty{bottom:calc(var(--pie) + 6px)}
+ #tienda .tdBoc,#bar .bmBoc,#herreria .hrBoc,#puerto .puBoc,#filo .fiBoc,#muro .muDi{bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 6px)}
+}
+/* cuando no cabe todo (2026-12-27, repaso del responsive): en la cinta solo lleva nombre el sitio en el que estás; en la barra, el héroe se queda en
+   su retrato y, más estrecho aún, la bolsa en el oro (al pulsarla se abre entera) */
+@media (max-width:1100px){.ciSitio:not([aria-current]) b{display:none}.ciSitio:not([aria-current]){padding-right:4px}}
+@media (max-width:1000px){.ciaHeroe{padding:0 3px}.ciaHeroe span,.ciaHeroe u{display:none}}
+@media (max-width:760px){.ciaSitio p{letter-spacing:.1em}.ciaBolsa span:not(.ciaOro){display:none}}
+@media (max-width:560px){.ciaSitio h1{font-size:17px}.ciaSalas{margin-left:2px;padding-left:6px}.ciaSalas button{padding:0 9px;letter-spacing:.04em}.ciPuerta{padding:0 16px;letter-spacing:.08em}}
+/* teléfonos muy bajos (un Android pequeño tumbado, con la barra del navegador a la vista: 300-340 px de alto): el menú, más apretado y con la lista que se desplaza */
+@media (max-height:340px){
+ .mnHoja{height:min(366px,98dvh)}.mnCab{padding-top:8px}.mnCab::after{display:none}
+ .mnLista{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding-top:4px}.mnLista button{padding:6px 0}.mnLista .mnSeguir{height:36px;margin:2px 0}
+ .mnPie{padding:2px 12px 6px}.mnCuerpo{padding:10px 40px 8px 20px}
 }
 
 /* ---------- EL MENÚ: «tinta sobre la noche» (elegido por Nacho el 27-12-2026). Sin papel: letras claras sobre la pintura oscurecida ---------- */

@@ -122,10 +122,10 @@ ${Z.map((z,i)=>`<div class="tdLab${z.a==="amb"?" amb":""}" data-l="${i}" style="
  <div class="tdLyOpc"><button class="tdTin" type="button" data-td="lyhabla">Hablar</button><button class="tdTin" type="button" data-td="lyenc">Encargos</button><button class="tdTin" type="button" data-td="lycierra">Despedirse</button></div></div></div>
 <div class="tdCat" role="dialog" aria-modal="true" aria-label="Catálogo" hidden></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Taberna). */
-function fitSc(){const E=el(),W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]))}
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fitSc(){const E=el(),M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]))}
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2+M.top;
  q(".tdStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--tds",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
 /* i = índice de la zona en Z (−1 = ninguna). Los puestos de ambiente se iluminan sin apagar el resto de la lámina. */

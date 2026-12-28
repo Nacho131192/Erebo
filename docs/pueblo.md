@@ -29,7 +29,7 @@ No se toca: la mesa larga de la Posada, las pinturas y sus personajes, el tabló
 Nacho juega cada paso antes del siguiente y **nada se sube sin que lo diga**. Las partidas guardadas no pierden nada.
 
 1. **Los arreglos pequeños, la bolsa, la cabecera y el menú** — HECHO y en `main` el 27-12-2026 (falta que Nacho lo juegue).
-2. Los cinco sitios y la cinta.
+2. **Los cinco sitios y la cinta** — HECHO el 27-12-2026 y en `main` desde el 28-12-2026 por orden de Nacho (las cuatro decisiones de Claude de más abajo siguen por confirmar).
 3. La ficha en tres pestañas y el árbol en constelación (hacen falta unas dos imágenes de fondo: enseñar diseños antes).
 4. El mostrador: comprar, equipar, mejorar y fundir en un panel.
 5. «Hoy en Varek's Hold», los lacres y lo que se quita.
@@ -59,6 +59,24 @@ Nacho juega cada paso antes del siguiente y **nada se sube sin que lo diga**. La
 | 10 · El Mercado dice si te mejora | Paso 4. |
 
 **Pruebas:** `tools/prueba-compania.mjs` (la bolsa y los nombres) y el grupo `pueblo` de `tools/humo.mjs` (ordenador y teléfono: traslado de una partida vieja, cabecera en los ocho sitios, menú, compra con la bolsa común, palabras).
+
+## Paso 2, cómo está hecho
+
+**Las reglas** (`pueblo.js`, `PUEBLO`; sin DOM, las prueba `tools/prueba-pueblo.mjs`). Cinco sitios: Puerta, Posada, Mercado, Filo y Muro. La Taberna (`bar.js`) es una sala de la Posada; la Herrería, una sala del Mercado; a la Brecha se baja desde el Muro. El Puerto no es uno de los cinco: solo se ve mientras algún héroe siga en el mar o tenga su barco en el muelle.
+
+**Se abre poco a poco** (decisión 6B del arranque): al principio, Puerta y Posada; tras la misión 1, el Mercado con su fragua; tras la 2, el Filo y la taberna; el Muro con la Brecha, tras la 3, y mientras la 3 no esté escrita, tras la última que haya (hoy, la 2). Lo abierto se apunta en la vigilia (`VIGN.get().pueblo = {ab, vis, dicho}`), viaja a la cuenta y no se vuelve a cerrar; entre navegador y cuenta se junta. **Quien ya tenía partida lo conserva todo**: una partida que ya existía al llegar este cambio (`PUEBLO.alDia`, en `final-tpl.html`), o una compañía con un héroe de nivel 5 o más o con crónica en el Muro.
+
+**La barra de arriba** (`cabecera.js`): a la izquierda, el sitio y, encima, «‹ Varek's Hold» para volver al mapa; después, las salas del sitio (La mesa larga · La taberna; Los puestos · La fragua) o «Bajar a la Brecha» en el Muro; a la derecha, la bolsa, el héroe y el menú. Sustituye a los rótulos y a los «‹ El Pie del Muro» de cada vista.
+
+**La cinta** (`cabecera.js`, abajo en los siete interiores): el sello del mapa, los sitios abiertos (el activo, marcado), un lacre rojo donde hay algo nuevo (un sitio o una sala sin estrenar, puntos de habilidad sin gastar en la Posada, un barco de vuelta) y «Cruzar la Puerta». En el mapa no hay cinta: los sitios son los sellos de la lámina.
+
+**Cada lámina cabe entre las dos**: `CAB.marco()` dice lo que ocupan y el `fit()` de cada vista se ajusta a ese hueco; las cartelas y lo que colgaba de los bordes se apartan con `--cab` y `--pie` (en `cabecera.css`).
+
+**El mapa** (`hub.js`): cinco sellos (y el Puerto, con barcos). Lo cerrado sale apagado y dice cuándo se abre; lo recién abierto late con su lacre. Al volver con algo nuevo, una nota clavada, **«Hoy en Varek's Hold»**, dice qué se abre y para qué sirve, y cada línea lleva a su sitio (de momento solo anuncia aperturas; el paso 5 la completa). En un teléfono los sellos ya no bajan de 42 px ni sus letras de 13.
+
+**Pruebas:** `tools/prueba-pueblo.mjs` (27) y el grupo `sitios` de `tools/humo.mjs` (ordenador y teléfono: una compañía nueva a la que se le va abriendo el pueblo, la cinta, las salas, que nada quede debajo de la barra ni de la cinta, la Puerta y la Brecha, y una partida de antes con todo abierto).
+
+**Decisiones de Claude en este paso, por confirmar con Nacho:** el mapa no lleva cinta (como en la maqueta) y se vuelve a él por «‹ Varek's Hold» o por el sello del mapa; las salas son pestañas en la barra, no puntos pintados en la lámina; el Muro se abre tras la misión 2 mientras no exista la 3; el nombre «El Barril Mordido» ya no sale en la barra (dice «La Posada · La taberna»).
 
 ## Pendiente de decidir
 - **Créditos:** ahora solo dicen cómo está hecho y las letras. Falta lo que Nacho quiera poner (nombre o firma: no se pone ningún dato suyo sin que lo diga).

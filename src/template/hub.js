@@ -16,16 +16,16 @@ const IC={
  heroes:'M5 15a7 7 0 0 1 14 0v5h-5v-4h-4v4H5zM12 8V3M9 5h6',
  puerto:'M12 6.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM12 6.5V21M8 10h8M4.5 13.5a7.5 7.5 0 0 0 15 0M2.8 15.2l1.7-1.7 1.9 1.4M21.2 15.2l-1.7-1.7-1.9 1.4'};
 /* Los héroes viven en LA POSADA (Nacho, 2026-12-12): es la antigua Taberna; por dentro sigue siendo id "taberna" / #tab / TAB / taberna.js. El pin id "heroes" es la TABERNA nueva, «El Barril Mordido» (bar.js, #bar). */
+/* CINCO SITIOS (2026-12-27, paso 2 del pueblo; decisión 1A de Nacho, docs/pueblo.md): la Puerta, la Posada, el Mercado, el Filo y el Muro.
+   La Brecha se abre desde el Muro, la Herrería es un puesto del Mercado y la Taberna la planta baja de la Posada (ya no tienen sello en la lámina).
+   El Puerto espera: su sello solo sale mientras algún héroe siga en el mar o tenga su barco en el muelle. llave: lo que hay que tener abierto (pueblo.js). */
 const L=[
  {id:"campanas",n:"La Puerta",t:"Partir de misión",p:[155,380,160,445,60,50],go:"exped"},   /* 2026-12-04 (Nacho): la Puerta abre el selector rápido de mapas del motor en tiempo real */
- {id:"horda",n:"La Brecha",t:"Oleadas sin fin",p:[560,115,600,140,220,90],go:"brecha"},   /* La Brecha (2026-12-11): brecha.js, sobre el motor en tiempo real */
- {id:"muro",n:"El Muro",t:"Los Custodios",p:[820,150,820,215,45,95],go:"muro"},   /* El Muro (2026-12-03): muro.js */
- {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo"},   /* El Filo (2026-12-03): filo.js */
- {id:"herreria",n:"La Herrería",t:"Forja y mejoras",p:[640,250,640,370,110,70],go:"herreria"},
- {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes"},
- {id:"mercado",n:"Mercado",t:"",p:[700,385,700,470,190,100],go:"tienda"},   /* El Mercado Mayor (2026-12-12): la Tienda ya no está en el hub, son tres puestos del Mercado (tienda.js). El rótulo, solo «Mercado» (Nacho). */
- {id:"heroes",n:"La Taberna",t:"Barra, naipes y dados",p:[730,545,730,610,85,55],go:"bar",ic:"taberna"},
- {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto"}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
+ {id:"muro",n:"El Muro",t:"Los Custodios y la Brecha",p:[820,150,820,215,45,95],go:"muro",llave:"muro"},   /* El Muro (2026-12-03): muro.js */
+ {id:"filo",n:"El Filo",t:"Cuartel y contratos",p:[385,190,385,350,60,130],go:"filo",llave:"filo"},   /* El Filo (2026-12-03): filo.js */
+ {id:"taberna",n:"La Posada",t:"Vuestros héroes",p:[890,300,890,390,70,70],go:"tab",ic:"heroes",sala:"taberna"},   /* por dentro sigue siendo #tab / TAB / taberna.js; sala: su taberna (bar.js), que se abre aparte */
+ {id:"mercado",n:"El Mercado",t:"Puestos y fragua",p:[700,385,700,470,190,100],go:"tienda",llave:"mercado"},   /* El Mercado Mayor (2026-12-12): tienda.js; dentro, la Herrería */
+ {id:"puerto",n:"El Puerto",t:"Expediciones",p:[1460,300,1440,370,230,110],go:"puerto",soloBarcos:1}];   /* Puerto · Expediciones (2026-12-03): puerto.js; icono de ancla */
 const SOON={
  };
 /* Fuegos de la lámina que laten (forjas y la torre de la hoguera del puerto). */
@@ -40,7 +40,8 @@ ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" sty
 <div class="hbVig" aria-hidden="true"></div>
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
 <div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
-<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}</button>`).join("")}</nav>
+<nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}<em class="hbLacre" aria-hidden="true"></em></button>`).join("")}</nav>
+<aside class="hbHoy" aria-label="Hoy en Varek’s Hold" hidden></aside>
 <button type="button" class="hbFl hbFlI" data-pan="-1" aria-label="Ver más a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button type="button" class="hbFl hbFlD" data-pan="1" aria-label="Ver más a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
@@ -55,11 +56,11 @@ function panA(v,ya){panT=Math.max(0,Math.min(1,v));if(ya||QUIETO()){pan=panT;fit
 function fit(){const E=el();if(!E||E.hidden)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
  sc=Math.max(W/W0,H/H0);sobra=Math.max(0,W0*sc-W);oy=(H-H0*sc)/2;
  /* si todos los lugares caben a la vez (un móvil tumbado), no hay nada que recorrer: la lámina se queda quieta, centrada en ellos */
- {const a=L[0].p[0]-105,b=L[L.length-1].p[0]+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
+ {const X=L.filter(z=>!z.fuera).map(z=>z.p[0]),a=Math.min(...X)-105,b=Math.max(...X)+115;if(sobra>1&&(b-a)*sc<=W){ox=Math.min(0,Math.max(-sobra,W/2-(a+b)/2*sc));sobra=0}else ox=sobra>1?-sobra*pan:(W-W0*sc)/2}
  E.classList.toggle("hbMasI",sobra>24&&pan>.03);E.classList.toggle("hbMasD",sobra>24&&pan<.97);
  const st=E.querySelector(".hbStage");st.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.querySelectorAll(".hbPin").forEach((b,i)=>{const[x,y]=L[i].p;b.style.left=(ox+x*sc).toFixed(1)+"px";b.style.top=(oy+y*sc).toFixed(1)+"px"});
- E.style.setProperty("--hbs",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
+ E.style.setProperty("--hbs",Math.max(.85,Math.min(1.15,sc)).toFixed(3))}   /* mínimo .85 (antes .62): en un teléfono los sellos se quedaban en 31 px y sus letras en 8 */
 /* LA CAMPANA (2026-12-12, elección de Nacho «C»): junto al título, abre un pergamino con muescas de diez pasos para Música, Ambiente y Efectos,
    y «Silencio». Guarda en psn-rt-v1 (lo mismo que las Opciones del motor), lo aplica a SON y RTA y avisa a expedicion.js (evento psn-sonido). */
 const SON_F=[["mus","Música"],["amb","Ambiente"],["vol","Efectos"]];
@@ -77,6 +78,8 @@ function sonAbre(on){const E=el(),P=E.querySelector(".hbSonP"),B=E.querySelector
 function hot(id){el().querySelectorAll(".hbGl").forEach(g=>g.classList.toggle("on",g.dataset.g===id))}
 function toast(t){const p=el().querySelector(".hbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
 function act(id){const z=L.find(x=>x.id===id);if(!z)return;
+ /* lo que aún no se ha abierto dice cuándo (pueblo.js) */
+ if(z.llave&&typeof PUEBLO!=="undefined"&&!PUEBLO.abierto(PUEBLO.get(),z.llave)){const t=`${z.n} se abre ${PUEBLO.cuando(z.llave,typeof CAMP!=="undefined"?CAMP.MISIONES.length:2).toLowerCase()}.`;typeof CAB!=="undefined"?CAB.aviso(t):toast(t);typeof SON!=="undefined"&&SON.ui("nopuede");return}
  /* sin héroes no se entra en la Brecha (antes se entraba con un «Héroe de prueba»; arranque, 2026-12-27) */
  if(z.go==="brecha"&&!(typeof HS!=="undefined"&&HS.length)){toast("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");return}
  if(z.go==="exped"){NAV("exped");return}
@@ -93,9 +96,23 @@ function act(id){const z=L.find(x=>x.id===id);if(!z)return;
 function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==="undefined")return;let n=0;
  try{TRAV.tick();n=(typeof HS!=="undefined"?HS:[]).filter(TRAV.deVuelta).length}catch(e){}
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
-function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
+/* EL ESTADO DE CADA SITIO (2026-12-27, pueblo.js): cerrado (apagado, con cuándo se abre), recién abierto (late, con su lacre) o abierto; y el Puerto, solo con barcos */
+function estado(){const E=el();if(!E||typeof PUEBLO==="undefined")return;const P=typeof CAB!=="undefined"?CAB.pueblo():PUEBLO.get(),nM=typeof CAMP!=="undefined"?CAMP.MISIONES.length:2;let cambia=false;
+ L.forEach(z=>{const b=E.querySelector(`[data-hub="${z.id}"]`);if(!b)return;const c=!PUEBLO.abierto(P,z.llave),n=!c&&(PUEBLO.nuevoEn(P,z.llave)||PUEBLO.nuevoEn(P,z.sala));
+  b.classList.toggle("cerrado",c);b.classList.toggle("nuevo",n);b.querySelector(".hbT").textContent=c?PUEBLO.cuando(z.llave,nM):z.t;
+  b.setAttribute("aria-label",z.n+": "+(c?"cerrado. "+PUEBLO.cuando(z.llave,nM):z.t+(n?". Hay algo nuevo":"")));
+  if(z.soloBarcos){const f=!(typeof CAB!=="undefined"&&CAB.barcos());if(!!z.fuera!==f){z.fuera=f;cambia=true}b.hidden=f;const g=E.querySelector(`[data-g="${z.id}"]`);if(g)g.hidden=f}});
+ if(cambia)fit()}
+/* HOY EN VAREK'S HOLD (decisión 7A; de momento solo anuncia lo que se abre: cada apertura es un momento, con una línea que dice para qué sirve).
+   Una nota clavada en la lámina, arriba a la derecha; cada línea lleva a su sitio. Se enseña una vez. */
+const IR={mercado:"tienda",filo:"filo",taberna:"bar",muro:"muro"},DONDE={mercado:"Mercado",filo:"Filo",taberna:"Posada",muro:"Muro"},ICN={mercado:"mercado",filo:"filo",taberna:"taberna",muro:"muro"};
+function hoy(){const E=el(),N=E&&E.querySelector(".hbHoy");if(!N||typeof PUEBLO==="undefined"||E.classList.contains("hbPuerta"))return;const A=PUEBLO.anuncia(PUEBLO.get());if(!A.length)return;PUEBLO.guarda();
+ N.innerHTML=`<h2>Hoy en Varek’s Hold</h2><button type="button" class="hbHoyX" data-hoy="x" aria-label="Cerrar la nota">✕</button>${A.map(k=>`<button type="button" class="hbHoyF" data-hoy="${k}"><span class="hbHoyM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[ICN[k]]}"/></svg></span><span class="hbHoyT"><b>${PUEBLO.LINEA[k][0]}</b><i>${PUEBLO.LINEA[k][1]}</i></span><span class="hbHoyI">${DONDE[k]} ›</span></button>`).join("")}`;
+ N.hidden=false;typeof SON!=="undefined"&&SON.ui("pergamino")}
+function build(){const E=el();if(!E)return;if(built){marca();estado();hoy();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{if(arrastrado){arrastrado=false;e.preventDefault();e.stopPropagation();return}
   const fl=e.target.closest("[data-pan]");if(fl){const W=E.clientWidth||innerWidth;panA(panT+(+fl.dataset.pan)*(sobra?Math.min(1,W*.6/sobra):1));return}
+  const hy=e.target.closest("[data-hoy]");if(hy){const k=hy.dataset.hoy;E.querySelector(".hbHoy").hidden=true;if(IR[k])NAV(IR[k]);return}
   const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
   if(e.target.closest(".hbCamp")){sonAbre();return}
   const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}
@@ -117,12 +134,12 @@ function build(){const E=el();if(!E)return;if(built){marca();return}built=true;E
  E.addEventListener("focusout",()=>hot(""));
  const im=E.querySelector(".hbImg");im.addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
- fit();marca()}
+ estado();fit();marca()}
 /* EL ESTADO DEL MURO (la vigilia, 2026-12-11): las oleadas limpias de toda la compañía reparan la muralla por etapas. Cada etapa añade su pieza
    pintada sobre la lámina (y se quedan las de antes): andamios, sillares nuevos, braseros y estandartes, y la Cerradura en la muralla. */
 const ETAPA=[null,["m-andamios",470,44,290],["m-sillares",585,112,140],["m-braseros",120,22,190],["m-emblema",215,170,96]];   /* [pieza, x, y, ancho] en px de la lámina */
 function muro(){const E=el(),m=E&&E.querySelector(".hbMuro");if(!m||typeof VIGN==="undefined")return;const n=VIG.etapa(VIGN.get().libro.cronica.acum);
  m.innerHTML=ETAPA.slice(1,n+1).map(([k,x,y,w])=>`<img src="img/hub/${k}.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`).join("")}
-return{build,fit,marca,son:{lee:sonLee,pon:sonPon},   /* son: el sonido, que ahora se cambia en el menú del juego (cabecera.js) */
- show(){build();muro();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
+return{build,fit,marca,estado,hoy,IC,son:{lee:sonLee,pon:sonPon},   /* son: el sonido, que ahora se cambia en el menú del juego (cabecera.js) */
+ show(){build();muro();estado();hoy();requestAnimationFrame(fit)},focus(){const b=el().querySelector('[data-hub="campanas"]');if(b)b.focus({preventScroll:true})}};
 })();

@@ -143,7 +143,7 @@ const etapa=n=>{let i=0;for(let k=0;k<ETAPAS.length;k++)if(n>=ETAPAS[k].desde)i=
 function nuevo(){return{v:1,ceniza:0,fort:{},prov:{},ador:{},usa:{},
  libro:{heroes:{},mejores:[],partes:{},ordenes:[],trofeos:{},memorial:[],dias:[],
   cronica:{acum:0,vigilias:0,bajas:0,heraldos:0,seg:0,ceniza:0,ordenes:0,etapas:{}}},
- pendiente:{trofeos:[],etapa:0},campana:null,bolsa:null}}   /* bolsa (2026-12-27): el oro y los materiales de la compañía (compania.js) */
+ pendiente:{trofeos:[],etapa:0},campana:null,bolsa:null,pueblo:null}}   /* pueblo (2026-12-27): qué sitios están abiertos (pueblo.js) */   /* bolsa (2026-12-27): el oro y los materiales de la compañía (compania.js) */
 /* lee lo guardado (o el libro viejo de la Brecha, «psn-brecha-v1»: {heroes, mejores}) y lo completa sin perder nada */
 function lee(x,viejo){const C=nuevo();const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null;
  if(o){for(const k of["ceniza"])C[k]=Math.max(0,Math.floor(+o[k]||0));for(const k of["fort","prov","ador","usa"])if(o[k]&&typeof o[k]==="object")C[k]=Object.assign({},o[k]);
@@ -153,7 +153,8 @@ function lee(x,viejo){const C=nuevo();const o=x&&typeof x==="object"&&!Array.isA
   if(o.pendiente)C.pendiente={trofeos:Array.isArray(o.pendiente.trofeos)?o.pendiente.trofeos.slice():[],etapa:+o.pendiente.etapa||0};
   /* la campaña por la Puerta (2026-12-12): el avance de la compañía viaja dentro de la vigilia; campana.js (CAMP.lee) la completa */
   if(o.campana&&typeof o.campana==="object"&&!Array.isArray(o.campana))C.campana=JSON.parse(JSON.stringify(o.campana));
-  if(o.bolsa&&typeof o.bolsa==="object"&&!Array.isArray(o.bolsa))C.bolsa=JSON.parse(JSON.stringify(o.bolsa))}
+  if(o.bolsa&&typeof o.bolsa==="object"&&!Array.isArray(o.bolsa))C.bolsa=JSON.parse(JSON.stringify(o.bolsa));
+  if(o.pueblo&&typeof o.pueblo==="object"&&!Array.isArray(o.pueblo))C.pueblo=JSON.parse(JSON.stringify(o.pueblo))}
  if(viejo&&typeof viejo==="object"){if(viejo.heroes&&typeof viejo.heroes==="object")for(const k in viejo.heroes)if(!C.libro.heroes[k])C.libro.heroes[k]=viejo.heroes[k];
   if(Array.isArray(viejo.mejores)&&!C.libro.mejores.length)C.libro.mejores=viejo.mejores.slice()}
  return C}

@@ -31,7 +31,7 @@ Nacho juega cada paso antes de que empiece el siguiente, y nada se sube sin que 
 1. **Los diez arreglos, cómo se abre, la historia y el primer héroe.** Hecho, con la patrulla.
 2. **El camino de la frontera.** Pendiente.
 3. **El rastro del mercader y el pueblo que olvida.** Pendiente.
-4. **Varek's Hold poco a poco.** Pendiente.
+4. **Varek's Hold poco a poco.** Hecho dentro del paso 2 del pueblo (27-12-2026, `docs/pueblo.md`), ya con cinco sitios; en `main` desde el 28-12-2026.
 
 ## Paso 1 · lo que hay
 

@@ -50,9 +50,9 @@ ${Z.map((z,i)=>`<div class="bmLab${z.amb?" amb":""}" data-l="${i}" style="left:$
  <p class="bmEnTxt" aria-live="polite"></p>
  <div class="bmEnOpc"><button class="bmTin" type="button" data-bm="habla">Hablar</button><button class="bmTin" type="button" data-bm="alq">Espadas de alquiler</button><button class="bmTin" type="button" data-bm="adios">Despedirse</button></div></div></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (igual que la Posada y el Mercado). */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
- ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2;
+ ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));oy=(H-H0*sc)/2+M.top;
  q(".bmStage").style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
  E.style.setProperty("--bms",Math.max(.62,Math.min(1.15,sc)).toFixed(3))}
 /* i = índice en Z (−1 = ninguna). Odo y las mesas se iluminan sin apagar el resto; el Encapuchado, sí. */

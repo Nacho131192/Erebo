@@ -34,9 +34,9 @@ ${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0
  <div class="puCartas"></div><div class="puFlota"></div></section>
 <div class="puConf" hidden></div><div class="puCob" hidden></div>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (de la nave al capitán). */
-function fit(){const E=el();if(!E||E.hidden||!built)return;const W=E.clientWidth||innerWidth,H=E.clientHeight||innerHeight;
+function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
- q(".puStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}
+ q(".puStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`}
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".puLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 /* Cartela fija (como la de la Herrería): aparece al entrar y no se va; pulsar al capitán cambia la frase, pulsar los barcos también contesta. */
 function di(h){const b=q(".puBoc"),t=q(".puBocQ");clearInterval(typ);b.classList.add("on");

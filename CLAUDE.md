@@ -28,7 +28,7 @@ El detalle vive en `docs/notas/` y se lee **solo cuando la tarea lo necesita**.
 - **Fuera de main** (2026-12-09 a 12): tablero virtual, Mesa de juego, página de misión, mapa de misiones y selector de campañas. Siguen en la rama `motor-tablero-por-turnos`; no se borran. Detalle: `docs/notas/historial.md`.
 - Imágenes y sonidos que **no** van incrustados: `src/img/**` y `src/son/**` (al publicar como artefacto hay que subirlos con `files`). Sonido de fondo (2026-12-12): `sonido.js` (`SON`) y `son-elige.js` (`SONE`); detalle en `docs/notas/web-diseno.md`. El motor en tiempo real se pinta con `src/img/rt/` (`rt-pintura.js`); **sus figuras y decorado salen de Pollinations, nunca dibujados por código**.
 - **Combate asistido** (2026-12-26): el que viene puesto; el clásico, en la pausa. Reglas en `rt-nuevo.js` (`RTN`), cifras en `RTR.NUEVO`; con el clásico `est.nuevo` es `null`. Detalle y lo demás nuevo (luz, mando, guardado con copia…): `docs/notas/combate-asistido.md`.
-- **Pruebas, todas de una vez:** `node tools/pruebas.mjs` (con `--humo`, también en el navegador). GitHub las pasa en cada subida. Tras cambiar una lámina de `src/img/rt/`: `py tools/optimiza-imagenes.py`.
+- **Pruebas, todas de una vez:** `node tools/pruebas.mjs` (con `--humo`, también en el navegador). GitHub las pasa en cada subida. Teléfonos: `docs/notas/rendimiento-moviles.md`. Tras cambiar una lámina de `src/img/rt/`: `py tools/optimiza-imagenes.py`.
 - Artefacto principal: https://claude.ai/artifact/KqZJgnaBrhxonFkHZJyCFL
 - Capturas: `tools/captura.sh` (Edge sin cabeza o Playwright).
 

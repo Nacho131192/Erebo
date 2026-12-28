@@ -71,3 +71,40 @@
 #hub.hbMasI .hbFlI,#hub.hbMasD .hbFlD{display:grid}
 #hub .hbFl:hover,#hub .hbFl:focus-visible{color:#f3dc9a;background:rgba(10,13,24,.82);box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.35)}
 #hub.hbPuerta .hbFl{display:none}
+
+/* ---------- CINCO SITIOS QUE SE ABREN POCO A POCO (2026-12-27, pueblo.js; docs/pueblo.md) ---------- */
+#hub .hbPin[hidden],#hub .hbGl[hidden]{display:none}
+/* cerrado: apagado, con cuándo se abre */
+#hub .hbPin.cerrado .hbMd{background:rgba(18,20,30,.82);box-shadow:inset 0 0 0 1.5px rgba(160,160,170,.45);filter:grayscale(1)}
+#hub .hbPin.cerrado svg{stroke:#8d8f9c}
+#hub .hbPin.cerrado .hbN{color:#a9abb8}
+#hub .hbPin.cerrado .hbT{display:block;opacity:1;color:#c9cbd6;font-style:italic}
+#hub .hbPin.cerrado:hover .hbMd,#hub .hbPin.cerrado:focus-visible .hbMd{transform:none;box-shadow:inset 0 0 0 1.5px rgba(200,200,210,.7)}
+/* recién abierto: late, con su lacre */
+#hub .hbLacre{display:none;position:absolute;left:calc(50% + 12px);top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0503d,#9c1f1a 70%);box-shadow:0 0 0 2px rgba(7,9,16,.9),0 0 10px rgba(224,80,61,.8)}
+#hub .hbPin.nuevo .hbLacre{display:block}
+#hub .hbPin.nuevo .hbMd{animation:hbNuevo 1.8s ease-in-out infinite}
+@keyframes hbNuevo{0%,100%{box-shadow:inset 0 0 0 2px #f8e6b0,0 0 0 3px rgba(6,7,12,.55),0 0 10px rgba(255,207,115,.5)}50%{box-shadow:inset 0 0 0 2px #f8e6b0,0 0 0 3px rgba(6,7,12,.55),0 0 30px rgba(255,207,115,.95)}}
+/* la nota clavada en la lámina */
+#hub .hbHoy{position:absolute;z-index:5;right:calc(22px + env(safe-area-inset-right,0px));top:calc(var(--cab) + env(safe-area-inset-top,0px) + 20px);width:min(400px,calc(100vw - 44px));padding:16px 18px 10px;border-radius:3px;
+ background:linear-gradient(#f1e3c2,#e3cfa3);color:#2b1d12;box-shadow:0 0 0 1px rgba(60,38,18,.45),0 16px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2);rotate:.4deg;animation:hbHoyE .45s cubic-bezier(.2,.9,.3,1)}
+#hub .hbHoy[hidden]{display:none}
+@keyframes hbHoyE{from{opacity:0;translate:0 -14px}}
+#hub .hbHoy h2{margin:0 34px 8px 0;font:600 13.5px/1 Cinzel,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#5c4630}
+:where(#hub .hbHoy) button{all:unset;box-sizing:border-box;cursor:pointer}
+#hub .hbHoy button:focus-visible{outline:2px solid #8a2230;outline-offset:2px}
+#hub .hbHoyX{position:absolute;right:6px;top:4px;width:34px;height:34px;display:grid;place-items:center;font:400 16px/1 Cinzel,Georgia,serif;color:#5c4630}
+#hub .hbHoyX:hover{color:#8a2230}
+#hub .hbHoyF{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px dashed rgba(60,38,18,.35)}
+#hub .hbHoyM{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#8a2230;box-shadow:inset 0 0 0 2px rgba(255,236,190,.25),0 2px 5px rgba(0,0,0,.35)}
+#hub .hbHoyM svg{width:22px;height:22px;fill:none;stroke:#fbeed2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#hub .hbHoyT{display:flex;flex-direction:column;gap:3px}
+#hub .hbHoyT b{font:700 16px/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+#hub .hbHoyT i{font:italic 15.5px/1.25 "IM Fell English",Georgia,serif;color:#4b3a24}
+#hub .hbHoyI{font:700 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#8a2230}
+#hub .hbHoyF:hover .hbHoyT b{color:#8a2230}
+#hub.hbPuerta .hbHoy{display:none}
+@media (max-height:520px){#hub .hbHoy{top:calc(var(--cab) + 8px);right:10px;width:min(360px,calc(100vw - 20px));padding:10px 14px 4px;max-height:calc(100% - var(--cab) - 16px);overflow:auto}#hub .hbHoy h2{margin-bottom:4px}#hub .hbHoyF{padding:6px 0;grid-template-columns:36px 1fr auto;gap:10px}#hub .hbHoyM{width:36px;height:36px}#hub .hbHoyT b{font-size:14px}#hub .hbHoyT i{font-size:14px}}
+@media (prefers-reduced-motion:reduce){#hub .hbPin.nuevo .hbMd,#hub .hbHoy{animation:none}}
+/* en un teléfono: bajo cada sello, solo su nombre; lo cerrado sí dice cuándo se abre */
+@media (max-height:520px){#hub .hbPin:not(.cerrado) .hbT{display:none}#hub .hbPin.cerrado .hbT{font-size:15.5px}}

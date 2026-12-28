@@ -71,7 +71,18 @@ const OBJ_P={"diario-campo":[48,"diario"],campamento:[150,"campamento"],muneca:[
  "hoguera-aviso":[72,"hoguera"],"hoguera-viva":[78,"hoguera"],atalaya:[170,"marca"],"carro-supervivientes":[180,"carro-volcado"]};
 const I={},SIL={};let error="",estado=0,faltan=0,sup=null,claro=null,c=null,ojo=null,F=0;   /* estado: 0 sin pedir, 1 cargando, 2 listo, 3 falló */
 const lienzo=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
-function tenida(im,color){const o=lienzo(im.naturalWidth,im.naturalHeight),g=o.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);return o}
+/* MEMORIA EN LOS TELÉFONOS (2026-12-27, a petición de Nacho: «en teléfonos me está dando problemas»). Medido: a los 14 s de abrir el juego, sin salir del
+   mapa, había en memoria 247 láminas (319 MB descomprimidas) y 190 copias teñidas de sombra del mismo tamaño (252 MB): 571 MB. Un teléfono no lo aguanta
+   (Safari corta los lienzos al pasar de unos 250-400 MB; en Android el sistema cierra la pestaña o la recarga). Tres cambios:
+   1 · la copia teñida de una lámina (su sombra, su destello) se guarda a la mitad de tamaño, ESC_S: es una mancha de un solo color y a la vista da igual,
+       y ocupa la cuarta parte. di() ajusta el recorte. Los muros, enteros (se pintan a trozos y son pequeños);
+   2 · ya no se trae todo «sin prisa» por detrás: solo lo que usa el mapa (prepara) y lo que se pida al ir a pintarlo (esta). Al abrir el juego solo se
+       adelanta la descarga, no la memoria (adelanta);
+   3 · al preparar otro mapa se suelta lo que ese mapa no usa (suelta). */
+const ESC_S=.5,escS=k=>/^muro-[hv]$/.test(k)?1:ESC_S;
+function tenida(im,color,s){s=s||1;const o=lienzo(Math.max(1,Math.round(im.naturalWidth*s)),Math.max(1,Math.round(im.naturalHeight*s))),g=o.getContext("2d");g.drawImage(im,0,0,o.width,o.height);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,o.width,o.height);o.esc=s;return o}
+/* un recorte de una lámina o de una de sus copias teñidas, que van a otra escala (o.esc) */
+function di(o,sx,sy,sw,sh,dx,dy,dw,dh){const s=o.esc||1;c.drawImage(o,sx*s,sy*s,sw*s,sh*s,dx,dy,dw,dh)}
 /* CARGA (rehecha el 2026-12-26). Antes se pedían las 180 láminas (50 MB) antes de pintar la primera y, mientras tanto, se jugaba con los dibujos de reserva.
    Ahora: (a) cada lámina se pide en su copia ligera .webp y, si falta, en el original (tools/optimiza-imagenes.py); (b) solo se espera a las que usa el
    mapa (prepara); el resto se trae después, sin prisa; (c) expedicion.js no deja empezar hasta que listo() es verdad y enseña cuánto falta (carga).
@@ -85,11 +96,16 @@ const conSombraDe=k=>!/^(su-|s\d$|fig[pi]-|fin$|mancha$|olvido$|tajo$|estallido$
 function trae(k,prisa){if(PED[k]){const i=prisa&&PED[k]===1?COLA.indexOf(k):-1;if(i>0){COLA.splice(i,1);COLA.unshift(k)}return}   /* si ya esperaba turno y ahora corre prisa, pasa delante */
  PED[k]=1;prisa?COLA.unshift(k):COLA.push(k);bombea()}
 function bombea(){while(volando<6&&COLA.length){const k=COLA.shift(),base=DIR+rutaDe(k),L=[base.replace(/\.(png|jpg)$/,".webp"),base,base+"?r=1",base+"?r=2"];volando++;let n=0,reloj=0,ya=false;
-  const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono);PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
+  const acaba=im=>{if(ya)return;ya=true;clearTimeout(reloj);volando--;if(im){I[k]=im;NV++;try{if(conSombraDe(k))SIL[k]=tenida(im,LUZ.tono,escS(k));PED[k]=2}catch(e){delete I[k];PED[k]=3}}else{PED[k]=3;if(IMPRES.includes(k)){estado=3;error="no carga "+base}}mira();bombea()};
   const va=()=>{const im=new Image();clearTimeout(reloj);reloj=setTimeout(otra,9000);function otra(){im.onload=im.onerror=null;if(ya)return;if(++n<L.length)setTimeout(va,120*n);else acaba(null)}im.onload=()=>acaba(im);im.onerror=otra;im.src=L[n]};va()}}
 /* ¿están ya las que hacen falta? Entonces se monta el suelo y se puede pintar; después, a por el resto */
-function mira(){if(estado!==1||NEC.some(k=>PED[k]===1))return;try{if(!claro)claro=tenida(I.borrado,"#e6e9ec");if(!sup)sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e);return}
+function mira(){if(estado!==1||NEC.some(k=>PED[k]===1))return;try{if(!claro)claro=tenida(I.borrado,"#e6e9ec",ESC_S);if(!sup)sup=hazSuelo();estado=2}catch(e){estado=3;error=String(e);return}
  const L=sinPrisa;sinPrisa=[];L.forEach(k=>trae(k))}
+/* ¿está la lámina k, con su sombra? Si no, se pide ahora (llegará en un momento) y mientras tanto no se pinta */
+const esta=k=>I[k]&&SIL[k]?true:(trae(k,true),false);
+/* se suelta lo que el mapa que se prepara no usa: las láminas, sus sombras y sus destellos. Lo de siempre (CLAVES) y la figura del héroe van en NEC */
+function suelta(){const S=new Set(NEC);for(const k of Object.keys(I))if(!S.has(k)){delete I[k];delete SIL[k];delete CLARO[k];delete PED[k]}
+ for(const n of Object.keys(BLQ))if(!S.has("su-"+n+"-1"))delete BLQ[n];NV++;for(const k of Object.keys(PED))if(PED[k]===3&&!S.has(k))delete PED[k]}
 /* las que usa un mapa: casas, decorado, suelos, objetivos, cofres, enemigos y jefe. Sin mapa, solo las de siempre */
 function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro-h","muro-v","columna","columna-rota","roca","rocas","cofre-cerrado","cofre-abierto","salida","fragmento","marca"].forEach(pon);
  if(m){for(const w of m.muros||[])pon(w[4]);for(const o of m.obstaculos||[])pon(o.pieza);const Z=m.suelo;if(Z)Z.tipos.forEach((n,i)=>{if(Z.c.includes(i)){pon("su-"+n+"-1");pon("su-"+n+"-2")}});
@@ -98,10 +114,15 @@ function deMapa(m,op){const S=new Set(CLAVES),pon=k=>k&&k!=="-"&&S.add(k);["muro
   for(const h of HOJAS_E)if(t.includes('"'+h.slice(0,-5)+'"'))pon(h);if(m.portador){pon("portador-hoja");pon("relicario")}if(m.olvido)pon("olvido");if(m.aldea)RTPA.PIEZAS.forEach(pon);if(m.patrulla)RTPPT.PIEZAS.forEach(pon);
   if(m.jefe||m.brecha){if(RTR.HERALDO_PINTADO)pon("heraldo-hoja");pon("circulo")}if(op&&op.nuevo)pon("tirador-hoja");for(const k of op&&op.trio||[])pon(k+"-hoja")}
  return[...S]}
-function prepara(m,op){NEC=deMapa(m,op);if(m)for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+OPC.figura))NEC.push(q+OPC.figura);const F=PIEZAS.concat(OPCIONALES,HOJAS_E,["olvido","heraldo-hoja","tirador-hoja"],Object.keys(RTPE.HOJAS));for(const n of SUELOS)F.push("su-"+n+"-1","su-"+n+"-2");
- sinPrisa=op&&op.soloBase?[]:F.filter(k=>!PED[k]&&!NEC.includes(k));if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
-/* al entrar en el pueblo: lo de siempre y, detrás, el decorado, los enemigos y las figuras de la compañía, para que la salida no espere. Con «ahorro de datos» en el navegador, solo lo de siempre */
-function adelanta(heroes){if(estado!==0)return;const poco=navigator.connection&&navigator.connection.saveData;prepara(null,poco?{soloBase:1}:null);if(!poco)for(const f of new Set((heroes||[]).map(figDe)))pideFig(f)}
+/* op.aliado: la figura de quien acompaña (Orwen), para que no se suelte entre zona y zona */
+function prepara(m,op){NEC=deMapa(m,op);if(m){for(const id of[OPC.figura].concat(op&&op.aliado?["orwen"]:[]))for(const q of["fig-","figp-","figi-"])if(!NEC.includes(q+id))NEC.push(q+id);suelta()}
+ sinPrisa=[];if(estado!==3)estado=1;for(const k of NEC.slice().reverse())trae(k,true);mira();return estado===2}
+/* al entrar en el pueblo se adelanta LA DESCARGA de lo de siempre y de las figuras de la compañía, para que la primera salida espere menos; no se
+   descomprime ni se guarda nada (antes se cargaban aquí las 247 láminas con sus sombras). Con «ahorro de datos» en el navegador, ni eso */
+let calentado=false;
+function adelanta(heroes){if(calentado)return;calentado=true;const poco=navigator.connection&&navigator.connection.saveData;if(poco||typeof fetch!=="function")return;
+ const L=deMapa(null).concat([...new Set((heroes||[]).map(figDe))].flatMap(f=>["fig-","figp-","figi-"].map(q=>q+f)));let i=0;
+ const sig=()=>{while(i<L.length&&PED[L[i]])i++;if(i>=L.length)return;const k=L[i++];fetch((DIR+rutaDe(k)).replace(/\.(png|jpg)$/,".webp")).then(r=>r.ok?r.arrayBuffer():null).catch(()=>{}).then(()=>setTimeout(sig,40))};sig();sig()}
 const carga=()=>{const n=NEC.length;return estado===2?1:n?NEC.filter(k=>PED[k]>1).length/n:0};
 function listo(){if(estado===0)prepara(null);return estado===2}
 
@@ -124,14 +145,14 @@ const seVe=(x,y,m)=>x>ojo.x0-m&&x<ojo.x0+ojo.vw+m&&y>ojo.y0-m&&y<ojo.y0+ojo.vh+m
 function conSombra(x,y,pinta,alfa){c.save();c.translate(x,y);c.transform(1,0,-LUZ.dx,LUZ.dy,0,0);c.translate(-x,-y);c.globalAlpha=LUZ.alfa*(alfa==null?1:alfa);pinta(SIL);c.restore();
  if(alfa!=null&&alfa<1){c.save();c.globalAlpha=alfa;pinta(I);c.restore()}else pinta(I)}
 /* esp: reflejada · alfa: medio transparente */
-function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k])return;const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
+function pieza(k,x,y,ancho,pie,esp,alfa){const im=I[k];if(!im||!SIL[k]){trae(k,true);return}const w=ancho,h=w*im.naturalHeight/im.naturalWidth;conSombra(x,y,D=>{if(esp){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(D[k],-w/2,y-h*(pie||.88),w,h);c.restore()}else c.drawImage(D[k],x-w/2,y-h*(pie||.88),w,h)},alfa)}
 /* una celda de una hoja de fotogramas; «esp» = reflejada */
-function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
- conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
+function celda(hoja,col,fila,x,y,alto,esp,alfa,destello){const k=alto/(CH*.8),w=CW*k,al=CH*k,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()};
+ conSombra(x,y,pon,alfa);if(destello>0){c.save();c.globalAlpha=Math.min(.6,destello*4);c.translate(x,y);if(esp)c.scale(-1,1);di(claro,col*CW,fila*CH,CW,CH,-w/2,-al*.93,w,al);c.restore()}}
 /* una celda de una hoja con rejilla propia (el tirador y el Heraldo). «claro»: la silueta clara del destello al recibir un golpe, hecha la primera vez */
 const CLARO={};
-function celdaM(hoja,col,x,y,alto,esp,alfa,destello,plana){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
- if(plana){c.save();if(alfa!=null)c.globalAlpha=alfa;pon(I);c.restore()}else conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec");c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
+function celdaM(hoja,col,x,y,alto,esp,alfa,destello,plana){const M=HOJA_M[hoja],k=alto/M.alto,pon=D=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],(M.fila?col%M.fila:col)*M.cw,M.fila?Math.floor(col/M.fila)*M.ch:0,M.cw,M.ch,-M.x*k,-M.y*k,M.cw*k,M.ch*k);c.restore()};
+ if(plana){c.save();if(alfa!=null)c.globalAlpha=alfa;pon(I);c.restore()}else conSombra(x,y,pon,alfa);if(destello>0){if(!CLARO[hoja])CLARO[hoja]=tenida(I[hoja],"#e6e9ec",ESC_S);c.save();c.globalAlpha=Math.min(.6,destello*4);pon(CLARO);c.restore()}}
 /* ocho direcciones (0 este, 1 sureste, 2 sur… en el sentido de las agujas) -> fila de la hoja y si va reflejada */
 const FILA=[0,3,1,3,0,4,2,4],ESP=[1,1,0,0,0,0,0,1],dir8=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
 /* LOS DOCE HÉROES DE NACHO (2026-12-09: diez y, el mismo día, el bardo y el guerrero; antes solo el paladín, 2026-12-07, y el brujo de los Elfos oscuros, 2026-12-04).
@@ -168,14 +189,14 @@ function pideFig(id){for(const q of["fig-","figp-","figi-"])trae(q+id,true)}
 const figLista=id=>I["fig-"+id]&&SIL["fig-"+id]&&I["figp-"+id]&&I["figi-"+id]?id:"paladin";
 /* idA: otra hoja (Orwen, la aliada); esc: su escala (pequeña) */
 function figura(h,x,y,t,idA,esc){const id=idA||figLista(OPC.figura),an=h.anim,da=an?t-an.t:9,cx=Math.cos(an&&da<.6?an.ang:h.ang);if(cx>.25)h.dEsp=0;else if(cx<-.25)h.dEsp=1;
- if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);c.drawImage(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
+ if(!idA&&h.rueda>0&&I.esquiva){const j=ESQ_FIG.indexOf(id);if(j>=0){const k=TAM.heroe*HC_.k/(CH*.8),iz=h.rx<0,pon=D=>{c.save();c.translate(x,y);if(iz)c.scale(-1,1);di(D.esquiva,j*390,0,390,CH,-190*k,-247*k,390*k,CH*k);c.restore()};conSombra(x,y,pon,null);return}}
  const esp=h.dEsp||0,anda=h.mov>.25,paso=Math.floor(h.fase/TAU*3*FPS/12),F=FIG[id],ef=F.ef;let col,capa=0;
  if(an&&an.q==="tajo"&&da<HC_.cuerpo.length/FPS){col=HC_.cuerpo[Math.floor(da*FPS)];capa=ef.includes("c")}
  else if(an&&an.q==="arco"&&anda&&da<HC_.car.length/FPS){col=HC_.car[Math.floor(da*FPS)];capa=ef.includes("r");h.dCorre=1}
  else if(an&&an.q==="arco"&&!anda&&da<HC_.dist.length/FPS){col=HC_.dist[Math.floor(da*FPS)];capa=ef.includes("d");h.dCorre=0}
  else if(anda)col=4+((paso%4)+4)%4;
  else col=HC_.rep[Math.floor(t*FPS)%HC_.rep.length];
- const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);c.drawImage(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
+ const cw=F.cw||HC_.cw,ax=F.ax||HC_.ax,k=TAM.heroe*HC_.k/(CH*.8)*(esc||1),w=cw*k,al=CH*k,hoja="fig-"+id,pon=(D,f)=>{c.save();c.translate(x,y);if(esp)c.scale(-1,1);di(D[hoja],col*cw,(f||0)*CH,cw,CH,-ax*k,-al*.93,w,al);c.restore()};
  conSombra(x,y,pon,h.dOculto?.4:null);if(capa)pon(I,1)}   /* dOculto: la elfa con el Manto umbrío, medio transparente */
 /* los disparos del héroe: el proyectil de su hoja, en bucle; no se ve hasta que sale de la mano (o del arma). Donde acierta (desaparece con vida
    por delante) estalla el impacto. La altura de salida depende de si disparó parado o corriendo (se apunta al verlo la primera vez).
@@ -196,7 +217,7 @@ function disparos(est,alfa,t,py){const id=figLista(OPC.figura),F=FIG[id],k=TAM.h
       antes bastaba un empujón del corro para alternar quieto/andando cada paso;
    2) la dirección (y el reflejo) solo cambia si el giro pasa 12° del límite entre dos direcciones;
    3) las piernas avanzan con la distancia recorrida (como el héroe): un dibujo cada 20 unidades por su tamaño, unos 6 por segundo para el Errante. */
-const PE={celda:celdaM,hay:k=>!!(I[k]&&SIL[k]),pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
+const PE={celda:celdaM,hay:esta,pieza,im:k=>I[k]};   /* lo que se le presta a rt-pintura-especiales.js */
 function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.esc||1);let col=0;
  if(est&&est.nuevo&&RTES.es(b.tipo)&&RTPE.figura(est,b,x,y,t,al,PE))return;
  /* por tiempo de juego (t), no por cada vez que se pinta: igual en una pantalla de 60 que de 144 Hz */
@@ -205,12 +226,12 @@ function borrado(b,x,y,t,est){const EMB=RTR.COMBATE.embDura,al=TAM.borrado*(b.es
  if(b.dAnda){if(b.dV<12)b.dAnda=0}else if(b.dV>30)b.dAnda=1;
  if(b.dDir==null)b.dDir=dir8(b.ang);else{let q=b.ang-b.dDir*Math.PI/4;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)>Math.PI/8+.21)b.dDir=dir8(b.ang)}
  const d=b.dDir;
- if(b.tipo==="tirador"&&I["tirador-hoja"]&&SIL["tirador-hoja"]){const mr=b.dDir;if(b.dEsp==null)b.dEsp=0;const cx=Math.cos(b.prep>0||b.emb>0?b.ang:mr*Math.PI/4);if(cx>.3)b.dEsp=1;else if(cx<-.3)b.dEsp=0;
+ if(b.tipo==="tirador"&&esta("tirador-hoja")){const mr=b.dDir;if(b.dEsp==null)b.dEsp=0;const cx=Math.cos(b.prep>0||b.emb>0?b.ang:mr*Math.PI/4);if(cx>.3)b.dEsp=1;else if(cx<-.3)b.dEsp=0;
   const cT=b.prep>0?5:b.emb>0?6:b.cd>1.9?7:b.dAnda?1+((Math.floor(b.dPaso)%4)+4)%4:0;celdaM("tirador-hoja",cT,x,y,al,b.dEsp,b.brote>0?Math.max(.05,1-b.brote):null,b.gol);return}
  if(b.emb>0)col=5+Math.min(2,Math.floor((1-b.emb/EMB)*3));
  else if(b.prep>0)col=5;   /* combate asistido: coge impulso mientras avisa */
  else if(b.dAnda)col=1+((Math.floor(b.dPaso)%4)+4)%4;
- celda(HOJAS_E.includes(b.tipo+"-hoja")&&I[b.tipo+"-hoja"]&&SIL[b.tipo+"-hoja"]?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
+ celda(HOJAS_E.includes(b.tipo+"-hoja")&&esta(b.tipo+"-hoja")?b.tipo+"-hoja":"borrado",col,FILA[d],x,y,al,ESP[d],b.brote>0?Math.max(.05,1-b.brote):null,b.gol)}   /* misión 2: los enemigos nuevos, con su hoja si ya está pintada (rejilla del Errante) */
 /* EL HERALDO (2026-12-26, segunda hoja: la que Nacho dio por buena). 27 celdas en filas de 9: 0-5 reposo · 6-13 anda · 14 prepara · 15 alza · 16 tensa · 17 baja ·
    18 siega · 19 remata · 20 recupera · 21-22 conjuro · 23-24 Silencio · 25-26 quebrado. La monta tools/heraldo/monta.py. Qué hace lo dicen sus avisos (rt-jefe.js)
    y cuánto les queda; si la hoja no está, se pinta el de reserva (rt-dibujo.js).
@@ -302,15 +323,42 @@ function mascaras(m){let R=MSK.get(m);if(R)return R;const S=m.suelo,px=24,w=S.co
   S.c.forEach((v,q)=>{if(v===t)g.fillRect((q%S.cols)*px-1,((q/S.cols)|0)*px-1,px+2,px+2)});
   const b=lienzo(w,h),q=b.getContext("2d");q.filter="blur(10px)";   /* 10 (antes 6, 2026-12-09): fronteras entre barrios más suaves */q.drawImage(a,0,0);R[n]=b});
  MSK.set(m,R);return R}
-function suelos(m,k,ox,oy,vw,vh,cv){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda;
- const c0=Math.max(0,Math.floor(ojo.x0/C)-1),c1=Math.min(S.cols-1,Math.floor((ojo.x0+vw)/C)+1),f0=Math.max(0,Math.floor(ojo.y0/C)-1),f1=Math.min(S.filas-1,Math.floor((ojo.y0+vh)/C)+1);
+/* T: dónde se pinta (un contexto) · (W,H): su tamaño · (ox,oy): dónde cae en él el origen del mundo · [rx,ry,rw,rh]: el trozo (en sus píxeles) que se compone */
+function suelos(T,m,k,ox,oy,W,H,rx,ry,rw,rh){const S=m.suelo,M=mascaras(m),vis=new Set(),C=S.celda,x0=(rx-ox)/k,y0=(ry-oy)/(k*KY),x1=(rx+rw-ox)/k,y1=(ry+rh-oy)/(k*KY);
+ const c0=Math.max(0,Math.floor(x0/C)-1),c1=Math.min(S.cols-1,Math.floor(x1/C)+1),f0=Math.max(0,Math.floor(y0/C)-1),f1=Math.min(S.filas-1,Math.floor(y1/C)+1);
  for(let f=f0;f<=f1;f++)for(let q=c0;q<=c1;q++){const v=S.c[f*S.cols+q];if(v>=0)vis.add(S.tipos[v])}
- if(!vis.size)return;if(!CAPA||CAPA.width!==cv.width||CAPA.height!==cv.height)CAPA=lienzo(cv.width,cv.height);const g=CAPA.getContext("2d"),PW=SW*SN2;
- for(const n of vis){const B=bloqueDe(n);if(!B||!M[n])continue;
-  g.globalCompositeOperation="source-over";g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,CAPA.width,CAPA.height);g.setTransform(k,0,0,k*KY,ox,oy);
-  for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)g.drawImage(B,bx,by,PW+.6,PW+.6);
-  g.globalCompositeOperation="destination-in";g.drawImage(M[n],0,0,m.tam[0],m.tam[1]);
-  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(CAPA,0,0);c.restore()}}
+ if(!vis.size)return;if(!CAPA||CAPA.width!==W||CAPA.height!==H)CAPA=lienzo(W,H);const g=CAPA.getContext("2d"),PW=SW*SN2;
+ /* siempre en el mismo orden (el de la lista de suelos del mapa): donde dos barrios se funden, manda el mismo, se componga el trozo que se componga */
+ for(const n of S.tipos){if(!vis.has(n))continue;const B=bloqueDe(n);if(!B||!M[n])continue;
+  g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.globalCompositeOperation="source-over";g.clearRect(rx,ry,rw,rh);g.setTransform(k,0,0,k*KY,ox,oy);
+  for(let bx=Math.floor(x0/PW)*PW;bx<x1;bx+=PW)for(let by=Math.floor(y0/PW)*PW;by<y1;by+=PW)g.drawImage(B,bx,by,PW+.6,PW+.6);
+  g.globalCompositeOperation="destination-in";g.drawImage(M[n],0,0,m.tam[0],m.tam[1]);g.restore();
+  T.setTransform(1,0,0,1,0,0);T.drawImage(CAPA,rx,ry,rw,rh,rx,ry,rw,rh)}}
+/* EL SUELO, GUARDADO (2026-12-27, rendimiento en teléfonos). El suelo no cambia: la baldosa de papel frío, los suelos de cada barrio con su máscara y
+   los caminos. Antes se componía entero en cada fotograma: por cada suelo a la vista, llenar un lienzo del tamaño de la pantalla, recortarlo con su
+   máscara y copiarlo (medido en una zona de la misión 1: unas diez pantallas de píxeles por fotograma solo en el suelo). Ahora vive compuesto en un
+   lienzo algo mayor que la pantalla (MG de margen por cada lado) y en cada fotograma se copia el trozo que toca. Cuando la cámara se sale del
+   margen, lo guardado se desliza y solo se compone la franja nueva (compon con su recorte); se rehace entero si cambian el mapa, el tamaño, la escala
+   o las láminas cargadas (NV), o si la cámara salta. RTP.opciones({sueloEntero:true}) lo compone entero en cada fotograma, para comparar. */
+const MG=192;let GS=null,NV=0;
+function compon(g,m,k,OX,OY,W,H,rx,ry,rw,rh){if(rw<=0||rh<=0)return;const x0=(rx-OX)/k,y0=(ry-OY)/(k*KY),x1=(rx+rw-OX)/k,y1=(ry+rh-OY)/(k*KY),PW=SW*SN,tam=m.tam;
+ g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.globalCompositeOperation="source-over";g.fillStyle="#20242b";g.fillRect(rx,ry,rw,rh);
+ g.setTransform(k,0,0,k*KY,OX,OY);for(let bx=Math.floor(x0/PW)*PW;bx<x1;bx+=PW)for(let by=Math.floor(y0/PW)*PW;by<y1;by+=PW)g.drawImage(sup,bx,by,PW+.6,PW+.6);
+ if(m.suelo)suelos(g,m,k,OX,OY,W,H,rx,ry,rw,rh);
+ if(m.caminos&&m.caminos.length){const R=caminos(m),q=R.s,a=Math.max(0,x0),b=Math.max(0,y0),d=Math.min(tam[0],x1),e=Math.min(tam[1],y1);g.setTransform(k,0,0,k*KY,OX,OY);
+  if(d>a&&e>b)g.drawImage(R.cv,a*q,b*q,(d-a)*q,(e-b)*q,a,b,d-a,e-b)}
+ g.restore()}
+const GN={entero:0,franjas:0};   /* cuántas veces se ha compuesto el suelo entero y cuántas solo una franja (lo mira la prueba «movil») */
+function sueloGuardado(m,k,ox,oy,cv){const W=cv.width+2*MG,H=cv.height+2*MG,OX=ox+MG,OY=oy+MG;
+ if(!GS||OPC.sueloEntero||GS.m!==m||GS.k!==k||GS.nv!==NV||GS.cv.width!==W||GS.cv.height!==H||Math.abs(ox-GS.ox)>=W-MG||Math.abs(oy-GS.oy)>=H-MG){
+  GN.entero++;const o=GS&&GS.cv.width===W&&GS.cv.height===H?GS.cv:lienzo(W,H);compon(o.getContext("2d"),m,k,OX,OY,W,H,0,0,W,H);GS={cv:o,m,k,ox,oy,nv:NV}}
+ else if(Math.abs(ox-GS.ox)>MG||Math.abs(oy-GS.oy)>MG){
+  /* se desliza lo guardado y se compone solo lo que asoma: una franja de lado y otra de arriba o de abajo */
+  GN.franjas++;const g=GS.cv.getContext("2d"),sx=ox-GS.ox,sy=oy-GS.oy;g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="copy";g.drawImage(GS.cv,sx,sy);g.restore();
+  if(sx>0)compon(g,m,k,OX,OY,W,H,0,0,sx,H);else if(sx<0)compon(g,m,k,OX,OY,W,H,W+sx,0,-sx,H);
+  if(sy>0)compon(g,m,k,OX,OY,W,H,0,0,W,sy);else if(sy<0)compon(g,m,k,OX,OY,W,H,0,H+sy,W,-sy);
+  GS.ox=ox;GS.oy=oy}
+ c.setTransform(1,0,0,1,0,0);c.drawImage(GS.cv,ox-GS.ox-MG,oy-GS.oy-MG)}
 
 /* ---------- caminos de las zonas generadas (2026-12-06) ----------
    Se pintan una vez por mapa en un lienzo a un cuarto de tamaño: aguada de tierra gris con el borde más oscuro, una pasada más clara por
@@ -361,12 +409,8 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  const ox=Math.round(-ojo.x0*k),oy=Math.round(-ojo.y0*k*KY);
  const SUELO=()=>c.setTransform(k,0,0,k*KY,ox,oy),DERECHO=()=>c.setTransform(k,0,0,k,ox,oy),py=y=>y*KY;
  const ix=e=>e.px!=null?e.px+(e.x-e.px)*alfa:e.x,iy=e=>e.py!=null?e.py+(e.y-e.py)*alfa:e.y;
- c.setTransform(1,0,0,1,0,0);c.fillStyle="#20242b";c.fillRect(0,0,cv.width,cv.height);
- /* 1 · el suelo */
- SUELO();const PW=SW*SN;for(let bx=Math.floor(ojo.x0/PW)*PW;bx<ojo.x0+vw;bx+=PW)for(let by=Math.floor(ojo.y0/PW)*PW;by<ojo.y0+vh;by+=PW)c.drawImage(sup,bx,by,PW+.6,PW+.6);
- if(m.suelo)suelos(m,k,ox,oy,vw,vh,cv);
- if(m.caminos&&m.caminos.length){const R=caminos(m),s=R.s,x0=Math.max(0,ojo.x0),y0=Math.max(0,ojo.y0),x1=Math.min(tam[0],ojo.x0+vw),y1=Math.min(tam[1],ojo.y0+vh);
-  if(x1>x0&&y1>y0)c.drawImage(R.cv,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,x0,y0,x1-x0,y1-y0)}
+ /* 1 · el suelo: la baldosa, los suelos de cada barrio y los caminos, ya compuestos (sueloGuardado) */
+ sueloGuardado(m,k,ox,oy,cv);SUELO();
  /* la Brecha (2026-12-11): bruma tras la muralla y mancha de la Ruptura (rt-pintura-brecha.js), solo en su patio y con sus láminas ya cargadas */
  const BP=m.brecha&&typeof RTPB!=="undefined"&&RTPB.listo()?RTPB:null,BX=BP&&{c,py,t,ojo,vw,vh,SUELO,DERECHO,bloque:bloqueDe,quieto:OPC.quieto};
  if(BP){BP.suelo(est,BX);SUELO()}
@@ -412,7 +456,7 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(O.salida&&O.salida.activa&&seVe(O.salida.x,O.salida.y,200))L.push({y:O.salida.y-20,f:()=>pieza("salida",O.salida.x,py(O.salida.y-20),TAM.salida)});
  for(const b of est.borrados){if(b.muerto)continue;const bx=ix(b),by=iy(b);if(!seVe(bx,by,170))continue;
   const fP=b.jefe&&est.aldea?RTPA.figura(est,b,bx,py(by),t,PE):null;if(fP){L.push({y:by,f:fP});continue}   /* el Pregonero (misión 3) */
-  if(b.jefe&&RTR.HERALDO_PINTADO&&I["heraldo-hoja"]&&SIL["heraldo-hoja"])L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
+  if(b.jefe&&RTR.HERALDO_PINTADO&&esta("heraldo-hoja"))L.push({y:by,f:()=>heraldoFig(est,b,bx,py(by),t)});else if(b.jefe)L.push({y:by,f:()=>X.figura(Object.assign({},b,{x:b.x,y:py(b.y),px:b.px,py:py(b.py)}),alfa,t,true)});else{const fA=est.aldea&&RTPA.figura(est,b,bx,py(by),t,PE);L.push({y:RTPE.mancha(b)?-1e9:by,f:fA||(()=>borrado(b,bx,py(by),t,est))})}}
  if(est.aldea)RTPA.alzado(est,L,{P:PE,py,t,seVe,c,I,ix,iy,alfa});
  /* la estela de la esquiva: su propia figura, desvaneciéndose */
  for(const g of h.estela||[])L.push({y:g.y-1,f:()=>{c.save();c.globalAlpha=g.a;const r0=h.rueda;h.rueda=r0||.01;figura(h,g.x,py(g.y),t);h.rueda=r0;c.restore()}});
@@ -469,7 +513,12 @@ function pinta(est,alfa,X){c=X.c;const t=est.t,k=X.esc*X.dpr,vw=X.W/X.esc,vh=X.A
  if(est.aldea)RTPA.gris(est,PX);                       /* misión 3: el color que le falta a la aldea (rt-pintura-aldea.js) */
  if(typeof RTPN!=="undefined")RTPN.marcas(est,PX);if(typeof RTPE!=="undefined")RTPE.marcas(est,PX);if(est.aldea)RTPA.encima(est,PX);if(est.patrulla)RTPPT.encima(est,PX);     /* ritmo, avisos y quiebre (rt-pintura-nuevo.js) */
  c.setTransform(1,0,0,1,0,0);c.drawImage(X.velo(),0,0);flechas(est,X)}
-return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
+/* memoria(): cuántas imágenes de la partida hay abiertas y lo que ocupan (ancho × alto × 4, con sus sombras y destellos): una cuenta aproximada,
+   para que una prueba avise si alguien vuelve a cargarlo todo de golpe (2026-12-27: en un teléfono eran 571 MB antes de salir del pueblo) */
+function memoria(){let n=0,px=0;for(const k in I){const im=I[k];if(im){n++;px+=(im.naturalWidth||im.width||0)*(im.naturalHeight||im.height||0)}}
+ for(const T of [SIL,CLARO])for(const k in T){const o=T[k];if(o&&o.width)px+=o.width*o.height}
+ return{imagenes:n,mb:Math.round(px*4/1048576),suelo:Object.assign({},GN)}}
+return{opciones:o=>Object.assign(OPC,o),listo,pinta,prepara,adelanta,carga,memoria,estado:()=>({estado,error,faltan:NEC.filter(k=>PED[k]===1).length}),
  /* figura(héroe de la Taberna o su id): qué figura se pinta, y pide su hoja si aún no está */
  figura:h=>{const id=typeof h==="string"&&FIG[h]?h:figDe(h);OPC.figura=id;pideFig(id);return id},FIG};
 })();
