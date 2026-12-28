@@ -207,3 +207,15 @@
  .mnPie{grid-row:4;padding:8px}
 }
 @media (prefers-reduced-motion:reduce){.mnVelo,.mnHoja{animation:none}}
+
+/* ---------- la hoja del héroe en la barra (2026-12-28, CAB.hoja) ---------- */
+.ciaPasa{display:flex;gap:6px;flex:none}
+.ciaPasa button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:#d9b86c;transition:box-shadow .2s}
+.ciaPasa button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ciaPasa button+button svg{transform:scaleX(-1)}
+.ciaPasa button[disabled]{opacity:.3;cursor:default}
+.ciaPasa button:not([disabled]):hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+/* en un teléfono, con la hoja abierta no hay cinta: 50 px más para leer (se sale con la flecha de arriba a la izquierda) */
+@media (max-height:520px){body.enHoja #tab{--pie:0px}body.enHoja #tab .cinta{display:none}}
+@media (max-width:700px){body.enHoja .ciaSalas{margin-left:2px;padding-left:6px}body.enHoja .ciaSalas button{padding:0 8px;letter-spacing:.04em}body.enHoja .ciaSitio h1{font-size:15px}body.enHoja .ciaPasa{gap:3px}}
+.ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */

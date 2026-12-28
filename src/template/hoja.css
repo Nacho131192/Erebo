@@ -1,0 +1,185 @@
+/* LA HOJA DEL HÉROE (2026-12-28, paso 3 del pueblo). Pensada primero para un teléfono tumbado (844 × 390) y creciendo hacia el ordenador: el mismo
+   reparto, más grande (decisiones de Nacho sobre la maqueta «El pueblo, en el teléfono»; docs/pueblo.md). Tres pestañas, que van en la barra
+   de arriba (cabecera.js, CAB.hoja): Equipo («todo a mano»: cifras, lo puesto y la mochila con su comparación), Habilidades (una rama cada vez)
+   e Historial. En el teléfono la cinta de abajo se esconde mientras la hoja está abierta.
+   MEDIDAS: todo va en píxeles «de teléfono»; taberna.js (size) escala la hoja entera para que en un ordenador se vea igual y más grande.
+   REGLAS: ninguna letra por debajo de 12,5 px, nada que se pulse por debajo de 40 px, nada encogido: lo que no cabe se desplaza en su columna. */
+#tab .tbModal{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px));display:none;overflow:hidden;background:rgba(8,6,4,.7)}
+#tab .tbModal.on{display:block;animation:hjEntra .28s ease-out}
+@keyframes hjEntra{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#tab .tbModal.on{animation:none}}
+#tab .tbCard{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
+ --ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;--oro:#d9b86c;--ver:#3a6a36;--linea:rgba(60,38,18,.34);--cz:Cinzel,Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif}
+#tab .tbCard *{box-sizing:border-box}
+/* el botón pelado, con :where() para que no pese más que las clases de cada botón */
+:where(#tab .tbCard) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab .tbCard button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
+:where(#tab .tbCard) button[disabled]{cursor:default}
+#tab .tbCard h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#tab .tbCard h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
+#tab .tbCard p{margin:0}
+#tab .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+#tab .sube{color:var(--ver);font-weight:600}#tab .baja{color:var(--rub);font-weight:600}
+
+/* ---------- EQUIPO: tres columnas ---------- */
+#tab .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
+#tab .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
+#tab .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
+#tab .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
+#tab .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
+#tab .hjCab>div{min-width:0;flex:1}
+#tab .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
+#tab .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
+#tab .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
+#tab .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
+/* cifras con barra */
+#tab .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
+#tab .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
+#tab .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
+#tab .hjSt u i.mas{background:var(--ver)}#tab .hjSt u i.menos{background:var(--rub)}
+#tab .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
+#tab .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
+#tab .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
+#tab .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
+#tab .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
+#tab .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
+#tab .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
+#tab .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
+#tab .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
+#tab .hjLed em.up{color:var(--ver)}#tab .hjLed em.dn{color:var(--rub)}
+#tab .hjCinto{margin-top:auto;padding-top:6px;flex:none}
+#tab .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
+#tab .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
+#tab .hjPot img{width:20px;height:20px}
+/* lo puesto */
+#tab .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
+#tab .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+#tab .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+#tab .hjHu .ico img{width:20px;height:20px;display:block}
+#tab .hjHu.va .ico{opacity:.4}
+#tab .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
+#tab .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+#tab .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
+/* la calidad, en el color del cerco: corriente, buena, fina, maestra, legendaria */
+#tab .t1{border-color:#3a2d1e!important}#tab .t2{border-color:#4d6b3a!important;border-width:2px!important}#tab .t3{border-color:#3f5b7a!important;border-width:2px!important}#tab .t4{border-color:#6b3f6e!important;border-width:2px!important}#tab .t5{border-color:#9a7530!important;border-width:2.5px!important}
+/* la mochila */
+#tab .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
+#tab .hjMo img{width:56%;height:56%;display:block}
+#tab .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
+#tab .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
+#tab .hjMo.lock img{opacity:.45}
+#tab .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
+#tab .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
+#tab .hjCinto .hjMo.over{border-color:var(--rub)}
+/* la ficha del objeto elegido */
+#tab .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
+#tab .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+#tab .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
+#tab .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
+#tab .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
+#tab .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
+#tab .hjReq.bad{color:var(--rub)}
+#tab .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
+#tab .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
+#tab .hjDf .hjTin{align-self:center}
+#tab .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
+#tab .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
+#tab .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
+/* perfil de un arma y reglas pulsables (perfil(), efecto(), rgChip()) */
+#tab .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
+#tab .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+#tab .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
+#tab .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+#tab .fhPf b{font:700 14px/1.1 var(--cz)}#tab .fhPf b.no{opacity:.4}
+#tab .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
+#tab .fhChs{display:flex;flex-wrap:wrap;gap:5px}
+#tab .tbCard .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
+#tab .tbCard .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
+#tab .tbCard .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
+#tab .tbCard span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
+#tab .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
+#tab .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+#tab .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
+
+/* ---------- HISTORIAL ---------- */
+#tab .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
+#tab .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
+#tab .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
+#tab .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
+#tab .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#tab .hjHis h3{margin-top:10px}#tab .hjHis h3:first-child{margin-top:0}
+#tab .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
+#tab .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
+#tab .hjHis .hjTin{margin-top:auto}
+
+/* ---------- HABILIDADES: una rama cada vez (arbol.js) ---------- */
+#tab .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
+#tab .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
+#tab .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
+#tab .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
+#tab .abArb{display:flex;gap:4px;flex:none}
+#tab .tbCard .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
+#tab .tbCard .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
+#tab .tbCard .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#tab .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
+#tab .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
+#tab .tbCard .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
+#tab .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
+#tab .abLien{position:relative;height:100%;min-height:318px}
+#tab .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
+#tab .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
+#tab .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
+#tab .tbCard .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
+#tab .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
+#tab .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+#tab .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
+#tab .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+#tab .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tab .abN>u>em{position:relative;font-style:normal}
+#tab .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
+#tab .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+#tab .abN.on>u{color:#0b0d14}
+#tab .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
+#tab .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
+#tab .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
+#tab .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
+#tab .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
+#tab .abN.no>span{color:rgba(230,233,242,.45)}
+#tab .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
+#tab .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
+#tab .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
+#tab .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+#tab .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .tbCard .abFi h3{white-space:normal;line-height:1.25}
+#tab .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
+#tab .abFi .hjSub{white-space:normal}
+#tab .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
+#tab .abPide{font-size:13.5px!important;color:var(--ink2)}
+#tab .abPide b.ok{color:var(--ver)}#tab .abPide b.falta{color:var(--rub)}
+#tab .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
+#tab .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
+#tab .abAcc .hjBtn{margin:0;flex:1 1 100%}
+#tab .abAcc p{flex:1 1 100%}
+#tab .abAcc .hjTin{align-self:center}
+#tab .tbCard .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
+#tab .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
+#tab .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
+#tab .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}#tab .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
+#tab .tbCard .abTc.fuera b{background:var(--rub)}
+
+/* pantallas estrechas o bajas: el mismo reparto, más apretado */
+@media (max-width:780px){#tab .abRiel{width:126px;padding-left:8px;padding-right:6px}#tab .tbCard .abArb button{letter-spacing:0;padding:0}#tab .abCielo{left:126px;right:236px}#tab .abMas{right:236px}#tab .abFi{width:222px}#tab .hjEq{gap:0 10px;padding:10px 10px 10px 12px}#tab .hjEq>section.hjB{padding:0 9px}}
+@media (max-height:340px){#tab .hjP{inset:5px 6px 6px}#tab .hjEq,#tab .hjHis{padding-top:8px;padding-bottom:8px}#tab .hjBu{width:48px;height:48px}#tab .hjSt{min-height:23px}}
+/* la hoja abierta: los avisos de la Posada no tapan sus botones, y lo de la sala se aparta */
+#tab.sel .tbParty,#tab.sel .tbCta{display:none}
+#tab.sel .tbToast{z-index:9;top:auto!important;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px)!important;left:12px!important;right:auto!important;transform:translateY(10px)!important;max-width:min(46%,420px)!important}
+#tab.sel .tbToast.on{transform:none!important}

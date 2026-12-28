@@ -5,13 +5,13 @@
 <title>El Pueblo Sin Nombre</title>
 <script>
 /* Teléfono: todo en horizontal (2026-11-27, Nacho; sin pedir que se gire nada).
-   En un teléfono táctil la página se abre dentro de un marco (?marco=1) que se gira 90° cuando hace falta:
+   En un teléfono o una tableta táctil la página se abre dentro de un marco (?marco=1) que se gira 90° cuando hace falta:
    los menús y la mesa ven siempre una pantalla apaisada (y usan su diseño apaisado). El tablero virtual,
    que se jugaba en vertical, se quitó el 2026-12-09. El resto del documento
    se descarta en esta página exterior con <plaintext>, para no arrancar la aplicación dos veces. */
 (function(){
  if(/[?&]marco=1(&|$)/.test(location.search))return;
- if(!matchMedia("(pointer:coarse)").matches||Math.min(screen.width,screen.height)>500)return;
+ if(!matchMedia("(pointer:coarse)").matches||Math.min(screen.width,screen.height)>1100)return;   /* 2026-12-28 (Nacho): también las tabletas (lado corto de hasta 1100 px): de pie, el juego se gira como en el teléfono */
  var u=location.pathname+(location.search?location.search+"&":"?")+"marco=1"+location.hash;
  document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d16;overscroll-behavior:none}#psnF{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0d16}</style>'
   +'<iframe id="psnF" title="El Pueblo Sin Nombre" allow="fullscreen" src="'+u.replace(/"/g,"&quot;")+'"></iframe>'
@@ -68,6 +68,7 @@ html.lock{overflow:hidden}
 %%INTRO_CSS%%
 %%ESTRENO_CSS%%
 %%CABECERA_CSS%%
+%%HOJA_CSS%%
 %%PULIDO_CSS%%
 </style>
 

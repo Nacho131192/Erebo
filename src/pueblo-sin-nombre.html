@@ -5,13 +5,13 @@
 <title>El Pueblo Sin Nombre</title>
 <script>
 /* Teléfono: todo en horizontal (2026-11-27, Nacho; sin pedir que se gire nada).
-   En un teléfono táctil la página se abre dentro de un marco (?marco=1) que se gira 90° cuando hace falta:
+   En un teléfono o una tableta táctil la página se abre dentro de un marco (?marco=1) que se gira 90° cuando hace falta:
    los menús y la mesa ven siempre una pantalla apaisada (y usan su diseño apaisado). El tablero virtual,
    que se jugaba en vertical, se quitó el 2026-12-09. El resto del documento
    se descarta en esta página exterior con <plaintext>, para no arrancar la aplicación dos veces. */
 (function(){
  if(/[?&]marco=1(&|$)/.test(location.search))return;
- if(!matchMedia("(pointer:coarse)").matches||Math.min(screen.width,screen.height)>500)return;
+ if(!matchMedia("(pointer:coarse)").matches||Math.min(screen.width,screen.height)>1100)return;   /* 2026-12-28 (Nacho): también las tabletas (lado corto de hasta 1100 px): de pie, el juego se gira como en el teléfono */
  var u=location.pathname+(location.search?location.search+"&":"?")+"marco=1"+location.hash;
  document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d16;overscroll-behavior:none}#psnF{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0d16}</style>'
   +'<iframe id="psnF" title="El Pueblo Sin Nombre" allow="fullscreen" src="'+u.replace(/"/g,"&quot;")+'"></iframe>'
@@ -365,146 +365,22 @@ html.lock{overflow:hidden}
 /* ---------- Ficha del héroe: «tríptico de armería» (2026-12-02, maqueta B elegida por Nacho) ----------
    Papel en tinta y acuarela. Escenario fijo 1320×752 (.fhSt) que taberna.js (size) escala al hueco; la tarjeta toma el tamaño ya escalado.
    Columnas: .fhA héroe · .fhB equipado · .fhC mochila. Marcos de tier: t0 inicial, t1 sepia, t2 verdete, t3 índigo, t4 múrice, t5 oro. */
-#tab .tbModal{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;opacity:0;transition:opacity .35s}
-#tab .tbModal.on{opacity:1;pointer-events:auto}
-#tab .tbScr{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(6,7,12,.55),rgba(6,7,12,.82))}
+
 /* Con la ficha abierta se esconde el botón flotante del tablero (taparía la ✕ en pantallas bajas). */
-#tab .tbCard.fh{position:relative;flex:none;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #3a2413,0 0 0 7px #1c1108,0 34px 90px rgba(0,0,0,.72);transform:translateY(16px) scale(.98);transition:transform .5s cubic-bezier(.22,1,.36,1)}
-#tab .tbModal.on .tbCard.fh{transform:none}
-#tab .fhSt{--fi:#2a1d10;--fi2:#4b3a24;--fi3:#6a563b;--fr:rgba(90,62,28,.36);--frub:#8e2a1a;--fgold:#8a6a2a;--fverd:#3f5f2e;
- position:absolute;left:0;top:0;width:1320px;height:752px;transform-origin:0 0;color:var(--fi);font:400 15px/1.3 "IM Fell English",Georgia,serif;
- background:linear-gradient(rgba(240,226,196,.5),rgba(236,220,185,.5)),url(img/ficha/papel-contrato.png) center/cover,#ecdcb9;box-shadow:inset 0 0 90px rgba(120,80,30,.35)}
-#tab .fhSt button{font:inherit;color:inherit}
-#tab .fhVr{position:absolute;top:44px;bottom:30px;width:5px;border-left:1px solid var(--frub);border-right:1px solid var(--frub);opacity:.5}
-#tab .fhLab{font:400 13px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--fi3)}
-#tab .fhLab.r{color:var(--frub)}
-#tab .fhH{margin:0;font:600 17px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--frub)}
-#tab .fhH.c{text-align:center}
-#tab .fhNone{margin:14px 4px;font-style:italic;color:var(--fi3);text-align:center}
-#tab .fhSt .tbX{all:unset;position:absolute;z-index:3;right:10px;top:8px;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fi2);transition:background .25s,transform .3s}
-#tab .fhSt .tbX svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round}
-#tab .fhSt .tbX:hover,#tab .fhSt .tbX:focus-visible{background:rgba(142,42,26,.12);color:var(--frub);transform:rotate(90deg)}
+
 /* marcos de ranura y casilla */
-#tab .fhS,#tab .fhCell{all:unset;box-sizing:border-box;position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border:1.5px solid var(--fi2);border-radius:7px;cursor:pointer;
- background:rgba(255,249,232,.55);box-shadow:inset 0 0 0 3px rgba(255,250,236,.6),inset 0 0 14px rgba(90,62,28,.18);transition:transform .15s,box-shadow .15s,opacity .2s}
-#tab .fhS img,#tab .fhCell img{width:48px;height:48px;pointer-events:none}
-#tab .fhS:hover,#tab .fhCell:hover{transform:translateY(-1px)}
-#tab .fhS:focus-visible,#tab .fhCell:focus-visible{outline:2px solid var(--frub);outline-offset:2px}
-#tab .fhS.emp,#tab .fhCell.emp{border-style:dashed;border-color:rgba(75,58,36,.4)}
-#tab .fhS.emp img{opacity:.16}
-#tab .fhCell.emp{cursor:default;background:rgba(255,249,232,.22)}
-#tab .fhS.blk{border-style:dashed;background:repeating-linear-gradient(135deg,rgba(75,58,36,.1) 0 4px,transparent 4px 9px),rgba(255,249,232,.4)}
-#tab .fhS.blk img{opacity:.35}
-#tab .fhS i{position:absolute;right:3px;bottom:1px;font:600 11px/1 Cinzel,Georgia,serif;font-style:normal;color:var(--fi2)}
-#tab .fhCell b{position:absolute;right:4px;bottom:2px;font:700 14px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
-#tab .fhCell.lock img{opacity:.45;filter:grayscale(1)}
-#tab .fhCell.lock::after{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(142,42,26,.14) 0 3px,transparent 3px 8px)}
-#tab .fhCell.dim{opacity:.22}
-#tab .fhCell.sm{width:52px;height:52px}#tab .fhCell.sm img{width:38px;height:38px}
-#tab .fhCell.over{border-color:var(--frub)}
-#tab .fhS.sel,#tab .fhCell.sel{box-shadow:0 0 0 3px #f6ead0,0 0 0 5px #b5432c,0 6px 14px rgba(0,0,0,.22)}
-#tab .t0{border-color:#7a6448}#tab .t1{border-color:#3a2d1e;border-width:2px}#tab .t2{border-color:#4d6b3a;border-width:2px}#tab .t3{border-color:#3f5b7a;border-width:2px}#tab .t4{border-color:#6b3f6e;border-width:2px}#tab .t5{border-color:#9a7530;border-width:2px}
+
 /* columna I: el héroe */
-#tab .fhA{position:absolute;left:30px;top:24px;bottom:16px;width:300px;display:flex;flex-direction:column}
-#tab .fhHd{display:flex;gap:14px;align-items:center}
-#tab .fhPor{position:relative;flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid var(--fi);box-shadow:0 0 0 4px rgba(236,220,185,.9),0 0 0 5.5px var(--fi2);background:#2a2016}
-#tab .fhPor img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;filter:sepia(.2)}
-#tab .fhKo{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 10px/1.4 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:#fff;background:rgba(142,42,26,.85)}
-#tab .fhHd h2{margin:2px 0 0;font:600 32px/1 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--fi);overflow-wrap:anywhere}
-#tab .fhHd p{margin:4px 0 0;font-style:italic;font-size:16px;color:var(--fi2)}
-#tab .fhXp{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px;margin-top:14px}
-#tab .fhXp b{font:700 17px/1 "Cormorant Garamond",Georgia,serif}
-#tab .fhW{grid-column:1/-1;height:8px;border:1px solid var(--fi2);border-radius:5px;background:rgba(255,250,235,.5);overflow:hidden}
-#tab .fhW i{display:block;height:100%;background:linear-gradient(90deg,#9a7530,#c9a45a)}
-#tab .fhA .fhH{margin-top:14px;margin-bottom:2px}
-#tab .fhLed{display:flex;align-items:baseline;gap:6px;padding:1px 0;font-size:16.5px}
-#tab .fhLed i{flex:1;border-bottom:1.5px dotted rgba(75,58,36,.5);transform:translateY(-4px)}
-#tab .fhLed b{font:700 21px/1.15 "Cormorant Garamond",Georgia,serif}
-#tab .fhLed em{font:700 14px/1 "Cormorant Garamond",Georgia,serif;font-style:normal;color:var(--frub)}
-#tab .fhLed.dn b,#tab .fhLed.dn span{color:var(--frub)}
-#tab .fhLed.up b{color:#2f6b3a}
-#tab .fhLed.up em{color:#2f6b3a}
-#tab .fhSep{height:1px;background:var(--fr);margin:3px 0}
-#tab .fhNote{margin:3px 0 0;font-size:12.5px;font-style:italic;color:var(--fi3)}
-#tab .fhTabs{display:flex;gap:14px;margin-top:10px;border-bottom:1px solid var(--fr)}
-#tab .fhTabs button{all:unset;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;font:400 14.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:var(--fi3)}
-#tab .fhTabs button small{margin-left:4px;font:600 11px/1 Cinzel,Georgia,serif;color:var(--fi3)}
-#tab .fhTabs button.on{color:var(--frub);border-bottom-color:var(--frub)}
-#tab .fhTabs button:focus-visible{outline:2px solid var(--frub);outline-offset:2px}
-#tab .fhList{flex:1;min-height:0;overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#8a6a3a transparent}
-#tab .fhFoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--fr)}
-#tab .fhSt .tbNav{display:flex;gap:6px}
-#tab .fhSt .tbNav button{all:unset;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--fi2);box-shadow:inset 0 0 0 1px rgba(75,58,36,.45)}
-#tab .fhSt .tbNav svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#tab .fhSt .tbNav button:hover:not(:disabled),#tab .fhSt .tbNav button:focus-visible{color:var(--frub);background:rgba(142,42,26,.1)}
-#tab .fhSt .tbNav button:disabled{opacity:.3;cursor:default}
-#tab .fhSt .tbDel{all:unset;display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:14.5px;color:var(--frub);box-shadow:inset 0 0 0 1px rgba(142,42,26,.4)}
-#tab .fhSt .tbDel svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#tab .fhSt .tbDel:hover,#tab .fhSt .tbDel:focus-visible{background:rgba(142,42,26,.1)}
-#tab .fhSt .tbDel.arm{color:#f8ecd2;background:var(--frub)}
+
 /* columna II: lo equipado */
-#tab .fhB{position:absolute;left:372px;top:24px;bottom:16px;width:494px}
-#tab .fhSil{position:absolute;left:0;top:40px;width:213px;height:440px;pointer-events:none}
-#tab .fhKeys{position:absolute;left:226px;top:36px;width:268px}
-#tab .fhK{display:flex;gap:10px;align-items:center;height:74px}
-#tab .fhK>div{min-width:0;flex:1;display:flex;flex-direction:column}
-#tab .fhK span{font:400 13.5px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--frub)}
-#tab .fhK b{font:600 15px/1.25 Cinzel,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .fhK em{font-size:13px;color:var(--fi2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .fhBelt{position:absolute;left:0;right:0;top:500px;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--fr)}
-#tab .fhBelt>div:first-child{width:104px;display:flex;flex-direction:column}
-#tab .fhBelt small{font-size:12.5px;font-style:italic;color:var(--fi3);line-height:1.15}
-#tab .fhPot{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13.5px;color:var(--fi2)}
-#tab .fhPot img{width:28px;height:28px}
-#tab .fhPot b{font:700 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
-#tab .fhSum{position:absolute;left:0;right:0;top:588px;display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--fr);border-bottom:1px solid var(--fr);font-size:14px;color:var(--fi3)}
-#tab .fhSum b{font:700 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
-#tab .fhSum em{color:var(--frub);font-style:normal;font-family:"IM Fell English SC",Georgia,serif}
-#tab .fhRules{position:absolute;left:0;right:0;top:630px;margin:0;font-size:14px;font-style:italic;color:var(--fi2)}
+
 /* columna III: mochila y objeto */
-#tab .fhC{position:absolute;left:904px;top:24px;bottom:16px;width:386px;display:flex;flex-direction:column}
-#tab .fhCh{display:flex;justify-content:space-between;align-items:baseline;padding-right:36px}
-#tab .fhCh span{font:500 15px/1 "Cormorant Garamond",Georgia,serif;color:var(--fi3)}
-#tab .fhCh span b{font-size:19px;color:var(--fgold)}
-#tab .fhF{display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
-#tab .fhF button{all:unset;cursor:pointer;padding:4px 9px;border:1px solid transparent;border-radius:14px;font:400 14px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.03em;color:var(--fi3)}
-#tab .fhF button.on{border-color:var(--frub);color:var(--frub)}
-#tab .fhF button:focus-visible{outline:2px solid var(--frub)}
-#tab .fhGrid{display:grid;grid-template-columns:repeat(5,64px);gap:10px 13px;margin-top:10px}
-#tab .fhD{flex:1;min-height:0;margin-top:14px;padding:12px 14px;border:1px solid var(--fr);border-radius:6px;background:rgba(255,250,236,.5);box-shadow:0 2px 0 rgba(90,62,28,.15);display:flex;flex-direction:column;overflow:auto}
-#tab .fhDh{display:flex;gap:12px;align-items:center}
-#tab .fhDh .fhS{width:54px;height:54px;cursor:default}#tab .fhDh .fhS img{width:42px;height:42px}
-#tab .fhDh b{display:block;font:600 18px/1.1 Cinzel,Georgia,serif}
-#tab .fhDh small{font:400 13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--fi3)}
-#tab .fhDd{margin:7px 0 4px;font-style:italic;font-size:14px;line-height:1.28;color:var(--fi2)}
-#tab .fhDe{margin:0;padding:5px 0;border-top:1px solid var(--fr);border-bottom:1px solid var(--fr);font-size:14.5px;line-height:1.28}
-#tab .fhD>*{flex-shrink:0}
-#tab .fhDw{margin-top:8px}#tab .fhDw>b{font:400 15px/1 "IM Fell English SC",Georgia,serif}
-#tab .fhReq{margin:5px 0 0;font-size:13px;color:var(--fi3)}
-#tab .fhReq.bad{color:var(--frub)}
-#tab .fhCmp{margin-top:6px}
-#tab .fhCmp p{margin:1px 0 3px;font-size:13px;font-style:italic;color:var(--fi3)}
-#tab .fhCg{display:grid;grid-template-columns:1fr auto auto auto;column-gap:10px;font-size:14px;align-items:baseline}
-#tab .fhCg b{font:700 16px/1.2 "Cormorant Garamond",Georgia,serif}
-#tab .fhCg em{font-style:normal;color:var(--fi3)}#tab .fhCg em.up{color:var(--fverd);font-weight:700}#tab .fhCg em.dn{color:var(--frub);font-weight:700}
-#tab .fhDf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
-#tab .fhDf .fhReq{margin:0}
-#tab .fhDf{flex-wrap:wrap}
-#tab .fhDf .fhReq{flex:1 1 100%}
-#tab .fhDf .fhReq:empty{display:none}
-#tab .fhDf{position:sticky;bottom:-12px;margin-bottom:-12px;padding-bottom:12px;background:#f7efd9}
-#tab .fhDelI{all:unset;cursor:pointer;margin-left:auto;padding:7px 10px;border-radius:5px;font:400 14px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.04em;color:var(--frub);box-shadow:inset 0 0 0 1px rgba(142,42,26,.35)}
-#tab .fhDelI:hover,#tab .fhDelI:focus-visible{background:rgba(142,42,26,.1)}
-#tab .fhDelI.arm{color:#f8ecd2;background:var(--frub)}
-#tab .fhBtn{all:unset;flex:none;cursor:pointer;padding:8px 16px;border-radius:5px;border:1.5px solid var(--frub);background:var(--frub);color:#f8ecd2;font:400 15px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
-#tab .fhBtn:hover:not(:disabled),#tab .fhBtn:focus-visible{background:#a3321f}
-#tab .fhBtn:focus-visible{outline:2px solid var(--fi);outline-offset:2px}
-#tab .fhBtn:disabled{cursor:not-allowed;background:transparent;color:var(--fi3);border-color:rgba(75,58,36,.4)}
-@media (prefers-reduced-motion:reduce){#tab .tbFire,#tab .tbCu,#tab .tbFig.nuevo{animation:none}#tab .tbFig,#tab .tbModal,#tab .tbCard,#tab .tbToast,#tab .tbMed,#tab .fhS,#tab .fhCell{transition:none}}
+
+@media (prefers-reduced-motion:reduce){#tab .tbFire,#tab .tbCu,#tab .tbFig.nuevo{animation:none}#tab .tbFig,#tab .tbToast,#tab .tbMed{transition:none}}
 /* Móvil apaisado y pantallas bajas: cabecera compacta (la ficha se escala sola). */
 @media (orientation:landscape) and (max-height:500px){#tab .tbBrand{padding:calc(10px + env(safe-area-inset-top,0px)) 110px 40px max(20px,env(safe-area-inset-left,0px))}#tab .tbBrand h1{font-size:21px}#tab .tbBrand p{font-size:11px}
  #tab .tbBack{top:calc(58px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));font-size:14px}#tab .tbParty{right:max(18px,env(safe-area-inset-right,0px));bottom:12px;padding:7px 12px}
- #tab .tbModal{padding:6px}}
+ }
 /* Etiqueta pequeña (la usa la ventana de subida de nivel). */
 
 /* ---------- Aviso de punto de habilidad en la placa del héroe (la ventana de subida de nivel se quitó el 2026-12-08) ---------- */
@@ -536,159 +412,28 @@ html.lock{overflow:hidden}
 @media (orientation:landscape) and (max-height:500px){#tab .tbCta{right:max(18px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}#tab .tbCtaF{padding:10px 12px;gap:6px}#tab .tbCtaF p{display:none}}
 
 /* pestaña «Combate» de la ficha (2026-12-09): los cuatro medallones de la partida (mancha de tinta con su icono y su tecla) */
-#tab .fhHms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
-#tab .fhHm{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-#tab .fhHm svg{display:block;width:54px;height:54px;overflow:visible;filter:drop-shadow(0 3px 3px rgba(40,26,10,.35));transition:transform .15s}
-#tab .fhHm .f{fill:#efe3c6}
-#tab .fhHm .i{fill:none;stroke:var(--fi);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#tab .fhHm .m{fill:none;stroke:var(--fi);stroke-width:2.4;stroke-linejoin:round}
-#tab .fhHm kbd{position:absolute;left:50%;top:-4px;margin-left:-36px;width:19px;height:19px;border-radius:50%;background:var(--fi);color:#efe3c6;font:700 11.5px/19px Cinzel,Georgia,serif;text-align:center}
-#tab .fhHm b{margin-top:4px;max-width:100%;font:400 12.5px/1.1 "IM Fell English SC",Georgia,serif;letter-spacing:.02em;color:var(--fi)}
-#tab .fhHm:hover svg,#tab .fhHm:focus-visible svg,#tab .fhHm[aria-expanded=true] svg{transform:translateY(-2px)}
-#tab .fhHm[aria-expanded=true] .m{stroke:var(--tono);stroke-width:4.2}
-#tab .fhHm:focus-visible{outline:none}#tab .fhHm:focus-visible b{text-decoration:underline;text-decoration-color:var(--frub)}
-#tab .fhHm.vac{cursor:default}#tab .fhHm.vac svg{filter:none}
-#tab .fhHm.vac .m{fill:rgba(255,249,232,.25);stroke:rgba(75,58,36,.45);stroke-width:1.6;stroke-dasharray:4 4}
-#tab .fhHm.vac kbd{background:rgba(75,58,36,.4)}#tab .fhHm.vac b{color:var(--fi3);font-style:italic}
-#tab .fhHmN{margin-top:8px;text-align:center}
+
 /* ventanita flotante de papel (habilidades y reglas de los objetos); la flecha apunta a lo pulsado (--fx) */
-#tab .fhPop{position:absolute;z-index:6;width:280px;padding:10px 14px 11px;text-align:left;font:400 15px/1.3 "IM Fell English",Georgia,serif;color:var(--fi);background:#f3e8cf;border:1.6px solid var(--fi);
- border-radius:5px 9px 4px 8px/8px 4px 9px 5px;box-shadow:0 10px 22px rgba(30,18,6,.38);cursor:pointer;animation:fhPop .16s ease-out}
-#tab .fhPop::before{content:"";position:absolute;left:calc(var(--fx,140px) - 7px);top:-8px;width:12px;height:12px;background:#f3e8cf;border-left:1.6px solid var(--fi);border-top:1.6px solid var(--fi);transform:rotate(45deg)}
-#tab .fhPop.up::before{top:auto;bottom:-8px;transform:rotate(225deg)}
-#tab .fhPop b{display:block;font:700 14.5px/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
-#tab .fhPop u{display:block;margin:3px 0 6px;text-decoration:none;font:italic 13px/1.15 "IM Fell English",Georgia,serif;color:var(--frub)}
+
 @keyframes fhPop{from{opacity:0;translate:0 4px}}
 /* ficha del objeto (2026-12-09): perfil del arma en cuatro casillas y reglas en etiquetas pulsables, para que no haga scroll */
-#tab .fhPf{display:grid;grid-template-columns:.8fr .8fr .8fr 1.9fr;gap:4px;margin:8px 0 2px}
-#tab .fhPf>span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px;min-width:0;border:1px solid var(--fr);border-radius:5px;background:rgba(255,250,236,.45)}
-#tab .fhPf small{display:flex;flex-direction:column;align-items:center;font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--fi3)}
-#tab .fhPf small i{font:italic 10.5px/1.1 "IM Fell English",Georgia,serif;letter-spacing:0;color:var(--fi3)}
-#tab .fhPf b{font:700 17px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--fi)}
-#tab .fhPf b.no{color:#a8977a}
-#tab .fhPf .spe b{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;font:inherit}
-#tab .fhRc{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 8px;border:1px solid var(--frub);border-radius:3px 6px 3px 5px;font:400 13.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.02em;color:var(--frub);background:rgba(142,42,26,.06);white-space:nowrap;transition:background .15s,color .15s}
-#tab .fhRc:hover,#tab .fhRc:focus-visible,#tab .fhRc[aria-expanded=true]{background:var(--frub);color:#f8ecd2}
-#tab .fhRc:focus-visible{outline:2px solid var(--fi);outline-offset:1px}
-#tab .fhRc.nd{cursor:default;border-color:var(--fr);color:var(--fi2);background:none}
-#tab .fhChs{display:flex;flex-wrap:wrap;gap:5px}
+
 /* hueco del objeto sin scroll (2026-12-09): algo más apretado */
-#tab .fhGrid{gap:8px 13px}
-#tab .fhD{margin-top:10px;padding:10px 12px}
-#tab .fhDh .fhS{width:48px;height:48px}#tab .fhDh .fhS img{width:38px;height:38px}
-#tab .fhDd{margin:6px 0 2px;font-size:13.5px;line-height:1.22}
-#tab .fhPf{grid-template-columns:.62fr .62fr .62fr 2.3fr;margin:6px 0 0}
-#tab .fhPf>span{padding:4px 3px}
-#tab .fhPf .spe b{gap:3px 4px}
-#tab .fhReq{margin-top:4px}
-#tab .fhCmp{margin-top:4px}#tab .fhCmp p{margin:0 0 2px}
-#tab .fhDf{padding-top:6px;bottom:-10px;margin-bottom:-10px;padding-bottom:10px}
-#tab .fhCg{grid-template-columns:repeat(2,auto auto auto auto);justify-content:space-between;column-gap:7px;font-size:13.5px}
-#tab .fhCg b{font-size:15px}
-#tab .fhRc{padding:1px 7px;font-size:13px}
+
 /* lámina del héroe en «Equipado» y busto más cerca (2026-12-09) */
-#tab .fhLam{position:absolute;left:-4px;top:34px;width:222px;height:452px;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:sepia(.12) saturate(.92) drop-shadow(0 6px 8px rgba(60,38,14,.18))}
-#tab .fhPor img.cerca{position:absolute;max-width:none;object-fit:fill}
-#tab .fhLed{white-space:nowrap}#tab .fhLed em{font-size:12.5px}
 
 /* insignia del rango de la Guardia (la vigilia del Muro, 2026-12-11) */
 #tab .tbIns{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin-right:.25em}
 /* TRAVESÍAS (2026-12-12): el héroe en el mar, en su asiento y en su ficha */
 #tab .tbPlate em.tbMar{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;font:600 13px/1 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.08em;white-space:nowrap;color:#eaf3fb;background:linear-gradient(#5e86a8,#33506b);padding:3px 9px;border-radius:999px;box-shadow:0 0 14px rgba(143,183,216,.55)}
-#tab .fhMar{margin:6px 0 0;padding:3px 10px;border-radius:4px;display:inline-block;font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:#2b3f55;background:rgba(94,134,168,.16);border:1px solid rgba(51,80,107,.45)}
 
 /* 2026-12-27: en un móvil el aviso sube para no tapar el contador de la compañía */
 @media (max-height:520px){#tab .tbToast{bottom:56px}}
 
 /* 2026-12-27 (arreglos del pueblo): el perfil del arma con sus nombres enteros (Alcance, Ataque, Penetración) y lo especial en su propia línea */
-#tab .fhPf{grid-template-columns:1.35fr .8fr 1fr}
-#tab .fhPf .spe{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:5px 8px}
-#tab .fhPf small{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}
-#tab .fhPf small i:empty{display:none}
-#tab .fhPf b{font-size:15.5px;text-align:center}
-#tab .fhPf .spe b{justify-content:flex-start}
 
-/* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A: tres estandartes. Lo abre la ficha del héroe (arbol.js). */
-#arbol{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;padding:18px 16px 40px;background:radial-gradient(ellipse at 50% 0,#2a1f18 0,#120d0b 70%);color:#2b1d12;font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:17px;line-height:1.3}
-#arbol.on{display:block}
-#arbol *{box-sizing:border-box}
-#arbol .abTit{font-family:"Cinzel Decorative",var(--disp,Cinzel,serif);color:#e9d8b2;font-size:24px;letter-spacing:.06em;margin:0;text-align:center}
-#arbol .abSub{color:#b9a784;text-align:center;font-style:italic;margin:2px auto 12px;max-width:900px}
-#arbol .abMesa{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1420px;margin:0 auto;align-items:start}
-@media(max-width:1050px){#arbol .abMesa{grid-template-columns:1fr}}
-#arbol .abHoja{position:relative;background:#ead9b4;border-radius:4px;padding:14px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 60px rgba(120,80,30,.28);overflow:hidden}
-#arbol .abHoja::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:radial-gradient(circle at 12% 18%,rgba(150,105,50,.35),transparent 28%),radial-gradient(circle at 88% 82%,rgba(120,70,30,.3),transparent 32%),radial-gradient(circle at 70% 10%,rgba(90,110,120,.16),transparent 30%)}
-#arbol .abHoja>*{position:relative}
-#arbol .abBarra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(90,60,30,.38);padding-bottom:10px;margin-bottom:10px}
-#arbol .abLab{font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5c4630}
-#arbol .abCifra{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:22px;color:#8a2a35;font-variant-numeric:tabular-nums;min-width:1.4em;display:inline-block;text-align:center}
-#arbol .abBtn{all:unset;cursor:pointer;font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #5c4630;padding:7px 11px;border-radius:2px;color:#2b1d12}
-#arbol .abBtn:hover{background:rgba(43,29,18,.08)}
-#arbol .abBtn[aria-pressed=true]{background:#2b1d12;color:#ead9b4}
-#arbol .abBtn.rojo{border-color:#8a2a35;color:#8a2a35}
-#arbol .abBtn.lleno{background:#8a2a35;border-color:#8a2a35;color:#f3e6c6}
-#arbol .abBtn:focus-visible,#arbol .abNodo:focus-visible{outline:2px solid #e0b24c;outline-offset:2px}
-#arbol .abX{position:fixed;top:14px;right:18px;z-index:2;all:unset;cursor:pointer;position:fixed;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e9d8b2;border:1px solid #8b7550;padding:8px 14px;border-radius:2px;background:rgba(18,13,11,.8)}
-#arbol .abX:hover{background:#2b1d12}
-#arbol .abF1{flex:1}
-#arbol .abTeclas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-#arbol .abTecla{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(90,60,30,.5);border-radius:3px;padding:4px 10px 4px 5px;font-size:15px;background:rgba(255,250,235,.35)}
-#arbol .abTecla b{font-family:var(--disp,Cinzel,serif);font-size:12px;background:#2b1d12;color:#ead9b4;border-radius:2px;min-width:20px;text-align:center;padding:1px 0}
-#arbol .abTecla.vacia{opacity:.5;font-style:italic}
-#arbol .abRamas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#arbol .abRama h3{font-family:var(--disp,Cinzel,serif);font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin:0;text-align:center}
-#arbol .abLema{font-family:"IM Fell English",Georgia,serif;font-style:italic;text-align:center;color:#5c4630;font-size:14px;margin:0 0 2px}
-#arbol .abGast{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.1em;text-align:center;color:#5c4630}
-#arbol svg{display:block;width:100%;height:auto;overflow:visible}
-#arbol .abNodo{cursor:pointer}
-#arbol .abNodo .cerco{fill:#efe2c2;stroke:#2b1d12;stroke-width:2.2}
-#arbol .abNodo .agua{opacity:0;transition:opacity .25s}
-#arbol .abNodo.on .agua{opacity:.85}
-#arbol .abNodo.on .cerco{fill:none}
-#arbol .abNodo.max .cerco{stroke-width:3.2}
-#arbol .abNodo.no{opacity:.42}
-#arbol .abNodo.puede:hover .cerco{stroke:#8a2a35}
-#arbol .abNodo .gl{fill:none;stroke:#2b1d12;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#arbol .abNodo text{font-family:var(--disp,Cinzel,serif);font-weight:700;font-size:10px;fill:#2b1d12;text-anchor:middle;font-variant-numeric:tabular-nums}
-#arbol .abNodo .nom{font-family:var(--serif,"Cormorant Garamond",serif);font-weight:600;font-size:11.5px}
-#arbol .abNodo.sel .cerco{stroke:#8a2a35;stroke-width:3.4}
-#arbol .abNodo .tecla{fill:#2b1d12}
-#arbol .abNodo .teclaT{fill:#ead9b4;font-size:9px}
-#arbol .abHilo{stroke:#5c4630;stroke-width:1.6;fill:none;opacity:.45;stroke-dasharray:5 4}
-#arbol .abHilo.on{opacity:.95;stroke:#2b1d12;stroke-dasharray:none;stroke-width:2.2}
-#arbol .abFila{font-family:var(--disp,Cinzel,serif);font-size:9px;letter-spacing:.14em;fill:#5c4630;opacity:.8}
-#arbol .abFicha{position:sticky;top:14px;background:#dcc79b;border-radius:4px;padding:16px 16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(120,80,30,.3);min-height:300px}
-#arbol .abFicha h2{font-family:var(--disp,Cinzel,serif);font-size:19px;margin:0 0 4px;letter-spacing:.06em;color:#2b1d12}
-#arbol .abTipo{font-family:var(--disp,Cinzel,serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5c4630}
-#arbol .abSello{display:inline-block;font-family:var(--disp,Cinzel,serif);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;margin:8px 6px 0 0;color:#5c4630}
-#arbol .abFicha p{margin:10px 0 0}
-#arbol .abPide{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:#5c4630;font-size:15px}
-#arbol .abAyuda{border-top:1px solid rgba(90,60,30,.38);margin-top:14px;padding-top:10px;font-size:14.5px;color:#5c4630}
-#arbol .abAcc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#arbol .abLey{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:#5c4630;margin-top:10px;border-top:1px solid rgba(90,60,30,.38);padding-top:10px}
-#arbol .abLey svg{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
-@media(prefers-reduced-motion:reduce){#arbol *{transition:none!important}}
-/* el botón de la ficha del héroe (taberna.js) */
-.tbArb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:8px 0 2px;padding:9px 12px;border:1px solid rgba(90,60,30,.55);border-radius:3px;font-family:var(--disp,Cinzel,serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2b1d12;background:rgba(255,250,235,.35)}
-.tbArb:hover{background:rgba(43,29,18,.1)}
-.tbArb:focus-visible{outline:2px solid #8a2a35;outline-offset:2px}
-.tbArb small{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:14px;letter-spacing:0;text-transform:none;color:#5c4630}
-.tbArb.hay{border-color:#8a2a35;background:rgba(138,42,53,.1)}
-.tbArb.hay small{color:#8a2a35;font-weight:700}
-/* círculo de la tecla (2026-12-09): pulsable para llevar o quitar la habilidad de las teclas 1 a 4 */
-#arbol .abNodo .teclaB{cursor:pointer}
-#arbol .abNodo .teclaB .tecla{fill:#efe2c2;stroke:#2b1d12;stroke-width:1.4;stroke-dasharray:2.5 2;transition:fill .15s}
-#arbol .abNodo .teclaB .teclaT{fill:#2b1d12;font-size:11px;font-weight:700}
-#arbol .abNodo .teclaB.on .tecla{fill:#2b1d12;stroke-dasharray:none}
-#arbol .abNodo .teclaB.on .teclaT{fill:#ead9b4;font-size:10px}
-#arbol .abNodo .teclaB:hover .tecla,#arbol .abNodo .teclaB:focus-visible .tecla{fill:#8e2a1a;stroke:#8e2a1a}
-#arbol .abNodo .teclaB:hover .teclaT,#arbol .abNodo .teclaB:focus-visible .teclaT{fill:#f8ecd2}
-#arbol .abNodo .teclaB:focus-visible{outline:none}
-#arbol button.abTecla{font:inherit;font-size:15px;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
-#arbol button.abTecla i{font-style:normal;font-size:15px;line-height:1;color:#8e2a1a;opacity:.45;transition:opacity .15s}
-#arbol button.abTecla:hover,#arbol button.abTecla:focus-visible{border-color:#8e2a1a;background:rgba(142,42,26,.08)}
-#arbol button.abTecla:hover i,#arbol button.abTecla:focus-visible i{opacity:1}
-#arbol button.abTecla.fuera{border-style:dashed;margin-left:8px}#arbol button.abTecla.fuera b{background:none;color:#8e2a1a;border:1px solid #8e2a1a}
+
+/* El árbol de habilidades es desde el 2026-12-28 una pestaña de la hoja del héroe: sus estilos están en hoja.css (.hjHab, .ab*). */
 
 /* ---------- El Mercado Mayor de Varek's Hold (tienda.js): la antigua Tienda, ahora tres puestos del Mercado (2026-12-12) ---------- */
 #tienda{position:fixed;inset:0;overflow:hidden;background:#06070c;--tds:1;--td-tinta:#2b1d12;--td-sepia:#6e4a2c;--td-lacre:#8a2230;--td-oro:#d9b86c}
@@ -2427,6 +2172,204 @@ html.lock{overflow:hidden}
  .mnPie{grid-row:4;padding:8px}
 }
 @media (prefers-reduced-motion:reduce){.mnVelo,.mnHoja{animation:none}}
+
+/* ---------- la hoja del héroe en la barra (2026-12-28, CAB.hoja) ---------- */
+.ciaPasa{display:flex;gap:6px;flex:none}
+.ciaPasa button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:#d9b86c;transition:box-shadow .2s}
+.ciaPasa button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ciaPasa button+button svg{transform:scaleX(-1)}
+.ciaPasa button[disabled]{opacity:.3;cursor:default}
+.ciaPasa button:not([disabled]):hover{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.3)}
+/* en un teléfono, con la hoja abierta no hay cinta: 50 px más para leer (se sale con la flecha de arriba a la izquierda) */
+@media (max-height:520px){body.enHoja #tab{--pie:0px}body.enHoja #tab .cinta{display:none}}
+@media (max-width:700px){body.enHoja .ciaSalas{margin-left:2px;padding-left:6px}body.enHoja .ciaSalas button{padding:0 8px;letter-spacing:.04em}body.enHoja .ciaSitio h1{font-size:15px}body.enHoja .ciaPasa{gap:3px}}
+.ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */
+
+/* LA HOJA DEL HÉROE (2026-12-28, paso 3 del pueblo). Pensada primero para un teléfono tumbado (844 × 390) y creciendo hacia el ordenador: el mismo
+   reparto, más grande (decisiones de Nacho sobre la maqueta «El pueblo, en el teléfono»; docs/pueblo.md). Tres pestañas, que van en la barra
+   de arriba (cabecera.js, CAB.hoja): Equipo («todo a mano»: cifras, lo puesto y la mochila con su comparación), Habilidades (una rama cada vez)
+   e Historial. En el teléfono la cinta de abajo se esconde mientras la hoja está abierta.
+   MEDIDAS: todo va en píxeles «de teléfono»; taberna.js (size) escala la hoja entera para que en un ordenador se vea igual y más grande.
+   REGLAS: ninguna letra por debajo de 12,5 px, nada que se pulse por debajo de 40 px, nada encogido: lo que no cabe se desplaza en su columna. */
+#tab .tbModal{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px));display:none;overflow:hidden;background:rgba(8,6,4,.7)}
+#tab .tbModal.on{display:block;animation:hjEntra .28s ease-out}
+@keyframes hjEntra{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#tab .tbModal.on{animation:none}}
+#tab .tbCard{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
+ --ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;--oro:#d9b86c;--ver:#3a6a36;--linea:rgba(60,38,18,.34);--cz:Cinzel,Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif}
+#tab .tbCard *{box-sizing:border-box}
+/* el botón pelado, con :where() para que no pese más que las clases de cada botón */
+:where(#tab .tbCard) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab .tbCard button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
+:where(#tab .tbCard) button[disabled]{cursor:default}
+#tab .tbCard h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#tab .tbCard h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
+#tab .tbCard p{margin:0}
+#tab .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+#tab .sube{color:var(--ver);font-weight:600}#tab .baja{color:var(--rub);font-weight:600}
+
+/* ---------- EQUIPO: tres columnas ---------- */
+#tab .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
+#tab .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
+#tab .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
+#tab .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
+#tab .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
+#tab .hjCab>div{min-width:0;flex:1}
+#tab .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
+#tab .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
+#tab .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
+#tab .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
+/* cifras con barra */
+#tab .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
+#tab .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
+#tab .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
+#tab .hjSt u i.mas{background:var(--ver)}#tab .hjSt u i.menos{background:var(--rub)}
+#tab .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
+#tab .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
+#tab .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
+#tab .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
+#tab .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
+#tab .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
+#tab .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
+#tab .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
+#tab .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
+#tab .hjLed em.up{color:var(--ver)}#tab .hjLed em.dn{color:var(--rub)}
+#tab .hjCinto{margin-top:auto;padding-top:6px;flex:none}
+#tab .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
+#tab .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
+#tab .hjPot img{width:20px;height:20px}
+/* lo puesto */
+#tab .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
+#tab .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+#tab .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+#tab .hjHu .ico img{width:20px;height:20px;display:block}
+#tab .hjHu.va .ico{opacity:.4}
+#tab .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
+#tab .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+#tab .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
+/* la calidad, en el color del cerco: corriente, buena, fina, maestra, legendaria */
+#tab .t1{border-color:#3a2d1e!important}#tab .t2{border-color:#4d6b3a!important;border-width:2px!important}#tab .t3{border-color:#3f5b7a!important;border-width:2px!important}#tab .t4{border-color:#6b3f6e!important;border-width:2px!important}#tab .t5{border-color:#9a7530!important;border-width:2.5px!important}
+/* la mochila */
+#tab .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
+#tab .hjMo img{width:56%;height:56%;display:block}
+#tab .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
+#tab .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
+#tab .hjMo.lock img{opacity:.45}
+#tab .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
+#tab .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
+#tab .hjCinto .hjMo.over{border-color:var(--rub)}
+/* la ficha del objeto elegido */
+#tab .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
+#tab .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+#tab .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
+#tab .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
+#tab .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
+#tab .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
+#tab .hjReq.bad{color:var(--rub)}
+#tab .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
+#tab .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
+#tab .hjDf .hjTin{align-self:center}
+#tab .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
+#tab .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
+#tab .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
+/* perfil de un arma y reglas pulsables (perfil(), efecto(), rgChip()) */
+#tab .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
+#tab .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+#tab .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
+#tab .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+#tab .fhPf b{font:700 14px/1.1 var(--cz)}#tab .fhPf b.no{opacity:.4}
+#tab .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
+#tab .fhChs{display:flex;flex-wrap:wrap;gap:5px}
+#tab .tbCard .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
+#tab .tbCard .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
+#tab .tbCard .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
+#tab .tbCard span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
+#tab .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
+#tab .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+#tab .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
+
+/* ---------- HISTORIAL ---------- */
+#tab .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
+#tab .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
+#tab .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
+#tab .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
+#tab .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+#tab .hjHis h3{margin-top:10px}#tab .hjHis h3:first-child{margin-top:0}
+#tab .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
+#tab .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
+#tab .hjHis .hjTin{margin-top:auto}
+
+/* ---------- HABILIDADES: una rama cada vez (arbol.js) ---------- */
+#tab .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
+#tab .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
+#tab .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
+#tab .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
+#tab .abArb{display:flex;gap:4px;flex:none}
+#tab .tbCard .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
+#tab .tbCard .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
+#tab .tbCard .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#tab .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
+#tab .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
+#tab .tbCard .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
+#tab .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
+#tab .abLien{position:relative;height:100%;min-height:318px}
+#tab .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
+#tab .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
+#tab .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
+#tab .tbCard .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
+#tab .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
+#tab .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+#tab .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
+#tab .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+#tab .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tab .abN>u>em{position:relative;font-style:normal}
+#tab .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
+#tab .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+#tab .abN.on>u{color:#0b0d14}
+#tab .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
+#tab .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
+#tab .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
+#tab .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
+#tab .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
+#tab .abN.no>span{color:rgba(230,233,242,.45)}
+#tab .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
+#tab .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
+#tab .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
+#tab .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+#tab .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#tab .tbCard .abFi h3{white-space:normal;line-height:1.25}
+#tab .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
+#tab .abFi .hjSub{white-space:normal}
+#tab .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
+#tab .abPide{font-size:13.5px!important;color:var(--ink2)}
+#tab .abPide b.ok{color:var(--ver)}#tab .abPide b.falta{color:var(--rub)}
+#tab .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
+#tab .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
+#tab .abAcc .hjBtn{margin:0;flex:1 1 100%}
+#tab .abAcc p{flex:1 1 100%}
+#tab .abAcc .hjTin{align-self:center}
+#tab .tbCard .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
+#tab .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
+#tab .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
+#tab .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}#tab .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
+#tab .tbCard .abTc.fuera b{background:var(--rub)}
+
+/* pantallas estrechas o bajas: el mismo reparto, más apretado */
+@media (max-width:780px){#tab .abRiel{width:126px;padding-left:8px;padding-right:6px}#tab .tbCard .abArb button{letter-spacing:0;padding:0}#tab .abCielo{left:126px;right:236px}#tab .abMas{right:236px}#tab .abFi{width:222px}#tab .hjEq{gap:0 10px;padding:10px 10px 10px 12px}#tab .hjEq>section.hjB{padding:0 9px}}
+@media (max-height:340px){#tab .hjP{inset:5px 6px 6px}#tab .hjEq,#tab .hjHis{padding-top:8px;padding-bottom:8px}#tab .hjBu{width:48px;height:48px}#tab .hjSt{min-height:23px}}
+/* la hoja abierta: los avisos de la Posada no tapan sus botones, y lo de la sala se aparta */
+#tab.sel .tbParty,#tab.sel .tbCta{display:none}
+#tab.sel .tbToast{z-index:9;top:auto!important;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px)!important;left:12px!important;right:auto!important;transform:translateY(10px)!important;max-width:min(46%,420px)!important}
+#tab.sel .tbToast.on{transform:none!important}
 
 /* PULIDO (2026-12-26). Va el último de todos los estilos: retoca lo que pintan los demás sin tocar sus archivos. */
 /* 1 · la franja negra de la derecha: el hueco de la barra de desplazamiento se reservaba siempre, también en las pantallas que no se desplazan */
@@ -4460,7 +4403,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>
-<div class="tbModal" aria-hidden="true"><div class="tbScr" data-tb="close"></div><div class="tbCard fh" role="dialog" aria-modal="true" aria-label="Ficha del héroe"></div></div>
+<div class="tbModal" aria-hidden="true"><div class="tbCard" role="dialog" aria-label="Hoja del héroe"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
 /* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
@@ -4589,30 +4532,28 @@ function perfil(p,n){let rng="",atk="",ap="";const spe=[];
  return`<div class="fhPf">${c("Alcance","",esc(rng||"cuerpo a cuerpo"))}${c("Ataque","",esc(atk))}${c("Penetración","",esc(ap))}${spe.length?c("Especial","",spe.map(r=>rgChip(n,r)).join(""),"spe"):""}</div>`}
 /* Efecto de lo que no es arma: si son reglas, en etiquetas pulsables; si no, el texto tal cual. */
 function efecto(n,f){const L=EQ.reglas(n);if(L.length)return`<div class="fhDe fhChs">${L.map(r=>rgChip(n,r.regla)).join("")}</div>`;return f.efecto?`<p class="fhDe">${esc(EN_PASOS(f.efecto))}</p>`:""}
-function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="fhNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
- if(!n)return`<p class="fhNone">Elige un objeto de la mochila, del cinturón o de lo equipado para verlo y compararlo.</p>`;
+function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=slotOf(h,E,fsel.s);if(o.blk)return`<p class="hjNone">La mano secundaria la ocupa ${esc(o.blk)}, que es de dos manos.</p>`}
+ if(!n)return`<p class="hjNone">Toca un objeto de la mochila, del cinto o de lo puesto para verlo y compararlo.</p>`;
  const src=fsel.src,sl=src==="eq"?slotOf(h,E,fsel.s):null;
  /* 2026-12-09 (Nacho): fuera el botón «Arma inicial»; el arma se cambia equipando otra desde la mochila. */
- if(sl&&sl.init)return`<div class="fhDh"><span class="fhS t0"><img src="${icon(ico(sl.init[0].n))}" alt=""></span><div><b>${esc(sl.n)}</b><small>Arma inicial · se cambia equipando otra desde la mochila</small></div></div>
-  ${sl.init.map(w=>`<div class="fhDw">${sl.init.length>1?`<b>${esc(w.n)}</b>`:""}${perfil(w.k,iniName(w.n))}</div>`).join("")}`;
- const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:"",tipo:"Consumible"},x=cat(n),YA="Ya no existe: solo se puede eliminar";   /* un objeto que ya no está en el catálogo (2026-12-12) */
+ if(sl&&sl.init)return`<div class="hjDc"><h4>${esc(sl.n)}</h4><p class="hjDs">Arma inicial · se cambia equipando otra desde la mochila</p>${sl.init.map(w=>`${sl.init.length>1?`<p class="hjDd"><b>${esc(w.n)}</b></p>`:""}${perfil(w.k,iniName(w.n))}`).join("")}</div>`;
+ const f=EQ.ficha(n)||{nombre:n,descripcion:"",efecto:"",tipo:"Consumible"},x=cat(n),YA="Ya no existe: solo se puede tirar";   /* un objeto que ya no está en el catálogo (2026-12-12) */
  let btn="",dis=false,why="",cmp="";
  if(src==="eq"){btn="Quitar";if(freeOf(h)<1){dis=true;why="La mochila está llena"}}
  else if(src==="belt"){btn="A la mochila";if(!ownK(ITEMS_(),(beltOf(h)[fsel.i]||{}).k)){dis=true;why=YA}else if(freeOf(h)<1&&!bagOf(h).some(c=>c&&c.n===n)){dis=true;why="La mochila está llena"}}
- else if(x&&x.c==="cons"){btn="Al cinturón";if(beltOf(h).length>=BELTN){dis=true;why="El cinturón está lleno (4 de 4)"}else if(!itemKey(n)){dis=true;why="Aún no se puede usar"}}
+ else if(x&&x.c==="cons"){btn="Al cinto";if(beltOf(h).length>=BELTN){dis=true;why="El cinto está lleno (4 de 4)"}else if(!itemKey(n)){dis=true;why="Aún no se puede usar"}}
  else if(x){const r=withItem(E,n),ck=EQ.check(h,r.N);btn="Equipar";
   if(!ck.ok){dis=true;why=ck.errors[0]}else if(r.out.length>freeOf(h)+1){dis=true;why="No cabe en la mochila lo que se quita"}
-  const d0=EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");
-  /* 2026-12-09: la comparación, en dos líneas cortas para que el hueco no haga scroll */
-  cmp=`<div class="fhCmp"><p><span class="fhLab">Comparado:</span> ${r.out.length?"sustituye a "+r.out.map(esc).join(" y "):"va a una ranura libre"}</p>
-   <div class="fhCg">${cmpRow("Defensa",d0,ck.def)}${wp?cmpRow("Ataque",a0,a1):""}</div></div>`}
+  const dB=nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]),d0=dB+EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");   /* la Defensa del héroe entera: la suya más la del equipo */
+  /* 2026-12-28: la comparación, con barras; en verde lo que gana y en rojo lo que pierde */
+  cmp=`<p class="hjCmpT">${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a un hueco libre"}</p>${cmpSt("Defensa",dec(d0),dec(dB+ck.def),TOPE.Defensa)}${wp?cmpSt("Ataque del arma",a0,a1,TOPE.AtqEq):""}`}
  else{btn="—";dis=true;why=YA}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
- return`<div class="fhDh"><span class="fhS t${t}"><img src="${icon(ico(n))}" alt=""></span><div><b>${esc(f.nombre)}</b><small>${esc(f.tipo)}${t?` · calidad ${CAL(t)}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 g"))}`:""}</small></div></div>
- ${f.descripcion?`<p class="fhDd">${esc(f.descripcion)}</p>`:""}${x&&x.c==="arma"?perfil(x.it.p,n):efecto(n,f)}
- ${req?`<p class="fhReq${need?" bad":""}">${esc(req)}</p>`:""}${cmp}
- <div class="fhDf"><span class="fhReq bad">${esc(why)}</span><button type="button" class="fhDelI${delIt?" arm":""}" data-tb="fdel">${delIt?"¿Seguro? Pulsa otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Eliminar uno":"Eliminar"}</button><button type="button" class="fhBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
+ return`<div class="hjDc"><h4>${esc(f.nombre)}</h4><p class="hjDs">${esc(f.tipo)}${t?` · calidad ${CAL(t)}`:""}${isIni(n)?" · sin valor":""}${f.precio?` · ${esc(String(f.precio).replace(/(\d)\s*g$/,"$1 de oro"))}`:""}</p>
+ ${why?`<p class="hjReq bad">${esc(why)}</p>`:""}${cmp}${x&&x.c==="arma"?perfil(x.it.p,n):efecto(n,f)}
+ ${f.descripcion?`<p class="hjDd">${esc(f.descripcion)}</p>`:""}${req?`<p class="hjReq${need?" bad":""}">${esc(req)}</p>`:""}</div>
+ <div class="hjDf"><button type="button" class="hjTin${delIt?" arm":""}" data-tb="fdel"><span>${delIt?"¿Seguro? Toca otra vez":src==="bag"&&(bagOf(h)[fsel.i]||{}).q>1?"Tirar uno":"Tirar"}</span></button><button type="button" class="hjBtn" data-tb="fdo" ${dis?"disabled":""}>${btn}</button></div>`}
 
 /* Reglas, habilidades y equipo inicial con su explicación (y el perfil de cada arma). */
 /* PESTAÑA «COMBATE» (2026-12-08; rehecha el 2026-12-09, Nacho): ya no se listan los textos ni se equipa aquí. Salen los cuatro medallones
@@ -4639,48 +4580,64 @@ function retrato(h,D){const src=esc(h.img||`img/taberna/${D[0]}.png`),c=CARA[h.f
  const S=88,W=S*ZOOM,H=W*232/220,l=Math.max(S-W,Math.min(0,S/2-c[0]*W)),t=Math.max(S-H,Math.min(0,S/2-c[1]*H));
  return`<img class="cerca" src="${src}" alt="" style="width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;left:${l.toFixed(0)}px;top:${t.toFixed(0)}px">`}
 function lamina(h){let f="";try{f=HC.full(h)}catch(e){}return f?`<img class="fhLam" src="${esc(f)}" alt="${esc(h.name)}">`:`<img class="fhSil" src="img/equipo/silueta.svg" alt="">`}
-function card(i){const h=heroes()[i],D=SEATS[i],idx=heroes().map((x,j)=>j),k=idx.indexOf(i),E=eqOf(h),ck=EQ.of(h),bon=h.eqBonus||{hp:0,pw:0};
- const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,bag=bagOf(h),belt=beltOf(h),F=FCAT[filt]||null;
- const isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
- const rules=[];[E.armadura,E.escudo].forEach(n=>{const x=n&&cat(n);if(x)x.it.p.split(/,\s*/).forEach(t=>{if(!/^Defensa/.test(t)&&!rules.includes(t))rules.push(t)})});
- const usedH=E.armas.reduce((a,w)=>a+hands(w),0)+(E.escudo?1:0)||(baseW(h).length?1:0);
- const led=(nm,v,cls,extra)=>`<div class="fhLed${cls?" "+cls:""}"><span>${nm}</span><i></i>${extra?`<em>${extra}</em>`:""}<b>${v}</b></div>`;
- return`<div class="fhSt"><div class="fhVr" style="left:356px"></div><div class="fhVr" style="left:880px"></div>
- <button class="tbX" type="button" data-tb="close" aria-label="Cerrar la ficha">${IC.x}</button>
- <section class="fhA">
-  <header class="fhHd"><div class="fhPor">${retrato(h,D)}${hfKo(h)?`<span class="fhKo">Inconsciente</span>`:""}</div>
-   <div><span class="fhLab">Nivel ${L}</span><h2>${esc(h.name)}</h2><p>${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""}</p>${fueraH(h)?`<p class="fhMar">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto.":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar."}</p>`:""}</div></header>
-  <div class="fhXp"><span class="fhLab">XP de la campaña</span><b>${xp}${nx?` / ${nx}`:" · máx."}</b><div class="fhW"><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></div></div>
-  ${(()=>{const lb=ARB.libres(h),g=ARB.gastados(h);return`<button class="tbArb${lb?" hay":""}" type="button" data-tb="arbol">Árbol de habilidades<small>${lb?(lb===1?"1 punto libre":lb+" puntos libres"):g?g+" puntos gastados":"sin puntos todavía"}</small></button>`})()}
-  <h3 class="fhH">Atributos</h3>
-  ${(()=>{let k=0;try{k=RTB.fijos(h).hp}catch(e){}return led("Vida",Math.round(vidaDe(h)*(1+k)),bon.hp?"up":"",bon.hp?`+${bon.hp*10} equipo`:"")})()}${(()=>{const r=recursoDe(h);return r?led(r[0],r[1],r[2]?"up":"",r[2]):""})()}
-  <div class="fhSep"></div>
-  ${motorDe(h).map(([nm,v,cls,ex])=>led(nm,v,cls,ex)).join("")}
-  <p class="fhNote">Nivel y árbol ya sumados; en verde o rojo, el equipo.</p>
-  <div class="fhTabs" role="tablist"><button type="button" role="tab" aria-selected="true" class="on" data-tb="tab" data-k="comb">Combate<small>${barraDe(h).B.length+" / 4"}</small></button></div>
-  <div class="fhList" role="tabpanel">${combate(h)}</div>
-  <footer class="fhFoot"><div class="tbNav"><button type="button" data-tb="go" data-i="${idx[k-1]??""}" ${k<=0?"disabled":""} aria-label="Héroe anterior">${IC.l}</button><button type="button" data-tb="go" data-i="${idx[k+1]??""}" ${k>=idx.length-1?"disabled":""} aria-label="Héroe siguiente">${IC.r}</button></div>
-   <button class="tbDel${delArm?" arm":""}" type="button" data-tb="del">${IC.del}${delArm?`Pulsa otra vez para eliminar a ${esc(h.name)}`:"Eliminar héroe"}</button></footer>
+/* ===== LA HOJA DEL HÉROE (2026-12-28, paso 3 del pueblo; estilos en hoja.css) =====
+   Pensada primero para el teléfono y, en el ordenador, la misma más grande (Nacho, sobre la maqueta «El pueblo, en el teléfono»). Tres pestañas,
+   que van en la barra de arriba (CAB.hoja): EQUIPO («todo a mano»: sin pintura; las cifras con su barra, lo puesto en una lista y la mochila con
+   la comparación), HABILIDADES (arbol.js: una rama cada vez) e HISTORIAL. Antes (2026-12-02 a 27) era una lámina de 1320 × 752 que se encogía
+   entera hasta caber: en un teléfono, letra de 5 a 7 px. Ahora nada se encoge: size() solo AGRANDA la hoja de teléfono en pantallas mayores. */
+let pes="eq",todas=false;   /* pes: la pestaña abierta (eq, hab, his) · todas: «todas las cifras» desplegado */
+const TOPE={Vida:420,Ataque:24,Defensa:22,Velocidad:26,Poder:14,DefEq:12,AtqEq:12};   /* hasta dónde llega cada barra (a ojo: solo es dibujo) */
+const nde=v=>parseFloat(String(v).replace(/\s.*$/,"").replace(",","."))||0;
+/* una cifra con su barra: base en tinta y, a continuación, lo que suma (verde) o quita (rojo) el equipo o el objeto que se compara */
+function barraSt(n,base,delta,tx,tope){const T=tope||TOPE[n]||1,a=Math.max(0,Math.min(100,base/T*100)),b=Math.max(0,Math.min(100-a,Math.abs(delta||0)/T*100));
+ return`<div class="hjSt"><span>${n}</span><u><i style="left:0;width:${a.toFixed(1)}%"></i>${delta?`<i class="${delta>0?"mas":"menos"}" style="left:${a.toFixed(1)}%;width:${b.toFixed(1)}%"></i>`:""}</u><b>${tx}</b></div>`}
+const cmpSt=(n,a,b,tope)=>{const x=nde(a),y=nde(b);return barraSt(n,Math.min(x,y),y-x,y===x?`${a} <small>igual</small>`:`<span class="${y>x?"sube":"baja"}">${a} → ${b}</span>`,tope)};
+/* LO QUE IMPORTA: Vida, Ataque, Defensa, Velocidad y el recurso de sus habilidades (si lo tiene). El resto, en «Todas las cifras» */
+function cinco(h){const bon=h.eqBonus||{hp:0,pw:0},M=motorDe(h),fila=n=>M.find(x=>x[0]===n)||["","0","",""];let k=0;try{k=RTB.fijos(h).hp}catch(e){}
+ const vida=Math.round(vidaDe(h)*(1+k)),ev=(bon.hp||0)*10,at=fila("Ataque"),df=fila("Defensa"),ve=fila("Velocidad de movimiento"),r=recursoDe(h),dq=parseInt((String(df[3]).match(/\d+/)||[0])[0])||0;
+ let s=barraSt("Vida",vida-ev,ev,vida)+barraSt("Ataque",nde(at[1]),0,at[1])+barraSt("Defensa",nde(df[1]),dq,dec(nde(df[1])+dq))+barraSt("Velocidad",nde(ve[1]),0,`${String(ve[1]).replace(/\s*pasos.*$/,"")} <small>pasos/s</small>`);
+ if(r){const ep=parseInt((String(r[2]).match(/\d+/)||[0])[0])||0;s+=barraSt(r[0],r[1]-ep,ep,r[1],TOPE.Poder)}return s}
+function todasHtml(h){const bon=h.eqBonus||{hp:0,pw:0},r=recursoDe(h);let k=0;try{k=RTB.fijos(h).hp}catch(e){}
+ const led=(n,v,c,x)=>`<div class="hjLed"><span>${n}</span><b>${v}${x?`<em class="${c||""}">${x}</em>`:""}</b></div>`;
+ return led("Vida",Math.round(vidaDe(h)*(1+k)),bon.hp?"up":"",bon.hp?`+${bon.hp*10} equipo`:"")+(r?led(r[0],r[1],r[2]?"up":"",r[2]):"")+motorDe(h).map(([n,v,c,x])=>led(n,v,c,x)).join("")+`<p class="hjReq">El nivel y el árbol ya van sumados; en verde o rojo, lo que pone el equipo.</p>`}
+const busto=h=>{const c=CARA[h.fig];return`<img src="${esc(h.img||"")}" alt=""${c?` style="object-position:${(c[0]*100).toFixed(0)}% ${(c[1]*100).toFixed(0)}%;transform:scale(1.35);transform-origin:${(c[0]*100).toFixed(0)}% ${(c[1]*100).toFixed(0)}%"`:""}>`};
+const cabeza=h=>{const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0;
+ return`<div class="hjCab"><span class="hjBu">${busto(h)}</span><div><div class="hjNom">${esc(h.name)}</div><div class="hjSub">${esc(sing(h.raza))}${h.prof?" · "+esc(h.prof):""} · nivel ${L}</div>
+  <div class="hjXp" title="Experiencia para subir de nivel"><u><i style="width:${nx?pct(xp-XPT[L],nx-XPT[L]):100}%"></i></u>${nx?`${xp} / ${nx}`:"nivel máximo"}</div></div></div>
+  ${hfKo(h)?`<span class="hjEst">Inconsciente</span>`:fueraH(h)?`<span class="hjEst">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar"}</span>`:""}`};
+const VACIO={colgante:"vacío",armadura:"sin armadura",mano1:"vacía",mano2:"vacía",anillo1:"vacío",anillo2:"vacío"};
+function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
+ const orden=bag.slice(0,BAGN).map((c,j)=>j).sort((a,b)=>(bag[b]?1:0)-(bag[a]?1:0)||a-b);   /* lo que hay, delante; los huecos, detrás */
+ return`<div class="hjP hjEq">
+ <section class="hjA">${cabeza(h)}${todas?todasHtml(h):cinco(h)}
+  <button type="button" class="hjTin" data-tb="todas" aria-expanded="${todas}"><span>${todas?"Solo lo que importa":"Todas las cifras"}</span></button>
+  <div class="hjCinto"><h3>Al cinto <small>${belt.length} de ${BELTN} · entra en la misión</small></h3><div>
+   ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="hjMo${isS("belt",j)?" on":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-pressed="${isS("belt",j)}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="hjMo va" aria-hidden="true"></span>`}).join("")}
+   <span class="hjPot" title="Pociones de salud"><img src="${icon("pocion")}" alt="Pociones de salud">×${h.pot||0}</span></div></div>
  </section>
- <section class="fhB"><h3 class="fhH c">Equipado</h3>
-  ${lamina(h)}
-  <div class="fhKeys">${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0;
-   const im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph,cls=o.n?`t${t}`:o.blk?"blk":"emp";
-   const ef=o.init?o.init.map(w=>w.k).join(" · "):o.n?(cat(o.n)||{it:{p:""}}).it.p:o.blk?"La ocupa el arma de dos manos":"Vacía";
-   return`<div class="fhK"><button type="button" class="fhS ${cls}${isS("eq",s)?" sel":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-label="${lab}: ${esc(o.n||"vacía")}"><img src="${icon(im)}" alt="">${t?`<i>${ROM[t]}</i>`:""}</button>
-    <div><span>${lab}</span><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":"—"))}</b><em>${esc(ef)}</em></div></div>`}).join("")}</div>
-  <div class="fhBelt"><div><span class="fhLab r">Cinturón</span><small>${belt.length} de ${BELTN} · entra en la misión</small></div>
-   ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="fhCell sm${isS("belt",j)?" sel":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="fhCell sm emp" aria-hidden="true"></span>`}).join("")}
-   <div class="fhPot"><img src="${icon("pocion")}" alt=""><span>Pociones de salud</span><b>×${h.pot||0}</b></div></div>
-  <div class="fhSum"><span><span class="fhLab">Defensa del equipo</span> <b>+${ck.def}</b> de +${ck.tope}${ck.pesoAplastante?` · <em>Peso aplastante</em>`:""}</span><span><span class="fhLab">Manos</span> <b>${usedH} / 2</b></span></div>
-  <p class="fhRules"><span class="fhLab r">Del equipo:</span> ${rules.length?esc(rules.join(", ")):"nada"}</p>
+ <section class="hjB"><h3>Puesto</h3>
+  ${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0,im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph;
+   return`<button type="button" class="hjHu${o.n?"":" va"}${isS("eq",s)?" on":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-pressed="${isS("eq",s)}" aria-label="${lab}: ${esc(o.n||(o.blk?"ocupada por un arma de dos manos":"sin nada"))}"><span class="ico${t?" t"+t:""}"><img src="${icon(im)}" alt=""></span><span><i>${lab}</i><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":VACIO[s]||"vacío"))}</b></span></button>`}).join("")}
  </section>
- <section class="fhC"><div class="fhCh"><h3 class="fhH">Mochila</h3><span>${bag.filter(Boolean).length} / ${BAGN} · bolsa <b>${esc(h.gold)}</b></span></div>
-  <div class="fhF">${FILT.map(([c,n])=>`<button type="button" class="${filt===c?"on":""}" data-tb="fflt" data-k="${c}">${n}</button>`).join("")}</div>
-  <div class="fhGrid">${bag.slice(0,BAGN).map((c,j)=>{if(!c)return`<span class="fhCell emp" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
-   return`<button type="button" class="fhCell t${t}${lk?" lock":""}${F&&!(x&&F.includes(x.c))?" dim":""}${isS("bag",j)?" sel":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
-  <div class="fhD">${detail(h,E)}</div>
+ <section class="hjC"><h3>Mochila <small>${bag.filter(Boolean).length} de ${BAGN}</small></h3>
+  <div class="hjMoG">${orden.map(j=>{const c=bag[j];if(!c)return`<span class="hjMo va" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
+   return`<button type="button" class="hjMo${t?" t"+t:""}${lk?" lock":""}${isS("bag",j)?" on":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-pressed="${isS("bag",j)}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
+  <div class="hjD">${detail(h,E)}</div>
  </section></div>`}
+/* HISTORIAL: quién es, lo que lleva andado con la compañía y, al fondo, despedirlo (dos toques) */
+function historial(h){const D=typeof HC!=="undefined"&&HC.DIEZ?HC.DIEZ.find(x=>x.id===h.fig):null,L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0,hv=h.vigilia||{},lb=libres(h);
+ let rg="",g=0;try{rg=hv.presentado||hv.rango?VIG.D.RANGOS[hv.rango||0].n:""}catch(e){}try{g=ARB.gastados(h)}catch(e){}
+ const nv=(h.lvH||[]).slice().reverse();
+ return`<div class="hjP hjHis"><section>${cabeza(h)}${D?`<p class="hjLema">${esc(D.lema)}</p><div class="hjDl"><i>Papel</i><span>${esc(D.rol)}</span><i>De cerca</i><span>${esc(D.cu[0])}</span><i>De lejos</i><span>${esc(D.di[0])}</span></div>`:""}
+   <button type="button" class="hjTin${delArm?" arm":""}" data-tb="del"><span>${delArm?`Toca otra vez para despedir a ${esc(h.name)}`:"Despedir de la compañía"}</span></button></section>
+  <section><h3>En la compañía</h3><div class="hjDl" style="margin-top:5px"><i>Nivel</i><span>${L}${nx?` · ${xp} de ${nx} de experiencia`:" · el máximo"}</span>
+    <i>Habilidades</i><span>${g===1?"1 punto gastado":g+" puntos gastados"}${lb?(lb===1?" y 1 libre":" y "+lb+" libres"):""}</span>${rg?`<i>La vigilia</i><span>${esc(rg)}</span>`:""}</div>
+   <h3>Lo que ha ganado</h3>${nv.length?nv.map(x=>`<div class="hjNv"><b>Nivel ${esc(x.n)}</b><span>${esc(x.t||"")}</span></div>`).join(""):`<p class="hjDd" style="font-style:italic;color:var(--ink2)">Aún no ha subido de nivel. Cada nivel da más Vida y un punto de habilidad.</p>`}</section></div>`}
+function card(i){const h=heroes()[i];return pes==="hab"?`<div class="hjHab"></div>`:pes==="his"?historial(h):equipo(h)}
+/* la barra de arriba, mientras la hoja está abierta (cabecera.js): volver, las tres pestañas y pasar de un héroe a otro */
+function barraHoja(){if(typeof CAB==="undefined"||!CAB.hoja)return;const L=heroes(),h=L[cur];if(cur<0||!h){CAB.hoja(null);return}
+ CAB.hoja({nombre:h.name,on:pes,pes:[{k:"eq",n:"Equipo"},{k:"hab",n:"Habilidades",punto:libres(h)>0},{k:"his",n:"Historial"}],ant:cur>0,sig:cur<L.length-1,
+  alVolver:()=>close(),alPes:k=>{if(k===pes)return;pes=k;delArm=delIt=false;popCierra();repaint();barraHoja()},alNav:d=>{if(heroes()[cur+d])open(cur+d)}})}
 
 /* VENTANITA FLOTANTE (2026-12-09, Nacho): al pulsar un medallón de habilidad o una regla de un objeto se abre debajo (o encima, si no cabe)
    una ventanita de papel con lo que hace. Se cierra al volver a pulsar el medallón o la ventanita, al pulsar otra cosa o al sacar el ratón
@@ -4689,40 +4646,41 @@ let popK="",popT=0;
 function popCierra(){clearTimeout(popT);const E=el();if(!E)return;const P=E.querySelector(".fhPop");if(P)P.remove();popK="";E.querySelectorAll('.tbCard [aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"))}
 function pop(b){const h=heroes()[cur],ds=b.dataset,key=ds.tb+"|"+ds.k+"|"+(ds.n||"");if(popK===key){popCierra();return}popCierra();if(!h)return;
  const html=ds.tb==="habi"?habPop(h,+ds.k):`<b>${esc(rgNom(ds.k))}</b><u>Regla de ${esc(ds.n)}</u>${esc(rgTxt(ds.n,ds.k))}`;if(!html)return;
- const S=el().querySelector(".fhSt"),P=document.createElement("div");P.className="fhPop";P.setAttribute("role","tooltip");P.innerHTML=html;S.appendChild(P);
- const s=S.getBoundingClientRect(),k=s.width/FW,r=b.getBoundingClientRect(),ax=(r.left-s.left)/k,ay=(r.top-s.top)/k,aw=r.width/k,ah=r.height/k,pw=P.offsetWidth,ph=P.offsetHeight;
- const x=Math.max(10,Math.min(FW-pw-10,ax+aw/2-pw/2));let y=ay+ah+9,up=false;if(y+ph>FH-8){y=ay-ph-9;up=true}
- P.style.left=x+"px";P.style.top=y+"px";P.style.setProperty("--fx",(ax+aw/2-x).toFixed(0)+"px");P.classList.toggle("up",up);popK=key;b.setAttribute("aria-expanded","true")}
-/* Repinta la ficha sin perder el foco del botón pulsado. */
-function repaint(){popK="";clearTimeout(popT);const E=el(),a=document.activeElement,ds=a&&a.dataset||{},key=ds.tb?`[data-tb="${ds.tb}"]${ds.k?`[data-k="${ds.k}"]`:""}${ds.src?`[data-src="${ds.src}"]`:""}`:"";
- const C=E.querySelector(".tbCard"),ls=C.querySelector(".fhList"),y=ls?ls.scrollTop:0;C.innerHTML=card(cur);const nl=C.querySelector(".fhList");if(nl)nl.scrollTop=y;size();
- if(key){const f=C.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true})}}
-/* Escenario fijo escalado al hueco de la ventana. */
-function size(){const E=el();if(!E||cur<0)return;const C=E.querySelector(".tbCard"),M=E.querySelector(".tbModal"),S=C.querySelector(".fhSt");if(!S)return;
- const cs=getComputedStyle(M),w=M.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),hh=M.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- const s=Math.max(.3,Math.min(w/FW,hh/FH,1.25));S.style.transform=`scale(${s.toFixed(4)})`;C.style.width=Math.floor(FW*s)+"px";C.style.height=Math.floor(FH*s)+"px"}
-function open(i){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){delArm=false;fsel=null;filt="todo"}cur=i;const E=el(),M=E.querySelector(".tbModal");
- E.querySelector(".tbCard").innerHTML=card(i);size();E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
- M.classList.add("on");M.setAttribute("aria-hidden","false");
- requestAnimationFrame(()=>{const b=E.querySelector(".tbCard .tbX");if(b)b.focus({preventScroll:true})})}
-function close(){if(cur<0)return;const E=el(),M=E.querySelector(".tbModal"),was=cur;cur=-1;delArm=false;
+ const S=el().querySelector(".tbCard"),P=document.createElement("div");P.className="fhPop";P.setAttribute("role","tooltip");P.innerHTML=html;S.appendChild(P);
+ const s=S.getBoundingClientRect(),fw=S.offsetWidth,fh=S.offsetHeight,k=s.width/fw||1,r=b.getBoundingClientRect(),ax=(r.left-s.left)/k,ay=(r.top-s.top)/k,aw=r.width/k,ah=r.height/k,pw=P.offsetWidth,ph=P.offsetHeight;
+ const x=Math.max(10,Math.min(fw-pw-10,ax+aw/2-pw/2));let y=ay+ah+9;if(y+ph>fh-8)y=Math.max(8,ay-ph-9);
+ P.style.left=x+"px";P.style.top=y+"px";popK=key;b.setAttribute("aria-expanded","true")}
+/* Repinta la hoja sin perder el foco del botón pulsado ni el desplazamiento de sus columnas. */
+const RUEDAN=".hjEq>section,.hjMoG,.hjDc,.hjHis>section";
+function repaint(){popK="";clearTimeout(popT);const E=el(),h=heroes()[cur],a=document.activeElement,ds=a&&a.dataset||{},key=ds.tb?`[data-tb="${ds.tb}"]${ds.k?`[data-k="${ds.k}"]`:""}${ds.src?`[data-src="${ds.src}"]`:""}`:"";
+ const C=E.querySelector(".tbCard"),tenia=C.contains(a),y=[...C.querySelectorAll(RUEDAN)].map(x=>x.scrollTop);C.innerHTML=card(cur);C.querySelectorAll(RUEDAN).forEach((x,i)=>{if(y[i])x.scrollTop=y[i]});size();
+ if(pes==="hab"){try{ARB.pon(C.querySelector(".hjHab"),h)}catch(e){}}
+ if(key&&tenia){const f=C.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+/* La hoja se dibuja en píxeles de teléfono (844 × 340 de hueco) y aquí se AGRANDA para pantallas mayores; nunca se encoge por debajo de 1. */
+function size(){const E=el();if(!E||cur<0)return;const M=E.querySelector(".tbModal"),C=M.querySelector(".tbCard"),W=M.clientWidth,H=M.clientHeight;if(!W||!H)return;
+ const z=Math.max(1,Math.min(W/844,H/340,Math.max(1.5,Math.min(2.6,innerHeight/540))));
+ C.style.width=(W/z).toFixed(1)+"px";C.style.height=(H/z).toFixed(1)+"px";C.style.transform=z>1.001?`scale(${z.toFixed(4)})`:"none"}
+function open(i,p){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){delArm=false;fsel=null;todas=false}if(p)pes=p;cur=i;const E=el(),M=E.querySelector(".tbModal");
+ E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
+ const ya=M.classList.contains("on");M.classList.add("on");M.setAttribute("aria-hidden","false");barraHoja();fit();repaint();
+ if(!ya)requestAnimationFrame(()=>{const b=document.querySelector('#cia [data-cia="hpes"][aria-selected="true"]');if(b)b.focus({preventScroll:true})})}
+function close(){if(cur<0)return;const E=el(),M=E.querySelector(".tbModal"),was=cur;cur=-1;delArm=false;popCierra();
  M.classList.remove("on");M.setAttribute("aria-hidden","true");E.classList.remove("sel");E.querySelectorAll(".tbSeat.on").forEach(s=>s.classList.remove("on"));
+ try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}fit();
  const f=E.querySelector(`.tbFig[data-i="${was}"]`)||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}
 function toast(t){const p=el().querySelector(".tbToast");p.textContent=t;p.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>p.classList.remove("on"),4200)}
-function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(heroes()[cur])repaint();else close()}}
+function paint(){if(!built)return;iniFixAll();subeTodos();seats();if(cur>=0){if(heroes()[cur]){repaint();barraHoja()}else close()}}
 /* Acciones de la ficha: pestañas, filtros, elegir objeto, equipar/quitar y eliminar héroe. */
 function act(b){const h=heroes()[cur];if(!h)return;const a=b.dataset.tb;if(a!=="fdel")delIt=false;
- if(fueraH(h)&&!["tab","habi","rg","fflt","fsel"].includes(a)){toast(TRAV.deVuelta(h)?`${h.name} tiene su barco esperando en el muelle: recoge lo traído en el Puerto.`:`${h.name} está en el mar: se puede ver, no tocar.`);return}
- if(a==="arbol"){ARB.abre(h);return}   /* árbol de habilidades (arbol.js) */
- if(a==="tab"){delArm=false;repaint();return}
+ if(fueraH(h)&&!["todas","habi","rg","fsel"].includes(a)){toast(TRAV.deVuelta(h)?`${h.name} tiene su barco esperando en el muelle: recoge lo traído en el Puerto.`:`${h.name} está en el mar: se puede ver, no tocar.`);return}
+ if(a==="todas"){todas=!todas;repaint();return}
  if(a==="habi"||a==="rg"){pop(b);return}
- if(a==="fflt"){filt=b.dataset.k;repaint();return}
  if(a==="fsel"){const s=b.dataset.src;fsel=s==="eq"?{src:s,s:b.dataset.k}:{src:s,i:+b.dataset.k};delArm=false;repaint();return}
  if(a==="fdo"){doIt(h);return}
  if(a==="fdel"){if(!delIt){delIt=true;repaint();return}delIt=false;delItem(h);return}
  if(a==="del"){if(!delArm){delArm=true;repaint();return}
-  const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;const E=el();cur=-1;E.querySelector(".tbModal").classList.remove("on");E.querySelector(".tbModal").setAttribute("aria-hidden","true");E.classList.remove("sel");seats();toast(`${nm} ha dejado la compañía.`);
-  const f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}}
+  const nm=h.name;HS.splice(cur,1);hfSave();delArm=false;pes="eq";close();seats();toast(`${nm} ha dejado la compañía.`);
+  const E=el(),f=E.querySelector(".tbFig")||E.querySelector(".tbBack");if(f)f.focus({preventScroll:true})}}
 /* «Eliminar» de la ficha del objeto (2026-12-02): tira el objeto (de una pila, solo uno). Pide pulsar dos veces. */
 function delItem(h){if(!fsel)return;let n="";
  if(fsel.src==="eq"){const r=without(eqOf(h),fsel.s);if(!r.n)return;n=r.n;EQ.equip(h,r.N);fsel=null}
@@ -4744,7 +4702,7 @@ function doIt(h){if(!fsel)return;const E=eqOf(h);let msg="";
  hfSave();seats();repaint();toast(msg)}
 function leave(){close()}
 /* Sube a quien le toque y abre la ficha del primer héroe con puntos de habilidad sin gastar (al volver de una misión). */
-function levelUps(){subeTodos();const i=heroes().findIndex(h=>libres(h)>0);if(i<0)return false;open(i);return true}
+function levelUps(){subeTodos();const i=heroes().findIndex(h=>libres(h)>0);if(i<0)return false;open(i,"hab");return true}
 
 function fit(){const E=el();if(!E||E.hidden)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));
@@ -4770,7 +4728,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("submit",e=>{const f=e.target.closest("[data-tb-form=cta]");if(!f)return;e.preventDefault();ctaSend(f,!!(e.submitter&&e.submitter.value==="crear"))});
  E.addEventListener("click",e=>{if(popK&&e.target.closest(".fhPop")){popCierra();return}
   const b=e.target.closest("[data-tb]");if(popK&&!(b&&(b.dataset.tb==="habi"||b.dataset.tb==="rg")))popCierra();if(!b)return;const a=b.dataset.tb;
-  if(a==="open"){el().querySelector(".tbToast").classList.remove("on");open(+b.dataset.i)}   /* 2026-12-27: el aviso de la sala no se queda encima de la ficha */
+  if(a==="open"){el().querySelector(".tbToast").classList.remove("on");open(+b.dataset.i,"eq")}   /* 2026-12-27: el aviso de la sala no se queda encima de la ficha */
   else if(a==="go"&&b.dataset.i!=="")open(+b.dataset.i);
   else if(a==="close")close();
   /* Asiento libre → el creador de héroes actual (creador.js, HC). Al alistar, el creador (ACT.alista) añade el héroe a HS, guarda y llama a TAB.paint(). */
@@ -4796,18 +4754,22 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
  cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
 
-/* ÁRBOL DE HABILIDADES · pantalla de la Taberna (2026-12-07). Forma A (tres estandartes), elegida por Nacho. Datos y reglas: rt-arbol.js (RTB).
-   Se abre desde la ficha del héroe (taberna.js, botón «Árbol de habilidades»): ARB.abre(heroe). Un punto por nivel por encima del 1.
-   Guarda en el héroe: h.arbol = {p:{id:rango}, barra:[ids de las de combate que se llevan a las teclas 1 a 4, en orden]}.
-   Clic: gastar un punto · clic derecho (o Supr): recuperarlo · «Recuperar todos»: gratis de momento (por decidir si costará monedas).
-   El paladín ve sus tres ramas y las tres del oficio común; los demás héroes, solo el oficio común.
-   2026-12-09: cada héroe con árbol propio (paladín, orco, elfa: RTB.arbolDe) ve sus tres ramas y las cuatro comunes (con Oficio); los demás, solo las comunes. */
+/* ÁRBOL DE HABILIDADES · pestaña «Habilidades» de la hoja del héroe (taberna.js). Datos y reglas: rt-arbol.js (RTB).
+   Guarda en el héroe: h.arbol = {p:{id:rango}, barra:[ids de las de combate que se llevan, en orden], man}. Un punto por nivel por encima del 1.
+   2026-12-28 (paso 3 del pueblo, elegido por Nacho en la maqueta del teléfono): UNA RAMA CADA VEZ. A la izquierda, un riel con las ramas
+   (y, quien tiene árbol de clase, el cambio entre el suyo y el oficio común); en el centro, la rama elegida TUMBADA: sus escalones de izquierda
+   a derecha y tres carriles, con estrellas de 44 px y el nombre debajo (se desliza de lado); a la derecha, la ficha de la estrella tocada.
+   TOCAR UNA ESTRELLA LA ELIGE (ya no gasta el punto: con el dedo era fácil equivocarse); el punto se gasta con el botón de su ficha.
+   Con ratón y teclado: clic derecho o Supr sobre una estrella recupera un punto; Intro la elige.
+   Sin estrella elegida, la ficha enseña lo que va «en combate» (los cuatro huecos de habilidades) y «Recuperar todos los puntos».
+   Antes (2026-12-07 a 27) era una pantalla aparte, #arbol, con las tres ramas de pie en una hoja que se desplazaba; sus estilos se quitaron.
+   API: ARB.pon(contenedor, héroe) · ARB.libres(héroe) · ARB.gastados(héroe). Estilos: hoja.css (.hjHab, .ab*). */
 const ARB=(()=>{
-let H=null,arbol="pal",sel=null,borra=0;
+let H=null,C=null,arbol="pal",ram="",sel=null,borra=0;   /* H: el héroe · C: donde se pinta · arbol: el de clase o «com» · ram: la rama a la vista · sel: la estrella elegida */
 const G={escudo:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",espada:"M4 20l3-3M6 14l4 4M8 16L19 5l1-2-2 1L7 15",
  sol:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2",
  corazon:"M12 20C5 15 3 11 5 8c2-3 6-2 7 1 1-3 5-4 7-1 2 3 0 7-7 12z",mano:"M8 20v-9M8 12V6M11 11V4M14 11V5M17 12V8M8 20h6c3 0 3-4 3-8",
@@ -4819,7 +4781,6 @@ const G={escudo:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",espada:"M4 20l3-3M6 1
  reloj:"M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9",bolsa:"M8 8c-3 3-4 6-4 9 0 3 3 4 8 4s8-1 8-4c0-3-1-6-4-9zM9 8l-1-4h8l-1 4M8 8h8",
  circulo:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const el=()=>document.getElementById("arbol");
 const nivelDe=h=>Math.max(1,Math.min(RTR.NIVEL.max,Math.round(+h.nivel||1)));
 const pDe=h=>(h&&h.arbol&&h.arbol.p)||{};
 const libresDe=h=>Math.max(0,nivelDe(h)-1-RTB.gastados(pDe(h)));
@@ -4827,80 +4788,80 @@ const P=()=>H.arbol.p,mio=()=>RTB.arbolDe(H),pal=()=>!!mio(),lib=()=>libresDe(H)
 const dote=()=>RTB.DOTES[mio()]||null,rec=()=>{const a=H&&RTB.arbolDe(H);return a==="orco"?"Rabia":a==="saurio"?"Ki":"Poder"};   /* 2026-12-12: el saurio gasta Ki */
 const TIT={pal:"El juramento del paladín",orco:"La sangre del orco",elfa:"La senda de la exploradora",enana:"La fe de la forja",demonio:"El pacto del Cambio",saurio:"La calma del saurio",rata:"Las tretas de la rata",druida:"El bosque de la bestia",mago:"El taller del gremio",brujo:"La corona olvidada",cuervo:"La canción del cuervo",forjado:"La guardia del Celador"};
 const lanza=n=>!!RTB.ACT[n.id];
-const tipo=n=>n.t==="D"?"Dote de clase · se lanza con las teclas 1 a 4":lanza(n)?(n.t==="R"?"Remate de rama · se lanza con las teclas 1 a 4":"De combate · se lanza con las teclas 1 a 4"):n.t==="R"?"Remate de rama · pasiva":"Pasiva";
+const tipo=n=>n.t==="D"?"Dote de clase · se usa en combate":lanza(n)?(n.t==="R"?"Remate de rama · se usa en combate":"Se usa en combate"):n.t==="R"?"Remate de rama · siempre cuenta":"Siempre cuenta";
 const puede=n=>(P()[n.id]|0)<n.r&&lib()>0&&RTB.abre(P(),n);
 /* lo que el motor pondrá en las teclas 1 a 4 (solo se sabe del todo para el paladín: los demás llevan delante su habilidad de clase y sus hechizos) */
 const teclas=()=>RTH.barra({prof:H.prof,fig:H.fig,arbol:P(),barra:H.arbol.barra,man:!!H.arbol.man},RTB.activas({prof:H.prof,fig:H.fig,arbol:P(),barra:H.arbol.barra}));   /* solo las del árbol: aquí no se ven las de clase ni los hechizos */
 function guarda(){H.arbol.barra=H.arbol.barra.filter(id=>RTB.esDote(id)?!!dote()&&dote().id===id:RTB.ID[id]?P()[id]>0:true);   /* las que no son del árbol (de clase, hechizos) se quedan */for(const k in P())if(!(P()[k]>0))delete P()[k];
- try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}}
+ try{if(typeof hfSave==="function")hfSave()}catch(e){}try{if(typeof TAB!=="undefined")TAB.refresca()}catch(e){}}
 function gasta(id){const n=RTB.ID[id];if(!n)return;sel=id;borra=0;if(!RTB.esDote(id)&&puede(n)){P()[id]=(P()[id]|0)+1;guarda()}pinta()}
 function quita(id){const n=RTB.ID[id];if(!n||RTB.esDote(id)||!(P()[id]>0))return;sel=id;borra=0;P()[id]--;if(!RTB.valido(P()))P()[id]++;else guarda();pinta()}
 function barra(id){if(!H.arbol.man){H.arbol.barra=RTH.barra(RTC.ficha(H)).map(RTH.clave);H.arbol.man=1}   /* primera vez: parte de lo que llevaba */const B=H.arbol.barra,i=B.indexOf(id);if(i>=0)B.splice(i,1);else if(B.length<4)B.push(id);else{B.shift();B.push(id)}guarda();pinta()}
 /* ---------- dibujo ---------- */
-function forma(t,R){if(t==="A"){const s=R*1.02;return`M0 ${-s}L${s} 0L0 ${s}L${-s} 0Z`}
- if(t==="R"){let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?R*.9:R*1.22;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"}
- return`M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0Z`}
-function nudo(n,x,y,R){const k=n.t==="D"?1:P()[n.id]|0,d=forma(n.t,R),tono=n.rama?n.rama.tono:"#b0832a",dote=n.t==="D",T=teclas().findIndex(a=>a.arb===n.id);
- const cl=["abNodo",k>0?"on":"",k>=n.r?"max":"",!k&&!RTB.abre(P(),n)?"no":"",!dote&&puede(n)?"puede":"",sel===n.id?"sel":""].join(" "),s=R/13;
- const et=dote||n.r<2?"":`<text y="${R+12}">${k}/${n.r}</text>`,nm=`<text class="nom" y="${R+(n.r>1&&!dote?24:13)}">${esc(n.n)}</text>`;
- /* 2026-12-09 (Nacho): se equipa aquí. Cada habilidad de combate aprendida lleva un círculo pequeño: con número, va en esa tecla; vacío, no va.
-    Pulsarlo la pone o la quita de las teclas 1 a 4 (con las cuatro llenas, sale la más antigua). */
- const tc=lanza(n)&&k>0?`<g class="teclaB${T>=0?" on":""}" data-abt="${n.id}" role="button" tabindex="0" aria-label="${T>=0?"Quitar "+esc(n.n)+" de la tecla "+(T+1):"Llevar "+esc(n.n)+" en las teclas"}"><circle class="tecla" cx="${R*.95}" cy="${-R*.95}" r="9"/><text class="teclaT" x="${R*.95}" y="${-R*.95+3.5}">${T>=0?T+1:"+"}</text></g>`:"";
- return`<g class="${cl}" data-ab="${n.id}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${esc(n.n)}, ${tipo(n)}, ${k} de ${n.r}">
-  <path class="agua" d="${d}" fill="${tono}" filter="url(#abAgua)"/><path class="cerco" d="${d}" filter="url(#abTinta)"/>
-  <path class="gl" d="${G[n.g]||G.sol}" transform="translate(${-12*s},${-12*s}) scale(${s})"/>${et}${nm}${tc}</g>`}
-function ramas(){const X=c=>62+c*98,Y=f=>56+(f-1)*94;
- return RTB.RAMAS.filter(r=>r.arbol===arbol).map(R=>{let h="",l="";const pide=RTB.PASO(R);   /* comunes: Temple, Maña, Memoria y Oficio */
-  for(let f=1;f<=8;f++)l+=`<text class="abFila" x="2" y="${Y(f)-30}">${f>1?"PIDE "+pide*(f-1):"INICIO"}</text><path d="M2 ${Y(f)-26}H318" stroke="rgba(90,60,30,.18)" stroke-width="1"/>`;
-  for(const n of R.N)for(const q of n.req){const a=RTB.ID[q];l+=`<path class="abHilo ${P()[q]>0?"on":""}" d="M${X(a.c)} ${Y(a.f)}L${X(n.c)} ${Y(n.f)}" filter="url(#abTinta)"/>`}
-  for(const n of R.N)h+=nudo(n,X(n.c),Y(n.f),n.t==="R"?22:19);
-  return`<div class="abRama"><h3 style="color:${R.tono}">${R.n}</h3><p class="abLema">${R.lema}</p><div class="abGast">${RTB.enRama(P(),R)} puntos en esta rama</div>
-   <svg viewBox="0 0 320 790" role="group" aria-label="${R.n}">${l}${h}</svg></div>`}).join("")}
+const ROM=["","I","II","III","IV","V","VI","VII","VIII"],PX=104,X0=58,Y0=64,PY=94;   /* PX: de un escalón al siguiente · PY: de un carril al siguiente */
+const ramasDe=()=>RTB.RAMAS.filter(r=>r.arbol===arbol),rama=()=>ramasDe().find(r=>r.id===ram)||ramasDe()[0];
+const claro=t=>`color-mix(in srgb,${t} 52%,#ffffff)`;   /* los tonos de las ramas se pensaron para el papel: en el cielo oscuro van aclarados */
+const X=f=>X0+(f-1)*PX,Y=c=>Y0+c*PY;
+function estrella(n){const k=n.t==="D"?1:P()[n.id]|0,T=teclas().findIndex(a=>a.arb===n.id);
+ const cl=["abN",n.t,k>0?"on":"",k>=n.r?"max":"",!k&&!RTB.abre(P(),n)?"no":"",puede(n)?"puede":"",sel===n.id?"sel":""].filter(Boolean).join(" ");
+ const dentro=k>0&&n.r>1?`<em>${k}/${n.r}</em>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${G[n.g]||G.sol}"/></svg>`;
+ return`<button type="button" class="${cl}" data-ab="${n.id}" style="left:${X(n.f)}px;top:${Y(n.c)-22}px" aria-pressed="${sel===n.id}" aria-label="${esc(n.n)}. ${tipo(n)}. ${k} de ${n.r}${puede(n)?". Se puede aprender":""}"><u>${dentro}${lanza(n)&&k>0&&T>=0?`<b class="abTe" aria-label="va en combate, hueco ${T+1}">${T+1}</b>`:""}</u><span>${esc(n.n)}${lanza(n)?"<small>en combate</small>":""}</span></button>`}
+function cielo(){const R=rama();if(!R)return"";const F=Math.max(...R.N.map(n=>n.f)),W=X(F)+70,pide=RTB.PASO(R),en=RTB.enRama(P(),R);let l="",e="";
+ for(const n of R.N)for(const q of n.req){const a=RTB.ID[q];l+=`<line x1="${X(a.f)}" y1="${Y(a.c)}" x2="${X(n.f)}" y2="${Y(n.c)}" stroke="${claro(R.tono)}" stroke-width="${P()[q]>0?2:1.3}" opacity="${P()[q]>0?.85:.35}"/>`}
+ for(let f=1;f<=F;f++)e+=`<div class="abEsc" style="left:${X(f)}px">${ROM[f]}${f>1?`<small>${en>=pide*(f-1)?"abierto":"pide "+pide*(f-1)}</small>`:""}</div>`;
+ return`<div class="abLien" style="width:${W}px;--t:${claro(R.tono)}"><svg width="${W}" height="${Y(2)+60}" aria-hidden="true">${l}</svg>${e}${R.N.map(estrella).join("")}</div>`}
+function riel(){const L=lib(),R0=rama();
+ return`<div class="abPts" aria-live="polite">${L===1?"1 punto libre":L+" puntos libres"}</div>
+ ${pal()?`<div class="abArb" role="group" aria-label="Qué árbol se ve"><button type="button" data-aba="clase" aria-pressed="${arbol!=="com"}" aria-label="Las ramas de ${esc(RTB.NOM_ARB[mio()]||"su clase")}">Clase</button><button type="button" data-aba="com" aria-pressed="${arbol==="com"}" aria-label="Las ramas del oficio común">Oficio</button></div>`:""}
+ ${ramasDe().map(R=>{const n=RTB.enRama(P(),R);return`<button type="button" class="abRm" data-aba="rama" data-k="${R.id}" aria-pressed="${R===R0}" style="--t:${claro(R.tono)}"><b>${esc(R.n)}</b><i>${esc(String(R.lema).split(".")[0])}</i><small>${n?(n===1?"1 punto":n+" puntos"):"sin tocar"}</small></button>`}).join("")}`}
 function ficha(){const n=RTB.ID[sel];
- if(!n)return`<h2>Elige una habilidad</h2><p class="abPide">Pasa el ratón o pulsa sobre una habilidad para leerla.</p><div class="abAyuda"><strong>Clic:</strong> gastar un punto.<br><strong>Clic derecho:</strong> recuperarlo.<br><strong>Círculo pequeño</strong> de una habilidad de combate: llevarla en las teclas 1 a 4 o quitarla.<br>Cada fila pide puntos gastados antes en su misma rama, y algunas habilidades piden la de encima.<br>Las de combate se lanzan con las teclas 1 a 4: si tienes más de cuatro, elige cuáles llevas.</div>`;
- const k=n.t==="D"?1:P()[n.id]|0,R=n.rama,pide=[];if(R&&n.f>1)pide.push(`${RTB.PASO(R)*(n.f-1)} puntos en ${R.n} (llevas ${RTB.enRama(P(),R)})`);for(const q of n.req)pide.push(RTB.ID[q].n);
- const A=RTB.ACT[n.id],enB=H.arbol.barra.includes(n.id),acc=[];
- if(n.t!=="D"&&puede(n))acc.push(`<button class="abBtn lleno" type="button" data-aba="mas">Gastar un punto</button>`);
- if(n.t!=="D"&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="menos">Recuperar un punto</button>`);
- if(A&&k>0)acc.push(`<button class="abBtn" type="button" data-aba="barra" aria-pressed="${enB}">${enB?"En la barra · quitar":"Llevar en la barra"}</button>`);
- return`<div class="abTipo" style="color:${R?R.tono:"#8f6a1f"}">${R?R.n+" · fila "+n.f:RTB.NOM_ARB[mio()]||"Dote de clase"}</div><h2>${esc(n.n)}</h2><div class="abTipo">${tipo(n)}</div>
-  ${n.t!=="D"?`<span class="abSello">Rango ${k} de ${n.r}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}
-  ${acc.length?`<div class="abAcc">${acc.join("")}</div>`:""}`}
-function pinta(){const E=el();if(!E||!H)return;const T=teclas(),L=lib(),y=E.scrollTop;
- const tec=pal()?`<div class="abTeclas"><span class="abLab">En las teclas</span>${[0,1,2,3].map(i=>T[i]?`<button type="button" class="abTecla" data-aba="tq" data-k="${esc(RTH.clave(T[i]))}" title="Quitar de la tecla ${i+1}"><b>${i+1}</b>${esc(T[i].n)}<i aria-hidden="true">×</i></button>`:`<span class="abTecla vacia"><b>${i+1}</b>libre</span>`).join("")}${dote()&&!T.some(a=>RTH.clave(a)===dote().id)?`<button type="button" class="abTecla fuera" data-aba="tq" data-k="${esc(dote().id)}" title="Llevar la dote en las teclas"><b>+</b>${esc(dote().n)}</button>`:""}</div>`   /* la dote no está dibujada en las ramas: si no va en las teclas, se pone desde aquí */
-  :`<div class="abTeclas"><span class="abLab">En las teclas</span><span class="abTecla vacia">Las de combate del oficio común se suman a tu habilidad de clase y tus hechizos.</span></div>`;
- E.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="abTinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
-  <filter id="abAgua" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter></defs></svg>
- <button class="abX" type="button" data-aba="cierra">Volver a la ficha</button>
- <h1 class="abTit">${pal()&&arbol!=="com"?TIT[mio()]:"El oficio de Varek's Hold"}</h1>
- <p class="abSub">${esc(H.name||"Héroe")} · nivel ${nivelDe(H)}. Un punto por cada nivel; se gastan aquí cuando quieras.</p>
- <div class="abMesa"><div class="abHoja">
-  <div class="abBarra"><span class="abLab">Puntos libres</span><span class="abCifra">${L}</span><span class="abLab">Gastados</span><span class="abCifra" style="color:#2b1d12">${RTB.gastados(P())}</span><span class="abF1"></span>
-   ${pal()?`<button class="abBtn" type="button" data-aba="clase" aria-pressed="${arbol===mio()}">${esc(RTB.NOM_ARB[mio()])}</button><button class="abBtn" type="button" data-aba="com" aria-pressed="${arbol==="com"}">Oficio común</button>`:""}
-   <button class="abBtn rojo" type="button" data-aba="borra">${borra?"¿Seguro? Pulsa otra vez":"Recuperar todos los puntos"}</button></div>
-  ${tec}<div class="abRamas" style="grid-template-columns:repeat(${RTB.RAMAS.filter(r=>r.arbol===arbol).length},minmax(0,1fr))">${ramas()}</div>
-  <div class="abLey">${[["P","Pasiva"],["A","De combate"],["R","Remate de rama"]].map(([t,x])=>`<span><svg viewBox="-16 -16 32 32"><path d="${forma(t,10)}" fill="#efe2c2" stroke="#2b1d12" stroke-width="2"/></svg>${x}</span>`).join("")}<span>Todas son reglas de la casa.</span></div>
- </div><aside class="abFicha" aria-live="polite">${ficha()}</aside></div>`;E.scrollTop=y}
-/* ---------- abrir, cerrar y pulsaciones ---------- */
-function monta(){let E=el();if(E)return E;E=document.createElement("div");E.id="arbol";E.setAttribute("role","dialog");E.setAttribute("aria-modal","true");E.setAttribute("aria-label","Árbol de habilidades");document.body.appendChild(E);
- E.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
-   if(a==="cierra")return cierra();if(a==="clase"||a==="com"){arbol=a==="clase"?mio():"com";borra=0;return pinta()}
+ if(!n){const T=teclas();   /* sin estrella elegida: lo que va en combate y el botón de recuperarlo todo */
+  const tec=pal()?[0,1,2,3].map(i=>T[i]?`<button type="button" class="abTc" data-aba="tq" data-k="${esc(RTH.clave(T[i]))}" aria-label="Quitar ${esc(T[i].n)} del hueco ${i+1}"><b>${i+1}</b><span>${esc(T[i].n)}</span><i aria-hidden="true">×</i></button>`:`<div class="abTc vacia"><b>${i+1}</b><span>libre</span></div>`).join("")
+    +(dote()&&!T.some(a=>RTH.clave(a)===dote().id)?`<button type="button" class="abTc fuera" data-aba="tq" data-k="${esc(dote().id)}"><b>+</b><span>Llevar ${esc(dote().n)}</span></button>`:"")
+   :`<p class="abPide">Las habilidades de combate del oficio común se suman a tu habilidad de clase y a tus hechizos.</p>`;
+  return`<div class="abFiC"><h3>${pal()&&arbol!=="com"?esc(TIT[mio()]):"El oficio de Varek’s Hold"}</h3><p class="abPide" style="margin-top:3px!important">Toca una estrella para leerla. Un punto por cada nivel.</p>
+   <h3 style="margin-top:9px">En combate</h3>${tec}</div>
+   <div class="abAcc">${RTB.gastados(P())?`<button type="button" class="hjTin${borra?" arm":""}" data-aba="borra"><span>${borra?"¿Seguro? Toca otra vez":"Recuperar todos los puntos"}</span></button>`:""}</div>`}
+ const k=n.t==="D"?1:P()[n.id]|0,R=n.rama,pide=[];
+ if(R&&n.f>1){const hay=RTB.enRama(P(),R),q=RTB.PASO(R)*(n.f-1);pide.push(`<b class="${hay>=q?"ok":"falta"}">${q} puntos en ${esc(R.n)}</b> (llevas ${hay})`)}
+ for(const q of n.req)pide.push(`<b class="${P()[q]>0?"ok":"falta"}">${esc(RTB.ID[q].n)}</b>`);
+ const A=RTB.ACT[n.id],enB=teclas().some(a=>a.arb===n.id),acc=[];   /* lo que de verdad va al combate (el motor rellena los huecos libres por su cuenta) */
+ if(n.t!=="D"&&puede(n))acc.push(`<button type="button" class="hjBtn" data-aba="mas">${k?"Otro rango":"Aprender"} · 1 punto</button>`);
+ else if(n.t!=="D"&&k<n.r)acc.push(`<p class="abPide" style="text-align:center">${lib()<1?"No te quedan puntos libres.":"Todavía no se puede aprender."}</p>`);
+ if(A&&k>0)acc.push(`<button type="button" class="hjTin" data-aba="barra" aria-pressed="${enB}"><span>${enB?"Fuera del combate":"Al combate"}</span></button>`);
+ if(n.t!=="D"&&k>0)acc.push(`<button type="button" class="hjTin" data-aba="menos"><span>Recuperar punto</span></button>`);
+ return`<div class="abFiC"><h3 style="color:${R?R.tono:"#8f6a1f"}">${R?esc(R.n)+" · escalón "+ROM[n.f]:esc(RTB.NOM_ARB[mio()]||"Dote de clase")}</h3><h4>${esc(n.n)}</h4><div class="hjSub">${tipo(n)}</div>
+  ${n.t!=="D"?`<span class="abSello">${k?"Rango "+k+" de "+n.r:n.r>1?n.r+" rangos":"Sin aprender"}</span>`:""}${A&&A.coste?`<span class="abSello">Gasta ${A.coste} de ${rec()}</span>`:""}${A&&A.una?`<span class="abSello">Una vez por salida</span>`:""}
+  <p>${esc(n.d)}</p>${pide.length?`<p class="abPide">Pide: ${pide.join(" y ")}.</p>`:""}</div>
+  <div class="abAcc">${acc.join("")}</div>`}
+function pinta(){if(!C||!H||!C.isConnected)return;const ci=C.querySelector(".abCielo"),x=ci?ci.scrollLeft:0,fc=C.querySelector(".abFiC"),y=fc?fc.scrollTop:0;
+ const a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d?(d.ab?`[data-ab="${d.ab}"]`:d.aba?`[data-aba="${d.aba}"]${d.k?`[data-k="${d.k}"]`:""}`:""):"";
+ const R=rama(),F=R?Math.max(...R.N.map(n=>n.f)):0;
+ C.innerHTML=`<nav class="abRiel" aria-label="Ramas">${riel()}</nav><div class="abCielo" tabindex="-1" role="group" aria-label="${R?esc(R.n):""}">${cielo()}</div><div class="abMas" aria-hidden="true">›</div><aside class="abFi" aria-live="polite">${ficha()}</aside>`;
+ const c2=C.querySelector(".abCielo");c2.scrollLeft=x;const f2=C.querySelector(".abFiC");if(f2)f2.scrollTop=y;
+ const mas=C.querySelector(".abMas"),ve=()=>{mas.style.display=c2.scrollLeft+c2.clientWidth>=c2.scrollWidth-8?"none":""};c2.addEventListener("scroll",ve,{passive:true});ve();
+ if(foco){const f=C.querySelector(foco)||C.querySelector(".abFi .hjBtn,.abFi .hjTin");if(f)f.focus({preventScroll:true})}}
+/* ---------- poner en la hoja y pulsaciones ---------- */
+function elige(id){sel=sel===id?null:id;borra=0;pinta()}
+function escucha(E){
+ E.addEventListener("click",e=>{if(E!==C)return;const b=e.target.closest("[data-aba]");if(b){const a=b.dataset.aba;
+   if(a==="clase"||a==="com"){arbol=a==="clase"?mio():"com";ram="";sel=null;borra=0;return pinta()}
+   if(a==="rama"){ram=b.dataset.k;sel=null;borra=0;pinta();const c=C.querySelector(".abCielo");if(c)c.scrollLeft=0;return}
    if(a==="borra"){if(!borra){borra=1;return pinta()}H.arbol.p={};H.arbol.barra=H.arbol.barra.filter(id=>!RTB.esDote(id)&&!RTB.ID[id]);borra=0;sel=null;guarda();return pinta()}
-   if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);if(a==="tq")return barra(b.dataset.k);return}   /* tq: quitar de las teclas desde la fila de arriba */
-  const t=e.target.closest("[data-abt]");if(t){sel=t.dataset.abt;borra=0;return barra(t.dataset.abt)}   /* el círculo de la tecla: equipar o quitar */
-  const n=e.target.closest("[data-ab]");if(n)gasta(n.dataset.ab)});
- E.addEventListener("contextmenu",e=>{const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});
- E.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();return cierra()}
-  const t=e.target.closest&&e.target.closest("[data-abt]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();sel=t.dataset.abt;return barra(t.dataset.abt)}
-  const n=e.target.closest&&e.target.closest("[data-ab]");if(!n)return;
-  if(e.key==="Enter"||e.key===" "){e.preventDefault();gasta(n.dataset.ab)}else if(e.key==="Backspace"||e.key==="Delete")quita(n.dataset.ab)});
- E.addEventListener("mouseover",e=>{const n=e.target.closest("[data-ab]");if(n&&sel!==n.dataset.ab){sel=n.dataset.ab;borra=0;E.querySelectorAll(".abNodo.sel").forEach(x=>x.classList.remove("sel"));n.classList.add("sel");E.querySelector(".abFicha").innerHTML=ficha()}});
- return E}
-function abre(h){if(!h)return;if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};if(!Array.isArray(h.arbol.barra))h.arbol.barra=[];
- H=h;arbol=mio()||"com";sel=null;borra=0;const E=monta();pinta();E.classList.add("on");E.scrollTop=0;const x=E.querySelector(".abX");if(x)x.focus()}
-function cierra(){const E=el();if(E)E.classList.remove("on");H=null}
-return{abre,cierra,libres:libresDe,gastados:h=>RTB.gastados(pDe(h))};
+   if(a==="mas")return gasta(sel);if(a==="menos")return quita(sel);if(a==="barra")return barra(sel);if(a==="tq")return barra(b.dataset.k);return}
+  const n=e.target.closest("[data-ab]");if(n)return elige(n.dataset.ab);
+  if(sel&&e.target.closest(".abCielo")){sel=null;borra=0;pinta()}});   /* tocar el cielo vacío suelta la estrella */
+ E.addEventListener("contextmenu",e=>{if(E!==C)return;const n=e.target.closest("[data-ab]");if(n){e.preventDefault();quita(n.dataset.ab)}});
+ E.addEventListener("keydown",e=>{if(E!==C)return;const n=e.target.closest&&e.target.closest("[data-ab]");if(!n)return;
+  if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();quita(n.dataset.ab)}
+  else if(/^Arrow/.test(e.key)){const m=RTB.ID[n.dataset.ab],R=m&&m.rama;if(!R)return;e.preventDefault();   /* flechas: de estrella en estrella */
+   const dx=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0,dy=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;let mejor=null,dm=1e9;
+   for(const o of R.N){if(o===m)continue;const ax=(o.f-m.f)*dx,ay=(o.c-m.c)*dy;if(dx?ax<=0:ay<=0)continue;const d=dx?ax*3+Math.abs(o.c-m.c):ay*3+Math.abs(o.f-m.f);if(d<dm){dm=d;mejor=o}}
+   if(mejor){const b=C.querySelector(`[data-ab="${mejor.id}"]`);if(b){b.focus();b.scrollIntoView({block:"nearest",inline:"nearest"})}}}})}
+function pon(cont,h){if(!cont||!h)return;if(!h.arbol||typeof h.arbol!=="object")h.arbol={};if(!h.arbol.p||typeof h.arbol.p!=="object")h.arbol.p={};if(!Array.isArray(h.arbol.barra))h.arbol.barra=[];
+ if(H!==h){H=h;arbol=mio()||"com";ram="";sel=null;borra=0}else if(arbol!=="com"&&arbol!==mio())arbol=mio()||"com";
+ C=cont;if(!cont.__arb){cont.__arb=1;escucha(cont)}pinta()}
+return{pon,libres:libresDe,gastados:h=>RTB.gastados(pDe(h))};
 })();
 
 /* ---------- La Tienda de Varek's Hold (2026-12-01) ----------
@@ -14141,7 +14102,10 @@ return{TRES,abierto:()=>!!modo,
    Las dos van montadas dentro de la vista que toque, por debajo de sus ventanas (el catálogo de un puesto, la ficha, el tablón…).
    CAB.marco() dice cuánto ocupan, para que cada lámina se ajuste al hueco que queda entre las dos (el fit() de cada vista).
    EL MENÚ es el mismo en todas las pantallas del pueblo: Opciones, Cómo se juega, Cuenta, Partida y Créditos. La pausa del combate sigue siendo la suya (rt-ui.js).
-   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() */
+   LA HOJA DEL HÉROE (2026-12-28, taberna.js): mientras está abierta, la barra es la suya: a la izquierda se vuelve a la Posada y va el nombre;
+   en el sitio de las salas, sus tres pestañas; a la derecha, las flechas para pasar de un héroe a otro. En un teléfono, además, la cinta se
+   esconde (decisión de Nacho): son 50 px de 390 que la hoja aprovecha para leer. CAB.hoja({nombre,pes,on,ant,sig,alVolver,alPes,alNav}) · CAB.hoja(null).
+   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() · CAB.hoja(o) */
 const CAB=(()=>{
 const VISTAS=["hub","tab","tienda","bar","herreria","puerto","muro","filo"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -14153,7 +14117,7 @@ const IC={oro:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10.4 2.4L13.6 2.4L14.2 4.9L15.5 5.5L17.6 4.1L19.9 6.4L18.5 8.5L19.1 9.8L21.6 10.4L21.6 13.6L19.1 14.2L18.5 15.5L19.9 17.6L17.6 19.9L15.5 18.5L14.2 19.1L13.6 21.6L10.4 21.6L9.8 19.1L8.5 18.5L6.4 19.9L4.1 17.6L5.5 15.5L4.9 14.2L2.4 13.6L2.4 10.4L4.9 9.8L5.5 8.5L4.1 6.4L6.4 4.1L8.5 5.5z"/><circle cx="12" cy="12" r="3.3"/></svg>'};   /* un engranaje de ocho dientes (antes, un círculo con rayos que se leía como un sol) */
 const NOM={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]},MAY={oro:"Oro",ling:"Lingotes",ascua:"Ascuas vivas",esq:"Esquirlas del Muro"};
 const heroes=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:5):[];
-let E=null,C=null,lista=false,bolsaA=false,tAv=0;   /* E: la barra de arriba · C: la cinta de abajo */   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
+let E=null,C=null,lista=false,bolsaA=false,tAv=0,hoja=null;   /* hoja: la hoja del héroe abierta, o null */   /* E: la barra de arriba · C: la cinta de abajo */   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
 /* ---------- el pueblo: qué hay abierto ---------- */
 const vista=()=>typeof VIEW!=="undefined"?VIEW:"hub";
 const barcos=f=>{try{return typeof TRAV!=="undefined"&&heroes().some(f||TRAV.fuera)}catch(e){return false}};
@@ -14169,6 +14133,7 @@ function lacre(P,s){if(PUEBLO.nuevoEn(P,s.llave)||(s.salas||[]).some(x=>PUEBLO.n
 function crea(){if(E)return E;E=document.createElement("div");E.className="cia";E.id="cia";
  E.addEventListener("click",e=>{const b=e.target.closest("[data-cia]");if(!b)return;const k=b.dataset.cia;
   if(k==="menu")menu();else if(k==="sube")NAV("hub");else if(k==="sala")NAV(b.dataset.v);
+  else if(k==="hvuelve"){if(hoja&&hoja.alVolver)hoja.alVolver()}else if(k==="hpes"){if(hoja&&hoja.alPes)hoja.alPes(b.dataset.k)}else if(k==="hnav"){if(hoja&&hoja.alNav)hoja.alNav(+b.dataset.d)}
   else if(k==="brecha"){if(!heroes().length)aviso("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");else BRECHA.abre()}
   else if(k==="bolsa"){bolsaA=!bolsaA;lista=false;pinta()}else if(k==="heroe"){lista=!lista;bolsaA=false;pinta()}else if(k==="elige"){const h=heroes()[+b.dataset.i];lista=false;if(h){CIA.activa(h);typeof SON!=="undefined"&&SON.ui("pin")}pinta();try{dispatchEvent(new CustomEvent("psn-activo",{detail:h}))}catch(x){}}});
  document.addEventListener("click",e=>{if((lista||bolsaA)&&E&&!e.composedPath().includes(E)){lista=bolsaA=false;pinta()}});   /* composedPath: al repintar, lo pulsado ya no cuelga de la cabecera */
@@ -14183,17 +14148,20 @@ function aviso(t){if(!E)return;let p=E.querySelector(".ciaAviso");if(!p){p=docum
  p.textContent=t;requestAnimationFrame(()=>p.classList.add("on"));clearTimeout(tAv);tAv=setTimeout(()=>p.classList.remove("on"),3800)}
 function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mats=CIA.MAT.filter(k=>B.mat[k]>0);
  const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo(),salas=(S&&S.salas||[]).filter(x=>PUEBLO.abierto(P,x.llave));
- const sitio=v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
+ const HJ=hoja&&v==="tab"?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="Cerrar la hoja de ${esc(HJ.nombre)} y volver a la Posada"><p>${FL}La Posada</p><h1>${esc(HJ.nombre)}</h1></button>`
+  :v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
   :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
- const tabs=salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
+ const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="Hoja de ${esc(HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
+  :salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
   :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
  const quedaAviso=E.querySelector(".ciaAviso");
  E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
-${h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
+${HJ?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+${!HJ&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
  if(quedaAviso)E.appendChild(quedaAviso)}
 /* ---------- la cinta ---------- */
 function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
@@ -14214,7 +14182,11 @@ function pon(){const v=vista(),R=VISTAS.includes(v)?document.getElementById(v):n
 /* lo que ocupan la barra y la cinta en la vista abierta: cada lámina se ajusta al hueco que queda (el fit() de cada vista) */
 const BAJA=()=>{try{return matchMedia("(max-height:520px)").matches}catch(e){return false}};
 function marco(){const v=vista();if(!VISTAS.includes(v))return{top:0,pie:0};const b=BAJA(),R=document.getElementById(v),en=x=>x&&x.parentNode===R&&x.offsetHeight;
- return{top:en(E)||(b?44:56),pie:v==="hub"?0:en(C)||(b?50:64)}}
+ return{top:en(E)||(b?44:56),pie:v==="hub"||(hoja&&v==="tab"&&b)?0:en(C)||(b?50:64)}}   /* con la hoja del héroe abierta en un teléfono no hay cinta */
+/* la hoja del héroe toma la barra (o la devuelve con null). Conserva el foco de la pestaña o la flecha pulsada */
+function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja);lista=bolsaA=false;if(!E)return;
+ const a=document.activeElement,d=a&&E.contains(a)?a.dataset:null,sel=d&&d.cia?`[data-cia="${d.cia}"]${d.k?`[data-k="${d.k}"]`:""}${d.d?`[data-d="${d.d}"]`:""}`:"";pinta();
+ if(sel){const f=E.querySelector(sel);if(f&&!f.disabled)f.focus({preventScroll:true});else{const g=E.querySelector('[data-cia="hvuelve"]');if(g)g.focus({preventScroll:true})}}}
 
 /* ---------- el menú ---------- */
 /* ASPECTO (elegido por Nacho el 27-12-2026 entre tres, en una maqueta): «tinta sobre la noche». Sin papel: letras claras sobre la pintura
@@ -14305,7 +14277,7 @@ function recupera(f){if(!f)return;const r=new FileReader();r.onload=()=>{let D=n
 /* al recargar, la página guarda lo que tiene en memoria: aquí no debe, o desharía lo que se acaba de escribir */
 function sinGuardar(){try{window.hfSave=()=>{};if(typeof VIGN!=="undefined")VIGN.guarda=()=>{}}catch(e){}}
 function cero(){for(const k of claves())if(k!=="psn-rt-v1")localStorage.removeItem(k);sinGuardar();location.reload()}
-return{pon,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
+return{pon,hoja:ponHoja,enHoja:()=>!!hoja,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
 })();
 /* cada cambio de vista lleva la cabecera a su sitio */
 {const n0=NAV;NAV=function(t){n0(t);try{CAB.pon()}catch(e){}}}

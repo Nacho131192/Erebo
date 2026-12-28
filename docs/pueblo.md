@@ -30,7 +30,7 @@ Nacho juega cada paso antes del siguiente y **nada se sube sin que lo diga**. La
 
 1. **Los arreglos pequeños, la bolsa, la cabecera y el menú** — HECHO y en `main` el 27-12-2026 (falta que Nacho lo juegue).
 2. **Los cinco sitios y la cinta** — HECHO el 27-12-2026 y en `main` desde el 28-12-2026 por orden de Nacho (las cuatro decisiones de Claude de más abajo siguen por confirmar).
-3. La ficha en tres pestañas y el árbol en constelación (hacen falta unas dos imágenes de fondo: enseñar diseños antes).
+3. **La hoja del héroe pensada para el teléfono** (Equipo «todo a mano», Habilidades «una rama cada vez», Historial) — HECHO y en `main` el 28-12-2026 (falta que Nacho lo juegue). Sustituye a «la ficha en tres pestañas y el árbol en constelación» tras la maqueta del teléfono; no hizo falta ninguna imagen nueva.
 4. El mostrador: comprar, equipar, mejorar y fundir en un panel.
 5. «Hoy en Varek's Hold», los lacres y lo que se quita.
 
@@ -81,3 +81,31 @@ Nacho juega cada paso antes del siguiente y **nada se sube sin que lo diga**. La
 ## Pendiente de decidir
 - **Créditos:** ahora solo dicen cómo está hecho y las letras. Falta lo que Nacho quiera poner (nombre o firma: no se pone ningún dato suyo sin que lo diga).
 - `tools/equipo.py` (generaba el catálogo desde `docs/armas-por-tier.md`) ya no funciona y esos documentos llevan los nombres de antes: el catálogo que vale es `src/template/equipo-data.json`.
+
+## El pueblo, en el teléfono (28-12-2026) — por decidir
+Tras el repaso de tamaños (`docs/notas/rendimiento-moviles.md`), Nacho pidió rediseñar pensando en el teléfono todo lo que no se lee y ver una maqueta antes de implementar. Maqueta (privada): https://claude.ai/artifact/WKKAbMPXH5wppbqj34f4rK
+
+Seis reglas que cumplen todas las maquetas: ninguna letra por debajo de 12,5 px (el texto de leer, a 14); nada que se pulse por debajo de 40 px; nada se encoge (cada hoja se reparte para la pantalla que hay); dos zonas (a la izquierda se elige, a la derecha se lee y se actúa); verde y rojo para lo que se gana y se pierde; el botón principal, abajo a la derecha.
+
+Dibujadas a 844 × 390, con lo que Claude recomienda en negrita:
+1. La ficha: **A · la figura en medio** / B · todo a mano (sin pintura).
+2. El árbol: A · el cielo entero (estrellas de 22 px) / **B · una rama cada vez** (estrellas de 44 px con nombre).
+3. El mostrador: **A · lista y detalle** (la forja, igual) / B · el estante de cartas.
+4. Alistar un héroe: A · todo en una pantalla / **B · en dos pasos** (los doce a la vez; luego la hoja).
+5. El tablón del Filo: **A · el tablón se acerca** / B · lista y detalle.
+
+Preguntas: ¿el mismo diseño en el ordenador (recomendado) o conserva sus hojas?; ¿la cinta se esconde dentro de las hojas en el teléfono (recomendado)?; tabletas de pie: ¿girar el juego como en el teléfono (recomendado), avisar o nada?; orden: el plan (ficha y árbol → mostrador → alistamiento y tablón) o alistamiento y tablón primero.
+
+**Nacho eligió el 28-12-2026:** ficha **B · todo a mano** (sin pintura; Claude recomendaba la A), árbol **B · una rama cada vez**, mostrador **A · lista y detalle**, alistamiento **B · en dos pasos**, tablón **A · el tablón se acerca**; el mismo diseño en el ordenador, más grande; la cinta se esconde dentro de las hojas en el teléfono; las tabletas de pie giran el juego como el teléfono; orden: ficha y árbol → mostrador → alistamiento y tablón. Las maquetas se montaron fuera del repositorio (son bocetos: no se suben).
+
+## Paso 3, cómo está hecho: la hoja del héroe (28-12-2026) — en `main` por orden de Nacho
+**La hoja** (`taberna.js`, estilos en `hoja.css`) sustituye a la ficha de 1320 × 752 que se encogía entera. Se dibuja en píxeles de teléfono (844 × 340 de hueco, entre la barra y el borde) y `size()` solo la **agranda** en pantallas mayores (× 1,5 a 1280 × 720; hasta × 2,6); nunca la encoge: lo que no cabe en un teléfono pequeño se desplaza dentro de su columna.
+- **La barra es la suya** (`CAB.hoja` en `cabecera.js`): a la izquierda se vuelve a la Posada y va el nombre del héroe; en el sitio de las salas, las tres pestañas (Habilidades lleva lacre si hay puntos sin gastar); a la derecha, dos flechas para pasar de un héroe a otro. En un teléfono (alto ≤ 520 px) la cinta se esconde mientras la hoja está abierta (`body.enHoja`); en el ordenador sigue a la vista.
+- **Equipo («todo a mano»)**: tres columnas. 1) retrato, nombre, experiencia, las cinco cifras con barra (Vida, Ataque, Defensa, Velocidad y Poder/Rabia/Ki; en verde lo que pone el equipo), «Todas las cifras» (despliega las del motor) y el cinto. 2) Lo puesto: seis huecos en lista. 3) La mochila (lo que hay, delante; se desplaza) y la ficha del objeto tocado: primero qué cambia (barras, verde y rojo), después sus reglas y su texto, y abajo «Tirar» (dos toques) y el botón.
+- **Habilidades (una rama cada vez)** (`arbol.js`, `ARB.pon`): riel a la izquierda (puntos libres, Clase / Oficio y las ramas), la rama elegida tumbada en el centro (escalones de izquierda a derecha, tres carriles, estrellas de 44 px con nombre; se desliza) y la ficha de la estrella a la derecha. **Tocar una estrella la elige; el punto se gasta con el botón de su ficha** (antes, el clic gastaba). Sin estrella elegida, la ficha enseña lo que va en combate y «Recuperar todos los puntos». Clic derecho o Supr recuperan un punto; las flechas del teclado saltan de estrella en estrella. La pantalla aparte `#arbol` ya no existe.
+- **Historial**: quién es (lema, papel, armas), nivel y experiencia, puntos, rango de la vigilia, lo ganado en cada nivel y «Despedir de la compañía» (dos toques).
+- Fuera: los filtros de la mochila, los medallones de combate de la ficha (se ven en Habilidades) y la lámina de cuerpo entero.
+- **Tabletas de pie**: el marco giratorio (`final-tpl.html`) vale ahora también para tabletas táctiles (lado corto ≤ 1100 px).
+- Pruebas: grupo `movil` de humo (la hoja en 740 × 340: sin cinta, sin encoger, letra ≥ 12,5 px, botones ≥ 40 px, equipar, elegir y aprender una estrella; tableta de pie girada) y `pueblo` (en el ordenador, la misma más grande y con cinta).
+
+**Decisiones de Claude en este paso, por confirmar con Nacho:** tocar una estrella ya no gasta el punto (lo gasta el botón); «Tirar» en vez de «Vender» (vender llega con el mostrador); la mochila sigue siendo de cada héroe (pasarla a la compañía toca las partidas guardadas y va con el mostrador, paso 4); el interruptor del árbol dice «Clase / Oficio»; en el ordenador la hoja tampoco lleva la pintura del héroe (es la misma que la del teléfono).

@@ -7,7 +7,10 @@
    Las dos van montadas dentro de la vista que toque, por debajo de sus ventanas (el catálogo de un puesto, la ficha, el tablón…).
    CAB.marco() dice cuánto ocupan, para que cada lámina se ajuste al hueco que queda entre las dos (el fit() de cada vista).
    EL MENÚ es el mismo en todas las pantallas del pueblo: Opciones, Cómo se juega, Cuenta, Partida y Créditos. La pausa del combate sigue siendo la suya (rt-ui.js).
-   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() */
+   LA HOJA DEL HÉROE (2026-12-28, taberna.js): mientras está abierta, la barra es la suya: a la izquierda se vuelve a la Posada y va el nombre;
+   en el sitio de las salas, sus tres pestañas; a la derecha, las flechas para pasar de un héroe a otro. En un teléfono, además, la cinta se
+   esconde (decisión de Nacho): son 50 px de 390 que la hoja aprovecha para leer. CAB.hoja({nombre,pes,on,ant,sig,alVolver,alPes,alNav}) · CAB.hoja(null).
+   Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() · CAB.hoja(o) */
 const CAB=(()=>{
 const VISTAS=["hub","tab","tienda","bar","herreria","puerto","muro","filo"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -19,7 +22,7 @@ const IC={oro:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10.4 2.4L13.6 2.4L14.2 4.9L15.5 5.5L17.6 4.1L19.9 6.4L18.5 8.5L19.1 9.8L21.6 10.4L21.6 13.6L19.1 14.2L18.5 15.5L19.9 17.6L17.6 19.9L15.5 18.5L14.2 19.1L13.6 21.6L10.4 21.6L9.8 19.1L8.5 18.5L6.4 19.9L4.1 17.6L5.5 15.5L4.9 14.2L2.4 13.6L2.4 10.4L4.9 9.8L5.5 8.5L4.1 6.4L6.4 4.1L8.5 5.5z"/><circle cx="12" cy="12" r="3.3"/></svg>'};   /* un engranaje de ocho dientes (antes, un círculo con rayos que se leía como un sol) */
 const NOM={ling:["lingote","lingotes"],ascua:["ascua viva","ascuas vivas"],esq:["esquirla del Muro","esquirlas del Muro"]},MAY={oro:"Oro",ling:"Lingotes",ascua:"Ascuas vivas",esq:"Esquirlas del Muro"};
 const heroes=()=>typeof HS!=="undefined"&&Array.isArray(HS)?HS.slice(0,typeof HF_MAX!=="undefined"?HF_MAX:5):[];
-let E=null,C=null,lista=false,bolsaA=false,tAv=0;   /* E: la barra de arriba · C: la cinta de abajo */   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
+let E=null,C=null,lista=false,bolsaA=false,tAv=0,hoja=null;   /* hoja: la hoja del héroe abierta, o null */   /* E: la barra de arriba · C: la cinta de abajo */   /* lista: la de héroes, abierta · bolsaA: el detalle de la bolsa, abierto */
 /* ---------- el pueblo: qué hay abierto ---------- */
 const vista=()=>typeof VIEW!=="undefined"?VIEW:"hub";
 const barcos=f=>{try{return typeof TRAV!=="undefined"&&heroes().some(f||TRAV.fuera)}catch(e){return false}};
@@ -35,6 +38,7 @@ function lacre(P,s){if(PUEBLO.nuevoEn(P,s.llave)||(s.salas||[]).some(x=>PUEBLO.n
 function crea(){if(E)return E;E=document.createElement("div");E.className="cia";E.id="cia";
  E.addEventListener("click",e=>{const b=e.target.closest("[data-cia]");if(!b)return;const k=b.dataset.cia;
   if(k==="menu")menu();else if(k==="sube")NAV("hub");else if(k==="sala")NAV(b.dataset.v);
+  else if(k==="hvuelve"){if(hoja&&hoja.alVolver)hoja.alVolver()}else if(k==="hpes"){if(hoja&&hoja.alPes)hoja.alPes(b.dataset.k)}else if(k==="hnav"){if(hoja&&hoja.alNav)hoja.alNav(+b.dataset.d)}
   else if(k==="brecha"){if(!heroes().length)aviso("La Brecha no es para quien no tiene nombre. Antes, firma en la Puerta.");else BRECHA.abre()}
   else if(k==="bolsa"){bolsaA=!bolsaA;lista=false;pinta()}else if(k==="heroe"){lista=!lista;bolsaA=false;pinta()}else if(k==="elige"){const h=heroes()[+b.dataset.i];lista=false;if(h){CIA.activa(h);typeof SON!=="undefined"&&SON.ui("pin")}pinta();try{dispatchEvent(new CustomEvent("psn-activo",{detail:h}))}catch(x){}}});
  document.addEventListener("click",e=>{if((lista||bolsaA)&&E&&!e.composedPath().includes(E)){lista=bolsaA=false;pinta()}});   /* composedPath: al repintar, lo pulsado ya no cuelga de la cabecera */
@@ -49,17 +53,20 @@ function aviso(t){if(!E)return;let p=E.querySelector(".ciaAviso");if(!p){p=docum
  p.textContent=t;requestAnimationFrame(()=>p.classList.add("on"));clearTimeout(tAv);tAv=setTimeout(()=>p.classList.remove("on"),3800)}
 function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mats=CIA.MAT.filter(k=>B.mat[k]>0);
  const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo(),salas=(S&&S.salas||[]).filter(x=>PUEBLO.abierto(P,x.llave));
- const sitio=v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
+ const HJ=hoja&&v==="tab"?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="Cerrar la hoja de ${esc(HJ.nombre)} y volver a la Posada"><p>${FL}La Posada</p><h1>${esc(HJ.nombre)}</h1></button>`
+  :v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
   :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
- const tabs=salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
+ const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="Hoja de ${esc(HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
+  :salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
   :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
  const quedaAviso=E.querySelector(".ciaAviso");
  E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
-${h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
+${HJ?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+${!HJ&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
  if(quedaAviso)E.appendChild(quedaAviso)}
 /* ---------- la cinta ---------- */
 function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
@@ -80,7 +87,11 @@ function pon(){const v=vista(),R=VISTAS.includes(v)?document.getElementById(v):n
 /* lo que ocupan la barra y la cinta en la vista abierta: cada lámina se ajusta al hueco que queda (el fit() de cada vista) */
 const BAJA=()=>{try{return matchMedia("(max-height:520px)").matches}catch(e){return false}};
 function marco(){const v=vista();if(!VISTAS.includes(v))return{top:0,pie:0};const b=BAJA(),R=document.getElementById(v),en=x=>x&&x.parentNode===R&&x.offsetHeight;
- return{top:en(E)||(b?44:56),pie:v==="hub"?0:en(C)||(b?50:64)}}
+ return{top:en(E)||(b?44:56),pie:v==="hub"||(hoja&&v==="tab"&&b)?0:en(C)||(b?50:64)}}   /* con la hoja del héroe abierta en un teléfono no hay cinta */
+/* la hoja del héroe toma la barra (o la devuelve con null). Conserva el foco de la pestaña o la flecha pulsada */
+function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja);lista=bolsaA=false;if(!E)return;
+ const a=document.activeElement,d=a&&E.contains(a)?a.dataset:null,sel=d&&d.cia?`[data-cia="${d.cia}"]${d.k?`[data-k="${d.k}"]`:""}${d.d?`[data-d="${d.d}"]`:""}`:"";pinta();
+ if(sel){const f=E.querySelector(sel);if(f&&!f.disabled)f.focus({preventScroll:true});else{const g=E.querySelector('[data-cia="hvuelve"]');if(g)g.focus({preventScroll:true})}}}
 
 /* ---------- el menú ---------- */
 /* ASPECTO (elegido por Nacho el 27-12-2026 entre tres, en una maqueta): «tinta sobre la noche». Sin papel: letras claras sobre la pintura
@@ -171,7 +182,7 @@ function recupera(f){if(!f)return;const r=new FileReader();r.onload=()=>{let D=n
 /* al recargar, la página guarda lo que tiene en memoria: aquí no debe, o desharía lo que se acaba de escribir */
 function sinGuardar(){try{window.hfSave=()=>{};if(typeof VIGN!=="undefined")VIGN.guarda=()=>{}}catch(e){}}
 function cero(){for(const k of claves())if(k!=="psn-rt-v1")localStorage.removeItem(k);sinGuardar();location.reload()}
-return{pon,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
+return{pon,hoja:ponHoja,enHoja:()=>!!hoja,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
 })();
 /* cada cambio de vista lleva la cabecera a su sitio */
 {const n0=NAV;NAV=function(t){n0(t);try{CAB.pon()}catch(e){}}}

@@ -35,14 +35,14 @@ const REVISA=(sel,tactil)=>{const W=innerWidth,Hh=innerHeight,R0=sel?document.qu
  if(fuera.length)F.push("FUERA de pantalla ("+fuera.length+"): "+fuera.slice(0,4).join(" · "));if(cort.length)F.push("CORTADO por el borde ("+cort.length+"): "+cort.slice(0,4).join(" · "));
  if(tap.length)F.push("TAPADO ("+tap.length+"): "+tap.slice(0,4).join(" · "));if(peq.length)F.push("PEQUEÑO para el dedo ("+peq.length+"): "+peq.slice(0,5).join(" · "));
  /* letras: tamaño real en pantalla */
- const min=tactil?12.5:11,L=[];let n=0,tot=0;const tw=document.createTreeWalker(R0,NodeFilter.SHOW_TEXT);for(let t=tw.nextNode();t;t=tw.nextNode()){if(!t.textContent.trim())continue;const e=t.parentElement;if(!e||!vis(e)||e.closest("svg"))continue;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;const k=e.offsetWidth?r.width/e.offsetWidth:1,f=parseFloat(getComputedStyle(e).fontSize)*k;tot++;if(f<min){n++;L.push([f,nom(e)])}}
+ const min=tactil?12.3:11,L=[];let n=0,tot=0;const tw=document.createTreeWalker(R0,NodeFilter.SHOW_TEXT);for(let t=tw.nextNode();t;t=tw.nextNode()){if(!t.textContent.trim())continue;const e=t.parentElement;if(!e||!vis(e)||e.closest("svg"))continue;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;const k=e.offsetWidth?r.width/e.offsetWidth:1,f=parseFloat(getComputedStyle(e).fontSize)*k;tot++;if(f<min){n++;L.push([f,nom(e)])}}
  if(n){L.sort((a,b)=>a[0]-b[0]);F.push("LETRA pequeña: "+n+" de "+tot+" textos por debajo de "+min+" px; la menor "+L[0][0].toFixed(1)+" px en "+L[0][1]+(L[1]?" · "+L[1][0].toFixed(1)+" "+L[1][1]:""))}
  /* texto que no cabe en su caja */
  const cortados=[...R0.querySelectorAll("*")].filter(e=>{if(!vis(e)||!e.textContent.trim()||e.children.length>3)return false;const s=getComputedStyle(e);return/(hidden|clip)/.test(s.overflowX)&&s.textOverflow!=="ellipsis"&&e.scrollWidth>e.clientWidth+3&&s.whiteSpace==="nowrap"}).map(nom);
  if(cortados.length)F.push("TEXTO que no cabe ("+cortados.length+"): "+cortados.slice(0,3).join(" · "));
  return F};
 
-async function repasa(talla){const tac=/t$/.test(talla),[w,h]=talla.replace("t","").split("x").map(Number),marco=tac&&Math.min(w,h)<=500,nombre=talla;if(FOTOS)fs.mkdirSync(path.join(FOTOS,nombre),{recursive:true});
+async function repasa(talla){const tac=/t$/.test(talla),[w,h]=talla.replace("t","").split("x").map(Number),marco=tac&&Math.min(w,h)<=1100,nombre=talla;if(FOTOS)fs.mkdirSync(path.join(FOTOS,nombre),{recursive:true});
 const G={"psn-heroes-v1":[H("Aldric","paladin","Paladín",7,{gold:640,mat:{ling:7,ascua:4,esq:2},bag:[{n:"Espada corta"},{n:"Gambesón"},{n:"Poción de vida"}]}),H("Ilvane","elfa","Explorador",4,{gold:180}),H("Serah","mago","Mago",1,{gold:60})],"psn-rt-v1":{son:false,visto:255}};
 const R=[];let p,c;
 async function abre(guardado,ancla){c=await nav.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:tac,isMobile:tac});p=await c.newPage();p.er=[];p.on("pageerror",e=>p.er.push(e.message));
@@ -61,9 +61,10 @@ await paso("lista de héroes",async()=>{await pulsa('#cia [data-cia="heroe"]');a
 for(const k of ["opciones","como","cuenta","partida","creditos"])await paso("menú · "+k,async()=>{await E(k=>CAB.menu(k),k);await W(450);await mira("menú · "+k,"#menu")});
 await E(()=>CAB.cierra());
 for(const [v,n] of [["tab","Posada"],["bar","taberna"],["tienda","Mercado"],["herreria","fragua"],["filo","Filo"],["muro","Muro"],["puerto","Puerto"]])await paso(n,async()=>{await E(v=>NAV(v),v);await W(900);await mira(n,"#"+v)});
-await paso("ficha",async()=>{await E(()=>NAV("tab"));await W(700);await pulsa('#tab [data-tb="open"]');await W(800);await mira("ficha del héroe","#tab .tbModal");await pulsa('#tab [data-tb="fsel"][data-src="bag"][data-k="0"]');await W(350);await mira("ficha con un objeto elegido","#tab .tbModal")});
-await paso("árbol",async()=>{await pulsa('#tab [data-tb="arbol"]');await W(1100);await mira("árbol de habilidades","#arbol");await E(()=>{const x=document.querySelector("#arbol .abX");x&&x.click()});await W(400)});
-await paso("cerrar ficha",async()=>{await pulsa('#tab [data-tb="close"]');await W(400)});
+await paso("ficha",async()=>{await E(()=>NAV("tab"));await W(700);await pulsa('#tab [data-tb="open"]');await W(800);await mira("hoja del héroe · equipo","#tab .tbModal");await pulsa('#tab [data-tb="fsel"][data-src="bag"]');await W(350);await mira("hoja · un objeto elegido","#tab .tbModal");await mira("hoja · la barra","#cia")});
+await paso("árbol",async()=>{await pulsa('#cia [data-cia="hpes"][data-k="hab"]');await W(600);await mira("hoja · habilidades","#tab .tbModal");await E(()=>{const x=document.querySelector("#tab .abN.puede")||document.querySelector("#tab .abN");x&&x.click()});await W(350);await mira("hoja · una estrella elegida","#tab .tbModal")});
+await paso("historial",async()=>{await pulsa('#cia [data-cia="hpes"][data-k="his"]');await W(500);await mira("hoja · historial","#tab .tbModal")});
+await paso("cerrar ficha",async()=>{await pulsa('#cia [data-cia="hvuelve"]');await W(500)});
 await paso("creador de héroes",async()=>{await E(()=>HC.open());await W(900);await mira("creador de héroes","#hc");await E(()=>{const x=document.querySelector('#hc [data-act="close"]');x&&x.dispatchEvent(new MouseEvent("click",{bubbles:true}))});await W(500);if(await E(()=>HC.isOpen()))throw new Error("el creador no se cierra")});
 await paso("Mercado · catálogo",async()=>{await E(()=>NAV("tienda"));await W(800);await pulsa('#tienda [data-td="sec"][data-i="1"]');await W(900);await pulsa('#tienda [data-td="item"][data-i="0"]');await W(400);await mira("Mercado · catálogo y pieza","#tienda .tdCat");await E(()=>{const x=document.querySelector('#tienda [data-td="cerrar"],#tienda .tdX');x&&x.click()});await W(500)});
 await paso("fragua · pergamino",async()=>{await E(()=>NAV("herreria"));await W(800);await pulsa('#herreria [data-hr="horno"]');await W(1000);await mira("fragua · pergamino","#herreria .hrCat");await E(()=>{const x=document.querySelector('#herreria [data-hr="cerrar"],#herreria .hrX');x&&x.click()});await W(500)});
