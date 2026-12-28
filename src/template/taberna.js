@@ -125,6 +125,9 @@ function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
       (colgante, armadura, mano principal, mano secundaria, 2 anillos); debajo el cinturón y las pociones de salud.
    III la mochila: 20 casillas fijas (h.bag = [{n,q}|null], DE LA CASA), filtros y la ficha del objeto elegido con la comparación.
    Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles ({id,k}, claves de CONS, consumibles.js).
+   2026-12-28 (paso 5 del pueblo; «fuera el cinturón aparte», opción A que eligió Nacho): el cinto ya no es una sección aparte de la hoja, sino la
+   última fila de «Lleva puesto» (los mismos cuatro huecos), y lo que se compra en el Mercado va directo a él si hay sitio (alCinto). De paso se
+   quita de la hoja el contador «pociones de salud» (h.pot), que el juego no usaba: el dato sigue en la partida guardada, sin tocar.
    Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5, o +6 con armadura de tier 5). Sin equipo de catálogo en las
    manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
 const FW=1320,FH=752,BAGN=typeof CIA!=="undefined"&&CIA.MOCH||20,BELTN=4;   /* 2026-12-28: la mochila es la de la compañía (compania.js): 30 casillas */
@@ -304,13 +307,12 @@ function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel
  return`<div class="hjP hjEq">
  <section class="hjA">${cabeza(h)}${todas?todasHtml(h):cinco(h)}
   <button type="button" class="hjTin" data-tb="todas" aria-expanded="${todas}"><span>${todas?"Solo lo que importa":"Todas las cifras"}</span></button>
-  <div class="hjCinto"><h3>Al cinto <small>${belt.length} de ${BELTN} · entra en la misión</small></h3><div>
-   ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="hjMo${isS("belt",j)?" on":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-pressed="${isS("belt",j)}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="hjMo va" aria-hidden="true"></span>`}).join("")}
-   <span class="hjPot" title="Pociones de salud"><img src="${icon("pocion")}" alt="Pociones de salud">×${h.pot||0}</span></div></div>
  </section>
- <section class="hjB"><h3>Puesto</h3>
+ <section class="hjB"><h3>Lleva puesto</h3>
   ${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0,im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph;
    return`<button type="button" class="hjHu${o.n?"":" va"}${isS("eq",s)?" on":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-pressed="${isS("eq",s)}" aria-label="${lab}: ${esc(o.n||(o.blk?"ocupada por un arma de dos manos":"sin nada"))}"><span class="ico${t?" t"+t:""}"><img src="${icon(im)}" alt=""></span><span><i>${lab}</i><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":VACIO[s]||"vacío"))}</b></span></button>`}).join("")}
+  <div class="hjCi" role="group" aria-label="Al cinto: ${belt.length} de ${BELTN}. Es lo que entra en la misión"><span class="hjCiL"><i>Cinto</i><small>${belt.length} de ${BELTN}</small></span>
+   ${Array.from({length:Math.max(BELTN,belt.length)},(x,j)=>{const it=belt[j];return it?`<button type="button" class="hjMo${isS("belt",j)?" on":""}${j>=BELTN?" over":""}" data-tb="fsel" data-src="belt" data-k="${j}" aria-pressed="${isS("belt",j)}" aria-label="${esc(itemName(it.k))}"><img src="${icon(ico(itemName(it.k)))}" alt=""></button>`:`<span class="hjMo va" aria-hidden="true"></span>`}).join("")}</div>
  </section>
  <section class="hjC"><h3>Mochila <small>de la compañía · ${bag.filter(Boolean).length} de ${Math.max(BAGN,bag.length)}</small></h3>
   <div class="hjMoG">${orden.map(j=>{const c=bag[j];if(!c)return`<span class="hjMo va" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
@@ -362,6 +364,11 @@ const defBase=h=>nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]);
 function compara(h,n,dB){const x=cat(n);if(!h||!x||x.c==="cons")return null;const E=eqOf(h),r=withItem(E,n),ck=EQ.check(h,r.N),b=dB==null?defBase(h):dB;
  return{ok:ck.ok,por:ck.ok?"":ck.errors[0],fuera:r.out,def:[b+EQ.check(h,E).def,b+ck.def],atq:[atkOf(h,E),atkOf(h,r.N)],arma:x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma"),cat:x.c}}
 /* pon(h,n): se pone el objeto n que tiene en la mochila; lo que se quita vuelve a ella. Devuelve "" si lo ha hecho, o por qué no */
+/* de la mochila al cinto, una unidad (lo usa el Mercado: «Comprar y al cinto»). Devuelve "" si va, o por qué no */
+const esCons=n=>{const x=cat(n);return!!(x&&x.c==="cons")};
+const cintoLibre=h=>h?Math.max(0,BELTN-beltOf(h).length):0;
+function alCinto(h,n){const b=bagOf(h),j=b.findIndex(c=>c&&c.n===n);if(j<0||!esCons(n))return"No es algo que se lleve al cinto";const k=itemKey(n);if(!k)return"Aún no se puede usar en la misión";
+ if(beltOf(h).length>=BELTN)return"El cinto está lleno";h.inv=beltOf(h).concat({id:Math.random().toString(36).slice(2,8),k});if(b[j].q>1)b[j].q--;else b[j]=null;return""}
 function ponDeMochila(h,n){const b=bagOf(h),j=b.findIndex(c=>c&&c.n===n),x=cat(n);if(j<0||!x||x.c==="cons")return"No se puede equipar";
  const r=withItem(eqOf(h),n),ck=EQ.check(h,r.N);if(!ck.ok)return ck.errors[0];if(r.out.length>freeOf(h)+1)return"No cabe en la mochila lo que se quita";
  b[j]=null;EQ.equip(h,r.N);r.out.forEach(o=>putBag(h,o));return""}
@@ -459,6 +466,6 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,escala,compara,defBase,pon:ponDeMochila,barraSt,cmpSt,TOPE,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},puntos:()=>{try{return heroes().map((h,i)=>({nombre:h.name,n:libres(h),i})).filter(x=>x.n>0)}catch(e){return[]}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,escala,compara,defBase,pon:ponDeMochila,alCinto,esCons,cintoLibre,barraSt,cmpSt,TOPE,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},puntos:()=>{try{return heroes().map((h,i)=>({nombre:h.name,n:libres(h),i})).filter(x=>x.n>0)}catch(e){return[]}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
  cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

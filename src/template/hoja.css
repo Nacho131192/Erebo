@@ -50,10 +50,10 @@
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em.up{color:var(--ver)}:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em.dn{color:var(--rub)}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto{margin-top:auto;padding-top:6px;flex:none}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjPot img{width:20px;height:20px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCi{display:flex;align-items:center;gap:3px;min-height:42px;padding:1px 0 1px 5px;flex:none}   /* el cinto: la última fila de «Lleva puesto» (2026-12-28) */
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCiL{flex:1;min-width:0;line-height:1.1}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCiL i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCiL small{display:block;font:400 12.5px/1.2 var(--sc);letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
 /* lo puesto */
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
@@ -74,8 +74,9 @@
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjMo.lock img{opacity:.45}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
-:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto .hjMo.over{border-color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCi .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCi .hjMo.over{border-color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjB .hjHu{min-height:41px}
 /* la ficha del objeto elegido */
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
 :is(#tab,#tienda,#herreria,#hc,#filo) .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
@@ -183,3 +184,6 @@
 #tab.sel .tbParty,#tab.sel .tbCta{display:none}
 #tab.sel .tbToast{z-index:9;top:auto!important;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px)!important;left:12px!important;right:auto!important;transform:translateY(10px)!important;max-width:min(46%,420px)!important}
 #tab.sel .tbToast.on{transform:none!important}
+/* teléfonos bajos: los dos anillos comparten fila, para que el cinto quepa sin arrastrar */
+@media (max-height:360px){:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq>section.hjB{display:grid;grid-template-columns:1fr 1fr;column-gap:4px;align-content:start}:is(#tab,#tienda,#herreria,#hc,#filo) .hjB>*{grid-column:1/-1}:is(#tab,#tienda,#herreria,#hc,#filo) .hjB>.hjHu[data-k^="anillo"]{grid-column:auto;gap:6px;padding-right:2px}}
+@media (max-width:780px){:is(#tab,#tienda,#herreria,#hc,#filo) .hjCi{padding-left:0;gap:2px}}

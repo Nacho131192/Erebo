@@ -210,13 +210,14 @@ function ficha(){const s=SEC[sec],o=lista()[sel],h=buyer();
  const f=EQ.ficha(o.n),R=EQ.reglas(o.n),no=porque(o,h),claseNo=!!(h&&f.clases&&!f.clases.includes(h.prof)),c=h&&!claseNo&&!o.vend?TAB.compara(h,o.n):null,niv=!!(h&&f.nivel&&(+h.nivel||1)<f.nivel);   /* lo vendido ya no se compara: puede que lo lleve puesto */
  const barras=c&&c.ok?((c.cat==="armadura"||c.cat==="escudo"||c.def[0]!==c.def[1])?TAB.cmpSt("Defensa",dec(c.def[0]),dec(c.def[1]),TAB.TOPE.Defensa):"")+(c.arma?TAB.cmpSt("Ataque",c.atq[0],c.atq[1],TAB.TOPE.AtqEq):""):"";
  const hoy=c&&c.ok?(c.fuera.length?"Sustituye a "+c.fuera.map(x=>esc(EQ.nombre(x))).join(" y ")+", que vuelve a la mochila de la compañía.":"Va a un hueco libre: hoy no lleva nada ahí."):"";
- const equipa=!no&&!!c&&c.ok&&!niv,aviso=no||(niv?`${h.name} podrá ponérselo a nivel ${f.nivel}.`:c&&!c.ok?c.por:"");
+ const cons=TAB.esCons(o.n),lib=cons&&h?TAB.cintoLibre(h):0,alCinto=cons&&!no&&lib>0;   /* 2026-12-28: lo que se bebe va directo al cinto si hay hueco */
+ const equipa=!no&&!!c&&c.ok&&!niv,aviso=no||(niv?`${h.name} podrá ponérselo a nivel ${f.nivel}.`:c&&!c.ok?c.por:cons&&h&&!lib?`El cinto de ${h.name} está lleno: irá a la mochila de la compañía.`:"");
  return`<div class="msDc"><h3>${c&&c.ok?"Lo que cambia en "+esc(h.name):esc(s.n)}</h3><div class="msNom">${esc(o.n)}</div><div class="hjSub">${esc(o.tipo)}${o.t?` · calidad ${CAL(o.t)}`:""}${f.manos?` · ${f.manos===2?"dos manos":"una mano"}`:""}</div>
   ${barras}${sec===1?tabla(f.efecto):R.length?"":`<p class="hjDd">${esc(EN_PASOS(f.efecto))}</p>`}
   ${R.length?`<dl class="msRg">${R.map(r=>`<dt>${esc(String(r.regla).replace(/\s*\((.+)\)\s*$/," $1"))}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
   ${f.apoyo?`<p class="hrNota">Incluye arma de apoyo: ${esc(f.apoyo)}.</p>`:""}${f.uso?`<p class="hrNota">${esc(EN_PASOS(f.uso))}</p>`:""}
-  ${f.descripcion?`<p class="msHoy">${esc(f.descripcion)}</p>`:""}${hoy?`<p class="msHoy">${hoy}</p>`:""}${aviso?`<p class="hjReq bad">${esc(aviso)}</p>`:""}</div>
- <div class="msPie"><span class="msPrecio">${o.vend?"Vendido":COIN_M+precio(o)}</span>${equipa?`<button type="button" class="hjTin" data-td="comprar" aria-label="Solo comprar"><span><i class="msLg">Solo </i>comprar</span></button><button type="button" class="hjBtn" data-td="equipar">Comprar y equipar</button>`:`<button type="button" class="hjBtn" data-td="comprar" ${no?"disabled":""}>Comprar</button>`}</div>`}
+  ${f.descripcion?`<p class="msHoy">${esc(f.descripcion)}</p>`:""}${hoy?`<p class="msHoy">${hoy}</p>`:""}${alCinto?`<p class="msHoy">Va al cinto de ${esc(h.name)} (lleva ${4-lib} de 4): es lo que entra en la misión.</p>`:""}${aviso?`<p class="hjReq bad">${esc(aviso)}</p>`:""}</div>
+ <div class="msPie"><span class="msPrecio">${o.vend?"Vendido":COIN_M+precio(o)}</span>${equipa?`<button type="button" class="hjTin" data-td="comprar" aria-label="Solo comprar"><span><i class="msLg">Solo </i>comprar</span></button><button type="button" class="hjBtn" data-td="equipar">Comprar y equipar</button>`:alCinto?`<button type="button" class="hjTin" data-td="comprar" aria-label="Solo comprar: a la mochila"><span><i class="msLg">Solo </i>comprar</span></button><button type="button" class="hjBtn" data-td="equipar">Comprar y al cinto</button>`:`<button type="button" class="hjBtn" data-td="comprar" ${no?"disabled":""}>Comprar</button>`}</div>`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
  if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
@@ -226,10 +227,10 @@ function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando e
 /* comprar(pon): paga la compañía, el objeto va a la mochila de quien compra y, si pon, se lo pone en el acto (lo que llevaba vuelve a la mochila) */
 function comprar(pon){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
  const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
- let puesto=false,por="";if(pon){por=TAB.pon(h,o.n);puesto=!por}
+ let puesto=false,por="";const cons=TAB.esCons(o.n);if(pon){por=cons?TAB.alCinto(h,o.n):TAB.pon(h,o.n);puesto=!por}
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
  if(typeof hfSave==="function")hfSave();ITEMS=null;try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}
- cat();if(typeof toast==="function")toast(puesto?`${h.name} compra ${o.n} por ${p.final} de oro y se lo pone.`:`${h.name} compra ${o.n} por ${p.final} de oro. Está en la mochila de la compañía.${por?" No se lo ha podido poner: "+por+".":""}`)}
+ cat();if(typeof toast==="function")toast(puesto?(cons?`${h.name} compra ${o.n} por ${p.final} de oro y se lo cuelga del cinto.`:`${h.name} compra ${o.n} por ${p.final} de oro y se lo pone.`):`${h.name} compra ${o.n} por ${p.final} de oro. Está en la mochila de la compañía.${por?" No se lo ha podido poner: "+por+".":""}`)}
 /* pinta el mostrador del puesto abierto, sin perder por dónde iba la lista */
 function cat(){const s=SEC[sec],C=q(".tdCat"),fl=C.querySelector(".msFilas"),y=fl?fl.scrollTop:0,dc=C.querySelector(".msDc"),y2=dc?dc.scrollTop:0,a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d&&d.td?`[data-td="${d.td}"]${d.i!=null?`[data-i="${d.i}"]`:""}`:"";
  C.innerHTML=`<div class="msIn hjU"><div class="msDos">

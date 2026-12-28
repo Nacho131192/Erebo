@@ -33,7 +33,7 @@ Nacho juega cada paso antes del siguiente y **nada se sube sin que lo diga**. La
 3. **La hoja del héroe pensada para el teléfono** (Equipo «todo a mano», Habilidades «una rama cada vez», Historial) — HECHO y en `main` el 28-12-2026 (falta que Nacho lo juegue). Sustituye a «la ficha en tres pestañas y el árbol en constelación» tras la maqueta del teléfono; no hizo falta ninguna imagen nueva.
 4. **El mostrador del Mercado** (lista y detalle; Armas, Armaduras, Amuletos y La forja; la mochila de la compañía) — HECHO y en `main` el 28-12-2026 (falta que Nacho lo juegue).
    4 bis. **Alistar en dos pasos y el tablón del Filo que se acerca** — HECHO y en `main` el 28-12-2026 (falta que Nacho lo juegue).
-5. **«Hoy en Varek's Hold», los lacres y lo que se quita** — HECHO y en `main` el 28-12-2026 salvo «fuera el cinturón aparte» (Nacho eligió la opción A; se hace aparte).
+5. **«Hoy en Varek's Hold», los lacres y lo que se quita** — HECHO y en `main` el 28-12-2026, con «fuera el cinturón aparte» (opción A, elegida por Nacho). Falta que Nacho lo juegue.
 
 ## Paso 1, cómo está hecho
 
@@ -140,7 +140,7 @@ Lo elegido en la maqueta del teléfono: alistamiento **B · En dos pasos** y tab
   - **Un renombre, no tres escalafones:** el tablón y Lysa enseñan uno solo, «Renombre de la compañía», la suma de los tres gremios (`FILO.renombre()`). Los puntos se siguen apuntando por gremio, por si un día vuelven a contar aparte. No tenían ningún efecto y siguen sin tenerlo.
   - **El libro, en tres pestañas** (`libro.js`): Marcas (con el escalafón de la guardia), Trofeos (con las órdenes cumplidas) y Crónica (con los partes y el memorial). Las siete páginas de antes siguen dentro, una debajo de otra.
   - **La Intendencia se queda en la Brecha** (`brecha.js`, `intendencia.js`): ya no se abre desde la sala del Muro (el Intendente dice que atiende abajo); se compra con ceniza al bajar, en «¿Quién baja?» (lo de la compañía) y en la hoja de cada héroe antes de bajar (sus provisiones, que piden su rango). Las reglas y los precios no cambian.
-  - **Fuera el cinturón aparte:** Nacho eligió el 28-12-2026, entre tres maneras, la A: el cinto pasa a ser una fila más de «Lleva puesto» (los mismos cuatro huecos) y lo que se compra va directo a él si hay sitio. Se hace aparte.
+  - **Fuera el cinturón aparte** (HECHO y en `main` el 28-12-2026, por orden de Nacho): Nacho eligió, entre tres maneras, la A. El cinto ya no es una sección aparte de la hoja: es la última fila de «Lleva puesto», con los mismos cuatro huecos (`h.inv`; en teléfonos bajos los dos anillos comparten fila para que quepa). En el Mercado, lo que se bebe se compra con «Comprar y al cinto» y va directo al del héroe activo (`TAB.alCinto`); con el cinto lleno lo dice y va a la mochila de la compañía. Ni el equilibrio ni las partidas guardadas cambian. De paso se quitó de la hoja el contador «pociones de salud» (`h.pot`), que el juego no usaba: el dato sigue guardado.
 - Pruebas: `prueba-pueblo` (las líneas de la nota), grupo `pueblo` (la nota, su etiqueta, los lacres, el libro, la Intendencia y el renombre) y `sitios`.
 
 **Decisiones de Claude en este paso, por confirmar con Nacho:** la nota no salta sola al abrir el juego (solo al volver de una misión; para lo demás está la etiqueta); como mucho tres líneas; la ceniza sigue viéndose en la ventana de Orsen, porque las órdenes la pagan; en el libro, qué página de antes va en cada pestaña.
