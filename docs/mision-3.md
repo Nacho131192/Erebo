@@ -173,7 +173,7 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 | 2 | La aldea: cuatro barrios, plaza, tótems, color y sonido que vuelven | **HECHO** (26-12-2026). Nacho la jugó y le convenció (27-12-2026) |
 | 3 | Los tres cultistas y los vecinos | **HECHO** (27-12-2026): GIF aprobado por Nacho y metidos en el juego |
 | 4 | El Pregonero y la nana | **HECHO** (27-12-2026): GIF aprobado por Nacho y metido en el juego. Falta que lo juegue |
-| 5 | Cinemáticas, retratos y textos | Nacho revisa los textos |
+| 5 | Cinemáticas, retratos y textos | **HECHO** (28-12-2026): Nacho eligió las nueve láminas entre tres de cada una y dejó los textos como estaban. En `main` desde ese día, por orden suya |
 | 6 | Unirla a la campaña, equilibrio y pruebas | Las tres misiones seguidas, de principio a fin |
 
 - **Imágenes:** unas 130 con `flux.2-klein-4b`, alrededor de 0,65 pollen.
@@ -193,7 +193,15 @@ Son **personas**, no Borrados: tienen cara, sangran y gritan. Es la gran diferen
 - **Figuras:** los diseños elegidos, en `tools/aldea/elegidos/`. Las hojas las monta `tools/aldea/anima/` (`LEEME.md`): poses pintadas con maniquí y manos vacías, el arma puesta después, y el andar con piernas articuladas.
 - **Pruebas:** `tools/prueba-aldea.mjs` (con `--sim`, un piloto la juega entera) y `node tools/humo.mjs aldea`.
 
-**Lo que falta:** las cinemáticas y guardar si Orwen se salvó en la misión 2 (en la prueba va siempre). El horno es, de momento, la fragua. Los vecinos sin nombre son cuatro diseños que Nacho no eligió para los que lo tienen; los dio por buenos ya animados.
+**Las cinemáticas (hechas el 28-12-2026).** Dos guiones como los de las misiones 1 y 2 (`INTRO.GUIONES` en `intro.js`), cada uno con su variante: `m3-inicio` y `m3-inicio-sin` (la cuarta lámina: Orwen, o Anselmo con su carreta) y `m3-fin` y `m3-fin-sin` (la segunda: los nombres en voz alta, o las sillas que sobran). Nueve láminas en `src/img/intro/m3-*.jpg` (1344 × 768), elegidas por Nacho entre tres de cada una: prólogo A, A, B, C y, sin Orwen, A; final B, B y, con alguno perdido, A; y A. Los textos son los de arriba, sin cambios.
+- **Qué variante toca** lo decide `CAMP.cineInicio(M, conAliado)` y `CAMP.cineFin(M, pleno)` (`campana.js`), con `inicioSin` y `finSin` en el `cine` de la misión. «Pleno» (`expedicion.js`) es, en la aldea, los diez vecinos a salvo; en el bosque, el corazón en manos del héroe.
+- **Orwen:** al acabar la misión 2 se apunta en la campaña si salió contigo (`CAMP.apuntaOrwen`, `C.orwen`); sacarla una vez vale para siempre y, a quien la superó antes, se le da por salvada (`CAMP.conOrwen`). Si no viene, la misión no la trae (`X.sinAliado`, `rt-ruta.js`).
+- **En obras se ven igual:** `#aldea` enseña la entrada con Orwen y `#aldea-sin`, la otra (y la aldea sin ella); al salir, la de cierre que toque. No se apunta nada.
+- **Cómo se pintaron:** `flux.2-klein-4b`. Con la lámina `e9` como modelo de técnica se cuelan su verja y su mano con el papel; las de interior y las de calle salieron mejor sin imagen de modelo, solo con la técnica descrita. Las candidatas no elegidas y el guion que las pinta son bocetos y no van al repositorio.
+- Tres cosas que Nacho vio y dio por buenas: sin Orwen, Anselmo sale en la plaza y no en una calle; al Pregonero del final no se le ve la boca cosida; de la carreta tira un caballo y no una mula.
+- Pruebas: `prueba-campana` (variantes, Orwen, que cada guion y cada lámina existen) y el grupo `aldea` de `humo` (la entrada con su «Saltar» y la de cierre con la lámina que toca).
+
+**Lo que falta:** unirla a la campaña (paso 6): que la Puerta la ofrezca tras la misión 2, con su carta de zonas, y repasar el equilibrio. El horno es, de momento, la fragua. Los vecinos sin nombre son cuatro diseños que Nacho no eligió para los que lo tienen; los dio por buenos ya animados.
 
 ### El Pregonero, tal como está en el juego
 

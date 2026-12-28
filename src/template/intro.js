@@ -59,7 +59,32 @@ const GUIONES={
    [["m2-fin-1",6],"Detrás, el bosque ya no se mueve: ha dejado de estar.","Delante, el camino sigue."],
    [["m2-fin-2",5],"El diario de los cartógrafos pesa más de lo que debería.","Dentro, un mapa y una sola marca en tinta roja: Ceniza Mansa."],
    [["m2-fin-sin-3",9],"A vuestra espalda, en algún punto de lo borrado,","el bosque entero se inclina hacia un lugar que ya no está."]],
-  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"}};
+  titulo:"El camino de las raíces",sub:"Misión 2 · cumplida",boton:"Volver a Varek’s Hold"},
+ /* MISIÓN 3 (2026-12-28): textos de docs/mision-3.md, que Nacho dejó como estaban; láminas elegidas por él entre tres de cada una
+    (prólogo A, A, B, C y, sin Orwen, A; final B, B y, con alguno perdido, A; y A). El prólogo cambia en su última lámina según vaya Orwen
+    («m3-inicio») o no («m3-inicio-sin»); el final, en la segunda, según se salvaran los diez vecinos («m3-fin») o no («m3-fin-sin») */
+ "m3-inicio":{escenas:[
+   [["m3-inicio-1",5],"El camino a Ceniza Mansa no tiene pérdida.","Lo que no tiene es ruido."],
+   [["m3-inicio-2",4],"No ladra ningún perro. No hay viento en las tejas.","Alguien ha barrido la plaza esa misma mañana."],
+   [["m3-inicio-3",7],"En cada ventana hay una cara que os mira.","Una mujer abre la boca, la cierra, y señala el suelo."],
+   [["m3-inicio-4",9],"Orwen se para en mitad de la calle.","—Aquí se gira a la izquierda —dice. Y no sabe por qué."]],
+  titulo:"La aldea de los callados",sub:"Misión 3",boton:"Entrar en la aldea"},
+ "m3-inicio-sin":{escenas:[
+   [["m3-inicio-1",5],"El camino a Ceniza Mansa no tiene pérdida.","Lo que no tiene es ruido."],
+   [["m3-inicio-2",4],"No ladra ningún perro. No hay viento en las tejas.","Alguien ha barrido la plaza esa misma mañana."],
+   [["m3-inicio-3",7],"En cada ventana hay una cara que os mira.","Una mujer abre la boca, la cierra, y señala el suelo."],
+   [["m3-inicio-sin-4",9],"En mitad de la calle hay una carreta y un hombre que levanta la mano.","—Gracias al cielo —dice—. Alguien con quien hablar."]],
+  titulo:"La aldea de los callados",sub:"Misión 3",boton:"Entrar en la aldea"},
+ "m3-fin":{escenas:[
+   [["m3-fin-1",4],"Primero habla uno.","Luego todos a la vez, encima unos de otros, como si se fuera a acabar."],
+   [["m3-fin-2",5],"Esa noche, en cada casa se dice un nombre en voz alta antes de cenar.","Por si acaso."],
+   [["m3-fin-3",9],"Anselmo ya tiene la carreta enganchada.","—Sé dónde llevan a los demás —dice—. Subid. No está lejos."]],
+  titulo:"La aldea de los callados",sub:"Misión 3 · cumplida",boton:"Volver a Varek’s Hold"},
+ "m3-fin-sin":{escenas:[
+   [["m3-fin-1",4],"Primero habla uno.","Luego todos a la vez, encima unos de otros, como si se fuera a acabar."],
+   [["m3-fin-sin-2",5],"Esa noche cuentan las sillas.","Sobran, y nadie sabe decir de quién eran."],
+   [["m3-fin-3",9],"Anselmo ya tiene la carreta enganchada.","—Sé dónde llevan a los demás —dice—. Subid. No está lejos."]],
+  titulo:"La aldea de los callados",sub:"Misión 3 · cumplida",boton:"Volver a Varek’s Hold"}};
 const SEG=4.6,LETRA=34,DIR="img/intro/";   /* segundos por frase · milisegundos por letra */
 let el=null,vez=0,capa=0,T=[],viva=false,G=GUIONES["m1-inicio"],OP={};
 /* la lámina de una escena: e<n>.jpg, <nombre>.jpg o, si la primera no carga, su reserva */

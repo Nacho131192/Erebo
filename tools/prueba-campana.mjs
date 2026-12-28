@@ -40,6 +40,26 @@ ok(V.campana && V.campana.mision === 2, "la vigilia conserva la campaña al leer
 ok(M.VIG.lee({ceniza: 3}).campana == null && CAMP.lee(M.VIG.lee({ceniza: 3}).campana).mision === 1, "vigilia vieja sin campaña: empieza en la misión 1");
 const G = CAMP.get(); CAMP.vista(G, "m1-inicio"); CAMP.guarda(G);
 ok(CAMP.yaVista(CAMP.get(), "m1-inicio"), "lo guardado se vuelve a leer");
+/* LAS CINEMÁTICAS DE LA MISIÓN 3 y si Orwen salió del bosque (2026-12-28, docs/mision-3.md) */
+{ const M1 = CAMP.mision(1), M2 = CAMP.mision(2), M3 = CAMP.borrador(3);
+  ok(CAMP.cineInicio(M1, true) === "contrato" && CAMP.cineInicio(M1, false) === "contrato" && CAMP.cineFin(M1, true) === "m1-fin" && CAMP.cineFin(M1, false) === "m1-fin", "misión 1: una entrada y una salida, sin variantes");
+  ok(CAMP.cineInicio(M2, false) === "m2-inicio" && CAMP.cineFin(M2, true) === "m2-fin" && CAMP.cineFin(M2, false) === "m2-fin-sin", "misión 2: la salida cambia si se perdió el corazón");
+  ok(CAMP.cineInicio(M3, true) === "m3-inicio" && CAMP.cineInicio(M3, false) === "m3-inicio-sin" && CAMP.cineFin(M3, true) === "m3-fin" && CAMP.cineFin(M3, false) === "m3-fin-sin", "misión 3: la entrada cambia si Orwen no va, y la salida si se perdió algún vecino");
+  ok(CAMP.cineInicio(null, true) === "" && CAMP.cineFin({cine: {}}, true) === "", "sin cinemática, nada");
+  const C = CAMP.nuevo(); ok(CAMP.conOrwen(C) && C.orwen === undefined, "sin saberlo, Orwen se da por salvada (quien superó la misión 2 antes de que se apuntara)");
+  CAMP.apuntaOrwen(C, false); ok(C.orwen === 0 && !CAMP.conOrwen(C), "si no salió contigo del bosque, a la aldea llegas sin ella");
+  CAMP.apuntaOrwen(C, true); CAMP.apuntaOrwen(C, false); ok(C.orwen === 1 && CAMP.conOrwen(C), "sacarla una vez vale para siempre: repetir la misión y perderla no lo deshace");
+  ok(CAMP.lee({mision: 3, superadas: [1, 2], vistas: {}, orwen: 0}).orwen === 0 && CAMP.lee({mision: 3, superadas: [1, 2], orwen: "x"}).orwen === undefined, "se guarda con la campaña, y lo que no vale no se lee");
+  ok(CAMP.mezcla({mision: 3, superadas: [1, 2], orwen: 0}, {mision: 3, superadas: [1, 2], orwen: 1}).orwen === 1 && CAMP.mezcla({mision: 2, superadas: [1]}, {mision: 3, superadas: [1, 2], orwen: 0}).orwen === 0 && CAMP.mezcla({mision: 1, superadas: []}, {mision: 1, superadas: []}).orwen === undefined, "navegador y cuenta: basta con haberla sacado en uno");
+  /* los guiones y sus láminas existen (intro.js no se carga aquí: se lee como texto) */
+  const fs = await import("node:fs"), raiz = fileURLToPath(new URL("../src/", import.meta.url)), txt = fs.readFileSync(raiz + "template/intro.js", "utf8");
+  const ids = [...new Set([M1, M2, M3].flatMap(m => Object.entries(m.cine).filter(([k]) => k !== "unaVez").map(([, v]) => v)))];
+  ok(ids.length === 9 && ids.every(id => txt.includes(`"${id}":{escenas:`)), "cada cinemática que pide una misión tiene su guion");
+  const lam = [...txt.matchAll(/\[\["([a-z0-9-]+)",(?:"[a-z0-9-]+"|\d)\],"/g)].map(m => m[1]), faltan = [...new Set(lam)].filter(n => !fs.existsSync(raiz + "img/intro/" + n + ".jpg"));
+  ok(lam.filter(n => n.startsWith("m3-")).length === 14 && new Set(lam.filter(n => n.startsWith("m3-"))).size === 9 && !faltan.length, "las nueve láminas de la misión 3 están pintadas, y no falta ninguna de las demás" + (faltan.length ? " (faltan: " + faltan.join(", ") + ")" : ""));
+  const g3 = id => { const i = txt.indexOf(`"${id}":{escenas:[`); return txt.slice(i, txt.indexOf("boton:", i)); };
+  ok(/Orwen se para/.test(g3("m3-inicio")) && !/Orwen/.test(g3("m3-inicio-sin")) && /carreta/.test(g3("m3-inicio-sin")) && /un nombre en voz alta/.test(g3("m3-fin")) && /cuentan las sillas/.test(g3("m3-fin-sin")), "cada variante cuenta lo suyo: con Orwen o con la carreta; los nombres o las sillas");
+  ok(!/Neth/.test(txt), "el nombre vetado no aparece en ninguna cinemática"); }
 
 /* 2 · ambientación y temas forzados en el generador */
 const ZT = M.RTR.RUTA.zona;

@@ -25,22 +25,31 @@ const MISIONES=[
 /* EN OBRAS: misiones que se pueden probar pero que la Puerta todavía no ofrece. Para estrenar una, se pasa a MISIONES.
    La 3 (docs/mision-3.md): de momento solo su final, la aldea; se entra con #aldea en la dirección (expedicion.js) */
 const BORRADORES=[{n:3,nombre:"La aldea de los callados",final:{id:"aldea",n:"Ceniza Mansa",img:"z-aldea",obj:"Rompe los tótems, haz callar al Pregonero y que no se pierda ningún vecino",ene:"El Culto del Umbral"},
-  ambientes:["verde-otono","otono","otono","otono-apagado","otono-apagado","sombria"],amenaza0:2,aliado:"orwen",cine:{}}];
+  ambientes:["verde-otono","otono","otono","otono-apagado","otono-apagado","sombria"],amenaza0:2,aliado:"orwen",cine:{inicio:"m3-inicio",inicioSin:"m3-inicio-sin",fin:"m3-fin",finSin:"m3-fin-sin"}}];   /* inicioSin: si Orwen no va · finSin: si se perdió algún vecino */
 const mision=n=>MISIONES.find(m=>m.n===n)||null,borrador=n=>BORRADORES.find(m=>m.n===n)||null;
-function nuevo(){return{mision:1,superadas:[],vistas:{}}}
+function nuevo(){return{mision:1,superadas:[],vistas:{}}}   /* y, cuando se sabe, orwen: 1 si salió contigo del bosque (misión 2), 0 si no */
 /* normaliza lo guardado; lo que no valga vuelve al principio */
 function lee(x){const o=x&&typeof x==="object"&&!Array.isArray(x)?x:null,C=nuevo();if(!o)return C;
  const m=Math.floor(+o.mision);if(!(m>=1)||!Array.isArray(o.superadas))return C;
  C.mision=m;C.superadas=[...new Set(o.superadas.map(v=>Math.floor(+v)).filter(v=>v>=1))].sort((a,b)=>a-b);
  if(o.vistas&&typeof o.vistas==="object"&&!Array.isArray(o.vistas))for(const k in o.vistas)if(o.vistas[k])C.vistas[k]=1;
+ if(o.orwen===0||o.orwen===1)C.orwen=o.orwen;
  return C}
 /* navegador y nube: manda la misión mayor; superadas y vistas se juntan */
 function mezcla(a,b){const A=lee(a),B=lee(b),C=nuevo();C.mision=Math.max(A.mision,B.mision);
- C.superadas=[...new Set(A.superadas.concat(B.superadas))].sort((x,y)=>x-y);C.vistas=Object.assign({},A.vistas,B.vistas);return C}
+ C.superadas=[...new Set(A.superadas.concat(B.superadas))].sort((x,y)=>x-y);C.vistas=Object.assign({},A.vistas,B.vistas);
+ if(A.orwen!=null||B.orwen!=null)C.orwen=Math.max(A.orwen||0,B.orwen||0);return C}   /* Orwen: basta con haberla sacado una vez */
 /* lo que ofrece la Puerta: la actual (si ya está escrita) y las superadas, sin repetir, en orden */
 function disponibles(C){const L=[];if(mision(C.mision))L.push(C.mision);for(const n of C.superadas)if(mision(n)&&!L.includes(n))L.push(n);return L.sort((a,b)=>a-b)}
 /* superar la misión n: se apunta; si era la actual, se abre la siguiente. Devuelve si avanzó */
 function supera(C,n){if(!C.superadas.includes(n)){C.superadas.push(n);C.superadas.sort((a,b)=>a-b)}if(n!==C.mision)return false;C.mision=n+1;return true}
+/* ORWEN (2026-12-28, para la misión 3): al acabar la misión 2 se apunta si salió contigo. Sacarla una vez vale para siempre; a quien superó
+   la misión 2 antes de que esto se guardara se le da por salvada (docs/mision-3.md) */
+function apuntaOrwen(C,salio){C.orwen=Math.max(C.orwen||0,salio?1:0)}
+const conOrwen=C=>!C||C.orwen!==0;
+/* qué cinemática toca: la de entrada, sin el aliado si no viene; la de salida, la «sin» si el final no fue pleno */
+const cineInicio=(M,conAliado)=>M&&M.cine?(M.cine.inicioSin&&!conAliado?M.cine.inicioSin:M.cine.inicio)||"":"";
+const cineFin=(M,pleno)=>M&&M.cine?(M.cine.finSin&&!pleno?M.cine.finSin:M.cine.fin)||"":"";
 /* quien vio la crónica de nueve láminas («m1-inicio», hasta el 27-12-2026) ya ha visto el contrato, que es su resumen */
 const vista=(C,id)=>{C.vistas[id]=1},yaVista=(C,id)=>!!(C&&C.vistas&&(C.vistas[id]||id==="contrato"&&C.vistas["m1-inicio"]));
 /* EL ESTRENO (2026-12-27, docs/arranque.md): ¿es alguien que abre el juego por primera vez? Sin héroes, sin misiones superadas y sin haber visto el contrato */
@@ -49,4 +58,4 @@ const estreno=(C,heroes)=>!(heroes&&heroes.length)&&!C.superadas.length&&C.misio
 let mem=null;const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();V.campana=lee(V.campana);return V.campana}if(!mem)mem=nuevo();return mem}
 function guarda(C){if(hayVig()){VIGN.get().campana=lee(C);VIGN.guarda()}else mem=lee(C)}
-return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,estreno,get,guarda}})();
+return{MISIONES,mision,borrador,nuevo,lee,mezcla,disponibles,supera,vista,yaVista,estreno,get,guarda,apuntaOrwen,conOrwen,cineInicio,cineFin}})();

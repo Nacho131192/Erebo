@@ -252,6 +252,7 @@ setTimeout(()=>{try{RTP.adelanta(HS)}catch(e){}},2500);
 /* 2026-12-12 (Nacho, la campaña por la Puerta): la intro ya no sale al abrir el juego; se ve al empezar la misión 1 (expedicion.js) */
 /* Atajo SOLO de pruebas del motor en tiempo real: abrir la página con #exped entra directo en la expedición. */
 if(/^#exped/.test(location.hash))NAV("exped");
-/* Misión 3 en obras (docs/mision-3.md): #aldea entra en Ceniza Mansa; #aldea=5 la pone con más amenaza (0 a 9). Nada de lo que pase ahí se guarda */
-{const m=/^#aldea(?:=(\d))?$/.exec(location.hash);if(m){EXPED.prueba({mis:3,amenaza:m[1]?+m[1]:null});NAV("exped")}}
+/* Misión 3 en obras (docs/mision-3.md): #aldea entra en Ceniza Mansa; #aldea=5 la pone con más amenaza (0 a 9); #aldea-sin, sin Orwen
+   (2026-12-28: para ver la otra cinemática de entrada). Nada de lo que pase ahí se guarda */
+{const m=/^#aldea(-sin)?(?:=(\d))?$/.exec(location.hash);if(m){EXPED.prueba({mis:3,sin:!!m[1],amenaza:m[2]?+m[2]:null});NAV("exped")}}
 </script>

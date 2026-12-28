@@ -117,7 +117,12 @@ const oroH=()=>real(cur&&cur.src)?(+cur.src.gold||0):0;
    al cruzar, la cinemática de entrada (la primera vez entera, después con «Saltar») y la carta de esa misión. Al ganar su final por primera vez,
    la cinemática del final y se abre la siguiente. Caer o volver no mueve la campaña; los héroes de prueba (no reales), tampoco. */
 const hayCamp=()=>typeof CAMP!=="undefined";
-function obras(){const M=CAMP.borrador(PRU.mis);LLEVA=[];if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")}
+/* ¿el final fue pleno? En la aldea, los diez vecinos a salvo; en el bosque, el corazón en manos del héroe. Decide la cinemática de salida */
+const pleno=u=>!!u&&(u.aldea?RTCM.salvados(u)===RTCM.TOTAL:!!(u.corazon&&u.corazon.estado==="heroe"));
+function obras(){const M=CAMP.borrador(PRU.mis),sin=!!PRU.sin;LLEVA=[];
+ const va=()=>{if(typeof SON!=="undefined")SON.partida({mision:M.n});X=RTRU.nueva(20261226,M);X.amenaza=PRU.amenaza==null?M.amenaza0:PRU.amenaza;X.prueba=1;if(sin)X.sinAliado=1;juega(X.ruta.nodos.find(n=>n.tipo==="final").id,false);RTU.rotulo(M.final.n,"En obras · no se guarda nada")};
+ /* 2026-12-28: en obras también se ve la cinemática de entrada (con #aldea-sin, la de quien llega sin Orwen); no se apunta como vista */
+ const id=CAMP.cineInicio(M,!sin);if(id&&typeof INTRO!=="undefined"&&INTRO.GUIONES[id])INTRO.show(id,{saltar:true,directo:true,sigue:true,alFin:va});else va()}
 function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMision():[]).filter(e=>RTG.ENCARGOS[e.id]);
  const C=hayCamp()?CAMP.get():null,disp=C?CAMP.disponibles(C):[],misiones=disp.map(n=>({n,nombre:CAMP.mision(n).nombre})),mis0=C&&disp.includes(C.mision)?C.mision:disp[disp.length-1]||0;
  const sm=/[?&]semilla=(\d+)/.exec(location.search),solo=fichas.length===1;   /* la semilla ya no está en la hoja: para fijarla, ?semilla=N en la dirección */
@@ -128,7 +133,7 @@ function prepara(){const f=cur,h=f.src,T=(typeof FILO!=="undefined"?FILO.enMisio
    if(!M||typeof INTRO==="undefined"){sal();return}
    /* un solo botón (2026-12-27): la cinemática arranca sola (el clic de «Cruzar la Puerta» ya vale para el sonido), se puede saltar siempre y su
       título se va solo. La que es de una sola vez (el contrato de la misión 1) no se repite */
-   const id=M.cine.inicio,C=CAMP.get();if(M.cine.unaVez&&CAMP.yaVista(C,id)){sal();return}
+   const C=CAMP.get(),id=CAMP.cineInicio(M,CAMP.conOrwen(C));if(M.cine.unaVez&&CAMP.yaVista(C,id)){sal();return}   /* 2026-12-28: la de entrada puede cambiar si el aliado no viene */
    INTRO.show(id,{saltar:true,directo:true,sigue:true,alFin:()=>{if(real(h)){const C2=CAMP.get();CAMP.vista(C2,id);CAMP.guarda(C2)}sal()}})},alAtras:()=>{if(solo)NAV("hub");else elegir()}})}
 const semillaNueva=()=>((Date.now()*2654435761)^Math.floor(Math.random()*4294967296))>>>0;
 /* EL ESTRENO (2026-12-27, docs/arranque.md): quien acaba de firmar sale ya hacia la misión 1, sin pergaminos de por medio. EXPED.estrena(h) lo apunta
@@ -178,13 +183,16 @@ function termina(motivo,o){o=o||{};const pct=RTRU.cobro(X,Object.assign({motivo}
  /* la campaña: ganar el final de la misión la da por superada; si era la actual, se abre la siguiente y antes de la hoja se ve su cinemática */
  let cine=null;
  let mas=null;
- if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin){cine=M.cine.finSin&&!(ult&&ult.corazon&&ult.corazon.estado==="heroe")?M.cine.finSin:M.cine.fin;
+ if(motivo==="final"&&Xf.mis&&real(h)&&hayCamp()){const C=CAMP.get(),M=CAMP.mision(Xf.mis);if(Xf.mis===2&&ult&&ult.aliado)CAMP.apuntaOrwen(C,!(ult.aliado.rodillas||ult.aliado.tragada));   /* 2026-12-28: para la misión 3 */
+   if(CAMP.supera(C,Xf.mis)&&M&&M.cine.fin){cine=CAMP.cineFin(M,pleno(ult));
    /* la crónica por entregas (2026-12-27): al superar una misión por primera vez, su lámina de la crónica cierra la cinemática. Quien vio la crónica entera de antes ya las conoce */
    const cr=typeof INTRO!=="undefined"&&INTRO.cronica?INTRO.cronica(Xf.mis):null;if(cr&&!CAMP.yaVista(C,"m1-inicio")&&!CAMP.yaVista(C,"cron-"+Xf.mis)){CAMP.vista(C,"cron-"+Xf.mis);mas=[cr]}}CAMP.guarda(C)}
  /* misión 2: lo que se salvó, en la hoja de cierre */
  if(ult&&ult.aldea)p.nota=(p.nota?p.nota+" ":"")+"Vecinos salvados: "+RTCM.salvados(ult)+" de "+RTCM.TOTAL+". Tótems rotos: "+ult.aldea.rotos+" de 4.";
  if(motivo==="final"&&ult&&!ult.aldea&&(ult.aliado||ult.corazon)){const L=[];if(ult.aliado)L.push(ult.aliado.rodillas||ult.aliado.tragada?"Orwen no ha salido contigo.":"Orwen Savia ha salido contigo.");if(ult.corazon)L.push(ult.corazon.estado==="heroe"?"Llevas el corazón de raíz.":"El corazón de raíz se ha perdido.");p.nota=(p.nota?p.nota+" ":"")+L.join(" ")}
- if(cine&&typeof INTRO!=="undefined"){INTRO.show(cine,{saltar:true,mas,alFin:()=>{const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2);hoja()}})}
+ /* en obras (#aldea) la cinemática de salida se ve igual, sin apuntar nada */
+ if(motivo==="final"&&Xf.prueba&&Xf.mis&&hayCamp()){const Mb=CAMP.borrador(Xf.mis),id=CAMP.cineFin(Mb,pleno(ult));if(id&&typeof INTRO!=="undefined"&&INTRO.GUIONES[id])cine=id}
+ if(cine&&typeof INTRO!=="undefined"){INTRO.show(cine,{saltar:true,mas,alFin:()=>{if(!Xf.prueba){const C2=CAMP.get();CAMP.vista(C2,cine);CAMP.guarda(C2)}hoja()}})}
  else hoja();
  if(!Xf.prueba)cierre()}
 function build(){const E=el();if(!E||built)return;built=true;

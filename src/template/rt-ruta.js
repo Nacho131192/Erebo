@@ -174,7 +174,7 @@ function objetivo(m,id,s,est,tem,quita){const O=m.objetivos,C=RTR.RUTA.campana,p
  else if(id==="atalaya"){const A=C.atalaya,p=P.toma(800,1400,A.r);pr({id:"atalaya",tipo:"aguantar",x:p[0],y:p[1],r:A.r,seg:A.seg,pieza:"atalaya",oleada:Object.assign({donde:"alrededor"},A.oleada),texto:"Toma la atalaya"})}
  else if(id==="carro"){const A=C.carro,p=P.toma(800,1400,A.r);pr({id:"carro",tipo:"aguantar",x:p[0],y:p[1],r:A.r,seg:A.seg,pausa:true,pieza:"carro-supervivientes",oleada:Object.assign({donde:"alrededor"},A.oleada),texto:"Defiende el carro volcado"})}}
 /* antes de RTM.inicia: lo que necesita el mundo al nacer (los guardias y los señalados aparecen ahí) */
-function antes(est,X,n,rep){const A=RTR.RUTA.amenaza,M=misDe(X);est.aliadoCfg=M&&M.aliado?{id:M.aliado,prev:X.aliado||null}:null;   /* la campaña: Orwen */est.kVida=1+A.vida*X.amenaza;est.kOleada=1+A.oleada*X.amenaza;est.sinDones=rep?1:0;est.ruta={nodo:n.id,rep:!!rep,amenaza:X.amenaza};
+function antes(est,X,n,rep){const A=RTR.RUTA.amenaza,M=misDe(X);est.aliadoCfg=M&&M.aliado&&!X.sinAliado?{id:M.aliado,prev:X.aliado||null}:null;   /* X.sinAliado (2026-12-28): la misión lo traería, pero no llegó (Orwen, si no salió del bosque) */   /* la campaña: Orwen */est.kVida=1+A.vida*X.amenaza;est.kOleada=1+A.oleada*X.amenaza;est.sinDones=rep?1:0;est.ruta={nodo:n.id,rep:!!rep,amenaza:X.amenaza};
  est.enc0=(est.enc0||[]).filter(e=>!X.enc.includes(e.id))}
 /* después de RTM.inicia: el héroe llega como salió de la zona anterior (dones, Vida, Poder) y con lo que le dieron las paradas */
 function despues(est,X){const h=est.heroe,D=est.dones;
