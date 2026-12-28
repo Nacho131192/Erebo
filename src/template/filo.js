@@ -194,77 +194,80 @@ ${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0
 ${Z.map((z,i)=>z.lab&&`<div class="fiLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true"><b>${z.n}</b><i>${z.t}</i></div>`).filter(Boolean).join("")}</div>
 <div class="fiVig" aria-hidden="true"></div>
 <div class="fiBoc" aria-live="polite"><span class="fiBocN">${sg("filo")}<span class="fiBocQuien"></span></span><span class="fiBocQ"></span></div>
-<div class="fiTab" role="dialog" aria-label="Tablón de encargos del Filo" aria-hidden="true"><div class="fiTabF" data-fi="cierra"></div>
- <div class="fiTs"><div class="fiTabla"></div><aside class="fiLado"></aside></div></div>
+<div class="fiTab" role="dialog" aria-label="Tablón de encargos del Filo" aria-hidden="true"><div class="fbIn hjU"></div></div>
 <button class="fiBack" type="button" data-fi="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>El Pie del Muro</span></button>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (del tablón al soldado); el tablón ampliado cabe entero. */
 function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".fiStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const Hf=H+M.top+M.pie,st=Math.min(W/W0,Hf/H0)*.985;   /* el tablón tapa la barra y la cinta: usa el alto entero */q(".fiTs").style.transform=`translate(${((W-W0*st)/2).toFixed(1)}px,${((Hf-H0*st)/2).toFixed(1)}px) scale(${st.toFixed(4)})`}
+ if(abierto)try{TAB.escala(q(".fiTab"),q(".fbIn"),296)}catch(e){}}   /* el tablón, en píxeles de teléfono entre la barra y la cinta, y agrandado en pantallas mayores */
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".fiLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 function di(h,n,c){const b=q(".fiBoc"),t=q(".fiBocQ");clearInterval(typ);b.classList.add("on");
  q(".fiBocQuien").innerHTML=`${n}<small>· ${c}</small>`;
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length],VOZ,CARGO);
-/* ---------- tablón ---------- */
+/* ---------- EL TABLÓN SE ACERCA (2026-12-28, paso 4 bis del pueblo; Nacho lo eligió en la maqueta «El pueblo, en el teléfono») ----------
+   Antes era una lámina de 1792 × 768 (ocho pergaminos y una hoja de lectura al lado) que se encogía entera: en un teléfono, letra de 5 px.
+   Ahora sigue siendo un tablón, pero escrito para leerse: ocho papeles con el título, quién lo clava, el peligro y la paga. Al tocar uno,
+   se acerca y se lee entero, con su botón para arrancarlo. La barra dice cuántos encargos lleváis y, con un aviso cerca, pasa al anterior
+   y al siguiente. Se dibuja en píxeles de teléfono (844 × 296 de hueco) y TAB.escala lo agranda. Las reglas (tres a la vez, los que no casan,
+   la caducidad, el escalafón) son las de siempre. */
 const mt=(k,n)=>`<span class="fiMt" title="${n} ${MN[k][n>1?1:0]}">${MI[k]}${n}</span>`;
 const paga=e=>`<span class="fiMt" title="${e.oro} de oro">${COIN}${e.oro}</span>`+Object.keys(e.m).map(k=>mt(k,e.m[k])).join("");
 const cal=e=>`<span class="fiCal" title="Peligro ${e.pel} de 3" aria-label="Peligro ${e.pel} de 3">${"☠︎".repeat(e.pel)}</span>`;
 const sello=e=>e.gr?sg(e.gr,"g-"+e.gr):sg(e.sg);
-/* ocho clavos: dos pares a cada lado del farol, que cuelga en medio */
-const POS=[[168,96,-2.4],[382,104,1.6],[672,100,-1.2],[884,92,2.2],[172,392,1.5],[386,398,-2],[668,388,1.8],[880,396,-1.4]];
-function pinta(){carga();const T=q(".fiTabla");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
- T.innerHTML=S.tab.map((x,i)=>{const[px,py,r]=POS[i];if(!x)return`<i class="fiClavo" style="left:${px+92}px;top:${py+6}px" aria-hidden="true"></i>`;
-  const e=porId(x.id),tom=S.tom.includes(e.id);
-  return`<button class="fiNota p-${e.pap}${e.let?" l-"+e.let:""}${tom?" tom j"+(i%3+1):""}" type="button" data-fi="nota" data-id="${e.id}" style="left:${px}px;top:${py}px;--r:${r}deg" aria-pressed="${sel===e.id}" aria-label="${esc(e.t)}, de ${esc(e.de)}${tom?" (arrancado: lo lleváis vosotros)":""}">
-   <span class="fiPap" aria-hidden="true"></span><span class="fiNc">${sello(e)}${e.busca?`<span class="fiSil">${SIL}</span>`:""}<b class="fiNt">${esc(e.t)}</b><span class="fiNd">${esc(e.busca||e.de)}</span>
-   ${e.gr?`<span class="fiGr g-${e.gr}">Escalafón · ${GRN[e.gr]}</span>`:""}${cal(e)}<span class="fiPg">${paga(e)}</span>${e.gr||e.anon?`<img class="fiLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</span></button>`}).join("")
-  +`<p class="fiPie">El tablón se renueva al volver de cada misión.</p>`;
- lado()}
-function lado(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);
- let h=`<div class="fiTira"><span><b>Encargos en curso</b>${[0,1,2].map(i=>`<i class="fiPip${i<S.tom.length?" on":""}"></i>`).join("")}</span>
-  <span class="fiEsc"><b>Escalafón</b>${["filo","muro","mercado"].map(k=>`<span class="g-${k}" title="Puntos en el escalafón de ${GR[k]}">${sg(k)}${GRN[k]} <em>${S.esc[k]}</em></span>`).join("")}</span></div>`;
- if(e){const tom=S.tom.includes(e.id),et=[e.modo==="m"?"Se cumple durante una misión":"Escaramuza propia"];
-  if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
-  const b=tom?`<button class="fiArr dev" type="button" data-fi="dev">${CLAVO}<span>Volver a clavarlo</span></button>`
-   :S.tom.length>=MAXT?`<span class="fiArr no">Ya lleváis tres encargos</span>`
-   :choque(e.id)?`<span class="fiArr no fiChoca"><b>No casa con lo que lleváis</b>${esc(choque(e.id))}</span>`
-   :`<button class="fiArr" type="button" data-fi="arr"><img src="img/filo/lacre.png" alt=""><span>Arrancar del clavo</span></button>`;
-  h+=`<div class="fiHoja p-${e.pap}${e.let?" l-"+e.let:""}"><span class="fiPap" aria-hidden="true"></span><div class="fiHc">${sello(e)}<h3>${esc(e.t)}</h3><p class="fiHd">Encarga: ${esc(e.de)}, ${esc(e.rol)}</p>
-   <p class="fiCarta">${esc(e.tx)}</p><h5>Objetivo</h5><p class="fiOb">${esc(e.ob)}</p><div class="fiEt">${et.map(t=>`<span>${t}</span>`).join("")}</div>
-   <h5>Recompensa ${cal(e)}</h5><div class="fiHp"><span class="fiMt">${COIN}<b>${e.oro}</b>&nbsp;de oro</span>${Object.keys(e.m).map(k=>`<span class="fiMt">${MI[k]}<b>${e.m[k]}</b>&nbsp;${MN[k][e.m[k]>1?1:0]}</span>`).join("")}</div>
-   ${e.gr?`<p class="fiHg g-${e.gr}">${sg(e.gr)}<span><b>+${e.pt||1}</b> en el escalafón de ${GR[e.gr]}</span></p>`:""}
-   <div class="fiFin">${b}<span class="fiFirma">${e.anon?"—":esc(e.de)}</span></div></div></div>`}
- else h+=`<div class="fiInfo"><h3>El tablón del Filo</h3><p>Cualquiera de Varek's Hold puede clavar aquí un encargo. La compañía se queda su parte y el resto es para quien lo cumpla.</p>
-  <p>Pulsa un aviso para leerlo entero. Para aceptarlo, arráncalo del clavo: podéis llevar tres a la vez.</p>
-  <h4>Con qué se paga</h4><ul><li>${COIN}Oro</li><li>${MI.ling}Lingotes de hierro <i>· templar</i></li><li>${MI.ascua}Ascuas vivas <i>· temple alto y runas</i></li><li>${MI.esq}Esquirlas del Muro <i>· runas mayores</i></li></ul>
-  <h4>Encargos de gremio</h4><p class="fiGl">Los papeles con lacre rojo los clava ${["filo","muro","mercado"].map(k=>`<span class="g-${k}">${sg(k)}${GR[k]}</span>`).join(", ").replace(/, ([^,]*)$/," o $1")}. Además de pagar, suben vuestro puesto en su escalafón.</p>
-  ${S.tom.length?`<h4>En curso</h4><ul>${S.tom.map(id=>{const t=porId(id);return`<li class="cur"><button type="button" data-fi="ver" data-id="${id}">${esc(t.t)} <i>· ${esc(t.de)}</i></button></li>`}).join("")}</ul>`:""}</div>`;
- q(".fiLado").innerHTML=h}
-function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);pinta();const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");q(".fiBack span").textContent="Volver a la sala";fit();focus()}
-function cierra(){if(!abierto)return;abierto=false;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");q(".fiBack span").textContent="El Pie del Muro";const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
+const GIRO=[-1.6,1.2,-.8,1.8,1.1,-1.4,.7,-1.9];
+const enTabla=()=>S.tab.map(x=>x&&x.id).filter(Boolean);
+function barra(){if(typeof CAB==="undefined")return;if(!abierto){CAB.hoja(null);return}const n=S.tom.length,L=enTabla(),k=sel?L.indexOf(sel):-1;
+ CAB.hoja({vista:"filo",sub:sel?"Los avisos":"La sala",nombre:"El tablón",voz:sel?"Volver a los ocho avisos del tablón":"Dejar el tablón y volver a la sala del Filo",pes:[],
+  nota:`${[0,1,2].map(i=>`<i class="${i<n?"si":""}"></i>`).join("")}<span><small>Encargos en curso · </small>${n} de ${MAXT}</span>`,
+  ...(sel?{ant:k>0,sig:k>=0&&k<L.length-1,vozAnt:"Aviso anterior",vozSig:"Aviso siguiente"}:{}),
+  alVolver(){if(sel){sel=null;pinta()}else cierra()},alNav(d){const T=enTabla(),a=T.indexOf(sel)+d;if(a>=0&&a<T.length){sel=T[a];pinta()}}})}
+function papel(x,i){if(!x)return`<i class="fbClavo" aria-hidden="true"></i>`;const e=porId(x.id),tom=S.tom.includes(e.id);
+ return`<button class="fbP p-${e.pap}${e.let?" l-"+e.let:""}${tom?" tom":""}${sel===e.id?" on":""}" type="button" data-fi="nota" data-id="${e.id}"${sel?" disabled":""} style="--r:${GIRO[i%8]}deg" aria-label="${esc(e.t)}, de ${esc(e.de)}. Peligro ${e.pel} de 3. Paga ${e.oro} de oro${tom?". Arrancado: lo lleváis vosotros":""}">
+  ${sello(e)}<b>${esc(e.t)}</b><i>${esc(e.busca||e.de)}</i><u class="fbOb">${esc(e.ob)}</u><span class="fbPg">${cal(e)}${paga(e)}</span>${tom?`<em>Lo lleváis</em>`:""}${e.gr||e.anon?`<img class="fbLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</button>`}
+function cerca(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);if(!e||!x)return"";
+ const tom=S.tom.includes(e.id),ch=!tom&&choque(e.id),lleno=!tom&&S.tom.length>=MAXT,et=[e.modo==="m"?"Se cumple durante una misión":"Escaramuza propia"];
+ if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
+ const pg=`<span class="fiMt">${COIN}<b>${e.oro}</b> de oro</span>`+Object.keys(e.m).map(k=>`<span class="fiMt">${MI[k]}<b>${e.m[k]}</b> ${MN[k][e.m[k]>1?1:0]}</span>`).join("");
+ return`<section class="fbCerca p-${e.pap}${e.let?" l-"+e.let:""}" role="group" aria-label="Aviso: ${esc(e.t)}"><div class="fbCc">
+   <p class="fbK${e.gr?" g-"+e.gr:""}">${e.gr?"Encargo del "+GRN[e.gr]:e.anon?"Aviso sin firma":"Encargo de un vecino"} ${cal(e)}</p><h4>${esc(e.t)}</h4><p class="hjSub">${e.anon?esc(e.de)+": "+esc(e.rol):"Lo clava "+esc(e.de)+", "+esc(e.rol)}</p>
+   <p class="fbCarta">«${esc(e.tx)}»</p>
+   <p class="fbQue"><b>Qué pide</b>${esc(e.ob)}</p>
+   <p class="fbQue fbPaga"><b>Paga</b>${pg}${e.gr?`<span class="fbSube g-${e.gr}">y +${e.pt||1} en el escalafón del ${GRN[e.gr]}</span>`:""}</p>
+   <p class="fbEt">${et.map(t=>`<span>${t}</span>`).join("")}</p>
+   ${tom?`<p class="hjReq">Lo lleváis vosotros: se cumple en la próxima misión que lo permita.</p>`:lleno?`<p class="hjReq bad">Ya lleváis tres encargos: devolved uno al clavo para coger este.</p>`:ch?`<p class="hjReq bad">No casa con lo que lleváis: ${esc(ch)}</p>`:""}</div>
+  <div class="fbFin"><button type="button" class="hjTin" data-fi="deja"><span>${tom?"Seguir con él":"Dejarlo clavado"}</span></button>${tom?`<button type="button" class="hjBtn" data-fi="dev">Volver a clavarlo</button>`:`<button type="button" class="hjBtn" data-fi="arr"${lleno||ch?" disabled":""}>Arrancar el encargo</button>`}</div>
+  ${e.gr||e.anon?`<img class="fbLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</section>`}
+function pinta(){carga();const T=q(".fbIn");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
+ T.innerHTML=`<div class="fbTabla${sel?" lejos":""}"${sel?' data-fi="deja"':""}><div class="fbOcho">${S.tab.map(papel).join("")}</div>
+   <p class="fbPie"><span>El tablón se renueva al volver de cada misión. Podéis llevar tres encargos a la vez.</span><span class="fbEsc">Escalafón${["filo","muro","mercado"].map(k=>` · <b class="g-${k}">${GRN[k]} ${S.esc[k]}</b>`).join("")}</span></p></div>${cerca()}`;
+ barra();fit();
+ const f=sel?q('.fbCerca .hjBtn:not([disabled])')||q('.fbCerca .hjTin'):null;if(f)f.focus({preventScroll:true})}
+function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");pinta();const b=q(".fbP");if(b)b.focus({preventScroll:true})}
+function cierra(){if(!abierto)return;abierto=false;sel=null;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");barra();const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
 function act(k,b){
  if(k==="voz")habla();
  else if(k==="sol")di(RUMOR[rf++%RUMOR.length],"Soldado del Filo","fuera de servicio");
  else if(k==="tablon")abre();
  else if(k==="cierra")cierra();
  else if(k==="back"){if(abierto)cierra();else NAV("hub")}
- else if(k==="nota"||k==="ver"){const id=b.dataset.id;sel=sel===id&&k==="nota"?null:id;pinta()}
- else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)&&!choque(sel)){S.tom.push(sel);guarda();pinta()}
+ else if(k==="nota"){const id=b.dataset.id;sel=id;pinta()}
+ else if(k==="deja"){if(sel){const id=sel;sel=null;pinta();const p=q(`.fbP[data-id="${id}"]`);if(p)p.focus({preventScroll:true})}}
+ else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)&&!choque(sel)){S.tom.push(sel);guarda();typeof SON!=="undefined"&&SON.ui("sello");pinta()}
  else if(k==="dev"&&sel){S.tom=S.tom.filter(x=>x!==sel);guarda();pinta()}}
 function focus(){const b=q(".fiBack");if(b)b.focus({preventScroll:true})}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
- E.addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b)act(b.dataset.fi,b)});
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b&&!b.disabled)act(b.dataset.fi,b)});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
- E.addEventListener("keydown",e=>{const h=e.target.closest(".fiHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.fi,h)}else if(e.key==="Escape"&&abierto){e.stopPropagation();cierra()}});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".fiHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.fi,h)}else if(e.key==="Escape"&&abierto){e.stopPropagation();e.preventDefault();if(sel)act("deja");else cierra()}});
  q(".fiImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 /* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
 const enMision=()=>{carga();const ok=typeof RTG!=="undefined"?RTG.compatibles(S.tom):S.tom;return ok.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
-return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
+return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}if(typeof CAB!=="undefined")CAB.hoja(null)},abierto:()=>abierto,
  show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();

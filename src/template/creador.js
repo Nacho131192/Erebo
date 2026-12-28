@@ -31,30 +31,6 @@ function statsFor(t,c){
   return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod};
 }
 
-/* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
-let TEX=false;
-function tex(w,h,base,blots,seed,grain,vig){
-  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
-  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  g.fillStyle=base;g.fillRect(0,0,w,h);
-  blots.forEach(([rgb,a,n,min,max])=>{for(let i=0;i<n;i++){const x=r()*w,y=r()*h,rad=(min+r()*(max-min))*w,gr=g.createRadialGradient(x,y,0,x,y,rad);
-    gr.addColorStop(0,`rgba(${rgb},${a*(.4+r()*.6)})`);gr.addColorStop(.7,`rgba(${rgb},${a*.3*r()})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(0,0,w,h)}});
-  const id=g.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*grain;d[i]+=n;d[i+1]+=n;d[i+2]+=n*.9}g.putImageData(id,0,0);
-  if(vig){const gr=g.createRadialGradient(w/2,h/2,w*.3,w/2,h/2,w*.75);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,vig);g.fillStyle=gr;g.fillRect(0,0,w,h)}
-  return `url(${c.toDataURL("image/jpeg",.86)})`;
-}
-const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-function textures(){
-  if(TEX)return;TEX=true;
-  const S=ROOT.style,ink="#4b3a24";
-  try{
-    S.setProperty("--hc-paper",tex(900,900,"#ead9b4",[["150,100,45",.16,22,.04,.22],["120,80,40",.12,40,.005,.02],["255,248,225",.25,10,.1,.3]],11,16,"rgba(120,75,30,.35)"));
-    S.setProperty("--hc-paper2",tex(700,900,"#e4cfa4",[["150,95,40",.18,18,.05,.25],["110,70,30",.14,50,.004,.018]],29,18,"rgba(110,65,25,.42)"));
-    S.setProperty("--hc-desk",tex(1000,600,"#0e1322",[["45,66,104",.32,16,.1,.35],["0,0,0",.4,12,.1,.3],["90,70,50",.12,6,.08,.2]],3,10,"rgba(0,0,0,.6)"));
-  }catch(e){}
-  S.setProperty("--hc-arrow",svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 20"><path d="M2 11 C14 8 26 12 40 9" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M33 3 L41 9 L33 16" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`));
-}
-
 /* ================= LOS DOCE HÉROES (2026-12-09, decisión de Nacho; se llamaron «los diez» hasta que llegaron el bardo y el guerrero) =================
    El creador ya no mezcla razas y clases: se alista a uno de los diez héroes que dibujó Nacho, con raza, clase y armas fijas.
    Bardo (Cuervo bardo) y Guerrero (Forjado guerrero) llegaron el mismo día («sprites ultimos.zip»): ya son doce, uno por clase.
@@ -110,50 +86,54 @@ const vida=h=>VIDA[h.cls]||9;
 const alistado=id=>HS.some(x=>x&&x.fig===id);
 
 /* ---------- estado ---------- */
-const W0=1360,H0=800;
-let SCALE=1;
-const ST={open:false,sel:null,name:"",sug:"",zoom:false,sealed:null};
+/* ALISTAR EN DOS PASOS (2026-12-28, paso 4 bis del pueblo; Nacho lo eligió en la maqueta «El pueblo, en el teléfono»).
+   Antes era una hoja doble de 1360 × 800 que se encogía entera: en un teléfono, doce retratos de 30 px y la letra a 5.
+   PASO 1 · ELIGE: los doce a la vez, pintados y con su papel en combate. PASO 2 · FIRMA: el elegido en grande y su hoja, con sitio para el
+   nombre, sus cifras y cómo pega de cerca y de lejos. Arriba, una barra como la del pueblo (el creador va por encima de todo y también se abre
+   desde el estreno, donde no hay barra): por dónde se vuelve, los dos pasos y cuántos sois. Se dibuja en píxeles de teléfono y TAB.escala lo agranda. */
+const ST={open:false,paso:1,sel:null,name:"",sug:"",sealed:null};
 const cur=()=>DZ[ST.sel]||null;
 const sugiere=h=>{const L=h.nombres.filter(n=>n!==ST.sug&&!HS.some(x=>x&&x.name===n));return rnd(L.length?L:h.nombres)};
 
 /* ---------- glifos ---------- */
-const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 14 19 19 M19 5 C14 10 10 14 5 19"/></svg>';
-const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
+const FLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const DADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 L12 3.5 L19.5 7.5 L19.5 16.5 L12 20.5 L4.5 16.5 Z"/><path d="M4.5 7.5 L12 11.5 L19.5 7.5 M12 11.5 L12 20.5"/><circle cx="12" cy="7.4" r=".9"/><circle cx="8" cy="12.6" r=".9"/><circle cx="8.6" cy="16.2" r=".9"/><circle cx="15.8" cy="12.6" r=".9"/><circle cx="15.2" cy="16.2" r=".9"/></svg>';
+const defDe=h=>{try{return RTC.defBase({prof:h.cls})}catch(e){return 0}};
+const barra=(n,v,tope)=>`<div class="hjSt"><span>${n}</span><u><i style="left:0;width:${Math.max(0,Math.min(100,v/tope*100)).toFixed(1)}%"></i></u><b>${v}</b></div>`;
 
-/* ---------- pliego: las doce cartas (una por clase) ---------- */
-function cartas(){
-  return `<div class="dz-rej">${DIEZ.map(h=>{const ya=alistado(h.id);
-    return `<button type="button" class="dz-c${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}" aria-pressed="${ST.sel===h.id}">
-     <span class="bu"><img src="${LAMD+h.id}-busto.png" alt=""></span><span class="tx"><b>${esc(h.n)}</b><small>${esc(h.raza)} · ${esc(h.cls)}</small><i>${ya?"Ya alistado":esc(h.rol)}</i></span></button>`}).join("")}</div>`;
-}
-
-/* ---------- contrato: la ficha del elegido ---------- */
-function ficha(){
-  const h=cur();if(!h)return `<p class="note emp">Elige a uno de los héroes del pliego.</p>`;
-  const ya=alistado(h.id),lleno=HS.length>=HF_MAX;
-  const arma=(a,dist)=>`<dd>${esc(a[0])}<small>${esc(a[2])}</small></dd>`;
-  return `<div class="dz-lam"><button type="button" class="lm" data-act="zoom" aria-label="Ver la lámina entera"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"></button>
-    <div class="dz-mov"><span>Así se mueve</span><canvas width="300" height="150"></canvas></div></div>
-   <div class="dz-dat">
-    <div class="nm"><label for="hname">Nombre</label><div class="hrow"><input id="hname" autocomplete="off" maxlength="28" value="${esc(ST.name)}" placeholder="${esc(ST.sug)}"><button type="button" class="hdice" data-act="dado" title="Otro nombre" aria-label="Sugerir otro nombre">${DADO}</button></div></div>
-    <h2>${esc(h.n)}</h2><p class="sub">${esc(h.raza)} · ${esc(h.cls)}</p><p class="lema">${esc(h.lema)}</p>
-    <dl class="dz-dl"><dt>Vida</dt><dd><span class="vd">${vida(h)*10}</span></dd>
-     <dt>Cuerpo a cuerpo</dt>${arma(h.cu)}<dt>A distancia</dt>${arma(h.di)}
-     <dt>Papel</dt><dd>${esc(h.rol)}</dd></dl>
-    ${ya?`<p class="aviso">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="aviso">La compañía está completa: cinco héroes.</p>`:""}
-   </div>
-   <button class="btn hseal" type="button" data-act="alista" ${ya||lleno?"disabled":""}><span>Alistar</span></button>`;
-}
-function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
+/* ---------- la barra: por dónde se vuelve, los dos pasos y la compañía ---------- */
+function barraHTML(){const n=HS.length,sel=!!cur();
+  return `<button type="button" class="alVuelve" data-act="atras" aria-label="${ST.paso===2&&!ST.sealed?"Volver a los doce héroes":"Cerrar y volver"}"><p>${FLE}${ST.paso===2&&!ST.sealed?"Los doce":esc(OPX.volver||"Volver")}</p><h1>Nuevo héroe</h1></button>
+   <div class="alPasos" role="tablist" aria-label="Pasos"><button type="button" role="tab" data-act="paso" data-p="1" aria-selected="${ST.paso===1}">1 · Elige</button><button type="button" role="tab" data-act="paso" data-p="2" aria-selected="${ST.paso===2}"${sel&&!ST.sealed?"":" disabled"}>2 · Firma</button></div>
+   <span class="alHueco"></span><div class="alCia" aria-label="La compañía: ${n} de ${HF_MAX}">${Array.from({length:HF_MAX},(x,i)=>`<i class="${i<n?"si":""}"></i>`).join("")}<span>La compañía · ${n} de ${HF_MAX}</span></div>`}
+/* ---------- paso 1: los doce ---------- */
+function doce(){
+  return `<div class="alDoce" role="list">${DIEZ.map(h=>{const ya=alistado(h.id);
+    return `<button type="button" role="listitem" class="alC${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}"${ya?" disabled":""} aria-label="${esc(h.n)}. ${ya?"Ya alistado":esc(h.rol)}">
+     <img src="${LAMD+h.id}.png" alt="" loading="lazy"><span><b>${esc(h.n)}</b><i>${esc(h.rol)}</i></span>${ya?`<em>Ya alistado</em>`:""}</button>`}).join("")}</div>`}
+/* ---------- paso 2: el elegido y su hoja ---------- */
+function firma(){
+  const h=cur();if(!h)return doce();const ya=alistado(h.id),lleno=HS.length>=HF_MAX,nom=(ST.name||"").trim()||ST.sug;
+  const arma=(t,a)=>a&&a[0]?`<i>${t}</i><span>${esc(a[0])}<small>${esc(a[2]||"")}</small></span>`:"";
+  return `<div class="alFig"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><span class="alRol">${esc(h.rol)}</span></div>
+   <section class="alHoja" aria-label="Hoja de alistamiento"><div class="alHc">
+    <h3><label for="hname">Hoja de alistamiento · su nombre</label></h3>
+    <div class="alNom"><input id="hname" autocomplete="off" maxlength="28" value="${esc(ST.name)}" placeholder="${esc(ST.sug)}" enterkeyhint="done"><button type="button" class="alDado" data-act="dado" aria-label="Sugerir otro nombre">${DADO}</button></div>
+    <div class="alCab"><div><div class="alClase">${esc(h.n)}</div><p class="alLema">${esc(h.lema)}</p></div>
+     <div class="dz-mov"><canvas width="300" height="150" role="img" aria-label="Así se mueve en combate"></canvas><span>Así se mueve</span></div></div>
+    <div class="alDos"><div>${barra("Vida",vida(h)*10,200)}${barra("Defensa",defDe(h),14)}</div>
+     <div class="alArmas">${arma("De cerca",h.cu)}${arma("De lejos",h.di)}</div></div>
+    ${ya?`<p class="hjReq bad">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="hjReq bad">La compañía está completa: cinco héroes.</p>`:""}</div>
+    <div class="alPie"><button type="button" class="hjTin" data-act="atras"><span>Otro héroe</span></button><button type="button" class="hjBtn" data-act="alista" ${ya||lleno?"disabled":""}>Alistar a <span id="alQuien">${esc(nom)}</span></button></div></section>`}
+function sellado(){const h=ST.sealed;return `<section class="alSello" role="dialog" aria-label="Héroe alistado"><img src="img/ficha/sello-lacre.png" alt=""><h3>Inscrito en el registro</h3><div class="alClase">${esc(h.n)}</div><p class="alLema">${esc(h.d)}</p>
+   <button type="button" class="hjBtn" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></section>`}
 function render(){
-  const w=$("#win");if(!w)return;
-  w.innerHTML=deco()+`<div class="dz-pl"><small class="kick">Nuevo héroe</small><h1>Elige a tu héroe</h1>${cartas()}</div><div class="dz-hoja" id="dzHoja">${ficha()}</div>
-   <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button>`+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
-  mueve();
+  const w=$("#win");if(!w)return;const a=document.activeElement,foco=a&&a.id==="hname";
+  $(".alBar").innerHTML=barraHTML();
+  w.className="alIn hjU"+(ST.sealed?" sellado":ST.paso===2?" firma":" elige");
+  w.innerHTML=ST.sealed?sellado():ST.paso===2?firma():doce();
+  fit();mueve();if(foco){const i=$("#hname");if(i)i.focus({preventScroll:true})}
 }
-function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -182,26 +162,20 @@ function mueve(){cancelAnimationFrame(RAF);const cv=$(".dz-mov canvas"),h=cur();
   RAF=requestAnimationFrame(paso);
 }
 
-/* ---------- escala del escenario ---------- */
-function fit(){
-  const f=$("#hcfit"),w=$("#win");if(!f||!w)return;
-  const aw=Math.max(200,innerWidth-24),ah=Math.max(200,innerHeight-24);
-  SCALE=Math.min(aw/W0,ah/H0,1.25);
-  f.style.width=W0*SCALE+"px";f.style.height=H0*SCALE+"px";
-  w.style.transform=`scale(${SCALE})`;
-}
+/* ---------- la hoja llena el hueco que deja la barra; en pantallas grandes se agranda (TAB.escala) ---------- */
+function fit(){const z=$(".alZona"),w=$("#win");if(!z||!w)return;try{TAB.escala(z,w,340)}catch(e){w.style.width="100%";w.style.height="100%"}}
 
 /* ================= ventana ================= */
 function openWin(){
-  textures();ST.open=true;
-  ROOT.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcDeckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="veil" id="veil"></div><div class="hcfit" id="hcfit"><div class="stage dz" id="win" role="dialog" aria-modal="true" aria-label="Alistar a un héroe"></div></div>`;
+  ST.open=true;
+  ROOT.innerHTML=`<div class="alFondo" aria-hidden="true"></div><header class="alBar"></header><div class="alZona"><div id="win" role="dialog" aria-modal="true" aria-label="Alistar a un héroe"></div></div>`;
   ROOT.hidden=false;document.body.style.overflow="hidden";
-  render();fit();
-  const x=$(".xb");if(x)x.focus({preventScroll:true});
+  render();
+  const x=$(".alC:not([disabled])")||$(".alVuelve");if(x)x.focus({preventScroll:true});
 }
 /* OPX (2026-12-27, el estreno): quien abre el creador puede cambiar el botón de «alistado» y enterarse del héroe al cerrar (estreno.js) */
 let OPX={};
-function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
+function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
   OPX={};if(s&&s.h&&f)try{f(s.h)}catch(e){console.error(e)}}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
@@ -222,11 +196,12 @@ function buildHero(h,nombre){
 /* ---------- acciones ---------- */
 const ACT={
   close:closeWin,
-  elige(b){const id=b.dataset.id;if(!DZ[id]||ST.sel===id)return;ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id]);
-    const s=$("#dzHoja");if(s){s.innerHTML=ficha();mueve()}$$(".dz-c[data-id]").forEach(x=>{const on=x.dataset.id===id;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)})},
-  dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug;i.focus()}},
-  zoom(){ST.zoom=true;render()},
-  unzoom(){ST.zoom=false;render()},
+  /* la flecha de la barra y «Otro héroe»: del paso 2 se vuelve a los doce; del paso 1 (o ya alistado), se cierra */
+  atras(){if(ST.paso===2&&!ST.sealed){ST.paso=1;render();const b=$(`.alC[data-id="${ST.sel}"]`);if(b)b.focus({preventScroll:true})}else closeWin()},
+  paso(b){const n=+b.dataset.p;if(n===ST.paso||ST.sealed||(n===2&&!cur()))return;ST.paso=n;render()},
+  elige(b){const id=b.dataset.id;if(!DZ[id]||alistado(id))return;if(ST.sel!==id){ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id])}ST.paso=2;render();
+    const bt=$('[data-act="alista"]');if(bt)bt.focus({preventScroll:true})},
+  dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug}const q=$("#alQuien");if(q)q.textContent=ST.sug},
   alista(){
     const h=cur();if(!h||alistado(h.id))return;
     if(HS.length>=HF_MAX){closeWin();return}   /* compañía llena: cinco asientos en la Taberna */
@@ -234,25 +209,24 @@ const ACT={
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
     typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,h:hero,d:`${h.n}. ${OPX.nota||"Ya tiene su asiento en la Posada."}`};
-    render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
+    render();const bt=$(".alSello button");if(bt)bt.focus({preventScroll:true});
   }
 };
 ROOT.addEventListener("click",e=>{
   const t=e.target;
-  if(t.id==="veil"){closeWin();return}
   const b=t.closest("[data-act]");
   if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
-ROOT.addEventListener("input",e=>{if(e.target.id==="hname")ST.name=e.target.value});
+ROOT.addEventListener("input",e=>{if(e.target.id==="hname"){ST.name=e.target.value;const q=$("#alQuien");if(q)q.textContent=(ST.name||"").trim()||ST.sug}});
+ROOT.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="hname"){e.preventDefault();ACT.alista()}});
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||!ST.open)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(ST.zoom){ST.zoom=false;render()}else closeWin();
+  ACT.atras();
 },true);
 function open(op){
   OPX=op||{};
-  const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
-  Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
+  Object.assign(ST,{paso:1,sel:null,name:"",sug:"",sealed:null});if(!OPX.volver)OPX.volver=typeof VIEW!=="undefined"&&VIEW==="tab"?"La Posada":"Volver";
   openWin();
 }
 /* full(h): lámina completa del héroe (uno de los doce, h.fig) para la Taberna y las vistas grandes; "" si no tiene. */

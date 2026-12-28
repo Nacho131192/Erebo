@@ -115,7 +115,7 @@ html{scrollbar-gutter:auto}
 
 /* 2026-12-27 (rendimiento en teléfonos): los velos desenfocados cuestan mucho en un móvil (hay que desenfocar la pantalla entera cada vez que algo
    se mueve debajo, y las láminas tienen fuegos que laten) y sobre un velo ya oscuro casi no se notan: con el dedo, sin desenfoque */
-@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,#hc .veil,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
 /* ---------- REPASO DEL RESPONSIVE (2026-12-27, a petición de Nacho; se midieron 33 pantallas en 19 tamaños) ---------- */
 @media (max-height:520px){

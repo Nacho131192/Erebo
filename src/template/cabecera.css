@@ -14,7 +14,7 @@
 .ciaSitio p{margin:0;display:flex;align-items:center;gap:3px;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#c7b68f;white-space:nowrap;transition:color .15s}
 .ciaSitio p svg{width:11px;height:11px;margin-left:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ciaSube:hover p{color:#f3dc9a}
-.ciaSitio h1{margin:0;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ciaSitio h1{margin:-.2em 0 0;padding-top:.2em;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}   /* el hueco de arriba: para que no se corte la tilde de las mayúsculas (EL TABLÓN) */
 /* las salas del sitio */
 .ciaSalas{display:flex;align-items:center;gap:4px;margin-left:10px;padding-left:16px;border-left:1px solid rgba(201,166,94,.35);min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
 .ciaSalas::-webkit-scrollbar{display:none}.ciaSalas button{flex:none}
@@ -40,7 +40,7 @@
 .ciaHeroe span,.ciaLista span{display:flex;flex-direction:column;line-height:1.05}
 .ciaHeroe b,.ciaLista b{font-weight:600;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase}
 .ciaHeroe i,.ciaLista i{font:italic 13px "IM Fell English",Georgia,serif;color:#cdbb92;margin-top:2px}
-.ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:12px;margin-left:2px}
+.ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:13px;margin-left:2px}
 .ciaMenu{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
 .ciaMenu:hover{color:#fff3cf}
 .ciaMenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
@@ -221,3 +221,9 @@
 .ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */
 /* el mostrador del Mercado: cuatro pestañas y el héroe activo; en un teléfono se aprieta para que quepa el nombre del sitio */
 @media (max-width:900px){.cia.mostr .ciaSalas{margin-left:2px;padding-left:8px;gap:0}.cia.mostr .ciaSalas button{padding:0 9px;letter-spacing:.05em}.cia.mostr .ciaBolsa{gap:8px}}
+/* una nota en el sitio de las pestañas (el tablón del Filo: los encargos que lleváis) */
+.cia .ciaNota{display:flex;align-items:center;gap:6px;margin-left:6px;padding-left:12px;border-left:1px solid rgba(201,166,94,.35);font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#efe3c6;white-space:nowrap;min-width:0}
+.cia .ciaNota i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d9b86c;flex:none}.cia .ciaNota i.si{background:#d9b86c}
+.cia .ciaNota span{margin-left:4px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.cia .ciaNota span small{display:none}}
+.cia .ciaNota small{font:inherit}

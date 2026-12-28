@@ -71,119 +71,84 @@ html.lock{overflow:hidden}
 @keyframes vfade{from{opacity:0}}
 @keyframes vout{to{opacity:0}}
 /* ---------- creador de héroes ---------- */
-/* Creador de héroes · «Hoja de alistamiento». Mesa de noche a tinta azul; pliego a la izquierda y hoja del héroe sobre el papel del contrato a la derecha.
-   Escenario fijo de 1360×800 (#win) que creador.js escala a la ventana. 2026-12-09: solo los diez héroes de Nacho (forma A de la maqueta);
-   el CSS del creador de razas y sendas (2026-12-01) está en el historial de git. */
-#hc{--ink:#2a1d10;--ink2:#4b3a24;--ink3:#7a6448;--rule:rgba(90,62,28,.38);--rub:#8e2a1a;--rub2:#b5432c;--gold:#b38a3c;--wash:#3f5b7a;--verd:#4d6b3a;
-  --body:"IM Fell English",Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif;--num:"Cormorant Garamond",Georgia,serif;--sig:"Pinyon Script","IM Fell English",cursive;
-  --lacre:radial-gradient(circle at 38% 34%,#d36a4a,#8e2a1a 55%,#5a160c);
-  position:fixed;inset:0;z-index:90;display:grid;place-items:center;text-align:left;color:var(--ink);font:16px/1.4 var(--body)}
+/* ALISTAR UN HÉROE, EN DOS PASOS (2026-12-28, paso 4 bis del pueblo). Ventana propia #hc, por encima de todo (también se abre en el estreno).
+   Arriba, una barra como la del pueblo; debajo, la hoja, dibujada en píxeles de teléfono (844 × 340 de hueco) y agrandada por TAB.escala.
+   Paso 1 (.elige): los doce pintados, en dos filas. Paso 2 (.firma): el elegido en grande y su hoja de alistamiento. Las piezas comunes
+   (barras, botones, letra) son las de hoja.css. La hoja doble de 1360 × 800 de antes (2026-12-09) está en el historial de git. */
+#hc{position:fixed;inset:0;z-index:90;--cab:56px;color:#efe3c6;text-align:left}
 #hc[hidden]{display:none}
+@media (max-height:520px){#hc{--cab:44px}}
 #hc *,#hc *::before,#hc *::after{box-sizing:border-box}
-#hc button,#hc input{font:inherit;color:inherit}
-#hc button{cursor:pointer}
-#hc :focus-visible{outline:1.5px dashed var(--rub2);outline-offset:3px}
-#hc .veil{position:absolute;inset:0;background:rgba(4,5,10,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:hc-fade .25s}
-#hc .hcfit{position:relative;z-index:1;animation:hc-in .35s cubic-bezier(.2,.9,.3,1)}
+#hc .alFondo{position:absolute;inset:0;background:#0b0907 url(img/taberna/mesa.jpg) center/cover no-repeat;animation:hc-fade .25s}
+#hc .alFondo::after{content:"";position:absolute;inset:0;background:rgba(8,6,4,.72)}
 @keyframes hc-fade{from{opacity:0}}
-@keyframes hc-in{from{opacity:0;transform:translateY(10px)}}
-
-/* ---------- escenario ---------- */
-#hc .stage{position:absolute;left:0;top:0;width:1360px;height:800px;transform-origin:0 0;display:grid;isolation:isolate;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);}
-#hc .deco{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 55% at 85% 8%,rgba(255,196,120,.16),transparent 62%),var(--hc-desk,#0e1322) center/cover}
-#hc .pl{position:absolute;left:52px;top:42px;width:536px;bottom:36px;transform:rotate(-1.1deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
-#hc .pl::before{content:"";position:absolute;inset:0;background:var(--hc-paper2,#e4cfa4) center/cover;filter:url(#hcDeckle)}
-#hc .pl::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 80%,rgba(150,95,40,.16),transparent 70%)}
-#hc .main{position:absolute;left:556px;top:26px;right:44px;bottom:22px;transform:rotate(.35deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
-#hc .main::after{content:"";position:absolute;inset:12px;background:rgba(239,225,196,.45);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%}
-#hc .quill{position:absolute;left:70px;bottom:-8px;width:200px;opacity:.85;transform:rotate(-24deg)}
-#hc .ink{position:absolute;left:14px;bottom:12px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#05070c 38%,#232838 40%,#11141f 66%,transparent 68%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
-#hc .hdr{position:absolute;left:900px;right:120px;top:96px;display:flex;justify-content:center;gap:14px;font:12.5px var(--sc);letter-spacing:.24em;color:var(--ink3);border-bottom:1px solid var(--rule);padding-bottom:6px}
-
-
-/* ---------- cerrar ---------- */
-#hc .xb{position:absolute;right:-8px;top:-6px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.6px solid var(--ink2);border-radius:5px 7px 4px 6px;background:none;color:var(--ink2);transform:rotate(3deg)}
-#hc .xb svg{width:18px;height:18px;overflow:visible}
-#hc .xb path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-#hc .xb:hover{color:var(--rub);border-color:var(--rub)}
-
-/* botones de regla (abren la ventanita) */
-
-/* nombre a pluma con dado, sello de lacre y botón de tampón (del creador anterior) */
-#hc .nm label{display:block;font:13px var(--sc);letter-spacing:.24em;color:var(--ink3)}
-#hc .nm .hrow{display:flex;align-items:flex-end;gap:6px}
-#hc .nm input{flex:1;min-width:0;border:0;border-bottom:1.4px dotted var(--ink2);background:none;color:var(--ink);padding:2px 0 3px 6px;outline:none;font:30px/1.1 var(--sig)}
-#hc .nm input::placeholder{color:rgba(75,58,36,.42)}
-#hc .hdice{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink3)}
-#hc .hdice:hover{color:var(--rub)}
-#hc .hdice svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#hc .hdice circle{fill:currentColor;stroke:none}
-#hc .note{margin:0;font:italic 15px/1.4 var(--body);color:var(--ink2)}
-#hc .note.emp{text-align:center;padding:40px 0}
-#hc .btn{font:16px var(--sc);letter-spacing:.14em;padding:11px 20px 9px;border:1.8px solid var(--ink2);border-radius:4px 7px 5px 6px;transform:rotate(-.8deg);background:rgba(255,250,236,.25);color:var(--ink)}
-#hc .btn.hseal{width:90px;height:90px;display:grid;place-items:center;padding:0;border:0;transform:none;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;color:#f7dfc4;font:13px/1.05 var(--sc);letter-spacing:.06em;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.5);transition:transform .25s}
-#hc .btn.hseal:hover:not(:disabled){color:#fff0dc;transform:rotate(-10deg) scale(1.05)}
-#hc .btn.hseal:disabled{cursor:not-allowed;filter:grayscale(1) brightness(1.2);opacity:.55}
-
-
-/* ---------- imagen completa y sellado ---------- */
-#hc .zoom{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(10,12,20,.72);cursor:zoom-out;animation:hc-fade .2s}
-#hc .zoom .fr{position:relative;height:88%;aspect-ratio:2/3;max-width:90%;padding:14px;background:var(--hc-paper,#ead9b4) center/cover;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-#hc .zoom .fr img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-#hc .zoom .xb{right:-18px;top:-18px;background:#f3e7c8;box-shadow:0 3px 8px rgba(0,0,0,.4)}
-#hc .sealed{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,12,20,.55);animation:hc-fade .25s}
-#hc .sealed .card{position:relative;width:520px;padding:44px 40px 36px;text-align:center;background:var(--hc-paper,#ead9b4) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-#hc .sealed .wax{width:130px;height:130px;margin:-110px auto 10px;background:url(img/ficha/sello-lacre.png) center/contain no-repeat;animation:hc-stamp .55s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes hc-stamp{from{transform:scale(2.4) rotate(-30deg);opacity:0}}
-#hc .sealed small{font:13px var(--sc);letter-spacing:.3em;color:var(--rub)}
-#hc .sealed h2{margin:6px 0 4px;font:italic 400 40px/1.1 var(--body);color:var(--ink)}
-#hc .sealed p{margin:0 0 18px;font:italic 17px var(--body);color:var(--ink2)}
-#hc .sealed button{font:15px var(--sc);letter-spacing:.14em;border:1.4px solid var(--ink2);background:none;padding:9px 18px 7px;color:var(--ink)}
-#hc .sealed button:hover{background:var(--ink2);color:#f6ecd3}
-
-@media (prefers-reduced-motion:reduce){#hc *,#hc *::before,#hc *::after{animation:none!important;transition:none!important}}
-
-/* ================= LOS DIEZ HÉROES (2026-12-09): forma A de la maqueta, «La hoja de alistamiento» =================
-   Pliego de la izquierda: doce cartas, un héroe por clase. Contrato de la derecha: lámina, figura en movimiento y lo justo. */
-#hc .stage.dz{display:block}
-#hc .dz-pl{position:absolute;left:92px;top:72px;width:468px;bottom:62px;transform:rotate(-1.1deg)}
-#hc .dz-pl .kick{display:block;font:12.5px var(--sc);letter-spacing:.3em;color:var(--ink3)}
-#hc .dz-pl h1{margin:3px 0 0;font:400 34px/1.05 var(--sc);letter-spacing:.04em;color:var(--ink)}
-#hc .dz-rej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:84px;gap:10px 12px;margin-top:16px}
-#hc .dz-c{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:11px;align-items:center;padding:7px 10px 7px 7px;text-align:left;color:var(--ink);
-  border:0;background:linear-gradient(180deg,rgba(255,252,240,.6),rgba(250,240,215,.3));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(90,62,28,.2),0 3px 8px rgba(60,35,10,.16);transition:transform .2s,box-shadow .2s}
-#hc button.dz-c:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(90,62,28,.28),0 9px 14px rgba(60,35,10,.22)}
-#hc .dz-c .bu{width:62px;height:70px;overflow:hidden;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(90,62,28,.22)}
-#hc .dz-c .bu img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-#hc .dz-c .tx{min-width:0}
-#hc .dz-c b{display:block;font:400 17.5px/1.05 var(--sc);letter-spacing:.02em}
-#hc .dz-c small{display:block;margin-top:3px;font:italic 13.5px/1.15 var(--body);color:var(--ink3)}
-#hc .dz-c i{display:block;margin-top:4px;font:normal 11.5px var(--sc);letter-spacing:.12em;color:var(--rub)}
-#hc .dz-c.sel{transform:translateY(-3px) rotate(-.6deg);background:linear-gradient(180deg,rgba(255,253,246,.92),rgba(255,248,230,.55));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1.5px var(--rub),0 12px 18px rgba(60,35,10,.28)}
-#hc .dz-c.sel::after{content:"";position:absolute;right:10px;top:-8px;width:17px;height:17px;border-radius:50%;background:var(--lacre);box-shadow:0 3px 4px rgba(0,0,0,.35)}
-#hc .dz-c.ya .bu,#hc .dz-c.ya b,#hc .dz-c.ya small{opacity:.55}
-#hc .dz-c.ya i{color:var(--verd)}
-
-#hc .dz-hoja{position:absolute;left:622px;top:128px;right:98px;bottom:66px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;transform:rotate(.35deg)}
-#hc .dz-lam{display:flex;flex-direction:column;min-height:0}
-#hc .dz-lam .lm{position:relative;flex:1;min-height:0;padding:0;border:0;background:none;cursor:zoom-in}
-#hc .dz-lam .lm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 40%;filter:drop-shadow(0 2px 1px rgba(60,35,10,.12))}
-#hc .dz-mov{position:relative;flex:none;height:150px;margin-top:6px;border-top:1px solid var(--rule)}
-#hc .dz-mov span{position:absolute;left:0;top:6px;font:11.5px var(--sc);letter-spacing:.2em;color:var(--ink3)}
-#hc .dz-mov canvas{display:block;width:300px;height:150px}
-#hc .dz-dat{min-width:0;display:flex;flex-direction:column}
-#hc .dz-dat .nm{margin-bottom:16px}
-#hc .dz-dat h2{margin:0;font:400 40px/1 var(--sc);letter-spacing:.02em;color:var(--ink)}
-#hc .dz-dat .sub{margin:6px 0 14px;font:italic 18px var(--body);color:var(--ink2)}
-#hc .dz-dat .lema{margin:0 0 18px;padding-left:13px;border-left:2px solid rgba(142,42,26,.45);font:italic 16.5px/1.4 var(--body);color:var(--ink2)}
-#hc .dz-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;margin:0;font:16.5px/1.3 var(--body)}
-#hc .dz-dl dt{padding-top:3px;font:12.5px var(--sc);letter-spacing:.12em;color:var(--ink3)}
-#hc .dz-dl dd{margin:0}
-#hc .dz-dl dd small{display:block;font:italic 14px var(--body);color:var(--ink3)}
-#hc .dz-dl .vd{font:600 24px/1 var(--num);font-variant-numeric:lining-nums;color:var(--rub)}
-#hc .dz-dat .aviso{margin:18px 0 0;font:italic 15.5px var(--body);color:var(--rub)}
-#hc .dz-hoja .hseal{position:absolute;right:-30px;bottom:-34px;width:104px;height:104px;font-size:15px}
-#hc .dz>.xb{right:66px;top:48px;left:auto}
+@media (prefers-reduced-motion:reduce){#hc .alFondo{animation:none}}
+/* la barra */
+#hc .alBar{position:absolute;left:0;right:0;top:0;height:calc(var(--cab) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(12px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:linear-gradient(rgba(10,8,6,.96),rgba(10,8,6,.84));border-bottom:1px solid rgba(217,184,108,.45)}
+#hc .alBar button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hc .alBar button:focus-visible{outline:2px solid #f3dc9a;outline-offset:-3px}
+#hc .alVuelve{display:flex;flex-direction:column;justify-content:center;gap:3px;align-self:stretch;padding:0 8px 0 4px;min-width:0}
+#hc .alVuelve p{margin:0;display:flex;align-items:center;gap:3px;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.16em;color:#c7b68f;white-space:nowrap}
+#hc .alVuelve svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#hc .alVuelve h1{margin:0;font:600 21px/1 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap}
+#hc .alPasos{display:flex;align-items:center;gap:4px;margin-left:6px;padding-left:12px;border-left:1px solid rgba(201,166,94,.35)}
+#hc .alPasos button{display:flex;align-items:center;height:36px;padding:0 13px;border-radius:30px;font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#bfae88;white-space:nowrap}
+#hc .alPasos button[aria-selected="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
+#hc .alPasos button[disabled]{opacity:.45;cursor:default}
+#hc .alHueco{flex:1}
+#hc .alCia{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:17px;box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#efe3c6;white-space:nowrap}
+#hc .alCia i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d9b86c}#hc .alCia i.si{background:#d9b86c}
+#hc .alCia span{margin-left:4px}
+@media (max-height:520px){#hc .alVuelve h1{font-size:17px}}
+@media (max-width:720px){#hc .alCia span{display:none}#hc .alPasos button{padding:0 9px;letter-spacing:.05em}}
+/* la zona de la hoja */
+#hc .alZona{position:absolute;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:env(safe-area-inset-bottom,0px);overflow:hidden}
+/* PASO 1 · los doce, en dos filas */
+#hc .alDoce{position:absolute;inset:10px;max-width:1010px;max-height:480px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:8px}
+#hc .hjU .alC{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:0;border-radius:6px;background:linear-gradient(#f6ebcf,#e6d3aa);box-shadow:0 0 0 1px rgba(60,38,18,.5),0 6px 14px rgba(0,0,0,.5);color:#2b1d12;text-align:center;transition:transform .15s,box-shadow .15s}
+#hc .alC img{position:absolute;left:50%;top:3%;height:150%;transform:translateX(-50%);pointer-events:none}
+#hc .alC>span{position:relative;padding:18px 4px 5px;background:linear-gradient(transparent,#efdfba 40%)}
+#hc .alC b{display:block;overflow-wrap:anywhere;font:600 13px/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase}
+#hc .alC i{display:block;margin-top:1px;font:400 12.5px/1.15 "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.04em;color:#5c4630}
+#hc .alC em{position:absolute;left:6px;top:6px;font:400 12.5px/1.2 "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.05em;color:#fff3d6;background:#8a2a35;padding:1px 7px 2px;border-radius:3px;transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+#hc .hjU .alC.ya{cursor:default}#hc .alC.ya img,#hc .alC.ya>span{opacity:.45}
+#hc .hjU .alC:not(.ya):hover,#hc .hjU .alC.sel{box-shadow:0 0 0 2.5px #8a2a35,0 10px 22px rgba(0,0,0,.6);transform:translateY(-3px)}
+/* PASO 2 · el elegido y su hoja */
+#hc .alFig{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 520px);min-width:150px}
+#hc .alFig>img{position:absolute;left:50%;bottom:-2%;height:106%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));pointer-events:none}
+#hc .alRol{position:absolute;left:12px;top:10px;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:15px;background:rgba(10,8,6,.78);box-shadow:inset 0 0 0 1px rgba(217,184,108,.5);color:#efe3c6;font:600 12.5px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#hc .alCab{display:flex;align-items:flex-end;gap:12px;margin-top:8px}#hc .alCab>div:first-child{flex:1;min-width:0}#hc .alCab .alClase{margin-top:0}
+#hc .dz-mov{flex:none;width:168px;border-radius:5px;background:rgba(255,250,236,.6);box-shadow:inset 0 0 0 1px rgba(60,38,18,.25);color:#5c4630;text-align:center;padding:0 4px 2px}
+#hc .dz-mov span{display:block;font:400 12.5px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;margin-top:-3px}
+#hc .dz-mov canvas{display:block;width:100%;height:auto}
+#hc .alHoja{position:absolute;right:8px;top:8px;bottom:8px;width:504px;max-height:470px;margin:auto 0;display:flex;flex-direction:column;padding:11px 16px 10px;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+#hc .alHc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+#hc .alNom{display:flex;gap:6px;margin-top:5px}
+#hc .alNom input{flex:1;min-width:0;height:44px;padding:0 12px;border:0;border-radius:5px;background:#fbf4e2;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.5);font:400 20px/1 "IM Fell English",Georgia,serif;color:#2b1d12}
+#hc .alNom input:focus{outline:2px solid #b0832a;outline-offset:1px}
+#hc .alNom input::placeholder{color:rgba(60,38,18,.55);font-style:italic}
+#hc .hjU .alDado{width:44px;height:44px;border-radius:5px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.5);flex:none}
+#hc .alDado svg{width:24px;height:24px;fill:none;stroke:#2b1d12;stroke-width:1.5;stroke-linejoin:round}#hc .alDado circle{fill:#2b1d12;stroke:none}
+#hc .alClase{margin-top:8px;font:700 18px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+#hc .alLema{margin:2px 0 0!important;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:#5c4630}
+#hc .alDos{display:grid;grid-template-columns:1fr 1.15fr;gap:0 18px;margin-top:8px;align-items:start}
+#hc .alArmas{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.2;align-items:baseline}
+#hc .alArmas i{font:600 12.5px/1.2 Cinzel,Georgia,serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#5c4630;white-space:nowrap}
+#hc .alArmas small{display:block;font:italic 13.5px/1.15 "IM Fell English",Georgia,serif;color:#5c4630}
+#hc .alPie{display:flex;align-items:center;gap:12px;margin-top:6px;flex:none}
+#hc .alPie .hjTin{align-self:center}
+#hc .alPie .hjBtn{padding:0 26px;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+#hc .alPie .hjBtn span{margin-left:.4em}
+/* alistado: el sello */
+#hc .alSello{position:absolute;inset:0;width:min(440px,92%);height:max-content;max-height:94%;margin:auto;padding:16px 22px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 14px 36px rgba(0,0,0,.7),inset 0 0 50px rgba(150,105,50,.2)}
+#hc .alSello img{width:64px;height:auto;margin-bottom:6px;animation:alSella .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes alSella{from{transform:scale(1.8) rotate(-12deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#hc .alSello img{animation:none}}
+#hc .alSello .hjBtn{margin:12px 0 0;padding:0 30px}
+/* teléfonos estrechos o bajos */
+@media (max-width:780px){#hc .alHoja{width:60%;padding:9px 12px 8px}#hc .alFig{width:40%}#hc .alDos{grid-template-columns:1fr;gap:6px}#hc .dz-mov{display:none}}
+@media (max-height:340px){#hc .alDoce{inset:6px;gap:6px}#hc .alHoja{top:5px;bottom:5px}#hc .alClase{margin-top:5px;font-size:16px}}
+@media (max-width:700px){#hc .alDoce{inset:6px;gap:5px}#hc .alC>span{padding:18px 1px 4px}#hc .alC b{font-size:12.5px;letter-spacing:0}#hc .alC i{letter-spacing:0}}
 
 /* 2026-12-12 (Nacho, limpieza): fuera el aviso de «gira el móvil» (#rotOv, que no se mostraba desde el 2026-11-27) y su botón de pantalla completa. */
 
@@ -998,100 +963,71 @@ html.lock{overflow:hidden}
 #filo .g-filo{--g:#7a1f2a;--gc:#e79a9a}#filo .g-muro{--g:#33415c;--gc:#a9bde6}#filo .g-mercado{--g:#6b5416;--gc:#e0c670}
 #filo .fiSg[class*="g-"] svg{stroke:var(--g);stroke-width:1.8}
 
-/* ---------- el tablón ampliado ---------- */
-#filo .fiTab{position:absolute;inset:0;z-index:7;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+/* ---------- EL TABLÓN SE ACERCA (2026-12-28, paso 4 bis del pueblo) ----------
+   Entre la barra y la cinta. .fbIn (hjU) se dibuja en píxeles de teléfono (844 × 296) y filo.js lo agranda con TAB.escala.
+   Ocho papeles en dos filas sobre la madera; al tocar uno, .fbCerca: el aviso entero. El tablón de 1792 × 768 de antes está en el historial de git. */
+#filo .fiTab{position:absolute;z-index:7;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px));overflow:hidden;background:rgba(6,5,4,.72);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #filo .fiTab.on{opacity:1;visibility:visible}
-#filo .fiTabF{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 50%,rgba(8,9,14,.84),rgba(4,5,8,.96))}
-#filo .fiTabla{position:absolute;left:20px;top:0;width:1232px;height:768px;background:url(img/filo/tablon.jpg) center/100% 100% no-repeat;box-shadow:0 20px 60px #000;transform:translateY(18px) scale(.98);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-#filo .fiTab.on .fiTabla{transform:none}
-#filo .fiPie{position:absolute;left:190px;right:180px;bottom:44px;margin:0;text-align:center;font:italic 18px/1.2 var(--f-txt);color:#f3e2bd;text-shadow:0 0 8px #000,0 0 3px #000}
-#filo .fiClavo{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9b3a6,#4a443c 60%,#1c1814);box-shadow:2px 3px 3px rgba(0,0,0,.6)}
-/* aviso clavado: el pergamino de siempre (img/tienda/hoja.png, con su clavo); cada remitente lo tiñe a su manera (--pf) */
-#filo .fiNota{all:unset;box-sizing:border-box;position:absolute;width:204px;height:288px;cursor:pointer;color:var(--tinta);transform:rotate(var(--r,0deg));transform-origin:50% 4%;transition:transform .25s}
-#filo .fiPap{position:absolute;inset:0;background:url(img/tienda/hoja.png) center/100% 100% no-repeat;filter:var(--pf,brightness(1)) drop-shadow(3px 6px 5px rgba(0,0,0,.55));transition:filter .25s}
-#filo .p-pergamino,#filo .p-libro,#filo .p-basto{--pf:sepia(.35) saturate(1.2) brightness(.93)}
-#filo .p-nina,#filo .p-lona{--pf:hue-rotate(-14deg) saturate(.75) brightness(1.04)}
-#filo .p-piel,#filo .p-gris{--pf:grayscale(.55) brightness(.88) contrast(1.05)}
-#filo .p-cartel{--pf:sepia(.6) saturate(1.1) brightness(.86)}
-#filo .fiNota:hover,#filo .fiNota:focus-visible{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-3px) scale(1.05);z-index:3}
-#filo .fiNota:hover .fiPap,#filo .fiNota:focus-visible .fiPap{filter:var(--pf,brightness(1)) drop-shadow(5px 10px 9px rgba(0,0,0,.6))}
-#filo .fiNota:focus-visible .fiPap,#filo .fiNota[aria-pressed=true] .fiPap{filter:var(--pf,brightness(1)) drop-shadow(0 0 3px #ffd98c) drop-shadow(0 0 12px rgba(255,214,140,.85)) drop-shadow(3px 6px 5px rgba(0,0,0,.55))}
-#filo .fiNota[aria-pressed=true]{z-index:2}
-#filo .fiNc{position:absolute;inset:0;display:flex;flex-direction:column;padding:42px 22px 22px 24px}
-#filo .fiNc>.fiSg{position:absolute;right:14px;top:36px;width:30px;height:30px;opacity:.85}
-#filo .p-cartel .fiNc>.fiSg,#filo .p-oficial .fiNc>.fiSg{right:26px;top:38px}
-#filo .fiNt{display:block;padding-right:30px;font:700 19px/1.08 var(--f-cap);letter-spacing:.02em;text-wrap:balance}
-#filo .fiNd{margin-top:4px;font:italic 15.5px/1.15 var(--f-txt);color:#5a3d22}
-#filo .fiCal{margin-top:5px;font-size:15px;letter-spacing:2px;color:#6b1c25}
-#filo .fiGr{align-self:flex-start;margin-top:6px;padding:1px 7px 2px;border:1.5px solid var(--g);border-radius:2px;color:var(--g);font:700 11px/1.2 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
-#filo .fiPg{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;padding-top:6px;border-top:1px dashed rgba(43,29,18,.45);font:700 17px/1 var(--f-cap)}
-#filo .fiMt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#filo .fiMt svg{width:19px;height:19px;flex:0 0 auto}
-#filo .l-mano .fiNt{font:700 25px/.95 var(--f-mano);letter-spacing:0}#filo .l-mano .fiNd{font:500 19px/1.05 var(--f-mano)}
-#filo .l-nino .fiNt{font:700 28px/.95 var(--f-mano);letter-spacing:0;transform:rotate(-2deg)}#filo .l-nino .fiNd{font:500 20px/1.05 var(--f-mano)}
-#filo .p-cartel .fiNt{text-align:center;text-transform:uppercase;padding:0;font-size:22px;letter-spacing:.12em}#filo .p-cartel .fiNd{text-align:center}
-#filo .fiLac{position:absolute;right:6px;bottom:-12px;width:54px;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}#filo .fiLac.gris{filter:grayscale(1) brightness(1.15) drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
-#filo .fiSil{align-self:center;flex:0 0 auto;width:64px;height:64px;margin-bottom:5px;border:2px solid var(--tinta);background:rgba(160,130,80,.35);display:grid;place-items:center}
-#filo .fiSil svg{width:52px;height:52px;fill:var(--tinta)}
-/* arrancado: queda en el clavo el trozo de arriba, rasgado a mano (el mismo pergamino, repintado roto: img/filo/jiron1-3.png) */
-#filo .fiNota.tom{height:100px}
-#filo .fiNota.tom .fiPap{inset:auto;left:0;top:0;width:100%;height:288px;filter:var(--pf,brightness(1)) drop-shadow(2px 4px 4px rgba(0,0,0,.55))}
-#filo .fiNota.tom.j1 .fiPap{background-image:url(img/filo/jiron1.png)}#filo .fiNota.tom.j2 .fiPap{background-image:url(img/filo/jiron2.png)}#filo .fiNota.tom.j3 .fiPap{background-image:url(img/filo/jiron3.png)}
-#filo .fiNota.tom .fiNc{visibility:hidden}
-#filo .fiNota.tom:hover,#filo .fiNota.tom:focus-visible{transform:rotate(var(--r,0deg))}
+#filo .fbTabla{position:absolute;inset:6px 10px;max-width:1000px;max-height:440px;margin:auto;border-radius:6px;background:#3a2a1c url(img/filo/tablon.jpg) center/cover;box-shadow:0 0 0 3px #1d140c,0 8px 22px rgba(0,0,0,.7),inset 0 0 60px rgba(0,0,0,.55);transition:filter .25s}
+#filo .fbTabla::before{content:"";position:absolute;inset:0;border-radius:6px;background:rgba(20,13,8,.35)}
+#filo .fbTabla.lejos{filter:brightness(.42);cursor:pointer}#filo .fbTabla.lejos .fbP{pointer-events:none}
+#filo .fbOcho{container-type:size;position:absolute;inset:14px 24px 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:16px 20px}
+#filo .fbClavo{justify-self:center;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8d8f96,#33353b);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+/* un papel clavado */
+#filo .hjU .fbP{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:9px 10px 6px;background:linear-gradient(var(--p1,#f4e8c9),var(--p2,#e3cfa2));box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 0 22px rgba(150,105,50,.22);color:var(--tinta);text-align:left;transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s}
+#filo .fbP::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8d8f96,#33353b);box-shadow:0 2px 3px rgba(0,0,0,.6);transform:translateX(-50%)}
+#filo .hjU .fbP:hover,#filo .hjU .fbP:focus-visible{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-2px) scale(1.03);box-shadow:0 0 0 2px #fff3d6,0 8px 16px rgba(0,0,0,.6);z-index:2;outline:none}
+#filo .p-pergamino,#filo .p-libro,#filo .p-basto{--p1:#f1e2bd;--p2:#dcc594}
+#filo .p-nina,#filo .p-lona{--p1:#f1ecd6;--p2:#dfd9b9}
+#filo .p-piel,#filo .p-gris{--p1:#e6e1d3;--p2:#cdc5b0}
+#filo .p-cartel{--p1:#ecd9ac;--p2:#d2b780}
+#filo .fbP>.fiSg{position:absolute;right:7px;top:7px;width:20px;height:20px;opacity:.85}
+#filo .fbP>b{display:block;padding-right:22px;font:600 13px/1.1 var(--f-cap);letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+#filo .fbP>i{display:block;margin-top:2px;font:italic 13px/1.12 var(--f-txt);color:#5a3d22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#filo .l-mano.fbP>b,#filo .l-nino.fbP>b{font:700 17px/.95 var(--f-mano);letter-spacing:0;text-transform:none}#filo .l-mano.fbP>i,#filo .l-nino.fbP>i{font:500 15px/1.05 var(--f-mano)}
+#filo .fbOb{display:none;text-decoration:none;margin-top:6px;font:400 13px/1.22 var(--f-txt);color:#3d2a17;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+@container (min-height:300px){#filo .fbOb{display:-webkit-box}}   /* con sitio (ordenador, tableta), el papel dice también qué pide */
+#filo .l-mano.fbP .fbOb,#filo .l-nino.fbP .fbOb{font:500 15px/1.08 var(--f-mano)}
+#filo .fbPg{margin-top:auto;padding-top:4px;display:flex;align-items:center;gap:7px;font:700 13px/1 var(--f-cap);white-space:nowrap}
+#filo .fiCal{font-size:12.5px;letter-spacing:1px;color:#6b1c25;margin-right:auto}
+#filo .fiMt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#filo .fiMt svg{width:14px;height:14px;flex:none}
+#filo .fbLac{position:absolute;right:-8px;bottom:-9px;width:30px;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.5))}
+#filo .fbLac.gris{filter:grayscale(1) brightness(.8) drop-shadow(1px 2px 2px rgba(0,0,0,.5))}
+#filo .fbP:has(.fbLac) .fbPg{padding-right:20px}
+#filo .fbP.tom{background:linear-gradient(rgba(244,232,201,.5),rgba(227,207,162,.45))}#filo .fbP.tom>b,#filo .fbP.tom>i,#filo .fbP.tom .fbPg{opacity:.55}
+#filo .fbP>em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);padding:2px 10px 3px;border:2px solid #7a1f2a;border-radius:3px;background:rgba(244,232,201,.9);color:#7a1f2a;font:700 12.5px/1.2 var(--f-cap);font-style:normal;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#filo .hjU .fbPie{position:absolute;left:26px;right:26px;bottom:8px;display:flex;justify-content:space-between;gap:14px;font:italic 13px/1.2 var(--f-txt);color:#e9dcb9;text-shadow:0 1px 2px #000;white-space:nowrap}
+#filo .fbPie>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#filo .fbEsc{font:600 12.5px/1.2 var(--f-cap);font-style:normal;letter-spacing:.08em;text-transform:uppercase;flex:none}#filo .fbEsc b{color:var(--gc)}
+/* el aviso, cerca */
+#filo .fbCerca{position:absolute;left:112px;right:112px;top:8px;bottom:8px;max-width:680px;height:fit-content;min-height:min(250px,calc(100% - 16px));max-height:calc(100% - 16px);margin:auto;display:flex;flex-direction:column;padding:13px 20px 10px;background:linear-gradient(var(--p1,#f4e8c9),var(--p2,#e3cfa2));border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 18px 40px rgba(0,0,0,.8),inset 0 0 50px rgba(150,105,50,.22);color:var(--tinta);transform:rotate(-.6deg);animation:fbAcerca .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes fbAcerca{from{transform:scale(.6) rotate(-3deg);opacity:0}}
+#filo .fbCerca::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8d8f96,#33353b);box-shadow:0 2px 3px rgba(0,0,0,.6);transform:translateX(-50%)}
+#filo .fbCc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent;padding-right:4px}
+#filo .fbK{font:600 12.5px/1.2 var(--f-cap);letter-spacing:.14em;text-transform:uppercase;color:var(--g,#5a3d22)}#filo .fbK .fiCal{margin-left:8px}
+#filo .fbCerca h4{margin:1px 0 0;font:700 19px/1.1 var(--f-cap);letter-spacing:.04em;text-transform:uppercase;padding-right:34px}
+#filo .fbCerca .hjSub{white-space:normal}
+#filo .fbCarta{font:italic 14.5px/1.3 var(--f-txt);margin-top:7px!important}
+#filo .l-mano .fbCarta,#filo .l-nino .fbCarta{font:500 17.5px/1.12 var(--f-mano)}
+#filo .fbQue{font-size:14px;line-height:1.3;margin-top:6px!important}
+#filo .fbQue>b{margin-right:10px;font:600 12.5px/1 var(--f-cap);letter-spacing:.12em;text-transform:uppercase;color:#5a3d22}
+#filo .fbPaga{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px}#filo .fbPaga>b{margin-right:0}
+#filo .fbPaga .fiMt{font-size:14px}#filo .fbPaga .fiMt b{font:700 15px/1 var(--f-cap)}#filo .fbPaga .fiMt svg{width:16px;height:16px}
+#filo .fbSube{font:italic 14px/1.2 var(--f-txt);color:var(--g)}
+#filo .fbEt{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px!important}
+#filo .fbEt span{padding:2px 9px 3px;border:1px solid rgba(43,29,18,.5);border-radius:99px;font:italic 13px/1.2 var(--f-txt)}
+#filo .fbFin{display:flex;align-items:center;gap:14px;margin-top:6px;flex:none}#filo .fbFin .hjTin{align-self:center}#filo .fbFin .hjBtn{padding:0 28px}
+#filo .fbCerca>.fbLac{right:-12px;top:-12px;bottom:auto;width:44px}
+@media (max-width:780px){#filo .fbCerca{left:56px;right:56px}#filo .fbOcho{inset:12px 16px 32px;gap:14px 14px}#filo .fbEsc{display:none}}
+@media (max-height:340px){#filo .fbOcho{inset:10px 14px 28px;gap:12px 14px}#filo .hjU .fbP{padding:7px 8px 5px}#filo .fbCerca{top:5px;bottom:5px;padding:10px 16px 8px}}
 
-/* columna derecha */
-#filo .fiLado{position:absolute;left:1276px;top:12px;width:500px;bottom:10px;display:flex;flex-direction:column;gap:8px}
-#filo .fiTira{flex:0 0 auto;display:grid;gap:5px;padding:9px 14px 10px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:17px/1.25 var(--f-txt);color:#e8dcc0}
-#filo .fiTira b{margin-right:8px;font:700 14px/1 var(--f-cap);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
-#filo .fiPip{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--oro);vertical-align:-1px}#filo .fiPip.on{background:#f0b357}
-#filo .fiEsc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
-#filo .fiEsc>span{display:inline-flex;align-items:center;gap:5px;color:var(--gc)}#filo .fiEsc em{font:700 17px/1 var(--f-cap);font-style:normal;color:#fff4d8}
-#filo .fiEsc .fiSg{width:20px;height:20px}#filo .fiEsc .fiSg svg,#filo .fiGl .fiSg svg{stroke:var(--gc)}
-#filo .fiInfo{flex:1 1 auto;overflow:hidden;padding:18px 22px;background:rgba(10,13,24,.88);box-shadow:inset 0 0 0 1px rgba(217,184,108,.45);border-radius:4px;font:19px/1.35 var(--f-txt);color:#e8dcc0}
-#filo .fiInfo h3{margin:0 0 6px;font:700 22px/1.1 var(--f-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--oro)}
-#filo .fiInfo h4{margin:12px 0 5px;font:700 16px/1.1 var(--f-cap);letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
-#filo .fiInfo p{margin:0 0 9px}#filo .fiInfo ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
-#filo .fiInfo li{display:flex;gap:9px;align-items:center}#filo .fiInfo li svg{width:24px;height:24px;flex:0 0 auto}#filo .fiInfo li i{color:#bfae86}
-#filo .fiGl span{white-space:nowrap;color:var(--gc)}#filo .fiGl .fiSg{width:20px;height:20px;margin-right:4px;vertical-align:-4px}
-#filo .fiInfo .cur button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:7px 10px;border-left:3px solid #8a2230;background:rgba(138,34,48,.16)}
-#filo .fiInfo .cur button:hover,#filo .fiInfo .cur button:focus-visible{background:rgba(138,34,48,.34)}
-/* hoja de lectura: el papel del contrato (img/ficha/papel-contrato.png), con el mismo tinte del aviso */
-#filo .fiHoja{flex:1 1 auto;position:relative;color:var(--tinta);font:21px/1.28 var(--f-txt);animation:fiSale .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes fiSale{from{transform:translateY(14px) rotate(1.5deg);opacity:0}}
-#filo .fiHoja>.fiPap{background-image:url(img/ficha/papel-contrato.png);filter:var(--pf,brightness(1)) drop-shadow(4px 8px 10px rgba(0,0,0,.6))}
-#filo .fiHc{position:absolute;inset:0;display:flex;flex-direction:column;padding:52px 50px 38px 54px}
-#filo .fiHc>.fiSg{position:absolute;right:48px;top:48px;width:50px;height:50px}
-#filo .p-cartel .fiHc>.fiSg,#filo .p-oficial .fiHc>.fiSg,#filo .p-lona .fiHc>.fiSg{right:62px;top:64px}
-#filo .fiHc h3{margin:0;padding-right:58px;font:700 32px/1.05 var(--f-cap);text-wrap:balance}
-#filo .fiHd{margin:6px 0 0;font:italic 19px/1.2 var(--f-txt);color:#5a3d22}
-#filo .fiCarta{margin:12px 0 0;font:italic 20px/1.28 var(--f-txt)}
-#filo .l-mano .fiCarta{font:500 26px/1.08 var(--f-mano)}#filo .l-nino .fiCarta{font:500 28px/1.06 var(--f-mano)}
-#filo .fiHc h5{margin:14px 0 4px;font:700 15px/1 var(--f-cap);letter-spacing:.14em;text-transform:uppercase;color:#6b1c25}
-#filo .fiOb{margin:0}
-#filo .fiEt{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-#filo .fiEt span{padding:2px 9px 3px;border:1px solid rgba(43,29,18,.55);border-radius:99px;font:italic 16px/1.2 var(--f-txt)}
-#filo .fiHp{display:flex;flex-wrap:wrap;gap:5px 18px;font:20px/1.2 var(--f-txt)}#filo .fiHp b{font:700 24px/1 var(--f-cap)}#filo .fiHp .fiMt svg{width:27px;height:27px}
-#filo .fiHg{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--g);font:20px/1.2 var(--f-txt)}#filo .fiHg b{font:700 22px/1 var(--f-cap)}#filo .fiHg .fiSg{width:30px;height:30px}
-#filo .fiFin{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:6px}
-#filo .fiFirma{font:36px/1 "Pinyon Script","IM Fell English",cursive;color:#3a2616;transform:rotate(-3deg);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}
-#filo .l-mano .fiFirma,#filo .l-nino .fiFirma{font:700 30px/1 var(--f-mano)}
-/* aceptar: nada de botón cuadrado. Un sello de lacre sobre el papel y la orden escrita a tinta */
-#filo .fiArr{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:#6b1c25;font:italic 24px/1.05 var(--f-txt)}
-#filo .fiArr img{width:66px;height:auto;flex:0 0 auto;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4));transform:rotate(-8deg);transition:transform .25s}
-#filo .fiArr span{padding-bottom:3px;background:linear-gradient(#6b1c25,#6b1c25) 0 100%/100% 2px no-repeat;border-radius:1px}
-#filo .fiArr:hover img,#filo .fiArr:focus-visible img{transform:rotate(6deg) scale(1.1)}
-#filo .fiArr:hover span,#filo .fiArr:focus-visible span{color:#3d0d14;background-size:100% 3px}
-#filo .fiArr:focus-visible{outline:2px dashed #6b1c25;outline-offset:6px}
-#filo .fiArr.dev{color:#3a2616;font-size:22px}#filo .fiArr.dev span{background-image:linear-gradient(#3a2616,#3a2616)}
-#filo .fiArr.dev svg{width:30px;height:30px;stroke:#3a2616;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(18deg);transition:transform .25s}
-#filo .fiArr.dev:hover svg,#filo .fiArr.dev:focus-visible svg{transform:rotate(0) translateY(3px)}
-#filo .fiArr.no{cursor:default;color:#6f6252;font-size:20px}
-/* aviso que se pisa con otro encargo o con la misión principal (2026-12-06) */
-#filo .fiArr.fiChoca{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:62%;font-size:16px;line-height:1.25;color:#6b1c25;background:none}
-#filo .fiArr.fiChoca b{font:600 italic 19px/1.1 var(--f-txt);color:#6b1c25}
 /* móvil en horizontal */
 @media (max-height:500px){#filo .fiBoc{width:min(620px,calc(100% - 48px));padding:10px 20px 12px}#filo .fiBocQ{font-size:17px;min-height:2.6em}#filo .fiBack{top:calc(16px + env(safe-area-inset-top,0px))}}
-@media (prefers-reduced-motion:reduce){#filo .fiZ image,#filo .fiLab,#filo .fiBoc,#filo .fiTab,#filo .fiTabla,#filo .fiNota,#filo .fiPap,#filo .fiArr img,#filo .fiArr svg{transition:none}#filo .fiBoc::after,#filo .fiHoja{animation:none}}
+@media (prefers-reduced-motion:reduce){#filo .fiZ image,#filo .fiLab,#filo .fiBoc,#filo .fiTab,#filo .fbTabla,#filo .hjU .fbP{transition:none}#filo .fiBoc::after,#filo .fbCerca{animation:none}}
+#filo .fbP>i{flex:none}
+#filo .fbCc{padding-bottom:12px;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}   /* si el aviso no cabe, se nota que sigue */
+@media (max-width:700px){#filo .fbP>.fiSg{display:none}#filo .fbP>b{padding-right:0}}
+@media (max-height:340px){#filo .fbP>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 
 /* ---------- Expediciones · vista del motor en tiempo real (expedicion.js) ---------- */
 #exped{position:fixed;inset:0;overflow:hidden;background:#e9dbbd;container-type:size;user-select:none;-webkit-user-select:none}
@@ -1803,7 +1739,7 @@ html.lock{overflow:hidden}
 .ciaSitio p{margin:0;display:flex;align-items:center;gap:3px;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:#c7b68f;white-space:nowrap;transition:color .15s}
 .ciaSitio p svg{width:11px;height:11px;margin-left:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ciaSube:hover p{color:#f3dc9a}
-.ciaSitio h1{margin:0;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ciaSitio h1{margin:-.2em 0 0;padding-top:.2em;font:600 23px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#f3dc9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}   /* el hueco de arriba: para que no se corte la tilde de las mayúsculas (EL TABLÓN) */
 /* las salas del sitio */
 .ciaSalas{display:flex;align-items:center;gap:4px;margin-left:10px;padding-left:16px;border-left:1px solid rgba(201,166,94,.35);min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
 .ciaSalas::-webkit-scrollbar{display:none}.ciaSalas button{flex:none}
@@ -1829,7 +1765,7 @@ html.lock{overflow:hidden}
 .ciaHeroe span,.ciaLista span{display:flex;flex-direction:column;line-height:1.05}
 .ciaHeroe b,.ciaLista b{font-weight:600;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase}
 .ciaHeroe i,.ciaLista i{font:italic 13px "IM Fell English",Georgia,serif;color:#cdbb92;margin-top:2px}
-.ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:12px;margin-left:2px}
+.ciaHeroe u{text-decoration:none;color:var(--pgold);font-size:13px;margin-left:2px}
 .ciaMenu{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,166,94,.5);color:var(--pgold);transition:box-shadow .2s,color .2s}
 .ciaMenu:hover{color:#fff3cf}
 .ciaMenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
@@ -2010,6 +1946,12 @@ html.lock{overflow:hidden}
 .ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */
 /* el mostrador del Mercado: cuatro pestañas y el héroe activo; en un teléfono se aprieta para que quepa el nombre del sitio */
 @media (max-width:900px){.cia.mostr .ciaSalas{margin-left:2px;padding-left:8px;gap:0}.cia.mostr .ciaSalas button{padding:0 9px;letter-spacing:.05em}.cia.mostr .ciaBolsa{gap:8px}}
+/* una nota en el sitio de las pestañas (el tablón del Filo: los encargos que lleváis) */
+.cia .ciaNota{display:flex;align-items:center;gap:6px;margin-left:6px;padding-left:12px;border-left:1px solid rgba(201,166,94,.35);font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#efe3c6;white-space:nowrap;min-width:0}
+.cia .ciaNota i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d9b86c;flex:none}.cia .ciaNota i.si{background:#d9b86c}
+.cia .ciaNota span{margin-left:4px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.cia .ciaNota span small{display:none}}
+.cia .ciaNota small{font:inherit}
 
 /* LA HOJA DEL HÉROE (2026-12-28, paso 3 del pueblo). Pensada primero para un teléfono tumbado (844 × 390) y creciendo hacia el ordenador: el mismo
    reparto, más grande (decisiones de Nacho sobre la maqueta «El pueblo, en el teléfono»; docs/pueblo.md). Tres pestañas, que van en la barra
@@ -2021,177 +1963,177 @@ html.lock{overflow:hidden}
 #tab .tbModal.on{display:block;animation:hjEntra .28s ease-out}
 @keyframes hjEntra{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#tab .tbModal.on{animation:none}}
-:is(#tab,#tienda,#herreria) .hjU{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
  --ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;--oro:#d9b86c;--ver:#3a6a36;--linea:rgba(60,38,18,.34);--cz:Cinzel,Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif}
-:is(#tab,#tienda,#herreria) .hjU *{box-sizing:border-box}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU *{box-sizing:border-box}
 /* el botón pelado, con :where() para que no pese más que las clases de cada botón */
 :where(.hjU) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:is(#tab,#tienda,#herreria) .hjU button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
 :where(.hjU) button[disabled]{cursor:default}
-:is(#tab,#tienda,#herreria) .hjU h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjU h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
-:is(#tab,#tienda,#herreria) .hjU p{margin:0}
-:is(#tab,#tienda,#herreria) .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
-:is(#tab,#tienda,#herreria) .sube{color:var(--ver);font-weight:600}:is(#tab,#tienda,#herreria) .baja{color:var(--rub);font-weight:600}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU p{margin:0}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .sube{color:var(--ver);font-weight:600}:is(#tab,#tienda,#herreria,#hc,#filo) .baja{color:var(--rub);font-weight:600}
 
 /* ---------- EQUIPO: tres columnas ---------- */
-:is(#tab,#tienda,#herreria) .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
-:is(#tab,#tienda,#herreria) .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-:is(#tab,#tienda,#herreria) .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
-:is(#tab,#tienda,#herreria) .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
-:is(#tab,#tienda,#herreria) .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
-:is(#tab,#tienda,#herreria) .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
-:is(#tab,#tienda,#herreria) .hjCab>div{min-width:0;flex:1}
-:is(#tab,#tienda,#herreria) .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#tab,#tienda,#herreria) .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#tab,#tienda,#herreria) .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
-:is(#tab,#tienda,#herreria) .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
-:is(#tab,#tienda,#herreria) .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCab>div{min-width:0;flex:1}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
 /* cifras con barra */
-:is(#tab,#tienda,#herreria) .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
-:is(#tab,#tienda,#herreria) .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
-:is(#tab,#tienda,#herreria) .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
-:is(#tab,#tienda,#herreria) .hjSt u i.mas{background:var(--ver)}:is(#tab,#tienda,#herreria) .hjSt u i.menos{background:var(--rub)}
-:is(#tab,#tienda,#herreria) .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
-:is(#tab,#tienda,#herreria) .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
-:is(#tab,#tienda,#herreria) .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
-:is(#tab,#tienda,#herreria) .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
-:is(#tab,#tienda,#herreria) .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
-:is(#tab,#tienda,#herreria) .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
-:is(#tab,#tienda,#herreria) .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
-:is(#tab,#tienda,#herreria) .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
-:is(#tab,#tienda,#herreria) .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
-:is(#tab,#tienda,#herreria) .hjLed em.up{color:var(--ver)}:is(#tab,#tienda,#herreria) .hjLed em.dn{color:var(--rub)}
-:is(#tab,#tienda,#herreria) .hjCinto{margin-top:auto;padding-top:6px;flex:none}
-:is(#tab,#tienda,#herreria) .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
-:is(#tab,#tienda,#herreria) .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjPot img{width:20px;height:20px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt u i.mas{background:var(--ver)}:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt u i.menos{background:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em.up{color:var(--ver)}:is(#tab,#tienda,#herreria,#hc,#filo) .hjLed em.dn{color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto{margin-top:auto;padding-top:6px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjPot img{width:20px;height:20px}
 /* lo puesto */
-:is(#tab,#tienda,#herreria) .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
-:is(#tab,#tienda,#herreria) .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
-:is(#tab,#tienda,#herreria) .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
-:is(#tab,#tienda,#herreria) .hjHu .ico img{width:20px;height:20px;display:block}
-:is(#tab,#tienda,#herreria) .hjHu.va .ico{opacity:.4}
-:is(#tab,#tienda,#herreria) .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
-:is(#tab,#tienda,#herreria) .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-:is(#tab,#tienda,#herreria) .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#tab,#tienda,#herreria) .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu .ico img{width:20px;height:20px;display:block}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu.va .ico{opacity:.4}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
 /* la calidad, en el color del cerco: corriente, buena, fina, maestra, legendaria */
-:is(#tab,#tienda,#herreria) .t1{border-color:#3a2d1e!important}:is(#tab,#tienda,#herreria) .t2{border-color:#4d6b3a!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t3{border-color:#3f5b7a!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t4{border-color:#6b3f6e!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t5{border-color:#9a7530!important;border-width:2.5px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .t1{border-color:#3a2d1e!important}:is(#tab,#tienda,#herreria,#hc,#filo) .t2{border-color:#4d6b3a!important;border-width:2px!important}:is(#tab,#tienda,#herreria,#hc,#filo) .t3{border-color:#3f5b7a!important;border-width:2px!important}:is(#tab,#tienda,#herreria,#hc,#filo) .t4{border-color:#6b3f6e!important;border-width:2px!important}:is(#tab,#tienda,#herreria,#hc,#filo) .t5{border-color:#9a7530!important;border-width:2.5px!important}
 /* la mochila */
-:is(#tab,#tienda,#herreria) .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-:is(#tab,#tienda,#herreria) .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
-:is(#tab,#tienda,#herreria) .hjMo img{width:56%;height:56%;display:block}
-:is(#tab,#tienda,#herreria) .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
-:is(#tab,#tienda,#herreria) .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
-:is(#tab,#tienda,#herreria) .hjMo.lock img{opacity:.45}
-:is(#tab,#tienda,#herreria) .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
-:is(#tab,#tienda,#herreria) .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
-:is(#tab,#tienda,#herreria) .hjCinto .hjMo.over{border-color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo img{width:56%;height:56%;display:block}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo.lock img{opacity:.45}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCinto .hjMo.over{border-color:var(--rub)}
 /* la ficha del objeto elegido */
-:is(#tab,#tienda,#herreria) .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
-:is(#tab,#tienda,#herreria) .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-:is(#tab,#tienda,#herreria) .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
-:is(#tab,#tienda,#herreria) .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
-:is(#tab,#tienda,#herreria) .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
-:is(#tab,#tienda,#herreria) .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
-:is(#tab,#tienda,#herreria) .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
-:is(#tab,#tienda,#herreria) .hjReq.bad{color:var(--rub)}
-:is(#tab,#tienda,#herreria) .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
-:is(#tab,#tienda,#herreria) .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
-:is(#tab,#tienda,#herreria) .hjDf .hjTin{align-self:center}
-:is(#tab,#tienda,#herreria) .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
-:is(#tab,#tienda,#herreria) .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjReq.bad{color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDf .hjTin{align-self:center}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
 /* perfil de un arma y reglas pulsables (perfil(), efecto(), rgChip()) */
-:is(#tab,#tienda,#herreria) .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
-:is(#tab,#tienda,#herreria) .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
-:is(#tab,#tienda,#herreria) .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
-:is(#tab,#tienda,#herreria) .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-:is(#tab,#tienda,#herreria) .fhPf b{font:700 14px/1.1 var(--cz)}:is(#tab,#tienda,#herreria) .fhPf b.no{opacity:.4}
-:is(#tab,#tienda,#herreria) .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
-:is(#tab,#tienda,#herreria) .fhChs{display:flex;flex-wrap:wrap;gap:5px}
-:is(#tab,#tienda,#herreria) .hjU .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
-:is(#tab,#tienda,#herreria) .hjU .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
-:is(#tab,#tienda,#herreria) .hjU .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
-:is(#tab,#tienda,#herreria) .hjU span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
-:is(#tab,#tienda,#herreria) .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
-:is(#tab,#tienda,#herreria) .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
-:is(#tab,#tienda,#herreria) .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf b{font:700 14px/1.1 var(--cz)}:is(#tab,#tienda,#herreria,#hc,#filo) .fhPf b.no{opacity:.4}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhChs{display:flex;flex-wrap:wrap;gap:5px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria,#hc,#filo) .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
 
 /* ---------- HISTORIAL ---------- */
-:is(#tab,#tienda,#herreria) .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
-:is(#tab,#tienda,#herreria) .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-:is(#tab,#tienda,#herreria) .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
-:is(#tab,#tienda,#herreria) .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
-:is(#tab,#tienda,#herreria) .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
-:is(#tab,#tienda,#herreria) .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjHis h3{margin-top:10px}:is(#tab,#tienda,#herreria) .hjHis h3:first-child{margin-top:0}
-:is(#tab,#tienda,#herreria) .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
-:is(#tab,#tienda,#herreria) .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
-:is(#tab,#tienda,#herreria) .hjHis .hjTin{margin-top:auto}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis h3{margin-top:10px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis h3:first-child{margin-top:0}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis .hjTin{margin-top:auto}
 
 /* ---------- HABILIDADES: una rama cada vez (arbol.js) ---------- */
-:is(#tab,#tienda,#herreria) .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
-:is(#tab,#tienda,#herreria) .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
-:is(#tab,#tienda,#herreria) .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
-:is(#tab,#tienda,#herreria) .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
-:is(#tab,#tienda,#herreria) .abArb{display:flex;gap:4px;flex:none}
-:is(#tab,#tienda,#herreria) .hjU .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
-:is(#tab,#tienda,#herreria) .hjU .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
-:is(#tab,#tienda,#herreria) .hjU .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-:is(#tab,#tienda,#herreria) .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
-:is(#tab,#tienda,#herreria) .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#tab,#tienda,#herreria) .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
-:is(#tab,#tienda,#herreria) .hjU .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
-:is(#tab,#tienda,#herreria) .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
-:is(#tab,#tienda,#herreria) .abLien{position:relative;height:100%;min-height:318px}
-:is(#tab,#tienda,#herreria) .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
-:is(#tab,#tienda,#herreria) .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
-:is(#tab,#tienda,#herreria) .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
-:is(#tab,#tienda,#herreria) .hjU .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
-:is(#tab,#tienda,#herreria) .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
-:is(#tab,#tienda,#herreria) .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
-:is(#tab,#tienda,#herreria) .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
-:is(#tab,#tienda,#herreria) .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
-:is(#tab,#tienda,#herreria) .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-:is(#tab,#tienda,#herreria) .abN>u>em{position:relative;font-style:normal}
-:is(#tab,#tienda,#herreria) .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
-:is(#tab,#tienda,#herreria) .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
-:is(#tab,#tienda,#herreria) .abN.on>u{color:#0b0d14}
-:is(#tab,#tienda,#herreria) .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
-:is(#tab,#tienda,#herreria) .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
-:is(#tab,#tienda,#herreria) .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
-:is(#tab,#tienda,#herreria) .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
-:is(#tab,#tienda,#herreria) .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
-:is(#tab,#tienda,#herreria) .abN.no>span{color:rgba(230,233,242,.45)}
-:is(#tab,#tienda,#herreria) .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
-:is(#tab,#tienda,#herreria) .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
-:is(#tab,#tienda,#herreria) .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
-:is(#tab,#tienda,#herreria) .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
-:is(#tab,#tienda,#herreria) .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-:is(#tab,#tienda,#herreria) .hjU .abFi h3{white-space:normal;line-height:1.25}
-:is(#tab,#tienda,#herreria) .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
-:is(#tab,#tienda,#herreria) .abFi .hjSub{white-space:normal}
-:is(#tab,#tienda,#herreria) .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
-:is(#tab,#tienda,#herreria) .abPide{font-size:13.5px!important;color:var(--ink2)}
-:is(#tab,#tienda,#herreria) .abPide b.ok{color:var(--ver)}:is(#tab,#tienda,#herreria) .abPide b.falta{color:var(--rub)}
-:is(#tab,#tienda,#herreria) .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
-:is(#tab,#tienda,#herreria) .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
-:is(#tab,#tienda,#herreria) .abAcc .hjBtn{margin:0;flex:1 1 100%}
-:is(#tab,#tienda,#herreria) .abAcc p{flex:1 1 100%}
-:is(#tab,#tienda,#herreria) .abAcc .hjTin{align-self:center}
-:is(#tab,#tienda,#herreria) .hjU .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
-:is(#tab,#tienda,#herreria) .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
-:is(#tab,#tienda,#herreria) .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#tab,#tienda,#herreria) .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
-:is(#tab,#tienda,#herreria) .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}:is(#tab,#tienda,#herreria) .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
-:is(#tab,#tienda,#herreria) .hjU .abTc.fuera b{background:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abArb{display:flex;gap:4px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abLien{position:relative;height:100%;min-height:318px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>u>em{position:relative;font-style:normal}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.on>u{color:#0b0d14}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN.no>span{color:rgba(230,233,242,.45)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abFi h3{white-space:normal;line-height:1.25}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abFi .hjSub{white-space:normal}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abPide{font-size:13.5px!important;color:var(--ink2)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abPide b.ok{color:var(--ver)}:is(#tab,#tienda,#herreria,#hc,#filo) .abPide b.falta{color:var(--rub)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abAcc .hjBtn{margin:0;flex:1 1 100%}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abAcc p{flex:1 1 100%}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abAcc .hjTin{align-self:center}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
+:is(#tab,#tienda,#herreria,#hc,#filo) .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}:is(#tab,#tienda,#herreria,#hc,#filo) .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
+:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abTc.fuera b{background:var(--rub)}
 
 /* pantallas estrechas o bajas: el mismo reparto, más apretado */
-@media (max-width:780px){:is(#tab,#tienda,#herreria) .abRiel{width:126px;padding-left:8px;padding-right:6px}:is(#tab,#tienda,#herreria) .hjU .abArb button{letter-spacing:0;padding:0}:is(#tab,#tienda,#herreria) .abCielo{left:126px;right:236px}:is(#tab,#tienda,#herreria) .abMas{right:236px}:is(#tab,#tienda,#herreria) .abFi{width:222px}:is(#tab,#tienda,#herreria) .hjEq{gap:0 10px;padding:10px 10px 10px 12px}:is(#tab,#tienda,#herreria) .hjEq>section.hjB{padding:0 9px}}
-@media (max-height:340px){:is(#tab,#tienda,#herreria) .hjP{inset:5px 6px 6px}:is(#tab,#tienda,#herreria) .hjEq,:is(#tab,#tienda,#herreria) .hjHis{padding-top:8px;padding-bottom:8px}:is(#tab,#tienda,#herreria) .hjBu{width:48px;height:48px}:is(#tab,#tienda,#herreria) .hjSt{min-height:23px}}
+@media (max-width:780px){:is(#tab,#tienda,#herreria,#hc,#filo) .abRiel{width:126px;padding-left:8px;padding-right:6px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjU .abArb button{letter-spacing:0;padding:0}:is(#tab,#tienda,#herreria,#hc,#filo) .abCielo{left:126px;right:236px}:is(#tab,#tienda,#herreria,#hc,#filo) .abMas{right:236px}:is(#tab,#tienda,#herreria,#hc,#filo) .abFi{width:222px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq{gap:0 10px;padding:10px 10px 10px 12px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq>section.hjB{padding:0 9px}}
+@media (max-height:340px){:is(#tab,#tienda,#herreria,#hc,#filo) .hjP{inset:5px 6px 6px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjEq,:is(#tab,#tienda,#herreria,#hc,#filo) .hjHis{padding-top:8px;padding-bottom:8px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjBu{width:48px;height:48px}:is(#tab,#tienda,#herreria,#hc,#filo) .hjSt{min-height:23px}}
 /* la hoja abierta: los avisos de la Posada no tapan sus botones, y lo de la sala se aparta */
 #tab.sel .tbParty,#tab.sel .tbCta{display:none}
 #tab.sel .tbToast{z-index:9;top:auto!important;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px)!important;left:12px!important;right:auto!important;transform:translateY(10px)!important;max-width:min(46%,420px)!important}
@@ -2407,7 +2349,7 @@ html{scrollbar-gutter:auto}
 
 /* 2026-12-27 (rendimiento en teléfonos): los velos desenfocados cuestan mucho en un móvil (hay que desenfocar la pantalla entera cada vez que algo
    se mueve debajo, y las láminas tienen fuegos que laten) y sobre un velo ya oscuro casi no se notan: con el dedo, sin desenfoque */
-@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,#hc .veil,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (pointer:coarse){#tienda .tdCat,#herreria .hrCat,.mnVelo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
 /* ---------- REPASO DEL RESPONSIVE (2026-12-27, a petición de Nacho; se midieron 33 pantallas en 19 tamaños) ---------- */
 @media (max-height:520px){
@@ -3729,30 +3671,6 @@ function statsFor(t,c){
   return{cal:v(t.cal,m.cal),def:t.def,fue:v(6,m.fue),des:v(6,m.des),vol:v(6,m.vol),hp:t.tough,pod:m.pod};
 }
 
-/* ---------- texturas pintadas en lienzo (una sola vez) ---------- */
-let TEX=false;
-function tex(w,h,base,blots,seed,grain,vig){
-  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
-  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  g.fillStyle=base;g.fillRect(0,0,w,h);
-  blots.forEach(([rgb,a,n,min,max])=>{for(let i=0;i<n;i++){const x=r()*w,y=r()*h,rad=(min+r()*(max-min))*w,gr=g.createRadialGradient(x,y,0,x,y,rad);
-    gr.addColorStop(0,`rgba(${rgb},${a*(.4+r()*.6)})`);gr.addColorStop(.7,`rgba(${rgb},${a*.3*r()})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(0,0,w,h)}});
-  const id=g.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*grain;d[i]+=n;d[i+1]+=n;d[i+2]+=n*.9}g.putImageData(id,0,0);
-  if(vig){const gr=g.createRadialGradient(w/2,h/2,w*.3,w/2,h/2,w*.75);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,vig);g.fillStyle=gr;g.fillRect(0,0,w,h)}
-  return `url(${c.toDataURL("image/jpeg",.86)})`;
-}
-const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-function textures(){
-  if(TEX)return;TEX=true;
-  const S=ROOT.style,ink="#4b3a24";
-  try{
-    S.setProperty("--hc-paper",tex(900,900,"#ead9b4",[["150,100,45",.16,22,.04,.22],["120,80,40",.12,40,.005,.02],["255,248,225",.25,10,.1,.3]],11,16,"rgba(120,75,30,.35)"));
-    S.setProperty("--hc-paper2",tex(700,900,"#e4cfa4",[["150,95,40",.18,18,.05,.25],["110,70,30",.14,50,.004,.018]],29,18,"rgba(110,65,25,.42)"));
-    S.setProperty("--hc-desk",tex(1000,600,"#0e1322",[["45,66,104",.32,16,.1,.35],["0,0,0",.4,12,.1,.3],["90,70,50",.12,6,.08,.2]],3,10,"rgba(0,0,0,.6)"));
-  }catch(e){}
-  S.setProperty("--hc-arrow",svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 20"><path d="M2 11 C14 8 26 12 40 9" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M33 3 L41 9 L33 16" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`));
-}
-
 /* ================= LOS DOCE HÉROES (2026-12-09, decisión de Nacho; se llamaron «los diez» hasta que llegaron el bardo y el guerrero) =================
    El creador ya no mezcla razas y clases: se alista a uno de los diez héroes que dibujó Nacho, con raza, clase y armas fijas.
    Bardo (Cuervo bardo) y Guerrero (Forjado guerrero) llegaron el mismo día («sprites ultimos.zip»): ya son doce, uno por clase.
@@ -3808,50 +3726,54 @@ const vida=h=>VIDA[h.cls]||9;
 const alistado=id=>HS.some(x=>x&&x.fig===id);
 
 /* ---------- estado ---------- */
-const W0=1360,H0=800;
-let SCALE=1;
-const ST={open:false,sel:null,name:"",sug:"",zoom:false,sealed:null};
+/* ALISTAR EN DOS PASOS (2026-12-28, paso 4 bis del pueblo; Nacho lo eligió en la maqueta «El pueblo, en el teléfono»).
+   Antes era una hoja doble de 1360 × 800 que se encogía entera: en un teléfono, doce retratos de 30 px y la letra a 5.
+   PASO 1 · ELIGE: los doce a la vez, pintados y con su papel en combate. PASO 2 · FIRMA: el elegido en grande y su hoja, con sitio para el
+   nombre, sus cifras y cómo pega de cerca y de lejos. Arriba, una barra como la del pueblo (el creador va por encima de todo y también se abre
+   desde el estreno, donde no hay barra): por dónde se vuelve, los dos pasos y cuántos sois. Se dibuja en píxeles de teléfono y TAB.escala lo agranda. */
+const ST={open:false,paso:1,sel:null,name:"",sug:"",sealed:null};
 const cur=()=>DZ[ST.sel]||null;
 const sugiere=h=>{const L=h.nombres.filter(n=>n!==ST.sug&&!HS.some(x=>x&&x.name===n));return rnd(L.length?L:h.nombres)};
 
 /* ---------- glifos ---------- */
-const XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 C10 10 14 14 19 19 M19 5 C14 10 10 14 5 19"/></svg>';
-const QUILL='<svg class="quill" viewBox="0 0 230 60" aria-hidden="true"><path d="M6 52 C60 40 140 14 226 6 C180 22 120 42 40 52 Z" fill="#e8dcc0" opacity=".9"/><path d="M6 52 L226 6" stroke="#6b5a3e" stroke-width="1.2"/><path d="M40 50 C60 44 70 44 90 40 M70 44 C90 36 110 34 130 28 M110 36 C130 28 150 24 170 18" stroke="#b9a882" stroke-width=".8" fill="none"/></svg>';
+const FLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const DADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 L12 3.5 L19.5 7.5 L19.5 16.5 L12 20.5 L4.5 16.5 Z"/><path d="M4.5 7.5 L12 11.5 L19.5 7.5 M12 11.5 L12 20.5"/><circle cx="12" cy="7.4" r=".9"/><circle cx="8" cy="12.6" r=".9"/><circle cx="8.6" cy="16.2" r=".9"/><circle cx="15.8" cy="12.6" r=".9"/><circle cx="15.2" cy="16.2" r=".9"/></svg>';
+const defDe=h=>{try{return RTC.defBase({prof:h.cls})}catch(e){return 0}};
+const barra=(n,v,tope)=>`<div class="hjSt"><span>${n}</span><u><i style="left:0;width:${Math.max(0,Math.min(100,v/tope*100)).toFixed(1)}%"></i></u><b>${v}</b></div>`;
 
-/* ---------- pliego: las doce cartas (una por clase) ---------- */
-function cartas(){
-  return `<div class="dz-rej">${DIEZ.map(h=>{const ya=alistado(h.id);
-    return `<button type="button" class="dz-c${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}" aria-pressed="${ST.sel===h.id}">
-     <span class="bu"><img src="${LAMD+h.id}-busto.png" alt=""></span><span class="tx"><b>${esc(h.n)}</b><small>${esc(h.raza)} · ${esc(h.cls)}</small><i>${ya?"Ya alistado":esc(h.rol)}</i></span></button>`}).join("")}</div>`;
-}
-
-/* ---------- contrato: la ficha del elegido ---------- */
-function ficha(){
-  const h=cur();if(!h)return `<p class="note emp">Elige a uno de los héroes del pliego.</p>`;
-  const ya=alistado(h.id),lleno=HS.length>=HF_MAX;
-  const arma=(a,dist)=>`<dd>${esc(a[0])}<small>${esc(a[2])}</small></dd>`;
-  return `<div class="dz-lam"><button type="button" class="lm" data-act="zoom" aria-label="Ver la lámina entera"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"></button>
-    <div class="dz-mov"><span>Así se mueve</span><canvas width="300" height="150"></canvas></div></div>
-   <div class="dz-dat">
-    <div class="nm"><label for="hname">Nombre</label><div class="hrow"><input id="hname" autocomplete="off" maxlength="28" value="${esc(ST.name)}" placeholder="${esc(ST.sug)}"><button type="button" class="hdice" data-act="dado" title="Otro nombre" aria-label="Sugerir otro nombre">${DADO}</button></div></div>
-    <h2>${esc(h.n)}</h2><p class="sub">${esc(h.raza)} · ${esc(h.cls)}</p><p class="lema">${esc(h.lema)}</p>
-    <dl class="dz-dl"><dt>Vida</dt><dd><span class="vd">${vida(h)*10}</span></dd>
-     <dt>Cuerpo a cuerpo</dt>${arma(h.cu)}<dt>A distancia</dt>${arma(h.di)}
-     <dt>Papel</dt><dd>${esc(h.rol)}</dd></dl>
-    ${ya?`<p class="aviso">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="aviso">La compañía está completa: cinco héroes.</p>`:""}
-   </div>
-   <button class="btn hseal" type="button" data-act="alista" ${ya||lleno?"disabled":""}><span>Alistar</span></button>`;
-}
-function deco(){return `<div class="deco" aria-hidden="true"><div class="ink"></div><div class="pl"></div><div class="main"></div><div class="hdr"><span>Hoja de alistamiento</span><span>·</span><span>Varek's Hold</span></div>${QUILL}</div>`}
+/* ---------- la barra: por dónde se vuelve, los dos pasos y la compañía ---------- */
+function barraHTML(){const n=HS.length,sel=!!cur();
+  return `<button type="button" class="alVuelve" data-act="atras" aria-label="${ST.paso===2&&!ST.sealed?"Volver a los doce héroes":"Cerrar y volver"}"><p>${FLE}${ST.paso===2&&!ST.sealed?"Los doce":esc(OPX.volver||"Volver")}</p><h1>Nuevo héroe</h1></button>
+   <div class="alPasos" role="tablist" aria-label="Pasos"><button type="button" role="tab" data-act="paso" data-p="1" aria-selected="${ST.paso===1}">1 · Elige</button><button type="button" role="tab" data-act="paso" data-p="2" aria-selected="${ST.paso===2}"${sel&&!ST.sealed?"":" disabled"}>2 · Firma</button></div>
+   <span class="alHueco"></span><div class="alCia" aria-label="La compañía: ${n} de ${HF_MAX}">${Array.from({length:HF_MAX},(x,i)=>`<i class="${i<n?"si":""}"></i>`).join("")}<span>La compañía · ${n} de ${HF_MAX}</span></div>`}
+/* ---------- paso 1: los doce ---------- */
+function doce(){
+  return `<div class="alDoce" role="list">${DIEZ.map(h=>{const ya=alistado(h.id);
+    return `<button type="button" role="listitem" class="alC${ST.sel===h.id?" sel":""}${ya?" ya":""}" data-act="elige" data-id="${h.id}"${ya?" disabled":""} aria-label="${esc(h.n)}. ${ya?"Ya alistado":esc(h.rol)}">
+     <img src="${LAMD+h.id}.png" alt="" loading="lazy"><span><b>${esc(h.n)}</b><i>${esc(h.rol)}</i></span>${ya?`<em>Ya alistado</em>`:""}</button>`}).join("")}</div>`}
+/* ---------- paso 2: el elegido y su hoja ---------- */
+function firma(){
+  const h=cur();if(!h)return doce();const ya=alistado(h.id),lleno=HS.length>=HF_MAX,nom=(ST.name||"").trim()||ST.sug;
+  const arma=(t,a)=>a&&a[0]?`<i>${t}</i><span>${esc(a[0])}<small>${esc(a[2]||"")}</small></span>`:"";
+  return `<div class="alFig"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><span class="alRol">${esc(h.rol)}</span></div>
+   <section class="alHoja" aria-label="Hoja de alistamiento"><div class="alHc">
+    <h3><label for="hname">Hoja de alistamiento · su nombre</label></h3>
+    <div class="alNom"><input id="hname" autocomplete="off" maxlength="28" value="${esc(ST.name)}" placeholder="${esc(ST.sug)}" enterkeyhint="done"><button type="button" class="alDado" data-act="dado" aria-label="Sugerir otro nombre">${DADO}</button></div>
+    <div class="alCab"><div><div class="alClase">${esc(h.n)}</div><p class="alLema">${esc(h.lema)}</p></div>
+     <div class="dz-mov"><canvas width="300" height="150" role="img" aria-label="Así se mueve en combate"></canvas><span>Así se mueve</span></div></div>
+    <div class="alDos"><div>${barra("Vida",vida(h)*10,200)}${barra("Defensa",defDe(h),14)}</div>
+     <div class="alArmas">${arma("De cerca",h.cu)}${arma("De lejos",h.di)}</div></div>
+    ${ya?`<p class="hjReq bad">Ya está en tu compañía: solo puede haber uno de cada.</p>`:lleno?`<p class="hjReq bad">La compañía está completa: cinco héroes.</p>`:""}</div>
+    <div class="alPie"><button type="button" class="hjTin" data-act="atras"><span>Otro héroe</span></button><button type="button" class="hjBtn" data-act="alista" ${ya||lleno?"disabled":""}>Alistar a <span id="alQuien">${esc(nom)}</span></button></div></section>`}
+function sellado(){const h=ST.sealed;return `<section class="alSello" role="dialog" aria-label="Héroe alistado"><img src="img/ficha/sello-lacre.png" alt=""><h3>Inscrito en el registro</h3><div class="alClase">${esc(h.n)}</div><p class="alLema">${esc(h.d)}</p>
+   <button type="button" class="hjBtn" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></section>`}
 function render(){
-  const w=$("#win");if(!w)return;
-  w.innerHTML=deco()+`<div class="dz-pl"><small class="kick">Nuevo héroe</small><h1>Elige a tu héroe</h1>${cartas()}</div><div class="dz-hoja" id="dzHoja">${ficha()}</div>
-   <button class="xb" type="button" data-act="close" aria-label="Cerrar">${XSVG}</button>`+(ST.zoom?zoomHTML():"")+(ST.sealed?sealHTML():"");
-  mueve();
+  const w=$("#win");if(!w)return;const a=document.activeElement,foco=a&&a.id==="hname";
+  $(".alBar").innerHTML=barraHTML();
+  w.className="alIn hjU"+(ST.sealed?" sellado":ST.paso===2?" firma":" elige");
+  w.innerHTML=ST.sealed?sellado():ST.paso===2?firma():doce();
+  fit();mueve();if(foco){const i=$("#hname");if(i)i.focus({preventScroll:true})}
 }
-function zoomHTML(){const h=cur();return h?`<div class="zoom" data-act="unzoom" role="dialog" aria-label="Lámina del héroe"><div class="fr"><img src="${LAMD+h.id}.png" alt="${esc(h.n)}"><button class="xb" type="button" data-act="unzoom" aria-label="Cerrar la lámina">${XSVG}</button></div></div>`:""}
-function sealHTML(){const h=ST.sealed;return `<div class="sealed" role="dialog" aria-label="Héroe alistado"><div class="card"><div class="wax"></div><small>Inscrito en el registro</small><h2>${esc(h.n)}</h2><p>${esc(h.d)}</p><button type="button" data-act="close">${esc(OPX.boton||"Volver a la Posada")}</button></div></div>`}
 
 /* ---------- «Así se mueve»: la figura del motor en pequeño, encadenando sus acciones (reposo, golpe, disparo, carrera) ----------
    Lee la hoja del motor (img/rt/heroes/<id>.png; disposición en tools/heroes-hojas.py) y los datos de disparo de RTP.FIG. */
@@ -3880,26 +3802,20 @@ function mueve(){cancelAnimationFrame(RAF);const cv=$(".dz-mov canvas"),h=cur();
   RAF=requestAnimationFrame(paso);
 }
 
-/* ---------- escala del escenario ---------- */
-function fit(){
-  const f=$("#hcfit"),w=$("#win");if(!f||!w)return;
-  const aw=Math.max(200,innerWidth-24),ah=Math.max(200,innerHeight-24);
-  SCALE=Math.min(aw/W0,ah/H0,1.25);
-  f.style.width=W0*SCALE+"px";f.style.height=H0*SCALE+"px";
-  w.style.transform=`scale(${SCALE})`;
-}
+/* ---------- la hoja llena el hueco que deja la barra; en pantallas grandes se agranda (TAB.escala) ---------- */
+function fit(){const z=$(".alZona"),w=$("#win");if(!z||!w)return;try{TAB.escala(z,w,340)}catch(e){w.style.width="100%";w.style.height="100%"}}
 
 /* ================= ventana ================= */
 function openWin(){
-  textures();ST.open=true;
-  ROOT.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hcDeckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="veil" id="veil"></div><div class="hcfit" id="hcfit"><div class="stage dz" id="win" role="dialog" aria-modal="true" aria-label="Alistar a un héroe"></div></div>`;
+  ST.open=true;
+  ROOT.innerHTML=`<div class="alFondo" aria-hidden="true"></div><header class="alBar"></header><div class="alZona"><div id="win" role="dialog" aria-modal="true" aria-label="Alistar a un héroe"></div></div>`;
   ROOT.hidden=false;document.body.style.overflow="hidden";
-  render();fit();
-  const x=$(".xb");if(x)x.focus({preventScroll:true});
+  render();
+  const x=$(".alC:not([disabled])")||$(".alVuelve");if(x)x.focus({preventScroll:true});
 }
 /* OPX (2026-12-27, el estreno): quien abre el creador puede cambiar el botón de «alistado» y enterarse del héroe al cerrar (estreno.js) */
 let OPX={};
-function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.zoom=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
+function closeWin(){cancelAnimationFrame(RAF);const s=ST.sealed,f=OPX.alAlistar;ST.open=false;ST.sealed=null;ROOT.hidden=true;ROOT.innerHTML="";document.body.style.overflow="";
   OPX={};if(s&&s.h&&f)try{f(s.h)}catch(e){console.error(e)}}
 addEventListener("resize",()=>{if(ST.open)fit()});
 
@@ -3920,11 +3836,12 @@ function buildHero(h,nombre){
 /* ---------- acciones ---------- */
 const ACT={
   close:closeWin,
-  elige(b){const id=b.dataset.id;if(!DZ[id]||ST.sel===id)return;ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id]);
-    const s=$("#dzHoja");if(s){s.innerHTML=ficha();mueve()}$$(".dz-c[data-id]").forEach(x=>{const on=x.dataset.id===id;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)})},
-  dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug;i.focus()}},
-  zoom(){ST.zoom=true;render()},
-  unzoom(){ST.zoom=false;render()},
+  /* la flecha de la barra y «Otro héroe»: del paso 2 se vuelve a los doce; del paso 1 (o ya alistado), se cierra */
+  atras(){if(ST.paso===2&&!ST.sealed){ST.paso=1;render();const b=$(`.alC[data-id="${ST.sel}"]`);if(b)b.focus({preventScroll:true})}else closeWin()},
+  paso(b){const n=+b.dataset.p;if(n===ST.paso||ST.sealed||(n===2&&!cur()))return;ST.paso=n;render()},
+  elige(b){const id=b.dataset.id;if(!DZ[id]||alistado(id))return;if(ST.sel!==id){ST.sel=id;ST.name="";ST.sug=sugiere(DZ[id])}ST.paso=2;render();
+    const bt=$('[data-act="alista"]');if(bt)bt.focus({preventScroll:true})},
+  dado(){const h=cur();if(!h)return;ST.sug=sugiere(h);ST.name="";const i=$("#hname");if(i){i.value="";i.placeholder=ST.sug}const q=$("#alQuien");if(q)q.textContent=ST.sug},
   alista(){
     const h=cur();if(!h||alistado(h.id))return;
     if(HS.length>=HF_MAX){closeWin();return}   /* compañía llena: cinco asientos en la Taberna */
@@ -3932,25 +3849,24 @@ const ACT={
     HS.push(hero);hfSave();
     if(typeof TAB!=="undefined")TAB.paint();
     typeof SON!=="undefined"&&SON.ui("sello");ST.sealed={n:hero.name,h:hero,d:`${h.n}. ${OPX.nota||"Ya tiene su asiento en la Posada."}`};
-    render();const bt=$(".sealed button");if(bt)bt.focus({preventScroll:true});
+    render();const bt=$(".alSello button");if(bt)bt.focus({preventScroll:true});
   }
 };
 ROOT.addEventListener("click",e=>{
   const t=e.target;
-  if(t.id==="veil"){closeWin();return}
   const b=t.closest("[data-act]");
   if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b);
 });
-ROOT.addEventListener("input",e=>{if(e.target.id==="hname")ST.name=e.target.value});
+ROOT.addEventListener("input",e=>{if(e.target.id==="hname"){ST.name=e.target.value;const q=$("#alQuien");if(q)q.textContent=(ST.name||"").trim()||ST.sug}});
+ROOT.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="hname"){e.preventDefault();ACT.alista()}});
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||!ST.open)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(ST.zoom){ST.zoom=false;render()}else closeWin();
+  ACT.atras();
 },true);
 function open(op){
   OPX=op||{};
-  const libre=DIEZ.find(h=>!alistado(h.id))||DIEZ[0];
-  Object.assign(ST,{sel:libre.id,name:"",sug:"",zoom:false,sealed:null});ST.sug=sugiere(libre);
+  Object.assign(ST,{paso:1,sel:null,name:"",sug:"",sealed:null});if(!OPX.volver)OPX.volver=typeof VIEW!=="undefined"&&VIEW==="tab"?"La Posada":"Volver";
   openWin();
 }
 /* full(h): lámina completa del héroe (uno de los doce, h.fig) para la Taberna y las vistas grandes; "" si no tiene. */
@@ -5896,78 +5812,81 @@ ${Z.map((z,i)=>`<g data-z="${i}"><image href="${src}" width="${W0}" height="${H0
 ${Z.map((z,i)=>z.lab&&`<div class="fiLab" data-l="${i}" style="left:${z.lab[0]}px;top:${z.lab[1]}px" aria-hidden="true"><b>${z.n}</b><i>${z.t}</i></div>`).filter(Boolean).join("")}</div>
 <div class="fiVig" aria-hidden="true"></div>
 <div class="fiBoc" aria-live="polite"><span class="fiBocN">${sg("filo")}<span class="fiBocQuien"></span></span><span class="fiBocQ"></span></div>
-<div class="fiTab" role="dialog" aria-label="Tablón de encargos del Filo" aria-hidden="true"><div class="fiTabF" data-fi="cierra"></div>
- <div class="fiTs"><div class="fiTabla"></div><aside class="fiLado"></aside></div></div>
+<div class="fiTab" role="dialog" aria-label="Tablón de encargos del Filo" aria-hidden="true"><div class="fbIn hjU"></div></div>
 <button class="fiBack" type="button" data-fi="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>El Pie del Muro</span></button>`}
 /* La lámina cubre la pantalla sin recortar la franja VIS (del tablón al soldado); el tablón ampliado cabe entero. */
 function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".fiStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const Hf=H+M.top+M.pie,st=Math.min(W/W0,Hf/H0)*.985;   /* el tablón tapa la barra y la cinta: usa el alto entero */q(".fiTs").style.transform=`translate(${((W-W0*st)/2).toFixed(1)}px,${((Hf-H0*st)/2).toFixed(1)}px) scale(${st.toFixed(4)})`}
+ if(abierto)try{TAB.escala(q(".fiTab"),q(".fbIn"),296)}catch(e){}}   /* el tablón, en píxeles de teléfono entre la barra y la cinta, y agrandado en pantallas mayores */
 function hot(i){const E=el();E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".fiLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 function di(h,n,c){const b=q(".fiBoc"),t=q(".fiBocQ");clearInterval(typ);b.classList.add("on");
  q(".fiBocQuien").innerHTML=`${n}<small>· ${c}</small>`;
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length],VOZ,CARGO);
-/* ---------- tablón ---------- */
+/* ---------- EL TABLÓN SE ACERCA (2026-12-28, paso 4 bis del pueblo; Nacho lo eligió en la maqueta «El pueblo, en el teléfono») ----------
+   Antes era una lámina de 1792 × 768 (ocho pergaminos y una hoja de lectura al lado) que se encogía entera: en un teléfono, letra de 5 px.
+   Ahora sigue siendo un tablón, pero escrito para leerse: ocho papeles con el título, quién lo clava, el peligro y la paga. Al tocar uno,
+   se acerca y se lee entero, con su botón para arrancarlo. La barra dice cuántos encargos lleváis y, con un aviso cerca, pasa al anterior
+   y al siguiente. Se dibuja en píxeles de teléfono (844 × 296 de hueco) y TAB.escala lo agranda. Las reglas (tres a la vez, los que no casan,
+   la caducidad, el escalafón) son las de siempre. */
 const mt=(k,n)=>`<span class="fiMt" title="${n} ${MN[k][n>1?1:0]}">${MI[k]}${n}</span>`;
 const paga=e=>`<span class="fiMt" title="${e.oro} de oro">${COIN}${e.oro}</span>`+Object.keys(e.m).map(k=>mt(k,e.m[k])).join("");
 const cal=e=>`<span class="fiCal" title="Peligro ${e.pel} de 3" aria-label="Peligro ${e.pel} de 3">${"☠︎".repeat(e.pel)}</span>`;
 const sello=e=>e.gr?sg(e.gr,"g-"+e.gr):sg(e.sg);
-/* ocho clavos: dos pares a cada lado del farol, que cuelga en medio */
-const POS=[[168,96,-2.4],[382,104,1.6],[672,100,-1.2],[884,92,2.2],[172,392,1.5],[386,398,-2],[668,388,1.8],[880,396,-1.4]];
-function pinta(){carga();const T=q(".fiTabla");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
- T.innerHTML=S.tab.map((x,i)=>{const[px,py,r]=POS[i];if(!x)return`<i class="fiClavo" style="left:${px+92}px;top:${py+6}px" aria-hidden="true"></i>`;
-  const e=porId(x.id),tom=S.tom.includes(e.id);
-  return`<button class="fiNota p-${e.pap}${e.let?" l-"+e.let:""}${tom?" tom j"+(i%3+1):""}" type="button" data-fi="nota" data-id="${e.id}" style="left:${px}px;top:${py}px;--r:${r}deg" aria-pressed="${sel===e.id}" aria-label="${esc(e.t)}, de ${esc(e.de)}${tom?" (arrancado: lo lleváis vosotros)":""}">
-   <span class="fiPap" aria-hidden="true"></span><span class="fiNc">${sello(e)}${e.busca?`<span class="fiSil">${SIL}</span>`:""}<b class="fiNt">${esc(e.t)}</b><span class="fiNd">${esc(e.busca||e.de)}</span>
-   ${e.gr?`<span class="fiGr g-${e.gr}">Escalafón · ${GRN[e.gr]}</span>`:""}${cal(e)}<span class="fiPg">${paga(e)}</span>${e.gr||e.anon?`<img class="fiLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</span></button>`}).join("")
-  +`<p class="fiPie">El tablón se renueva al volver de cada misión.</p>`;
- lado()}
-function lado(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);
- let h=`<div class="fiTira"><span><b>Encargos en curso</b>${[0,1,2].map(i=>`<i class="fiPip${i<S.tom.length?" on":""}"></i>`).join("")}</span>
-  <span class="fiEsc"><b>Escalafón</b>${["filo","muro","mercado"].map(k=>`<span class="g-${k}" title="Puntos en el escalafón de ${GR[k]}">${sg(k)}${GRN[k]} <em>${S.esc[k]}</em></span>`).join("")}</span></div>`;
- if(e){const tom=S.tom.includes(e.id),et=[e.modo==="m"?"Se cumple durante una misión":"Escaramuza propia"];
-  if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
-  const b=tom?`<button class="fiArr dev" type="button" data-fi="dev">${CLAVO}<span>Volver a clavarlo</span></button>`
-   :S.tom.length>=MAXT?`<span class="fiArr no">Ya lleváis tres encargos</span>`
-   :choque(e.id)?`<span class="fiArr no fiChoca"><b>No casa con lo que lleváis</b>${esc(choque(e.id))}</span>`
-   :`<button class="fiArr" type="button" data-fi="arr"><img src="img/filo/lacre.png" alt=""><span>Arrancar del clavo</span></button>`;
-  h+=`<div class="fiHoja p-${e.pap}${e.let?" l-"+e.let:""}"><span class="fiPap" aria-hidden="true"></span><div class="fiHc">${sello(e)}<h3>${esc(e.t)}</h3><p class="fiHd">Encarga: ${esc(e.de)}, ${esc(e.rol)}</p>
-   <p class="fiCarta">${esc(e.tx)}</p><h5>Objetivo</h5><p class="fiOb">${esc(e.ob)}</p><div class="fiEt">${et.map(t=>`<span>${t}</span>`).join("")}</div>
-   <h5>Recompensa ${cal(e)}</h5><div class="fiHp"><span class="fiMt">${COIN}<b>${e.oro}</b>&nbsp;de oro</span>${Object.keys(e.m).map(k=>`<span class="fiMt">${MI[k]}<b>${e.m[k]}</b>&nbsp;${MN[k][e.m[k]>1?1:0]}</span>`).join("")}</div>
-   ${e.gr?`<p class="fiHg g-${e.gr}">${sg(e.gr)}<span><b>+${e.pt||1}</b> en el escalafón de ${GR[e.gr]}</span></p>`:""}
-   <div class="fiFin">${b}<span class="fiFirma">${e.anon?"—":esc(e.de)}</span></div></div></div>`}
- else h+=`<div class="fiInfo"><h3>El tablón del Filo</h3><p>Cualquiera de Varek's Hold puede clavar aquí un encargo. La compañía se queda su parte y el resto es para quien lo cumpla.</p>
-  <p>Pulsa un aviso para leerlo entero. Para aceptarlo, arráncalo del clavo: podéis llevar tres a la vez.</p>
-  <h4>Con qué se paga</h4><ul><li>${COIN}Oro</li><li>${MI.ling}Lingotes de hierro <i>· templar</i></li><li>${MI.ascua}Ascuas vivas <i>· temple alto y runas</i></li><li>${MI.esq}Esquirlas del Muro <i>· runas mayores</i></li></ul>
-  <h4>Encargos de gremio</h4><p class="fiGl">Los papeles con lacre rojo los clava ${["filo","muro","mercado"].map(k=>`<span class="g-${k}">${sg(k)}${GR[k]}</span>`).join(", ").replace(/, ([^,]*)$/," o $1")}. Además de pagar, suben vuestro puesto en su escalafón.</p>
-  ${S.tom.length?`<h4>En curso</h4><ul>${S.tom.map(id=>{const t=porId(id);return`<li class="cur"><button type="button" data-fi="ver" data-id="${id}">${esc(t.t)} <i>· ${esc(t.de)}</i></button></li>`}).join("")}</ul>`:""}</div>`;
- q(".fiLado").innerHTML=h}
-function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);pinta();const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");q(".fiBack span").textContent="Volver a la sala";fit();focus()}
-function cierra(){if(!abierto)return;abierto=false;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");q(".fiBack span").textContent="El Pie del Muro";const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
+const GIRO=[-1.6,1.2,-.8,1.8,1.1,-1.4,.7,-1.9];
+const enTabla=()=>S.tab.map(x=>x&&x.id).filter(Boolean);
+function barra(){if(typeof CAB==="undefined")return;if(!abierto){CAB.hoja(null);return}const n=S.tom.length,L=enTabla(),k=sel?L.indexOf(sel):-1;
+ CAB.hoja({vista:"filo",sub:sel?"Los avisos":"La sala",nombre:"El tablón",voz:sel?"Volver a los ocho avisos del tablón":"Dejar el tablón y volver a la sala del Filo",pes:[],
+  nota:`${[0,1,2].map(i=>`<i class="${i<n?"si":""}"></i>`).join("")}<span><small>Encargos en curso · </small>${n} de ${MAXT}</span>`,
+  ...(sel?{ant:k>0,sig:k>=0&&k<L.length-1,vozAnt:"Aviso anterior",vozSig:"Aviso siguiente"}:{}),
+  alVolver(){if(sel){sel=null;pinta()}else cierra()},alNav(d){const T=enTabla(),a=T.indexOf(sel)+d;if(a>=0&&a<T.length){sel=T[a];pinta()}}})}
+function papel(x,i){if(!x)return`<i class="fbClavo" aria-hidden="true"></i>`;const e=porId(x.id),tom=S.tom.includes(e.id);
+ return`<button class="fbP p-${e.pap}${e.let?" l-"+e.let:""}${tom?" tom":""}${sel===e.id?" on":""}" type="button" data-fi="nota" data-id="${e.id}"${sel?" disabled":""} style="--r:${GIRO[i%8]}deg" aria-label="${esc(e.t)}, de ${esc(e.de)}. Peligro ${e.pel} de 3. Paga ${e.oro} de oro${tom?". Arrancado: lo lleváis vosotros":""}">
+  ${sello(e)}<b>${esc(e.t)}</b><i>${esc(e.busca||e.de)}</i><u class="fbOb">${esc(e.ob)}</u><span class="fbPg">${cal(e)}${paga(e)}</span>${tom?`<em>Lo lleváis</em>`:""}${e.gr||e.anon?`<img class="fbLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</button>`}
+function cerca(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);if(!e||!x)return"";
+ const tom=S.tom.includes(e.id),ch=!tom&&choque(e.id),lleno=!tom&&S.tom.length>=MAXT,et=[e.modo==="m"?"Se cumple durante una misión":"Escaramuza propia"];
+ if(!tom)et.push(x.cad<=1?"Caduca tras la próxima misión":`Caduca en ${x.cad} misiones`);
+ const pg=`<span class="fiMt">${COIN}<b>${e.oro}</b> de oro</span>`+Object.keys(e.m).map(k=>`<span class="fiMt">${MI[k]}<b>${e.m[k]}</b> ${MN[k][e.m[k]>1?1:0]}</span>`).join("");
+ return`<section class="fbCerca p-${e.pap}${e.let?" l-"+e.let:""}" role="group" aria-label="Aviso: ${esc(e.t)}"><div class="fbCc">
+   <p class="fbK${e.gr?" g-"+e.gr:""}">${e.gr?"Encargo del "+GRN[e.gr]:e.anon?"Aviso sin firma":"Encargo de un vecino"} ${cal(e)}</p><h4>${esc(e.t)}</h4><p class="hjSub">${e.anon?esc(e.de)+": "+esc(e.rol):"Lo clava "+esc(e.de)+", "+esc(e.rol)}</p>
+   <p class="fbCarta">«${esc(e.tx)}»</p>
+   <p class="fbQue"><b>Qué pide</b>${esc(e.ob)}</p>
+   <p class="fbQue fbPaga"><b>Paga</b>${pg}${e.gr?`<span class="fbSube g-${e.gr}">y +${e.pt||1} en el escalafón del ${GRN[e.gr]}</span>`:""}</p>
+   <p class="fbEt">${et.map(t=>`<span>${t}</span>`).join("")}</p>
+   ${tom?`<p class="hjReq">Lo lleváis vosotros: se cumple en la próxima misión que lo permita.</p>`:lleno?`<p class="hjReq bad">Ya lleváis tres encargos: devolved uno al clavo para coger este.</p>`:ch?`<p class="hjReq bad">No casa con lo que lleváis: ${esc(ch)}</p>`:""}</div>
+  <div class="fbFin"><button type="button" class="hjTin" data-fi="deja"><span>${tom?"Seguir con él":"Dejarlo clavado"}</span></button>${tom?`<button type="button" class="hjBtn" data-fi="dev">Volver a clavarlo</button>`:`<button type="button" class="hjBtn" data-fi="arr"${lleno||ch?" disabled":""}>Arrancar el encargo</button>`}</div>
+  ${e.gr||e.anon?`<img class="fbLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</section>`}
+function pinta(){carga();const T=q(".fbIn");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
+ T.innerHTML=`<div class="fbTabla${sel?" lejos":""}"${sel?' data-fi="deja"':""}><div class="fbOcho">${S.tab.map(papel).join("")}</div>
+   <p class="fbPie"><span>El tablón se renueva al volver de cada misión. Podéis llevar tres encargos a la vez.</span><span class="fbEsc">Escalafón${["filo","muro","mercado"].map(k=>` · <b class="g-${k}">${GRN[k]} ${S.esc[k]}</b>`).join("")}</span></p></div>${cerca()}`;
+ barra();fit();
+ const f=sel?q('.fbCerca .hjBtn:not([disabled])')||q('.fbCerca .hjTin'):null;if(f)f.focus({preventScroll:true})}
+function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");pinta();const b=q(".fbP");if(b)b.focus({preventScroll:true})}
+function cierra(){if(!abierto)return;abierto=false;sel=null;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");barra();const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
 function act(k,b){
  if(k==="voz")habla();
  else if(k==="sol")di(RUMOR[rf++%RUMOR.length],"Soldado del Filo","fuera de servicio");
  else if(k==="tablon")abre();
  else if(k==="cierra")cierra();
  else if(k==="back"){if(abierto)cierra();else NAV("hub")}
- else if(k==="nota"||k==="ver"){const id=b.dataset.id;sel=sel===id&&k==="nota"?null:id;pinta()}
- else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)&&!choque(sel)){S.tom.push(sel);guarda();pinta()}
+ else if(k==="nota"){const id=b.dataset.id;sel=id;pinta()}
+ else if(k==="deja"){if(sel){const id=sel;sel=null;pinta();const p=q(`.fbP[data-id="${id}"]`);if(p)p.focus({preventScroll:true})}}
+ else if(k==="arr"&&sel&&S.tom.length<MAXT&&!S.tom.includes(sel)&&!choque(sel)){S.tom.push(sel);guarda();typeof SON!=="undefined"&&SON.ui("sello");pinta()}
  else if(k==="dev"&&sel){S.tom=S.tom.filter(x=>x!==sel);guarda();pinta()}}
 function focus(){const b=q(".fiBack");if(b)b.focus({preventScroll:true})}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
- E.addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b)act(b.dataset.fi,b)});
+ E.addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b&&!b.disabled)act(b.dataset.fi,b)});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".fiHit");hot(h?+h.dataset.i:-1)});
- E.addEventListener("keydown",e=>{const h=e.target.closest(".fiHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.fi,h)}else if(e.key==="Escape"&&abierto){e.stopPropagation();cierra()}});
+ E.addEventListener("keydown",e=>{const h=e.target.closest(".fiHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(h.dataset.fi,h)}else if(e.key==="Escape"&&abierto){e.stopPropagation();e.preventDefault();if(sel)act("deja");else cierra()}});
  q(".fiImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
  fit()}
 /* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
 const enMision=()=>{carga();const ok=typeof RTG!=="undefined"?RTG.compatibles(S.tom):S.tom;return ok.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
-return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}},
+return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}if(typeof CAB!=="undefined")CAB.hoja(null)},abierto:()=>abierto,
  show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();
 
@@ -14144,16 +14063,17 @@ function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mat
  const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="${esc(HJ.voz||"Cerrar la hoja de "+HJ.nombre+" y volver a la Posada")}"><p>${FL}${esc(HJ.sub||"La Posada")}</p><h1>${esc(HJ.nombre)}</h1></button>`
   :v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
   :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
- const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="${esc(HJ.heroe?"Secciones de "+HJ.nombre:"Hoja de "+HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
+ const tabs=HJ&&!(HJ.pes&&HJ.pes.length)?(HJ.nota?`<div class="ciaNota">${HJ.nota}</div>`:"")   /* sin pestañas: una nota (el tablón del Filo: cuántos encargos lleváis) */
+  :HJ?`<div class="ciaSalas" role="tablist" aria-label="${esc(HJ.heroe?"Secciones de "+HJ.nombre:"Hoja de "+HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
   :salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
   :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
  const quedaAviso=E.querySelector(".ciaAviso");
  E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
-${HJ&&!HJ.heroe?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
+${HJ&&!HJ.heroe&&HJ.ant!=null?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="${esc(HJ.vozAnt||"Héroe anterior")}"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="${esc(HJ.vozSig||"Héroe siguiente")}"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${(!HJ||HJ.heroe)&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+${(!HJ||HJ.heroe||HJ.ant==null)&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
  E.classList.toggle("mostr",!!(HJ&&HJ.heroe));if(quedaAviso)E.appendChild(quedaAviso)}
 /* ---------- la cinta ---------- */
 function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
