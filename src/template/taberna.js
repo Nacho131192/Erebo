@@ -96,7 +96,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>
-<div class="tbModal" aria-hidden="true"><div class="tbCard" role="dialog" aria-label="Hoja del héroe"></div></div>
+<div class="tbModal" aria-hidden="true"><div class="tbCard hjU" role="dialog" aria-label="Hoja del héroe"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
 /* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
@@ -127,7 +127,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
    Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles ({id,k}, claves de CONS, consumibles.js).
    Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5, o +6 con armadura de tier 5). Sin equipo de catálogo en las
    manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
-const FW=1320,FH=752,BAGN=20,BELTN=4;
+const FW=1320,FH=752,BAGN=typeof CIA!=="undefined"&&CIA.MOCH||20,BELTN=4;   /* 2026-12-28: la mochila es la de la compañía (compania.js): 30 casillas */
 const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"],["mano1","Mano principal","espada"],["mano2","Mano secundaria","escudo"],["anillo1","Anillo","anillo"],["anillo2","Anillo","anillo"]];
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
@@ -239,7 +239,7 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
   if(!ck.ok){dis=true;why=ck.errors[0]}else if(r.out.length>freeOf(h)+1){dis=true;why="No cabe en la mochila lo que se quita"}
   const dB=nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]),d0=dB+EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");   /* la Defensa del héroe entera: la suya más la del equipo */
   /* 2026-12-28: la comparación, con barras; en verde lo que gana y en rojo lo que pierde */
-  cmp=`<p class="hjCmpT">${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a un hueco libre"}</p>${cmpSt("Defensa",dec(d0),dec(dB+ck.def),TOPE.Defensa)}${wp?cmpSt("Ataque del arma",a0,a1,TOPE.AtqEq):""}`}
+  cmp=`<p class="hjCmpT">${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a un hueco libre"}</p>${cmpSt("Defensa",dec(d0),dec(dB+ck.def),TOPE.Defensa)}${wp?cmpSt("Ataque",a0,a1,TOPE.AtqEq):""}`}
  else{btn="—";dis=true;why=YA}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
@@ -300,7 +300,7 @@ const cabeza=h=>{const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0;
   ${hfKo(h)?`<span class="hjEst">Inconsciente</span>`:fueraH(h)?`<span class="hjEst">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar"}</span>`:""}`};
 const VACIO={colgante:"vacío",armadura:"sin armadura",mano1:"vacía",mano2:"vacía",anillo1:"vacío",anillo2:"vacío"};
 function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
- const orden=bag.slice(0,BAGN).map((c,j)=>j).sort((a,b)=>(bag[b]?1:0)-(bag[a]?1:0)||a-b);   /* lo que hay, delante; los huecos, detrás */
+ const orden=bag.map((c,j)=>j).sort((a,b)=>(bag[b]?1:0)-(bag[a]?1:0)||a-b);   /* lo que hay, delante; los huecos, detrás */
  return`<div class="hjP hjEq">
  <section class="hjA">${cabeza(h)}${todas?todasHtml(h):cinco(h)}
   <button type="button" class="hjTin" data-tb="todas" aria-expanded="${todas}"><span>${todas?"Solo lo que importa":"Todas las cifras"}</span></button>
@@ -312,7 +312,7 @@ function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel
   ${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0,im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph;
    return`<button type="button" class="hjHu${o.n?"":" va"}${isS("eq",s)?" on":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-pressed="${isS("eq",s)}" aria-label="${lab}: ${esc(o.n||(o.blk?"ocupada por un arma de dos manos":"sin nada"))}"><span class="ico${t?" t"+t:""}"><img src="${icon(im)}" alt=""></span><span><i>${lab}</i><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":VACIO[s]||"vacío"))}</b></span></button>`}).join("")}
  </section>
- <section class="hjC"><h3>Mochila <small>${bag.filter(Boolean).length} de ${BAGN}</small></h3>
+ <section class="hjC"><h3>Mochila <small>de la compañía · ${bag.filter(Boolean).length} de ${Math.max(BAGN,bag.length)}</small></h3>
   <div class="hjMoG">${orden.map(j=>{const c=bag[j];if(!c)return`<span class="hjMo va" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
    return`<button type="button" class="hjMo${t?" t"+t:""}${lk?" lock":""}${isS("bag",j)?" on":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-pressed="${isS("bag",j)}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
   <div class="hjD">${detail(h,E)}</div>
@@ -350,9 +350,21 @@ function repaint(){popK="";clearTimeout(popT);const E=el(),h=heroes()[cur],a=doc
  if(pes==="hab"){try{ARB.pon(C.querySelector(".hjHab"),h)}catch(e){}}
  if(key&&tenia){const f=C.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true})}}
 /* La hoja se dibuja en píxeles de teléfono (844 × 340 de hueco) y aquí se AGRANDA para pantallas mayores; nunca se encoge por debajo de 1. */
-function size(){const E=el();if(!E||cur<0)return;const M=E.querySelector(".tbModal"),C=M.querySelector(".tbCard"),W=M.clientWidth,H=M.clientHeight;if(!W||!H)return;
- const z=Math.max(1,Math.min(W/844,H/340,Math.max(1.5,Math.min(2.6,innerHeight/540))));
- C.style.width=(W/z).toFixed(1)+"px";C.style.height=(H/z).toFixed(1)+"px";C.style.transform=z>1.001?`scale(${z.toFixed(4)})`:"none"}
+/* escala(M,C,alto): C (dibujada en píxeles de teléfono) llena el hueco M. alto = el hueco de un teléfono de 390 de alto: 340 sin cinta, 296 con ella.
+   La usan también el mostrador del Mercado y la forja (tienda.js, herreria.js). */
+function escala(M,C,alto){const W=M.clientWidth,H=M.clientHeight;if(!W||!H)return 1;
+ const z=Math.max(1,Math.min(W/844,H/(alto||340),Math.max(1.5,Math.min(2.6,innerHeight/540))));
+ C.style.width=(W/z).toFixed(1)+"px";C.style.height=(H/z).toFixed(1)+"px";C.style.transform=z>1.001?`scale(${z.toFixed(4)})`:"none";return z}
+function size(){const E=el();if(!E||cur<0)return;const M=E.querySelector(".tbModal");escala(M,M.querySelector(".tbCard"),340)}
+/* LO QUE EL MOSTRADOR PREGUNTA A LA HOJA (2026-12-28): qué cambia en un héroe si se pone un objeto, y ponérselo recién comprado.
+   compara(h,n,dB): null si no es de equipar; si no, {ok, por, fuera:[lo que se quita], def:[antes,después], atq:[antes,después], arma}. dB = defBase(h), para no calcularla en cada fila */
+const defBase=h=>nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]);
+function compara(h,n,dB){const x=cat(n);if(!h||!x||x.c==="cons")return null;const E=eqOf(h),r=withItem(E,n),ck=EQ.check(h,r.N),b=dB==null?defBase(h):dB;
+ return{ok:ck.ok,por:ck.ok?"":ck.errors[0],fuera:r.out,def:[b+EQ.check(h,E).def,b+ck.def],atq:[atkOf(h,E),atkOf(h,r.N)],arma:x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma"),cat:x.c}}
+/* pon(h,n): se pone el objeto n que tiene en la mochila; lo que se quita vuelve a ella. Devuelve "" si lo ha hecho, o por qué no */
+function ponDeMochila(h,n){const b=bagOf(h),j=b.findIndex(c=>c&&c.n===n),x=cat(n);if(j<0||!x||x.c==="cons")return"No se puede equipar";
+ const r=withItem(eqOf(h),n),ck=EQ.check(h,r.N);if(!ck.ok)return ck.errors[0];if(r.out.length>freeOf(h)+1)return"No cabe en la mochila lo que se quita";
+ b[j]=null;EQ.equip(h,r.N);r.out.forEach(o=>putBag(h,o));return""}
 function open(i,p){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){delArm=false;fsel=null;todas=false}if(p)pes=p;cur=i;const E=el(),M=E.querySelector(".tbModal");
  E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  const ya=M.classList.contains("on");M.classList.add("on");M.setAttribute("aria-hidden","false");barraHoja();fit();repaint();
@@ -447,6 +459,6 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,escala,compara,defBase,pon:ponDeMochila,barraSt,cmpSt,TOPE,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
  cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();

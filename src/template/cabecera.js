@@ -10,6 +10,8 @@
    LA HOJA DEL HÉROE (2026-12-28, taberna.js): mientras está abierta, la barra es la suya: a la izquierda se vuelve a la Posada y va el nombre;
    en el sitio de las salas, sus tres pestañas; a la derecha, las flechas para pasar de un héroe a otro. En un teléfono, además, la cinta se
    esconde (decisión de Nacho): son 50 px de 390 que la hoja aprovecha para leer. CAB.hoja({nombre,pes,on,ant,sig,alVolver,alPes,alNav}) · CAB.hoja(null).
+   EL MOSTRADOR DEL MERCADO (2026-12-28, tienda.js y herreria.js) usa la misma barra: {vista:"tienda"|"herreria", sub (por dónde se vuelve), nombre,
+   pes (Armas · Armaduras · Amuletos · La forja), on, heroe:true (a la derecha sigue el héroe activo: para quién se compra y se forja)}. Ahí la cinta no se esconde.
    Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() · CAB.hoja(o) */
 const CAB=(()=>{
 const VISTAS=["hub","tab","tienda","bar","herreria","puerto","muro","filo"];
@@ -53,21 +55,21 @@ function aviso(t){if(!E)return;let p=E.querySelector(".ciaAviso");if(!p){p=docum
  p.textContent=t;requestAnimationFrame(()=>p.classList.add("on"));clearTimeout(tAv);tAv=setTimeout(()=>p.classList.remove("on"),3800)}
 function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mats=CIA.MAT.filter(k=>B.mat[k]>0);
  const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo(),salas=(S&&S.salas||[]).filter(x=>PUEBLO.abierto(P,x.llave));
- const HJ=hoja&&v==="tab"?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
- const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="Cerrar la hoja de ${esc(HJ.nombre)} y volver a la Posada"><p>${FL}La Posada</p><h1>${esc(HJ.nombre)}</h1></button>`
+ const HJ=hoja&&(hoja.vista||"tab")===v?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="${esc(HJ.voz||"Cerrar la hoja de "+HJ.nombre+" y volver a la Posada")}"><p>${FL}${esc(HJ.sub||"La Posada")}</p><h1>${esc(HJ.nombre)}</h1></button>`
   :v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
   :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
- const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="Hoja de ${esc(HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
+ const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="${esc(HJ.heroe?"Secciones de "+HJ.nombre:"Hoja de "+HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
   :salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
   :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
  const quedaAviso=E.querySelector(".ciaAviso");
  E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
-${HJ?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
+${HJ&&!HJ.heroe?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${!HJ&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
- if(quedaAviso)E.appendChild(quedaAviso)}
+${(!HJ||HJ.heroe)&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+ E.classList.toggle("mostr",!!(HJ&&HJ.heroe));if(quedaAviso)E.appendChild(quedaAviso)}
 /* ---------- la cinta ---------- */
 function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
  const L=PUEBLO.SITIOS.filter(s=>s.id!=="puerta"&&PUEBLO.abierto(P,s.llave)).concat(barcos()||v==="puerto"?[PUEBLO.PUERTO]:[]);
@@ -89,7 +91,7 @@ const BAJA=()=>{try{return matchMedia("(max-height:520px)").matches}catch(e){ret
 function marco(){const v=vista();if(!VISTAS.includes(v))return{top:0,pie:0};const b=BAJA(),R=document.getElementById(v),en=x=>x&&x.parentNode===R&&x.offsetHeight;
  return{top:en(E)||(b?44:56),pie:v==="hub"||(hoja&&v==="tab"&&b)?0:en(C)||(b?50:64)}}   /* con la hoja del héroe abierta en un teléfono no hay cinta */
 /* la hoja del héroe toma la barra (o la devuelve con null). Conserva el foco de la pestaña o la flecha pulsada */
-function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja);lista=bolsaA=false;if(!E)return;
+function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja&&(hoja.vista||"tab")==="tab");lista=bolsaA=false;if(!E)return;
  const a=document.activeElement,d=a&&E.contains(a)?a.dataset:null,sel=d&&d.cia?`[data-cia="${d.cia}"]${d.k?`[data-k="${d.k}"]`:""}${d.d?`[data-d="${d.d}"]`:""}`:"";pinta();
  if(sel){const f=E.querySelector(sel);if(f&&!f.disabled)f.focus({preventScroll:true});else{const g=E.querySelector('[data-cia="hvuelve"]');if(g)g.focus({preventScroll:true})}}}
 

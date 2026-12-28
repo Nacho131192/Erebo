@@ -313,5 +313,10 @@ const EQ=(()=>{
       const texto=own(D.reglas,base);if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,alDia,repasa,repasaHeroe,VIEJOS,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
+  /* 2026-12-28 (arreglo 3 del pueblo, lo que quedaba): el nombre PARA ENSEÑAR de una pieza forjada. Por dentro sigue llamándose
+     «Espada corta [III · temple 1]» (es su clave en el catálogo y en las partidas guardadas); se lee «Espada corta · fina, temple 1». */
+  const ROMN={I:1,II:2,III:3,IV:4,V:5};
+  function nombre(n){const m=/^(.*) \[(.+)\]$/.exec(String(n==null?"":n));if(!m)return String(n==null?"":n);
+    return m[1]+" · "+m[2].split(" · ").map(p=>ROMN[p]&&typeof CAL==="function"?CAL(ROMN[p]):p).join(", ")}
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,alDia,repasa,repasaHeroe,VIEJOS,nombre,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();

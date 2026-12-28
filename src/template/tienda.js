@@ -166,90 +166,95 @@ function resumen(o){if(!o.p)return"";
  for(const t of hfSplit(o.p)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))pa=m[1];else spe.push(t)}
  const ch=(k,v)=>`<span class="tdCh"><small>${k}</small>${esc(v)}</span>`;
  return`<span class="tdRes tdResA">${r?ch("",r):""}${ch("Ataque",a||"—")}${spe.length?`<em>${esc(spe.join(", "))}</em>`:""}</span>`}   /* la penetración, en la ficha; «cuerpo a cuerpo» ya lo dice el rótulo del grupo */
-function filas(){const s=SEC[sec],L=lista();
- if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
- const grp=(o,i)=>sec<=1&&!fil&&(i===0||L[i-1].f!==o.f)?`<div class="tdGrp" role="presentation">${s.f[o.f]}</div>`:"";
- return L.map((o,i)=>grp(o,i)+`<button class="tdFila" type="button" data-td="item" data-i="${i}"${o.vend?' data-vend="1"':""} aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}${o.t?`<b class="tdMt" aria-hidden="true">${ROM[o.t]}</b>`:""}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · ${CAL(o.t)}`:""}</i>${resumen(o)}</span><span class="tdPr">${o.vend?`<em class="tdVen">Vendido</em>`:`${precio(o)} oro`}</span></button>`).join("")}
+/* ===== EL MOSTRADOR (2026-12-28, paso 4 del pueblo; estilos en mostrador.css) =====
+   Lo que Nacho eligió sobre las maquetas: un mostrador con cuatro pestañas (Armas · Armaduras · Amuletos · La forja, en la barra de arriba:
+   CAB.hoja) en «lista y detalle». A la izquierda, el género del puesto, con lo que el héroe activo puede llevar delante y lo que no, al final y
+   apagado; cada fila dice si le mejora (verde) o le empeora (rojo). A la derecha, LO QUE CAMBIA en él (TAB.compara: Defensa y Ataque del arma, con
+   barras), sus reglas con todas las letras y, abajo a la derecha, el botón: «Comprar y equipar» de un toque (antes, doce entre dos sitios).
+   Para quién se compra lo dice la barra (el héroe activo); ya no hay desplegable. Sustituye al pliego de feria y la hoja clavada del 2026-12-02,
+   que en un teléfono se leían a 9 px. La forja es la cuarta pestaña: lleva a la Herrería, que tiene el mismo mostrador (herreria.js). */
+const PEST=[["arma","Armas"],["arm","Armaduras"],["amu","Amuletos"],["forja","La forja"]],COIN_M='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
+const dec=x=>(Math.round(x*10)/10).toString().replace(".",",");
+let pend="";   /* la sección que hay que abrir al llegar (lo pide la forja al cambiar de pestaña) */
+function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const ab=sec>=0;
+ CAB.hoja({vista:"tienda",sub:ab?"La calle":"Varek’s Hold",nombre:"El Mercado",voz:ab?"Volver a la calle del Mercado":"El Mercado. Volver al mapa de Varek’s Hold",heroe:true,on:ab?SEC[sec].k:"",
+  pes:PEST.map(([k,n])=>({k,n,punto:k==="forja"&&typeof HERR!=="undefined"&&!!HERR.listos&&HERR.listos()})),
+  alVolver:()=>{if(sec>=0)cerrar();else NAV("hub")},
+  alPes:k=>{if(k==="forja"){cerrar();NAV("herreria")}else{const i=SEC.findIndex(x=>x.k===k);if(i>=0&&i!==sec)abrir(i)}}})}
+/* qué le hace a quien compra: +2 de Defensa, −1 de Ataque… (solo lo que se equipa) */
+function mejora(c){if(!c||!c.ok)return"";const d=c.cat==="arma"?c.atq[1]-c.atq[0]:c.cat==="armadura"||c.cat==="escudo"?c.def[1]-c.def[0]:0,n=c.cat==="arma"?"Ataque":"Defensa";
+ if(c.cat!=="arma"&&c.cat!=="armadura"&&c.cat!=="escudo")return"";return d>0?`<em class="sube">${n} +${dec(d)}</em>`:d<0?`<em class="baja">${n} −${dec(-d)}</em>`:`<em>${n} igual</em>`}
+function filas(){const s=SEC[sec],L=lista(),h=buyer();
+ if(!L.length)return`<div class="msVacio"><b>${s.vac}</b>Las estanterías se llenarán cuando lleguen las primeras piezas.</div>`;
+ const dB=h?TAB.defBase(h):0,V=L.map((o,i)=>{const f=EQ.ficha(o.n),no=!!(h&&f.clases&&!f.clases.includes(h.prof));return{o,i,no,c:h&&!no?TAB.compara(h,o.n,dB):null}});
+ let ant=null,out="";
+ for(const v of V.filter(x=>!x.no).concat(V.filter(x=>x.no))){const g=v.no?"no":v.o.f;if(g!==ant){ant=g;out+=`<div class="msGr" role="presentation">${v.no?"No son para "+esc(h.name):esc(s.f[v.o.f]||"")}</div>`}
+  const o=v.o;out+=`<button class="msF${v.no?" no":""}" type="button" role="option" data-td="item" data-i="${v.i}"${o.vend?' data-vend="1"':""} aria-selected="${v.i===sel}"><span class="ico${o.t?" t"+o.t:""}"><img src="img/equipo/${TAB.ico(o.n)}.svg" alt="" loading="lazy"></span><span class="n"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · ${CAL(o.t)}`:""}</i></span><span class="p">${o.vend?"<i>Vendido</i>":`${mejora(v.c)}<b>${COIN_M}${precio(o)}</b>`}</span></button>`}
+ return out}
 /* Tabla del arma, una línea por dato: alcance, ataque, penetración y lo especial (2026-12-27: antes, cuatro columnas con las siglas RNG, ATK, AP y SPE) */
 function tabla(k){let r="",a="",p="";const spe=[];
  for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
  return`<table class="tdWv"><tbody>${[["Alcance",r||"cuerpo a cuerpo"],["Ataque",a||"—"],["Penetración",p||"—"],["Especial",spe.join(", ")]].filter(x=>x[1]).map(([c,v])=>`<tr><th scope="row">${c}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`}
-function ficha(){const s=SEC[sec],o=lista()[sel];
- if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
- const f=EQ.ficha(o.n),R=EQ.reglas(o.n),datos=[];
- if(f.tier)datos.push(["Calidad",CAL(f.tier)]);if(f.nivel)datos.push(["Nivel",f.nivel]);if(f.manos)datos.push(["Manos",f.manos]);
- return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo)}</div>
- <div class="tdCuerpo" tabindex="0">
- <div class="tdIlus">${dibujo(o.n)}</div>
- <p class="tdDesc">${esc(f.descripcion)}</p>
- ${sec===1?tabla(f.efecto):`<p class="tdEf">${esc(EN_PASOS(f.efecto))}</p>`}
- ${f.apoyo?`<p class="tdNota">Incluye arma de apoyo: ${esc(f.apoyo)}</p>`:""}${f.uso?`<p class="tdNota">${esc(EN_PASOS(f.uso))}</p>`:""}
- ${datos.length?`<dl class="tdSt">${datos.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`:""}
- ${f.clases?`<p class="tdNota">Pueden llevarlo: ${esc(f.clases.join(", "))}</p>`:""}
- ${R.length?`<dl class="tdRg">${R.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
- </div>
- ${compra(o)}`}
+function ficha(){const s=SEC[sec],o=lista()[sel],h=buyer();
+ if(!o)return`<div class="msDc"><p class="hjNone">Toca una pieza para ver ${h?"lo que cambia en "+esc(h.name):s.pista}.</p></div>`;
+ const f=EQ.ficha(o.n),R=EQ.reglas(o.n),no=porque(o,h),claseNo=!!(h&&f.clases&&!f.clases.includes(h.prof)),c=h&&!claseNo&&!o.vend?TAB.compara(h,o.n):null,niv=!!(h&&f.nivel&&(+h.nivel||1)<f.nivel);   /* lo vendido ya no se compara: puede que lo lleve puesto */
+ const barras=c&&c.ok?((c.cat==="armadura"||c.cat==="escudo"||c.def[0]!==c.def[1])?TAB.cmpSt("Defensa",dec(c.def[0]),dec(c.def[1]),TAB.TOPE.Defensa):"")+(c.arma?TAB.cmpSt("Ataque",c.atq[0],c.atq[1],TAB.TOPE.AtqEq):""):"";
+ const hoy=c&&c.ok?(c.fuera.length?"Sustituye a "+c.fuera.map(x=>esc(EQ.nombre(x))).join(" y ")+", que vuelve a la mochila de la compañía.":"Va a un hueco libre: hoy no lleva nada ahí."):"";
+ const equipa=!no&&!!c&&c.ok&&!niv,aviso=no||(niv?`${h.name} podrá ponérselo a nivel ${f.nivel}.`:c&&!c.ok?c.por:"");
+ return`<div class="msDc"><h3>${c&&c.ok?"Lo que cambia en "+esc(h.name):esc(s.n)}</h3><div class="msNom">${esc(o.n)}</div><div class="hjSub">${esc(o.tipo)}${o.t?` · calidad ${CAL(o.t)}`:""}${f.manos?` · ${f.manos===2?"dos manos":"una mano"}`:""}</div>
+  ${barras}${sec===1?tabla(f.efecto):R.length?"":`<p class="hjDd">${esc(EN_PASOS(f.efecto))}</p>`}
+  ${R.length?`<dl class="msRg">${R.map(r=>`<dt>${esc(String(r.regla).replace(/\s*\((.+)\)\s*$/," $1"))}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
+  ${f.apoyo?`<p class="hrNota">Incluye arma de apoyo: ${esc(f.apoyo)}.</p>`:""}${f.uso?`<p class="hrNota">${esc(EN_PASOS(f.uso))}</p>`:""}
+  ${f.descripcion?`<p class="msHoy">${esc(f.descripcion)}</p>`:""}${hoy?`<p class="msHoy">${hoy}</p>`:""}${aviso?`<p class="hjReq bad">${esc(aviso)}</p>`:""}</div>
+ <div class="msPie"><span class="msPrecio">${o.vend?"Vendido":COIN_M+precio(o)}</span>${equipa?`<button type="button" class="hjTin" data-td="comprar" aria-label="Solo comprar"><span><i class="msLg">Solo </i>comprar</span></button><button type="button" class="hjBtn" data-td="equipar">Comprar y equipar</button>`:`<button type="button" class="hjBtn" data-td="comprar" ${no?"disabled":""}>Comprar</button>`}</div>`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
  if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A la compañía no le llega el oro: tiene ${+h.gold||0}.`;
- if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
-function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
- const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)}</span>`:"";
- const bolsa=h?`<span class="tdBolsa">En la bolsa: <b>${+h.gold||0}</b></span>`:"";
- return`<div class="tdQuien"><div class="tdParaF">${para}${bolsa}</div>${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
- <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
-function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
+ if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return"La mochila de la compañía está llena.";return""}
+/* comprar(pon): paga la compañía, el objeto va a la mochila de quien compra y, si pon, se lo pone en el acto (lo que llevaba vuelve a la mochila) */
+function comprar(pon){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
  const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
+ let puesto=false,por="";if(pon){por=TAB.pon(h,o.n);puesto=!por}
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
- if(typeof hfSave==="function")hfSave();ITEMS=null;
- const cs=q(".tdFilas"),y=cs?cs.scrollTop:0;cat();const c2=q(".tdFilas");if(c2)c2.scrollTop=y;
- if(typeof toast==="function")toast(`${h.name} compra ${o.n} por ${p.final} de oro. Está en su mochila.`)}
-function pie(){const L=lista(),v=L.filter(o=>o.vend).length,r=L.length-v;
- return`<span>${r} ${r===1?"objeto":"objetos"} a la venta${v?` · ${v} ${v===1?"vendido":"vendidos"}`:""}</span><span>${L.some(o=>o.slot)?"Género nuevo tras cada misión":"Precios en oro"}</span>`}
-function cat(){const s=SEC[sec],C=q(".tdCat");
- C.innerHTML=`<button class="tdTen" type="button" data-td="ten" aria-label="${s.de}, ${s.rol} del Mercado: oír otra frase"><b>${s.de}</b><i>${s.rol} del Mercado</i><span class="tdTenQ">${esc(frase())}</span></button>
- <button class="tdX" type="button" data-td="cerrar" aria-label="Volver a la calle del Mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="tdDup">
-  <section class="tdPl" aria-label="Catálogo de ${s.n}"><div class="tdPlIn">
-   <header class="tdPlCab"><span class="tdFeria">Género de hoy · ${estado().tier>1?"de corriente a "+CAL(estado().tier):"corriente"} · cambia tras cada misión</span><span class="tdEye">Mercado Mayor · Varek's Hold</span><h3${s.n.length>12?' class="largo"':""}>${s.n}</h3><span class="tdLema">${s.t}</span></header>
-   <div class="tdOrla" aria-hidden="true"></div>
-   <div class="tdPest" role="tablist">${SEC.map((x,i)=>`<button type="button" role="tab" data-td="pest" data-i="${i}" aria-selected="${i===sec}">${x.c}</button>`).join("")}</div>
-   <div class="tdFil">${s.f.map((f,i)=>`<button type="button" data-td="fil" data-i="${i}" aria-pressed="${i===fil}">${f}</button>`).join("")}</div>
-   <div class="tdFilas">${filas()}</div>
-   <footer class="tdPie">${pie()}</footer>
-  </div></section>
-  <section class="tdHoja" aria-label="Ficha del objeto"><div class="tdHojaIn">${ficha()}</div></section>
- </div>`}
-/* El tendero dice su frase (escrita) en su cartela, a la izquierda del catálogo. */
+ if(typeof hfSave==="function")hfSave();ITEMS=null;try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}
+ cat();if(typeof toast==="function")toast(puesto?`${h.name} compra ${o.n} por ${p.final} de oro y se lo pone.`:`${h.name} compra ${o.n} por ${p.final} de oro. Está en la mochila de la compañía.${por?" No se lo ha podido poner: "+por+".":""}`)}
+/* pinta el mostrador del puesto abierto, sin perder por dónde iba la lista */
+function cat(){const s=SEC[sec],C=q(".tdCat"),fl=C.querySelector(".msFilas"),y=fl?fl.scrollTop:0,dc=C.querySelector(".msDc"),y2=dc?dc.scrollTop:0,a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d&&d.td?`[data-td="${d.td}"]${d.i!=null?`[data-i="${d.i}"]`:""}`:"";
+ C.innerHTML=`<div class="msIn hjU"><div class="msDos">
+  <section class="msL" aria-label="${s.n}"><button class="msTen" type="button" data-td="ten" aria-label="${s.de}, ${s.rol} del Mercado: oír otra frase"><b>${s.de}</b><span class="tdTenQ">${esc(frase())}</span></button>
+   <div class="msFilas" role="listbox" aria-label="Género de ${s.n}">${filas()}</div></section>
+  <section class="msD" aria-label="La pieza elegida" aria-live="polite">${ficha()}</section></div></div>`;
+ const f2=C.querySelector(".msFilas");if(f2)f2.scrollTop=y;const d2=C.querySelector(".msDc");if(d2)d2.scrollTop=y2;escalaCat();
+ if(foco){const f=C.querySelector(foco);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+function escalaCat(){const C=q(".tdCat"),I=C&&C.querySelector(".msIn");if(I&&!C.hidden&&typeof TAB!=="undefined")TAB.escala(C,I,296)}
+/* El tendero dice otra frase (escrita) en su renglón, encima de la lista. */
 function tendero(){escribe(q(".tdTenQ"),frase())}
-function abrir(i){lyCierra();sec=i;sel=-1;fil=0;tq=fr++;hot(-1);q(".tdBoc").classList.remove("on");acerca(i);cat();const C=q(".tdCat");C.hidden=false;el().classList.add("cat");tendero();
- const x=C.querySelector(".tdX");if(x)x.focus({preventScroll:true})}
-function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;el().classList.remove("cat");clearInterval(typ);aleja();
- const h=q(`.tdHit[data-td="sec"][data-i="${sec}"]`);if(h)h.focus({preventScroll:true});sec=-1}
+function abrir(i){if(i<0||!SEC[i])return;lyCierra();const ya=sec>=0;sec=i;sel=-1;fil=0;tq=fr++;hot(-1);q(".tdBoc").classList.remove("on");acerca(i);const C=q(".tdCat");C.hidden=false;el().classList.add("cat");cat();barra();
+ if(!ya){const x=C.querySelector(".msF");if(x)x.focus({preventScroll:true})}}
+function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;C.innerHTML="";el().classList.remove("cat");clearInterval(typ);aleja();
+ const h=q(`.tdHit[data-td="sec"][data-i="${sec}"]`);sec=-1;barra();if(h)h.focus({preventScroll:true})}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  /* 2026-12-09 (Nacho): con el catálogo abierto, pinchar fuera de los dos papeles lo cierra */
- E.addEventListener("click",e=>{if(e.target.closest(".tdCat")&&!e.target.closest(".tdPl,.tdHoja,.tdX,.tdTen")){cerrar();return}
+ E.addEventListener("click",e=>{if(e.target.closest(".tdCat")&&!e.target.closest(".msL,.msD")){cerrar();return}
   const b=e.target.closest("[data-td]");if(!b){lyCierra();return}const a=b.dataset.td,i=+b.dataset.i;
   if(a==="sec")abrir(i);else if(a==="lysa"||a==="lyhabla")lysa();else if(a==="lyenc")lysa(LYE[le++%LYE.length]);else if(a==="lycierra")lyCierra();
   else if(a==="amb"){lyCierra();dice(AMB[i].n,AMB[i].q)}
   else if(a==="ten"){tq++;tendero()}
   else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
-  else if(a==="pest"){sec=i;sel=-1;fil=0;tq=fr++;acerca(i);cat();tendero()}
-  else if(a==="fil"){fil=i;sel=-1;cat()}
-  else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}
-  else if(a==="comprar")comprar()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;if(comprador&&typeof CIA!=="undefined")CIA.activa(comprador);q(".tdHojaIn").innerHTML=ficha();
-  E.querySelectorAll(".tdFila").forEach((b,i)=>{const o=lista()[i],p=b.querySelector(".tdPr");if(o&&p&&!o.vend)p.innerHTML=precio(o)+" oro"})});
+  else if(a==="item"){sel=i;cat()}
+  else if(a==="comprar")comprar(false);else if(a==="equipar")comprar(true)});
+ /* cambia el héroe activo en la barra: los precios (sus descuentos) y lo que le mejora son otros */
+ addEventListener("psn-activo",()=>{comprador=null;if(built&&sec>=0)cat()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h&&q(".tdLy").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.zi:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".tdHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
  document.addEventListener("keydown",e=>{if(e.key!=="Escape"||VIEW!=="tienda")return;if(!q(".tdCat").hidden){e.preventDefault();cerrar()}else if(!q(".tdLy").hidden){e.preventDefault();lyCierra()}});
  q(".tdImg").addEventListener("load",fit);
- let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(sec>=0&&el().classList.contains("cerca")){fitSc();acerca(sec)}else fit()},120)});
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(sec>=0&&el().classList.contains("cerca")){fitSc();acerca(sec)}else fit();escalaCat()},120)});
  fit()}
-return{build,fit,renovar,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}},
- show(){build();requestAnimationFrame(fit)},
+return{build,fit,renovar,pide:k=>{pend=k},PEST,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+ show(){build();barra();requestAnimationFrame(()=>{fit();if(pend){const i=SEC.findIndex(x=>x.k===pend);pend="";if(i>=0)abrir(i)}})},
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();

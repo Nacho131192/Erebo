@@ -219,3 +219,5 @@
 @media (max-height:520px){body.enHoja #tab{--pie:0px}body.enHoja #tab .cinta{display:none}}
 @media (max-width:700px){body.enHoja .ciaSalas{margin-left:2px;padding-left:6px}body.enHoja .ciaSalas button{padding:0 8px;letter-spacing:.04em}body.enHoja .ciaSitio h1{font-size:15px}body.enHoja .ciaPasa{gap:3px}}
 .ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */
+/* el mostrador del Mercado: cuatro pestañas y el héroe activo; en un teléfono se aprieta para que quepa el nombre del sitio */
+@media (max-width:900px){.cia.mostr .ciaSalas{margin-left:2px;padding-left:8px;gap:0}.cia.mostr .ciaSalas button{padding:0 9px;letter-spacing:.05em}.cia.mostr .ciaBolsa{gap:8px}}

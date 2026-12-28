@@ -482,77 +482,22 @@ html.lock{overflow:hidden}
 @keyframes tdLat{50%{transform:translateY(3px)}}
 
 /* ---------- catálogo (B): pliego de feria + hoja clavada ---------- */
-#tienda .tdCat{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 40%,rgba(5,6,10,.55) 30%,rgba(5,6,10,.88));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#tienda .tdCat[hidden]{display:none}
+
 #tienda.cat .tdBack,#tienda.cat .tdBoc{opacity:0;pointer-events:none}
-#tienda .tdX{all:unset;position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,14,9,.85);box-shadow:inset 0 0 0 1px var(--td-oro)}
-#tienda .tdX svg{width:18px;height:18px;stroke:var(--td-oro);stroke-width:2;fill:none;stroke-linecap:round}
-#tienda .tdX:hover,#tienda .tdX:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.4)}
-#tienda .tdDup{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,48px);width:100%;animation:tdAbre .45s cubic-bezier(.2,.8,.2,1)}
+
 @keyframes tdAbre{from{opacity:0;transform:translateY(14px) scale(.985)}}
 /* el pliego: papel del contrato estirado y aclarado (como en el creador de héroes) */
-#tienda .tdPl{position:relative;flex:0 0 auto;width:min(560px,48vw);height:min(820px,calc(100dvh - 40px));transform:rotate(-.6deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
-#tienda .tdPl::after{content:"";position:absolute;inset:0;background:rgba(239,225,196,.5);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;pointer-events:none}
-#tienda .tdPlIn{position:absolute;z-index:1;inset:6% 9% 6%;display:flex;flex-direction:column;gap:10px;min-height:0;color:var(--td-tinta)}
-#tienda .tdPlCab{text-align:center;display:grid;gap:2px}
-#tienda .tdFeria{display:block;margin-bottom:6px;padding:4px 0;border-top:2px solid var(--td-tinta);border-bottom:1px solid var(--td-tinta);font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:var(--td-lacre)}
-#tienda .tdEye{font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:var(--td-sepia)}
-#tienda .tdPlCab h3{margin:0;font:700 clamp(26px,4.6vh,44px)/1.05 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
-#tienda .tdPlCab h3.largo{font-size:clamp(20px,3.4vh,32px);white-space:nowrap}
-#tienda .tdLema{font:clamp(18px,3vh,26px)/1 "Pinyon Script","IM Fell English",cursive;color:var(--td-lacre)}
-#tienda .tdOrla{height:12px;flex:0 0 auto;background:center/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%236e4a2c' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%238a2230'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%236e4a2c'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%236e4a2c'/%3E%3C/svg%3E")}
-#tienda .tdPest{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-#tienda .tdPest button{all:unset;cursor:pointer;padding:2px 8px 4px;border-bottom:2px solid transparent;font:600 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--td-sepia)}
-#tienda .tdPest button[aria-selected="true"]{color:var(--td-lacre);border-bottom-color:var(--td-lacre)}
-#tienda .tdPest button:focus-visible,#tienda .tdFil button:focus-visible,#tienda .tdFila:focus-visible{outline:2px solid var(--td-lacre);outline-offset:2px}
-#tienda .tdFil{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-#tienda .tdFil button{all:unset;cursor:pointer;padding:1px 10px;border:1px solid rgba(110,74,44,.45);border-radius:20px;font:italic 15px/1.4 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
-#tienda .tdFil button[aria-pressed="true"]{background:rgba(110,74,44,.15);color:var(--td-tinta);border-color:rgba(110,74,44,.8)}
-#tienda .tdFilas{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
-#tienda .tdVacio{height:100%;display:grid;place-content:center;text-align:center;gap:8px;padding:12px;color:var(--td-sepia)}
-#tienda .tdVac{width:56px;height:56px;margin:0 auto;opacity:.55;fill:none;stroke:var(--td-tinta);stroke-width:1.6;stroke-linecap:round}
-#tienda .tdVacio b,#tienda .tdNada b{font:600 17px/1.3 "Cinzel",Georgia,serif;letter-spacing:.05em;color:var(--td-tinta)}
-#tienda .tdVacio span,#tienda .tdNada span{font:italic 16px/1.4 "IM Fell English",Georgia,serif;max-width:30ch;margin:0 auto}
+
 /* Fichas de la lista (2026-12-02): con 5 objetos se estiran para llenar el pliego; con muchos (consumibles) tienen su alto natural. */
-#tienda .tdFila{all:unset;box-sizing:border-box;flex:1 0 auto;max-height:118px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;padding:6px 8px;border-bottom:1px dashed rgba(110,74,44,.4);cursor:pointer;transition:background-color .2s}
-#tienda .tdFila:hover,#tienda .tdFila[aria-selected="true"]{background:rgba(138,34,48,.08)}
+
 /* Encabezado de grupo dentro de la lista (Armaduras / Escudos en «Todas») */
-#tienda .tdGrp{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin:8px 0 2px;font:600 13px/1 "Cinzel",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--td-lacre)}
-#tienda .tdGrp:first-child{margin-top:2px}
-#tienda .tdGrp::after{content:"";flex:1;height:1px;background:rgba(110,74,44,.45)}
-#tienda .tdMed{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(43,29,18,.55);outline:1px solid rgba(43,29,18,.25);outline-offset:3px;background:radial-gradient(closest-side,rgba(110,74,44,.12),transparent)}
-#tienda .tdMed img{width:36px;height:36px;object-fit:contain}
-#tienda .tdMt{position:absolute;right:-7px;bottom:-5px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;background:#efe1c4;border:1.5px solid var(--td-lacre);font:700 11px/1 "Cinzel",Georgia,serif;color:var(--td-lacre)}
-#tienda .tdMed .tdIc{width:22px;height:22px;fill:none;stroke:var(--td-sepia);stroke-width:1.6}
-#tienda .tdFn{display:grid;gap:2px;min-width:0}
-#tienda .tdFn b{font:400 20px/1.15 "IM Fell English SC",Georgia,serif;color:var(--td-tinta)}
-#tienda .tdRes{margin-top:3px;font:15px/1.3 "IM Fell English",Georgia,serif;color:var(--td-tinta);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
 #tienda .tdResA{display:flex;flex-wrap:nowrap;align-items:baseline;gap:10px;-webkit-line-clamp:unset}
-#tienda .tdCh{flex:0 0 auto;white-space:nowrap;font:700 15px/1.2 "Cinzel",Georgia,serif;color:var(--td-tinta);font-variant-numeric:tabular-nums}
-#tienda .tdCh small{margin-right:3px;font:12px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--td-sepia)}
+
 #tienda .tdResA em{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 14px/1.25 "IM Fell English",Georgia,serif;color:var(--td-lacre)}
-#tienda .tdFn i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
-#tienda .tdPr{font:700 17px "Cinzel",Georgia,serif;color:var(--td-sepia);white-space:nowrap;font-variant-numeric:tabular-nums}
-#tienda .tdPie{display:flex;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35);font:14px/1.2 "IM Fell English SC",Georgia,serif;color:var(--td-sepia)}
+
 /* la hoja clavada: ficha del objeto */
-#tienda .tdHoja{position:relative;flex:0 0 auto;width:min(520px,44vw);height:min(760px,calc(100dvh - 90px));transform:rotate(-1.2deg);background:url(img/tienda/hoja.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
-#tienda .tdHojaIn{position:absolute;inset:12% 12% 10%;display:flex;flex-direction:column;gap:12px;min-height:0;color:var(--td-tinta)}
-#tienda .tdNada{margin:auto;text-align:center;display:grid;gap:10px;color:var(--td-sepia)}
-#tienda .tdNada .tdVac{width:70px;height:70px}
-#tienda .tdHojaIn h4{margin:0;text-align:center;font:700 clamp(22px,3.6vh,32px)/1.1 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--td-tinta);text-wrap:balance}
-#tienda .tdTipo{margin-top:-6px;text-align:center;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--td-sepia)}
-#tienda .tdCuerpo{flex:1 1 auto;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;gap:10px;padding:5px 6px;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent}
-#tienda .tdCuerpo>*{flex:0 0 auto}
-#tienda .tdIlus{height:110px;display:grid;place-items:center;border:1.5px solid rgba(43,29,18,.55);outline:1px solid rgba(43,29,18,.3);outline-offset:4px;background:radial-gradient(closest-side,rgba(110,74,44,.12),transparent);overflow:hidden}
-#tienda .tdIlus img{width:84px;height:84px;object-fit:contain}
-#tienda .tdIlus .tdIc{width:56px;height:56px;fill:none;stroke:rgba(110,74,44,.6);stroke-width:1.2}
-#tienda .tdSt{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid rgba(43,29,18,.45);border-bottom:1px solid rgba(43,29,18,.45)}
-#tienda .tdSt div{padding:6px;text-align:center;border-left:1px dashed rgba(110,74,44,.4)}
-#tienda .tdSt div:first-child{border-left:0}
-#tienda .tdSt dt{font:12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--td-sepia)}
-#tienda .tdSt dd{margin:2px 0 0;font:700 18px/1.2 "Cinzel",Georgia,serif;color:var(--td-tinta)}
-#tienda .tdDesc{margin:0;font:italic 16px/1.45 "IM Fell English",Georgia,serif}
-#tienda .tdEf{margin:0;text-align:center;font:600 16px/1.4 "Cinzel",Georgia,serif;color:var(--td-lacre)}
+
 #tienda .tdWt{width:100%;table-layout:fixed;border-collapse:collapse;border-top:1.5px solid rgba(43,29,18,.6);border-bottom:1.5px solid rgba(43,29,18,.6);text-align:center}
 #tienda .tdWt th,#tienda .tdWt td{padding:5px 2px;border-left:1px dashed rgba(110,74,44,.4);vertical-align:middle}
 #tienda .tdWt tr>:first-child{border-left:0}
@@ -561,50 +506,28 @@ html.lock{overflow:hidden}
 #tienda .tdWt thead small{display:block;font:11px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:0;color:var(--td-sepia)}
 #tienda .tdWt td{font:700 17px/1.25 "Cinzel",Georgia,serif;color:var(--td-tinta)}
 #tienda .tdWt td:last-child{font:15px/1.25 "IM Fell English",Georgia,serif;overflow-wrap:break-word}
-#tienda .tdNota{margin:0;text-align:center;font:14px/1.35 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
-#tienda .tdRg{margin:0;font:14px/1.35 "IM Fell English",Georgia,serif}
-#tienda .tdRg dt{font-family:"IM Fell English SC",Georgia,serif;color:var(--td-sepia)}
-#tienda .tdRg dd{margin:0 0 6px}
-#tienda .tdCompra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-#tienda .tdPrecio{display:flex;align-items:center;gap:6px;font:700 22px "Cinzel",Georgia,serif;font-variant-numeric:tabular-nums}
-#tienda .tdCoin{width:22px;height:22px}
-#tienda .tdLacre{all:unset;display:flex;align-items:center;gap:8px;font:700 15px "Cinzel",Georgia,serif;letter-spacing:.1em;color:var(--td-lacre);cursor:pointer}
-.tdLacre:disabled{cursor:not-allowed;opacity:.5}
-.tdLacre:not(:disabled):hover span{filter:brightness(1.12)}
-.tdLacre:focus-visible{outline:2px solid var(--td-lacre);outline-offset:3px;border-radius:24px}
+
 /* Surtido que rota (2026-12-02): vendido, para quién y por qué no */
-.tdFila[data-vend] .tdFn,.tdFila[data-vend] .tdMed{opacity:.45}
-.tdVen{font:700 12px "Cinzel",Georgia,serif;letter-spacing:.12em;font-style:normal;text-transform:uppercase;color:var(--td-lacre);border:1.5px solid var(--td-lacre);border-radius:3px;padding:2px 6px;transform:rotate(-6deg);display:inline-block}
-.tdQuien{display:flex;flex-direction:column;gap:4px;margin:10px 0 8px;font:15px/1.3 "IM Fell English",Georgia,serif;color:var(--td-sepia)}
-.tdPara select{font:inherit;color:var(--td-tinta);background:rgba(255,248,230,.7);border:1px solid rgba(110,74,44,.5);border-radius:4px;padding:2px 6px;margin-left:4px}
-.tdNo{font-style:italic;color:var(--td-lacre)}
-#tienda .tdLacre span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#c2414f,#8a2230 55%,#5a1420);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.35);color:#f3d6b0;font:700 18px "Cinzel Decorative",Georgia,serif}
+
 /* pantallas de altura media (p. ej. 1280×720): fuera adornos de la cabecera para que quepan las 5 fichas */
-@media (max-height:780px){#tienda .tdEye,#tienda .tdOrla{display:none}#tienda .tdFeria{margin-bottom:2px}#tienda .tdFila{padding:4px 8px}}
+
 /* pantallas bajas (móvil en horizontal) */
 @media (max-height:520px){
  #tienda .tdBack{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px}
  #tienda .tdBoc{padding:10px 20px 12px}#tienda .tdBocQ{font-size:17px}#tienda .tdBocN{font-size:12px}
- #tienda .tdEye,#tienda .tdLema,#tienda .tdOrla{display:none}
- #tienda .tdWt thead th{font-size:11px;letter-spacing:0}#tienda .tdWt thead small{font-size:8px}#tienda .tdWt td{font-size:14px}#tienda .tdWt td:last-child{font-size:13px}#tienda .tdFeria{display:none}#tienda .tdPlCab h3{font-size:18px}#tienda .tdFil{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;flex:0 0 auto;scrollbar-width:none}#tienda .tdFil button{flex:0 0 auto;padding:1px 7px}#tienda .tdFila{padding:4px;gap:10px;max-height:none}#tienda .tdMed{width:34px;height:34px;outline:0}#tienda .tdMed img{width:24px;height:24px}#tienda .tdMt{min-width:16px;height:16px;font-size:9px;right:-5px;bottom:-4px}#tienda .tdRes{font-size:12px;-webkit-line-clamp:1}#tienda .tdCh{font-size:12px}#tienda .tdCh small{font-size:10px}#tienda .tdResA em{display:none}#tienda .tdPr{font-size:14px}#tienda .tdFn b{font-size:15px}#tienda .tdFn i{font-size:12px}
- #tienda .tdPlIn{gap:6px}#tienda .tdPest button{font-size:12px}#tienda .tdFil button{font-size:13px}
- #tienda .tdHoja{height:calc(100dvh - 40px)}#tienda .tdHojaIn{gap:6px}#tienda .tdIlus{display:none}#tienda .tdCuerpo{gap:6px}
- #tienda .tdVac{width:36px;height:36px}#tienda .tdVacio b,#tienda .tdNada b{font-size:14px}#tienda .tdVacio span,#tienda .tdNada span{font-size:13px}
+ 
+ #tienda .tdWt thead th{font-size:11px;letter-spacing:0}#tienda .tdWt thead small{font-size:8px}#tienda .tdWt td{font-size:14px}#tienda .tdWt td:last-child{font-size:13px}#tienda .tdResA em{display:none}
+ 
+ 
+ 
 }
-@media (prefers-reduced-motion:reduce){#tienda .tdDup,#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
+@media (prefers-reduced-motion:reduce){#tienda .tdBoc::after{animation:none}#tienda .tdImg,#tienda .tdLab,#tienda .tdBoc,#tienda .tdZ image,#tienda .tdVend{transition:none}}
 /* con el catálogo abierto, el botón del tablero no tapa el pliego */
 
 /* ---------- El Mercado (2026-12-12): el catálogo sale a la derecha, junto al tendero de la lámina de cerca ---------- */
-#tienda .tdCat{padding-left:max(31vw,16px);background:linear-gradient(90deg,rgba(5,6,10,0) 18%,rgba(5,6,10,.72) 36%,rgba(5,6,10,.9) 72%);-webkit-backdrop-filter:none;backdrop-filter:none}
-#tienda .tdDup{gap:clamp(6px,1.2vw,22px)}
-#tienda .tdPl{width:min(540px,33vw)}
-#tienda .tdHoja{width:min(500px,30vw)}
+
 /* cartela del tendero, bajo su figura: al pulsarla dice otra frase */
-#tienda .tdTen{all:unset;box-sizing:border-box;position:absolute;z-index:2;left:max(22px,env(safe-area-inset-left,0px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));width:min(29vw,440px);display:grid;gap:2px;padding:12px 20px 14px;cursor:pointer;background:linear-gradient(180deg,rgba(20,14,9,.93),rgba(12,9,6,.96));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:tdAbre .45s cubic-bezier(.2,.8,.2,1)}
-#tienda .tdTen:hover,#tienda .tdTen:focus-visible{border-color:#f3dc9a}
-#tienda .tdTen b{font:700 14px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--td-oro)}
-#tienda .tdTen i{font:italic 14px/1.2 "IM Fell English",Georgia,serif;color:#bfae86}
-#tienda .tdTenQ{margin-top:6px;min-height:2.7em;font:19px/1.35 "IM Fell English",Georgia,serif;color:#efe3c8}
+
 /* Lysa Brannoc: ventana con retrato (como Orsen en el Muro) */
 #tienda .tdLy{position:absolute;z-index:8;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translateX(-50%);width:min(960px,calc(100% - 48px));display:flex;gap:20px;align-items:flex-start;padding:16px 26px 16px 16px;box-sizing:border-box;background:linear-gradient(180deg,rgba(20,14,9,.94),rgba(12,9,6,.97));border:1px solid rgba(217,184,108,.55);box-shadow:inset 0 0 0 5px rgba(13,9,6,.9),inset 0 0 0 6px rgba(217,184,108,.25),0 14px 40px rgba(0,0,0,.6);animation:tdLyAbre .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tdLyAbre{from{opacity:0;transform:translate(-50%,14px)}}
@@ -623,22 +546,15 @@ html.lock{overflow:hidden}
 #tienda .tdTin{all:unset;cursor:pointer;padding-bottom:1px;border-bottom:1px solid rgba(217,184,108,.5);font:18px/1.2 "IM Fell English SC",Georgia,serif;color:#e8dcc0}
 #tienda .tdTin:hover,#tienda .tdTin:focus-visible{color:#f3dc9a;border-bottom-color:#f3dc9a}
 #tienda.ly .tdBoc{opacity:0}
-@media (max-height:520px){#tienda .tdLy{padding:8px 14px 8px 8px;gap:12px}#tienda .tdLyFoto{width:64px;height:64px}#tienda .tdLyTxt{font-size:16px;min-height:2.4em}#tienda .tdLyEsc i,#tienda .tdBrand{display:none}#tienda .tdTen{padding:8px 12px}#tienda .tdTenQ{font-size:15px}}
-@media (prefers-reduced-motion:reduce){#tienda .tdLy,#tienda .tdTen{animation:none}#tienda .tdCerca,#tienda.cerca .tdCerca,#tienda .tdBrand{transition:none}}
-#tienda .tdFeria{font-size:12px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:520px){#tienda .tdLy{padding:8px 14px 8px 8px;gap:12px}#tienda .tdLyFoto{width:64px;height:64px}#tienda .tdLyTxt{font-size:16px;min-height:2.4em}#tienda .tdLyEsc i,#tienda .tdBrand{display:none}}
+@media (prefers-reduced-motion:reduce){#tienda .tdLy{animation:none}#tienda .tdCerca,#tienda.cerca .tdCerca,#tienda .tdBrand{transition:none}}
+
 /* móvil (pantalla baja o estrecha): no cabe el tendero al lado; el catálogo vuelve a ocupar todo el ancho, sobre la lámina de cerca oscurecida */
-@media (max-height:520px),(max-width:900px){#tienda .tdCat{padding-left:max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,10,.78)}#tienda .tdPl{width:min(560px,48vw)}#tienda .tdHoja{width:min(520px,44vw)}#tienda .tdTen{display:none}#tienda .tdFeria{white-space:normal}}
 
 /* 2026-12-27 (arreglos del pueblo): la tabla del arma, una línea por dato, y la bolsa de la compañía junto a «Para» */
-#tienda .tdWv{width:100%;border-collapse:collapse;border-top:1.5px solid rgba(43,29,18,.6);border-bottom:1.5px solid rgba(43,29,18,.6)}
-#tienda .tdWv th{width:40%;padding:5px 8px 5px 2px;text-align:left;vertical-align:baseline;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:var(--td-sepia)}
-#tienda .tdWv td{padding:5px 2px;text-align:right;font:700 16px/1.25 "Cinzel",Georgia,serif;color:var(--td-tinta)}
-#tienda .tdWv tr+tr>*{border-top:1px dashed rgba(110,74,44,.4)}
-#tienda .tdWv tr:nth-child(4) td{font:15px/1.25 "IM Fell English",Georgia,serif}
+
 #tienda .tdParaF{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#tienda .tdBolsa{font:14px/1.2 "IM Fell English",Georgia,serif;color:var(--td-sepia);white-space:nowrap}
-#tienda .tdBolsa b{font:700 15px "Cinzel",Georgia,serif;color:var(--td-tinta)}
-@media (max-height:520px){#tienda .tdWv th{font-size:13px;padding:3px 8px 3px 2px}#tienda .tdWv td{font-size:14px;padding:3px 2px}}
+
 
 /* ---------- La Taberna «El Barril Mordido» de Varek's Hold (bar.js, 2026-12-12) ----------
    Bar medieval: barra con Odo Barrilete, la Encapuchada en la barra (héroes de alquiler, más adelante) y mesas de naipes y dados. */
@@ -744,115 +660,23 @@ html.lock{overflow:hidden}
 #herreria .hrToast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- el pergamino de la forja (manuscrito B: un solo pliego apaisado, lienzo fijo de 1260×750 escalado) ---------- */
-#herreria .hrCat{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 40%,rgba(5,6,10,.55) 30%,rgba(5,6,10,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#herreria .hrCat[hidden]{display:none}
-#herreria .hrX{all:unset;position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,14,9,.85);box-shadow:inset 0 0 0 1px var(--oro)}
-#herreria .hrX svg{width:18px;height:18px;stroke:var(--oro);stroke-width:2;fill:none;stroke-linecap:round}
-#herreria .hrX:hover,#herreria .hrX:focus-visible{box-shadow:inset 0 0 0 1px #f3dc9a,0 0 16px rgba(255,207,115,.4)}
-#herreria .hrMs{position:absolute;left:50%;top:50%;width:1260px;height:750px;color:var(--tinta)}
-#herreria .hrMs.abre .hrPap{animation:hrAbre .45s cubic-bezier(.2,.8,.2,1)}
+
 @keyframes hrAbre{from{opacity:0;transform:translateY(14px) scale(.985)}}
-#herreria .hrPap{position:absolute;inset:0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.7))}
+
 /* el papel del contrato, tumbado */
-#herreria .hrFx{position:absolute;left:50%;top:50%;width:750px;height:1260px;transform:translate(-50%,-50%) rotate(90deg);background:url(img/ficha/papel-contrato.png) 0 0/100% 100% no-repeat}
-#herreria .hrFx::after{content:"";position:absolute;inset:0;background:rgba(239,225,196,.5);-webkit-mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%;mask:url(img/ficha/papel-contrato.png) 0 0/100% 100%}
-#herreria .hrIn{position:absolute;inset:5.5% 6% 6%;display:grid;grid-template-columns:330px 1fr 1.25fr;grid-template-rows:auto minmax(0,1fr) auto;gap:10px 30px}
-#herreria .hrIn.solo{display:flex;flex-direction:column}
-#herreria .hrCab,#herreria .hrPie{grid-column:1/-1}
-#herreria .hrFeria{padding:4px 0;border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.2em;color:var(--lacre);text-align:center}
+
 #herreria h3{margin:6px 0 0;text-align:center;font:700 34px/1.05 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--tinta)}
 #herreria h4{margin:0;text-align:center;font:700 23px/1.12 "Cinzel Decorative","Cinzel",Georgia,serif;color:var(--tinta);text-wrap:balance}
-#herreria .hrLema{text-align:center;font:24px/1 "Pinyon Script","IM Fell English",cursive;color:var(--lacre)}
-#herreria .hrOrla{height:12px;flex:0 0 auto;background:center/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12'%3E%3Cpath d='M0 6h96M144 6h96' stroke='%236e4a2c' stroke-width='1'/%3E%3Cpath d='M120 1l6 5-6 5-6-5z' fill='%238a2230'/%3E%3Ccircle cx='104' cy='6' r='2' fill='%236e4a2c'/%3E%3Ccircle cx='136' cy='6' r='2' fill='%236e4a2c'/%3E%3C/svg%3E")}
-#herreria .hrCol{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
-#herreria .hrCol.a{border-right:1px dashed rgba(110,74,44,.45);padding-right:22px}
-#herreria .hrCol.b{justify-content:center;gap:12px}
-#herreria .hrMs button:focus-visible,#herreria .hrMs select:focus-visible{outline:2px solid var(--lacre);outline-offset:2px}
-#herreria .hrFil{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-#herreria .hrFil button{all:unset;cursor:pointer;padding:1px 10px;border:1px solid rgba(110,74,44,.45);border-radius:20px;font:italic 15px/1.4 "IM Fell English",Georgia,serif;color:var(--sepia)}
-#herreria .hrFil button[aria-pressed="true"]{background:rgba(110,74,44,.15);color:var(--tinta);border-color:rgba(110,74,44,.8)}
-#herreria .hrFilas{flex:1 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent}
-#herreria .hrGrp{display:flex;align-items:center;gap:10px;margin:7px 0 2px;font:600 13px/1 "Cinzel",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lacre)}
-#herreria .hrGrp::after{content:"";flex:1;height:1px;background:rgba(110,74,44,.45)}
-#herreria .hrRej{display:grid;grid-template-columns:repeat(4,66px);gap:12px;justify-content:center;padding:6px 2px 8px}
-#herreria .hrCas{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:66px;height:66px;border-radius:8px;border:1.5px solid rgba(43,29,18,.45);background:rgba(110,74,44,.07);position:relative;transition:background-color .2s}
-#herreria .hrCas:hover{background:rgba(138,34,48,.1)}
-#herreria .hrCas[aria-selected="true"]{border-color:var(--lacre);box-shadow:0 0 0 2px rgba(138,34,48,.25),inset 0 0 12px rgba(138,34,48,.18)}
-#herreria .hrCas img{width:42px;height:42px}
-#herreria .hrCas.vac{cursor:default;border-style:dashed;opacity:.45}
-#herreria .hrCas.listo{border-color:#b8862c;box-shadow:0 0 0 2px rgba(217,160,60,.45),0 0 14px rgba(255,160,60,.5)}
-#herreria .hrMt{position:absolute;right:-6px;bottom:-6px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;background:#efe1c4;border:1.5px solid var(--lacre);font:700 11px/1 "Cinzel",Georgia,serif;color:var(--lacre)}
+
 /* el yunque: la pieza y su escalera de tiers */
-#herreria .hrYq{display:flex;flex-direction:column;align-items:center;gap:7px}
-#herreria .hrGran{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(43,29,18,.6);outline:1px solid rgba(43,29,18,.3);outline-offset:5px;background:radial-gradient(closest-side,rgba(255,150,60,.22),rgba(110,74,44,.1) 70%,transparent)}
-#herreria .hrGran img{width:72px;height:72px}
-#herreria .hrGran.golpe{animation:hrGp .9s ease-out}
+
 @keyframes hrGp{0%,100%{transform:none}12%,42%,72%{transform:translateY(5px) scale(.97);box-shadow:0 0 0 0 rgba(255,160,60,.9),0 0 40px 14px rgba(255,150,50,.75)}27%,57%,87%{transform:none;box-shadow:0 0 30px 4px rgba(255,150,50,.2)}}
-#herreria .hrTipo{text-align:center;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--sepia)}
-#herreria .hrMk{display:flex;gap:4px;align-items:center;justify-content:center;min-height:18px}
-#herreria .hrPip{width:9px;height:9px;transform:rotate(45deg);border:1.2px solid var(--sepia)}
-#herreria .hrPip.on{background:var(--lacre);border-color:var(--lacre)}
-#herreria .hrRn{width:16px;height:18px;border-radius:40% 40% 46% 46%;border:1.2px solid var(--sepia);display:grid;place-items:center;font:700 9px/1 "Cinzel",serif;color:#efe1c4;margin-left:3px}
-#herreria .hrRn.on{background:#31406b;border-color:#1d2747}
-#herreria .hrBusy{font:700 11px "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lacre);border:1.5px solid var(--lacre);border-radius:3px;padding:2px 6px;transform:rotate(-4deg)}
-#herreria .hrEsc{display:flex;align-items:center;margin:2px 0}
-#herreria .hrPd{width:34px;height:38px;display:grid;place-items:center;border-radius:42% 42% 48% 48%;border:1.5px solid rgba(43,29,18,.5);font:700 13px "Cinzel",Georgia,serif;color:var(--sepia);background:rgba(110,74,44,.08)}
-#herreria .hrPd.ya{background:var(--tinta);color:#efe1c4;border-color:var(--tinta)}
-#herreria .hrPd.sig{border-color:var(--lacre);color:var(--lacre);box-shadow:0 0 0 3px rgba(138,34,48,.18);animation:hrLat 1.2s ease-in-out infinite}
-#herreria .hrEsc i{width:22px;height:2px;background:rgba(43,29,18,.4)}
-#herreria .hrEsc i.ya{background:var(--tinta)}
-#herreria .hrExpl{margin:0;text-align:center;font:italic 15.5px/1.38 "IM Fell English",Georgia,serif;color:var(--tinta)}
+
 /* el encargo: servicios, antes y después, coste y sello */
-#herreria .hrSrv{display:flex;justify-content:center;gap:4px;border-bottom:1.5px solid rgba(43,29,18,.5);padding:0 4px}
-#herreria .hrSrv button{all:unset;cursor:pointer;padding:5px 12px 6px;white-space:nowrap;border:1.5px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;font:600 14px/1.2 "Cinzel",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sepia);margin-bottom:-1.5px}
-#herreria .hrSrv button[aria-selected="true"]{color:var(--lacre);border-color:rgba(43,29,18,.5);background:#f1e4c8}
-#herreria .hrSrv button:disabled{opacity:.4;cursor:default}
-#herreria .hrEnc{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}
-#herreria .hrEncS{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:rgba(110,74,44,.6) transparent}
-#herreria .hrEncS>*{flex:0 0 auto}
+
 #herreria .hrCasa{align-self:center;font:11px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--sepia);border:1px solid rgba(110,74,44,.5);border-radius:20px;padding:3px 9px}
-#herreria .hrCmp{width:100%;border-collapse:collapse;border-top:1.5px solid rgba(43,29,18,.6);border-bottom:1.5px solid rgba(43,29,18,.6)}
-#herreria .hrCmp th,#herreria .hrCmp td{padding:4px 6px;text-align:center;border-top:1px dashed rgba(110,74,44,.4);vertical-align:middle}
-#herreria .hrCmp thead th{border-top:0;font:700 12px/1.1 "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sepia)}
-#herreria .hrCmp tbody th{text-align:left;font:13px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--sepia);white-space:nowrap}
-#herreria .hrCmp td{font:700 16px/1.2 "Cinzel",Georgia,serif;color:var(--tinta)}
-#herreria .hrCmp td.tx{font:15px/1.25 "IM Fell English",Georgia,serif}
-#herreria .hrCmp td.up{color:var(--lacre)}
-#herreria .hrCmp td.up:not(.tx)::after{content:" ▲";font-size:10px}
-#herreria .hrCmp td.fl{width:18px;color:var(--sepia);font-size:14px;padding:0}
-#herreria .hrRunas{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-#herreria .hrRT{display:flex;align-items:center;gap:8px;margin-top:2px;font:600 12px/1 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lacre)}
-#herreria .hrRT::after{content:"";flex:1;height:1px;background:rgba(110,74,44,.4)}
-#herreria .hrRuna.exp{border-style:dashed}
-#herreria .hrRuna i{font-style:normal;margin-left:auto;color:#31406b}
-#herreria .hrRuna{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 7px;border:1px solid rgba(110,74,44,.5);border-radius:6px;font:14px/1.2 "IM Fell English",Georgia,serif}
-#herreria .hrRuna[aria-pressed="true"]{border-color:#1d2747;background:rgba(49,64,107,.12);box-shadow:inset 0 0 0 1px #1d2747}
-#herreria .hrRuna .hrRn{flex:0 0 auto;width:20px;height:23px;font-size:11px;margin:0}
-#herreria .hrNota{margin:0;text-align:center;font:14px/1.3 "IM Fell English",Georgia,serif;color:var(--sepia)}
-#herreria .hrNota b{color:var(--tinta);font-weight:400;font-family:"IM Fell English SC",Georgia,serif}
-#herreria .hrNota.hrSel{padding:5px 8px;border:1px solid rgba(29,39,71,.45);border-radius:6px;background:rgba(49,64,107,.08);color:var(--tinta)}
-#herreria .hrNota.no{color:var(--lacre);font-style:italic}
-#herreria .hrRes{align-self:center;padding:5px 12px;border:2px solid var(--lacre);border-radius:4px;color:var(--lacre);font:700 14px "Cinzel",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
-#herreria .hrCoste{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:58px;padding-top:6px;border-top:1px solid rgba(110,74,44,.35)}
-#herreria .hrCl{display:flex;flex-direction:column;gap:3px}
-#herreria .hrCl small{font:12px/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--sepia)}
-#herreria .hrBolsa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#herreria .hrBolsa.c{justify-content:center}
-#herreria .hrMat{display:inline-flex;align-items:center;gap:4px;font:700 15px "Cinzel",Georgia,serif;color:var(--tinta);font-variant-numeric:tabular-nums}
-#herreria .hrMat svg{width:20px;height:20px}
-#herreria .hrMat.no{color:var(--lacre)}
-#herreria .hrMat small{font:13px "IM Fell English SC",Georgia,serif;color:var(--sepia)}
-#herreria .hrSello{all:unset;display:flex;align-items:center;gap:9px;font:700 15px "Cinzel",Georgia,serif;letter-spacing:.1em;color:var(--lacre);cursor:pointer;text-transform:uppercase}
-#herreria .hrSello span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#c2414f,#8a2230 55%,#5a1420);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.35)}
-#herreria .hrSello span svg{width:26px;height:26px;fill:none;stroke:#f3d6b0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#herreria .hrSello:disabled{cursor:not-allowed;opacity:.45}
-#herreria .hrSello:not(:disabled):hover span{filter:brightness(1.15)}
-#herreria .hrNada{margin:auto;text-align:center;display:grid;gap:8px;max-width:34ch;color:var(--sepia);font:italic 17px/1.4 "IM Fell English",Georgia,serif}
-#herreria .hrNada b{font:600 19px/1.3 "Cinzel",Georgia,serif;font-style:normal;color:var(--tinta)}
-#herreria .hrPie{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:7px;border-top:1px solid rgba(110,74,44,.35);font:15px/1.2 "IM Fell English SC",Georgia,serif;color:var(--sepia)}
-#herreria .hrNiv{margin-right:auto}
-#herreria .hrPara select{font:inherit;color:var(--tinta);background:rgba(255,248,230,.7);border:1px solid rgba(110,74,44,.5);border-radius:4px;padding:2px 6px;margin-left:4px}
-@media (prefers-reduced-motion:reduce){#herreria .hrFuego,#herreria .hrChispa,#herreria .hrBoc::after,#herreria .hrPd.sig,#herreria .hrMs.abre .hrPap,#herreria .hrGran.golpe{animation:none}#herreria .hrImg,#herreria .hrLab,#herreria .hrBoc,#herreria .hrZ image{transition:none}}
+
+@media (prefers-reduced-motion:reduce){#herreria .hrFuego,#herreria .hrChispa,#herreria .hrBoc::after{animation:none}#herreria .hrImg,#herreria .hrLab,#herreria .hrBoc,#herreria .hrZ image{transition:none}}
 /* con el pergamino abierto, el botón del tablero no lo tapa */
 
 /* ---------- El Puerto · Expediciones (puerto.js) ---------- */
@@ -2184,6 +2008,8 @@ html.lock{overflow:hidden}
 @media (max-height:520px){body.enHoja #tab{--pie:0px}body.enHoja #tab .cinta{display:none}}
 @media (max-width:700px){body.enHoja .ciaSalas{margin-left:2px;padding-left:6px}body.enHoja .ciaSalas button{padding:0 8px;letter-spacing:.04em}body.enHoja .ciaSitio h1{font-size:15px}body.enHoja .ciaPasa{gap:3px}}
 .ciaSalas button:focus-visible{outline-offset:-3px}   /* el cerco del foco, por dentro: la tira de pestañas recorta lo que sobresale */
+/* el mostrador del Mercado: cuatro pestañas y el héroe activo; en un teléfono se aprieta para que quepa el nombre del sitio */
+@media (max-width:900px){.cia.mostr .ciaSalas{margin-left:2px;padding-left:8px;gap:0}.cia.mostr .ciaSalas button{padding:0 9px;letter-spacing:.05em}.cia.mostr .ciaBolsa{gap:8px}}
 
 /* LA HOJA DEL HÉROE (2026-12-28, paso 3 del pueblo). Pensada primero para un teléfono tumbado (844 × 390) y creciendo hacia el ordenador: el mismo
    reparto, más grande (decisiones de Nacho sobre la maqueta «El pueblo, en el teléfono»; docs/pueblo.md). Tres pestañas, que van en la barra
@@ -2195,181 +2021,274 @@ html.lock{overflow:hidden}
 #tab .tbModal.on{display:block;animation:hjEntra .28s ease-out}
 @keyframes hjEntra{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#tab .tbModal.on{animation:none}}
-#tab .tbCard{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
+:is(#tab,#tienda,#herreria) .hjU{position:absolute;left:0;top:0;transform-origin:0 0;color:#2b1d12;font:14px/1.25 "IM Fell English",Georgia,serif;
  --ink:#2b1d12;--ink2:#5c4630;--rub:#8a2a35;--oro:#d9b86c;--ver:#3a6a36;--linea:rgba(60,38,18,.34);--cz:Cinzel,Georgia,serif;--sc:"IM Fell English SC","IM Fell English",Georgia,serif}
-#tab .tbCard *{box-sizing:border-box}
+:is(#tab,#tienda,#herreria) .hjU *{box-sizing:border-box}
 /* el botón pelado, con :where() para que no pese más que las clases de cada botón */
-:where(#tab .tbCard) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tab .tbCard button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
-:where(#tab .tbCard) button[disabled]{cursor:default}
-#tab .tbCard h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-#tab .tbCard h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
-#tab .tbCard p{margin:0}
-#tab .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
-#tab .sube{color:var(--ver);font-weight:600}#tab .baja{color:var(--rub);font-weight:600}
+:where(.hjU) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#tab,#tienda,#herreria) .hjU button:focus-visible{outline:2px solid #b0832a;outline-offset:2px}
+:where(.hjU) button[disabled]{cursor:default}
+:is(#tab,#tienda,#herreria) .hjU h3{margin:0;font:600 12.5px/1.2 var(--cz);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjU h3 small{font:italic 400 13px "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:6px}
+:is(#tab,#tienda,#herreria) .hjU p{margin:0}
+:is(#tab,#tienda,#herreria) .hjP{position:absolute;inset:7px 8px 8px;max-width:980px;max-height:470px;margin:auto;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tab,#tienda,#herreria) .sube{color:var(--ver);font-weight:600}:is(#tab,#tienda,#herreria) .baja{color:var(--rub);font-weight:600}
 
 /* ---------- EQUIPO: tres columnas ---------- */
-#tab .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
-#tab .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-#tab .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
-#tab .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
-#tab .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
-#tab .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
-#tab .hjCab>div{min-width:0;flex:1}
-#tab .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
-#tab .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
-#tab .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
-#tab .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
+:is(#tab,#tienda,#herreria) .hjEq{display:grid;grid-template-columns:1fr 1.1fr 1.25fr;gap:0 14px;padding:12px 14px 12px 16px}
+:is(#tab,#tienda,#herreria) .hjEq>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria) .hjEq>section.hjB{border-left:1px solid var(--linea);border-right:1px solid var(--linea);padding:0 12px}
+:is(#tab,#tienda,#herreria) .hjCab{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex:none}
+:is(#tab,#tienda,#herreria) .hjBu{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(60,38,18,.6);background:#d8c7a0}
+:is(#tab,#tienda,#herreria) .hjBu img{width:100%;height:100%;object-fit:cover;display:block}
+:is(#tab,#tienda,#herreria) .hjCab>div{min-width:0;flex:1}
+:is(#tab,#tienda,#herreria) .hjNom{font:700 19px/1 var(--cz);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria) .hjSub{font:italic 14px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria) .hjXp{display:flex;align-items:center;gap:7px;margin-top:4px;font:700 12.5px/1 var(--cz);white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjXp u{flex:1;height:6px;border-radius:4px;background:rgba(60,38,18,.16);position:relative;overflow:hidden;text-decoration:none}
+:is(#tab,#tienda,#herreria) .hjXp u i{position:absolute;left:0;top:0;bottom:0;background:var(--rub);border-radius:4px}
+:is(#tab,#tienda,#herreria) .hjEst{display:inline-block;margin:0 0 6px;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em;flex:none;align-self:flex-start;white-space:normal}
 /* cifras con barra */
-#tab .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
-#tab .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
-#tab .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
-#tab .hjSt u i.mas{background:var(--ver)}#tab .hjSt u i.menos{background:var(--rub)}
-#tab .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
-#tab .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
-#tab .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
-#tab .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
-#tab .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
-#tab .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
-#tab .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
-#tab .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
-#tab .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
-#tab .hjLed em.up{color:var(--ver)}#tab .hjLed em.dn{color:var(--rub)}
-#tab .hjCinto{margin-top:auto;padding-top:6px;flex:none}
-#tab .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
-#tab .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
-#tab .hjPot img{width:20px;height:20px}
+:is(#tab,#tienda,#herreria) .hjSt{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;min-height:25px;font-size:14.5px;flex:none}
+:is(#tab,#tienda,#herreria) .hjSt u{text-decoration:none;display:block;height:8px;border-radius:5px;background:rgba(60,38,18,.16);position:relative;overflow:hidden}
+:is(#tab,#tienda,#herreria) .hjSt u i{position:absolute;top:0;bottom:0;background:var(--ink)}
+:is(#tab,#tienda,#herreria) .hjSt u i.mas{background:var(--ver)}:is(#tab,#tienda,#herreria) .hjSt u i.menos{background:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjSt b{font:700 14px/1 var(--cz);text-align:right;white-space:nowrap;min-width:38px}
+:is(#tab,#tienda,#herreria) .hjSt b small{font:400 12.5px var(--sc);letter-spacing:.03em}
+:is(#tab,#tienda,#herreria) .hjTin{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;font:400 14px/1 var(--sc);letter-spacing:.04em;color:var(--ink);white-space:nowrap;flex:none}
+:is(#tab,#tienda,#herreria) .hjTin span{border-bottom:1.5px solid rgba(60,38,18,.5);padding-bottom:2px}
+:is(#tab,#tienda,#herreria) .hjTin:hover span{color:#7a1f14;border-color:#7a1f14}
+:is(#tab,#tienda,#herreria) .hjTin.arm span{color:var(--rub);border-color:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjLed{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linea);font-size:14px;flex:none}
+:is(#tab,#tienda,#herreria) .hjLed b{font:600 13.5px/1.25 "IM Fell English",Georgia,serif;text-align:right}
+:is(#tab,#tienda,#herreria) .hjLed em{display:block;font:italic 13px/1.1 "IM Fell English",Georgia,serif}
+:is(#tab,#tienda,#herreria) .hjLed em.up{color:var(--ver)}:is(#tab,#tienda,#herreria) .hjLed em.dn{color:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjCinto{margin-top:auto;padding-top:6px;flex:none}
+:is(#tab,#tienda,#herreria) .hjCinto>div{display:flex;align-items:center;gap:5px;margin-top:4px}
+:is(#tab,#tienda,#herreria) .hjPot{margin-left:auto;display:flex;align-items:center;gap:3px;font:700 13px var(--cz);white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjPot img{width:20px;height:20px}
 /* lo puesto */
-#tab .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
-#tab .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
-#tab .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
-#tab .hjHu .ico img{width:20px;height:20px;display:block}
-#tab .hjHu.va .ico{opacity:.4}
-#tab .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
-#tab .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-#tab .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
+:is(#tab,#tienda,#herreria) .hjHu{display:flex;align-items:center;gap:9px;min-height:42px;padding:2px 8px 2px 5px;border-radius:5px;border-bottom:1px dashed var(--linea);width:100%;flex:none}
+:is(#tab,#tienda,#herreria) .hjHu.on{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+:is(#tab,#tienda,#herreria) .hjHu .ico{width:34px;height:34px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+:is(#tab,#tienda,#herreria) .hjHu .ico img{width:20px;height:20px;display:block}
+:is(#tab,#tienda,#herreria) .hjHu.va .ico{opacity:.4}
+:is(#tab,#tienda,#herreria) .hjHu>span:last-child{line-height:1.1;min-width:0;flex:1;text-align:left}
+:is(#tab,#tienda,#herreria) .hjHu i{display:block;font:600 12.5px/1.1 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+:is(#tab,#tienda,#herreria) .hjHu b{display:block;font:400 14.5px/1.15 "IM Fell English",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria) .hjHu.va b{color:rgba(60,38,18,.5);font-style:italic}
 /* la calidad, en el color del cerco: corriente, buena, fina, maestra, legendaria */
-#tab .t1{border-color:#3a2d1e!important}#tab .t2{border-color:#4d6b3a!important;border-width:2px!important}#tab .t3{border-color:#3f5b7a!important;border-width:2px!important}#tab .t4{border-color:#6b3f6e!important;border-width:2px!important}#tab .t5{border-color:#9a7530!important;border-width:2.5px!important}
+:is(#tab,#tienda,#herreria) .t1{border-color:#3a2d1e!important}:is(#tab,#tienda,#herreria) .t2{border-color:#4d6b3a!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t3{border-color:#3f5b7a!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t4{border-color:#6b3f6e!important;border-width:2px!important}:is(#tab,#tienda,#herreria) .t5{border-color:#9a7530!important;border-width:2.5px!important}
 /* la mochila */
-#tab .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-#tab .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
-#tab .hjMo img{width:56%;height:56%;display:block}
-#tab .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
-#tab .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
-#tab .hjMo.lock img{opacity:.45}
-#tab .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
-#tab .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
-#tab .hjCinto .hjMo.over{border-color:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjMoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:5px;max-height:92px;overflow-y:auto;padding:1px 2px 2px 1px;flex:none;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria) .hjMo{position:relative;aspect-ratio:1;min-width:40px;min-height:40px;border-radius:6px;background:#f8efd9;border:1.5px solid rgba(60,38,18,.38);display:grid;place-items:center}
+:is(#tab,#tienda,#herreria) .hjMo img{width:56%;height:56%;display:block}
+:is(#tab,#tienda,#herreria) .hjMo.va{background:rgba(248,239,217,.4);border:1px solid rgba(60,38,18,.2)}
+:is(#tab,#tienda,#herreria) .hjMo.on{box-shadow:0 0 0 2.5px var(--rub)}
+:is(#tab,#tienda,#herreria) .hjMo.lock img{opacity:.45}
+:is(#tab,#tienda,#herreria) .hjMo>b{position:absolute;right:2px;bottom:1px;font:700 12.5px/1 var(--cz);color:var(--ink)}
+:is(#tab,#tienda,#herreria) .hjCinto .hjMo{width:40px;height:40px;flex:none;aspect-ratio:auto}
+:is(#tab,#tienda,#herreria) .hjCinto .hjMo.over{border-color:var(--rub)}
 /* la ficha del objeto elegido */
-#tab .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
-#tab .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-#tab .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
-#tab .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
-#tab .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
-#tab .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
-#tab .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
-#tab .hjReq.bad{color:var(--rub)}
-#tab .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
-#tab .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
-#tab .hjDf .hjTin{align-self:center}
-#tab .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
-#tab .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
-#tab .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
+:is(#tab,#tienda,#herreria) .hjD{margin-top:8px;flex:1;min-height:96px;display:flex;flex-direction:column;background:rgba(255,250,236,.66);box-shadow:inset 0 0 0 1px rgba(60,38,18,.35);border-radius:5px;padding:8px 10px 7px}
+:is(#tab,#tienda,#herreria) .hjDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria) .hjD h4{margin:0;font:600 14px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria) .hjDs{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tab,#tienda,#herreria) .hjDd{font-size:14px;line-height:1.25;margin-top:4px!important}
+:is(#tab,#tienda,#herreria) .hjNone{font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:auto 0!important;text-align:center}
+:is(#tab,#tienda,#herreria) .hjReq{font:400 13px/1.2 var(--sc);letter-spacing:.03em;color:var(--ink2);margin-top:4px!important}
+:is(#tab,#tienda,#herreria) .hjReq.bad{color:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjCmpT{font:italic 13.5px/1.2 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:5px!important}
+:is(#tab,#tienda,#herreria) .hjDf{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none}
+:is(#tab,#tienda,#herreria) .hjDf .hjTin{align-self:center}
+:is(#tab,#tienda,#herreria) .hjBtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;background:url(img/ui/trazo.png) center/100% 100% no-repeat;font:700 13px/1 var(--cz);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjBtn[disabled]{filter:grayscale(1) opacity(.5)}
+:is(#tab,#tienda,#herreria) .hjBtn:not([disabled]):hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)) brightness(1.08)}
 /* perfil de un arma y reglas pulsables (perfil(), efecto(), rgChip()) */
-#tab .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
-#tab .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
-#tab .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
-#tab .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-#tab .fhPf b{font:700 14px/1.1 var(--cz)}#tab .fhPf b.no{opacity:.4}
-#tab .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
-#tab .fhChs{display:flex;flex-wrap:wrap;gap:5px}
-#tab .tbCard .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
-#tab .tbCard .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
-#tab .tbCard .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
-#tab .tbCard span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
-#tab .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
-#tab .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
-#tab .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
+:is(#tab,#tienda,#herreria) .fhPf{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
+:is(#tab,#tienda,#herreria) .fhPf>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+:is(#tab,#tienda,#herreria) .fhPf>span.spe{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start}
+:is(#tab,#tienda,#herreria) .fhPf small{font:600 12.5px/1 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+:is(#tab,#tienda,#herreria) .fhPf b{font:700 14px/1.1 var(--cz)}:is(#tab,#tienda,#herreria) .fhPf b.no{opacity:.4}
+:is(#tab,#tienda,#herreria) .fhDe{font-size:14px;line-height:1.25;margin-top:5px!important}
+:is(#tab,#tienda,#herreria) .fhChs{display:flex;flex-wrap:wrap;gap:5px}
+:is(#tab,#tienda,#herreria) .hjU .fhRc{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;margin:2px 3px 2px 0;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 13.5px/1 var(--sc);letter-spacing:.03em;position:relative}
+:is(#tab,#tienda,#herreria) .hjU .fhRc::after{content:"";position:absolute;inset:-6px -2px}   /* el dedo tiene 40 px aunque la etiqueta mida 28 */
+:is(#tab,#tienda,#herreria) .hjU .fhRc[aria-expanded="true"]{background:var(--ink);color:#f3e6c6}
+:is(#tab,#tienda,#herreria) .hjU span.fhRc.nd{box-shadow:none;padding:0;font-style:italic}
+:is(#tab,#tienda,#herreria) .fhPop{position:absolute;z-index:9;width:250px;max-width:70%;padding:9px 12px 10px;background:linear-gradient(#f8efd6,#ecdcb6);border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.6),0 10px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.28;color:var(--ink)}
+:is(#tab,#tienda,#herreria) .fhPop b{display:block;font:600 13.5px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria) .fhPop u{display:block;text-decoration:none;font:400 12.5px/1.3 var(--sc);letter-spacing:.04em;color:var(--ink2);margin-bottom:3px}
 
 /* ---------- HISTORIAL ---------- */
-#tab .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
-#tab .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-#tab .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
-#tab .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
-#tab .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
-#tab .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-#tab .hjHis h3{margin-top:10px}#tab .hjHis h3:first-child{margin-top:0}
-#tab .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
-#tab .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
-#tab .hjHis .hjTin{margin-top:auto}
+:is(#tab,#tienda,#herreria) .hjHis{display:grid;grid-template-columns:1fr 1.5fr;gap:0 18px;padding:12px 16px}
+:is(#tab,#tienda,#herreria) .hjHis>section{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria) .hjHis>section+section{border-left:1px solid var(--linea);padding-left:18px}
+:is(#tab,#tienda,#herreria) .hjLema{font:italic 15px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2);margin:6px 0 8px!important}
+:is(#tab,#tienda,#herreria) .hjDl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;align-items:baseline}
+:is(#tab,#tienda,#herreria) .hjDl i{font:600 12.5px/1.2 var(--cz);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjHis h3{margin-top:10px}:is(#tab,#tienda,#herreria) .hjHis h3:first-child{margin-top:0}
+:is(#tab,#tienda,#herreria) .hjNv{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:14px;line-height:1.25}
+:is(#tab,#tienda,#herreria) .hjNv b{font:700 13px/1.3 var(--cz);white-space:nowrap;min-width:64px}
+:is(#tab,#tienda,#herreria) .hjHis .hjTin{margin-top:auto}
 
 /* ---------- HABILIDADES: una rama cada vez (arbol.js) ---------- */
-#tab .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
-#tab .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
-#tab .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
-#tab .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
-#tab .abArb{display:flex;gap:4px;flex:none}
-#tab .tbCard .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
-#tab .tbCard .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
-#tab .tbCard .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-#tab .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
-#tab .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
-#tab .tbCard .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
-#tab .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
-#tab .abLien{position:relative;height:100%;min-height:318px}
-#tab .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
-#tab .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
-#tab .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
-#tab .tbCard .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
-#tab .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
-#tab .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
-#tab .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
-#tab .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
-#tab .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#tab .abN>u>em{position:relative;font-style:normal}
-#tab .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
-#tab .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
-#tab .abN.on>u{color:#0b0d14}
-#tab .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
-#tab .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
-#tab .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
-#tab .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
-#tab .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
-#tab .abN.no>span{color:rgba(230,233,242,.45)}
-#tab .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
-#tab .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
-#tab .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
-#tab .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
-#tab .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
-#tab .tbCard .abFi h3{white-space:normal;line-height:1.25}
-#tab .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
-#tab .abFi .hjSub{white-space:normal}
-#tab .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
-#tab .abPide{font-size:13.5px!important;color:var(--ink2)}
-#tab .abPide b.ok{color:var(--ver)}#tab .abPide b.falta{color:var(--rub)}
-#tab .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
-#tab .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
-#tab .abAcc .hjBtn{margin:0;flex:1 1 100%}
-#tab .abAcc p{flex:1 1 100%}
-#tab .abAcc .hjTin{align-self:center}
-#tab .tbCard .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
-#tab .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
-#tab .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tab .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
-#tab .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}#tab .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
-#tab .tbCard .abTc.fuera b{background:var(--rub)}
+:is(#tab,#tienda,#herreria) .hjHab{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 20%,#1d2436,#090a11 78%);color:#e6e9f2;overflow:hidden}
+:is(#tab,#tienda,#herreria) .hjHab::before{content:"";position:absolute;inset:0;opacity:.6;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 31% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1.3px 1.3px at 69% 12%,#fff,transparent),radial-gradient(1px 1px at 78% 55%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 39% 8%,#fff,transparent),radial-gradient(1px 1px at 91% 30%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 53% 48%,#fff,transparent),radial-gradient(1px 1px at 84% 91%,#fff,transparent)}
+:is(#tab,#tienda,#herreria) .abRiel{position:absolute;left:0;top:0;bottom:0;width:136px;padding:6px 8px 8px 10px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(90deg,rgba(6,7,12,.92),rgba(6,7,12,.6));border-right:1px solid rgba(217,184,108,.25);overflow-y:auto;scrollbar-width:none}
+:is(#tab,#tienda,#herreria) .abPts{font:600 12.5px/1.2 var(--cz);letter-spacing:.08em;text-transform:uppercase;color:#f3dc9a;text-align:center;padding:3px 0 1px;white-space:nowrap;flex:none}
+:is(#tab,#tienda,#herreria) .abArb{display:flex;gap:4px;flex:none}
+:is(#tab,#tienda,#herreria) .hjU .abArb button{flex:1;min-height:40px;display:grid;place-items:center;border-radius:20px;font:600 12.5px/1 var(--cz);letter-spacing:.05em;text-transform:uppercase;color:#bfc5d6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:center;padding:0 4px;overflow:hidden;white-space:nowrap}
+:is(#tab,#tienda,#herreria) .hjU .abArb button[aria-pressed="true"]{background:rgba(236,220,185,.14);color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(217,184,108,.6)}
+:is(#tab,#tienda,#herreria) .hjU .abRm{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+:is(#tab,#tienda,#herreria) .abRm b{font:600 14px/1.15 var(--cz);letter-spacing:.14em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria) .abRm i{font:italic 13px/1.15 "IM Fell English",Georgia,serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria) .abRm small{font:400 12.5px/1.2 var(--sc);letter-spacing:.05em;opacity:.8}
+:is(#tab,#tienda,#herreria) .hjU .abRm[aria-pressed="true"]{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px currentColor}
+:is(#tab,#tienda,#herreria) .abCielo{position:absolute;left:136px;right:262px;top:0;bottom:0;overflow:auto;   /* de lado, los escalones; y en un teléfono muy bajo, también hacia abajo: el tercer carril no se pierde */scrollbar-width:thin;scrollbar-color:rgba(217,184,108,.4) transparent;overscroll-behavior:contain}
+:is(#tab,#tienda,#herreria) .abLien{position:relative;height:100%;min-height:318px}
+:is(#tab,#tienda,#herreria) .abLien svg{position:absolute;left:0;top:0;pointer-events:none}
+:is(#tab,#tienda,#herreria) .abEsc{position:absolute;top:5px;transform:translateX(-50%);font:500 12.5px/1 var(--cz);letter-spacing:.14em;color:rgba(230,233,242,.55);white-space:nowrap;text-align:center}
+:is(#tab,#tienda,#herreria) .abEsc small{display:block;font:400 12.5px/1.3 var(--sc);letter-spacing:.03em;color:rgba(230,233,242,.5)}
+:is(#tab,#tienda,#herreria) .hjU .abN{position:absolute;width:100px;margin-left:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t)}
+:is(#tab,#tienda,#herreria) .abN>u{position:relative;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font:700 13px/1 var(--cz)}
+:is(#tab,#tienda,#herreria) .abN>u::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+:is(#tab,#tienda,#herreria) .abN.A>u::before{border-radius:9px;transform:rotate(45deg) scale(.8)}
+:is(#tab,#tienda,#herreria) .abN.R>u::before{border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+:is(#tab,#tienda,#herreria) .abN>u svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:is(#tab,#tienda,#herreria) .abN>u>em{position:relative;font-style:normal}
+:is(#tab,#tienda,#herreria) .abN.puede>u::before{opacity:1;box-shadow:inset 0 0 0 2px currentColor,0 0 12px color-mix(in srgb,currentColor 60%,transparent)}
+:is(#tab,#tienda,#herreria) .abN.R.puede>u::before{box-shadow:inset 0 0 0 2px currentColor,0 0 0 3px #0c0e16,0 0 0 4.5px currentColor}
+:is(#tab,#tienda,#herreria) .abN.on>u{color:#0b0d14}
+:is(#tab,#tienda,#herreria) .abN.on>u::before{opacity:1;background:var(--t);box-shadow:0 0 14px color-mix(in srgb,var(--t) 70%,transparent)}
+:is(#tab,#tienda,#herreria) .abN.R.on>u::before{box-shadow:0 0 0 3px #0c0e16,0 0 0 4.5px var(--t)}
+:is(#tab,#tienda,#herreria) .abN.no{color:color-mix(in srgb,var(--t) 45%,#3a3f52)}
+:is(#tab,#tienda,#herreria) .abN.sel>u{outline:2px solid #fff3d6;outline-offset:3px;border-radius:50%}
+:is(#tab,#tienda,#herreria) .abN>span{margin-top:3px;font:400 12.5px/1.08 "IM Fell English",Georgia,serif;color:#e6e9f2;text-shadow:0 1px 3px #000;max-width:90px}
+:is(#tab,#tienda,#herreria) .abN.no>span{color:rgba(230,233,242,.45)}
+:is(#tab,#tienda,#herreria) .abN>span small{display:block;font:400 12.5px/1.15 var(--sc);color:var(--t)}
+:is(#tab,#tienda,#herreria) .abTe{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:#f3dc9a;color:#1d150e;display:grid;place-items:center;font:700 12.5px/1 var(--cz);box-shadow:0 0 0 2px #0c0e16}
+:is(#tab,#tienda,#herreria) .abMas{position:absolute;right:262px;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,#0a0b12 85%);display:grid;place-items:center end;padding-right:3px;color:#f3dc9a;font:600 20px var(--cz)}
+:is(#tab,#tienda,#herreria) .abFi{position:absolute;right:8px;top:8px;bottom:8px;width:246px;padding:11px 13px 10px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);color:var(--ink);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tab,#tienda,#herreria) .abFiC{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent}
+:is(#tab,#tienda,#herreria) .hjU .abFi h3{white-space:normal;line-height:1.25}
+:is(#tab,#tienda,#herreria) .abFi h4{margin:4px 0 2px;font:700 16.5px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase}
+:is(#tab,#tienda,#herreria) .abFi .hjSub{white-space:normal}
+:is(#tab,#tienda,#herreria) .abFi p{font-size:14px;line-height:1.3;margin-top:7px!important}
+:is(#tab,#tienda,#herreria) .abPide{font-size:13.5px!important;color:var(--ink2)}
+:is(#tab,#tienda,#herreria) .abPide b.ok{color:var(--ver)}:is(#tab,#tienda,#herreria) .abPide b.falta{color:var(--rub)}
+:is(#tab,#tienda,#herreria) .abSello{display:inline-block;margin:5px 5px 0 0;padding:2px 8px 3px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.45);font:400 12.5px/1.2 var(--sc);letter-spacing:.04em}
+:is(#tab,#tienda,#herreria) .abAcc{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:0 12px;margin-top:6px;flex:none}
+:is(#tab,#tienda,#herreria) .abAcc .hjBtn{margin:0;flex:1 1 100%}
+:is(#tab,#tienda,#herreria) .abAcc p{flex:1 1 100%}
+:is(#tab,#tienda,#herreria) .abAcc .hjTin{align-self:center}
+:is(#tab,#tienda,#herreria) .hjU .abTc{display:flex;align-items:center;gap:8px;min-height:40px;width:100%;border-bottom:1px dashed var(--linea);font-size:14px;text-align:left}
+:is(#tab,#tienda,#herreria) .abTc b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#f3e6c6;display:grid;place-items:center;font:700 12.5px/1 var(--cz);flex:none}
+:is(#tab,#tienda,#herreria) .abTc span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tab,#tienda,#herreria) .abTc i{font:400 18px/1 var(--cz);font-style:normal;color:var(--ink2);padding:0 4px}
+:is(#tab,#tienda,#herreria) .abTc.vacia{color:rgba(60,38,18,.5);font-style:italic}:is(#tab,#tienda,#herreria) .abTc.vacia b{background:none;box-shadow:inset 0 0 0 1.5px rgba(60,38,18,.4);color:rgba(60,38,18,.6)}
+:is(#tab,#tienda,#herreria) .hjU .abTc.fuera b{background:var(--rub)}
 
 /* pantallas estrechas o bajas: el mismo reparto, más apretado */
-@media (max-width:780px){#tab .abRiel{width:126px;padding-left:8px;padding-right:6px}#tab .tbCard .abArb button{letter-spacing:0;padding:0}#tab .abCielo{left:126px;right:236px}#tab .abMas{right:236px}#tab .abFi{width:222px}#tab .hjEq{gap:0 10px;padding:10px 10px 10px 12px}#tab .hjEq>section.hjB{padding:0 9px}}
-@media (max-height:340px){#tab .hjP{inset:5px 6px 6px}#tab .hjEq,#tab .hjHis{padding-top:8px;padding-bottom:8px}#tab .hjBu{width:48px;height:48px}#tab .hjSt{min-height:23px}}
+@media (max-width:780px){:is(#tab,#tienda,#herreria) .abRiel{width:126px;padding-left:8px;padding-right:6px}:is(#tab,#tienda,#herreria) .hjU .abArb button{letter-spacing:0;padding:0}:is(#tab,#tienda,#herreria) .abCielo{left:126px;right:236px}:is(#tab,#tienda,#herreria) .abMas{right:236px}:is(#tab,#tienda,#herreria) .abFi{width:222px}:is(#tab,#tienda,#herreria) .hjEq{gap:0 10px;padding:10px 10px 10px 12px}:is(#tab,#tienda,#herreria) .hjEq>section.hjB{padding:0 9px}}
+@media (max-height:340px){:is(#tab,#tienda,#herreria) .hjP{inset:5px 6px 6px}:is(#tab,#tienda,#herreria) .hjEq,:is(#tab,#tienda,#herreria) .hjHis{padding-top:8px;padding-bottom:8px}:is(#tab,#tienda,#herreria) .hjBu{width:48px;height:48px}:is(#tab,#tienda,#herreria) .hjSt{min-height:23px}}
 /* la hoja abierta: los avisos de la Posada no tapan sus botones, y lo de la sala se aparta */
 #tab.sel .tbParty,#tab.sel .tbCta{display:none}
 #tab.sel .tbToast{z-index:9;top:auto!important;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px)!important;left:12px!important;right:auto!important;transform:translateY(10px)!important;max-width:min(46%,420px)!important}
 #tab.sel .tbToast.on{transform:none!important}
+
+/* EL MOSTRADOR DEL MERCADO (2026-12-28, paso 4 del pueblo). Decisión de Nacho sobre las maquetas (docs/pueblo.md): un mostrador con cuatro pestañas,
+   Armas · Armaduras · Amuletos · La forja, en «lista y detalle»: a la izquierda lo que hay, a la derecha lo que cambia en tu héroe, y el botón
+   siempre abajo a la derecha. Pensado primero para un teléfono tumbado (844 × 390, con la barra y la cinta quedan 296 px de alto) y, en el
+   ordenador, el mismo más grande (TAB.escala). Las pestañas van en la barra de arriba (CAB.hoja). Los tres puestos los pinta tienda.js dentro de
+   .tdCat; la forja, herreria.js dentro de .hrCat, con las mismas piezas. Las comunes con la hoja del héroe (papel, barras, botones) están en hoja.css. */
+#tienda .tdCat,#herreria .hrCat{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px));overflow:hidden;background:rgba(8,6,4,.38);animation:hjEntra .28s ease-out}
+#tienda .tdCat[hidden],#herreria .hrCat[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#tienda .tdCat,#herreria .hrCat{animation:none}}
+:is(#tienda,#herreria) .msDos{position:absolute;inset:0;max-width:1010px;max-height:470px;margin:auto}
+:is(#tienda,#herreria) .msL,:is(#tienda,#herreria) .msD{position:absolute;top:8px;bottom:8px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tienda,#herreria) .msL{left:8px;width:calc(49% - 12px);padding:4px 8px 0;overflow:hidden}
+:is(#tienda,#herreria) .msD{right:8px;width:calc(51% - 12px);padding:10px 14px 9px}
+/* quien atiende: su nombre y lo que dice (se pulsa para oír otra frase) */
+:is(#tienda,#herreria) .hjU .msTen{display:flex;align-items:baseline;gap:8px;min-height:40px;padding:0 6px;border-bottom:1.5px solid rgba(60,38,18,.4);flex:none;white-space:nowrap;overflow:hidden;width:100%}
+:is(#tienda,#herreria) .msTen b{font:600 12.5px/40px var(--cz);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);flex:none}
+:is(#tienda,#herreria) .msTen span{font:italic 14px/40px "IM Fell English",Georgia,serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* la lista */
+:is(#tienda,#herreria) .msFilas{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent;padding-bottom:6px}
+:is(#tienda,#herreria) .msGr{padding:7px 6px 2px;font:600 12.5px/1.2 var(--cz);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+:is(#tienda,#herreria) .hjU .msF{display:flex;align-items:center;gap:10px;min-height:50px;padding:3px 8px 3px 6px;border-bottom:1px dashed var(--linea);width:100%;text-align:left}
+:is(#tienda,#herreria) .hjU .msF[aria-selected="true"]{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+:is(#tienda,#herreria) .msF.no{opacity:.5}
+:is(#tienda,#herreria) .msF .ico{width:38px;height:38px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+:is(#tienda,#herreria) .msF .ico img{width:22px;height:22px;display:block}
+:is(#tienda,#herreria) .msF .n{flex:1;min-width:0;line-height:1.12}
+:is(#tienda,#herreria) .msF .n b{display:block;font:600 14px/1.15 var(--cz);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msF .n i{display:block;font:italic 13.5px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msF .p{flex:none;text-align:right;line-height:1.1}
+:is(#tienda,#herreria) .msF .p b{display:flex;align-items:center;justify-content:flex-end;gap:4px;font:700 15px/1.1 var(--cz);white-space:nowrap}
+:is(#tienda,#herreria) .msF .p b s{font-weight:500;font-size:12.5px;opacity:.6}
+:is(#tienda,#herreria) .msF .p svg{width:15px;height:15px;flex:none}
+:is(#tienda,#herreria) .msF .p em{display:block;font:600 13px/1.15 "IM Fell English",Georgia,serif;font-style:normal;white-space:nowrap}
+:is(#tienda,#herreria) .msF .p i{font:italic 13.5px "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tienda,#herreria) .msVacio{margin:auto;padding:20px;text-align:center;font:italic 14.5px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tienda,#herreria) .msVacio b{display:block;font:600 14px/1.3 var(--cz);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ink);margin-bottom:4px}
+/* el detalle */
+:is(#tienda,#herreria) .msDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent;display:flex;flex-direction:column}
+:is(#tienda,#herreria) .msNom{font:700 17px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase;margin:4px 0 1px}
+:is(#tienda,#herreria) .msDc .hjSt{margin-top:1px}
+:is(#tienda,#herreria) .msDc .hjSt:first-of-type{margin-top:6px}
+:is(#tienda,#herreria) .msRg{margin:5px 0 0;font-size:14px;line-height:1.28}
+:is(#tienda,#herreria) .msRg dt{display:inline;font-weight:600;font-family:var(--sc);letter-spacing:.03em}
+:is(#tienda,#herreria) .msRg dt::after{content:": "}
+:is(#tienda,#herreria) .msRg dd{display:inline;margin:0}
+:is(#tienda,#herreria) .msRg dd::after{content:"";display:block;height:2px}
+:is(#tienda,#herreria) .msHoy{font:italic 13.5px/1.25 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:4px!important}
+:is(#tienda,#herreria) .tdWv,:is(#tienda,#herreria) .hrCmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+:is(#tienda,#herreria) .tdWv th,:is(#tienda,#herreria) .hrCmp th{font:600 12.5px/1.3 var(--cz);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:2px 8px 2px 0;white-space:nowrap;vertical-align:baseline}
+:is(#tienda,#herreria) .tdWv td,:is(#tienda,#herreria) .hrCmp td{padding:2px 0;border-bottom:1px dashed var(--linea);vertical-align:baseline}
+:is(#tienda,#herreria) .hrCmp thead th{font-size:12.5px;border-bottom:1px solid var(--linea)}
+:is(#tienda,#herreria) .hrCmp td.fl{padding:0 6px;color:var(--ink2)}
+:is(#tienda,#herreria) .hrCmp td.up{color:var(--ver);font-weight:600}
+:is(#tienda,#herreria) .hrNota{font-size:13.5px;line-height:1.28;color:var(--ink2);margin-top:5px!important}
+:is(#tienda,#herreria) .hrNota.no{color:var(--rub)}
+:is(#tienda,#herreria) .hrNota b{color:var(--ink)}
+/* el pie: lo que cuesta y los botones, siempre abajo a la derecha */
+:is(#tienda,#herreria) .msPie{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none;min-height:42px}
+:is(#tienda,#herreria) .msPrecio{display:flex;align-items:center;gap:6px;font:700 19px/1 var(--cz);white-space:nowrap}
+:is(#tienda,#herreria) .msPrecio svg{width:19px;height:19px}
+:is(#tienda,#herreria) .msPrecio s{font-weight:500;font-size:14px;opacity:.6}
+:is(#tienda,#herreria) .msPie .hjTin{align-self:center;margin-left:auto}
+:is(#tienda,#herreria) .msPie>.msCoste+.hjBtn{margin-left:auto}
+:is(#tienda,#herreria) .msPie .hjBtn{margin-left:6px;padding:0 18px}
+:is(#tienda,#herreria) .msPie .hjTin+.hjBtn{margin-left:6px}
+:is(#tienda,#herreria) .msPie>.hjBtn:only-of-type{margin-left:auto;padding:0 30px}
+:is(#tienda,#herreria) .msCoste{display:flex;align-items:center;gap:9px;font:700 14.5px/1 var(--cz);white-space:nowrap;flex-wrap:wrap}
+:is(#tienda,#herreria) .msMat{display:inline-flex;align-items:center;gap:3px}
+:is(#tienda,#herreria) .msMat svg{width:16px;height:16px;flex:none}
+:is(#tienda,#herreria) .msMat.no{color:var(--rub)}
+:is(#tienda,#herreria) .msMat small{font:400 12.5px var(--sc);opacity:.75}
+/* la forja: lo que se le puede hacer a la pieza elegida */
+:is(#tienda,#herreria) .msOps{display:flex;gap:6px;margin-top:6px;flex:none}
+:is(#tienda,#herreria) .hjU .msOp{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:3px 8px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.4);text-align:left}
+:is(#tienda,#herreria) .hjU .msOp[aria-pressed="true"]{background:rgba(138,42,53,.1);box-shadow:inset 0 0 0 2px var(--rub)}
+:is(#tienda,#herreria) .msOp.no{opacity:.55}
+:is(#tienda,#herreria) .msOp>span{flex:1;min-width:0;line-height:1.12}
+:is(#tienda,#herreria) .msOp b{display:block;font:600 13px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msOp i{display:block;font:italic 13px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msRunas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;flex:none}
+:is(#tienda,#herreria) .hjU .msRuna{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 14px/1 var(--sc);letter-spacing:.03em}
+:is(#tienda,#herreria) .hjU .msRuna[aria-pressed="true"]{background:var(--ink);color:#f3e6c6}
+:is(#tienda,#herreria) .msEst{display:inline-block;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em}
+:is(#tienda,#herreria) .msEst.ya{background:var(--ver)}
+/* pantallas estrechas o muy bajas */
+@media (max-width:780px){:is(#tienda,#herreria) .msL{left:6px;width:calc(48% - 9px);padding-left:6px;padding-right:6px}:is(#tienda,#herreria) .msD{right:6px;width:calc(52% - 9px);padding:8px 10px 7px}:is(#tienda,#herreria) .msPie .hjBtn{padding:0 12px;letter-spacing:.08em}}
+@media (max-height:340px){:is(#tienda,#herreria) .msL,:is(#tienda,#herreria) .msD{top:5px;bottom:5px}:is(#tienda,#herreria) .hjU .msF{min-height:44px}:is(#tienda,#herreria) .hjU .msTen{min-height:40px}}
+/* los avisos de la forja, abajo a la izquierda: no tapan el nombre de la pieza ni el botón */
+#herreria.cat .hrToast{top:auto;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px);left:12px;right:auto;max-width:min(46%,420px);transform:translateY(10px)}
+#herreria.cat .hrToast.on{transform:none}
+:is(#tienda,#herreria) .msLg{font-style:normal}
+/* teléfonos muy estrechos: el pie cabe en una línea («Solo comprar» se queda en «comprar») */
+@media (max-width:700px){:is(#tienda,#herreria) .msLg{display:none}:is(#tienda,#herreria) .msPrecio{font-size:16px;gap:4px}:is(#tienda,#herreria) .msPrecio svg{width:16px;height:16px}:is(#tienda,#herreria) .msPie{gap:5px}:is(#tienda,#herreria) .msPie .hjBtn{padding:0 9px;letter-spacing:.04em;font-size:12.5px}}
 
 /* PULIDO (2026-12-26). Va el último de todos los estilos: retoca lo que pintan los demás sin tocar sus archivos. */
 /* 1 · la franja negra de la derecha: el hueco de la barra de desplazamiento se reservaba siempre, también en las pantallas que no se desplazan */
@@ -3317,47 +3236,67 @@ return{abre,cierra};
    común al atarlo. Nadie pierde nada: las tres bolsas se suman.
    Un héroe que NO es de la compañía (el de prueba, las copias de las misiones en obras, Ilmar Roca) no tiene bolsa: cobra y paga en el aire.
    EL HÉROE ACTIVO: para quién se compra, se forja y con quién se sale si no se dice otra cosa. Se recuerda por su figura (psn-activo).
+   LA MOCHILA TAMBIÉN (2026-12-28, paso 4 del pueblo; era parte de la decisión 3A): lo que se compra o se encuentra y no se lleva puesto está en
+   una sola mochila, la de la compañía, y se lo puede poner cualquiera. Va dentro de la bolsa (bolsa().moch = [{n, q?} | null], MOCH casillas) y
+   se hace igual que el oro: el «bag» de cada héroe atado es una puerta a ella y no se guarda con él. Al atarlo, lo que llevara en la suya pasa a
+   la común (los consumibles iguales se apilan); si no caben, la mochila crece: no se pierde nada. El cinto (h.inv) y las pociones siguen siendo de cada uno.
    Sin canvas ni DOM: lo prueba tools/prueba-compania.mjs.
    API: CIA.bolsa() → {oro, mat:{ling,ascua,esq}, t} · CIA.ata(lista) → cuánto oro ha trasladado · CIA.deNube(lista) · CIA.mezcla(navegador,cuenta) · CIA.guarda() · CIA.alDia()
         CIA.activo(lista) · CIA.activa(h) · CIA.on(f) · CIA.MAT */
 const CIA=(()=>{
-const MAT=["ling","ascua","esq"],CLAVE="psn-activo";
+const MAT=["ling","ascua","esq"],CLAVE="psn-activo",MOCH=30;   /* MOCH: casillas de la mochila de la compañía */
+const cosa=c=>c&&typeof c==="object"&&typeof c.n==="string"&&c.n?(c.q>1?{n:c.n,q:Math.round(c.q)}:{n:c.n}):null;
+const apila=n=>{try{return typeof EQ!=="undefined"&&!!(EQ.data&&EQ.data.consumibles&&Object.prototype.hasOwnProperty.call(EQ.data.consumibles,n))}catch(e){return false}};
 const hayVig=()=>typeof VIGN!=="undefined";
 const ent=v=>Math.max(0,Math.round(+v||0));
-const limpia=b=>{const o=b&&typeof b==="object"&&!Array.isArray(b)?b:{},m=o.mat&&typeof o.mat==="object"?o.mat:{};return{oro:ent(o.oro),mat:{ling:ent(m.ling),ascua:ent(m.ascua),esq:ent(m.esq)},t:+o.t||0}};
+const limpia=b=>{const o=b&&typeof b==="object"&&!Array.isArray(b)?b:{},m=o.mat&&typeof o.mat==="object"?o.mat:{};return{oro:ent(o.oro),mat:{ling:ent(m.ling),ascua:ent(m.ascua),esq:ent(m.esq)},moch:Array.isArray(o.moch)?o.moch.map(cosa):[],t:+o.t||0,tm:+o.tm||0}};   /* tm: cuándo se usó la mochila por última vez (0 = solo tiene lo trasladado) */
 let mem=null,sucia=false,tAv=0;const subs=[];
 /* la bolsa viva: siempre se pide de nuevo, porque al entrar en la cuenta la vigilia entera se cambia por otra */
-function bolsa(){if(hayVig()){const V=VIGN.get();if(!V.bolsa||typeof V.bolsa!=="object"||!V.bolsa.mat)V.bolsa=limpia(V.bolsa);return V.bolsa}return mem||(mem=limpia(null))}
+function bolsa(){if(hayVig()){const V=VIGN.get();if(!V.bolsa||typeof V.bolsa!=="object"||!V.bolsa.mat)V.bolsa=limpia(V.bolsa);if(!Array.isArray(V.bolsa.moch))V.bolsa.moch=[];return V.bolsa}return mem||(mem=limpia(null))}
+/* la mochila de la compañía: siempre el mismo array mientras no se cambie la bolsa entera */
+const mochila=()=>bolsa().moch;
+/* mete un objeto: los consumibles iguales se apilan; lo demás, a la primera casilla libre y, si no la hay, la mochila crece */
+function mete(c){const M=mochila(),o=cosa(c);if(!o)return;if(apila(o.n)){const j=M.findIndex(x=>x&&x.n===o.n);if(j>=0){M[j].q=(M[j].q||1)+(o.q||1);return}}
+ const i=M.findIndex(x=>!x);if(i>=0)M[i]=o;else M.push(o)}
 const avisa=()=>{if(tAv)return;tAv=1;const f=()=>{tAv=0;subs.forEach(g=>{try{g()}catch(e){}})};typeof requestAnimationFrame==="function"?requestAnimationFrame(f):f()};
 const toca=()=>{bolsa().t=Date.now();sucia=true;avisa()};
 const atado=h=>{const d=Object.getOwnPropertyDescriptor(h,"gold");return!!(d&&d.get)};
 /* ata un héroe a la bolsa; si traía la suya, la vuelca. Devuelve el oro trasladado */
 function ataUno(h){if(!h||typeof h!=="object"||atado(h))return 0;const o=ent(h.gold),M=h.mat&&typeof h.mat==="object"?h.mat:null;let n=0;
+ const suya=Array.isArray(h.bag)?h.bag.filter(c=>c&&c.n):[];if(suya.length){suya.forEach(mete);sucia=migra=true;avisa()}   /* su mochila pasa a la de todos (el traslado no cuenta como usarla) */
+ delete h.bag;Object.defineProperty(h,"bag",{get:mochila,set:()=>{},enumerable:false,configurable:true});
  if(o||M&&MAT.some(k=>ent(M[k]))){const b=bolsa();b.oro+=o;n=o;if(M)for(const k of MAT)b.mat[k]+=ent(M[k]);sucia=true;avisa()}   /* el traslado no cuenta como «tocada» (t): eso es solo cobrar y pagar de verdad */
  delete h.gold;delete h.mat;
  Object.defineProperty(h,"gold",{get:()=>bolsa().oro,set:v=>{const b=bolsa(),n2=ent(v);if(n2!==b.oro){b.oro=n2;toca()}},enumerable:false,configurable:true});
  /* quien escribe h.mat={} quiere «empezar de vacío»: aquí no pisa la bolsa. Lo que cambia dentro (M.ling+=2) sí la cambia: es el mismo objeto */
  Object.defineProperty(h,"mat",{get:()=>bolsa().mat,set:()=>{},enumerable:false,configurable:true});return n}
-function ata(L){let n=0;for(const h of L||[])n+=ataUno(h);return n}
+/* junta los montones del mismo consumible (al trasladar las mochilas puede que el catálogo aún no esté cargado y queden dos) */
+function apilaTodo(){const M=mochila();for(let i=1;i<M.length;i++){const c=M[i];if(!c||!apila(c.n))continue;const j=M.findIndex(x=>x&&x.n===c.n);if(j<i){M[j].q=(M[j].q||1)+(c.q||1);M[i]=null;sucia=migra=true}}}
+function ata(L){let n=0;for(const h of L||[])n+=ataUno(h);apilaTodo();return n}
 /* los héroes acaban de bajar de la cuenta y sustituyen a los del navegador. Si traen bolsa propia (la cuenta es de antes del 27-12-2026):
    · con la bolsa común aún sin estrenar (t = 0: solo tiene lo trasladado de los héroes de este navegador, que acaban de ser sustituidos),
      manda la cuenta y la común se rehace con la suya; si no, se contaría dos veces;
    · con la bolsa ya en uso (t > 0), lo que traigan se suma: es oro ganado desde una página sin actualizar. */
-function deNube(L){const propia=(L||[]).some(h=>h&&!atado(h)&&(ent(h.gold)||h.mat&&MAT.some(k=>ent(h.mat[k]))));if(propia&&!bolsa().t){const b=bolsa();b.oro=0;for(const k of MAT)b.mat[k]=0}return ata(L)}
+function deNube(L){const propia=(L||[]).some(h=>h&&!atado(h)&&(ent(h.gold)||h.mat&&MAT.some(k=>ent(h.mat[k]))||Array.isArray(h.bag)&&h.bag.some(c=>c&&c.n)));if(propia&&!bolsa().t){const b=bolsa();b.oro=0;for(const k of MAT)b.mat[k]=0}
+ /* la mochila, igual que el oro, con su propia marca (tm): si traen la suya y la común solo tiene lo trasladado de este navegador, manda la cuenta */
+ if((L||[]).some(h=>h&&!atado(h)&&Array.isArray(h.bag)&&h.bag.some(c=>c&&c.n))&&!bolsa().tm)mochila().length=0;return ata(L)}
 /* navegador (a) y cuenta (b), al entrar: manda la de la cuenta si la tiene, como con los héroes (nube.js); si la cuenta aún no tiene bolsa, la del navegador */
-function mezcla(a,b){return b?limpia(b):a?limpia(a):null}
+function mezcla(a,b){const r=b?limpia(b):a?limpia(a):null;
+ if(r&&b&&a&&!Array.isArray(b.moch)&&Array.isArray(a.moch))r.moch=limpia(a).moch;   /* la bolsa de la cuenta es de antes de la mochila común: no borra la de este navegador */
+ return r}
 /* se guarda con la vigilia, y solo si algo ha cambiado (los materiales se suman por dentro, sin pasar por aquí: por eso se compara) */
-let ult=null;
-function guarda(){const s=JSON.stringify(bolsa());if(ult===null&&!sucia){ult=s;return false}   /* la primera vez solo se toma nota de cómo está: abrir el juego no es tocar la bolsa */
+let ult=null,ultM=null,migra=false;
+function guarda(){const sm=JSON.stringify(mochila());if(ultM!==null&&sm!==ultM&&!migra)bolsa().tm=Date.now();ultM=sm;migra=false;   /* la mochila se toca por dentro (es un array): se nota al guardar */
+ const s=JSON.stringify(bolsa());if(ult===null&&!sucia){ult=s;return false}   /* la primera vez solo se toma nota de cómo está: abrir el juego no es tocar la bolsa */
  if(s===ult&&!sucia)return false;if(ult!==null&&s!==ult&&!sucia)bolsa().t=Date.now();ult=JSON.stringify(bolsa());sucia=false;if(hayVig())VIGN.guarda();avisa();return true}
 /* la bolsa acaba de cambiarse entera desde fuera (al entrar en la cuenta): se toma nota de cómo queda y se repinta quien la enseñe */
-function alDia(){ult=JSON.stringify(bolsa());sucia=false;avisa()}
+function alDia(){ult=JSON.stringify(bolsa());ultM=JSON.stringify(mochila());sucia=false;avisa()}
 /* ---------- el héroe activo ---------- */
 const lee=()=>{try{return typeof localStorage!=="undefined"&&localStorage.getItem(CLAVE)||""}catch(e){return""}};
 let act=lee();
 function activo(L){L=L||[];return L.find(h=>h&&h.fig===act)||L[0]||null}
 function activa(h){if(!h||!h.fig||h.fig===act)return;act=h.fig;try{if(typeof localStorage!=="undefined")localStorage.setItem(CLAVE,act)}catch(e){}avisa()}
-return{MAT,bolsa,ata,deNube,mezcla,limpia,guarda,alDia,activo,activa,atado,on:f=>subs.push(f)};
+return{MAT,MOCH,bolsa,mochila,mete,ata,deNube,mezcla,limpia,guarda,alDia,activo,activa,atado,on:f=>subs.push(f)};
 })();
 
 /* EL PUEBLO: CINCO SITIOS QUE SE ABREN POCO A POCO (2026-12-27, paso 2 del pueblo). Diseño y decisiones de Nacho: docs/pueblo.md.
@@ -3746,7 +3685,12 @@ const EQ=(()=>{
       const texto=own(D.reglas,base);if(!texto||out.some(o=>o.regla===t))return;
       out.push({regla:t,texto:texto.replace(/\{x\}/g,x).replace(/\bX\b/g,x||"X").replace(/\b1(\s)dados\b/g,"1$1dado")+(m[4]?` Solo${m[4]}.`:"")})});
     return out}
-  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,alDia,repasa,repasaHeroe,VIEJOS,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
+  /* 2026-12-28 (arreglo 3 del pueblo, lo que quedaba): el nombre PARA ENSEÑAR de una pieza forjada. Por dentro sigue llamándose
+     «Espada corta [III · temple 1]» (es su clave en el catálogo y en las partidas guardadas); se lee «Espada corta · fina, temple 1». */
+  const ROMN={I:1,II:2,III:3,IV:4,V:5};
+  function nombre(n){const m=/^(.*) \[(.+)\]$/.exec(String(n==null?"":n));if(!m)return String(n==null?"":n);
+    return m[1]+" · "+m[2].split(" · ").map(p=>ROMN[p]&&typeof CAL==="function"?CAL(ROMN[p]):p).join(", ")}
+  return{data:D,check,equip,of,weapons,mods,sync,ficha,precio,reglas,forja,hecha,ver,sube,runas,alDia,repasa,repasaHeroe,VIEJOS,nombre,runa:n=>RUNA[n]||null,hands:n=>{const a=arma(n);return a?a.m:null}};
 })();
 
 /* 2026-12-27: las armas con nombre repasado (EQ.VIEJOS): se ponen al día las de los héroes guardados y las de los puestos, antes de que nadie las lea */
@@ -4403,7 +4347,7 @@ ${FIRE.map(([x,y,r])=>`<i class="tbFire" aria-hidden="true" style="left:${x-r}px
 <button class="tbBack" type="button" data-tb="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>El Pie del Muro</button>
 <div class="tbParty"><span>La compañía</span><b class="tbPc"></b><div class="tbDots" aria-hidden="true"></div></div>
 <div class="tbCta"></div>
-<div class="tbModal" aria-hidden="true"><div class="tbCard" role="dialog" aria-label="Hoja del héroe"></div></div>
+<div class="tbModal" aria-hidden="true"><div class="tbCard hjU" role="dialog" aria-label="Hoja del héroe"></div></div>
 <p class="tbToast" role="status" aria-live="polite"></p>`}
 
 /* Lámina de cuerpo entero del héroe; los de antes de los doce (sin lámina) salen con su retrato, más pequeño. */
@@ -4434,7 +4378,7 @@ function seats(){const L=heroes(),E=el(),n=L.length;let s="",p="";
    Cinturón (DE LA CASA): 4 huecos = h.inv, el inventario de consumibles ({id,k}, claves de CONS, consumibles.js).
    Equipar y quitar pasan por EQ.check/EQ.equip (manos, clase, nivel por tier, Defensa máx. +5, o +6 con armadura de tier 5). Sin equipo de catálogo en las
    manos, la mano principal muestra las armas iniciales de la ficha (las que usa el tablero en ese caso); no se pueden quitar. */
-const FW=1320,FH=752,BAGN=20,BELTN=4;
+const FW=1320,FH=752,BAGN=typeof CIA!=="undefined"&&CIA.MOCH||20,BELTN=4;   /* 2026-12-28: la mochila es la de la compañía (compania.js): 30 casillas */
 const SLOTS=[["colgante","Colgante","colgante"],["armadura","Armadura","coraza"],["mano1","Mano principal","espada"],["mano2","Mano secundaria","escudo"],["anillo1","Anillo","anillo"],["anillo2","Anillo","anillo"]];
 const FILT=[["todo","Todo"],["arma","Armas"],["arm","Armaduras"],["joya","Joyas"],["cons","Consumibles"]];
 const FCAT={arma:["arma"],arm:["armadura","escudo"],joya:["anillo","colgante"],cons:["cons"]};
@@ -4546,7 +4490,7 @@ function detail(h,E){const n=selName(h,E);if(!n&&fsel&&fsel.src==="eq"){const o=
   if(!ck.ok){dis=true;why=ck.errors[0]}else if(r.out.length>freeOf(h)+1){dis=true;why="No cabe en la mochila lo que se quita"}
   const dB=nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]),d0=dB+EQ.check(h,E).def,a0=atkOf(h,E),a1=atkOf(h,r.N),wp=x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma");   /* la Defensa del héroe entera: la suya más la del equipo */
   /* 2026-12-28: la comparación, con barras; en verde lo que gana y en rojo lo que pierde */
-  cmp=`<p class="hjCmpT">${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a un hueco libre"}</p>${cmpSt("Defensa",dec(d0),dec(dB+ck.def),TOPE.Defensa)}${wp?cmpSt("Ataque del arma",a0,a1,TOPE.AtqEq):""}`}
+  cmp=`<p class="hjCmpT">${r.out.length?"Sustituye a "+r.out.map(esc).join(" y "):"Va a un hueco libre"}</p>${cmpSt("Defensa",dec(d0),dec(dB+ck.def),TOPE.Defensa)}${wp?cmpSt("Ataque",a0,a1,TOPE.AtqEq):""}`}
  else{btn="—";dis=true;why=YA}
  const t=x&&x.it.t?x.it.t:0,need=f.nivel&&lvl(h)<f.nivel;
  const req=[f.nivel>1?`Pide nivel ${f.nivel}`:"",f.manos?`${f.manos===2?"Dos manos":"Una mano"}`:"",f.apoyo?`Incluye ${f.apoyo} (${(ownK(EQ.data.apoyos,f.apoyo)||{}).p||"A1"})`:"",f.clases&&!f.clases.includes(h.prof)?"Solo "+f.clases.join(", "):"",f.uso||""].filter(Boolean).join(" · ");
@@ -4607,7 +4551,7 @@ const cabeza=h=>{const L=lvl(h),xp=xpOf(h),nx=L<NMAX?XPT[L+1]:0;
   ${hfKo(h)?`<span class="hjEst">Inconsciente</span>`:fueraH(h)?`<span class="hjEst">${TRAV.deVuelta(h)?"Su barco espera en el muelle: recoge lo traído en el Puerto":"En el mar · «"+esc(TRAV.carta(h.mar.x).n)+"». Se puede ver, no tocar"}</span>`:""}`};
 const VACIO={colgante:"vacío",armadura:"sin armadura",mano1:"vacía",mano2:"vacía",anillo1:"vacío",anillo2:"vacío"};
 function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel&&fsel.src===src&&(src==="eq"?fsel.s===x:fsel.i===x);
- const orden=bag.slice(0,BAGN).map((c,j)=>j).sort((a,b)=>(bag[b]?1:0)-(bag[a]?1:0)||a-b);   /* lo que hay, delante; los huecos, detrás */
+ const orden=bag.map((c,j)=>j).sort((a,b)=>(bag[b]?1:0)-(bag[a]?1:0)||a-b);   /* lo que hay, delante; los huecos, detrás */
  return`<div class="hjP hjEq">
  <section class="hjA">${cabeza(h)}${todas?todasHtml(h):cinco(h)}
   <button type="button" class="hjTin" data-tb="todas" aria-expanded="${todas}"><span>${todas?"Solo lo que importa":"Todas las cifras"}</span></button>
@@ -4619,7 +4563,7 @@ function equipo(h){const E=eqOf(h),bag=bagOf(h),belt=beltOf(h),isS=(src,x)=>fsel
   ${SLOTS.map(([s,lab,ph])=>{const o=slotOf(h,E,s),t=o.n&&!o.init?tierOf(o.n):0,im=o.init?ico(o.init[0].n):o.n?ico(o.n):o.blk?ico(o.blk):ph;
    return`<button type="button" class="hjHu${o.n?"":" va"}${isS("eq",s)?" on":""}" data-tb="fsel" data-src="eq" data-k="${s}" aria-pressed="${isS("eq",s)}" aria-label="${lab}: ${esc(o.n||(o.blk?"ocupada por un arma de dos manos":"sin nada"))}"><span class="ico${t?" t"+t:""}"><img src="${icon(im)}" alt=""></span><span><i>${lab}</i><b>${esc(o.n||(o.blk?"Ocupada (dos manos)":VACIO[s]||"vacío"))}</b></span></button>`}).join("")}
  </section>
- <section class="hjC"><h3>Mochila <small>${bag.filter(Boolean).length} de ${BAGN}</small></h3>
+ <section class="hjC"><h3>Mochila <small>de la compañía · ${bag.filter(Boolean).length} de ${Math.max(BAGN,bag.length)}</small></h3>
   <div class="hjMoG">${orden.map(j=>{const c=bag[j];if(!c)return`<span class="hjMo va" aria-hidden="true"></span>`;const x=cat(c.n),t=tierOf(c.n),lk=x&&x.it.t&&EQ.ficha(c.n).nivel>lvl(h);
    return`<button type="button" class="hjMo${t?" t"+t:""}${lk?" lock":""}${isS("bag",j)?" on":""}" data-tb="fsel" data-src="bag" data-k="${j}" aria-pressed="${isS("bag",j)}" aria-label="${esc(c.n)}"><img src="${icon(ico(c.n))}" alt="">${c.q>1?`<b>×${c.q}</b>`:""}</button>`}).join("")}</div>
   <div class="hjD">${detail(h,E)}</div>
@@ -4657,9 +4601,21 @@ function repaint(){popK="";clearTimeout(popT);const E=el(),h=heroes()[cur],a=doc
  if(pes==="hab"){try{ARB.pon(C.querySelector(".hjHab"),h)}catch(e){}}
  if(key&&tenia){const f=C.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true})}}
 /* La hoja se dibuja en píxeles de teléfono (844 × 340 de hueco) y aquí se AGRANDA para pantallas mayores; nunca se encoge por debajo de 1. */
-function size(){const E=el();if(!E||cur<0)return;const M=E.querySelector(".tbModal"),C=M.querySelector(".tbCard"),W=M.clientWidth,H=M.clientHeight;if(!W||!H)return;
- const z=Math.max(1,Math.min(W/844,H/340,Math.max(1.5,Math.min(2.6,innerHeight/540))));
- C.style.width=(W/z).toFixed(1)+"px";C.style.height=(H/z).toFixed(1)+"px";C.style.transform=z>1.001?`scale(${z.toFixed(4)})`:"none"}
+/* escala(M,C,alto): C (dibujada en píxeles de teléfono) llena el hueco M. alto = el hueco de un teléfono de 390 de alto: 340 sin cinta, 296 con ella.
+   La usan también el mostrador del Mercado y la forja (tienda.js, herreria.js). */
+function escala(M,C,alto){const W=M.clientWidth,H=M.clientHeight;if(!W||!H)return 1;
+ const z=Math.max(1,Math.min(W/844,H/(alto||340),Math.max(1.5,Math.min(2.6,innerHeight/540))));
+ C.style.width=(W/z).toFixed(1)+"px";C.style.height=(H/z).toFixed(1)+"px";C.style.transform=z>1.001?`scale(${z.toFixed(4)})`:"none";return z}
+function size(){const E=el();if(!E||cur<0)return;const M=E.querySelector(".tbModal");escala(M,M.querySelector(".tbCard"),340)}
+/* LO QUE EL MOSTRADOR PREGUNTA A LA HOJA (2026-12-28): qué cambia en un héroe si se pone un objeto, y ponérselo recién comprado.
+   compara(h,n,dB): null si no es de equipar; si no, {ok, por, fuera:[lo que se quita], def:[antes,después], atq:[antes,después], arma}. dB = defBase(h), para no calcularla en cada fila */
+const defBase=h=>nde((motorDe(h).find(q=>q[0]==="Defensa")||["","0"])[1]);
+function compara(h,n,dB){const x=cat(n);if(!h||!x||x.c==="cons")return null;const E=eqOf(h),r=withItem(E,n),ck=EQ.check(h,r.N),b=dB==null?defBase(h):dB;
+ return{ok:ck.ok,por:ck.ok?"":ck.errors[0],fuera:r.out,def:[b+EQ.check(h,E).def,b+ck.def],atq:[atkOf(h,E),atkOf(h,r.N)],arma:x.c==="arma"||r.out.some(o=>(cat(o)||{}).c==="arma"),cat:x.c}}
+/* pon(h,n): se pone el objeto n que tiene en la mochila; lo que se quita vuelve a ella. Devuelve "" si lo ha hecho, o por qué no */
+function ponDeMochila(h,n){const b=bagOf(h),j=b.findIndex(c=>c&&c.n===n),x=cat(n);if(j<0||!x||x.c==="cons")return"No se puede equipar";
+ const r=withItem(eqOf(h),n),ck=EQ.check(h,r.N);if(!ck.ok)return ck.errors[0];if(r.out.length>freeOf(h)+1)return"No cabe en la mochila lo que se quita";
+ b[j]=null;EQ.equip(h,r.N);r.out.forEach(o=>putBag(h,o));return""}
 function open(i,p){if(!heroes()[i])return;iniFixAll();delIt=false;if(i!==cur){delArm=false;fsel=null;todas=false}if(p)pes=p;cur=i;const E=el(),M=E.querySelector(".tbModal");
  E.classList.add("sel");E.querySelectorAll(".tbSeat").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  const ya=M.classList.contains("on");M.classList.add("on");M.setAttribute("aria-hidden","false");barraHoja();fit();repaint();
@@ -4754,7 +4710,7 @@ try{if(typeof HC!=="undefined"&&HC.DIEZ){let ch=false;HS.forEach(h=>{const D=HC.
 /* 2026-12-09 (Nacho, reajuste de armaduras y escudos): la Vida y el Poder extra del equipo puesto se recalculan con las cifras nuevas (EQ.sync no los suma dos veces) */
 try{if(typeof EQ!=="undefined")HS.forEach(h=>{if(h.eq)EQ.sync(h)});hfSave()}catch(e){}
 try{HS.forEach(h=>{if(h.sk)h.sk=h.sk.filter(x=>x.g==="equipo");   /* 2026-12-09 (Nacho, limpieza): los héroes guardados pierden las reglas, dotes y habilidades de antes; quedan sus armas */if(h.raza==="Forasteros")h.raza="Pueblos de Alba";else if(h.raza==="Mercenarios")h.raza="Huestes de acero";xpOf(h);if(!h.pb){h.pb=1;h.pts=BASEPTS}iniFix(h)});hfSave()}catch(e){}
-return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
+return{ico,iniFix,build,fit,paint,leave,levelUps,sube,xp:xpOf,putBag,escala,compara,defBase,pon:ponDeMochila,barraSt,cmpSt,TOPE,abre:open,cierra:close,abierta:()=>cur,refresca:()=>{try{seats();barraHoja()}catch(e){}},conPuntos:()=>{try{return heroes().filter(h=>libres(h)>0).length}catch(e){return 0}},   /* conPuntos: cuántos héroes tienen puntos de habilidad sin gastar (el lacre de la Posada en la cinta) */
  cabe:(h,n)=>{const x=cat(n);return freeOf(h)>0||!!(x&&x.c==="cons"&&bagOf(h).some(c=>c&&c.n===n))},show(){build();const SB=subeTodos();paint();requestAnimationFrame(fit);setTimeout(()=>{if(VIEW==="tab"&&!el().querySelector(".tbModal.on")){if(SB.length)toast(SB.join(" · ")+": algo más de Vida y un punto de habilidad.");else{const n=heroes().filter(h=>libres(h)>0).map(h=>h.name);if(n.length)toast(n.length===1?`${n[0]} tiene puntos de habilidad sin gastar: abre su ficha.`:`${n.slice(0,-1).join(", ")} y ${n[n.length-1]} tienen puntos de habilidad sin gastar.`)}}},700)}   /* 2026-12-27: no sale si ya hay una ficha abierta, que la tapaba */,focus(){const b=el().querySelector(".tbFig")||el().querySelector(".tbBack");if(b)b.focus({preventScroll:true})}};
 })();
 
@@ -5032,91 +4988,96 @@ function resumen(o){if(!o.p)return"";
  for(const t of hfSplit(o.p)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))pa=m[1];else spe.push(t)}
  const ch=(k,v)=>`<span class="tdCh"><small>${k}</small>${esc(v)}</span>`;
  return`<span class="tdRes tdResA">${r?ch("",r):""}${ch("Ataque",a||"—")}${spe.length?`<em>${esc(spe.join(", "))}</em>`:""}</span>`}   /* la penetración, en la ficha; «cuerpo a cuerpo» ya lo dice el rótulo del grupo */
-function filas(){const s=SEC[sec],L=lista();
- if(!L.length)return`<div class="tdVacio">${VACIO}<b>${s.vac}</b><span>Las estanterías se llenarán cuando lleguen las primeras piezas.</span></div>`;
- const grp=(o,i)=>sec<=1&&!fil&&(i===0||L[i-1].f!==o.f)?`<div class="tdGrp" role="presentation">${s.f[o.f]}</div>`:"";
- return L.map((o,i)=>grp(o,i)+`<button class="tdFila" type="button" data-td="item" data-i="${i}"${o.vend?' data-vend="1"':""} aria-selected="${i===sel}"><span class="tdMed">${dibujo(o.n)}${o.t?`<b class="tdMt" aria-hidden="true">${ROM[o.t]}</b>`:""}</span><span class="tdFn"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · ${CAL(o.t)}`:""}</i>${resumen(o)}</span><span class="tdPr">${o.vend?`<em class="tdVen">Vendido</em>`:`${precio(o)} oro`}</span></button>`).join("")}
+/* ===== EL MOSTRADOR (2026-12-28, paso 4 del pueblo; estilos en mostrador.css) =====
+   Lo que Nacho eligió sobre las maquetas: un mostrador con cuatro pestañas (Armas · Armaduras · Amuletos · La forja, en la barra de arriba:
+   CAB.hoja) en «lista y detalle». A la izquierda, el género del puesto, con lo que el héroe activo puede llevar delante y lo que no, al final y
+   apagado; cada fila dice si le mejora (verde) o le empeora (rojo). A la derecha, LO QUE CAMBIA en él (TAB.compara: Defensa y Ataque del arma, con
+   barras), sus reglas con todas las letras y, abajo a la derecha, el botón: «Comprar y equipar» de un toque (antes, doce entre dos sitios).
+   Para quién se compra lo dice la barra (el héroe activo); ya no hay desplegable. Sustituye al pliego de feria y la hoja clavada del 2026-12-02,
+   que en un teléfono se leían a 9 px. La forja es la cuarta pestaña: lleva a la Herrería, que tiene el mismo mostrador (herreria.js). */
+const PEST=[["arma","Armas"],["arm","Armaduras"],["amu","Amuletos"],["forja","La forja"]],COIN_M='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
+const dec=x=>(Math.round(x*10)/10).toString().replace(".",",");
+let pend="";   /* la sección que hay que abrir al llegar (lo pide la forja al cambiar de pestaña) */
+function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const ab=sec>=0;
+ CAB.hoja({vista:"tienda",sub:ab?"La calle":"Varek’s Hold",nombre:"El Mercado",voz:ab?"Volver a la calle del Mercado":"El Mercado. Volver al mapa de Varek’s Hold",heroe:true,on:ab?SEC[sec].k:"",
+  pes:PEST.map(([k,n])=>({k,n,punto:k==="forja"&&typeof HERR!=="undefined"&&!!HERR.listos&&HERR.listos()})),
+  alVolver:()=>{if(sec>=0)cerrar();else NAV("hub")},
+  alPes:k=>{if(k==="forja"){cerrar();NAV("herreria")}else{const i=SEC.findIndex(x=>x.k===k);if(i>=0&&i!==sec)abrir(i)}}})}
+/* qué le hace a quien compra: +2 de Defensa, −1 de Ataque… (solo lo que se equipa) */
+function mejora(c){if(!c||!c.ok)return"";const d=c.cat==="arma"?c.atq[1]-c.atq[0]:c.cat==="armadura"||c.cat==="escudo"?c.def[1]-c.def[0]:0,n=c.cat==="arma"?"Ataque":"Defensa";
+ if(c.cat!=="arma"&&c.cat!=="armadura"&&c.cat!=="escudo")return"";return d>0?`<em class="sube">${n} +${dec(d)}</em>`:d<0?`<em class="baja">${n} −${dec(-d)}</em>`:`<em>${n} igual</em>`}
+function filas(){const s=SEC[sec],L=lista(),h=buyer();
+ if(!L.length)return`<div class="msVacio"><b>${s.vac}</b>Las estanterías se llenarán cuando lleguen las primeras piezas.</div>`;
+ const dB=h?TAB.defBase(h):0,V=L.map((o,i)=>{const f=EQ.ficha(o.n),no=!!(h&&f.clases&&!f.clases.includes(h.prof));return{o,i,no,c:h&&!no?TAB.compara(h,o.n,dB):null}});
+ let ant=null,out="";
+ for(const v of V.filter(x=>!x.no).concat(V.filter(x=>x.no))){const g=v.no?"no":v.o.f;if(g!==ant){ant=g;out+=`<div class="msGr" role="presentation">${v.no?"No son para "+esc(h.name):esc(s.f[v.o.f]||"")}</div>`}
+  const o=v.o;out+=`<button class="msF${v.no?" no":""}" type="button" role="option" data-td="item" data-i="${v.i}"${o.vend?' data-vend="1"':""} aria-selected="${v.i===sel}"><span class="ico${o.t?" t"+o.t:""}"><img src="img/equipo/${TAB.ico(o.n)}.svg" alt="" loading="lazy"></span><span class="n"><b>${esc(o.n)}</b><i>${esc(o.tipo)}${o.t?` · ${CAL(o.t)}`:""}</i></span><span class="p">${o.vend?"<i>Vendido</i>":`${mejora(v.c)}<b>${COIN_M}${precio(o)}</b>`}</span></button>`}
+ return out}
 /* Tabla del arma, una línea por dato: alcance, ataque, penetración y lo especial (2026-12-27: antes, cuatro columnas con las siglas RNG, ATK, AP y SPE) */
 function tabla(k){let r="",a="",p="";const spe=[];
  for(const t of hfSplit(k)){let m;if((m=t.match(/^(\d+)\s*["″]$/)))r=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))a=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))p=m[1];else spe.push(t)}
  return`<table class="tdWv"><tbody>${[["Alcance",r||"cuerpo a cuerpo"],["Ataque",a||"—"],["Penetración",p||"—"],["Especial",spe.join(", ")]].filter(x=>x[1]).map(([c,v])=>`<tr><th scope="row">${c}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`}
-function ficha(){const s=SEC[sec],o=lista()[sel];
- if(!o)return`<div class="tdNada">${VACIO}<b>Elige un objeto del catálogo</b><span>Aquí aparecerán ${s.pista}, su precio y su historia.</span></div>`;
- const f=EQ.ficha(o.n),R=EQ.reglas(o.n),datos=[];
- if(f.tier)datos.push(["Calidad",CAL(f.tier)]);if(f.nivel)datos.push(["Nivel",f.nivel]);if(f.manos)datos.push(["Manos",f.manos]);
- return`<h4>${esc(o.n)}</h4><div class="tdTipo">${esc(o.tipo)}</div>
- <div class="tdCuerpo" tabindex="0">
- <div class="tdIlus">${dibujo(o.n)}</div>
- <p class="tdDesc">${esc(f.descripcion)}</p>
- ${sec===1?tabla(f.efecto):`<p class="tdEf">${esc(EN_PASOS(f.efecto))}</p>`}
- ${f.apoyo?`<p class="tdNota">Incluye arma de apoyo: ${esc(f.apoyo)}</p>`:""}${f.uso?`<p class="tdNota">${esc(EN_PASOS(f.uso))}</p>`:""}
- ${datos.length?`<dl class="tdSt">${datos.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`:""}
- ${f.clases?`<p class="tdNota">Pueden llevarlo: ${esc(f.clases.join(", "))}</p>`:""}
- ${R.length?`<dl class="tdRg">${R.map(r=>`<dt>${esc(r.regla)}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
- </div>
- ${compra(o)}`}
+function ficha(){const s=SEC[sec],o=lista()[sel],h=buyer();
+ if(!o)return`<div class="msDc"><p class="hjNone">Toca una pieza para ver ${h?"lo que cambia en "+esc(h.name):s.pista}.</p></div>`;
+ const f=EQ.ficha(o.n),R=EQ.reglas(o.n),no=porque(o,h),claseNo=!!(h&&f.clases&&!f.clases.includes(h.prof)),c=h&&!claseNo&&!o.vend?TAB.compara(h,o.n):null,niv=!!(h&&f.nivel&&(+h.nivel||1)<f.nivel);   /* lo vendido ya no se compara: puede que lo lleve puesto */
+ const barras=c&&c.ok?((c.cat==="armadura"||c.cat==="escudo"||c.def[0]!==c.def[1])?TAB.cmpSt("Defensa",dec(c.def[0]),dec(c.def[1]),TAB.TOPE.Defensa):"")+(c.arma?TAB.cmpSt("Ataque",c.atq[0],c.atq[1],TAB.TOPE.AtqEq):""):"";
+ const hoy=c&&c.ok?(c.fuera.length?"Sustituye a "+c.fuera.map(x=>esc(EQ.nombre(x))).join(" y ")+", que vuelve a la mochila de la compañía.":"Va a un hueco libre: hoy no lleva nada ahí."):"";
+ const equipa=!no&&!!c&&c.ok&&!niv,aviso=no||(niv?`${h.name} podrá ponérselo a nivel ${f.nivel}.`:c&&!c.ok?c.por:"");
+ return`<div class="msDc"><h3>${c&&c.ok?"Lo que cambia en "+esc(h.name):esc(s.n)}</h3><div class="msNom">${esc(o.n)}</div><div class="hjSub">${esc(o.tipo)}${o.t?` · calidad ${CAL(o.t)}`:""}${f.manos?` · ${f.manos===2?"dos manos":"una mano"}`:""}</div>
+  ${barras}${sec===1?tabla(f.efecto):R.length?"":`<p class="hjDd">${esc(EN_PASOS(f.efecto))}</p>`}
+  ${R.length?`<dl class="msRg">${R.map(r=>`<dt>${esc(String(r.regla).replace(/\s*\((.+)\)\s*$/," $1"))}</dt><dd>${esc(EN_PASOS(r.texto))}</dd>`).join("")}</dl>`:""}
+  ${f.apoyo?`<p class="hrNota">Incluye arma de apoyo: ${esc(f.apoyo)}.</p>`:""}${f.uso?`<p class="hrNota">${esc(EN_PASOS(f.uso))}</p>`:""}
+  ${f.descripcion?`<p class="msHoy">${esc(f.descripcion)}</p>`:""}${hoy?`<p class="msHoy">${hoy}</p>`:""}${aviso?`<p class="hjReq bad">${esc(aviso)}</p>`:""}</div>
+ <div class="msPie"><span class="msPrecio">${o.vend?"Vendido":COIN_M+precio(o)}</span>${equipa?`<button type="button" class="hjTin" data-td="comprar" aria-label="Solo comprar"><span><i class="msLg">Solo </i>comprar</span></button><button type="button" class="hjBtn" data-td="equipar">Comprar y equipar</button>`:`<button type="button" class="hjBtn" data-td="comprar" ${no?"disabled":""}>Comprar</button>`}</div>`}
 /* Pie de la ficha: para quién se compra, el precio y el lacre. Dice por qué no se puede, si no se puede. */
 function porque(o,h){if(o.vend)return"Vendido: volverá a haber género cuando el puesto se renueve.";
  if(!h)return cl().length?"Elige para qué héroe es la compra.":hs().length?"Toda la compañía está en el mar.":"Primero hay que tener un héroe (en la Posada).";
  const f=EQ.ficha(o.n);if(f.clases&&!f.clases.includes(h.prof))return`${h.name} (${h.prof}) no puede llevarlo.`;
  const p=EQ.precio(h,o.g);if((+h.gold||0)<p.final)return`A la compañía no le llega el oro: tiene ${+h.gold||0}.`;
- if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return`La mochila de ${h.name} está llena.`;return""}
-function compra(o){const L=cl(),h=buyer(),no=porque(o,h),f=EQ.ficha(o.n),niv=h&&f.nivel&&(+h.nivel||1)<f.nivel;
- const para=L.length>1?`<label class="tdPara">Para <select data-td="para">${!h?`<option value="">Elige héroe</option>`:""}${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:h?`<span class="tdPara">Para ${esc(h.name)}</span>`:"";
- const bolsa=h?`<span class="tdBolsa">En la bolsa: <b>${+h.gold||0}</b></span>`:"";
- return`<div class="tdQuien"><div class="tdParaF">${para}${bolsa}</div>${no?`<span class="tdNo">${esc(no)}</span>`:niv?`<span class="tdNo">Podrá equiparlo a nivel ${f.nivel}.</span>`:""}</div>
- <div class="tdCompra"><span class="tdPrecio">${COIN}${o.vend?"Vendido":precio(o)+" oro"}</span><button class="tdLacre" type="button" data-td="comprar" ${no?"disabled":""}><span>C</span>Comprar</button></div>`}
-function comprar(){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
+ if(typeof TAB==="undefined"||!TAB.cabe||!TAB.cabe(h,o.n))return"La mochila de la compañía está llena.";return""}
+/* comprar(pon): paga la compañía, el objeto va a la mochila de quien compra y, si pon, se lo pone en el acto (lo que llevaba vuelve a la mochila) */
+function comprar(pon){const o=lista()[sel],h=buyer();if(!o||porque(o,h)){if(o)typeof SON!=="undefined"&&SON.ui("nopuede");return}
  const p=EQ.precio(h,o.g);h.gold=(+h.gold||0)-p.final;h.desc1=0;typeof SON!=="undefined"&&SON.ui("monedas");TAB.putBag(h,o.n);   /* el Precio de amigo se gasta en la primera compra */
+ let puesto=false,por="";if(pon){por=TAB.pon(h,o.n);puesto=!por}
  if(o.slot){const X=estado();X.v[o.slot]=1;guardar(X)}
- if(typeof hfSave==="function")hfSave();ITEMS=null;
- const cs=q(".tdFilas"),y=cs?cs.scrollTop:0;cat();const c2=q(".tdFilas");if(c2)c2.scrollTop=y;
- if(typeof toast==="function")toast(`${h.name} compra ${o.n} por ${p.final} de oro. Está en su mochila.`)}
-function pie(){const L=lista(),v=L.filter(o=>o.vend).length,r=L.length-v;
- return`<span>${r} ${r===1?"objeto":"objetos"} a la venta${v?` · ${v} ${v===1?"vendido":"vendidos"}`:""}</span><span>${L.some(o=>o.slot)?"Género nuevo tras cada misión":"Precios en oro"}</span>`}
-function cat(){const s=SEC[sec],C=q(".tdCat");
- C.innerHTML=`<button class="tdTen" type="button" data-td="ten" aria-label="${s.de}, ${s.rol} del Mercado: oír otra frase"><b>${s.de}</b><i>${s.rol} del Mercado</i><span class="tdTenQ">${esc(frase())}</span></button>
- <button class="tdX" type="button" data-td="cerrar" aria-label="Volver a la calle del Mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="tdDup">
-  <section class="tdPl" aria-label="Catálogo de ${s.n}"><div class="tdPlIn">
-   <header class="tdPlCab"><span class="tdFeria">Género de hoy · ${estado().tier>1?"de corriente a "+CAL(estado().tier):"corriente"} · cambia tras cada misión</span><span class="tdEye">Mercado Mayor · Varek's Hold</span><h3${s.n.length>12?' class="largo"':""}>${s.n}</h3><span class="tdLema">${s.t}</span></header>
-   <div class="tdOrla" aria-hidden="true"></div>
-   <div class="tdPest" role="tablist">${SEC.map((x,i)=>`<button type="button" role="tab" data-td="pest" data-i="${i}" aria-selected="${i===sec}">${x.c}</button>`).join("")}</div>
-   <div class="tdFil">${s.f.map((f,i)=>`<button type="button" data-td="fil" data-i="${i}" aria-pressed="${i===fil}">${f}</button>`).join("")}</div>
-   <div class="tdFilas">${filas()}</div>
-   <footer class="tdPie">${pie()}</footer>
-  </div></section>
-  <section class="tdHoja" aria-label="Ficha del objeto"><div class="tdHojaIn">${ficha()}</div></section>
- </div>`}
-/* El tendero dice su frase (escrita) en su cartela, a la izquierda del catálogo. */
+ if(typeof hfSave==="function")hfSave();ITEMS=null;try{if(typeof TAB!=="undefined")TAB.paint()}catch(e){}
+ cat();if(typeof toast==="function")toast(puesto?`${h.name} compra ${o.n} por ${p.final} de oro y se lo pone.`:`${h.name} compra ${o.n} por ${p.final} de oro. Está en la mochila de la compañía.${por?" No se lo ha podido poner: "+por+".":""}`)}
+/* pinta el mostrador del puesto abierto, sin perder por dónde iba la lista */
+function cat(){const s=SEC[sec],C=q(".tdCat"),fl=C.querySelector(".msFilas"),y=fl?fl.scrollTop:0,dc=C.querySelector(".msDc"),y2=dc?dc.scrollTop:0,a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d&&d.td?`[data-td="${d.td}"]${d.i!=null?`[data-i="${d.i}"]`:""}`:"";
+ C.innerHTML=`<div class="msIn hjU"><div class="msDos">
+  <section class="msL" aria-label="${s.n}"><button class="msTen" type="button" data-td="ten" aria-label="${s.de}, ${s.rol} del Mercado: oír otra frase"><b>${s.de}</b><span class="tdTenQ">${esc(frase())}</span></button>
+   <div class="msFilas" role="listbox" aria-label="Género de ${s.n}">${filas()}</div></section>
+  <section class="msD" aria-label="La pieza elegida" aria-live="polite">${ficha()}</section></div></div>`;
+ const f2=C.querySelector(".msFilas");if(f2)f2.scrollTop=y;const d2=C.querySelector(".msDc");if(d2)d2.scrollTop=y2;escalaCat();
+ if(foco){const f=C.querySelector(foco);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+function escalaCat(){const C=q(".tdCat"),I=C&&C.querySelector(".msIn");if(I&&!C.hidden&&typeof TAB!=="undefined")TAB.escala(C,I,296)}
+/* El tendero dice otra frase (escrita) en su renglón, encima de la lista. */
 function tendero(){escribe(q(".tdTenQ"),frase())}
-function abrir(i){lyCierra();sec=i;sel=-1;fil=0;tq=fr++;hot(-1);q(".tdBoc").classList.remove("on");acerca(i);cat();const C=q(".tdCat");C.hidden=false;el().classList.add("cat");tendero();
- const x=C.querySelector(".tdX");if(x)x.focus({preventScroll:true})}
-function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;el().classList.remove("cat");clearInterval(typ);aleja();
- const h=q(`.tdHit[data-td="sec"][data-i="${sec}"]`);if(h)h.focus({preventScroll:true});sec=-1}
+function abrir(i){if(i<0||!SEC[i])return;lyCierra();const ya=sec>=0;sec=i;sel=-1;fil=0;tq=fr++;hot(-1);q(".tdBoc").classList.remove("on");acerca(i);const C=q(".tdCat");C.hidden=false;el().classList.add("cat");cat();barra();
+ if(!ya){const x=C.querySelector(".msF");if(x)x.focus({preventScroll:true})}}
+function cerrar(){const C=q(".tdCat");if(C.hidden)return;C.hidden=true;C.innerHTML="";el().classList.remove("cat");clearInterval(typ);aleja();
+ const h=q(`.tdHit[data-td="sec"][data-i="${sec}"]`);sec=-1;barra();if(h)h.focus({preventScroll:true})}
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  /* 2026-12-09 (Nacho): con el catálogo abierto, pinchar fuera de los dos papeles lo cierra */
- E.addEventListener("click",e=>{if(e.target.closest(".tdCat")&&!e.target.closest(".tdPl,.tdHoja,.tdX,.tdTen")){cerrar();return}
+ E.addEventListener("click",e=>{if(e.target.closest(".tdCat")&&!e.target.closest(".msL,.msD")){cerrar();return}
   const b=e.target.closest("[data-td]");if(!b){lyCierra();return}const a=b.dataset.td,i=+b.dataset.i;
   if(a==="sec")abrir(i);else if(a==="lysa"||a==="lyhabla")lysa();else if(a==="lyenc")lysa(LYE[le++%LYE.length]);else if(a==="lycierra")lyCierra();
   else if(a==="amb"){lyCierra();dice(AMB[i].n,AMB[i].q)}
   else if(a==="ten"){tq++;tendero()}
   else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
-  else if(a==="pest"){sec=i;sel=-1;fil=0;tq=fr++;acerca(i);cat();tendero()}
-  else if(a==="fil"){fil=i;sel=-1;cat()}
-  else if(a==="item"){sel=i;q(".tdHojaIn").innerHTML=ficha();E.querySelectorAll(".tdFila").forEach(f=>f.setAttribute("aria-selected",f===b))}
-  else if(a==="comprar")comprar()});
- E.addEventListener("change",e=>{const s=e.target.closest('[data-td="para"]');if(!s)return;comprador=cl()[+s.value]||null;if(comprador&&typeof CIA!=="undefined")CIA.activa(comprador);q(".tdHojaIn").innerHTML=ficha();
-  E.querySelectorAll(".tdFila").forEach((b,i)=>{const o=lista()[i],p=b.querySelector(".tdPr");if(o&&p&&!o.vend)p.innerHTML=precio(o)+" oro"})});
+  else if(a==="item"){sel=i;cat()}
+  else if(a==="comprar")comprar(false);else if(a==="equipar")comprar(true)});
+ /* cambia el héroe activo en la barra: los precios (sus descuentos) y lo que le mejora son otros */
+ addEventListener("psn-activo",()=>{comprador=null;if(built&&sec>=0)cat()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".tdHit");hot(h&&q(".tdLy").hidden?+h.dataset.zi:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".tdHit");hot(h?+h.dataset.zi:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".tdHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
  document.addEventListener("keydown",e=>{if(e.key!=="Escape"||VIEW!=="tienda")return;if(!q(".tdCat").hidden){e.preventDefault();cerrar()}else if(!q(".tdLy").hidden){e.preventDefault();lyCierra()}});
  q(".tdImg").addEventListener("load",fit);
- let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(sec>=0&&el().classList.contains("cerca")){fitSc();acerca(sec)}else fit()},120)});
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(sec>=0&&el().classList.contains("cerca")){fitSc();acerca(sec)}else fit();escalaCat()},120)});
  fit()}
-return{build,fit,renovar,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}},
- show(){build();requestAnimationFrame(fit)},
+return{build,fit,renovar,pide:k=>{pend=k},PEST,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+ show(){build();barra();requestAnimationFrame(()=>{fit();if(pend){const i=SEC.findIndex(x=>x.k===pend);pend="";if(i>=0)abrir(i)}})},
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();
 
@@ -5248,7 +5209,7 @@ const MART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 5 5-3 
 const FLAMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/><path d="M4 21h16"/></svg>';
 const CARA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 5 5-3 3zM11 11l8 8"/></svg>';
 let built=false,fr=0,typ=0,abierta=false,quien=null;
-const S={sel:"",srv:"reforja",fil:0,runa:"",res:null};
+const S={sel:"",srv:"temple",fil:0,runa:"",res:null,fund:0};
 const el=()=>document.getElementById("herreria");
 const q=s=>el().querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -5312,14 +5273,21 @@ const mat=(k,n,M)=>`<span class="hrMat${M&&M[k]<n?" no":""}" title="${MN[k][1]}"
 const bolsa=h=>{const M=matOf(h);return`<span class="hrBolsa"><span class="hrMat" title="Oro">${COIN}${+h.gold||0}</span>${["ling","ascua","esq"].map(k=>mat(k,M[k])).join("")}</span>`};
 function marcas(z){if(z.src==="yq")return`<span class="hrBusy">${z.listo?"Lista":"En el yunque"}</span>`;const f=EQ.forja(z.n);if(f.cat==="accesorios")return"";
  return[1,2,3].map(i=>`<span class="hrPip${f.temple>=i?" on":""}"></span>`).join("")+Array.from({length:huecos(f)},(_,i)=>`<span class="hrRn${f.runas[i]?" on":""}" title="${f.runas[i]?"Runa: "+esc(f.runas[i]):"Hueco de runa"}">${f.runas[i]?"ᚱ":""}</span>`).join("")}
-function rejilla(h){const L=vis(h),G=[["eq","Equipado",0],["bag","En la mochila",8],["yq","En el yunque",0]];
- return G.map(([s,t,n])=>{const X=L.filter(z=>z.src===s);if(!X.length&&s!=="bag")return"";
-  return`<div class="hrGrp">${t}</div><div class="hrRej">${X.map(z=>`<button class="hrCas${z.listo?" listo":""}" type="button" data-hr="sel" data-id="${z.id}" aria-selected="${z.id===S.sel}" title="${esc(z.n)}" aria-label="${esc(z.n)}"><img src="${ico(z.n)}" alt="">${EQ.forja(z.n).t?`<b class="hrMt">${ROM[EQ.forja(z.n).t]}</b>`:""}</button>`).join("")}${Array.from({length:Math.max(0,n-X.length)},()=>'<span class="hrCas vac"></span>').join("")}</div>`}).join("")}
-function yunque(h,z){const f=EQ.forja(z.n),sig=S.srv==="reforja"&&z.src!=="yq"&&f.cat!=="iniciales"&&f.cat!=="accesorios"&&f.t<5;
- return`<div class="hrYq"><span class="hrGran" id="hrGran"><img src="${ico(z.n)}" alt=""></span><h4>${esc(z.n)}</h4>
-<div class="hrTipo">${esc(EQ.ficha(z.n).tipo)} · ${z.src==="eq"?"equipada":z.src==="bag"?"en la mochila":"en el yunque"}</div><div class="hrMk">${marcas(z)}</div>
-${f.t?`<div class="hrEsc" role="img" aria-label="Calidad ${CAL(f.t)}">${[1,2,3,4,5].map(i=>(i>1?`<i class="${i<=f.t?"ya":""}"></i>`:"")+`<span class="hrPd${i<=f.t?" ya":sig&&i===f.t+1?" sig":""}">${ROM[i]}</span>`).join("")}</div>`:`<div class="hrTipo">Arma de inicio</div>`}</div>`}
-function fila(k,a,b,tx){const up=String(a)!==String(b);return`<tr><th scope="row">${k}</th><td class="${tx?"tx":""}">${esc(a)}</td><td class="fl">→</td><td class="${tx?"tx ":""}${up?"up":""}">${esc(b)}</td></tr>`}
+/* ===== EL MOSTRADOR DE LA FORJA (2026-12-28, paso 4 del pueblo; estilos en mostrador.css) =====
+   La cuarta pestaña del mostrador del Mercado, con el mismo reparto que los puestos (tienda.js): a la izquierda, las piezas del héroe activo
+   (en el yunque, equipadas y en la mochila); a la derecha, lo que la forja puede hacerle a la pieza tocada. Lo que Nacho decidió: «la forja hace
+   dos cosas, no cuatro: MEJORAR y FUNDIR». Reforjar, templar y grabar runas siguen siendo las mismas reglas (oferta()), pero ya no son tres
+   pestañas que hay que entender antes de elegir pieza: se elige la pieza y la forja dice qué mejoras admite, con lo que cuesta cada una.
+   Sustituye al pergamino apaisado de cuatro servicios, que en un teléfono se leía a 5 px. Para quién se forja lo dice la barra (el héroe activo). */
+const OPS=[["temple","Templar"],["reforja","Reforjar"],["runas","Grabar una runa"]];
+const corta=r=>String(r).replace(/^Runa (de la |del |de )?/,"");
+const costeM=(h,o)=>{const M=matOf(h);return`<span class="msCoste"><span class="msMat${(+h.gold||0)<o.oro?" no":""}" title="Oro">${COIN}${o.oro}</span>${["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>`<span class="msMat${M[k]<o.m[k]?" no":""}" title="${MN[k][1]}">${MI[k]}${o.m[k]}</span>`).join("")}</span>`};
+function listaF(h){const L=piezas(h),G=[["yq","En el yunque"],["eq","Lo que lleva puesto"],["bag","En la mochila"]];
+ if(!L.length)return`<div class="msVacio"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. Los puestos están en esta misma calle.</div>`;
+ return G.map(([g,t])=>{const X=L.filter(z=>z.src===g);if(!X.length)return"";
+  return`<div class="msGr" role="presentation">${t}</div>`+X.map(z=>{const f=EQ.forja(z.n),ex=[f.cat==="iniciales"?"de inicio":f.t?CAL(f.t):"",f.temple?"temple "+f.temple:"",f.runas.length?f.runas.map(corta).join(", "):""].filter(Boolean).join(" · ")||EQ.ficha(z.n).tipo;
+   return`<button class="msF" type="button" role="option" data-hr="sel" data-id="${z.id}" aria-selected="${z.id===S.sel}"><span class="ico${f.t?" t"+f.t:""}"><img src="${ico(z.n)}" alt=""></span><span class="n"><b>${esc(f.base)}</b><i>${esc(ex)}</i></span>${z.src==="yq"?`<span class="p"><span class="msEst${z.listo?" ya":""}">${z.listo?"Lista":"En obra"}</span></span>`:""}</button>`}).join("")}).join("")}
+function fila(k,a,b,tx){const up=String(a)!==String(b);if(!up)return"";   /* 2026-12-28: solo lo que cambia */return`<tr><th scope="row">${k}</th><td class="${tx?"tx":""}">${esc(a)}</td><td class="fl">→</td><td class="${tx?"tx ":""}${up?"up":""}">${esc(b)}</td></tr>`}
 function perfil(n){const f=EQ.forja(n),p=EQ.ficha(n).efecto,r={t:f.t?CAL(f.t):"—",cat:f.cat,p:EN_PASOS(p)};
  if(f.cat==="armas"||f.cat==="iniciales"){r.alc="cuerpo a cuerpo";r.atq="—";r.pa="—";const sp=[];
   p.split(/,\s*/).forEach(t=>{let m;if((m=t.match(/^(\d+)\s*["″]$/)))r.alc=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))r.atq=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))r.pa=m[1];else sp.push(t)});r.reg=sp.join(", ")||"—"}
@@ -5328,35 +5296,34 @@ function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Calidad",A.t,B.t
  if(A.alc)h+=fila("Alcance",A.alc,B.alc)+fila("Ataque",A.atq,B.atq)+fila("Penetración",A.pa,B.pa)+fila("Reglas",A.reg,B.reg,1);
  else h+=(A.cat==="accesorios"?fila("Pieza",a,b,1):"")+fila(A.cat==="accesorios"?"Efecto":"Protección",A.p,B.p,1);
  return`<table class="hrCmp"><thead><tr><th></th><th>Ahora</th><th></th><th>Después</th></tr></thead><tbody>${h}</tbody></table>`}
-function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";
- 
- if(z.src==="yq")c+=`<table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(z.de)}</td><td class="fl">→</td><td class="tx up">${esc(z.n)}</td></tr></tbody></table><p class="hrNota">${esc(EQ.ficha(z.n).efecto)}</p>`;
- else if(s==="runas"&&o.runas){const btn=r=>{const R=EQ.runa(r);return`<button class="hrRuna${R&&R.exp?" exp":""}" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}" title="${esc(R?R.d:r)}"><span class="hrRn on">ᚱ</span>${esc(r.replace(/^Runa (de la |del |de )?/,""))}${R&&R.exp?' <i aria-label="Expedición">⚓</i>':""}</button>`};
-  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · calidad ${CAL(R.t)}.</b> ${esc(EN_PASOS(R.d))}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
-  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Calidad ${CAL(t)} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
-  else c+=`<div class="hrRunas">${o.runas.map(btn).join("")}</div>`;
-  if(S.runa&&o.res){const R=EQ.runa(S.runa),G=R?null:EQ.reglas(o.res).find(x=>x.regla===S.runa);
-   c+=R?"":G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(G.texto)}</p>`:"";c+=compara(z.n,o.res)}}
- else if(o.fundir)c+=`<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(z.n)}</td><td class="fl">→</td><td><span class="hrBolsa c">${mat("ling",o.da.ling)}${o.da.ascua?mat("ascua",o.da.ascua):""}${o.da.oro?`<span class="hrMat">${COIN}${o.da.oro}</span>`:""}</span></td></tr></tbody></table>`;
- else if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Saldrá del yunque como <b>${esc(o.res)}</b>.</p>`;
- if(o.nota&&!rs)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
- if(o.res&&!rs)c+=`<p class="hrNota">Encargo: la pieza se queda en el yunque y estará lista al volver de la próxima misión${z.src==="eq"?`. ${esc(h.name)} irá sin ella`:""}.</p>`;
- if(o.por&&!rs)c+=`<p class="hrNota no">${esc(o.por)}</p>`;
- if(rs)c+=`<div class="hrRes">${esc(S.res.tx)}</div>`;
- const paga=!o.fundir&&z.src!=="yq"&&(o.res||o.runas);
- const btn=z.src==="yq"?(z.listo?`<button class="hrSello" type="button" data-hr="recoger"><span>${MART}</span>Recoger</button>`:""):`<button class="hrSello" type="button" data-hr="forjar" ${o.ok?"":"disabled"}><span>${MART}</span>${o.fundir?"Fundir":"Encargar"}</button>`;
- return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
-function pergamino(){const h=heroe(),L=cl();
- const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div></div>`;
- const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
- const para=L.length>1?`<label class="hrPara">Equipo de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Equipo de ${esc(h.name)}</span>`;
- return`<div class="hrIn">${cab}
-<div class="hrCol a"><div class="hrFil">${FIL.map((f,i)=>`<button type="button" data-hr="fil" data-i="${i}" aria-pressed="${i===S.fil}">${f}</button>`).join("")}</div><div class="hrFilas">${rejilla(h)}</div></div>
-${z?`<div class="hrCol b">${yunque(h,z)}<div class="hrOrla" aria-hidden="true"></div><p class="hrExpl">${z.src==="yq"?(z.listo?"El trabajo está hecho. Recógela y volverá a la mochila.":"Grumnir trabaja en ella. Vuelve cuando hayáis terminado la próxima misión."):EXPL[S.srv]}</p></div>
-<div class="hrCol c"><div class="hrSrv" role="tablist">${Object.keys(SRV).map(k=>`<button type="button" role="tab" data-hr="srv" data-k="${k}" aria-selected="${k===S.srv}"${z.src==="yq"?" disabled":""}>${SRV[k]}</button>`).join("")}</div><div class="hrEnc">${encargo(h,z)}</div></div>`
- :`<div class="hrCol b" style="grid-column:2/4"><div class="hrNada"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. El Mercado queda a dos calles.</div></div>`}
-<div class="hrPie">${para}<span class="hrNiv">nivel ${+h.nivel||1}</span>${bolsa(h)}</div></div>`}
+function detalleF(h,z){
+ if(!z)return`<div class="msDc"><p class="hjNone">Toca una pieza para ver qué puede hacerle la forja.</p></div>`;
+ const f=EQ.forja(z.n),rs=S.res&&S.res.id===z.id?`<p class="hrNota"><b>${esc(S.res.tx)}.</b></p>`:"";
+ /* en el yunque: lo que se entregó, lo que saldrá y, si ya está, recogerla */
+ if(z.src==="yq")return`<div class="msDc"><h3>En el yunque</h3><div class="msNom">${esc(f.base)}</div><div class="hjSub">${z.listo?"El trabajo está hecho: recógela y volverá a la mochila":HERRERO+" trabaja en ella"}</div>
+  <table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(EQ.nombre(z.de))}</td><td class="fl">→</td><td class="tx up">${esc(EQ.nombre(z.n))}</td></tr></tbody></table>
+  ${compara(z.de,z.n)}${z.listo?"":`<p class="hrNota">Estará lista al volver de la próxima misión.</p>`}${rs}</div>
+  <div class="msPie">${z.listo?`<button type="button" class="hjBtn" data-hr="recoger">Recoger</button>`:""}</div>`;
+ const cab=`<h3>Lo que la forja puede hacerle</h3><div class="msNom">${esc(f.base)}</div><div class="hjSub">${esc(EQ.ficha(z.n).tipo)}${f.t?" · calidad "+CAL(f.t):""}${f.temple?" · temple "+f.temple:""}${f.runas.length?" · "+esc(f.runas.map(corta).join(", ")):""} · ${z.src==="eq"?"la lleva "+esc(h.name):"en la mochila"}</div>`;
+ /* fundir: se pregunta dos veces, porque la pieza se pierde */
+ if(S.fund){const o=oferta(h,z,"fundir");
+  return`<div class="msDc">${cab}<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(EQ.nombre(z.n))}</td><td class="fl">→</td><td>${o.fundir?`<span class="msCoste"><span class="msMat">${MI.ling}${o.da.ling}</span>${o.da.ascua?`<span class="msMat">${MI.ascua}${o.da.ascua}</span>`:""}${o.da.oro?`<span class="msMat">${COIN}${o.da.oro}</span>`:""}</span>`:"—"}</td></tr></tbody></table>
+   <p class="hrNota${o.fundir?"":" no"}">${o.fundir?"La pieza vuelve a ser metal y no se recupera.":esc(o.por)}</p></div>
+   <div class="msPie"><button type="button" class="hjTin" data-hr="nofundir"><span>No, déjala</span></button><button type="button" class="hjBtn" data-hr="fundir" ${o.fundir?"":"disabled"}>Fundirla</button></div>`}
+ /* mejorar: las tres cosas que sabe hacer la forja, cada una con lo que cuesta; la que no se puede dice por qué */
+ const O=OPS.map(([k,t])=>({k,t,o:oferta(h,z,k)})),vale=x=>!!(x.o.res||x.o.runas&&x.o.runas.length);
+ if(!O.some(x=>x.k===S.srv)||!S.tocada&&!vale(O.find(x=>x.k===S.srv))){const p=O.find(vale);S.srv=p?p.k:"temple";S.runa=""}   /* por defecto, la primera mejora que admite; si el jugador toca otra, se le explica por qué no */
+ const X=O.find(x=>x.k===S.srv),o=X.o,hay=O.some(vale);
+ const ops=O.map(x=>{const ok=vale(x),sub=!ok?x.o.por:x.k==="temple"?`Grado ${f.temple+1} de 3`:x.k==="reforja"?`A calidad ${CAL(EQ.forja(x.o.res).t)}`:S.runa&&x.k===S.srv?corta(S.runa):x.o.runas.length===1?"Una runa posible":x.o.runas.length+" runas posibles";
+  return`<button type="button" class="msOp${ok?"":" no"}" data-hr="srv" data-k="${x.k}" aria-pressed="${x.k===S.srv}"><span><b>${x.k==="runas"?"Runa":x.t}</b><i>${esc(ok?sub:"no admite")}</i></span></button>`}).join("");
+ let c="";
+ if(S.srv==="runas"&&o.runas&&o.runas.length){c+=`<div class="msRunas" role="group" aria-label="Runas que admite">${o.runas.map(r=>`<button type="button" class="msRuna" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}">${esc(corta(r))}</button>`).join("")}</div>`;
+  if(S.runa){const R=EQ.runa(S.runa),G=R||!o.res?null:EQ.reglas(o.res).find(q=>q.regla===S.runa);c+=R?`<p class="hrNota"><b>${esc(R.n)}.</b> ${esc(EN_PASOS(R.d))}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`:G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(EN_PASOS(G.texto))}</p>`:""}}
+ if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Se queda en el yunque y estará lista al volver de la próxima misión${z.src==="eq"?`. ${esc(h.name)} irá sin ella`:""}.</p>`;
+ if(o.nota)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
+ if(o.por)c+=`<p class="hrNota no">${esc(o.por)}</p>`;
+ return`<div class="msDc">${cab}<div class="msOps" role="group" aria-label="Mejoras">${ops}</div>${c}${rs}</div>
+  <div class="msPie">${o.res?costeM(h,o):""}${z.src==="bag"?`<button type="button" class="hjTin" data-hr="fundir"><span>Fundir</span></button>`:""}<button type="button" class="hjBtn" data-hr="forjar" ${o.ok?"":"disabled"}>Mejorar</button></div>`}
 /* ---------- escena ---------- */
 function html(){const src="img/herreria/sala.jpg";
  return`<div class="hrBg" aria-hidden="true"></div>
@@ -5375,23 +5342,35 @@ ${Z.map((z,i)=>i?`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top
 function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,(H+M.top+M.pie)/770,1.3).toFixed(4)})`}
+ escalaCat()}
 function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i===1);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 /* Cartela fija (petición de Nacho, 2026-12-03): aparece al entrar y no se va; al pulsar al herrero cambia la frase. */
 function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.add("on");
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length]);
-function pinta(){const C=q(".hrCat"),f=C.querySelector(".hrFilas"),y=f?f.scrollTop:0;
- C.innerHTML=`<button class="hrX" type="button" data-hr="cerrar" aria-label="Volver a la forja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="hrMs"><div class="hrPap"><div class="hrFx" aria-hidden="true"></div>${pergamino()}</div></div>`;
- const f2=C.querySelector(".hrFilas");if(f2)f2.scrollTop=y;fit()}
-function abrir(){hot(-1);abierta=true;S.res=null;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
- const x=C.querySelector(".hrX");if(x)x.focus({preventScroll:true})}
-function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;el().classList.remove("cat");const h=q('.hrHit[data-i="1"]');if(h)h.focus({preventScroll:true})}
+let dicho=FRASES[0];
+function pinta(){const C=q(".hrCat"),h=heroe(),fl=C.querySelector(".msFilas"),y=fl?fl.scrollTop:0,dc=C.querySelector(".msDc"),y2=dc?dc.scrollTop:0,a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d&&d.hr?`[data-hr="${d.hr}"]${d.id?`[data-id="${d.id}"]`:""}${d.k?`[data-k="${d.k}"]`:""}`:"";
+ let izq,der;
+ if(!h){izq=`<div class="msVacio"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div>`;der=`<div class="msDc"></div>`}
+ else{const P=piezas(h);if(!P.some(z=>z.id===S.sel)){const l=P.find(z=>z.src==="yq"&&z.listo);S.sel=l?l.id:P.length?P[0].id:"";S.fund=0}izq=listaF(h);der=detalleF(h,pieza(h))}
+ C.innerHTML=`<div class="msIn hjU"><div class="msDos">
+  <section class="msL" aria-label="Las piezas de ${h?esc(h.name):"la compañía"}"><button class="msTen" type="button" data-hr="habla" aria-label="${HERRERO}, maestro herrero: oír otra frase"><b>${HERRERO}</b><span class="hrQ">${esc(dicho)}</span></button>
+   <div class="msFilas" role="listbox" aria-label="Piezas">${izq}</div></section>
+  <section class="msD" aria-label="La pieza elegida" aria-live="polite">${der}</section></div></div>`;
+ const f2=C.querySelector(".msFilas");if(f2)f2.scrollTop=y;const d2=C.querySelector(".msDc");if(d2)d2.scrollTop=y2;escalaCat();
+ if(foco){const f=C.querySelector(foco);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+function escalaCat(){const C=q(".hrCat"),I=C&&C.querySelector(".msIn");if(I&&!C.hidden&&typeof TAB!=="undefined")TAB.escala(C,I,296)}
+/* la barra de arriba es la del mostrador del Mercado, con «La forja» marcada (cabecera.js) */
+function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const P=typeof TIENDA!=="undefined"&&TIENDA.PEST?TIENDA.PEST:[["forja","La forja"]];
+ CAB.hoja({vista:"herreria",sub:"La calle",nombre:"El Mercado",voz:"Volver a la calle del Mercado",heroe:true,on:"forja",pes:P.map(([k,n])=>({k,n,punto:k==="forja"&&listos()})),
+  alVolver:()=>NAV("tienda"),alPes:k=>{if(k==="forja")return;if(typeof TIENDA!=="undefined"&&TIENDA.pide)TIENDA.pide(k);NAV("tienda")}})}
+function abrir(){hot(-1);abierta=true;S.res=null;S.fund=0;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta()}
+function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;C.innerHTML="";el().classList.remove("cat")}
 /* ---------- encargar, fundir y recoger ---------- */
 function forjar(){const h=heroe(),z=h&&pieza(h);if(!z)return;const o=oferta(h,z,S.srv);if(!o.ok)return;const M=matOf(h);
  const fin=()=>{
-  if(o.fundir){h.bag[z.i]=null;h.gold=(+h.gold||0)+o.da.oro;M.ling+=o.da.ling;M.ascua+=o.da.ascua;guarda();S.sel="";pinta();aviso(`${z.n} vuelve a ser metal.`);return}
+  if(o.fundir){h.bag[z.i]=null;h.gold=(+h.gold||0)+o.da.oro;M.ling+=o.da.ling;M.ascua+=o.da.ascua;guarda();S.sel="";pinta();aviso(`${EQ.nombre(z.n)} vuelve a ser metal.`);return}
   h.gold=(+h.gold||0)-o.oro;M.ling-=o.m.ling;M.ascua-=o.m.ascua;M.esq-=o.m.esq;
   if(z.src==="eq")quitaEq(h,z.n);else h.bag[z.i]=null;
   /* árbol · Oficio: Temple afortunado (un grado más), Runa sin coste (devuelve los materiales) y Encargo urgente (listo al momento) */
@@ -5400,10 +5379,10 @@ function forjar(){const h=heroe(),z=h&&pieza(h);if(!z)return;const o=oferta(h,z,
   if(S.srv==="runas"&&Math.random()<.15*RTB.oficio(h,"f7")){M.ling+=o.m.ling;M.ascua+=o.m.ascua;M.esq+=o.m.esq;extra+=" La runa no ha gastado materiales."}
   const urge=RTB.oficio(h,"f5")>0;
   if(!Array.isArray(h.yunque))h.yunque=[];h.yunque.push(urge?{n:o.res,de:z.n,listo:1}:{n:o.res,de:z.n});S.sel="yq:"+(h.yunque.length-1);S.runa="";S.res={id:S.sel,tx:"Encargo aceptado"};
-  guarda();pinta();aviso(`${HERRERO} se queda con ${z.n}. ${urge?"Ya está lista: recógela.":"Estará lista al volver de la próxima misión."}${extra}`)};
+  guarda();pinta();aviso(`${HERRERO} se queda con ${EQ.nombre(z.n)}. ${urge?"Ya está lista: recógela.":"Estará lista al volver de la próxima misión."}${extra}`)};
  const g=q("#hrGran");if(g&&!matchMedia("(prefers-reduced-motion:reduce)").matches){g.classList.add("golpe");setTimeout(fin,900)}else fin()}
 function recoger(){const h=heroe(),z=h&&pieza(h);if(!z||z.src!=="yq"||!z.listo)return;
- if(typeof TAB==="undefined"||!TAB.cabe(h,z.n)){aviso(`La mochila de ${h.name} está llena.`);return}
+ if(typeof TAB==="undefined"||!TAB.cabe(h,z.n)){aviso("La mochila de la compañía está llena.");return}
  TAB.putBag(h,z.n);h.yunque.splice(z.i,1);guarda();const b=piezas(h).filter(x=>x.src==="bag"&&x.n===z.n).pop();S.sel=b?b.id:"";S.res=b?{id:b.id,tx:"Recogida: está en la mochila"}:null;pinta()}
 /* Fin de misión: todos los encargos quedan listos. */
 function tick(){let n=0;hs().forEach(h=>(h.yunque||[]).forEach(o=>{if(o&&!o.listo){o.listo=1;n++}}));if(n)guarda();return n}
@@ -5416,20 +5395,24 @@ function botin(h,dif,jefe){const M=matOf(h),d=Math.max(1,+dif||1),g={ling:Math.c
 const listos=()=>hs().some(h=>(h.yunque||[]).some(o=>o&&o.listo));
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;const a=b.dataset.hr;
-  if(a==="habla")habla();else if(a==="horno")abrir();else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
-  else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;pinta()}else if(a==="fil"){S.fil=+b.dataset.i;pinta()}
-  else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
+  if(a==="habla"){dicho=FRASES[++fr%FRASES.length];const t=q(".hrQ");if(t)t.textContent=dicho;else habla()}else if(a==="horno")abrir();else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
+  else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;S.fund=0;S.tocada=0;pinta()}
+  else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;S.tocada=1;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
+  else if(a==="fundir"){if(!S.fund){S.fund=1;S.res=null;pinta()}else{const ant=S.srv;S.srv="fundir";S.fund=0;forjar();S.srv=ant}}else if(a==="nofundir"){S.fund=0;pinta()}
   else if(a==="forjar")forjar();else if(a==="recoger")recoger()});
+ /* cambia el héroe activo en la barra: las piezas son las suyas */
+ addEventListener("psn-activo",()=>{quien=null;S.sel="";S.runa="";S.res=null;S.fund=0;if(built&&abierta)pinta()});
  E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;if(quien&&typeof CIA!=="undefined")CIA.activa(quien);S.sel="";S.runa="";S.res=null;pinta()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".hrHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(+h.dataset.i)abrir();else habla()}});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof VIEW!=="undefined"&&VIEW==="herreria"&&abierta){e.preventDefault();cerrar()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof VIEW!=="undefined"&&VIEW==="herreria"&&abierta&&!(typeof CAB!=="undefined"&&CAB.abierto())){e.preventDefault();NAV("tienda")}});
  q(".hrImg").addEventListener("load",fit);
- let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();escalaCat()},120)});
  fit()}
-return{build,fit,tick,botin,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
- show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="herreria"&&!abierta){if(listos())di(LISTO);else habla()}},450)},
+return{build,fit,tick,botin,listos,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+ /* 2026-12-28: la Herrería es la cuarta pestaña del mostrador del Mercado: al entrar, el mostrador ya está abierto */
+ show(){build();dicho=listos()?LISTO:FRASES[fr++%FRASES.length];barra();abrir();requestAnimationFrame(()=>{fit();escalaCat()})},
  focus(){const b=q(".hrBack");if(b)b.focus({preventScroll:true})}};
 })();
 
@@ -14112,6 +14095,8 @@ return{TRES,abierto:()=>!!modo,
    LA HOJA DEL HÉROE (2026-12-28, taberna.js): mientras está abierta, la barra es la suya: a la izquierda se vuelve a la Posada y va el nombre;
    en el sitio de las salas, sus tres pestañas; a la derecha, las flechas para pasar de un héroe a otro. En un teléfono, además, la cinta se
    esconde (decisión de Nacho): son 50 px de 390 que la hoja aprovecha para leer. CAB.hoja({nombre,pes,on,ant,sig,alVolver,alPes,alNav}) · CAB.hoja(null).
+   EL MOSTRADOR DEL MERCADO (2026-12-28, tienda.js y herreria.js) usa la misma barra: {vista:"tienda"|"herreria", sub (por dónde se vuelve), nombre,
+   pes (Armas · Armaduras · Amuletos · La forja), on, heroe:true (a la derecha sigue el héroe activo: para quién se compra y se forja)}. Ahí la cinta no se esconde.
    Estilos: cabecera.css.   API: CAB.pon() · CAB.pinta() · CAB.marco() · CAB.aviso(texto) · CAB.menu(pagina) · CAB.cierra() · CAB.abierto() · CAB.hoja(o) */
 const CAB=(()=>{
 const VISTAS=["hub","tab","tienda","bar","herreria","puerto","muro","filo"];
@@ -14155,21 +14140,21 @@ function aviso(t){if(!E)return;let p=E.querySelector(".ciaAviso");if(!p){p=docum
  p.textContent=t;requestAnimationFrame(()=>p.classList.add("on"));clearTimeout(tAv);tAv=setTimeout(()=>p.classList.remove("on"),3800)}
 function pinta(){if(!E)return;const B=CIA.bolsa(),L=heroes(),h=CIA.activo(L),mats=CIA.MAT.filter(k=>B.mat[k]>0);
  const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo(),salas=(S&&S.salas||[]).filter(x=>PUEBLO.abierto(P,x.llave));
- const HJ=hoja&&v==="tab"?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
- const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="Cerrar la hoja de ${esc(HJ.nombre)} y volver a la Posada"><p>${FL}La Posada</p><h1>${esc(HJ.nombre)}</h1></button>`
+ const HJ=hoja&&(hoja.vista||"tab")===v?hoja:null,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ const sitio=HJ?`<button type="button" class="ciaSitio ciaSube" data-cia="hvuelve" aria-label="${esc(HJ.voz||"Cerrar la hoja de "+HJ.nombre+" y volver a la Posada")}"><p>${FL}${esc(HJ.sub||"La Posada")}</p><h1>${esc(HJ.nombre)}</h1></button>`
   :v==="hub"||!S?`<div class="ciaSitio"><p>Varek’s Hold</p><h1>El Pie del Muro</h1></div>`
   :`<button type="button" class="ciaSitio ciaSube" data-cia="sube" aria-label="${esc(S.titulo||S.n)}. Volver al mapa de Varek’s Hold"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Varek’s Hold</p><h1>${esc(S.titulo||S.n)}</h1></button>`;   /* el rótulo entero vuelve al mapa: un blanco grande para el dedo */
- const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="Hoja de ${esc(HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
+ const tabs=HJ?`<div class="ciaSalas" role="tablist" aria-label="${esc(HJ.heroe?"Secciones de "+HJ.nombre:"Hoja de "+HJ.nombre)}">${HJ.pes.map(x=>`<button type="button" role="tab" aria-selected="${x.k===HJ.on}" data-cia="hpes" data-k="${x.k}">${esc(x.n)}${x.punto?'<em class="ciLacre" aria-label="puntos sin gastar"></em>':""}</button>`).join("")}</div>`
   :salas.length>1?`<div class="ciaSalas" role="tablist" aria-label="Salas de ${esc(S.n)}">${salas.map(x=>`<button type="button" role="tab" aria-selected="${x.v===v}" data-cia="sala" data-v="${x.v}">${esc(x.n)}${PUEBLO.nuevoEn(P,x.llave)?'<em class="ciLacre" aria-label="nuevo"></em>':""}</button>`).join("")}</div>`
   :S&&S.id==="muro"?`<div class="ciaSalas"><button type="button" class="ciaBrecha" data-cia="brecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icono("horda")}"/></svg>Bajar a la Brecha</button></div>`:"";
  const voz="La bolsa de la compañía: "+B.oro+" de oro"+mats.map(k=>", "+B.mat[k]+" "+NOM[k][B.mat[k]===1?0:1]).join("");
  const quedaAviso=E.querySelector(".ciaAviso");
  E.innerHTML=`${sitio}${tabs}<span class="ciaHueco"></span><button class="ciaBolsa" type="button" data-cia="bolsa" aria-expanded="${bolsaA}" aria-label="${esc(voz)}. Pulsa para ver qué es cada cosa"><span class="ciaOro">${IC.oro}<b>${B.oro}</b></span>${mats.map(k=>`<span>${IC[k]}<b>${B.mat[k]}</b></span>`).join("")}</button>
 ${bolsaA?`<div class="ciaBolsaP" role="status"><p>La bolsa de la compañía</p>${["oro"].concat(CIA.MAT).map(k=>`<div>${IC[k]}<span>${MAY[k]}</span><b>${k==="oro"?B.oro:B.mat[k]}</b></div>`).join("")}<small>El oro paga en el Mercado, la Herrería y el Puerto. Los lingotes, las ascuas y las esquirlas son materiales de la forja.</small></div>`:""}
-${HJ?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
+${HJ&&!HJ.heroe?`<div class="ciaPasa"><button type="button" data-cia="hnav" data-d="-1" aria-label="Héroe anterior"${HJ.ant?"":" disabled"}>${FL}</button><button type="button" data-cia="hnav" data-d="1" aria-label="Héroe siguiente"${HJ.sig?"":" disabled"}>${FL}</button></div>`:h?`<button class="ciaHeroe" type="button" data-cia="heroe" aria-haspopup="listbox" aria-expanded="${lista}" aria-label="Héroe activo: ${esc(h.name)}. ${L.length>1?"Pulsa para cambiar":""}"${L.length>1?"":" disabled"}><img src="${esc(h.img||"")}" alt=""><span><b>${esc(h.name)}</b><i>${esc(h.prof||"")} · nivel ${esc(h.nivel||1)}</i></span>${L.length>1?'<u aria-hidden="true">▾</u>':""}</button>`:""}
 <button class="ciaMenu" type="button" data-cia="menu" aria-label="Menú del juego" title="Menú">${IC.menu}</button>
-${!HJ&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
- if(quedaAviso)E.appendChild(quedaAviso)}
+${(!HJ||HJ.heroe)&&lista&&L.length>1?`<div class="ciaLista" role="listbox" aria-label="Héroe activo"><p>Para quién compras y forjas, y con quién sales</p>${L.map((x,i)=>`<button type="button" role="option" aria-selected="${x===h}" data-cia="elige" data-i="${i}"><img src="${esc(x.img||"")}" alt=""><span><b>${esc(x.name)}</b><i>${esc(x.prof||"")} · nivel ${esc(x.nivel||1)}</i></span></button>`).join("")}</div>`:""}`;
+ E.classList.toggle("mostr",!!(HJ&&HJ.heroe));if(quedaAviso)E.appendChild(quedaAviso)}
 /* ---------- la cinta ---------- */
 function pintaCinta(){if(!C)return;const v=vista(),S=PUEBLO.sitioDe(v),P=pueblo();
  const L=PUEBLO.SITIOS.filter(s=>s.id!=="puerta"&&PUEBLO.abierto(P,s.llave)).concat(barcos()||v==="puerto"?[PUEBLO.PUERTO]:[]);
@@ -14191,7 +14176,7 @@ const BAJA=()=>{try{return matchMedia("(max-height:520px)").matches}catch(e){ret
 function marco(){const v=vista();if(!VISTAS.includes(v))return{top:0,pie:0};const b=BAJA(),R=document.getElementById(v),en=x=>x&&x.parentNode===R&&x.offsetHeight;
  return{top:en(E)||(b?44:56),pie:v==="hub"||(hoja&&v==="tab"&&b)?0:en(C)||(b?50:64)}}   /* con la hoja del héroe abierta en un teléfono no hay cinta */
 /* la hoja del héroe toma la barra (o la devuelve con null). Conserva el foco de la pestaña o la flecha pulsada */
-function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja);lista=bolsaA=false;if(!E)return;
+function ponHoja(o){hoja=o||null;document.body.classList.toggle("enHoja",!!hoja&&(hoja.vista||"tab")==="tab");lista=bolsaA=false;if(!E)return;
  const a=document.activeElement,d=a&&E.contains(a)?a.dataset:null,sel=d&&d.cia?`[data-cia="${d.cia}"]${d.k?`[data-k="${d.k}"]`:""}${d.d?`[data-d="${d.d}"]`:""}`:"";pinta();
  if(sel){const f=E.querySelector(sel);if(f&&!f.disabled)f.focus({preventScroll:true});else{const g=E.querySelector('[data-cia="hvuelve"]');if(g)g.focus({preventScroll:true})}}}
 

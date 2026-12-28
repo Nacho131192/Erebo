@@ -54,4 +54,23 @@ let avisos = 0; CIA.on(() => avisos++); A.gold += 5; ok(avisos === 1, "quien esc
   const T = {gen: 3, s: {armasCC: ["Porra", "Espada de duelo"]}, v: {"Dalla doble": 1}}; ok(EQ.repasa(T) && T.s.armasCC[0] === "Maza de condestable" && T.v["Guadaña de dos filos"] === 1 && !("Dalla doble" in T.v), "el género guardado del Mercado, también (valores y claves)");
   ok(viejos.every(o => { const a = A[V[o]]; return a.p && a.d && a.t >= 1 && a.m >= 1; }), "cada arma conserva su perfil, su descripción, su calidad y sus manos");
 }
+/* LA MOCHILA DE LA COMPAÑÍA (2026-12-28, paso 4 del pueblo): como el oro, una sola para todos */
+{ const b = B(); b.oro = 0; b.t = 0; b.tm = 0; b.moch.length = 0; for (const k of CIA.MAT) b.mat[k] = 0;
+  const X = {name: "Aldric", fig: "paladin", nivel: 3, bag: [{n: "Gambesón"}, null, {n: "Poción curativa", q: 2}]}, Y = {name: "Ilvane", fig: "elfa", nivel: 2, bag: [null, {n: "Arco de tejo"}, {n: "Poción curativa"}]}, Z = {name: "Serah", fig: "mago", nivel: 1}, L = [X, Y, Z];
+  CIA.ata(L); const M = CIA.mochila(), nom = () => M.filter(Boolean).map(c => c.n + (c.q > 1 ? "×" + c.q : "")).sort().join(",");
+  ok(nom() === "Arco de tejo,Gambesón,Poción curativa×3", "al atarlos, sus mochilas pasan a la de la compañía y las pociones iguales se apilan", nom());
+  ok(X.bag === M && Y.bag === M && Z.bag === M, "cada héroe ve la misma mochila"); ok(!/bag|Gambesón/.test(JSON.stringify(L)), "la mochila no se guarda con el héroe", JSON.stringify(X));
+  Z.bag[M.findIndex(c => !c) >= 0 ? M.findIndex(c => !c) : M.length] = {n: "Daga de hueso"}; ok(X.bag.some(c => c && c.n === "Daga de hueso"), "lo que mete uno lo tienen todos");
+  X.bag = []; ok(M.filter(Boolean).length === 4, "vaciar la de un héroe no vacía la de todos"); ok(CIA.ata(L) === 0 && M.filter(Boolean).length === 4, "atar otra vez no duplica nada");
+  const g = JSON.parse(JSON.stringify(B())); ok(Array.isArray(g.moch) && g.moch.filter(Boolean).length === 4 && CIA.limpia(g).moch.filter(Boolean).length === 4 && CIA.limpia({oro: 3}).moch.length === 0, "va dentro de la bolsa, que es lo que se guarda con la vigilia");
+  ok(CIA.limpia({moch: [{n: "A"}, 7, {q: 2}, null, {n: "B", q: 2.4}]}).moch.map(c => c ? c.n + (c.q || "") : "-").join("") === "A---B2", "lo que no es un objeto no entra");
+  ok(CIA.mezcla({oro: 1, moch: [{n: "del navegador"}]}, {oro: 2, moch: [{n: "de la cuenta"}]}).moch[0].n === "de la cuenta" && CIA.mezcla({oro: 1, moch: [{n: "del navegador"}]}, null).moch[0].n === "del navegador", "al entrar en la cuenta manda la suya, como con el oro");
+  /* muchos objetos: la mochila crece, no se pierde ninguno */
+  const W = {name: "Brakka", fig: "orco", nivel: 1, bag: Array.from({length: 40}, (x, i) => ({n: "Pieza " + i}))}; CIA.ata([W]); ok(M.filter(Boolean).length === 44 && M.length >= 44 && CIA.MOCH === 30, "si no caben, la mochila crece: no se pierde nada", M.length);
+  /* héroes que bajan de una cuenta de antes, con su mochila: con la común sin estrenar manda la cuenta; ya en uso, se suma */
+  ok(CIA.mezcla({oro: 1, moch: [{n: "del navegador"}]}, {oro: 2, mat: {}}).moch[0].n === "del navegador" && CIA.mezcla({oro: 1, moch: [{n: "x"}]}, {oro: 2, moch: []}).moch.length === 0, "una bolsa de la cuenta de antes de la mochila común no borra la de este navegador");
+  CIA.guarda(); ok(!b.tm, "trasladar no cuenta como usar la mochila"); M[M.findIndex(c => c && c.n === "Pieza 3")] = null; CIA.guarda(); ok(b.tm > 0, "sacar o meter algo, sí (se nota al guardar)");
+  b.tm = 0; const D2 = [{name: "Aldric", fig: "paladin", bag: [{n: "Coraza de forja"}]}]; CIA.deNube(D2); ok(M.filter(Boolean).length === 1 && M.find(Boolean).n === "Coraza de forja" && D2[0].bag === M, "si bajan con mochila propia y la común está sin estrenar, manda la cuenta", nom());
+  b.tm = 5; CIA.deNube([{name: "Serah", fig: "mago", bag: [{n: "Anillo de cobre"}]}]); ok(nom() === "Anillo de cobre,Coraza de forja", "con la común ya en uso, lo que traigan se suma", nom());
+  const P2 = {name: "Héroe de prueba", bag: [{n: "Suya"}]}; ok(P2.bag.length === 1 && !CIA.atado(P2), "quien no es de la compañía conserva su mochila"); }
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto"); process.exit(mal ? 1 : 0);

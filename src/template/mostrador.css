@@ -1,0 +1,92 @@
+/* EL MOSTRADOR DEL MERCADO (2026-12-28, paso 4 del pueblo). Decisión de Nacho sobre las maquetas (docs/pueblo.md): un mostrador con cuatro pestañas,
+   Armas · Armaduras · Amuletos · La forja, en «lista y detalle»: a la izquierda lo que hay, a la derecha lo que cambia en tu héroe, y el botón
+   siempre abajo a la derecha. Pensado primero para un teléfono tumbado (844 × 390, con la barra y la cinta quedan 296 px de alto) y, en el
+   ordenador, el mismo más grande (TAB.escala). Las pestañas van en la barra de arriba (CAB.hoja). Los tres puestos los pinta tienda.js dentro de
+   .tdCat; la forja, herreria.js dentro de .hrCat, con las mismas piezas. Las comunes con la hoja del héroe (papel, barras, botones) están en hoja.css. */
+#tienda .tdCat,#herreria .hrCat{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cab) + env(safe-area-inset-top,0px));bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px));overflow:hidden;background:rgba(8,6,4,.38);animation:hjEntra .28s ease-out}
+#tienda .tdCat[hidden],#herreria .hrCat[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#tienda .tdCat,#herreria .hrCat{animation:none}}
+:is(#tienda,#herreria) .msDos{position:absolute;inset:0;max-width:1010px;max-height:470px;margin:auto}
+:is(#tienda,#herreria) .msL,:is(#tienda,#herreria) .msD{position:absolute;top:8px;bottom:8px;display:flex;flex-direction:column;background:linear-gradient(#f3e6c6,#e2cea3);border-radius:5px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 10px 28px rgba(0,0,0,.6),inset 0 0 50px rgba(150,105,50,.2)}
+:is(#tienda,#herreria) .msL{left:8px;width:calc(49% - 12px);padding:4px 8px 0;overflow:hidden}
+:is(#tienda,#herreria) .msD{right:8px;width:calc(51% - 12px);padding:10px 14px 9px}
+/* quien atiende: su nombre y lo que dice (se pulsa para oír otra frase) */
+:is(#tienda,#herreria) .hjU .msTen{display:flex;align-items:baseline;gap:8px;min-height:40px;padding:0 6px;border-bottom:1.5px solid rgba(60,38,18,.4);flex:none;white-space:nowrap;overflow:hidden;width:100%}
+:is(#tienda,#herreria) .msTen b{font:600 12.5px/40px var(--cz);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);flex:none}
+:is(#tienda,#herreria) .msTen span{font:italic 14px/40px "IM Fell English",Georgia,serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* la lista */
+:is(#tienda,#herreria) .msFilas{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent;padding-bottom:6px}
+:is(#tienda,#herreria) .msGr{padding:7px 6px 2px;font:600 12.5px/1.2 var(--cz);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+:is(#tienda,#herreria) .hjU .msF{display:flex;align-items:center;gap:10px;min-height:50px;padding:3px 8px 3px 6px;border-bottom:1px dashed var(--linea);width:100%;text-align:left}
+:is(#tienda,#herreria) .hjU .msF[aria-selected="true"]{background:rgba(138,42,53,.1);box-shadow:inset 3px 0 0 var(--rub);border-bottom-color:transparent}
+:is(#tienda,#herreria) .msF.no{opacity:.5}
+:is(#tienda,#herreria) .msF .ico{width:38px;height:38px;border-radius:50%;background:#f8efd9;border:1.5px solid rgba(60,38,18,.55);display:grid;place-items:center;flex:none}
+:is(#tienda,#herreria) .msF .ico img{width:22px;height:22px;display:block}
+:is(#tienda,#herreria) .msF .n{flex:1;min-width:0;line-height:1.12}
+:is(#tienda,#herreria) .msF .n b{display:block;font:600 14px/1.15 var(--cz);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msF .n i{display:block;font:italic 13.5px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msF .p{flex:none;text-align:right;line-height:1.1}
+:is(#tienda,#herreria) .msF .p b{display:flex;align-items:center;justify-content:flex-end;gap:4px;font:700 15px/1.1 var(--cz);white-space:nowrap}
+:is(#tienda,#herreria) .msF .p b s{font-weight:500;font-size:12.5px;opacity:.6}
+:is(#tienda,#herreria) .msF .p svg{width:15px;height:15px;flex:none}
+:is(#tienda,#herreria) .msF .p em{display:block;font:600 13px/1.15 "IM Fell English",Georgia,serif;font-style:normal;white-space:nowrap}
+:is(#tienda,#herreria) .msF .p i{font:italic 13.5px "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tienda,#herreria) .msVacio{margin:auto;padding:20px;text-align:center;font:italic 14.5px/1.3 "IM Fell English",Georgia,serif;color:var(--ink2)}
+:is(#tienda,#herreria) .msVacio b{display:block;font:600 14px/1.3 var(--cz);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ink);margin-bottom:4px}
+/* el detalle */
+:is(#tienda,#herreria) .msDc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.4) transparent;display:flex;flex-direction:column}
+:is(#tienda,#herreria) .msNom{font:700 17px/1.1 var(--cz);letter-spacing:.06em;text-transform:uppercase;margin:4px 0 1px}
+:is(#tienda,#herreria) .msDc .hjSt{margin-top:1px}
+:is(#tienda,#herreria) .msDc .hjSt:first-of-type{margin-top:6px}
+:is(#tienda,#herreria) .msRg{margin:5px 0 0;font-size:14px;line-height:1.28}
+:is(#tienda,#herreria) .msRg dt{display:inline;font-weight:600;font-family:var(--sc);letter-spacing:.03em}
+:is(#tienda,#herreria) .msRg dt::after{content:": "}
+:is(#tienda,#herreria) .msRg dd{display:inline;margin:0}
+:is(#tienda,#herreria) .msRg dd::after{content:"";display:block;height:2px}
+:is(#tienda,#herreria) .msHoy{font:italic 13.5px/1.25 "IM Fell English",Georgia,serif;color:var(--ink2);margin-top:4px!important}
+:is(#tienda,#herreria) .tdWv,:is(#tienda,#herreria) .hrCmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+:is(#tienda,#herreria) .tdWv th,:is(#tienda,#herreria) .hrCmp th{font:600 12.5px/1.3 var(--cz);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:2px 8px 2px 0;white-space:nowrap;vertical-align:baseline}
+:is(#tienda,#herreria) .tdWv td,:is(#tienda,#herreria) .hrCmp td{padding:2px 0;border-bottom:1px dashed var(--linea);vertical-align:baseline}
+:is(#tienda,#herreria) .hrCmp thead th{font-size:12.5px;border-bottom:1px solid var(--linea)}
+:is(#tienda,#herreria) .hrCmp td.fl{padding:0 6px;color:var(--ink2)}
+:is(#tienda,#herreria) .hrCmp td.up{color:var(--ver);font-weight:600}
+:is(#tienda,#herreria) .hrNota{font-size:13.5px;line-height:1.28;color:var(--ink2);margin-top:5px!important}
+:is(#tienda,#herreria) .hrNota.no{color:var(--rub)}
+:is(#tienda,#herreria) .hrNota b{color:var(--ink)}
+/* el pie: lo que cuesta y los botones, siempre abajo a la derecha */
+:is(#tienda,#herreria) .msPie{display:flex;align-items:center;gap:8px;margin-top:6px;flex:none;min-height:42px}
+:is(#tienda,#herreria) .msPrecio{display:flex;align-items:center;gap:6px;font:700 19px/1 var(--cz);white-space:nowrap}
+:is(#tienda,#herreria) .msPrecio svg{width:19px;height:19px}
+:is(#tienda,#herreria) .msPrecio s{font-weight:500;font-size:14px;opacity:.6}
+:is(#tienda,#herreria) .msPie .hjTin{align-self:center;margin-left:auto}
+:is(#tienda,#herreria) .msPie>.msCoste+.hjBtn{margin-left:auto}
+:is(#tienda,#herreria) .msPie .hjBtn{margin-left:6px;padding:0 18px}
+:is(#tienda,#herreria) .msPie .hjTin+.hjBtn{margin-left:6px}
+:is(#tienda,#herreria) .msPie>.hjBtn:only-of-type{margin-left:auto;padding:0 30px}
+:is(#tienda,#herreria) .msCoste{display:flex;align-items:center;gap:9px;font:700 14.5px/1 var(--cz);white-space:nowrap;flex-wrap:wrap}
+:is(#tienda,#herreria) .msMat{display:inline-flex;align-items:center;gap:3px}
+:is(#tienda,#herreria) .msMat svg{width:16px;height:16px;flex:none}
+:is(#tienda,#herreria) .msMat.no{color:var(--rub)}
+:is(#tienda,#herreria) .msMat small{font:400 12.5px var(--sc);opacity:.75}
+/* la forja: lo que se le puede hacer a la pieza elegida */
+:is(#tienda,#herreria) .msOps{display:flex;gap:6px;margin-top:6px;flex:none}
+:is(#tienda,#herreria) .hjU .msOp{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:3px 8px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.4);text-align:left}
+:is(#tienda,#herreria) .hjU .msOp[aria-pressed="true"]{background:rgba(138,42,53,.1);box-shadow:inset 0 0 0 2px var(--rub)}
+:is(#tienda,#herreria) .msOp.no{opacity:.55}
+:is(#tienda,#herreria) .msOp>span{flex:1;min-width:0;line-height:1.12}
+:is(#tienda,#herreria) .msOp b{display:block;font:600 13px/1.15 var(--cz);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msOp i{display:block;font:italic 13px/1.15 "IM Fell English",Georgia,serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tienda,#herreria) .msRunas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;flex:none}
+:is(#tienda,#herreria) .hjU .msRuna{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(60,38,18,.5);font:400 14px/1 var(--sc);letter-spacing:.03em}
+:is(#tienda,#herreria) .hjU .msRuna[aria-pressed="true"]{background:var(--ink);color:#f3e6c6}
+:is(#tienda,#herreria) .msEst{display:inline-block;padding:2px 9px 3px;border-radius:3px;background:var(--rub);color:#fff3d6;font:400 13px/1.2 var(--sc);letter-spacing:.04em}
+:is(#tienda,#herreria) .msEst.ya{background:var(--ver)}
+/* pantallas estrechas o muy bajas */
+@media (max-width:780px){:is(#tienda,#herreria) .msL{left:6px;width:calc(48% - 9px);padding-left:6px;padding-right:6px}:is(#tienda,#herreria) .msD{right:6px;width:calc(52% - 9px);padding:8px 10px 7px}:is(#tienda,#herreria) .msPie .hjBtn{padding:0 12px;letter-spacing:.08em}}
+@media (max-height:340px){:is(#tienda,#herreria) .msL,:is(#tienda,#herreria) .msD{top:5px;bottom:5px}:is(#tienda,#herreria) .hjU .msF{min-height:44px}:is(#tienda,#herreria) .hjU .msTen{min-height:40px}}
+/* los avisos de la forja, abajo a la izquierda: no tapan el nombre de la pieza ni el botón */
+#herreria.cat .hrToast{top:auto;bottom:calc(var(--pie) + env(safe-area-inset-bottom,0px) + 10px);left:12px;right:auto;max-width:min(46%,420px);transform:translateY(10px)}
+#herreria.cat .hrToast.on{transform:none}
+:is(#tienda,#herreria) .msLg{font-style:normal}
+/* teléfonos muy estrechos: el pie cabe en una línea («Solo comprar» se queda en «comprar») */
+@media (max-width:700px){:is(#tienda,#herreria) .msLg{display:none}:is(#tienda,#herreria) .msPrecio{font-size:16px;gap:4px}:is(#tienda,#herreria) .msPrecio svg{width:16px;height:16px}:is(#tienda,#herreria) .msPie{gap:5px}:is(#tienda,#herreria) .msPie .hjBtn{padding:0 9px;letter-spacing:.04em;font-size:12.5px}}

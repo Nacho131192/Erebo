@@ -35,7 +35,7 @@ const MART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 5 5-3 
 const FLAMA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/><path d="M4 21h16"/></svg>';
 const CARA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 5 5-3 3zM11 11l8 8"/></svg>';
 let built=false,fr=0,typ=0,abierta=false,quien=null;
-const S={sel:"",srv:"reforja",fil:0,runa:"",res:null};
+const S={sel:"",srv:"temple",fil:0,runa:"",res:null,fund:0};
 const el=()=>document.getElementById("herreria");
 const q=s=>el().querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -99,14 +99,21 @@ const mat=(k,n,M)=>`<span class="hrMat${M&&M[k]<n?" no":""}" title="${MN[k][1]}"
 const bolsa=h=>{const M=matOf(h);return`<span class="hrBolsa"><span class="hrMat" title="Oro">${COIN}${+h.gold||0}</span>${["ling","ascua","esq"].map(k=>mat(k,M[k])).join("")}</span>`};
 function marcas(z){if(z.src==="yq")return`<span class="hrBusy">${z.listo?"Lista":"En el yunque"}</span>`;const f=EQ.forja(z.n);if(f.cat==="accesorios")return"";
  return[1,2,3].map(i=>`<span class="hrPip${f.temple>=i?" on":""}"></span>`).join("")+Array.from({length:huecos(f)},(_,i)=>`<span class="hrRn${f.runas[i]?" on":""}" title="${f.runas[i]?"Runa: "+esc(f.runas[i]):"Hueco de runa"}">${f.runas[i]?"ᚱ":""}</span>`).join("")}
-function rejilla(h){const L=vis(h),G=[["eq","Equipado",0],["bag","En la mochila",8],["yq","En el yunque",0]];
- return G.map(([s,t,n])=>{const X=L.filter(z=>z.src===s);if(!X.length&&s!=="bag")return"";
-  return`<div class="hrGrp">${t}</div><div class="hrRej">${X.map(z=>`<button class="hrCas${z.listo?" listo":""}" type="button" data-hr="sel" data-id="${z.id}" aria-selected="${z.id===S.sel}" title="${esc(z.n)}" aria-label="${esc(z.n)}"><img src="${ico(z.n)}" alt="">${EQ.forja(z.n).t?`<b class="hrMt">${ROM[EQ.forja(z.n).t]}</b>`:""}</button>`).join("")}${Array.from({length:Math.max(0,n-X.length)},()=>'<span class="hrCas vac"></span>').join("")}</div>`}).join("")}
-function yunque(h,z){const f=EQ.forja(z.n),sig=S.srv==="reforja"&&z.src!=="yq"&&f.cat!=="iniciales"&&f.cat!=="accesorios"&&f.t<5;
- return`<div class="hrYq"><span class="hrGran" id="hrGran"><img src="${ico(z.n)}" alt=""></span><h4>${esc(z.n)}</h4>
-<div class="hrTipo">${esc(EQ.ficha(z.n).tipo)} · ${z.src==="eq"?"equipada":z.src==="bag"?"en la mochila":"en el yunque"}</div><div class="hrMk">${marcas(z)}</div>
-${f.t?`<div class="hrEsc" role="img" aria-label="Calidad ${CAL(f.t)}">${[1,2,3,4,5].map(i=>(i>1?`<i class="${i<=f.t?"ya":""}"></i>`:"")+`<span class="hrPd${i<=f.t?" ya":sig&&i===f.t+1?" sig":""}">${ROM[i]}</span>`).join("")}</div>`:`<div class="hrTipo">Arma de inicio</div>`}</div>`}
-function fila(k,a,b,tx){const up=String(a)!==String(b);return`<tr><th scope="row">${k}</th><td class="${tx?"tx":""}">${esc(a)}</td><td class="fl">→</td><td class="${tx?"tx ":""}${up?"up":""}">${esc(b)}</td></tr>`}
+/* ===== EL MOSTRADOR DE LA FORJA (2026-12-28, paso 4 del pueblo; estilos en mostrador.css) =====
+   La cuarta pestaña del mostrador del Mercado, con el mismo reparto que los puestos (tienda.js): a la izquierda, las piezas del héroe activo
+   (en el yunque, equipadas y en la mochila); a la derecha, lo que la forja puede hacerle a la pieza tocada. Lo que Nacho decidió: «la forja hace
+   dos cosas, no cuatro: MEJORAR y FUNDIR». Reforjar, templar y grabar runas siguen siendo las mismas reglas (oferta()), pero ya no son tres
+   pestañas que hay que entender antes de elegir pieza: se elige la pieza y la forja dice qué mejoras admite, con lo que cuesta cada una.
+   Sustituye al pergamino apaisado de cuatro servicios, que en un teléfono se leía a 5 px. Para quién se forja lo dice la barra (el héroe activo). */
+const OPS=[["temple","Templar"],["reforja","Reforjar"],["runas","Grabar una runa"]];
+const corta=r=>String(r).replace(/^Runa (de la |del |de )?/,"");
+const costeM=(h,o)=>{const M=matOf(h);return`<span class="msCoste"><span class="msMat${(+h.gold||0)<o.oro?" no":""}" title="Oro">${COIN}${o.oro}</span>${["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>`<span class="msMat${M[k]<o.m[k]?" no":""}" title="${MN[k][1]}">${MI[k]}${o.m[k]}</span>`).join("")}</span>`};
+function listaF(h){const L=piezas(h),G=[["yq","En el yunque"],["eq","Lo que lleva puesto"],["bag","En la mochila"]];
+ if(!L.length)return`<div class="msVacio"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. Los puestos están en esta misma calle.</div>`;
+ return G.map(([g,t])=>{const X=L.filter(z=>z.src===g);if(!X.length)return"";
+  return`<div class="msGr" role="presentation">${t}</div>`+X.map(z=>{const f=EQ.forja(z.n),ex=[f.cat==="iniciales"?"de inicio":f.t?CAL(f.t):"",f.temple?"temple "+f.temple:"",f.runas.length?f.runas.map(corta).join(", "):""].filter(Boolean).join(" · ")||EQ.ficha(z.n).tipo;
+   return`<button class="msF" type="button" role="option" data-hr="sel" data-id="${z.id}" aria-selected="${z.id===S.sel}"><span class="ico${f.t?" t"+f.t:""}"><img src="${ico(z.n)}" alt=""></span><span class="n"><b>${esc(f.base)}</b><i>${esc(ex)}</i></span>${z.src==="yq"?`<span class="p"><span class="msEst${z.listo?" ya":""}">${z.listo?"Lista":"En obra"}</span></span>`:""}</button>`}).join("")}).join("")}
+function fila(k,a,b,tx){const up=String(a)!==String(b);if(!up)return"";   /* 2026-12-28: solo lo que cambia */return`<tr><th scope="row">${k}</th><td class="${tx?"tx":""}">${esc(a)}</td><td class="fl">→</td><td class="${tx?"tx ":""}${up?"up":""}">${esc(b)}</td></tr>`}
 function perfil(n){const f=EQ.forja(n),p=EQ.ficha(n).efecto,r={t:f.t?CAL(f.t):"—",cat:f.cat,p:EN_PASOS(p)};
  if(f.cat==="armas"||f.cat==="iniciales"){r.alc="cuerpo a cuerpo";r.atq="—";r.pa="—";const sp=[];
   p.split(/,\s*/).forEach(t=>{let m;if((m=t.match(/^(\d+)\s*["″]$/)))r.alc=m[1]+" pasos";else if((m=t.match(/^A(\d+)$/)))r.atq=m[1];else if((m=t.match(/^PA\((\d+)\)$/)))r.pa=m[1];else sp.push(t)});r.reg=sp.join(", ")||"—"}
@@ -115,35 +122,34 @@ function compara(a,b){const A=perfil(a),B=perfil(b);let h=fila("Calidad",A.t,B.t
  if(A.alc)h+=fila("Alcance",A.alc,B.alc)+fila("Ataque",A.atq,B.atq)+fila("Penetración",A.pa,B.pa)+fila("Reglas",A.reg,B.reg,1);
  else h+=(A.cat==="accesorios"?fila("Pieza",a,b,1):"")+fila(A.cat==="accesorios"?"Efecto":"Protección",A.p,B.p,1);
  return`<table class="hrCmp"><thead><tr><th></th><th>Ahora</th><th></th><th>Después</th></tr></thead><tbody>${h}</tbody></table>`}
-function encargo(h,z){const s=S.srv,o=oferta(h,z,s),M=matOf(h),rs=S.res&&S.res.id===z.id;let c="";
- 
- if(z.src==="yq")c+=`<table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(z.de)}</td><td class="fl">→</td><td class="tx up">${esc(z.n)}</td></tr></tbody></table><p class="hrNota">${esc(EQ.ficha(z.n).efecto)}</p>`;
- else if(s==="runas"&&o.runas){const btn=r=>{const R=EQ.runa(r);return`<button class="hrRuna${R&&R.exp?" exp":""}" type="button" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}" title="${esc(R?R.d:r)}"><span class="hrRn on">ᚱ</span>${esc(r.replace(/^Runa (de la |del |de )?/,""))}${R&&R.exp?' <i aria-label="Expedición">⚓</i>':""}</button>`};
-  if(S.runa){const R=EQ.runa(S.runa);if(R)c+=`<p class="hrNota hrSel"><b>${esc(R.n)} · calidad ${CAL(R.t)}.</b> ${esc(EN_PASOS(R.d))}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`}
-  if(o.runas.length&&EQ.runa(o.runas[0]))c+=[1,2,3,4,5].map(t=>{const L=o.runas.filter(r=>tierRuna(r)===t);return L.length?`<div class="hrRT">Calidad ${CAL(t)} · ${RCOSTE[t]} oro</div><div class="hrRunas">${L.map(btn).join("")}</div>`:""}).join("");
-  else c+=`<div class="hrRunas">${o.runas.map(btn).join("")}</div>`;
-  if(S.runa&&o.res){const R=EQ.runa(S.runa),G=R?null:EQ.reglas(o.res).find(x=>x.regla===S.runa);
-   c+=R?"":G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(G.texto)}</p>`:"";c+=compara(z.n,o.res)}}
- else if(o.fundir)c+=`<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(z.n)}</td><td class="fl">→</td><td><span class="hrBolsa c">${mat("ling",o.da.ling)}${o.da.ascua?mat("ascua",o.da.ascua):""}${o.da.oro?`<span class="hrMat">${COIN}${o.da.oro}</span>`:""}</span></td></tr></tbody></table>`;
- else if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Saldrá del yunque como <b>${esc(o.res)}</b>.</p>`;
- if(o.nota&&!rs)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
- if(o.res&&!rs)c+=`<p class="hrNota">Encargo: la pieza se queda en el yunque y estará lista al volver de la próxima misión${z.src==="eq"?`. ${esc(h.name)} irá sin ella`:""}.</p>`;
- if(o.por&&!rs)c+=`<p class="hrNota no">${esc(o.por)}</p>`;
- if(rs)c+=`<div class="hrRes">${esc(S.res.tx)}</div>`;
- const paga=!o.fundir&&z.src!=="yq"&&(o.res||o.runas);
- const btn=z.src==="yq"?(z.listo?`<button class="hrSello" type="button" data-hr="recoger"><span>${MART}</span>Recoger</button>`:""):`<button class="hrSello" type="button" data-hr="forjar" ${o.ok?"":"disabled"}><span>${MART}</span>${o.fundir?"Fundir":"Encargar"}</button>`;
- return`<div class="hrEncS">${c}</div><div class="hrCoste"><div class="hrCl"><small>${z.src==="yq"?"Ya pagado":o.fundir?"Sin coste":"Coste del encargo"}</small><span class="hrBolsa">${paga?`<span class="hrMat${(+h.gold||0)<o.oro?" no":""}">${COIN}${o.oro}</span>`+["ling","ascua","esq"].filter(k=>o.m[k]).map(k=>mat(k,o.m[k],M)).join(""):"—"}</span></div>${btn}</div>`}
-function pergamino(){const h=heroe(),L=cl();
- const cab=`<div class="hrCab"><div class="hrFeria">Herrería de Varek's Hold</div><h3>Pergamino de la forja</h3><div class="hrLema">lo que el fuego puede mejorar</div></div>`;
- if(!h)return`<div class="hrIn solo">${cab}<div class="hrNada"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div></div>`;
- const P=piezas(h);if(!P.some(z=>z.id===S.sel))S.sel=P.length?P[0].id:"";const z=pieza(h);
- const para=L.length>1?`<label class="hrPara">Equipo de <select data-hr="para">${L.map((x,i)=>`<option value="${i}"${x===h?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:`<span class="hrPara">Equipo de ${esc(h.name)}</span>`;
- return`<div class="hrIn">${cab}
-<div class="hrCol a"><div class="hrFil">${FIL.map((f,i)=>`<button type="button" data-hr="fil" data-i="${i}" aria-pressed="${i===S.fil}">${f}</button>`).join("")}</div><div class="hrFilas">${rejilla(h)}</div></div>
-${z?`<div class="hrCol b">${yunque(h,z)}<div class="hrOrla" aria-hidden="true"></div><p class="hrExpl">${z.src==="yq"?(z.listo?"El trabajo está hecho. Recógela y volverá a la mochila.":"Grumnir trabaja en ella. Vuelve cuando hayáis terminado la próxima misión."):EXPL[S.srv]}</p></div>
-<div class="hrCol c"><div class="hrSrv" role="tablist">${Object.keys(SRV).map(k=>`<button type="button" role="tab" data-hr="srv" data-k="${k}" aria-selected="${k===S.srv}"${z.src==="yq"?" disabled":""}>${SRV[k]}</button>`).join("")}</div><div class="hrEnc">${encargo(h,z)}</div></div>`
- :`<div class="hrCol b" style="grid-column:2/4"><div class="hrNada"><b>Nada que forjar</b>${esc(h.name)} no lleva armas, armaduras ni accesorios. El Mercado queda a dos calles.</div></div>`}
-<div class="hrPie">${para}<span class="hrNiv">nivel ${+h.nivel||1}</span>${bolsa(h)}</div></div>`}
+function detalleF(h,z){
+ if(!z)return`<div class="msDc"><p class="hjNone">Toca una pieza para ver qué puede hacerle la forja.</p></div>`;
+ const f=EQ.forja(z.n),rs=S.res&&S.res.id===z.id?`<p class="hrNota"><b>${esc(S.res.tx)}.</b></p>`:"";
+ /* en el yunque: lo que se entregó, lo que saldrá y, si ya está, recogerla */
+ if(z.src==="yq")return`<div class="msDc"><h3>En el yunque</h3><div class="msNom">${esc(f.base)}</div><div class="hjSub">${z.listo?"El trabajo está hecho: recógela y volverá a la mochila":HERRERO+" trabaja en ella"}</div>
+  <table class="hrCmp"><thead><tr><th>Se entregó</th><th></th><th>${z.listo?"Lista":"Saldrá"}</th></tr></thead><tbody><tr><td class="tx">${esc(EQ.nombre(z.de))}</td><td class="fl">→</td><td class="tx up">${esc(EQ.nombre(z.n))}</td></tr></tbody></table>
+  ${compara(z.de,z.n)}${z.listo?"":`<p class="hrNota">Estará lista al volver de la próxima misión.</p>`}${rs}</div>
+  <div class="msPie">${z.listo?`<button type="button" class="hjBtn" data-hr="recoger">Recoger</button>`:""}</div>`;
+ const cab=`<h3>Lo que la forja puede hacerle</h3><div class="msNom">${esc(f.base)}</div><div class="hjSub">${esc(EQ.ficha(z.n).tipo)}${f.t?" · calidad "+CAL(f.t):""}${f.temple?" · temple "+f.temple:""}${f.runas.length?" · "+esc(f.runas.map(corta).join(", ")):""} · ${z.src==="eq"?"la lleva "+esc(h.name):"en la mochila"}</div>`;
+ /* fundir: se pregunta dos veces, porque la pieza se pierde */
+ if(S.fund){const o=oferta(h,z,"fundir");
+  return`<div class="msDc">${cab}<table class="hrCmp"><thead><tr><th>Se pierde</th><th></th><th>Se recupera</th></tr></thead><tbody><tr><td class="tx">${esc(EQ.nombre(z.n))}</td><td class="fl">→</td><td>${o.fundir?`<span class="msCoste"><span class="msMat">${MI.ling}${o.da.ling}</span>${o.da.ascua?`<span class="msMat">${MI.ascua}${o.da.ascua}</span>`:""}${o.da.oro?`<span class="msMat">${COIN}${o.da.oro}</span>`:""}</span>`:"—"}</td></tr></tbody></table>
+   <p class="hrNota${o.fundir?"":" no"}">${o.fundir?"La pieza vuelve a ser metal y no se recupera.":esc(o.por)}</p></div>
+   <div class="msPie"><button type="button" class="hjTin" data-hr="nofundir"><span>No, déjala</span></button><button type="button" class="hjBtn" data-hr="fundir" ${o.fundir?"":"disabled"}>Fundirla</button></div>`}
+ /* mejorar: las tres cosas que sabe hacer la forja, cada una con lo que cuesta; la que no se puede dice por qué */
+ const O=OPS.map(([k,t])=>({k,t,o:oferta(h,z,k)})),vale=x=>!!(x.o.res||x.o.runas&&x.o.runas.length);
+ if(!O.some(x=>x.k===S.srv)||!S.tocada&&!vale(O.find(x=>x.k===S.srv))){const p=O.find(vale);S.srv=p?p.k:"temple";S.runa=""}   /* por defecto, la primera mejora que admite; si el jugador toca otra, se le explica por qué no */
+ const X=O.find(x=>x.k===S.srv),o=X.o,hay=O.some(vale);
+ const ops=O.map(x=>{const ok=vale(x),sub=!ok?x.o.por:x.k==="temple"?`Grado ${f.temple+1} de 3`:x.k==="reforja"?`A calidad ${CAL(EQ.forja(x.o.res).t)}`:S.runa&&x.k===S.srv?corta(S.runa):x.o.runas.length===1?"Una runa posible":x.o.runas.length+" runas posibles";
+  return`<button type="button" class="msOp${ok?"":" no"}" data-hr="srv" data-k="${x.k}" aria-pressed="${x.k===S.srv}"><span><b>${x.k==="runas"?"Runa":x.t}</b><i>${esc(ok?sub:"no admite")}</i></span></button>`}).join("");
+ let c="";
+ if(S.srv==="runas"&&o.runas&&o.runas.length){c+=`<div class="msRunas" role="group" aria-label="Runas que admite">${o.runas.map(r=>`<button type="button" class="msRuna" data-hr="runa" data-r="${esc(r)}" aria-pressed="${S.runa===r}">${esc(corta(r))}</button>`).join("")}</div>`;
+  if(S.runa){const R=EQ.runa(S.runa),G=R||!o.res?null:EQ.reglas(o.res).find(q=>q.regla===S.runa);c+=R?`<p class="hrNota"><b>${esc(R.n)}.</b> ${esc(EN_PASOS(R.d))}${R.exp?" Sin efecto hasta que se abran las Expediciones.":""}</p>`:G?`<p class="hrNota"><b>${esc(G.regla)}.</b> ${esc(EN_PASOS(G.texto))}</p>`:""}}
+ if(o.res)c+=compara(z.n,o.res)+`<p class="hrNota">Se queda en el yunque y estará lista al volver de la próxima misión${z.src==="eq"?`. ${esc(h.name)} irá sin ella`:""}.</p>`;
+ if(o.nota)c+=`<p class="hrNota">${esc(o.nota)}</p>`;
+ if(o.por)c+=`<p class="hrNota no">${esc(o.por)}</p>`;
+ return`<div class="msDc">${cab}<div class="msOps" role="group" aria-label="Mejoras">${ops}</div>${c}${rs}</div>
+  <div class="msPie">${o.res?costeM(h,o):""}${z.src==="bag"?`<button type="button" class="hjTin" data-hr="fundir"><span>Fundir</span></button>`:""}<button type="button" class="hjBtn" data-hr="forjar" ${o.ok?"":"disabled"}>Mejorar</button></div>`}
 /* ---------- escena ---------- */
 function html(){const src="img/herreria/sala.jpg";
  return`<div class="hrBg" aria-hidden="true"></div>
@@ -162,23 +168,35 @@ ${Z.map((z,i)=>i?`<div class="hrLab" data-l="${i}" style="left:${z.lab[0]}px;top
 function fit(){const E=el();if(!E||E.hidden||!built)return;const M=typeof CAB!=="undefined"?CAB.marco():{top:0,pie:0},W=E.clientWidth||innerWidth,H=(E.clientHeight||innerHeight)-M.top-M.pie;   /* 2026-12-27: la lámina, en el hueco entre la barra y la cinta (cabecera.js) */
  const sc=Math.min(Math.max(W/W0,H/H0),W/(VIS[1]-VIS[0]));let ox=(W-W0*sc)/2;if(W0*sc>W)ox=Math.min(0,Math.max(W-W0*sc,W/2-(VIS[0]+VIS[1])/2*sc));
  q(".hrStage").style.transform=`translate(${ox.toFixed(1)}px,${((H-H0*sc)/2+M.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
- const m=q(".hrMs");if(m)m.style.transform=`translate(-50%,-50%) scale(${Math.min(W/1300,(H+M.top+M.pie)/770,1.3).toFixed(4)})`}
+ escalaCat()}
 function hot(i){const E=el();if(abierta)i=-1;E.classList.toggle("foco",i===1);E.querySelectorAll("[data-z]").forEach(g=>g.classList.toggle("on",+g.dataset.z===i));E.querySelectorAll(".hrLab").forEach(l=>l.classList.toggle("on",+l.dataset.l===i))}
 /* Cartela fija (petición de Nacho, 2026-12-03): aparece al entrar y no se va; al pulsar al herrero cambia la frase. */
 function di(h){const b=q(".hrBoc"),t=q(".hrBocQ");clearInterval(typ);b.classList.add("on");
  if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.textContent=h;return}let k=0;t.textContent="";
  typ=setInterval(()=>{k+=2;t.textContent=h.slice(0,k);if(k>=h.length)clearInterval(typ)},22)}
 const habla=()=>di(FRASES[fr++%FRASES.length]);
-function pinta(){const C=q(".hrCat"),f=C.querySelector(".hrFilas"),y=f?f.scrollTop:0;
- C.innerHTML=`<button class="hrX" type="button" data-hr="cerrar" aria-label="Volver a la forja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="hrMs"><div class="hrPap"><div class="hrFx" aria-hidden="true"></div>${pergamino()}</div></div>`;
- const f2=C.querySelector(".hrFilas");if(f2)f2.scrollTop=y;fit()}
-function abrir(){hot(-1);abierta=true;S.res=null;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta();C.querySelector(".hrMs").classList.add("abre");
- const x=C.querySelector(".hrX");if(x)x.focus({preventScroll:true})}
-function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;el().classList.remove("cat");const h=q('.hrHit[data-i="1"]');if(h)h.focus({preventScroll:true})}
+let dicho=FRASES[0];
+function pinta(){const C=q(".hrCat"),h=heroe(),fl=C.querySelector(".msFilas"),y=fl?fl.scrollTop:0,dc=C.querySelector(".msDc"),y2=dc?dc.scrollTop:0,a=document.activeElement,d=a&&C.contains(a)?a.dataset:null,foco=d&&d.hr?`[data-hr="${d.hr}"]${d.id?`[data-id="${d.id}"]`:""}${d.k?`[data-k="${d.k}"]`:""}`:"";
+ let izq,der;
+ if(!h){izq=`<div class="msVacio"><b>La forja espera</b>${hs().length?"Toda la compañía está en el mar: espera a que vuelva algún barco del Puerto.":"Primero hay que tener un héroe: se alistan en la Posada."}</div>`;der=`<div class="msDc"></div>`}
+ else{const P=piezas(h);if(!P.some(z=>z.id===S.sel)){const l=P.find(z=>z.src==="yq"&&z.listo);S.sel=l?l.id:P.length?P[0].id:"";S.fund=0}izq=listaF(h);der=detalleF(h,pieza(h))}
+ C.innerHTML=`<div class="msIn hjU"><div class="msDos">
+  <section class="msL" aria-label="Las piezas de ${h?esc(h.name):"la compañía"}"><button class="msTen" type="button" data-hr="habla" aria-label="${HERRERO}, maestro herrero: oír otra frase"><b>${HERRERO}</b><span class="hrQ">${esc(dicho)}</span></button>
+   <div class="msFilas" role="listbox" aria-label="Piezas">${izq}</div></section>
+  <section class="msD" aria-label="La pieza elegida" aria-live="polite">${der}</section></div></div>`;
+ const f2=C.querySelector(".msFilas");if(f2)f2.scrollTop=y;const d2=C.querySelector(".msDc");if(d2)d2.scrollTop=y2;escalaCat();
+ if(foco){const f=C.querySelector(foco);if(f&&!f.disabled)f.focus({preventScroll:true})}}
+function escalaCat(){const C=q(".hrCat"),I=C&&C.querySelector(".msIn");if(I&&!C.hidden&&typeof TAB!=="undefined")TAB.escala(C,I,296)}
+/* la barra de arriba es la del mostrador del Mercado, con «La forja» marcada (cabecera.js) */
+function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const P=typeof TIENDA!=="undefined"&&TIENDA.PEST?TIENDA.PEST:[["forja","La forja"]];
+ CAB.hoja({vista:"herreria",sub:"La calle",nombre:"El Mercado",voz:"Volver a la calle del Mercado",heroe:true,on:"forja",pes:P.map(([k,n])=>({k,n,punto:k==="forja"&&listos()})),
+  alVolver:()=>NAV("tienda"),alPes:k=>{if(k==="forja")return;if(typeof TIENDA!=="undefined"&&TIENDA.pide)TIENDA.pide(k);NAV("tienda")}})}
+function abrir(){hot(-1);abierta=true;S.res=null;S.fund=0;el().classList.add("cat");const C=q(".hrCat");C.hidden=false;pinta()}
+function cerrar(){const C=q(".hrCat");if(C.hidden)return;abierta=false;C.hidden=true;C.innerHTML="";el().classList.remove("cat")}
 /* ---------- encargar, fundir y recoger ---------- */
 function forjar(){const h=heroe(),z=h&&pieza(h);if(!z)return;const o=oferta(h,z,S.srv);if(!o.ok)return;const M=matOf(h);
  const fin=()=>{
-  if(o.fundir){h.bag[z.i]=null;h.gold=(+h.gold||0)+o.da.oro;M.ling+=o.da.ling;M.ascua+=o.da.ascua;guarda();S.sel="";pinta();aviso(`${z.n} vuelve a ser metal.`);return}
+  if(o.fundir){h.bag[z.i]=null;h.gold=(+h.gold||0)+o.da.oro;M.ling+=o.da.ling;M.ascua+=o.da.ascua;guarda();S.sel="";pinta();aviso(`${EQ.nombre(z.n)} vuelve a ser metal.`);return}
   h.gold=(+h.gold||0)-o.oro;M.ling-=o.m.ling;M.ascua-=o.m.ascua;M.esq-=o.m.esq;
   if(z.src==="eq")quitaEq(h,z.n);else h.bag[z.i]=null;
   /* árbol · Oficio: Temple afortunado (un grado más), Runa sin coste (devuelve los materiales) y Encargo urgente (listo al momento) */
@@ -187,10 +205,10 @@ function forjar(){const h=heroe(),z=h&&pieza(h);if(!z)return;const o=oferta(h,z,
   if(S.srv==="runas"&&Math.random()<.15*RTB.oficio(h,"f7")){M.ling+=o.m.ling;M.ascua+=o.m.ascua;M.esq+=o.m.esq;extra+=" La runa no ha gastado materiales."}
   const urge=RTB.oficio(h,"f5")>0;
   if(!Array.isArray(h.yunque))h.yunque=[];h.yunque.push(urge?{n:o.res,de:z.n,listo:1}:{n:o.res,de:z.n});S.sel="yq:"+(h.yunque.length-1);S.runa="";S.res={id:S.sel,tx:"Encargo aceptado"};
-  guarda();pinta();aviso(`${HERRERO} se queda con ${z.n}. ${urge?"Ya está lista: recógela.":"Estará lista al volver de la próxima misión."}${extra}`)};
+  guarda();pinta();aviso(`${HERRERO} se queda con ${EQ.nombre(z.n)}. ${urge?"Ya está lista: recógela.":"Estará lista al volver de la próxima misión."}${extra}`)};
  const g=q("#hrGran");if(g&&!matchMedia("(prefers-reduced-motion:reduce)").matches){g.classList.add("golpe");setTimeout(fin,900)}else fin()}
 function recoger(){const h=heroe(),z=h&&pieza(h);if(!z||z.src!=="yq"||!z.listo)return;
- if(typeof TAB==="undefined"||!TAB.cabe(h,z.n)){aviso(`La mochila de ${h.name} está llena.`);return}
+ if(typeof TAB==="undefined"||!TAB.cabe(h,z.n)){aviso("La mochila de la compañía está llena.");return}
  TAB.putBag(h,z.n);h.yunque.splice(z.i,1);guarda();const b=piezas(h).filter(x=>x.src==="bag"&&x.n===z.n).pop();S.sel=b?b.id:"";S.res=b?{id:b.id,tx:"Recogida: está en la mochila"}:null;pinta()}
 /* Fin de misión: todos los encargos quedan listos. */
 function tick(){let n=0;hs().forEach(h=>(h.yunque||[]).forEach(o=>{if(o&&!o.listo){o.listo=1;n++}}));if(n)guarda();return n}
@@ -203,19 +221,23 @@ function botin(h,dif,jefe){const M=matOf(h),d=Math.max(1,+dif||1),g={ling:Math.c
 const listos=()=>hs().some(h=>(h.yunque||[]).some(o=>o&&o.listo));
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;const a=b.dataset.hr;
-  if(a==="habla")habla();else if(a==="horno")abrir();else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
-  else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;pinta()}else if(a==="fil"){S.fil=+b.dataset.i;pinta()}
-  else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
+  if(a==="habla"){dicho=FRASES[++fr%FRASES.length];const t=q(".hrQ");if(t)t.textContent=dicho;else habla()}else if(a==="horno")abrir();else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
+  else if(a==="sel"){S.sel=b.dataset.id;S.runa="";S.res=null;S.fund=0;S.tocada=0;pinta()}
+  else if(a==="srv"){S.srv=b.dataset.k;S.runa="";S.res=null;S.tocada=1;pinta()}else if(a==="runa"){S.runa=S.runa===b.dataset.r?"":b.dataset.r;pinta()}
+  else if(a==="fundir"){if(!S.fund){S.fund=1;S.res=null;pinta()}else{const ant=S.srv;S.srv="fundir";S.fund=0;forjar();S.srv=ant}}else if(a==="nofundir"){S.fund=0;pinta()}
   else if(a==="forjar")forjar();else if(a==="recoger")recoger()});
+ /* cambia el héroe activo en la barra: las piezas son las suyas */
+ addEventListener("psn-activo",()=>{quien=null;S.sel="";S.runa="";S.res=null;S.fund=0;if(built&&abierta)pinta()});
  E.addEventListener("change",e=>{const s=e.target.closest('[data-hr="para"]');if(!s)return;quien=cl()[+s.value]||null;if(quien&&typeof CIA!=="undefined")CIA.activa(quien);S.sel="";S.runa="";S.res=null;pinta()});
  E.addEventListener("pointerover",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("focusin",e=>{const h=e.target.closest(".hrHit");hot(h?+h.dataset.i:-1)});
  E.addEventListener("keydown",e=>{const h=e.target.closest(".hrHit");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(+h.dataset.i)abrir();else habla()}});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof VIEW!=="undefined"&&VIEW==="herreria"&&abierta){e.preventDefault();cerrar()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&typeof VIEW!=="undefined"&&VIEW==="herreria"&&abierta&&!(typeof CAB!=="undefined"&&CAB.abierto())){e.preventDefault();NAV("tienda")}});
  q(".hrImg").addEventListener("load",fit);
- let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();escalaCat()},120)});
  fit()}
-return{build,fit,tick,botin,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}},
- show(){build();requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="herreria"&&!abierta){if(listos())di(LISTO);else habla()}},450)},
+return{build,fit,tick,botin,listos,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+ /* 2026-12-28: la Herrería es la cuarta pestaña del mostrador del Mercado: al entrar, el mostrador ya está abierto */
+ show(){build();dicho=listos()?LISTO:FRASES[fr++%FRASES.length];barra();abrir();requestAnimationFrame(()=>{fit();escalaCat()})},
  focus(){const b=q(".hrBack");if(b)b.focus({preventScroll:true})}};
 })();
