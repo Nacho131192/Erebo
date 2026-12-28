@@ -33,8 +33,14 @@ function portada(quieto){const L=lee(),F=api.fichas(),P0=VIG.parteDe(VIG.hoy());
  <div class="ruFell brQuien">¿Quién baja?</div>${F.length?"":`<p class="brNota">Toda la compañía está en el mar. Espera a que vuelva algún barco del Puerto.</p>`}
  <div class="ruHeroes">${F.map((f,i)=>{const m=L.heroes[clave(f)],v=hvDe(f),R=v?VIG.rango(v):null,pr=v&&v.prueba&&v.prueba.aceptada?VIG.D.RANGOS[v.rango+1].prueba:null;
   return`<button class="ruHer" type="button" data-i="${i}"><b>${v&&v.rango?`<img class="brIns" src="img/vigilia/r${v.rango}.png" alt="">`:""}${esc(f.nombre)}</b><i>${esc([f.clase,f.raza,"nivel "+f.nivel].filter(Boolean).join(" · "))}${R?" · "+esc(R.n):""}</i><small>${m?"Mejor oleada: "+rom(m.ola)+" · "+tiempo(m.t)+" · "+m.bajas+" abatidos":"Aún no ha bajado"}</small>${v&&v.presentado?`<small class="brOrd">${pr?"Prueba: «"+esc(pr.n)+"» · ":""}${v.abiertas.length} órdenes abiertas</small>`:v?`<small class="brOrd">Aún no se ha presentado a Orsen, en el Muro</small>`:""}</button>`}).join("")}</div>
- <div class="ruPie"><button class="ruTinta" type="button" data-br="libro">El libro de la vigilia</button><button class="ruTinta" type="button" data-br="hub">Volver a Varek's Hold</button></div>`,".ruHer",quieto);
- P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){previo(F[+h.dataset.i],h);return}const b=e.target.closest("[data-br]");if(!b)return;if(b.dataset.br==="libro")LIBRO.abre("marcas");else if(b.dataset.br==="hub")NAV("hub")}}
+ <div class="ruPie"><button class="ruTinta" type="button" data-br="int">${cenizaB()}</button><button class="ruTinta" type="button" data-br="libro">El libro de la vigilia</button><button class="ruTinta" type="button" data-br="hub">Volver a Varek's Hold</button></div>`,".ruHer",quieto);
+ P.onclick=e=>{const h=e.target.closest(".ruHer");if(h){previo(F[+h.dataset.i],h);return}const b=e.target.closest("[data-br]");if(!b)return;if(b.dataset.br==="libro")LIBRO.abre("marcas");else if(b.dataset.br==="int")intend(null,()=>portada(true));else if(b.dataset.br==="hub")NAV("hub")}}
+/* LA INTENDENCIA SE QUEDA EN LA BRECHA (2026-12-28, paso 5 del pueblo; recorte que eligió Nacho): con la ceniza se compra aquí, antes de bajar.
+   Sin héroe (en «¿Quién baja?») vale para lo de la compañía; con él (su hoja de antes de bajar), también para sus provisiones, que piden su rango. */
+function intend(f,alCerrar){const L=typeof MUROF!=="undefined"&&MUROF.intendente||[""],h=f&&real(f.src)?f.src:null;
+ INTEND.abre({frase:L[Math.floor(Math.random()*L.length)],heroe:h,hv:h?VIG.heroe(h):null,rangoCia:VIG.rangoCompania((typeof HS!=="undefined"&&Array.isArray(HS)?HS:[]).map(x=>VIG.heroe(x))),volver:"Volver a la Brecha",
+  alCambiar:()=>{VIGN.guarda();try{if(typeof hfSave==="function")hfSave()}catch(e){}},alCerrar})}
+const cenizaB=()=>{try{return`La Intendencia <i>(${VIGN.get().ceniza} de ceniza)</i>`}catch(e){return"La Intendencia"}};
 /* antes de bajar: sus órdenes y la prueba aceptada, y las provisiones del arcón (como mucho dos). Sin provisiones ni vigilia, baja directamente */
 function previo(f,boton){const v=hvDe(f),C=VIGN.get(),ids=Object.keys(C.prov).filter(k=>C.prov[k]>0);sel=f;elige=[];
  if(!v||(!ids.length&&!v.presentado)){baja(f,boton);return}pinta(boton)}
@@ -43,9 +49,9 @@ function pinta(){const f=sel,v=hvDe(f),C=VIGN.get(),ids=Object.keys(C.prov).filt
  ${pr?`<p class="brNota"><b>Prueba aceptada · «${esc(pr.n)}»:</b> ${esc(pr.txt)}</p>`:v.presentado&&VIG.ofrecePrueba(v)?`<p class="brNota"><i>Orsen tiene una prueba para ti en el Muro: acéptala allí antes de bajar o no contará.</i></p>`:""}
  ${v.abiertas.length?`<div class="ruFell brQuien">Órdenes de guardia</div><ul class="brOrdL">${v.abiertas.map(id=>{const o=VIG.orden(id);return`<li>${esc(o.n)} <i>· ${o.ceniza} ceniza</i></li>`}).join("")}</ul>`:""}
  ${ids.length?`<div class="ruFell brQuien">Provisiones del arcón · elige hasta ${VIG.D.MAXPROV}</div><div class="brProv">${ids.map(id=>{const p=VIG.D.PROV.find(x=>x.id===id),on=elige.includes(id);return`<button type="button" class="ruTinta brPv${on?" on":""}" data-pv="${id}" aria-pressed="${on}">${on?"✓ ":""}${esc(p.n)} <i>(${C.prov[id]})</i></button>`}).join("")}</div>`:""}
- <div class="ruPie"><button class="ruTinta" type="button" data-br="baja">Bajar al patio</button><button class="ruTinta" type="button" data-br="vuelve">Volver</button></div>`,'[data-br="baja"]',true);
+ <div class="ruPie"><button class="ruTinta" type="button" data-br="baja">Bajar al patio</button><button class="ruTinta" type="button" data-br="int">${cenizaB()}</button><button class="ruTinta" type="button" data-br="vuelve">Volver</button></div>`,'[data-br="baja"]',true);
  P.onclick=e=>{const pv=e.target.closest("[data-pv]");if(pv){const id=pv.dataset.pv;if(elige.includes(id))elige=elige.filter(x=>x!==id);else if(elige.length<VIG.D.MAXPROV)elige.push(id);pinta();return}
-  const b=e.target.closest("[data-br]");if(!b)return;if(b.dataset.br==="baja")baja(sel,b);else portada(true)}}
+  const b=e.target.closest("[data-br]");if(!b)return;if(b.dataset.br==="baja")baja(sel,b);else if(b.dataset.br==="int")intend(sel,()=>pinta());else portada(true)}}
 /* baja al patio con el héroe f. Si las láminas de la muralla aún no han llegado, espera un momento (como mucho, 12 s) */
 function baja(f,boton){if(!f)return;const t0=Date.now();clearInterval(espera);
  const va=()=>{clearInterval(espera);cur=f;mejor=(lee().heroes[clave(f)]||{}).ola||0;

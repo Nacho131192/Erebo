@@ -82,7 +82,8 @@ function conversa(){const e=RT.est();if(e&&e.aldea&&!RT.enPausa()&&RTCM.conversa
 function hablan(est){const d=est.aldea.dialogo;est.aldea.dialogo=null;RT.pausa("dialogo");RUTA.dialogo({retrato:"img/aldea/"+d.fig+".jpg",reserva:"img/ruta/z-aldea.jpg",fondo:"z-aldea",nombre:d.nombre,quien:d.quien,lineas:d.lineas,alSeguir(){RUTA.cierra();RT.sigue();RTU.foco()}})}
 const real=h=>typeof HS!=="undefined"&&Array.isArray(HS)&&HS.includes(h);
 /* fin de una misión jugada hasta el final: como shopTick() del tablero */
-function cierre(){try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
+function cierre(){try{if(typeof PUEBLO!=="undefined")PUEBLO.vuelta()}catch(e){}   /* al volver, «Hoy en Varek's Hold» (hub.js) */
+ try{if(typeof TIENDA!=="undefined")TIENDA.renovar()}catch(e){}try{if(typeof FILO!=="undefined")FILO.tick()}catch(e){}try{if(typeof HERR!=="undefined")HERR.tick()}catch(e){}}
 /* LA PUERTA (2026-12-11): «¿Quién parte?» en el pergamino, sobre la lámina del hub. Al elegir, la hoja «Expedición» (prepara) */
 function toma(i){const f=fichas[i];if(!f)return;cur=f;RTA.despierta();try{RTP.figura(f.src||{prof:f.clase});RTP.adelanta()}catch(e){}if(PRU)obras();else prepara()}
 /* ARRANQUE (2026-12-27, «un solo botón para salir»): con un solo héroe no hay nada que elegir: la Puerta abre ya su hoja de expedición */

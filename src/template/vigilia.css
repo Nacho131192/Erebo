@@ -77,9 +77,10 @@
 #libroV .lbTit{margin-bottom:6px;break-after:avoid}
 #libroV .lbTit small{display:block;font:400 13px/1 "IM Fell English SC",Georgia,serif;letter-spacing:.18em;opacity:.65}
 #libroV .lbTit b{font:700 clamp(20px,2.6vw,30px)/1.15 "Cinzel",Georgia,serif;letter-spacing:.06em;color:#4a1610}
-#libroV .lbCol{column-count:2;column-gap:15%;column-fill:balance}
+#libroV .lbSec{column-count:2;column-gap:15%;column-fill:balance}   /* 2026-12-28: cada parte de la pestaña, en sus dos columnas; la siguiente empieza debajo */
+#libroV .lbSec+.lbSec{margin-top:16px;padding-top:12px;border-top:1px solid rgba(60,38,18,.3)}
 #libroV .lbTxt{flex:1;min-height:0;overflow:auto;font:16px/1.38 "IM Fell English",Georgia,serif;scrollbar-width:thin;scrollbar-color:rgba(60,38,18,.45) transparent}
-@media (max-width:760px){#libroV .lbCol{column-count:1}}
+@media (max-width:760px){#libroV .lbSec{column-count:1}}
 #libroV h4{margin:4px 0 8px;font:700 15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#4a1610;break-after:avoid;display:flex;align-items:center;gap:10px}
 #libroV ul,#libroV ol{list-style:none;margin:0 0 14px;padding:0}
 #libroV li{break-inside:avoid}

@@ -184,3 +184,6 @@ html{scrollbar-gutter:auto}
  #exped .rtVelo[data-modo="pausa"] .rtVolF{min-height:21px}#exped .rtVelo[data-modo="pausa"] .rtVol{height:21px}
  #exped .rtVelo[data-modo="pausa"] .rtHojaIn small{font-size:12.5px;margin:0;line-height:1.15}
 }
+/* 2026-12-28: en pantallas de dedo, cerrar el libro y volver de la Intendencia tienen 40 px de alto */
+@media (pointer:coarse){#libroV .lbCierra,#intendV .inPie .inTin{min-height:40px;display:inline-flex;align-items:center}
+ #libroV .lbCinta{min-height:40px;display:inline-flex;align-items:center;padding:0 12px}}   /* y las tres pestañas del libro, que ahora caben holgadas */

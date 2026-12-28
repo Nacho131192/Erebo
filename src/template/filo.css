@@ -70,7 +70,7 @@
 #filo .fbP>em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);padding:2px 10px 3px;border:2px solid #7a1f2a;border-radius:3px;background:rgba(244,232,201,.9);color:#7a1f2a;font:700 12.5px/1.2 var(--f-cap);font-style:normal;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 #filo .hjU .fbPie{position:absolute;left:26px;right:26px;bottom:8px;display:flex;justify-content:space-between;gap:14px;font:italic 13px/1.2 var(--f-txt);color:#e9dcb9;text-shadow:0 1px 2px #000;white-space:nowrap}
 #filo .fbPie>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
-#filo .fbEsc{font:600 12.5px/1.2 var(--f-cap);font-style:normal;letter-spacing:.08em;text-transform:uppercase;flex:none}#filo .fbEsc b{color:var(--gc)}
+#filo .fbEsc{font:600 12.5px/1.2 var(--f-cap);font-style:normal;letter-spacing:.08em;text-transform:uppercase;flex:none}#filo .fbEsc b{color:#f3dc9a;font-weight:700}
 /* el aviso, cerca */
 #filo .fbCerca{position:absolute;left:112px;right:112px;top:8px;bottom:8px;max-width:680px;height:fit-content;min-height:min(250px,calc(100% - 16px));max-height:calc(100% - 16px);margin:auto;display:flex;flex-direction:column;padding:13px 20px 10px;background:linear-gradient(var(--p1,#f4e8c9),var(--p2,#e3cfa2));border-radius:4px;box-shadow:0 0 0 1px rgba(60,38,18,.55),0 18px 40px rgba(0,0,0,.8),inset 0 0 50px rgba(150,105,50,.22);color:var(--tinta);transform:rotate(-.6deg);animation:fbAcerca .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbAcerca{from{transform:scale(.6) rotate(-3deg);opacity:0}}
@@ -90,7 +90,7 @@
 #filo .fbEt span{padding:2px 9px 3px;border:1px solid rgba(43,29,18,.5);border-radius:99px;font:italic 13px/1.2 var(--f-txt)}
 #filo .fbFin{display:flex;align-items:center;gap:14px;margin-top:6px;flex:none}#filo .fbFin .hjTin{align-self:center}#filo .fbFin .hjBtn{padding:0 28px}
 #filo .fbCerca>.fbLac{right:-12px;top:-12px;bottom:auto;width:44px}
-@media (max-width:780px){#filo .fbCerca{left:56px;right:56px}#filo .fbOcho{inset:12px 16px 32px;gap:14px 14px}#filo .fbEsc{display:none}}
+@media (max-width:780px){#filo .fbCerca{left:56px;right:56px}#filo .fbOcho{inset:12px 16px 32px;gap:14px 14px}}
 @media (max-height:340px){#filo .fbOcho{inset:10px 14px 28px;gap:12px 14px}#filo .hjU .fbP{padding:7px 8px 5px}#filo .fbCerca{top:5px;bottom:5px;padding:10px 16px 8px}}
 
 /* móvil en horizontal */

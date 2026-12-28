@@ -41,4 +41,20 @@ ok(!P.veterana([{nivel: 4}, {nivel: 1}], 0) && P.veterana([{nivel: 5}], 0) && !P
 { const C = VIG.nuevo(); ok("pueblo" in C && C.pueblo === null, "la vigilia nueva tiene sitio para el pueblo"); C.pueblo = {ab: {mercado: 1}, vis: {}, dicho: {}}; const D = VIG.lee(JSON.parse(JSON.stringify(C))); ok(D.pueblo && D.pueblo.ab.mercado === 1, "y al guardarla y leerla, lo conserva"); }
 { const E = P.get(); ok(P.guarda() === true && P.guarda() === false, "solo se guarda cuando cambia algo"); E.ab.mercado = 1; ok(P.guarda() === true && P.hay(), "y al abrirse algo, sí"); }
 
+/* «HOY EN VAREK'S HOLD» (2026-12-28, paso 5): dos o tres cosas que hacer, por orden, cada una con su sitio */
+{ const h = (d, t) => P.hoy(d, t), ks = L => L.map(x => x.k).join(",");
+  ok(h({}).length === 0 && h(null).length === 0 && h({forja: {n: 0}, puntos: [{nombre: "A", n: 0}], avisos: 0, barcos: 0, genero: false}).length === 0, "sin nada que hacer, no hay nota");
+  const todo = {aperturas: ["mercado"], forja: {n: 1, nombre: "Espada corta · temple 1"}, puntos: [{nombre: "Aldric", n: 2, i: 0}], compra: {n: "Cota de anillas", oro: 225, mejora: "Defensa +2", heroe: "Aldric", sec: "arm"}, avisos: 3, genero: true, barcos: 1};
+  ok(ks(h(todo)) === "mercado,forja,puntos", "como mucho tres, por orden: lo recién abierto, la forja, los puntos", ks(h(todo)));
+  ok(ks(h(todo, 9)) === "mercado,forja,puntos,compra,avisos,barcos", "con sitio, todas; si ya dice «te llega para», no repite el Mercado con «género nuevo»", ks(h(todo, 9)));
+  ok(ks(h({aperturas: ["mercado", "filo", "taberna", "muro"], forja: {n: 1}})) === "mercado,filo,taberna,muro", "lo recién abierto se dice siempre entero, aunque pase de tres");
+  const L = h(todo, 9), por = k => L.find(x => x.k === k);
+  ok(por("forja").d === "«Espada corta · temple 1» espera en el yunque de Grumnir." && h({forja: {n: 2, nombre: "x"}})[0].t === "Tus encargos están listos" && /^2 piezas/.test(h({forja: {n: 2}})[0].d), "la forja dice qué pieza espera, o cuántas");
+  ok(por("puntos").t === "Aldric tiene 2 puntos de habilidad" && por("puntos").i === 0 && h({puntos: [{nombre: "Ilvane", n: 1, i: 1}]})[0].t === "Ilvane tiene 1 punto de habilidad", "los puntos, con el nombre del héroe y en singular si es uno");
+  { const v = h({puntos: [{nombre: "Aldric", n: 2, i: 0}, {nombre: "Ilvane", n: 1, i: 1}, {nombre: "Serah", n: 0, i: 2}]})[0]; ok(v.t === "Hay puntos de habilidad sin gastar" && /^Aldric \(2\) e Ilvane \(1\)\./.test(v.d) && v.i === 0 && /Serah \(1\) y Aldric \(2\)\./.test(h({puntos: [{nombre: "Serah", n: 1, i: 2}, {nombre: "Aldric", n: 2, i: 0}]})[0].d), "si son varios, los nombra a todos (con «e» ante i) y lleva al primero", v.d); }
+  ok(por("compra").t === "Te llega para Cota de anillas" && por("compra").d === "225 de oro · Defensa +2 para Aldric." && por("compra").sec === "arm", "la compra dice qué, cuánto y qué mejora");
+  ok(por("avisos").t === "Hay avisos nuevos en el tablón" && /3 encargos/.test(por("avisos").d) && h({avisos: 1})[0].t === "Hay un aviso nuevo en el tablón" && /1 encargo /.test(h({avisos: 1})[0].d), "los avisos del Filo, contados");
+  ok(ks(h({genero: true})) === "genero" && ks(h({genero: true, compra: {n: "X", oro: 1}})) === "compra", "«género nuevo» solo si no hay ya una compra que proponer");
+  ok(L.every(x => x.t && x.d && x.ir && !/undefined|NaN/.test(x.t + x.d)), "cada línea tiene título, detalle y adónde lleva");
+  ok(P.toca() === false, "al abrir el juego la nota no salta sola"); P.vuelta(); ok(P.toca() === true && P.toca() === false, "salta al volver de cada misión, una vez"); }
 console.log(mal ? "\n" + mal + " FALLOS" : "\nTodo correcto"); process.exit(mal ? 1 : 0);

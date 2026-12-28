@@ -19,7 +19,7 @@ const W0=1792,H0=768,VIS=[130,1662];
 const VOZ="Orsen Valdrake",CARGO="Voz del Muro",IV="img/vigilia/";
 /* Zonas en px de la lámina: 0 = la Voz, 1 = el Intendente (el guardia y su arcón), 2 = el libro. Si cambia la lámina, hay que medirlas otra vez. */
 const Z=[{k:"habla",n:VOZ,t:CARGO,poly:"735,300 780,262 880,262 935,300 985,400 990,470 715,470 718,400",lab:[860,150],aria:VOZ+", "+CARGO},
- {k:"int",n:"El Intendente",t:"La Intendencia del Muro",poly:"1290,80 1340,80 1345,215 1395,250 1440,300 1505,330 1515,560 1500,600 1650,600 1660,740 1380,740 1210,700 1240,540 1235,390 1260,280",lab:[1400,30],aria:"El Intendente, la Intendencia del Muro"},
+ {k:"int",n:"El Intendente",t:"Atiende abajo, en la Brecha",poly:"1290,80 1340,80 1345,215 1395,250 1440,300 1505,330 1515,560 1500,600 1650,600 1660,740 1380,740 1210,700 1240,540 1235,390 1260,280",lab:[1400,30],aria:"El Intendente, la Intendencia del Muro"},
  {k:"libro",n:"El libro de la vigilia",t:"Marcas, órdenes, trofeos y memorial",poly:"508,410 720,388 742,440 730,535 520,545 500,480",lab:[620,300],aria:"El libro de la vigilia"}];
 /* dónde se cuelga cada trofeo: [x del centro, y de arriba, ancho] en px de la lámina; todo dentro de la franja que siempre se ve (x 130-1662) */
 const PARED={mascara:[178,96,62],rasgado:[262,70,50],cadena:[205,300,110],dorado:[483,96,40],campanilla:[430,212,32],yelmo:[1592,160,80],montana:[255,585,130],angular:[400,640,84]};
@@ -122,7 +122,7 @@ function siguiente(inicio){const M=q(".muCer");const x=cola.shift();if(!x){M.hid
 /* ---------- acciones ---------- */
 function act(k){
  if(k==="habla")orsen();
- else if(k==="int"){cierra();const L=MUROF.intendente;INTEND.abre({frase:L[Math.floor(Math.random()*L.length)],heroe:yo(),hv:hv(),rangoCia:rangoCia(),alCambiar:()=>{guarda();cabecera()}})}
+ else if(k==="int"){cierra();typeof CAB!=="undefined"&&CAB.aviso("El Intendente: «Atiendo abajo, al pie de la Brecha. La ceniza se gana y se gasta allí.»")}   /* 2026-12-28: la Intendencia se queda en la Brecha (brecha.js) */
  else if(k==="libro"){cierra();LIBRO.abre()}
  else if(k==="hablar")hablar();
  else if(k==="ordenes")ordenes();

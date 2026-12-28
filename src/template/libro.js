@@ -6,7 +6,10 @@
    Lee VIGN.get() (vigilia-nube.js) y los héroes de la Taberna (HS). API: LIBRO.abre([capítulo]) · LIBRO.cierra(). */
 const LIBRO=(()=>{
 const IV="img/vigilia/";
-const CAP=[["marcas","Las marcas"],["compania","La compañía"],["partes","Los partes"],["ordenes","Órdenes cumplidas"],["trofeos","Trofeos"],["memorial","Memorial"],["cronica","Crónica del Muro"]];
+/* EL LIBRO, EN TRES PESTAÑAS (2026-12-28, paso 5 del pueblo; uno de los seis recortes que eligió Nacho: «Marcas, trofeos y crónica. Hoy son siete»).
+   No se pierde ninguna página: las siete de antes se leen seguidas dentro de las tres. JUNTA dice qué lleva cada una; DE, dónde quedó cada capítulo de antes. */
+const CAP=[["marcas","Marcas","Las marcas"],["trofeos","Trofeos","Trofeos y órdenes"],["cronica","Crónica","Crónica del Muro"]];
+const JUNTA={marcas:["marcas","compania"],trofeos:["trofeos","ordenes"],cronica:["cronica","partes","memorial"]},DE={compania:"marcas",ordenes:"trofeos",partes:"cronica",memorial:"cronica"};
 let cap="marcas",ant=null;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const R=n=>VIG.ROM(n),F=f=>VIG.fecha(f);
@@ -46,10 +49,11 @@ function capa(){let V=document.getElementById("libroV");if(V)return V;V=document
  V.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();cierra()}});document.body.appendChild(V);return V}
 function pinta(){const V=capa(),C=VIGN.get(),t=(C.usa.tapas||"tapas-negro").replace("tapas-","");
  V.innerHTML=`<div class="lbLibro" data-tapa="${t}"><div class="lbCintas">${CAP.map(([k,n])=>`<button type="button" class="lbCinta${k===cap?" on":""}" data-lb="${k}">${n}</button>`).join("")}</div>
- <div class="lbPag"><div class="lbTxt"><div class="lbCol"><div class="lbTit"><small>El libro de la vigilia</small><b>${CAP.find(c=>c[0]===cap)[1]}</b></div>${PINTA[cap](C.libro)}</div></div></div>
+ <div class="lbPag"><div class="lbTxt"><div class="lbCol"><div class="lbTit"><small>El libro de la vigilia</small><b>${CAP.find(c=>c[0]===cap)[2]}</b></div>${JUNTA[cap].map(k=>`<section class="lbSec" data-cap="${k}">${PINTA[k](C.libro)}</section>`).join("")}</div></div></div>
  <button type="button" class="lbCierra" data-lb="cierra">Cerrar el libro</button></div>`;
  const b=V.querySelector(".lbCinta.on");if(b)b.focus({preventScroll:true})}
-function abre(k){typeof SON!=="undefined"&&SON.ui("libro");ant=document.activeElement;if(k&&PINTA[k])cap=k;const V=capa();pinta();V.hidden=false}
+function abre(k){typeof SON!=="undefined"&&SON.ui("libro");ant=document.activeElement;if(k&&PINTA[k])cap=DE[k]||k;const V=capa();pinta();V.hidden=false;
+ if(k&&DE[k]){const s=V.querySelector(`.lbSec[data-cap="${k}"]`);if(s)try{s.scrollIntoView({block:"start"})}catch(e){}}}   /* un capítulo de los de antes: se abre su pestaña, por donde empieza */
 function cierra(){const V=document.getElementById("libroV");if(!V||V.hidden)return;V.hidden=true;V.innerHTML="";try{if(ant&&ant.focus)ant.focus({preventScroll:true})}catch(e){}}
 return{abre,cierra};
 })();

@@ -2,7 +2,9 @@
    El Intendente (guardia de la derecha de la sala del Muro) vende con CENIZA DE VIGILIA, que solo se gana en la Brecha y nunca se cambia por oro:
    Fortificaciones del patio (permanentes, por niveles), Provisiones (un solo uso; van al arcón y se llevan al bajar, como mucho dos) y Adornos
    (sin efecto). Las fortificaciones y los adornos piden el rango de la compañía (el mejor de sus héroes); las provisiones, el del héroe que se presenta.
-   Comprar se confirma con una línea. Capa propia (#intendV). Lógica: VIG.puede / VIG.compra / VIG.usaAdorno. API: INTEND.abre(o) · INTEND.cierra(). */
+   Comprar se confirma con una línea. Capa propia (#intendV). Lógica: VIG.puede / VIG.compra / VIG.usaAdorno. API: INTEND.abre(o) · INTEND.cierra().
+   2026-12-28 (paso 5 del pueblo; recorte que eligió Nacho: «la Intendencia se queda en la Brecha»): ya no se abre desde la sala del Muro, sino
+   al bajar a la Brecha (brecha.js): en «¿Quién baja?» para lo de la compañía, y en la hoja de cada héroe antes de bajar, con su rango. */
 const INTEND=(()=>{
 let o=null,tab="fort",pide="",ant=null;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -31,8 +33,9 @@ function capa(){let V=document.getElementById("intendV");if(V)return V;V=documen
 function pinta(){const V=capa(),C=VIGN.get(),T=TABS.find(t=>t[0]===tab);
  V.innerHTML=`<div class="inPan"><div class="inCab"><small>El Intendente</small><b>La Intendencia del Muro</b><span class="inCen"><b>${C.ceniza}</b> ceniza de vigilia</span>${o.frase?`<p class="inFrase">«${esc(o.frase)}»</p>`:""}</div>
  <div class="inTabs">${TABS.map(t=>`<button type="button" class="inTab${t[0]===tab?" on":""}" data-in="tab:${t[0]}">${t[1]}</button>`).join("")}</div>
- <div class="inCuerpo">${T[2]()}</div><div class="inPie">${o.heroe?`<span>Rango del héroe: ${esc(VIG.rango(o.hv).n)} · de la compañía: ${esc(VIG.D.RANGOS[o.rangoCia].n)}</span>`:""}${tin("cierra","Volver a la sala")}</div></div>`}
+ <div class="inCuerpo">${T[2]()}</div><div class="inPie">${o.heroe?`<span>Rango del héroe: ${esc(VIG.rango(o.hv).n)} · de la compañía: ${esc(VIG.D.RANGOS[o.rangoCia].n)}</span>`:""}${tin("cierra",o.volver||"Volver a la sala")}</div></div>`}
 function abre(x){o=x||{};ant=document.activeElement;pide="";capa().hidden=false;pinta();const b=document.querySelector("#intendV .inTab.on");if(b)b.focus({preventScroll:true})}
-function cierra(){const V=document.getElementById("intendV");if(!V||V.hidden)return;V.hidden=true;V.innerHTML="";try{if(ant&&ant.focus)ant.focus({preventScroll:true})}catch(e){}}
+function cierra(){const V=document.getElementById("intendV");if(!V||V.hidden)return;V.hidden=true;V.innerHTML="";const f=o&&o.alCerrar;try{if(ant&&ant.focus)ant.focus({preventScroll:true})}catch(e){}
+ if(f)try{f()}catch(e){console.error(e)}}   /* alCerrar (2026-12-28): quien la abrió se repinta con lo comprado (brecha.js) */
 return{abre,cierra};
 })();

@@ -10,7 +10,8 @@
    Lo abierto no se vuelve a cerrar nunca: se apunta en la vigilia (psn-vigilia-v1 y la cuenta) y, entre el navegador y la cuenta, se junta.
    Estado: {ab:{llave:1}, vis:{llave:1}, dicho:{llave:1}} · ab = abierto · vis = ya se ha entrado (apaga el lacre) · dicho = ya se anunció la apertura.
    API: PUEBLO.SITIOS · LLAVES · nuevo() · lee(x) · mezcla(a,b) · pon(P,datos) → llaves recién abiertas · alDia(P) · abierto(P,llave) · nuevoEn(P,llave)
-        entra(P,llave) · anuncia(P) → llaves por anunciar · sitioDe(vista) · llaveDe(vista) · cuando(llave,nMisiones) · LINEA · get() · guarda() */
+        entra(P,llave) · anuncia(P) → llaves por anunciar · sitioDe(vista) · llaveDe(vista) · cuando(llave,nMisiones) · LINEA · get() · guarda()
+        hoy(datos,tope) → las líneas de la nota del mapa · vuelta() / toca() → si la nota está por enseñar (al volver de una misión) */
 const PUEBLO=(()=>{
 /* los cinco, en el orden de la cinta. vistas: las pantallas que tiene dentro (la primera es por la que se entra). llave: lo que hay que tener abierto */
 const SITIOS=[
@@ -60,5 +61,23 @@ let mem=null,ult="";const hayVig=()=>typeof VIGN!=="undefined";
 function get(){if(hayVig()){const V=VIGN.get();if(!V.pueblo||!V.pueblo.ab)V.pueblo=lee(V.pueblo);return V.pueblo}return mem||(mem=nuevo())}
 function guarda(){const s=JSON.stringify(get());if(s===ult)return false;ult=s;if(hayVig())VIGN.guarda();return true}
 const hay=()=>hayVig()?!!(VIGN.get().pueblo&&VIGN.get().pueblo.ab):!!mem;   /* ¿se ha apuntado ya algo alguna vez? */
-return{SITIOS,PUERTO,LLAVES,LINEA,nuevo,lee,mezcla,debe,veterana,pon,alDia,abierto,nuevoEn,entra,anuncia,sitioDe,llaveDe,cuando,delMuro,get,guarda,hay};
+/* «HOY EN VAREK'S HOLD» (2026-12-28, paso 5 del pueblo; decisión 7A y arreglo 8: «al volver, un resumen que te deja donde gastar»).
+   Qué se puede hacer ahora con lo que hay, en dos o tres líneas, por orden de urgencia; cada una lleva a su sitio (ir: a qué vista; el resto lo sabe hub.js).
+   datos = {aperturas:[llave…], forja:{n, nombre}, puntos:[{nombre, n, i}], compra:{n, oro, mejora, heroe, sec}, avisos:n, genero:bool, barcos:n}
+   Lo que no se puede usar (un sitio cerrado) no llega aquí: lo filtra quien junta los datos. Lo recién abierto va primero y siempre entero. */
+const pl=(n,uno,varios)=>n===1?uno:varios;
+function hoy(d,tope){d=d||{};tope=tope||3;const L=[];
+ for(const k of d.aperturas||[])if(LINEA[k])L.push({k,t:LINEA[k][0],d:LINEA[k][1],ir:k});
+ const f=d.forja;if(f&&f.n>0)L.push({k:"forja",t:pl(f.n,"Tu encargo está listo","Tus encargos están listos"),d:f.n===1&&f.nombre?`«${f.nombre}» espera en el yunque de Grumnir.`:`${f.n} piezas esperan en el yunque de Grumnir.`,ir:"forja"});
+ const P=(d.puntos||[]).filter(x=>x&&x.n>0);
+ if(P.length===1)L.push({k:"puntos",t:`${P[0].nombre} tiene ${P[0].n} ${pl(P[0].n,"punto","puntos")} de habilidad`,d:"Sin gastar. Se aprenden en su hoja, en la Posada.",ir:"puntos",i:P[0].i});
+ else if(P.length>1)L.push({k:"puntos",t:"Hay puntos de habilidad sin gastar",d:P.map(x=>`${x.nombre} (${x.n})`).join(", ").replace(/, ([^,]*)$/,(m,u)=>(/^h?i/i.test(u)?" e ":" y ")+u)+". Se aprenden en su hoja, en la Posada.",ir:"puntos",i:P[0].i});
+ const c=d.compra;if(c&&c.n)L.push({k:"compra",t:`Te llega para ${c.n}`,d:`${c.oro} de oro${c.mejora?" · "+c.mejora+(c.heroe?" para "+c.heroe:""):""}.`,ir:"compra",sec:c.sec||"",n:c.n});
+ if(d.avisos>0)L.push({k:"avisos",t:pl(d.avisos,"Hay un aviso nuevo en el tablón","Hay avisos nuevos en el tablón"),d:`Dagan Thorne ha clavado ${d.avisos} ${pl(d.avisos,"encargo","encargos")} desde la última vez.`,ir:"avisos"});
+ if(d.genero&&!(c&&c.n))L.push({k:"genero",t:"Ha llegado género nuevo",d:"Los puestos del Mercado han cambiado de surtido.",ir:"genero"});
+ if(d.barcos>0)L.push({k:"barcos",t:pl(d.barcos,"Un barco tuyo ha vuelto","Han vuelto barcos tuyos"),d:"Lo traído espera en el muelle del Puerto.",ir:"barcos"});
+ const nA=(d.aperturas||[]).filter(k=>LINEA[k]).length;return L.slice(0,Math.max(tope,nA))}
+/* la nota se abre sola al volver de cada misión (lo dice expedicion.js) y cuando se abre un sitio; el resto del tiempo queda recogida en su etiqueta */
+let porDecir=false;const vuelta=()=>{porDecir=true},toca=()=>{const v=porDecir;porDecir=false;return v};
+return{SITIOS,PUERTO,LLAVES,LINEA,nuevo,lee,mezcla,debe,veterana,pon,alDia,abierto,nuevoEn,entra,anuncia,sitioDe,llaveDe,cuando,delMuro,get,guarda,hay,hoy,vuelta,toca};
 })();

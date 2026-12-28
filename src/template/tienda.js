@@ -78,11 +78,14 @@ function surtir(k,t,prev){const P=pool(k,t),out=azar(P.filter(n=>!prev.includes(
  return out.concat(azar(P.filter(n=>!out.includes(n))).slice(0,por-out.length))}
 function leer(){try{const x=JSON.parse(localStorage.getItem(SKEY)||"null");if(x&&x.s&&x.v)return x}catch(e){}return null}
 function guardar(x){try{localStorage.setItem(SKEY,JSON.stringify(x))}catch(e){}}
-function renovar(){const old=leer(),t=tierMax(),x={gen:(old?old.gen:0)+1,tier:t,s:{},v:{}};
+function renovar(){const old=leer(),t=tierMax(),x={gen:(old?old.gen:0)+1,tier:t,s:{},v:{},vis:old?(old.vis==null?+old.gen||0:+old.vis):0};
  for(const k in TIPOS)x.s[k]=surtir(k,t,old&&old.s[k]||[]);guardar(x);ITEMS=null;sel=-1;
  if(built&&sec>=0)cat();return x}
 /* Surtido guardado; si no hay o tiene objetos que ya no están en el catálogo, se hace uno nuevo. */
-const estado=()=>{const x=leer();if(x&&Object.keys(TIPOS).every(k=>Array.isArray(x.s[k])&&x.s[k].every(n=>EQ.data[TIPOS[k][0]][n])))return x;return renovar()};
+/* GÉNERO NUEVO (2026-12-28, paso 5): el surtido cambia al volver de cada misión (gen); al entrar en el Mercado queda visto (vis) y se apaga el lacre */
+const nuevo=()=>{const x=leer();return!!x&&x.vis!=null&&+x.vis<(+x.gen||0)};   /* una partida de antes (sin vis) no tiene nada nuevo hasta su próxima misión */
+const visto=()=>{const x=leer();if(x&&(x.vis==null||+x.vis<(+x.gen||0))){const era=x.vis!=null;x.vis=x.gen;guardar(x);return era}return false};
+const estado=()=>{const x=leer();if(x&&Object.keys(TIPOS).every(k=>Array.isArray(x.s[k])&&x.s[k].every(n=>EQ.data[TIPOS[k][0]][n])))return x;const y=renovar();y.vis=y.gen;guardar(y);return y};   /* montar el surtido por primera vez no es «género nuevo» */
 function catalogo(){
  if(ITEMS)return ITEMS;const D=EQ.data,C={arm:[],arma:[],amu:[]},X=estado();
  const add=(k,cat,tipo,f,sk)=>{const L=sk?X.s[sk]:Object.keys(D[cat]);L.forEach((n,i)=>{const it=D[cat][n];
@@ -136,10 +139,10 @@ function escribe(t,h){clearInterval(typ);if(!t)return;if(matchMedia("(prefers-re
 /* Cartela de abajo: lo que se oye en un puesto de ambiente. Se va sola. */
 function dice(n,h){const b=q(".tdBoc");q(".tdBocN").textContent=n;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");escribe(q(".tdBocQ"),h);
  clearTimeout(tz);tz=setTimeout(()=>b.classList.remove("on"),5200)}
-/* ---------- Lysa Brannoc: ventana con retrato (como Orsen en el Muro). Enseña el escalafón del Mercado, que suben los encargos de gremio del Filo. ---------- */
+/* ---------- Lysa Brannoc: ventana con retrato (como Orsen en el Muro). Enseña el renombre de la compañía, que suben los encargos de gremio del Filo. ---------- */
 function lysa(txt){const D=q(".tdLy");q(".tdBoc").classList.remove("on");hot(-1);D.hidden=false;el().classList.add("ly");
- let p=0;try{p=typeof FILO!=="undefined"&&FILO.esc?+FILO.esc().mercado||0:0}catch(e){}
- q(".tdLyEsc").innerHTML=`<b>Escalafón del Mercado</b><em>${p} ${p===1?"punto":"puntos"}</em><i>${p?"Ganados con los encargos de gremio del tablón del Filo.":"Sube con los encargos de gremio del tablón del Filo."}</i>`;
+ let p=0;try{p=typeof FILO!=="undefined"&&FILO.renombre?FILO.renombre():0}catch(e){}   /* 2026-12-28: un renombre, el de la compañía (filo.js) */
+ q(".tdLyEsc").innerHTML=`<b>Renombre de la compañía</b><em>${p} ${p===1?"punto":"puntos"}</em><i>${p?"Ganado con los encargos de gremio del tablón del Filo.":"Sube con los encargos de gremio del tablón del Filo."}</i>`;
  escribe(q(".tdLyTxt"),txt||LYF[ly++%LYF.length])}
 function lyCierra(){const D=q(".tdLy");if(!D||D.hidden)return;D.hidden=true;el().classList.remove("ly");clearInterval(typ)}
 /* ---------- te acercas al puesto: la lámina se acerca y entra la lámina de cerca, con el tendero a la izquierda ---------- */
@@ -175,7 +178,7 @@ function resumen(o){if(!o.p)return"";
    que en un teléfono se leían a 9 px. La forja es la cuarta pestaña: lleva a la Herrería, que tiene el mismo mostrador (herreria.js). */
 const PEST=[["arma","Armas"],["arm","Armaduras"],["amu","Amuletos"],["forja","La forja"]],COIN_M='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
 const dec=x=>(Math.round(x*10)/10).toString().replace(".",",");
-let pend="";   /* la sección que hay que abrir al llegar (lo pide la forja al cambiar de pestaña) */
+let pend="",pendN="";   /* la sección que hay que abrir al llegar (lo pide la forja al cambiar de pestaña) */
 function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const ab=sec>=0;
  CAB.hoja({vista:"tienda",sub:ab?"La calle":"Varek’s Hold",nombre:"El Mercado",voz:ab?"Volver a la calle del Mercado":"El Mercado. Volver al mapa de Varek’s Hold",heroe:true,on:ab?SEC[sec].k:"",
   pes:PEST.map(([k,n])=>({k,n,punto:k==="forja"&&typeof HERR!=="undefined"&&!!HERR.listos&&HERR.listos()})),
@@ -184,6 +187,13 @@ function barra(){if(typeof CAB==="undefined"||!CAB.hoja)return;const ab=sec>=0;
 /* qué le hace a quien compra: +2 de Defensa, −1 de Ataque… (solo lo que se equipa) */
 function mejora(c){if(!c||!c.ok)return"";const d=c.cat==="arma"?c.atq[1]-c.atq[0]:c.cat==="armadura"||c.cat==="escudo"?c.def[1]-c.def[0]:0,n=c.cat==="arma"?"Ataque":"Defensa";
  if(c.cat!=="arma"&&c.cat!=="armadura"&&c.cat!=="escudo")return"";return d>0?`<em class="sube">${n} +${dec(d)}</em>`:d<0?`<em class="baja">${n} −${dec(-d)}</em>`:`<em>${n} igual</em>`}
+/* LA MEJOR COMPRA (2026-12-28, «Hoy en Varek's Hold»): de las armas y armaduras del surtido, la que más mejora al héroe activo y a la que le llega el oro.
+   Devuelve {n, oro, mejora:"Defensa +2", heroe, sec} o null. A igual mejora, la más barata. */
+function mejorCompra(){try{const h=buyer();if(!h)return null;const C=catalogo(),dB=TAB.defBase(h);let m=null;
+  for(const k of["arm","arma"])for(const o of C[k]){if(o.vend||porque(o,h))continue;const c=TAB.compara(h,o.n,dB);if(!c||!c.ok)continue;
+   const d=c.cat==="arma"?c.atq[1]-c.atq[0]:c.cat==="armadura"||c.cat==="escudo"?c.def[1]-c.def[0]:0;if(!(d>0))continue;const oro=EQ.precio(h,o.g).final;
+   if(!m||d>m.d||(d===m.d&&oro<m.oro))m={n:o.n,oro,d,mejora:(c.cat==="arma"?"Ataque":"Defensa")+" +"+dec(d),heroe:h.name,sec:k}}
+  return m}catch(e){return null}}
 function filas(){const s=SEC[sec],L=lista(),h=buyer();
  if(!L.length)return`<div class="msVacio"><b>${s.vac}</b>Las estanterías se llenarán cuando lleguen las primeras piezas.</div>`;
  const dB=h?TAB.defBase(h):0,V=L.map((o,i)=>{const f=EQ.ficha(o.n),no=!!(h&&f.clases&&!f.clases.includes(h.prof));return{o,i,no,c:h&&!no?TAB.compara(h,o.n,dB):null}});
@@ -254,7 +264,9 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  q(".tdImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(sec>=0&&el().classList.contains("cerca")){fitSc();acerca(sec)}else fit();escalaCat()},120)});
  fit()}
-return{build,fit,renovar,pide:k=>{pend=k},PEST,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
- show(){build();barra();requestAnimationFrame(()=>{fit();if(pend){const i=SEC.findIndex(x=>x.k===pend);pend="";if(i>=0)abrir(i)}})},
+return{build,fit,renovar,pide:(k,n)=>{pend=k;pendN=n||""},PEST,leave(){if(built){cerrar();lyCierra();hot(-1);clearInterval(typ);clearTimeout(tz);q(".tdBoc").classList.remove("on")}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+ nuevo,mejorCompra,
+ show(){build();if(visto())try{CAB.pinta()}catch(e){}barra();requestAnimationFrame(()=>{fit();if(pend){const i=SEC.findIndex(x=>x.k===pend),n=pendN;pend=pendN="";if(i>=0){abrir(i);
+   if(n){const j=lista().findIndex(o=>o.n===n);if(j>=0){sel=j;cat();const f=q(`.msF[data-i="${j}"]`);if(f)try{f.scrollIntoView({block:"nearest"})}catch(e){}}}}}})},   /* pide(puesto, pieza): se abre ya con esa pieza elegida («Hoy en Varek's Hold») */
  focus(){const b=q(".tdBack");if(b)b.focus({preventScroll:true})}};
 })();

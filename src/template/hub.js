@@ -41,7 +41,7 @@ ${L.map(z=>{const[,,gx,gy,rx,ry]=z.p;return`<i class="hbGl" data-g="${z.id}" sty
 <header class="hbBrand"><p>Varek’s Hold</p><h1>El Pie del Muro<button type="button" class="hbCamp" aria-label="Sonido" aria-expanded="false" title="Sonido"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 0-9 5-9 11v6l-3 5h24l-3-5v-6c0-6-3-11-9-11z"/><path d="M16 31c1 3 7 3 8 0"/><path d="M20 3v3"/></svg></button></h1>
 <div class="hbSonP" role="dialog" aria-label="Sonido" hidden><h3>Sonido</h3>${SON_F.map(([k,t])=>`<div class="hbSonF"><span>${t}</span><div class="hbMu" role="slider" tabindex="0" data-k="${k}" aria-label="${t}" aria-valuemin="0" aria-valuemax="100">${"<b></b>".repeat(10)}</div><i></i></div>`).join("")}<button type="button" class="hbMudo" role="checkbox" aria-checked="false"><i></i>Silencio</button></div></header>
 <nav class="hbPins" aria-label="Lugares de Varek's Hold">${L.map(z=>`<button type="button" class="hbPin" data-hub="${z.id}" aria-label="${z.n}${z.t?": "+z.t:""}"><span class="hbMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[z.ic||z.id]}"/></svg></span><span class="hbN">${z.n}</span><span class="hbT">${z.t}</span>${z.id==="puerto"?`<em class="hbAv" hidden></em>`:""}<em class="hbLacre" aria-hidden="true"></em></button>`).join("")}</nav>
-<aside class="hbHoy" aria-label="Hoy en Varek’s Hold" hidden></aside>
+<aside class="hbHoy" aria-label="Hoy en Varek’s Hold" hidden></aside><button type="button" class="hbHoyChip" data-hoy="abre" hidden></button>
 <button type="button" class="hbFl hbFlI" data-pan="-1" aria-label="Ver más a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button type="button" class="hbFl hbFlD" data-pan="1" aria-label="Ver más a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 <p class="hbToast" role="status" aria-live="polite"></p>`}
@@ -98,21 +98,48 @@ function marca(){const E=el(),m=E&&E.querySelector(".hbAv");if(!m||typeof TRAV==
  m.hidden=!n;m.textContent=n>1?n+" barcos de vuelta":"1 barco de vuelta";const b=m.closest(".hbPin");if(b)b.setAttribute("aria-label","El Puerto: Expediciones"+(n?". "+m.textContent:""))}
 /* EL ESTADO DE CADA SITIO (2026-12-27, pueblo.js): cerrado (apagado, con cuándo se abre), recién abierto (late, con su lacre) o abierto; y el Puerto, solo con barcos */
 function estado(){const E=el();if(!E||typeof PUEBLO==="undefined")return;const P=typeof CAB!=="undefined"?CAB.pueblo():PUEBLO.get(),nM=typeof CAMP!=="undefined"?CAMP.MISIONES.length:2;let cambia=false;
- L.forEach(z=>{const b=E.querySelector(`[data-hub="${z.id}"]`);if(!b)return;const c=!PUEBLO.abierto(P,z.llave),n=!c&&(PUEBLO.nuevoEn(P,z.llave)||PUEBLO.nuevoEn(P,z.sala));
+ L.forEach(z=>{const b=E.querySelector(`[data-hub="${z.id}"]`);if(!b)return;const c=!PUEBLO.abierto(P,z.llave),n=!c&&(PUEBLO.nuevoEn(P,z.llave)||PUEBLO.nuevoEn(P,z.sala)||(typeof CAB!=="undefined"&&!!CAB.lacre&&CAB.lacre(SITIO[z.id]||"")));   /* 2026-12-28: en el mapa, los mismos lacres que en la cinta */
   b.classList.toggle("cerrado",c);b.classList.toggle("nuevo",n);b.querySelector(".hbT").textContent=c?PUEBLO.cuando(z.llave,nM):z.t;
   b.setAttribute("aria-label",z.n+": "+(c?"cerrado. "+PUEBLO.cuando(z.llave,nM):z.t+(n?". Hay algo nuevo":"")));
   if(z.soloBarcos){const f=!(typeof CAB!=="undefined"&&CAB.barcos());if(!!z.fuera!==f){z.fuera=f;cambia=true}b.hidden=f;const g=E.querySelector(`[data-g="${z.id}"]`);if(g)g.hidden=f}});
  if(cambia)fit()}
-/* HOY EN VAREK'S HOLD (decisión 7A; de momento solo anuncia lo que se abre: cada apertura es un momento, con una línea que dice para qué sirve).
-   Una nota clavada en la lámina, arriba a la derecha; cada línea lleva a su sitio. Se enseña una vez. */
+/* HOY EN VAREK'S HOLD (decisión 7A). Una nota clavada en la lámina, arriba a la derecha; cada línea lleva a su sitio.
+   2026-12-28 (paso 5): ya no solo anuncia lo que se abre. Al abrir el juego y al volver de cada misión dice dos o tres cosas que se pueden hacer
+   con lo que hay: recoger lo forjado, gastar puntos de habilidad, una compra que mejora al héroe activo y le llega, avisos nuevos en el tablón,
+   género nuevo, un barco de vuelta. Qué líneas y en qué orden lo decide PUEBLO.hoy (pueblo.js); aquí se juntan los datos y se pinta. */
+const SITIO={muro:"muro",filo:"filo",taberna:"posada",mercado:"mercado",puerto:"puerto"};
 const IR={mercado:"tienda",filo:"filo",taberna:"bar",muro:"muro"},DONDE={mercado:"Mercado",filo:"Filo",taberna:"Posada",muro:"Muro"},ICN={mercado:"mercado",filo:"filo",taberna:"taberna",muro:"muro"};
-function hoy(){const E=el(),N=E&&E.querySelector(".hbHoy");if(!N||typeof PUEBLO==="undefined"||E.classList.contains("hbPuerta"))return;const A=PUEBLO.anuncia(PUEBLO.get());if(!A.length)return;PUEBLO.guarda();
- N.innerHTML=`<h2>Hoy en Varek’s Hold</h2><button type="button" class="hbHoyX" data-hoy="x" aria-label="Cerrar la nota">✕</button>${A.map(k=>`<button type="button" class="hbHoyF" data-hoy="${k}"><span class="hbHoyM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[ICN[k]]}"/></svg></span><span class="hbHoyT"><b>${PUEBLO.LINEA[k][0]}</b><i>${PUEBLO.LINEA[k][1]}</i></span><span class="hbHoyI">${DONDE[k]} ›</span></button>`).join("")}`;
- N.hidden=false;typeof SON!=="undefined"&&SON.ui("pergamino")}
+Object.assign(DONDE,{forja:"La forja",puntos:"Posada",compra:"Mercado",avisos:"Filo",genero:"Mercado",barcos:"Puerto"});Object.assign(ICN,{forja:"herreria",puntos:"heroes",compra:"mercado",avisos:"filo",genero:"mercado",barcos:"puerto"});
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let LIN=[],APER=[];   /* APER: lo recién abierto sigue en la nota hasta que se entra (o se cierra el juego) */
+/* lo que hay ahora mismo en cada sitio abierto (cada dato, de su dueño; si uno falla, la nota sale sin él) */
+function datosHoy(A){const P=PUEBLO.get(),ab=k=>PUEBLO.abierto(P,k),d={aperturas:A},de=f=>{try{return f()}catch(e){return null}};
+ if(ab("mercado")){const f=de(()=>HERR.esperan());if(f&&f.n)d.forja=f;d.compra=de(()=>TIENDA.mejorCompra());d.genero=!A.includes("mercado")&&!!de(()=>TIENDA.nuevo())}
+ d.puntos=de(()=>TAB.puntos())||[];
+ if(ab("filo")&&!A.includes("filo"))d.avisos=de(()=>FILO.nuevos())||0;
+ d.barcos=de(()=>HS.filter(TRAV.deVuelta).length)||0;return d}
+/* la nota sale sola al abrir el juego y al volver de una misión; el resto del tiempo queda recogida en una etiqueta («Hoy · 3») que la vuelve a abrir */
+function notaHoy(ver){const E=el(),N=E.querySelector(".hbHoy"),C=E.querySelector(".hbHoyChip"),n=LIN.length;N.hidden=!ver||!n;C.hidden=ver||!n;
+ if(n){C.innerHTML=`<em class="ciLacre" aria-hidden="true"></em>Hoy · ${n}`;C.setAttribute("aria-label",`Hoy en Varek’s Hold: ${n} ${n===1?"cosa":"cosas"} que hacer. Abrir la nota`)}}
+function hoy(){const E=el(),N=E&&E.querySelector(".hbHoy");if(!N||typeof PUEBLO==="undefined"||E.classList.contains("hbPuerta"))return;
+ const A=PUEBLO.anuncia(PUEBLO.get()),toca=PUEBLO.toca();if(A.length)PUEBLO.guarda();
+ if(A.length)APER=[...new Set(APER.concat(A))];APER=APER.filter(k=>PUEBLO.nuevoEn(PUEBLO.get(),k));LIN=PUEBLO.hoy(datosHoy(APER));const sola=(A.length>0||toca)&&LIN.length>0;
+ N.innerHTML=`<h2>Hoy en Varek’s Hold</h2><button type="button" class="hbHoyX" data-hoy="x" aria-label="Cerrar la nota">✕</button>${LIN.map((x,i)=>`<button type="button" class="hbHoyF" data-hoy="${i}"><span class="hbHoyM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[ICN[x.k]]||IC.campanas}"/></svg></span><span class="hbHoyT"><b>${escH(x.t)}</b><i>${escH(x.d)}</i></span><span class="hbHoyI">${DONDE[x.k]||""} ›</span></button>`).join("")}`;
+ notaHoy(sola);if(sola)typeof SON!=="undefined"&&SON.ui("pergamino")}
+/* adónde lleva cada línea */
+function irHoy(x){if(!x)return;const k=x.ir;
+ if(IR[k])NAV(IR[k]);
+ else if(k==="forja")NAV("herreria");
+ else if(k==="puntos"){NAV("tab");setTimeout(()=>{try{TAB.abre(x.i,"hab")}catch(e){}},80)}
+ else if(k==="compra"){try{TIENDA.pide(x.sec,x.n)}catch(e){}NAV("tienda")}
+ else if(k==="genero")NAV("tienda");
+ else if(k==="avisos"){NAV("filo");setTimeout(()=>{try{FILO.abre()}catch(e){}},80)}
+ else if(k==="barcos")NAV("puerto")}
 function build(){const E=el();if(!E)return;if(built){marca();estado();hoy();return}built=true;E.innerHTML=html();if(typeof VIGN!=="undefined")VIGN.on(()=>muro());   /* la vigilia cambia (al volver de la Brecha, o la nube): el Muro se repinta */
  E.addEventListener("click",e=>{if(arrastrado){arrastrado=false;e.preventDefault();e.stopPropagation();return}
   const fl=e.target.closest("[data-pan]");if(fl){const W=E.clientWidth||innerWidth;panA(panT+(+fl.dataset.pan)*(sobra?Math.min(1,W*.6/sobra):1));return}
-  const hy=e.target.closest("[data-hoy]");if(hy){const k=hy.dataset.hoy;E.querySelector(".hbHoy").hidden=true;if(IR[k])NAV(IR[k]);return}
+  const hy=e.target.closest("[data-hoy]");if(hy){const k=hy.dataset.hoy;if(k==="abre"){notaHoy(true);const x=E.querySelector(".hbHoyF");if(x)x.focus({preventScroll:true});return}
+   notaHoy(false);if(k!=="x"){const x=LIN[+k];if(x&&PUEBLO.LINEA[x.k])APER=APER.filter(a=>a!==x.k);irHoy(x)}else{const c=E.querySelector(".hbHoyChip");if(c&&!c.hidden)c.focus({preventScroll:true})}return}
   const b=e.target.closest("[data-hub]");if(b)act(b.dataset.hub);
   if(e.target.closest(".hbCamp")){sonAbre();return}
   const mu=e.target.closest(".hbMu b");if(mu){const m=mu.parentElement,j=[...m.children].indexOf(mu)+1,k=m.dataset.k,v=SONE.opciones(sonLee())[k];sonPon(k,v===10&&j===1?0:j*10);return}

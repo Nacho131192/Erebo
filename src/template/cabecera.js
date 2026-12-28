@@ -35,7 +35,10 @@ const SELLO={posada:"heroes",mercado:"mercado",filo:"filo",muro:"muro",puerto:"p
 const icono=k=>{try{return HUB.IC[k]||""}catch(e){return""}},sello=id=>icono(SELLO[id]);
 /* ¿hay algo nuevo en un sitio? Recién abierto y sin estrenar (él o una de sus salas), puntos de habilidad sin gastar en la Posada, un barco de vuelta */
 function lacre(P,s){if(PUEBLO.nuevoEn(P,s.llave)||(s.salas||[]).some(x=>PUEBLO.nuevoEn(P,x.llave)))return true;
- try{if(s.id==="posada"&&typeof TAB!=="undefined"&&TAB.conPuntos()>0)return true;if(s.id==="puerto"&&barcos(TRAV.deVuelta))return true}catch(e){}return false}
+ try{if(s.id==="posada"&&typeof TAB!=="undefined"&&TAB.conPuntos()>0)return true;
+  /* 2026-12-28 (paso 5): una pieza lista en el yunque o género nuevo en el Mercado, y avisos sin ver en el tablón del Filo */
+  if(s.id==="mercado"&&((typeof HERR!=="undefined"&&HERR.listos())||(typeof TIENDA!=="undefined"&&TIENDA.nuevo())))return true;
+  if(s.id==="filo"&&typeof FILO!=="undefined"&&FILO.nuevos()>0)return true;if(s.id==="puerto"&&barcos(TRAV.deVuelta))return true}catch(e){}return false}
 /* ---------- la barra de arriba ---------- */
 function crea(){if(E)return E;E=document.createElement("div");E.className="cia";E.id="cia";
  E.addEventListener("click",e=>{const b=e.target.closest("[data-cia]");if(!b)return;const k=b.dataset.cia;
@@ -185,7 +188,7 @@ function recupera(f){if(!f)return;const r=new FileReader();r.onload=()=>{let D=n
 /* al recargar, la página guarda lo que tiene en memoria: aquí no debe, o desharía lo que se acaba de escribir */
 function sinGuardar(){try{window.hfSave=()=>{};if(typeof VIGN!=="undefined")VIGN.guarda=()=>{}}catch(e){}}
 function cero(){for(const k of claves())if(k!=="psn-rt-v1")localStorage.removeItem(k);sinGuardar();location.reload()}
-return{pon,hoja:ponHoja,enHoja:()=>!!hoja,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
+return{lacre:id=>{try{const s=PUEBLO.SITIOS.concat([PUEBLO.PUERTO]).find(x=>x.id===id),P=pueblo();return!!s&&PUEBLO.abierto(P,s.llave)&&lacre(P,s)}catch(e){return false}},pon,hoja:ponHoja,enHoja:()=>!!hoja,pinta:()=>{pinta();if(C&&C.parentNode)pintaCinta()},pueblo,barcos,marco,aviso,menu,cierra,abierto:()=>!!pag,copiaDatos:()=>{const d={};for(const k of claves())d[k]=localStorage.getItem(k);return d}};
 })();
 /* cada cambio de vista lleva la cabecera a su sitio */
 {const n0=NAV;NAV=function(t){n0(t);try{CAB.pon()}catch(e){}}}

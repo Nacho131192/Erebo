@@ -219,6 +219,8 @@ function tick(){let n=0;hs().forEach(h=>(h.yunque||[]).forEach(o=>{if(o&&!o.list
 function botin(h,dif,jefe){const M=matOf(h),d=Math.max(1,+dif||1),g={ling:Math.ceil(d/2),ascua:d>=4?1:0,esq:jefe?1:0};
  return["ling","ascua","esq"].filter(k=>g[k]).map(k=>{M[k]+=g[k];return`+${g[k]} ${MN[k][g[k]===1?0:1]}`}).join(" · ")}
 const listos=()=>hs().some(h=>(h.yunque||[]).some(o=>o&&o.listo));
+/* para «Hoy en Varek's Hold» (2026-12-28): cuántas piezas esperan y el nombre de la primera */
+const esperan=()=>{const L=[];hs().forEach(h=>(h.yunque||[]).forEach(o=>{if(o&&o.listo)L.push(o.n)}));return{n:L.length,nombre:L.length?EQ.nombre(L[0]):""}};
 function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  E.addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;const a=b.dataset.hr;
   if(a==="habla"){dicho=FRASES[++fr%FRASES.length];const t=q(".hrQ");if(t)t.textContent=dicho;else habla()}else if(a==="horno")abrir();else if(a==="back")NAV("hub");else if(a==="cerrar")cerrar();
@@ -236,7 +238,7 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  q(".hrImg").addEventListener("load",fit);
  let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();escalaCat()},120)});
  fit()}
-return{build,fit,tick,botin,listos,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
+return{build,fit,tick,botin,listos,esperan,leave(){if(built){cerrar();hot(-1);clearInterval(typ)}try{if(typeof CAB!=="undefined"&&CAB.hoja)CAB.hoja(null)}catch(e){}},
  /* 2026-12-28: la Herrería es la cuarta pestaña del mostrador del Mercado: al entrar, el mostrador ya está abierto */
  show(){build();dicho=listos()?LISTO:FRASES[fr++%FRASES.length];barra();abrir();requestAnimationFrame(()=>{fit();escalaCat()})},
  focus(){const b=q(".hrBack");if(b)b.focus({preventScroll:true})}};

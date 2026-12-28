@@ -24,7 +24,7 @@ const FRASES=["Para vosotros no tengo nada. Todavía. Cuando lo tenga, lo sabré
  "Los contratos de verdad se ganan. Mirad el tablón, haced recados y dejad de ocupar mi suelo.",
  "No me miréis así. El día que el Filo os necesite, no os va a gustar el encargo."];
 const RUMOR=["El aviso del lacre gris nadie de la compañía lo toca. Por algo será.","Si vais a por el gato, llevad guantes. Lo digo por experiencia.",
- "La Voz no contrata a nadie que no haya arrancado antes un papel de ese tablón.","Los papeles con lacre rojo cuentan para el escalafón. Los demás solo dan de comer."];
+ "La Voz no contrata a nadie que no haya arrancado antes un papel de ese tablón.","Los papeles con lacre rojo dan renombre a la compañía. Los demás solo dan de comer."];
 /* ---------- iconos ---------- */
 const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c9a24c" stroke="#6e4a2c" stroke-width="1.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#6e4a2c" stroke-width="1"/></svg>';
 const MI={ling:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l4 9H3z" fill="#9aa3ad" stroke="#2b1d12" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 8l2 9M17 8l-2 9" stroke="#2b1d12" stroke-width="1" fill="none"/></svg>',
@@ -163,7 +163,8 @@ function carga(){if(S)return S;try{S=JSON.parse(localStorage.getItem(KEY)||"null
  if(!S||!Array.isArray(S.tab))S={tab:[],tom:[],esc:{}};
  S.tom=(S.tom||[]).filter(porId);S.tab=S.tab.slice(0,N).map(x=>x&&porId(x.id)?x:null);while(S.tab.length<N)S.tab.push(null);
  S.esc=S.esc||{};["filo","muro","mercado"].forEach(k=>S.esc[k]=+S.esc[k]||0);
- rellena();return S}
+ rellena();if(!Array.isArray(S.vis)){S.vis=S.tab.filter(Boolean).map(x=>x.id);guarda()}   /* 2026-12-28: en una partida de antes, lo que ya estaba clavado no cuenta como nuevo */
+ return S}
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* Rellena los huecos del tablón. Garantía: al menos dos avisos de gremio SIN arrancar, de gremios distintos si se puede. */
 function rellena(){
@@ -177,7 +178,9 @@ function rellena(){
   pon(azar(com),azar(p))}
  guarda()}
 /* Fin de misión: cada aviso sin arrancar pierde una misión de plazo; los caducados se van y llegan otros. */
-function tick(){carga();S.tab=S.tab.map(x=>{if(!x||S.tom.includes(x.id))return x;x.cad--;return x.cad>0?x:null});rellena();if(built&&abierto)pinta()}
+function tick(){carga();S.tab=S.tab.map(x=>{if(!x||S.tom.includes(x.id))return x;x.cad--;return x.cad>0?x:null});
+ if(S.vis){const T=S.tab.map(x=>x&&x.id);S.vis=S.vis.filter(id=>T.includes(id))}   /* un aviso que se fue y vuelve a clavarse cuenta otra vez como nuevo */
+ rellena();if(built&&abierto)pinta()}
 /* Para cuando existan las misiones secundarias: da el escalafón del gremio y libera el clavo. (El oro y los materiales los dará quien llame.) */
 function cumplir(id){carga();const e=porId(id);if(!e||!S.tom.includes(id))return null;S.tom=S.tom.filter(x=>x!==id);
  S.tab=S.tab.map(x=>x&&x.id===id?null:x);if(e.gr)S.esc[e.gr]+=e.pt||1;rellena();if(built&&abierto)pinta();return e}
@@ -235,17 +238,25 @@ function cerca(){const e=sel&&porId(sel),x=e&&S.tab.find(y=>y&&y.id===sel);if(!e
    <p class="fbK${e.gr?" g-"+e.gr:""}">${e.gr?"Encargo del "+GRN[e.gr]:e.anon?"Aviso sin firma":"Encargo de un vecino"} ${cal(e)}</p><h4>${esc(e.t)}</h4><p class="hjSub">${e.anon?esc(e.de)+": "+esc(e.rol):"Lo clava "+esc(e.de)+", "+esc(e.rol)}</p>
    <p class="fbCarta">«${esc(e.tx)}»</p>
    <p class="fbQue"><b>Qué pide</b>${esc(e.ob)}</p>
-   <p class="fbQue fbPaga"><b>Paga</b>${pg}${e.gr?`<span class="fbSube g-${e.gr}">y +${e.pt||1} en el escalafón del ${GRN[e.gr]}</span>`:""}</p>
+   <p class="fbQue fbPaga"><b>Paga</b>${pg}${e.gr?`<span class="fbSube g-${e.gr}">y +${e.pt||1} de renombre para la compañía</span>`:""}</p>
    <p class="fbEt">${et.map(t=>`<span>${t}</span>`).join("")}</p>
    ${tom?`<p class="hjReq">Lo lleváis vosotros: se cumple en la próxima misión que lo permita.</p>`:lleno?`<p class="hjReq bad">Ya lleváis tres encargos: devolved uno al clavo para coger este.</p>`:ch?`<p class="hjReq bad">No casa con lo que lleváis: ${esc(ch)}</p>`:""}</div>
   <div class="fbFin"><button type="button" class="hjTin" data-fi="deja"><span>${tom?"Seguir con él":"Dejarlo clavado"}</span></button>${tom?`<button type="button" class="hjBtn" data-fi="dev">Volver a clavarlo</button>`:`<button type="button" class="hjBtn" data-fi="arr"${lleno||ch?" disabled":""}>Arrancar el encargo</button>`}</div>
   ${e.gr||e.anon?`<img class="fbLac${e.anon?" gris":""}" src="img/filo/lacre.png" alt="">`:""}</section>`}
 function pinta(){carga();const T=q(".fbIn");if(sel&&!S.tab.some(x=>x&&x.id===sel))sel=null;
  T.innerHTML=`<div class="fbTabla${sel?" lejos":""}"${sel?' data-fi="deja"':""}><div class="fbOcho">${S.tab.map(papel).join("")}</div>
-   <p class="fbPie"><span>El tablón se renueva al volver de cada misión. Podéis llevar tres encargos a la vez.</span><span class="fbEsc">Escalafón${["filo","muro","mercado"].map(k=>` · <b class="g-${k}">${GRN[k]} ${S.esc[k]}</b>`).join("")}</span></p></div>${cerca()}`;
+   <p class="fbPie"><span>El tablón se renueva al volver de cada misión. Los encargos de gremio dan renombre.</span><span class="fbEsc">Renombre de la compañía · <b>${renombre()}</b></span></p></div>${cerca()}`;
  barra();fit();
  const f=sel?q('.fbCerca .hjBtn:not([disabled])')||q('.fbCerca .hjTin'):null;if(f)f.focus({preventScroll:true})}
-function abre(){abierto=true;sel=null;q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");pinta();const b=q(".fbP");if(b)b.focus({preventScroll:true})}
+/* UN RENOMBRE, NO TRES ESCALAFONES (2026-12-28, paso 5 del pueblo; recorte que eligió Nacho: «Filo, Muro y Mercado se suman en uno: el de la compañía»).
+   Los puntos se siguen apuntando por gremio (S.esc, por si un día vuelven a contar por separado), pero se enseña uno solo: su suma. */
+const renombre=()=>{try{carga();return(+S.esc.filo||0)+(+S.esc.muro||0)+(+S.esc.mercado||0)}catch(e){return 0}};
+/* AVISOS SIN VER (2026-12-28, paso 5): los que se han clavado desde la última vez que se abrió el tablón (S.vis: los ya vistos). El lacre del Filo. */
+const nuevos=()=>{try{carga();const V=S.vis||[];return S.tab.filter(x=>x&&!V.includes(x.id)&&!S.tom.includes(x.id)).length}catch(e){return 0}};
+function vistos(){const L=enTabla(),V=S.vis||[];if(L.some(id=>!V.includes(id))||V.length!==L.length){S.vis=L;guarda();try{CAB.pinta()}catch(e){}}rotulo()}
+/* en la sala, el rótulo del tablón dice si hay avisos sin leer */
+function rotulo(){try{const l=q('.fiLab[data-l="0"] i'),n=nuevos();if(l)l.textContent=n>0?(n===1?"1 aviso nuevo":n+" avisos nuevos"):Z[0].t}catch(e){}}
+function abre(){abierto=true;sel=null;vistos();q(".fiBoc").classList.remove("on");clearInterval(typ);hot(-1);const t=q(".fiTab");t.classList.add("on");t.setAttribute("aria-hidden","false");pinta();const b=q(".fbP");if(b)b.focus({preventScroll:true})}
 function cierra(){if(!abierto)return;abierto=false;sel=null;const t=q(".fiTab");t.classList.remove("on");t.setAttribute("aria-hidden","true");barra();const z=q('[data-fi="tablon"]');if(z)z.focus({preventScroll:true})}
 function act(k,b){
  if(k==="voz")habla();
@@ -268,6 +279,6 @@ function build(){const E=el();if(!E||built)return;built=true;E.innerHTML=html();
  fit()}
 /* Fase 8 del motor en tiempo real: los encargos arrancados que se cumplen durante una misión (modo "m"). */
 const enMision=()=>{carga();const ok=typeof RTG!=="undefined"?RTG.compatibles(S.tom):S.tom;return ok.map(porId).filter(e=>e&&e.modo==="m").map(e=>({id:e.id,t:e.t,gr:e.gr||"",oro:e.oro||0,m:e.m||{}}))};
-return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}if(typeof CAB!=="undefined")CAB.hoja(null)},abierto:()=>abierto,
- show(){build();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
+return{build,fit,focus,tick,cumplir,enMision,esc:()=>Object.assign({},carga().esc),   /* escalafón por gremio: lo enseña Lysa en el Mercado (tienda.js) */leave(){if(built){hot(-1);clearInterval(typ);q(".fiBoc").classList.remove("on");cierra()}if(typeof CAB!=="undefined")CAB.hoja(null)},abierto:()=>abierto,renombre,nuevos,abre:()=>{if(built&&!abierto)abre()},
+ show(){build();rotulo();fr=0;rf=0;requestAnimationFrame(fit);setTimeout(()=>{if(typeof VIEW!=="undefined"&&VIEW==="filo"&&!abierto)habla()},450)}};
 })();
